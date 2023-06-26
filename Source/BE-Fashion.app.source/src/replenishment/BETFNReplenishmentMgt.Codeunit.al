@@ -877,6 +877,13 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     begin
         IsHandled := false;
         OnBeforeCreatePurchHeader(ReplenishmentHeader_PT, ReplenishmentLine_PT, PurchHeader_PT, LocationIsDirectShipment_P, IsHandled);
+
+        if IsHandled then
+            exit;
+
+        IsHandled := false;
+        OnBeforeCreatePurchHeaderEx(ReplenishmentHeader_PT, ReplenishmentLine_PT, PurchHeader_PT, LocationIsDirectShipment_P, IsHandled);
+
         if IsHandled then
             exit;
 
@@ -898,6 +905,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         PurchHeader_PT.Init();
         PurchHeader_PT."Document Type" := PurchHeader_PT."Document Type"::Order;
         PurchHeader_PT."No." := '';
+
+        OnBeforeInsertPurchaseHeader(ReplenishmentHeader_PT, ReplenishmentLine_PT, PurchHeader_PT, LocationIsDirectShipment_P);
+
         PurchHeader_PT.Insert(true);
 
         PurchHeader_PT.Validate("BET FN Order Type Variable", ReplenishmentHeader_PT."Create Type of Purchase Order");
@@ -920,7 +930,12 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
         PurchHeader_PT."BET FN Replenishment No" := ReplenishmentLine_PT."Document No.";
         PurchHeader_PT."BET FN NOS Order" := true;
+
+        OnBeforeModifyPurchaseHeader(ReplenishmentHeader_PT, ReplenishmentLine_PT, PurchHeader_PT, LocationIsDirectShipment_P);
+
         PurchHeader_PT.Modify();
+
+        OnAfterModifyPurchaseHeader(ReplenishmentHeader_PT, ReplenishmentLine_PT, PurchHeader_PT, LocationIsDirectShipment_P);
     end;
 
     procedure CreatePurchLine(PurchHeader_PT: Record "Purchase Header"; ReplenishmentLine_PT: Record "BET FN Replenishment Line")
@@ -949,6 +964,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             PurchLine_LT."Document Type" := PurchHeader_PT."Document Type";
             PurchLine_LT."Document No." := PurchHeader_PT."No.";
             PurchLine_LT."Line No." := NextLine_L;
+
+            OnBeforeInsertPurchaseLine(ReplenishmentLine_PT, PurchHeader_PT, PurchLine_LT);
+
             PurchLine_LT.Insert(true);
 
             PurchLine_LT.Validate(Type, PurchLine_LT.Type::Item);
@@ -957,7 +975,12 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             PurchLine_LT.Modify();
         end;
         PurchLine_LT.Validate(Quantity, PurchLine_LT.Quantity + ReplenishmentLine_PT.Quantity);
+
+        OnBeforeModifyPurchaseLine(ReplenishmentLine_PT, PurchHeader_PT, PurchLine_LT);
+
         PurchLine_LT.Modify();
+
+        OnAfterModifyPurchaseLine(ReplenishmentLine_PT, PurchHeader_PT, PurchLine_LT);
     end;
 
     procedure CreateTransferHeader(ReplenishmentLine_PT: Record "BET FN Replenishment Line"; ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; var TransferHeader_PT: Record "Transfer Header")
@@ -978,6 +1001,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
         TransferHeader_PT.Init();
         TransferHeader_PT."No." := '';
+
+        OnBeforeInsertTransferHeader(ReplenishmentHeader_PT, ReplenishmentLine_PT, TransferHeader_PT);
+
         TransferHeader_PT.Insert(true);
 
         TransferHeader_PT.Validate("Transfer-from Code", ReplenishmentLine_PT."Replenishment from Location");
@@ -988,7 +1014,12 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         // ...BE.Terna FN FL 20.03.17
         // statt:
         //!!TransferHeader_PT."From Replenishment Doc.-No." := ReplenishmentLine_PT."Document No.";
+
+        OnBeforeModifyTransferHeader(ReplenishmentHeader_PT, ReplenishmentLine_PT, TransferHeader_PT);
+
         TransferHeader_PT.Modify();
+
+        OnAfterModifyTransferHeader(ReplenishmentHeader_PT, ReplenishmentLine_PT, TransferHeader_PT);
     end;
 
     procedure CreateTransferLine(TransferHeader_PT: Record "Transfer Header"; OrderProposalLine_PT: Record "BET FN Replenishment Line")
@@ -1006,6 +1037,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         TransferLine_LT.Init();
         TransferLine_LT."Document No." := TransferHeader_PT."No.";
         TransferLine_LT."Line No." := NextLineNo_L;
+
+        OnBeforeInsertTransferLine(OrderProposalLine_PT, TransferHeader_PT, TransferLine_LT);
+
         TransferLine_LT.Insert(true);
 
         TransferLine_LT.Validate("Item No.", OrderProposalLine_PT."Item No.");
@@ -1013,7 +1047,12 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         TransferLine_LT.Validate(Quantity, OrderProposalLine_PT.Quantity);
         TransferLine_LT.Validate("Qty. to Ship", OrderProposalLine_PT.Quantity);
         TransferLine_LT."BET FN From Rplnsht Doc No" := OrderProposalLine_PT."Document No.";
+
+        OnBeforeModifyTransferLine(OrderProposalLine_PT, TransferHeader_PT, TransferLine_LT);
+
         TransferLine_LT.Modify();
+
+        OnAfterModifyTransferLine(OrderProposalLine_PT, TransferHeader_PT, TransferLine_LT);
     end;
 
     /// <summary>
@@ -1061,6 +1100,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             SalesHeader.Init();
             SalesHeader."Document Type" := SalesHeader."Document Type"::Order;
             SalesHeader."No." := '';
+
+            OnBeforeInsertSalesHeader(BETFNReplenishmentHeader, BETFNReplenishmentLine, SalesHeader);
+
             SalesHeader.Insert(true);
 
             SalesHeader.SetHideValidationDialog(true);
@@ -1075,7 +1117,11 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             SalesHeader."BET FN Source Type" := Database::"BET FN Replenishment Header";
             SalesHeader."BET FN Source No" := BETFNReplenishmentHeader."No.";
 
+            OnBeforeModifySalesHeader(BETFNReplenishmentHeader, BETFNReplenishmentLine, SalesHeader);
+
             SalesHeader.Modify();
+
+            OnAfterModifySalesHeader(BETFNReplenishmentHeader, BETFNReplenishmentLine, SalesHeader);
         end;
     end;
 
@@ -1111,6 +1157,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             SalesLine."Document Type" := SalesHeader."Document Type";
             SalesLine."Document No." := SalesHeader."No.";
             SalesLine."Line No." := NextLine;
+
+            OnBeforeInsertSalesLine(BETFNReplenishmentLine, SalesHeader, SalesLine);
+
             SalesLine.Insert(true);
 
             SalesLine.Validate(Type, SalesLine.Type::Item);
@@ -1119,7 +1168,12 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         end;
 
         SalesLine.Validate(Quantity, SalesLine.Quantity + BETFNReplenishmentLine.Quantity);
+
+        OnBeforeModifySalesLine(BETFNReplenishmentLine, SalesHeader, SalesLine);
+
         SalesLine.Modify();
+
+        OnAfterModifySalesLine(BETFNReplenishmentLine, SalesHeader, SalesLine);
     end;
 
     procedure CheckStartEndDate(StartingDate_P: Date; EndingDate_P: Date)
@@ -1362,9 +1416,104 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     begin
     end;
 
+    [Obsolete('replaced by OnBeforeCreatePurchHeaderEx', '22.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreatePurchHeader(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var PurchaseHeader: Record "Purchase Header"; LocationIsDirectShipment: Boolean; var IsHandled: Boolean)
     begin
     end;
-}
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreatePurchHeaderEx(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var PurchaseHeader: Record "Purchase Header"; var LocationIsDirectShipment: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPurchaseHeader(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var PurchaseHeader: Record "Purchase Header"; LocationIsDirectShipment: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPurchaseHeader(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var PurchaseHeader: Record "Purchase Header"; LocationIsDirectShipment: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterModifyPurchaseHeader(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var PurchaseHeader: Record "Purchase Header"; LocationIsDirectShipment: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPurchaseLine(BETFNReplenishmentLine: Record "BET FN Replenishment Line"; PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPurchaseLine(BETFNReplenishmentLine: Record "BET FN Replenishment Line"; PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterModifyPurchaseLine(BETFNReplenishmentLine: Record "BET FN Replenishment Line"; PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTransferHeader(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var TransferHeader: Record "Transfer Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyTransferHeader(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var TransferHeader: Record "Transfer Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterModifyTransferHeader(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var TransferHeader: Record "Transfer Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTransferLine(BETFNReplenishmentLine: Record "BET FN Replenishment Line"; TransferHeader: Record "Transfer Header"; var TransferLine: Record "Transfer Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyTransferLine(BETFNReplenishmentLine: Record "BET FN Replenishment Line"; TransferHeader: Record "Transfer Header"; var TransferLine: Record "Transfer Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterModifyTransferLine(BETFNReplenishmentLine: Record "BET FN Replenishment Line"; TransferHeader: Record "Transfer Header"; var TransferLine: Record "Transfer Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertSalesHeader(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifySalesHeader(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterModifySalesHeader(BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertSalesLine(BETFNReplenishmentLine: Record "BET FN Replenishment Line"; SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifySalesLine(BETFNReplenishmentLine: Record "BET FN Replenishment Line"; SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterModifySalesLine(BETFNReplenishmentLine: Record "BET FN Replenishment Line"; SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
+    begin
+    end;
+}
