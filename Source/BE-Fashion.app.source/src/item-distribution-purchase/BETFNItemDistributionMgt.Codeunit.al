@@ -1121,6 +1121,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         PurchaseLine_LT: Record "Purchase Line";
         PstdWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
         DistributionLine_LT: Record "BET FN Distribution Line Purch";
+        ItemLedgerEntry_LT: record "Item Ledger Entry";
+        ItemVariant_LT: Record "Item Variant";
         Field_LT: Record "Field";
         SizeRecordRef_LRR: RecordRef;
         InvRecordRef_LRR: RecordRef;
@@ -1160,10 +1162,15 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         case DistributionHeader_PT."Allocation Type" of
             DistributionHeader_PT."Allocation Type"::Inventory:
                 begin
-                    Item_LT.Get(DistributionHeader_PT."Item No.");
-                    Item_LT.SetRange("BET FN Size Run Filter", DistributionHeader_PT."Size Run");
-                    Item_LT.SetRange("BET FN Colour Filter", DistributionHeader_PT.Colour);
-                    Item_LT.SetRange("Location Filter", DistributionHeader_PT."Distribute from Location Code");
+                    // Item_LT.Get(DistributionHeader_PT."Item No.");
+                    // Item_LT.SetRange("BET FN Size Run Filter", DistributionHeader_PT."Size Run");
+                    // Item_LT.SetRange("BET FN Colour Filter", DistributionHeader_PT.Colour);
+                    // Item_LT.SetRange("Location Filter", DistributionHeader_PT."Distribute from Location Code");
+
+                    ItemLedgerEntry_LT.Reset();
+                    ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Location Code", "Posting Date");
+                    ItemLedgerEntry_LT.SetRange("Item No.", DistributionHeader_PT."Item No.");
+                    ItemLedgerEntry_LT.SetRange("Location Code", DistributionLine_LT."Distribute from Location Code");
 
                     repeat
                         Clear(Size_L);
@@ -1171,11 +1178,22 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         SizeFieldRef_LFR := SizeRecordRef_LRR.Field(Field_LT."No.");
                         Size_L := SizeFieldRef_LFR.Value();
                         if Size_L <> '' then begin
-                            Item_LT.SetRange("BET FN Sizes Filter", Size_L);
-                            Item_LT.CalcFields(Inventory);
-                            if Item_LT.Inventory <> 0 then begin
-                                InvFieldRef_LFR := InvRecordRef_LRR.Field(Field_LT."No.");
-                                InvFieldRef_LFR.Value(Format(Item_LT.Inventory));
+                            // Item_LT.SetRange("BET FN Sizes Filter", Size_L);
+                            // Item_LT.CalcFields(Inventory);
+                            ItemVariant_LT.Reset();
+                            ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Size");
+                            ItemVariant_LT.Setrange("Item No.", DistributionHeader_PT."Item No.");
+                            ItemVariant_LT.Setrange("BET FN Colour", DistributionLine_LT.Colour);
+                            ItemVariant_LT.Setrange("BET FN Size Run", DistributionLine_LT."Size Run");
+                            ItemVariant_LT.Setrange("BET FN Size", Size_L);
+                            if ItemVariant_LT.FindFirst() then begin
+                                ItemLedgerEntry_LT.SetRange("Variant Code", ItemVariant_LT.Code);
+                                ItemLedgerEntry_LT.CalcSums(Quantity);
+
+                                if ItemLedgerEntry_LT.Quantity <> 0 then begin
+                                    InvFieldRef_LFR := InvRecordRef_LRR.Field(Field_LT."No.");
+                                    InvFieldRef_LFR.Value(Format(ItemLedgerEntry_LT.Quantity));
+                                end;
                             end;
                         end;
                     until Field_LT.Next() = 0;

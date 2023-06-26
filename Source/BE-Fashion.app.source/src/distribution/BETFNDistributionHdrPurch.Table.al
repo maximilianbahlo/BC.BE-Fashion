@@ -100,6 +100,16 @@ table 5079311 "BET FN Distribution Hdr Purch"
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned" WHERE("Item No." = FIELD("Item No."));
+
+            trigger OnValidate()
+            var
+                ItemDistributionMgt_LC: Codeunit "BET FN Item Distribution Mgt";
+            begin
+                Clear(ItemDistributionMgt_LC);
+
+                if "size run" <> xRec."Size Run" then
+                    ItemDistributionMgt_LC.CreateDistrLines(Rec);
+            end;
         }
         field(7; Colour; Code[35])
         {
@@ -107,12 +117,32 @@ table 5079311 "BET FN Distribution Hdr Purch"
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+
+            trigger OnValidate()
+            var
+                ItemDistributionMgt_LC: Codeunit "BET FN Item Distribution Mgt";
+            begin
+                Clear(ItemDistributionMgt_LC);
+
+                if Colour <> xRec.Colour then
+                    ItemDistributionMgt_LC.CreateDistrLines(Rec);
+            end;
         }
         field(8; "Distribute from Location Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Distribute from Location Code';
             TableRelation = Location;
+
+            trigger OnValidate()
+            var
+                ItemDistributionMgt_LC: Codeunit "BET FN Item Distribution Mgt";
+            begin
+                Clear(ItemDistributionMgt_LC);
+
+                if "Distribute from Location Code" <> xRec."Distribute from Location Code" then
+                    ItemDistributionMgt_LC.CreateDistrLines(Rec);
+            end;
         }
         field(9; "Inventory Filter"; Text[250])
         {
