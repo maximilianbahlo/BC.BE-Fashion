@@ -282,7 +282,14 @@ page 5079328 "BET FN Commission Calculation"
                     Tooltip = 'Commission List';
                     Ellipsis = true;
                     Image = PrintDocument;
-                    RunObject = Report "BET FN Commission Calcu Agt";
+
+                    trigger OnAction()
+                    var
+                        BETFNCommissionCalcuHdr: Record "BET FN Commission Calcu Hdr";
+                    begin
+                        BETFNCommissionCalcuHdr.SetRange("No.", Rec."No.");
+                        Report.RunModal(Report::"BET FN Commission Calcu Agt", true, false, BETFNCommissionCalcuHdr);
+                    end;
                 }
             }
         }
