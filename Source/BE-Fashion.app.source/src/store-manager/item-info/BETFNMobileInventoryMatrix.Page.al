@@ -353,6 +353,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
     trigger OnOpenPage()
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+        isHandled: Boolean;
     begin
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Inventory Matrix");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Inventory Matrix");
@@ -408,6 +409,10 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                 ShowPurchase_G := true;
 
             ShowInventory_G := true;
+
+            OnBeforeStartCalculationOnOpenPage(Rec, isHandled);
+            if isHandled then
+                exit;
             StartCalcualtion();
 
             CurrPage.SubForm.Page.ActivateFirstLine();//BEDAV TK 05.04.2016 Ticket 658
@@ -666,5 +671,10 @@ page 5232708 "BET FN Mobile Inventory Matrix"
     // begin
     //     ShowKeepInStockQty_G := ShowKeepInStockQty_P;
     // end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeStartCalculationOnOpenPage(var BETFNInventoryMatrix: Record "BET FN Inventory Matrix"; var isHandled: Boolean)
+    begin
+    end;
 }
 
