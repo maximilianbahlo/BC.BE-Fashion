@@ -364,32 +364,34 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
     procedure BETFNChangeCommission()
     var
-        SalesLine_LT: Record "Sales Line";
-        CommissionValue_L: Decimal;
+        SalesLine: Record "Sales Line";
+        BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
+        changed: Integer;
+        Skipped: Integer;
+        CommissionValue: Decimal;
         EnterNewCommissionValueTxt: Label 'Please, give an new Commission Value (No of. Lines %1):', Comment = '%1';
-    // Text002_L: Label 'The new commission rate %1% has been applied to the marked sale lines.\\Modified: %2\Skipped: %3';
+        FinishMsg: Label 'The new commission rate %1% has been applied to the marked sale lines.\\Modified: %2\Skipped: %3', Comment = '%1,%2,%3';
     begin
         //BEDAV SF 04.05.15...
-        CurrPage.SetSelectionFilter(SalesLine_LT);
+        CurrPage.SetSelectionFilter(SalesLine);
 
         //if ManualCommissionChange_LP.RunModal() <> Action::OK then
         //  exit;
 
-        if (not Evaluate(CommissionValue_L, InputDialog(StrSubstNo(EnterNewCommissionValueTxt, SalesLine_LT.Count())))) and
-           (CommissionValue_L <= 0)
+        if (not Evaluate(CommissionValue, InputDialog(StrSubstNo(EnterNewCommissionValueTxt, SalesLine.Count())))) and
+           (CommissionValue <= 0)
         then
             exit;
 
-        // if SalesLine_LT.FindSet() then begin
-        //     repeat
-        //         if SalesLineFunctions_LC.ProvManualChange_FN(SalesLine_LT, CommissionValue_L) then
-        //             Changed_L += 1
-        //         else
-        //             Skipped_L += 1;
-        //     until SalesLine_LT.Next() = 0;
-        // end;
-        // Message(Text002_L, CommissionValue_L, Changed_L, Skipped_L);
-        //...BEDAV SF 04.05.15
+        if SalesLine.FindSet() then
+            repeat
+                if BETFNSalesLineFunctions.ProvManualChange_FN(SalesLine, CommissionValue) then
+                    Changed += 1
+                else
+                    Skipped += 1;
+            until SalesLine.Next() = 0;
+        Message(FinishMsg, CommissionValue, Changed, Skipped);
+        //... BEDAV SF 04.05.15
     end;
 
     procedure BETFNChangeWhseShipmentDate()
@@ -421,17 +423,17 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
     local procedure InputDialog(LabelCaption: Text) RetVal: Text
     var
-        InputDia: Dialog;
-        // InputDefaultText: Text[250];
-        InputConstTxt: Label '#1########', Comment = '%1';
+        BETFNStandardDialog: Page "BET FN Standard Dialog";
+
     begin
-        RetVal := '';
-        InputDia.Open(LabelCaption + InputConstTxt, RetVal);
-        // Dialog.Input() obsolete since NAV2013 R2
-        // if InputDia.Input(1) = 0 then //ESC bzw. Abbrechen
-        //     RetVal := '';
-        InputDia.Close();
-        exit;
+        Clear(BETFNStandardDialog);
+        BETFNStandardDialog.LookupMode(true);
+        BETFNStandardDialog.SetUpTextValue(true, LabelCaption, '');
+        IF not (BETFNStandardDialog.RunModal() = Action::LookupOK) then
+            exit;
+
+        RetVal := BETFNStandardDialog.GetValueText();
+
     end;
 
     procedure BETFNMatrixOpenPrefacing()
