@@ -27739,6 +27739,24 @@ End Function
         <Field Name="SalesPurchPersonName">
           <DataField>SalesPurchPersonName</DataField>
         </Field>
+        <Field Name="SalesPurchPersonCodeLbl">
+          <DataField>SalesPurchPersonCodeLbl</DataField>
+        </Field>
+        <Field Name="SalesPurchPersonCode">
+          <DataField>SalesPurchPersonCode</DataField>
+        </Field>
+        <Field Name="SalesPurchPersonEmailLbl">
+          <DataField>SalesPurchPersonEmailLbl</DataField>
+        </Field>
+        <Field Name="SalesPurchPersonEMail">
+          <DataField>SalesPurchPersonEMail</DataField>
+        </Field>
+        <Field Name="SalesPurchPersonPhoneNoLbl">
+          <DataField>SalesPurchPersonPhoneNoLbl</DataField>
+        </Field>
+        <Field Name="SalesPurchPersonPhoneNo">
+          <DataField>SalesPurchPersonPhoneNo</DataField>
+        </Field>
         <Field Name="AppliedToText">
           <DataField>AppliedToText</DataField>
         </Field>

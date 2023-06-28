@@ -60011,7 +60011,7 @@
         </trans-unit>
         <trans-unit id="Table 3240824907 - Field 401358211 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Pick. Prop. Template Code</source>
-          <target state="translated">Kommisionierungssvorschlag Vorlagencode</target>
+          <target state="translated">Kommisionierungsvorschlag Vorlagencode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Picking Proposal Header - Field Pick. Prop. Template Code - Property Caption</note>
         </trans-unit>
@@ -225149,13 +225149,13 @@
         </trans-unit>
         <trans-unit id="Page 3076482338 - Action 2667510389 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Finish</source>
-          <target state="translated">QS Beenden</target>
+          <target state="translated">Kommissioniervorschlag beenden</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal - Action Finish - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3076482338 - Action 2667510389 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Finish</source>
-          <target state="translated">QS Beenden</target>
+          <target state="translated">Kommissioniervorschlag beenden</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Picking Proposal - Action Finish - Property Caption</note>
         </trans-unit>
