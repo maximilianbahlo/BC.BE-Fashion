@@ -1978,8 +1978,13 @@ page 5079307 "BET FN Whole Sale Availability"
     local procedure ItemNoFilterOnAfterValidate()
     var
         Item_LT: Record Item;
+        IsHandled: Boolean;
         Apostrophe_L: Char;
     begin
+        OnBeforeItemNoFilterOnAfterValidate(ItemNoFilter, IsHandled);
+        if IsHandled then
+            exit;
+
         Clear(ItemNo2Filter);
 
         //Herausfiltern der Hochkomma aus Filterstring
@@ -2042,6 +2047,11 @@ page 5079307 "BET FN Whole Sale Availability"
 
     [IntegrationEvent(false, false)]
     local procedure OnCalculateChangesBeforeCalcSumsOnValueEntry(var ValueEntry: Record "Value Entry"; var ItemVariantInventory: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeItemNoFilterOnAfterValidate(var ItemNoFilter: Code[100]; var IsHandled: Boolean)
     begin
     end;
 
