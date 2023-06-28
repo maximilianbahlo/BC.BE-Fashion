@@ -1407,6 +1407,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             ColoursAssigned_LT.Validate("Item No.", Item_PT."No.");
             ColoursAssigned_LT."Colour Code" := INPRICATLine_PT."Colour (internal)";
             ColoursAssigned_LT."Colour Description" := INPRICATLine_PT."Colour Description (int.)";
+            OnBeforeInsertColourAssigned(INPRICATLine_PT, Item_PT, ColoursAssigned_LT);
             ColoursAssigned_LT.Insert();
         end;
         OnAfterInsertColoursAssigned(INPRICATLine_PT, Item_PT, ColoursAssigned_LT);
@@ -2052,6 +2053,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterInPricatProcessed(var BETFNINPRICATHeader: Record "BET FN IN PRICAT Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertColourAssigned(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; Item_PT: Record Item; var ColoursAssigned_LT: Record "BET FN Colours Assigned")
     begin
     end;
 }
