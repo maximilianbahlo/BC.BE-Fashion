@@ -312,7 +312,6 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
                     end else begin
                         //Release did not work (availability)
                         SendMailItemRequest(SalesHeader, true, false);
-                        //TODO: Cancellation: Webshop Interaction, Sales Order and Item Request consequences
                     end;
                 end;
 
