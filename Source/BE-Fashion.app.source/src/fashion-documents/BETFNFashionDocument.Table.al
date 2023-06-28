@@ -148,7 +148,7 @@ table 5232722 "BET FN Fashion Document"
                 BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
                 OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures', Comment = '%1';
-                MissingThumbnailErr: Label 'This external document hast no thumbnail. Please activate the option to fetch a thumbnail in the external document setup.';
+                MissingThumbnailErr: Label 'This external document has no thumbnail. Please activate the option to fetch a thumbnail in the external document setup.';
             begin
                 if "Default Picture" then begin
                     // fetch thumbnail
@@ -183,7 +183,8 @@ table 5232722 "BET FN Fashion Document"
                 end;
 
                 // Update media field on source table
-                BETFNFashionDocumentMgt.UpdateMediaOnSourceTable(Rec);
+                if "Default Picture" then
+                    BETFNFashionDocumentMgt.UpdateMediaOnSourceTable(Rec);
             end;
         }
         field(19; "Attachment Type"; Code[10])
