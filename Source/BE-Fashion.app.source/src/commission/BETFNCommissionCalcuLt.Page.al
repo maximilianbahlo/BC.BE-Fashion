@@ -5,7 +5,7 @@
 page 5079327 "BET FN Commission Calcu Lt"
 {
     ApplicationArea = All;
-    Caption = 'Commission Calcualtion List';
+    Caption = 'Commission Calculation List';
     CardPageID = "BET FN Commission Calculation";
     Editable = false;
     PageType = List;
