@@ -730,7 +730,7 @@ page 5079440 "BET FN EDI Setup"
                 }
                 group("IN INVOICE")
                 {
-                    Caption = 'IN INVOICE';
+                    Caption = 'IN INVOIC';
                     field("Del. Date For. IN INVOICE Arch"; Rec."Del. Date For. IN INVOICE Arch")
                     {
                         ApplicationArea = All;
