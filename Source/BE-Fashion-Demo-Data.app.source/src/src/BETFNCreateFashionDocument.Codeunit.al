@@ -233,23 +233,22 @@ codeunit 50516 "BET FN Create Fashion Document"
     /// </summary>
     /// <param name="FashionDocument"></param>
     /// <param name="Description"></param>
-    /// <param name="Storage Type Ex"></param>
-    /// <param name="Storage Pointer"></param>
-    /// <param name="File Name"></param>
-    /// <param name="Original File Name"></param>
-    /// <param name="Read Only"></param>
-    /// <param name="Source Table"></param>
-    /// <param name="Colour Code"></param>
-    /// <param name="Output Sequence"></param>
-    /// <param name="Delete Not Allowed"></param>
-    /// <param name="Default Picture"></param>
-    /// <param name="Attachment Type"></param>
-    /// <param name="Show in Colours Assigned"></param>
-    /// <param name="Use for Factbox Scrolling"></param>
-    /// <param name="Source SystemId"></param>
-    local procedure CreateFashionDocumentForItemPicture(var FashionDocument: Record "BET FN Fashion Document"; Description: Text[150]; "Storage Type Ex": Enum "BET FN FN Doc Stg Provider Ex"; "Storage Pointer": Text[2048]; "File Name": Text[150];
-     "Original File Name": Text[150]; "Read Only": Boolean; "Source Table": Integer; "Colour Code": Code[35]; "Output Sequence": Integer; "Delete Not Allowed": Boolean; "Default Picture": Boolean; "Attachment Type": Code[10];
-     "Show in Colours Assigned": Boolean; "Use for Factbox Scrolling": Boolean; "Source SystemId": Guid)
+    /// <param name="StorageTypeEx"></param>
+    /// <param name="StoragePointer"></param>
+    /// <param name="FileName"></param>
+    /// <param name="OriginalFileName"></param>
+    /// <param name="ReadOnly"></param>
+    /// <param name="SourceTable"></param>
+    /// <param name="ColourCode"></param>
+    /// <param name="OutputSequence"></param>
+    /// <param name="DeleteNotAllowed"></param>
+    /// <param name="DefaultPicture"></param>
+    /// <param name="ShowInColoursAssigned"></param>
+    /// <param name="UseForFactboxScrolling"></param>
+    /// <param name="SourceSystemId"></param>
+    local procedure CreateFashionDocumentForItemPicture(var FashionDocument: Record "BET FN Fashion Document"; Description: Text[150]; StorageTypeEx: Enum "BET FN FN Doc Stg Provider Ex"; StoragePointer: Text[2048]; FileName: Text[150];
+     OriginalFileName: Text[150]; ReadOnly: Boolean; SourceTable: Integer; ColourCode: Code[35]; OutputSequence: Integer; DeleteNotAllowed: Boolean; DefaultPicture: Boolean; AttachmentType: Code[10];
+     ShowInColoursAssigned: Boolean; UseForFactboxScrolling: Boolean; SourceSystemId: Guid)
     var
         Item: Record Item;
         Client: HttpClient;
@@ -266,27 +265,27 @@ codeunit 50516 "BET FN Create Fashion Document"
         FashionDocument.Init();
         FashionDocument."Entry No." := EntryNo;
         FashionDocument.Description := Description;
-        FashionDocument."Storage Type Ex" := "Storage Type Ex";
-        FashionDocument."File Name" := "File Name";
-        FashionDocument."Original File Name" := "Original File Name";
-        FashionDocument."Read Only" := "Read Only";
-        FashionDocument."Source Table" := "Source Table";
-        FashionDocument."Output Sequence" := "Output Sequence";
-        FashionDocument."Delete Not Allowed" := "Delete Not Allowed";
-        FashionDocument.Validate("Attachment Type", "Attachment Type");
-        FashionDocument.Validate("Storage Pointer", "Storage Pointer");
-        Item.SetRange("BET FN Old SystemId", "Source SystemId");
+        FashionDocument."Storage Type Ex" := StorageTypeEx;
+        FashionDocument."File Name" := FileName;
+        FashionDocument."Original File Name" := OriginalFileName;
+        FashionDocument."Read Only" := ReadOnly;
+        FashionDocument."Source Table" := SourceTable;
+        FashionDocument."Output Sequence" := OutputSequence;
+        FashionDocument."Delete Not Allowed" := DeleteNotAllowed;
+        FashionDocument.Validate("Attachment Type", AttachmentType);
+        FashionDocument.Validate("Storage Pointer", StoragePointer);
+        Item.SetRange("BET FN Old SystemId", SourceSystemId);
         Item.FindLast();
         FashionDocument."Source SystemId" := Item.SystemId;
-        FashionDocument.Validate("Colour Code", "Colour Code");
-        FashionDocument.Validate("Use for Factbox Scrolling", "Use for Factbox Scrolling");
-        URLText := "Storage Pointer" + '?sp=r&st=2023-06-27T11:12:43Z&se=2024-06-27T19:12:43Z&spr=https&sv=2022-11-02&sr=c&sig=NnbREEp6LXIRjTlWOgJFVgcKVuim4gsujQqEElpf7JE%3D';
+        FashionDocument.Validate("Colour Code", ColourCode);
+        FashionDocument.Validate("Use for Factbox Scrolling", UseForFactboxScrolling);
+        URLText := StoragePointer + '?sp=r&st=2023-06-27T11:12:43Z&se=2024-06-27T19:12:43Z&spr=https&sv=2022-11-02&sr=c&sig=NnbREEp6LXIRjTlWOgJFVgcKVuim4gsujQqEElpf7JE%3D';
         Client.Get(URLText, Response);
         Response.Content().ReadAs(InStream);
-        FashionDocument.Media.ImportStream(InStream, "File Name");
-        FashionDocument.Validate("Show in Colours Assigned", "Show in Colours Assigned");
+        FashionDocument.Media.ImportStream(InStream, FileName);
+        FashionDocument.Validate("Show in Colours Assigned", ShowInColoursAssigned);
         FashionDocument.Insert(true);
-        FashionDocument.Validate("Default Picture", "Default Picture");
+        FashionDocument.Validate("Default Picture", DefaultPicture);
         FashionDocument.Modify(true);
     end;
 

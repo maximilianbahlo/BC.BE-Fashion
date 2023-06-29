@@ -35,18 +35,16 @@ codeunit 50506 "BET FN Create Colour"
     /// <summary>
     /// Creates Colour Assigned data
     /// </summary>
-    local procedure CreateColourAssigned(var BETFNColoursAssigned: Record "BET FN Colours Assigned"; "Item No.": Code[20]; "Colour Code": Code[35]; "Colour Description": Text[50]; "RGB Value (Red)": Integer; "RGB Value (Green)": Integer; "RGB Value (Blue)": Integer; "RGB Value": Integer)
-    var
-        C: Record "BET FN Colours Assigned";
+    local procedure CreateColourAssigned(var BETFNColoursAssigned: Record "BET FN Colours Assigned"; ItemNo: Code[20]; ColourCode: Code[35]; ColourDescription: Text[50]; RGBValueRed: Integer; RGBValueGreen: Integer; RGBValueBlue: Integer; RGBValue: Integer)
     begin
         BETFNColoursAssigned.Init();
-        BETFNColoursAssigned."Item No." := "Item No.";
-        BETFNColoursAssigned.Validate("Colour Code", "Colour Code");
-        BETFNColoursAssigned."Colour Description" := "Colour Description";
-        BETFNColoursAssigned.Validate("RGB Value (Red)", "RGB Value (Red)");
-        BETFNColoursAssigned.Validate("RGB Value (Green)", "RGB Value (Green)");
-        BETFNColoursAssigned.Validate("RGB Value (Blue)", "RGB Value (Blue)");
-        BETFNColoursAssigned.Validate("RGB Value", "RGB Value");
+        BETFNColoursAssigned."Item No." := ItemNo;
+        BETFNColoursAssigned.Validate("Colour Code", ColourCode);
+        BETFNColoursAssigned."Colour Description" := ColourDescription;
+        BETFNColoursAssigned.Validate("RGB Value (Red)", RGBValueRed);
+        BETFNColoursAssigned.Validate("RGB Value (Green)", RGBValueGreen);
+        BETFNColoursAssigned.Validate("RGB Value (Blue)", RGBValueBlue);
+        BETFNColoursAssigned.Validate("RGB Value", RGBValue);
         BETFNColoursAssigned.Insert(true);
     end;
 
