@@ -17089,7 +17089,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Default Picture - Method OnValidate - NamedType OptionNotAllowedErr</note>
         </trans-unit>
         <trans-unit id="Table 65077076 - Field 3277431561 - Method 2126772001 - NamedType 2890286919" size-unit="char" translate="yes" xml:space="preserve">
-          <source>This external document hast no thumbnail. Please activate the option to fetch a thumbnail in the external document setup.</source>
+          <source>This external document has no thumbnail. Please activate the option to fetch a thumbnail in the external document setup.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Default Picture - Method OnValidate - NamedType MissingThumbnailErr</note>
         </trans-unit>
@@ -106329,7 +106329,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Commission Calcu Lns - Control Variant Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3009597298 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Commission Calcualtion List</source>
+          <source>Commission Calculation List</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Commission Calcu Lt - Property Caption</note>
         </trans-unit>
