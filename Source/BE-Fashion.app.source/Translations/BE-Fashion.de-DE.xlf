@@ -20506,7 +20506,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Default Picture - Method OnValidate - NamedType OptionNotAllowedErr</note>
         </trans-unit>
         <trans-unit id="Table 65077076 - Field 3277431561 - Method 2126772001 - NamedType 2890286919" size-unit="char" translate="yes" xml:space="preserve">
-          <source>This external document hast no thumbnail. Please activate the option to fetch a thumbnail in the external document setup.</source>
+          <source>This external document has no thumbnail. Please activate the option to fetch a thumbnail in the external document setup.</source>
           <target state="translated">Dieses Externe Dokument hat keine Miniaturansicht. Bitte aktivieren Sie die Option zum Abrufen eines Thumbnails in der externen Dokumenteneinrichtung.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Default Picture - Method OnValidate - NamedType MissingThumbnailErr</note>
@@ -127594,7 +127594,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Commission Calcu Lns - Control Variant Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3009597298 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Commission Calcualtion List</source>
+          <source>Commission Calculation List</source>
           <target state="translated">Provisionsabrechnungen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Commission Calcu Lt - Property Caption</note>
@@ -291768,14 +291768,12 @@
         <trans-unit id="Report 581480608 - NamedType 1762778725" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales - Credit Memo %1</source>
           <target state="needs-adaptation">Verkauf - Rechnungskorrektur %1</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">Subsitute %1 can be COPY or blank</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Credit Memo FN - NamedType DocDELbl</note>
         </trans-unit>
         <trans-unit id="Report 581480608 - NamedType 1673287543" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales - Prepmt. Credit Memo %1</source>
           <target state="needs-adaptation">Verkauf - Rechnungskorrektur Vorauszahlung %1</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">Substitute %1 can be COPY or blank</note>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Credit Memo FN - NamedType DocDEPrepmtLbl</note>
         </trans-unit>
