@@ -2082,7 +2082,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                 if MatrixBuffer_PT.IsEmpty() then begin
                                                     //FN ROP 27.06.18...
                                                     if not SkipPrintReferences_L then
-                                                        SkipPrintReferences_L := not CheckMatrixForInsertRefSizes(RecRefCurrentSize_LTR, MatrixBuffer_PT, Item_LT."No.", FilterSizeRunCode_L, TempColourEntryBuffer_GTT."Colour Code", SalesLine_PT."BET FN Ship To Cntry Rgn Code");
+                                                        SkipPrintReferences_L := not CheckMatrixForInsertRefSize(RecRefCurrentSize_LTR, MatrixBuffer_PT, Item_LT."No.", FilterSizeRunCode_L, TempColourEntryBuffer_GTT."Colour Code", SalesLine_PT."BET FN Ship To Cntry Rgn Code");
 
                                                     if not SkipPrintReferences_L then begin
                                                         MatrixBuffer_PT.Init();
@@ -3404,7 +3404,41 @@ codeunit 5079202 "BET FN Matrix Mgt"
             exit('');
     end;
 
+    [Obsolete('Pending removal - replaced by procedure CheckMatrixForInsertRefSize', '22.1')]
     procedure CheckMatrixForInsertRefSizes(RecordRefSize_PRR: RecordRef; var MatrixBuffer_PTT: Record "BET FN Matrix Buffer" temporary; ItemNo_P: Code[20]; SizeRun_P: Code[10]; Colour_P: Code[10]; CountryRegionCode_P: Code[10]): Boolean
+    var
+        MatrixBuffer_LT: Record "BET FN Matrix Buffer";
+        MatrixBufferSize_LT: Record "BET FN Matrix Buffer";
+        CountrySizeTranslation_LT: Record "BET FN Country Size Tranln";
+        ReadyToInsert_L: Boolean;
+    begin
+        CountrySizeTranslation_LT.Reset();
+        CountrySizeTranslation_LT.SetFilter("Size Run", SizeRun_P);
+        CountrySizeTranslation_LT.SetRange("Country Code", CountryRegionCode_P);
+        if CountrySizeTranslation_LT.IsEmpty() then
+            exit(false);
+
+        Clear(ReadyToInsert_L);
+        MatrixBuffer_LT.CopyFilters(MatrixBuffer_PTT);
+        RecordRefSize_PRR.SetTable(MatrixBufferSize_LT);
+
+        MatrixBuffer_PTT.Reset();
+        MatrixBuffer_PTT.SetRange("Source Type", MatrixBufferSize_LT."Source Type");
+        MatrixBuffer_PTT.SetRange("Source Subtype", MatrixBufferSize_LT."Source Subtype");
+        MatrixBuffer_PTT.SetRange("Source No.", MatrixBufferSize_LT."Source No.");
+
+        MatrixBuffer_PTT.SetRange("Line Type", MatrixBuffer_LT."Line Type"::"Reference Size");
+        MatrixBuffer_PTT.SetRange("Item No.", ItemNo_P);
+        MatrixBuffer_PTT.SetRange("Size Run", SizeRun_P);
+        MatrixBuffer_PTT.SetRange(Colour, Colour_P);
+
+        ReadyToInsert_L := MatrixBuffer_PTT.IsEmpty();
+        MatrixBuffer_PTT.CopyFilters(MatrixBuffer_LT);
+
+        exit(ReadyToInsert_L);
+    end;
+
+    procedure CheckMatrixForInsertRefSize(RecordRefSize_PRR: RecordRef; var MatrixBuffer_PTT: Record "BET FN Matrix Buffer" temporary; ItemNo_P: Code[20]; SizeRun_P: Code[10]; Colour_P: Code[35]; CountryRegionCode_P: Code[10]): Boolean
     var
         MatrixBuffer_LT: Record "BET FN Matrix Buffer";
         MatrixBufferSize_LT: Record "BET FN Matrix Buffer";
@@ -4511,7 +4545,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                         CurrentEntryNoSize_L := MatrixBuffer_PT."Entry No.";
 
                         //FN ROP 03.07.18...
-                        if CheckMatrixForInsertRefSizes(RecRefCurrentSize_LTR, MatrixBuffer_PT, Item_LT."No.", SizeRunsTotal_LT.Code, TempColourEntryBuffer_GTT."Colour Code", Vendor_LT."Country/Region Code") then begin
+                        if CheckMatrixForInsertRefSize(RecRefCurrentSize_LTR, MatrixBuffer_PT, Item_LT."No.", SizeRunsTotal_LT.Code, TempColourEntryBuffer_GTT."Colour Code", Vendor_LT."Country/Region Code") then begin
                             NextEntryNo_P += 100;
                             CreatePurchMatrixLine(MatrixBuffer_PT
                                                   , NextEntryNo_P
