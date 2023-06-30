@@ -940,7 +940,7 @@ table 5079200 "BET FN Fashion Setup"
         field(5407802; "Reg. Inv. Restacking Nos."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Group Ident Nos.';
+            Caption = 'Reg. Inv. Restacking Nos.';
             Description = 'beterna DAN 27.10.17';
             TableRelation = "No. Series";
         }
