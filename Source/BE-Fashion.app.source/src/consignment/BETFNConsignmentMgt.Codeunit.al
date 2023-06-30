@@ -1379,8 +1379,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure CreatePurchLine(var PurchaseHeader_PT: Record "Purchase Header"; var NextLineNo_P: Integer; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; ReturnReasonCode_P: Code[10])
     var
-        Vendor_LT: Record Vendor;
         PurchaseLine_LT: Record "Purchase Line";
+        ItemLedgerEntry: Record "Item Ledger Entry";
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
     begin
         PurchaseHeader_PT.Reset();
@@ -1485,7 +1485,10 @@ codeunit 5407705 "BET FN Consignment Mgt"
         else
             PurchaseLine_LT.Validate("Return Qty. to Ship", PurchaseLine_LT."Outstanding Quantity");
 
-        PurchaseLine_LT.Validate("Appl.-to Item Entry", EDIExportEntry_PT."Item Ledger Entry No.");
+        EDIExportEntry_PT.TestField("Item Ledger Entry No.");
+        ItemLedgerEntry.Get(EDIExportEntry_PT."Item Ledger Entry No.");
+        if ItemLedgerEntry."Remaining Quantity" = ItemLedgerEntry.Quantity then
+            PurchaseLine_LT.Validate("Appl.-to Item Entry", ItemLedgerEntry."Entry No.");
 
         PurchaseLine_LT.Insert();
     end;
@@ -1623,6 +1626,49 @@ codeunit 5407705 "BET FN Consignment Mgt"
         if EventSubscription.IsEmpty() then
             Error(ConsignmentApplicationNotInPlaceErr);
     end;
+
+    procedure PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry: Record "Item Ledger Entry")
+    var
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+        ReturnShipmentLine: Record "Return Shipment Line";
+        PurchaseLine: Record "Purchase Line";
+        BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
+    begin
+        if ItemLedgerEntry.Positive and (ItemLedgerEntry."Document Type" = ItemLedgerEntry."Document Type"::"Purchase Receipt") then begin
+            PurchRcptLine.Get(ItemLedgerEntry."Document No.", ItemLedgerEntry."Document Line No.");
+            if (PurchRcptLine."Order No." <> '') and (PurchRcptLine."Order Line No." <> 0) then begin
+                PurchaseLine.Get(PurchaseLine."Document Type"::Order, PurchRcptLine."Order No.", PurchRcptLine."Order Line No.");
+                if PurchaseLine."BET FN Source Type" = Database::"BET FN EDI Export Entry" then begin
+                    BETFNEDIExportEntry.Get(PurchaseLine."BET FN Source Entry No");
+                    BETFNEDIExportEntry."Purch. Diff. Ord pos. Entry No" := ItemLedgerEntry."Entry No.";
+                    BETFNEDIExportEntry.Modify();
+                end;
+            end;
+        end else
+            if not ItemLedgerEntry.Positive and (ItemLedgerEntry."Document Type" = ItemLedgerEntry."Document Type"::"Purchase Receipt") then begin
+                PurchRcptLine.Get(ItemLedgerEntry."Document No.", ItemLedgerEntry."Document Line No.");
+                if (PurchRcptLine."Order No." <> '') and (PurchRcptLine."Order Line No." <> 0) then begin
+                    PurchaseLine.Get(PurchaseLine."Document Type"::Order, PurchRcptLine."Order No.", PurchRcptLine."Order Line No.");
+                    if PurchaseLine."BET FN Source Type" = Database::"BET FN EDI Export Entry" then begin
+                        BETFNEDIExportEntry.Get(PurchaseLine."BET FN Source Entry No");
+                        BETFNEDIExportEntry."Purch. Diff. Ord neg. Entry No" := ItemLedgerEntry."Entry No.";
+                        BETFNEDIExportEntry.Modify();
+                    end;
+                end;
+            end else
+                if not ItemLedgerEntry.Positive and (ItemLedgerEntry."Document Type" = ItemLedgerEntry."Document Type"::"Purchase Return Shipment") then begin
+                    ReturnShipmentLine.Get(ItemLedgerEntry."Document No.", ItemLedgerEntry."Document Line No.");
+                    if (ReturnShipmentLine."Return Order No." <> '') and (ReturnShipmentLine."Return Order Line No." <> 0) then begin
+                        PurchaseLine.Get(PurchaseLine."Document Type"::"Return Order", ReturnShipmentLine."Return Order No.", ReturnShipmentLine."Return Order Line No.");
+                        if PurchaseLine."BET FN Source Type" = Database::"BET FN EDI Export Entry" then begin
+                            BETFNEDIExportEntry.Get(PurchaseLine."BET FN Source Entry No");
+                            BETFNEDIExportEntry."Purch. Diff. Ord neg. Entry No" := ItemLedgerEntry."Entry No.";
+                            BETFNEDIExportEntry.Modify();
+                        end;
+                    end;
+                end;
+    end;
+
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckPurchLineConsignementDiffPostingGroups(PurchaseHeader: Record "Purchase Header"; ShowError: Boolean; var Result: Boolean; var IsHandled: Boolean)

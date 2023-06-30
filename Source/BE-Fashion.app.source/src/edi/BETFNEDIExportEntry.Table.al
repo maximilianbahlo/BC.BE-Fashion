@@ -302,6 +302,18 @@ table 5407709 "BET FN EDI Export Entry"
             DataClassification = CustomerContent;
             Caption = 'Inventur';
         }
+        field(1006; "Purch. Diff. Ord pos. Entry No"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Purch. Diff. Order positive Entry No.';
+            TableRelation = "Item Ledger Entry"."Entry No.";
+        }
+        field(1007; "Purch. Diff. Ord neg. Entry No"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Purch. Diff. Order negative Entry No.';
+            TableRelation = "Item Ledger Entry"."Entry No.";
+        }
     }
 
     keys
