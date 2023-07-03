@@ -22,7 +22,7 @@ page 5594101 "BET FN Pull Back List"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the No..';
                 }
-                field("Document Type";Rec."Document Type")
+                field("Document Type"; Rec."Document Type")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Document Type.';
@@ -108,6 +108,11 @@ page 5594101 "BET FN Pull Back List"
                 }
                 field(AllSizes; Rec."All Sizes")
                 {
+                    Visible = false;
+                    ObsoleteReason = '#26273 Pending removal - field will be removed in future updates. Use Ignore on SKU per Loc instead.';
+                    ObsoleteTag = '22.1';
+                    ObsoleteState = Pending;
+
                     ApplicationArea = All;
                     ToolTip = 'Specifies the All Sizes send back.';
                 }

@@ -18,19 +18,6 @@ page 5407685 "BET FN Scan Check Brick"
             group(Item)
             {
                 Caption = 'Item';
-                field("Vendor Shipment No."; VendorShipmentNo_G)
-                {
-                    Tooltip = 'Specifies the Vendor Shipment No.';
-                    Caption = 'Vendor Shipment No.';
-                    ApplicationArea = All;
-                    Visible = VendorShipmentNoVis_G;
-
-                    trigger OnValidate()
-                    begin
-                        ScanCheckHeader_GT."Vendor Shipment No." := VendorShipmentNo_G;
-                        ScanCheckHeader_GT.Modify();
-                    end;
-                }
                 field(NewItemInput_G; NewItemInput_G)
                 {
                     Tooltip = 'Specifies the add item field.';
@@ -100,6 +87,37 @@ page 5407685 "BET FN Scan Check Brick"
                     end;
                 }
             }
+            group("Need further Input")
+            {
+                Caption = 'Further Input';
+                Visible = NeedFurtherInput;
+                field("Vendor Shipment No."; VendorShipmentNo_G)
+                {
+                    Tooltip = 'Specifies the Vendor Shipment No.';
+                    Caption = 'Vendor Shipment No.';
+                    ApplicationArea = All;
+                    Visible = VendorShipmentNoVis_G;
+
+                    trigger OnValidate()
+                    begin
+                        ScanCheckHeader_GT."Vendor Shipment No." := VendorShipmentNo_G;
+                        ScanCheckHeader_GT.Modify();
+                    end;
+                }
+                field("Vendor Cr. Memo No."; VendorCrMemoNo)
+                {
+                    Tooltip = 'Specifies the Vendor Cr. Memo No.';
+                    Caption = 'Vendor Cr. Memo No.';
+                    ApplicationArea = All;
+                    Visible = VendorCrMemoNoVisible;
+
+                    trigger OnValidate()
+                    begin
+                        ScanCheckHeader_GT."Vendor Cr. Memo No." := VendorCrMemoNo;
+                        ScanCheckHeader_GT.Modify();
+                    end;
+                }
+            }
             group(Allgemein)
             {
                 Editable = false;
@@ -128,6 +146,12 @@ page 5407685 "BET FN Scan Check Brick"
                             Tooltip = 'Specifies the the scan check header source no.';
                             ApplicationArea = All;
                             Caption = 'Source No.';
+                        }
+                        field(ScanCheckProcessType; ScanCheckHeader_GT."Scan Check Process Type")
+                        {
+                            Tooltip = 'Specifies the the scan check process type.';
+                            ApplicationArea = All;
+                            Caption = 'Scan Check Process Type';
                         }
                         field(InfoField1; InfoField_G[1])
                         {
@@ -578,6 +602,7 @@ page 5407685 "BET FN Scan Check Brick"
                 Tooltip = 'Finish Scan & Post Document';
                 Image = ReleaseDoc;
                 InFooterBar = true;
+                Visible = ShowFinishAndPost;
 
                 trigger OnAction()
                 var
@@ -585,7 +610,7 @@ page 5407685 "BET FN Scan Check Brick"
                 begin
                     Clear(ScanCheckMgt_LC);
                     ScanCheckMgt_LC.FinishScanCheck(ScanCheckHeader_GT, true);
-                    ScanCheckMgt_LC.DeleteScanCheck(ScanCheckHeader_GT."Source No.");
+                    ScanCheckMgt_LC.DeleteScanCheck(ScanCheckHeader_GT);
                     CurrPage.Close();
                 end;
             }
@@ -620,6 +645,7 @@ page 5407685 "BET FN Scan Check Brick"
                 begin
                     Clear(ScanCheckMgt_LC);
                     ScanCheckMgt_LC.PostScanCheck(ScanCheckHeader_GT, true);
+                    ScanCheckMgt_LC.DeleteScanCheck(ScanCheckHeader_GT);
                     CurrPage.Close();
                 end;
             }
@@ -717,6 +743,7 @@ page 5407685 "BET FN Scan Check Brick"
         ShowAllFct_G: Boolean;
         Scan_G: Code[35];
         VendorShipmentNo_G: Code[35];
+        VendorCrMemoNo: Code[35];
         Cancel_G: Boolean;
         Qty_G: Decimal;
         xNo_G: Code[20];
@@ -730,6 +757,7 @@ page 5407685 "BET FN Scan Check Brick"
         InfoField3Vis_G: Boolean;
         InfoField4Vis_G: Boolean;
         ShowApprove_G: Boolean;
+        ShowFinishAndPost: Boolean;
         ShowPost_G: Boolean;
         OnlyRecQty_G: Boolean;
         SelectVariantAllowed_G: Boolean;
@@ -738,7 +766,9 @@ page 5407685 "BET FN Scan Check Brick"
         NewItemInput_G: Text;
         NewItemVisible_G: Boolean;
         ShowExp_G: Boolean;
+        NeedFurtherInput: Boolean;
         VendorShipmentNoVis_G: Boolean;
+        VendorCrMemoNoVisible: Boolean;
         BarcodeScanCapLbl: Label 'Scan Barcode';
 
     local procedure FilterLines(LineType_P: Option Tree,Item,Colour,Variant,SKU; Update_P: Boolean)
@@ -792,7 +822,6 @@ page 5407685 "BET FN Scan Check Brick"
 
     procedure UpdateSubFilter(SourceType_P: Integer)
     var
-        ScanCheckHeader_LT: Record "BET FN Scan Check Header";
         ScanCheckSourceTable_LT: Record "BET FN Scan Check Source Table";
     begin
         if ScanCheckSourceTable_LT.Get(SourceType_P) then
@@ -811,7 +840,7 @@ page 5407685 "BET FN Scan Check Brick"
 
     local procedure GetStyle()
     begin
-        //Mengenfelder
+        // Qty fields
         case true of
             Rec."Qty. Difference" > 0:
                 StyleQtyField_G := 'StrongAccent';
@@ -821,10 +850,10 @@ page 5407685 "BET FN Scan Check Brick"
                 StyleQtyField_G := 'Attention'
         end;
 
-        //Restliche Felder
+        // all other fields
         if LineView_G <> LineView_G::Tree then
             StyleNormalField_G := 'Standard'
-        else begin
+        else
             case Rec."Line Type" of
                 Rec."Line Type"::Item:
                     StyleNormalField_G := 'StrongAccent';
@@ -835,7 +864,6 @@ page 5407685 "BET FN Scan Check Brick"
                 Rec."Line Type"::SKU:
                     StyleNormalField_G := 'Standard';
             end;
-        end;
 
         if (Rec."Line Type" = Rec."Line Type"::SKU) and (Rec."Variant Code" = '') then
             StyleItemDescField_G := 'Attention'
@@ -858,13 +886,16 @@ page 5407685 "BET FN Scan Check Brick"
     var
         ScanCheckSourceTable_LT: Record "BET FN Scan Check Source Table";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        PurchaseHeader: Record "Purchase Header";
         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
         RecordRef_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
         KeyRef_LKR: KeyRef;
         RecFound_L: Boolean;
     begin
+        // Set Default appearance
         ShowCompleteConfirmation_G := true;
+        ShowFinishAndPost := true;
         AddNewLineVis_G := true;
         OnlyRecQty_G := ScanCheckHeader_PT."Only Qty. Recorded avail.";
         ShowExp_G := not OnlyRecQty_G;
@@ -875,12 +906,20 @@ page 5407685 "BET FN Scan Check Brick"
         InfoField3Vis_G := false;
         InfoField4Vis_G := false;
         VendorShipmentNoVis_G := false;
+        VendorCrMemoNoVisible := false;
+        NeedFurtherInput := false;
+
+        // Get appearance informations from scan checl source table and set the values
         if ScanCheckSourceTable_LT.Get(ScanCheckHeader_PT."Source Type") then begin
+
+            // What is allowed?
             ShowCompleteConfirmation_G := ScanCheckSourceTable_LT."Allow complete confirmation";
             SelectVariantAllowed_G := ScanCheckSourceTable_LT."Allow to change Variant";
             QtyRecEditable_G := ScanCheckSourceTable_LT."Allow manual quantity input";
             AddNewLineVis_G := ScanCheckSourceTable_LT."Allow unknown SKU" in [ScanCheckSourceTable_LT."Allow unknown SKU"::OptionalNo, ScanCheckSourceTable_LT."Allow unknown SKU"::OptionalYes];
             NewItemVisible_G := ScanCheckSourceTable_LT."Allow to change Variant";
+
+            // Set info fields
             if (ScanCheckSourceTable_LT."Info Field No. 1" <> 0) then begin
                 RecordRef_LRR.Open(ScanCheckHeader_PT."Source Type");
                 RecordRef_LRR.FindFirst();
@@ -924,21 +963,37 @@ page 5407685 "BET FN Scan Check Brick"
                     end;
                 end;
             end;
-            if ScanCheckHeader_PT."Source Type" = Database::"Warehouse Receipt Header" then begin
-                if WarehouseReceiptHeader.get(ScanCheckHeader_PT."Source No.") and
-                (WarehouseReceiptHeader."BET FN Source Type" = Database::"Purchase Line") then begin
-                    VendorShipmentNoVis_G := true;
-                    VendorShipmentNo_G := WarehouseReceiptHeader."Vendor Shipment No.";
-                end;
+            // Set fields for specific processes
+            case ScanCheckHeader_PT."Source Type" of
+                Database::"Warehouse Receipt Header":
+                    // Use Vendor Shipment No
+                    if WarehouseReceiptHeader.Get(ScanCheckHeader_PT."Source No.") and
+                    (WarehouseReceiptHeader."BET FN Source Type" = Database::"Purchase Line") then begin
+                        NeedFurtherInput := true;
+                        VendorShipmentNoVis_G := true;
+                        VendorShipmentNo_G := WarehouseReceiptHeader."Vendor Shipment No.";
+                    end;
+
+                Database::"Purchase Header":
+                    //Use Vendor Cr. Memo No.
+                    if (PurchaseHeader.Get(PurchaseHeader."Document Type"::"Return Order", ScanCheckHeader_PT."Source No.")) then
+                        if (ScanCheckHeader_PT."Scan Check Process Type" = ScanCheckHeader_PT."Scan Check Process Type"::Invoice)
+                        or (ScanCheckHeader_PT."Scan Check Process Type" = ScanCheckHeader_PT."Scan Check Process Type"::"Shipment & Invoice") then begin
+                            NeedFurtherInput := true;
+                            VendorCrMemoNoVisible := true;
+                            VendorCrMemoNo := PurchaseHeader."Vendor Cr. Memo No.";
+                        end
             end;
         end;
-
         SourceTable_G := ScanCheckMgt_LC.GetTableCaption(ScanCheckHeader_PT."Source Type");
     end;
 
     local procedure SetStatus()
     begin
         ShowPost_G := ScanCheckHeader_GT."Approval needed" and ScanCheckHeader_GT."Document is approved";
+        // Avoid error "Scan Already Finished" after posting error:
+        ShowPost_G := ScanCheckHeader_GT."Scan Finished" and not ScanCheckHeader_GT."Document Posted";
+        ShowFinishAndPost := not ScanCheckHeader_GT."Scan Finished";
         ShowApprove_G := ScanCheckHeader_GT."Approval needed";
     end;
 }

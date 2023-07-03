@@ -4,6 +4,9 @@ page 5407572 "BET FN Mob Return Order Card"
     ApplicationArea = All;
     UsageCategory = None;
     SourceTable = "Purchase Header";
+    ObsoleteState = Pending;
+    ObsoleteTag = '22.1';
+    ObsoleteReason = '#26273 Pending removal - page will be replaced by Scan Check Page.';
 
     layout
     {

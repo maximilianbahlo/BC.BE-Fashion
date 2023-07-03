@@ -199,6 +199,10 @@ table 5594100 "BET FN Pull Back Header"
             Caption = 'All Sizes send back';
             DataClassification = CustomerContent;
 
+            ObsoleteReason = '#26273 Pending removal - field will be removed in future updates. Use Ignore on SKU per Loc instead.';
+            ObsoleteTag = '22.1';
+            ObsoleteState = Pending;
+
             trigger OnValidate()
             begin
                 TestStatus();
@@ -365,8 +369,6 @@ table 5594100 "BET FN Pull Back Header"
         "Created Date" := WorkDate();
         "Created Time" := Time;
         "Created by user" := UserId();
-
-        "All Sizes" := true;
 
         if not UserSetup_LT.Get(UserId) then
             Clear(UserSetup_LT);

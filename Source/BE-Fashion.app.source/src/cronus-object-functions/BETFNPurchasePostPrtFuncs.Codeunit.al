@@ -219,12 +219,12 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
     /// </summary>
     /// <param name="PurchHeader"></param>
     /// <param name="IsHandled"></param>
-    procedure RunPurchPostWithSuppressCommit(var PurchHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    procedure RunPurchPostWithSuppressCommit(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     var
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
     begin
         IsHandled := true;
-        BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchHeader);
+        BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader);
     end;
 }
 

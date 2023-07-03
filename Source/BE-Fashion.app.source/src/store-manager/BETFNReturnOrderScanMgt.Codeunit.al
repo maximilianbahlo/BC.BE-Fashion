@@ -1,5 +1,9 @@
 codeunit 5079339 "BET FN Return Order Scan Mgt"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#26273 Pending removal - page will be replaced by Scan Check Mgt.';
+    ObsoleteTag = '22.1';
+
     trigger OnRun()
     var
         BETFNBarcodeScanMgt: Codeunit "BET FN Barcode Scan Mgt";

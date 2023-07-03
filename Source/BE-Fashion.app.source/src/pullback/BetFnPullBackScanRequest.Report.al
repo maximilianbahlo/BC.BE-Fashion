@@ -228,9 +228,6 @@ report 5594102 "BET FN Pull Back Scan Request"
 
                         trigger OnPreDataItem()
                         begin
-                            if not PrintSizes_G then
-                                CurrReport.break();
-
                             Reset();
                             ChangeCompany(CompanyToUse_G);
                             SetCurrentKey("Document No.", "Item No.", Colour, "Size Run", "Size Sequence");
@@ -239,6 +236,7 @@ report 5594102 "BET FN Pull Back Scan Request"
                             SetRange("Item No.", TempPullBackSKUperLocation_GTT."Item No.");
                             SetRange("Size Run", TempPullBackSKUperLocation_GTT."Size Run");
                             SetRange(Colour, TempPullBackSKUperLocation_GTT.Colour);
+                            SetRange("Ignore Size", false);
 
                             FirstSize_G := true;
                         end;
@@ -331,11 +329,6 @@ report 5594102 "BET FN Pull Back Scan Request"
                 if BETFNFashionSetup."Create Barcodes with BE-Code" then
                     DocNoBarcodeBase64 := BETFNBarcodeMgt.CreateBase64ForRDLC(BETCODFunctions.CreateCode128("Document No."));
 
-                if PullBackHeader_GT."All Sizes" then
-                    TextAllSizes_G := ReturnAllSizesOfItemColour_Txt
-                else
-                    TextAllSizes_G := OnlyPrintedSizes_Txt;
-                PrintSizes_G := not PullBackHeader_GT."All Sizes";
                 SKUCalcAtDate_G := StrSubstNo(DateOfCalc_Txt, Format(PullBackHeader_GT."Update SKU per Location Date"));
 
                 // Puffer füllen
@@ -353,6 +346,7 @@ report 5594102 "BET FN Pull Back Scan Request"
                         TempPullBackSKUperLocation_GTT.SetRange("Item No.", PullBackSKUPerLocation_LT."Item No.");
                         TempPullBackSKUperLocation_GTT.SetRange(Colour, PullBackSKUPerLocation_LT.Colour);
                         TempPullBackSKUperLocation_GTT.SetRange("Size Run", PullBackSKUPerLocation_LT."Size Run");
+                        TempPullBackSKUperLocation_GTT.SetRange("Ignore Size", false);
                         if not TempPullBackSKUperLocation_GTT.FindFirst() then begin
                             NextLineNo_G += 10000;
                             TempPullBackSKUperLocation_GTT.Init();
@@ -366,6 +360,7 @@ report 5594102 "BET FN Pull Back Scan Request"
                             TempPullBackSKUperLocation_GTT."Size Run" := PullBackSKUPerLocation_LT."Size Run";
                             TempPullBackSKUperLocation_GTT."Vendor No." := PullBackSKUPerLocation_LT."Vendor No.";
                             TempPullBackSKUperLocation_GTT."Vendor Item No." := PullBackSKUPerLocation_LT."Vendor Item No.";
+                            TempPullBackSKUperLocation_GTT."Ignore Size" := PullBackSKUPerLocation_LT."Ignore Size";
                             TempPullBackSKUperLocation_GTT.Insert();
                         end;
                         TempPullBackSKUperLocation_GTT."Inventory Quantity" += PullBackSKUPerLocation_LT."Inventory Quantity";
@@ -442,8 +437,6 @@ report 5594102 "BET FN Pull Back Scan Request"
         BETCODFunctions: Codeunit "BET COD Functions";
         BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
         Copy_Lbl: Label 'COPY';
-        ReturnAllSizesOfItemColour_Txt: Label 'Return ALL sizes of the item colour!';
-        OnlyPrintedSizes_Txt: Label 'Only printed sizes!';
         DateOfCalc_Txt: Label '(Date of calculation %1)', Comment = '%1 = PullBackHeader_GT."Update SKU per Location Date"';
         SumQuantity_G: Decimal;
         CompanyToUse_G: Text;
@@ -481,7 +474,6 @@ report 5594102 "BET FN Pull Back Scan Request"
         NextLineNo_G: Integer;
         NoOfCopies_G: Integer;
         NoOfLoops_G: Integer;
-        PrintSizes_G: Boolean;
         FirstSize_G: Boolean;
         ToVendor_Lbl: Label 'To Vendor:';
         ToLocCaption_Txt: Text;

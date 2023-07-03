@@ -2251,9 +2251,6 @@ codeunit 5594111 "BET FN Restacking Mgt."
         if BETFNRestackingHeader."No Item and Quantity Check" then
             exit;
 
-        TransferHeader."BET FN Scan into Qty. to Ship" := true;
-        TransferHeader.Modify();
-
         BETFNRestackingInbound.Reset();
         BETFNRestackingInbound.SetRange("Document No.", BETFNRestackingScanRequest."Document No.");
         BETFNRestackingInbound.SetRange("From-Location Code", BETFNRestackingScanRequest."From Location Code");
@@ -2282,6 +2279,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         until BETFNRestackingInbound.Next() = 0;
     end;
 
+    [Obsolete('#26273 Pending removal - replaced by Scan Process in Scan Check Mgt', '22.1')]
     procedure ScanIntoTransferQtytoShip(var TransferHeader: Record "Transfer Header"; ItemNo: Code[20]; VariantCode: Code[10]; IsCancel: Boolean): Boolean
     var
         TransferLine: Record "Transfer Line";
@@ -2320,6 +2318,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         exit(true);
     end;
 
+    [Obsolete('#26273 Pending removal - replaced by the Scan Process in Scan Check Mgt', '22.1')]
     procedure AdjustTransferOrderQuantities(var TransferHeader: Record "Transfer Header")
     var
         TransferLine: Record "Transfer Line";
@@ -2351,18 +2350,18 @@ codeunit 5594111 "BET FN Restacking Mgt."
     procedure StartTransferScan(BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request")
     var
         TransferHeader: Record "Transfer Header";
-        PullBackMgt: Codeunit "BET FN Pull Back Mgt.";
-        ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
+        BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
+        BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
         SourceDocumentType: Option " ","Pull Back Document","Restacking Document";
         NoTransferDocumentErr: Label 'No Transfer Document was created.';
     begin
         BETFNRestackingScanRequest.TestField("Document No.");
         BETFNRestackingScanRequest.TestField("Sub Document No.");
 
-        PullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType::"Restacking Document", BETFNRestackingScanRequest."Sub Document No.", BETFNRestackingScanRequest."From Location Code", BETFNRestackingScanRequest."To Location Code", TransferHeader, false);
+        BETFNPullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType::"Restacking Document", BETFNRestackingScanRequest."Sub Document No.", BETFNRestackingScanRequest."From Location Code", BETFNRestackingScanRequest."To Location Code", TransferHeader, false);
 
         if TransferHeader."No." <> '' then
-            ScanCheckMgt.CreateScanDocument(TransferHeader, true)
+            BETFNScanCheckMgt.CreateScanDocument(TransferHeader, true)
         else
             Error(NoTransferDocumentErr);
     end;

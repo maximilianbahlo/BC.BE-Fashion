@@ -208,14 +208,20 @@ table 5407678 "BET FN Scan Check Header"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(113; "Vendor Shipment No."; Code[35])
+        field(114; "Scan Check Process Type"; Enum "BET FN Scan Check Process Type")
+        {
+            Caption = 'Scan Check Process Type';
+            DataClassification = CustomerContent;
+        }
+        // fields only for some scan processes
+        field(113; "Vendor Shipment No."; Code[35]) // Warehouse Receipt
         {
             Caption = 'Vendor Shipment No.';
             DataClassification = CustomerContent;
         }
-        field(114; "Transfer Order Post Type"; Enum "Transfer Order Post")
+        field(115; "Vendor Cr. Memo No."; Code[35]) // Purchase Return Order
         {
-            Caption = 'Transfer Order Post';
+            Caption = 'Vendor Cr. Memo No.';
             DataClassification = CustomerContent;
         }
     }

@@ -279,7 +279,7 @@ table 5407679 "BET FN Scan Check Line"
             begin
                 SetMedia();
 
-                if (xRec.Colour <> '') and (xRec.Colour <> Colour) then begin
+                if (xRec.Colour <> '') and (xRec.Colour <> Colour) then
                     //Finde neue Variante
                     if "Variant Code" <> '' then begin
                         ItemVariant_LT.Reset();
@@ -296,7 +296,6 @@ table 5407679 "BET FN Scan Check Line"
                             "EAN-Code" := '';
                         end;
                     end;
-                end;
                 SetVariantText();
             end;
         }
@@ -363,9 +362,8 @@ table 5407679 "BET FN Scan Check Line"
         if not Item_LT.Get("Item No.") then
             exit;
 
-        if Picture.Count > 0 then begin
+        if Picture.Count > 0 then
             Clear(Picture);
-        end;
 
         if ItemVariant_LT.Get("Item No.", "Variant Code") then
             Colour_L := ItemVariant_LT."BET FN Colour"
@@ -375,12 +373,11 @@ table 5407679 "BET FN Scan Check Line"
         if ColoursAssigned_LT.Get("Item No.", Colour_L) and (ColoursAssigned_LT."Picture (Media)".Count > 0) then begin
             for i_L := 1 to ColoursAssigned_LT."Picture (Media)".Count do
                 Picture.Insert(ColoursAssigned_LT."Picture (Media)".Item(i_L));
-        end else begin
+        end else
             if Item_LT.Picture.Count > 0 then begin
                 for i_L := 1 to Item_LT.Picture.Count do
                     Picture.Insert(Item_LT.Picture.Item(i_L));
             end;
-        end;
     end;
 
     local procedure SetVariantText()

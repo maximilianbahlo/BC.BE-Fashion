@@ -12,7 +12,6 @@ codeunit 5407874 "BET FN C5708ReleaseTransDocEH"
     begin
         // [general whs] Fill zone fields on transfer header on release.
         WHSGoodDataMgt_LC.TransferHeaderFindZonesForHeader(TransferHeader);
-        BETFNRestackingMgt.AdjustTransferOrderQuantities(TransferHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Transfer Document", "OnBeforeReopenTransferDoc", '', true, true)]

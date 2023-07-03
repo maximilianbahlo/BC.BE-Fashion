@@ -15,8 +15,9 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
 
     procedure TransferOrderPostYesNo_FN(var TransHeader_PT: Record "Transfer Header"; var IsHandled_P: Boolean)
     var
-        TransLine_LT: Record "Transfer Line";
+        TransferLine_LT: Record "Transfer Line";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
         TransferPostShipment_LC: Codeunit "TransferOrder-Post Shipment";
         TransferPostReceipt_LC: Codeunit "TransferOrder-Post Receipt";
         TransfOrderWithoutTransfer_LC: Codeunit "BET FN TransfOrd Without Trans";
@@ -32,22 +33,25 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
 
         IsHandled_P := true;    // must be done here, otherwise the exit after the cancel would cause a second question in the base app
 
+        // [scancheck] Check if scan header exists   
+        BETFNScanCheckMgt.ExistsScanDocumentPostAbout(TransHeader_PT."No.", true);
+
         if TransHeader_PT."In-Transit Code" = '' then
             DefaultNumber_L := 3
         else begin
             CheckInventoryType_FN(TransHeader_PT);
-            TransLine_LT.SetRange("Document No.", TransHeader_PT."No.");
-            if TransLine_LT.Find('-') then
+            TransferLine_LT.SetRange("Document No.", TransHeader_PT."No.");
+            if TransferLine_LT.Find('-') then
                 repeat
-                    if (TransLine_LT."Quantity Shipped" < TransLine_LT.Quantity) and
+                    if (TransferLine_LT."Quantity Shipped" < TransferLine_LT.Quantity) and
                        (DefaultNumber_L = 0)
                     then
                         DefaultNumber_L := 1;
-                    if (TransLine_LT."Quantity Received" < TransLine_LT.Quantity) and
+                    if (TransferLine_LT."Quantity Received" < TransferLine_LT.Quantity) and
                        (DefaultNumber_L = 0)
                     then
                         DefaultNumber_L := 2;
-                until (TransLine_LT.Next() = 0) or (DefaultNumber_L > 0);
+                until (TransferLine_LT.Next() = 0) or (DefaultNumber_L > 0);
         end;
         if TransHeader_PT."Direct Transfer" then begin
             // beterna DAN 10.04.18..

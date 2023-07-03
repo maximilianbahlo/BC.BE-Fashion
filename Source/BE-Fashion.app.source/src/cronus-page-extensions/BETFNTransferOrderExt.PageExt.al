@@ -258,6 +258,10 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             }
             action("BET FN Scan Documents")
             {
+                ObsoleteState = Pending;
+                ObsoleteTag = '22.1';
+                ObsoleteReason = '#26273 Pending removal - action will be removed.';
+                Visible = false;
                 ApplicationArea = All;
                 Caption = 'Scan Documents';
                 ToolTip = 'Show all scan documents for the current transfer order.';

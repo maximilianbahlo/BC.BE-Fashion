@@ -93,6 +93,37 @@ page 5407682 "BET FN Scan Check"
                     ApplicationArea = All;
                 }
             }
+            group("Need further Input")
+            {
+                Caption = 'Further Input';
+                Visible = NeedFurtherInput;
+                field("Vendor Shipment No."; VendorShipmentNo_G)
+                {
+                    Tooltip = 'Specifies the Vendor Shipment No.';
+                    Caption = 'Vendor Shipment No.';
+                    ApplicationArea = All;
+                    Visible = VendorShipmentNoVis_G;
+
+                    trigger OnValidate()
+                    begin
+                        Rec."Vendor Shipment No." := VendorShipmentNo_G;
+                        Rec.Modify();
+                    end;
+                }
+                field("Vendor Cr. Memo No."; VendorCrMemoNo)
+                {
+                    Tooltip = 'Specifies the Vendor Cr. Memo No.';
+                    Caption = 'Vendor Cr. Memo No.';
+                    ApplicationArea = All;
+                    Visible = VendorCrMemoNoVisible;
+
+                    trigger OnValidate()
+                    begin
+                        Rec."Vendor Cr. Memo No." := VendorCrMemoNo;
+                        Rec.Modify();
+                    end;
+                }
+            }
             group(Allgemein)
             {
                 Editable = false;
@@ -116,6 +147,12 @@ page 5407682 "BET FN Scan Check"
                         Tooltip = 'Specifies the value of the Source No. field.';
                         ApplicationArea = All;
                         Importance = Promoted;
+                    }
+                    field(ScanCheckProcessType; Rec."Scan Check Process Type")
+                    {
+                        Tooltip = 'Specifies the the scan check process type.';
+                        ApplicationArea = All;
+                        Caption = 'Scan Check Process Type';
                     }
                     field("InfoField_G[1]"; InfoField_G[1])
                     {
@@ -304,6 +341,7 @@ page 5407682 "BET FN Scan Check"
                 Caption = 'Finish Scan & Post Document';
                 Tooltip = 'Finish Scan & Post Document';
                 Image = ReleaseDoc;
+                Visible = ShowFinishAndPost;
 
                 trigger OnAction()
                 var
@@ -311,7 +349,7 @@ page 5407682 "BET FN Scan Check"
                 begin
                     Clear(ScanCheckMgt_LC);
                     ScanCheckMgt_LC.FinishScanCheck(Rec, true);
-                    ScanCheckMgt_LC.DeleteScanCheck(Rec."Source No.");
+                    ScanCheckMgt_LC.DeleteScanCheck(Rec);
                     CurrPage.Close();
                 end;
             }
@@ -345,6 +383,8 @@ page 5407682 "BET FN Scan Check"
                 begin
                     Clear(ScanCheckMgt_LC);
                     ScanCheckMgt_LC.PostScanCheck(Rec, true);
+                    ScanCheckMgt_LC.DeleteScanCheck(Rec);
+                    CurrPage.Close();
                 end;
             }
         }
@@ -393,6 +433,8 @@ page 5407682 "BET FN Scan Check"
     end;
 
     var
+        VendorShipmentNo_G: Code[35];
+        VendorCrMemoNo: Code[35];
         Barcode_G: Code[20];
         Cancel_G: Boolean;
         Qty_G: Decimal;
@@ -406,12 +448,18 @@ page 5407682 "BET FN Scan Check"
         InfoField2Vis_G: Boolean;
         InfoField3Vis_G: Boolean;
         InfoField4Vis_G: Boolean;
+        ShowFinishAndPost: Boolean;
         ShowApprove_G: Boolean;
         ShowPost_G: Boolean;
+        NeedFurtherInput: Boolean;
+        VendorShipmentNoVis_G: Boolean;
+        VendorCrMemoNoVisible: Boolean;
 
     procedure SetGlobals(ScanCheckHeader_PT: Record "BET FN Scan Check Header")
     var
         ScanCheckSourceTable_LT: Record "BET FN Scan Check Source Table";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        PurchaseHeader: Record "Purchase Header";
         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
         RecordRef_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
@@ -419,6 +467,7 @@ page 5407682 "BET FN Scan Check"
         RecFound_L: Boolean;
     begin
         ShowCompleteConfirmation_G := true;
+        ShowFinishAndPost := true;
         AddNewLineVis_G := true;
         Clear(InfoCaption_G);
         Clear(InfoField_G);
@@ -426,6 +475,10 @@ page 5407682 "BET FN Scan Check"
         InfoField2Vis_G := false;
         InfoField3Vis_G := false;
         InfoField4Vis_G := false;
+        NeedFurtherInput := false;
+        VendorCrMemoNoVisible := false;
+        VendorShipmentNoVis_G := false;
+
         if ScanCheckSourceTable_LT.Get(ScanCheckHeader_PT."Source Type") then begin
             ShowCompleteConfirmation_G := ScanCheckSourceTable_LT."Allow complete confirmation";
             AddNewLineVis_G := ScanCheckSourceTable_LT."Allow unknown SKU" in [ScanCheckSourceTable_LT."Allow unknown SKU"::OptionalNo, ScanCheckSourceTable_LT."Allow unknown SKU"::OptionalYes];
@@ -472,9 +525,35 @@ page 5407682 "BET FN Scan Check"
                     end;
                 end;
             end;
+            // Set fields for specific processes
+            case ScanCheckHeader_PT."Source Type" of
+                Database::"Warehouse Receipt Header":
+                    // Use Vendor Shipment No
+                    if WarehouseReceiptHeader.Get(ScanCheckHeader_PT."Source No.") and
+                    (WarehouseReceiptHeader."BET FN Source Type" = Database::"Purchase Line") then begin
+                        NeedFurtherInput := true;
+                        VendorShipmentNoVis_G := true;
+                        VendorShipmentNo_G := WarehouseReceiptHeader."Vendor Shipment No.";
+                    end;
+                Database::"Purchase Header":
+                    if (PurchaseHeader.Get(ScanCheckHeader_PT."Source No.")) and ((ScanCheckHeader_PT."Scan Check Process Type" = ScanCheckHeader_PT."Scan Check Process Type"::Invoice)
+                    or (ScanCheckHeader_PT."Scan Check Process Type" = ScanCheckHeader_PT."Scan Check Process Type"::"Shipment & Invoice")) then begin
+                        NeedFurtherInput := true;
+                        VendorCrMemoNoVisible := true;
+                        VendorCrMemoNo := PurchaseHeader."Vendor Cr. Memo No.";
+                    end
+            end;
         end;
-
         SourceTable_G := ScanCheckMgt_LC.GetTableCaption(ScanCheckHeader_PT."Source Type");
+    end;
+
+    local procedure SetStatus()
+    begin
+        ShowPost_G := Rec."Approval needed" and Rec."Document is approved";
+        // Avoid error "Scan Already Finished" after posting error:
+        ShowPost_G := Rec."Scan Finished" and not Rec."Document Posted";
+        ShowFinishAndPost := not Rec."Scan Finished";
+        ShowApprove_G := Rec."Approval needed";
     end;
 }
 

@@ -1,0 +1,29 @@
+enum 5079269 "BET FN Scan Check Process Type"
+{
+    Extensible = true;
+
+    value(0; " ")
+    {
+        Caption = ' ';
+    }
+    value(1; "Shipment")
+    {
+        Caption = 'Shipment';
+    }
+    value(2; "Receive")
+    {
+        Caption = 'Receive';
+    }
+    value(3; "Without Transit")
+    {
+        Caption = 'Without Transit';
+    }
+    value(4; "Invoice")
+    {
+        Caption = 'Invoice';
+    }
+    value(5; "Shipment & Invoice")
+    {
+        Caption = 'Shippment & Invoice';
+    }
+}

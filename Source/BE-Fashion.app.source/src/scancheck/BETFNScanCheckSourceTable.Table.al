@@ -41,12 +41,19 @@ table 5407680 "BET FN Scan Check Source Table"
                             Validate("Info Field No. 3", 32);
                             Validate("Info Field No. 4", 0);
                         end;
-                    else begin
-                            Validate("Info Field No. 1", 0);
-                            Validate("Info Field No. 2", 0);
-                            Validate("Info Field No. 3", 0);
+                    Database::"Purchase Header":
+                        begin
+                            Validate("Info Field No. 1", 1);
+                            Validate("Info Field No. 2", 2);
+                            Validate("Info Field No. 3", 4);
                             Validate("Info Field No. 4", 0);
                         end;
+                    else begin
+                        Validate("Info Field No. 1", 0);
+                        Validate("Info Field No. 2", 0);
+                        Validate("Info Field No. 3", 0);
+                        Validate("Info Field No. 4", 0);
+                    end;
                 end;
             end;
         }

@@ -167,7 +167,7 @@ page 5594111 "BET FN Restacking"
             part("Scan Request"; "BET FN Restacking Scan Request")
             {
                 Caption = 'Scan Request';
-                Editable = ScanRequestEditable_G;
+                Editable = false;
                 SubPageLink = "Document No." = field("No.");
                 SubPageView = sorting("Document No.");
                 ApplicationArea = All;
@@ -554,7 +554,6 @@ page 5594111 "BET FN Restacking"
         LocationsEditable_G: Boolean;
         OutboundEditable_G: Boolean;
         InboundEditable_G: Boolean;
-        ScanRequestEditable_G: Boolean;
 
     local procedure SetupPageEditable()
     begin
@@ -562,7 +561,6 @@ page 5594111 "BET FN Restacking"
         Clear(LocationsEditable_G);
         Clear(OutboundEditable_G);
         Clear(InboundEditable_G);
-        Clear(ScanRequestEditable_G);
 
         case Rec.Status of
             Rec.Status::Open,
@@ -575,8 +573,6 @@ page 5594111 "BET FN Restacking"
                 OutboundEditable_G := true;
             Rec.Status::"Inbound Qty. calc.":
                 InboundEditable_G := true;
-            Rec.Status::Released:
-                ScanRequestEditable_G := true;
         // Rec.Status::Finished:
         //     begin
         //         // nicht editierbar

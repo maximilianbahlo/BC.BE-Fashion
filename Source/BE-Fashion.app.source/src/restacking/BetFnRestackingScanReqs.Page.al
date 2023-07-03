@@ -10,6 +10,8 @@ page 5594122 "BET FN Restacking Scan Reqs."
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Restacking Scan Request";
+    ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {
@@ -197,9 +199,14 @@ page 5594122 "BET FN Restacking Scan Reqs."
             }
             action("BET FN Scan Documents")
             {
+                ObsoleteState = Pending;
+                ObsoleteTag = '22.1';
+                ObsoleteReason = '#26273 Pending removal - action will be removed in future updates.';
+
                 ApplicationArea = All;
                 Caption = 'Scan Documents';
                 ToolTip = 'Show all scan documents for the current transfer order.';
+                Visible = false;
                 Image = ShowList;
                 Enabled = (Rec."Scan started") and (not Rec."Scan finished");
 

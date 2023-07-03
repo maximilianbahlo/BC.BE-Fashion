@@ -434,73 +434,41 @@ codeunit 5594100 "BET FN Pull Back Mgt."
                     Company_LT.Get(CompanyName);
                 Company_LT.SetRecFilter();
 
-                // Eine Zeile für alle Größen.....
-                if PullBackHeader_PT."All Sizes" then begin
-                    InvQty_L := GetInventoryQtyForMoreCompanies(Company_LT,
+                // One line for each size
+                ItemVariant_LT.Reset();
+                ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Colour");
+                ItemVariant_LT.SetRange("Item No.", PullBackItemColour_LT."Item No.");
+                ItemVariant_LT.SetRange("BET FN Colour", PullBackItemColour_LT."Colour Code");
+                if ItemVariant_LT.Find('-') then
+                    repeat
+                        InvQty_L := GetInventoryQtyForMoreCompanies(Company_LT,
                                                                     PullBackFromLocation_LT."From Location Code",
-                                                                    PullBackItemColour_LT."Item No.",
+                                                                    ItemVariant_LT."Item No.",
                                                                     '',    //Artikelvariante
-                                                                    '',    //ItemVariant_LT."Size Run",
-                                                                    '',    //ItemVariant_LT.Size,
-                                                                    PullBackItemColour_LT."Colour Code",
+                                                                    ItemVariant_LT."BET FN Size Run",
+                                                                    ItemVariant_LT."BET FN Size",
+                                                                    ItemVariant_LT."BET FN Colour",
                                                                     WorkDate());
-                    if OnlyLinesWithInventory_P then
-                        Further_L := InvQty_L > 0
-                    else
-                        Further_L := true;
 
-                    // Zeile anlegen.......
-                    if Further_L then begin
-                        NextLineNo_L := NextLineNo_L + 10000;
+                        if OnlyLinesWithInventory_P then
+                            Further_L := InvQty_L > 0
+                        else
+                            Further_L := true;
 
-                        PullBackSKUperLocation_LT.Init();
-                        PullBackSKUperLocation_LT."Document No." := PullBackHeader_PT."No.";
-                        PullBackSKUperLocation_LT."Line No." := NextLineNo_L;
-                        PullBackSKUperLocation_LT.Validate("From Location Code", PullBackFromLocation_LT."From Location Code");
-                        PullBackSKUperLocation_LT.Validate("To Location Code", GetToLocation(PullBackHeader_PT, PullBackFromLocation_LT."From Location Code"));
-                        PullBackSKUperLocation_LT.Validate("Item No.", PullBackItemColour_LT."Item No.");
-                        PullBackSKUperLocation_LT.Validate(Colour, PullBackItemColour_LT."Colour Code");
-                        PullBackSKUperLocation_LT."Inventory Quantity" := InvQty_L;
-                        PullBackSKUperLocation_LT.Insert();
-                    end;
+                        if Further_L then begin
+                            NextLineNo_L := NextLineNo_L + 10000;
 
-                end else begin
-                    // Eine Zeile für JEDE Größe......
-                    ItemVariant_LT.Reset();
-                    ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Colour");
-                    ItemVariant_LT.SetRange("Item No.", PullBackItemColour_LT."Item No.");
-                    ItemVariant_LT.SetRange("BET FN Colour", PullBackItemColour_LT."Colour Code");
-                    if ItemVariant_LT.Find('-') then
-                        repeat
-                            InvQty_L := GetInventoryQtyForMoreCompanies(Company_LT,
-                                                                        PullBackFromLocation_LT."From Location Code",
-                                                                        ItemVariant_LT."Item No.",
-                                                                        '',    //Artikelvariante
-                                                                        ItemVariant_LT."BET FN Size Run",
-                                                                        ItemVariant_LT."BET FN Size",
-                                                                        ItemVariant_LT."BET FN Colour",
-                                                                        WorkDate());
-
-                            if OnlyLinesWithInventory_P then
-                                Further_L := InvQty_L > 0
-                            else
-                                Further_L := true;
-
-                            if Further_L then begin
-                                NextLineNo_L := NextLineNo_L + 10000;
-
-                                PullBackSKUperLocation_LT.Init();
-                                PullBackSKUperLocation_LT."Document No." := PullBackHeader_PT."No.";
-                                PullBackSKUperLocation_LT."Line No." := NextLineNo_L;
-                                PullBackSKUperLocation_LT.Validate("Item No.", ItemVariant_LT."Item No.");
-                                PullBackSKUperLocation_LT.Validate("Variant Code", ItemVariant_LT.Code);
-                                PullBackSKUperLocation_LT.Validate("From Location Code", PullBackFromLocation_LT."From Location Code");
-                                PullBackSKUperLocation_LT.Validate("To Location Code", GetToLocation(PullBackHeader_PT, PullBackFromLocation_LT."From Location Code"));
-                                PullBackSKUperLocation_LT."Inventory Quantity" := InvQty_L;
-                                PullBackSKUperLocation_LT.Insert();
-                            end;
-                        until ItemVariant_LT.Next() = 0;
-                end;
+                            PullBackSKUperLocation_LT.Init();
+                            PullBackSKUperLocation_LT."Document No." := PullBackHeader_PT."No.";
+                            PullBackSKUperLocation_LT."Line No." := NextLineNo_L;
+                            PullBackSKUperLocation_LT.Validate("Item No.", ItemVariant_LT."Item No.");
+                            PullBackSKUperLocation_LT.Validate("Variant Code", ItemVariant_LT.Code);
+                            PullBackSKUperLocation_LT.Validate("From Location Code", PullBackFromLocation_LT."From Location Code");
+                            PullBackSKUperLocation_LT.Validate("To Location Code", GetToLocation(PullBackHeader_PT, PullBackFromLocation_LT."From Location Code"));
+                            PullBackSKUperLocation_LT."Inventory Quantity" := InvQty_L;
+                            PullBackSKUperLocation_LT.Insert();
+                        end;
+                    until ItemVariant_LT.Next() = 0;
             until PullBackFromLocation_LT.Next() = 0;
         until PullBackItemColour_LT.Next() = 0;
         DialogMgt_LC.CloseDialog();
@@ -730,8 +698,8 @@ codeunit 5594100 "BET FN Pull Back Mgt."
     procedure CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling"; SourceDocumentNo: Code[20]; FromLocationCode: Code[10]; ToLocationCode: Code[10]; var TargetTransferHeader: Record "Transfer Header"; AskQuestion: Boolean)
     var
         TransferHeader: Record "Transfer Header";
-        PullBackScanRequest: Record "BET FN Pull Back Scan Request";
-        RestackingScanRequest: Record "BET FN Restacking Scan Request";
+        BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request";
+        BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request";
         PullBackHeader: Record "BET FN Pull Back Header";
         TransferRoute: Record "Transfer Route";
         BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
@@ -747,7 +715,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             if not Confirm(StrSubstNo(StartTransferForDocQst, SourceDocumentNo), true) then
                 exit;
         // find source document
-        FindSourcePullBackOrRestackingDocument(SourceDocumentType, SourceDocumentNo, FromLocationCode, ToLocationCode, PullBackScanRequest, RestackingScanRequest, true);
+        FindSourcePullBackOrRestackingDocument(SourceDocumentType, SourceDocumentNo, FromLocationCode, ToLocationCode, BETFNPullBackScanRequest, BETFNRestackingScanRequest, true);
 
         // Check and get existing document
         if TestToGetTransferHeader(TargetTransferHeader, SourceDocumentType, SourceDocumentNo, FromLocationCode, ToLocationCode) then
@@ -757,15 +725,15 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             SourceDocumentType::"Pull Back Document":
                 begin
                     SourceType := Database::"BET FN Pull Back Scan Request";
-                    FromLocationCode := PullBackScanRequest."From Location Code";
-                    ToLocationCode := PullBackScanRequest."To Location Code";
+                    FromLocationCode := BETFNPullBackScanRequest."From Location Code";
+                    ToLocationCode := BETFNPullBackScanRequest."To Location Code";
                 end;
 
             SourceDocumentType::"Restacking Document":
                 begin
                     SourceType := Database::"BET FN Restacking Scan Request";
-                    FromLocationCode := RestackingScanRequest."From Location Code";
-                    ToLocationCode := RestackingScanRequest."To Location Code";
+                    FromLocationCode := BETFNRestackingScanRequest."From Location Code";
+                    ToLocationCode := BETFNRestackingScanRequest."To Location Code";
                 end;
         // SourceDocumentType::"Price Labeling":
         //     Error('Not Implemented!');
@@ -801,10 +769,11 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         case SourceDocumentType of
             SourceDocumentType::"Pull Back Document":
                 begin
-                    PullBackScanRequest.Validate("Scan Started", true);
-                    PullBackScanRequest.Modify();
+                    AddTransferLines(BETFNPullBackScanRequest, TransferHeader);
+                    BETFNPullBackScanRequest.Validate("Scan Started", true);
+                    BETFNPullBackScanRequest.Modify();
 
-                    PullBackHeader.Get(PullBackScanRequest."Document No.");
+                    PullBackHeader.Get(BETFNPullBackScanRequest."Document No.");
                     TransferHeader.Validate("BET FN Return Reason Code", PullBackHeader."Return Reason Code");
                     TransferHeader.Validate("External Document No.", PullBackHeader."No.");
                     TransferHeader.Modify();
@@ -813,10 +782,10 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             SourceDocumentType::"Restacking Document":
                 begin
                     // init lines if necessary
-                    BETFNRestackingMgt.AddTransferLines(RestackingScanRequest, TransferHeader);
+                    BETFNRestackingMgt.AddTransferLines(BETFNRestackingScanRequest, TransferHeader);
 
-                    RestackingScanRequest.Validate("Scan started", true);
-                    RestackingScanRequest.Modify();
+                    BETFNRestackingScanRequest.Validate("Scan started", true);
+                    BETFNRestackingScanRequest.Modify();
                 end;
             else
                 Error(DocTypeNotDefinedErr);
@@ -824,15 +793,59 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         TargetTransferHeader := TransferHeader;
     end;
 
+    local procedure AddTransferLines(BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request"; var TransferHeader: Record "Transfer Header")
+    var
+        TransferLine: Record "Transfer Line";
+        BETFNPullBackHeader: Record "BET FN Pull Back Header";
+        BETFNPullBackSKUperLoc: Record "BET FN Pull Back SKU per Loc.";
+        LineNo: Integer;
+    begin
+        BETFNPullBackScanRequest.TestField("Document No.");
+        BETFNPullBackScanRequest.TestField("From Location Code");
+        BETFNPullBackScanRequest.TestField("To Location Code");
+
+        TransferHeader.TestField("No.");
+        TransferHeader.TestField("Transfer-from Code", BETFNPullBackScanRequest."From Location Code");
+        TransferHeader.TestField("Transfer-to Code", BETFNPullBackScanRequest."To Location Code");
+        TransferHeader.TestField(Status, TransferHeader.Status::Open);
+
+        BETFNPullBackHeader.Get(BETFNPullBackScanRequest."Document No.");   // must exist
+
+        LineNo := 10000;
+
+        BETFNPullBackSKUperLoc.Reset();
+        BETFNPullBackSKUperLoc.SetRange("Document No.", BETFNPullBackScanRequest."Document No.");
+        BETFNPullBackSKUperLoc.SetRange("From Location Code", BETFNPullBackScanRequest."From Location Code");
+        BETFNPullBackSKUperLoc.SetRange("To Location Code", BETFNPullBackScanRequest."To Location Code");
+        BETFNPullBackSKUperLoc.SetRange("Ignore Size", false);
+        BETFNPullBackSKUperLoc.SetFilter("Variant Code", '<>%1', '');
+        BETFNPullBackSKUperLoc.SetFilter("Inventory Quantity", '<>%1', 0);
+        BETFNPullBackSKUperLoc.FindSet(false);    // must exist
+
+        repeat
+            Clear(TransferLine);
+            TransferLine."Document No." := TransferHeader."No.";
+            TransferLine."Line No." := LineNo;
+            TransferLine.Validate("Item No.", BETFNPullBackSKUperLoc."Item No.");
+            TransferLine.Validate("Variant Code", BETFNPullBackSKUperLoc."Variant Code");
+            TransferLine.Validate(Quantity, BETFNPullBackSKUperLoc."Inventory Quantity");
+            TransferLine.Validate("Qty. to Ship", 0);    // 0 here, since we want to scan into this field
+            TransferLine."BET FN Source Type" := TransferHeader."BET FN Source Type";
+            TransferLine."BET FN Source Subtype" := TransferHeader."BET FN Source Type";
+            transferline."BET FN Source No" := TransferHeader."BET FN Source No";
+            TransferLine.Insert(true);
+
+            LineNo := LineNo + 10000;
+        until BETFNPullBackSKUperLoc.Next() = 0;
+    end;
+
     procedure CreatePurchaseReturnOrderToPullBackOrRestackingDocument(SourceDocumentType_P: Option " ","Pull Back Document","Restacking Document"; SourceDocumentNo_P: Code[20]; FromLocationCode_P: Code[10]; ToLocationCode_P: Code[10]; var TargetPurchaseHeader_PT: Record "Purchase Header"; AskQuestion_P: Boolean)
     var
         PurchaseHeader: Record "Purchase Header";
-        PullBackScanRequest: Record "BET FN Pull Back Scan Request";
-        RestackingScanRequest: Record "BET FN Restacking Scan Request";
-        PullBackHeader: Record "BET FN Pull Back Header";
-        BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
+        BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request";
+        BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request";
+        BETFNPullBackHeader: Record "BET FN Pull Back Header";
         DocTypeNotDefined_Err: Label 'Document Type not defined.';
-        OpenNewPurchReturnDoc_Qst: Label 'There exists a Purchase Return Order / Posted Purchase Return Order. Open a new Purchase Return Document. Continue?';
         StartPurchReturnForDoc_Qst: Label 'Start purchase return for Document %1. Continue?', Comment = '%1 = SourceDocumentNo_P';
         SourceType: Integer;
         VendorNo: Code[20];
@@ -841,37 +854,36 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             if not Confirm(StrSubstNo(StartPurchReturnForDoc_Qst, SourceDocumentNo_P), true) then
                 exit;
 
-        FindSourcePullBackOrRestackingDocument(SourceDocumentType_P, SourceDocumentNo_P, FromLocationCode_P, ToLocationCode_P, PullBackScanRequest, RestackingScanRequest, true);
+        FindSourcePullBackOrRestackingDocument(SourceDocumentType_P, SourceDocumentNo_P, FromLocationCode_P, ToLocationCode_P, BETFNPullBackScanRequest, BETFNRestackingScanRequest, true);
 
         // check whether there is actually still no receipt
-        if CheckIfPurchReturnOrderIsExisting(PurchaseHeader, SourceDocumentType_P, SourceDocumentNo_P, FromLocationCode_P, ToLocationCode_P) then
-            if not Confirm(OpenNewPurchReturnDoc_Qst, false) then
-                exit;
+        if CheckIfPurchReturnOrderIsExisting(TargetPurchaseHeader_PT, SourceDocumentType_P, SourceDocumentNo_P, FromLocationCode_P, ToLocationCode_P) then
+            exit;
 
         case SourceDocumentType_P of
             SourceDocumentType_P::"Pull Back Document":
                 begin
-                    PullBackHeader.GET(PullBackScanRequest."Document No.");
-                    PullBackHeader.TESTFIELD("Pullback to Vendor No.");
-                    VendorNo := PullBackHeader."Pullback to Vendor No.";
+                    BETFNPullBackHeader.Get(BETFNPullBackScanRequest."Document No.");
+                    BETFNPullBackHeader.Testfield("Pullback to Vendor No.");
+                    VendorNo := BETFNPullBackHeader."Pullback to Vendor No.";
 
                     SourceType := Database::"BET FN Pull Back Scan Request";
-                    FromLocationCode_P := PullBackScanRequest."From Location Code";
-                    ToLocationCode_P := PullBackScanRequest."To Location Code";
+                    FromLocationCode_P := BETFNPullBackScanRequest."From Location Code";
+                    ToLocationCode_P := BETFNPullBackScanRequest."To Location Code";
                 end;
 
             SourceDocumentType_P::"Restacking Document":
                 begin
                     SourceType := Database::"BET FN Restacking Scan Request";
-                    FromLocationCode_P := RestackingScanRequest."From Location Code";
-                    ToLocationCode_P := RestackingScanRequest."To Location Code";
+                    FromLocationCode_P := BETFNRestackingScanRequest."From Location Code";
+                    ToLocationCode_P := BETFNRestackingScanRequest."To Location Code";
                 end;
             else
                 SourceType := 0;
-                Clear(PullBackHeader);
+                Clear(BETFNPullBackHeader);
         end;
 
-        // Reklamation anlegen......................
+        // Create Return Order Header
         PurchaseHeader.Reset();
         PurchaseHeader.Init();
         PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::"Return Order";
@@ -879,6 +891,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PurchaseHeader.Insert(true);
         PurchaseHeader.Validate("Buy-from Vendor No.", VendorNo);
         PurchaseHeader.Validate("Location Code", FromLocationCode_P);
+        //PurchaseHeader.Validate("Reason Code", BETFNPullBackHeader."Return Reason Code");
         PurchaseHeader."BET FN Source Type" := SourceType;
         PurchaseHeader."BET FN Source Subtype" := 0;
         PurchaseHeader."BET FN Source No" := SourceDocumentNo_P;
@@ -888,19 +901,73 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         case SourceDocumentType_P of
             SourceDocumentType_P::"Pull Back Document":
                 begin
-                    PullBackScanRequest.Validate("Scan Started", true);
-                    PullBackScanRequest.Modify();
-                end;
-
-            SourceDocumentType_P::"Restacking Document":
-                begin
-                    RestackingScanRequest.Validate("Scan started", true);
-                    RestackingScanRequest.Modify();
+                    AddPurchaseLinesForReturnOrder(BETFNPullBackScanRequest, PurchaseHeader);
+                    BETFNPullBackScanRequest.Validate("Scan Started", true);
+                    BETFNPullBackScanRequest.Modify();
                 end;
             else
                 Error(DocTypeNotDefined_Err);
         end;
         TargetPurchaseHeader_PT := PurchaseHeader;
+    end;
+
+    local procedure AddPurchaseLinesForReturnOrder(PullBackScanRequest: Record "BET FN Pull Back Scan Request"; PurchaseHeader: Record "Purchase Header")
+    var
+        PurchaseLine: Record "Purchase Line";
+        BETFNPullBackHeader: Record "BET FN Pull Back Header";
+        BETFNPullBackSKUperLoc: Record "BET FN Pull Back SKU per Loc.";
+        ItemVariant: Record "Item Variant";
+        LineNo: Integer;
+    begin
+        // 0. Test mandatory fields
+        PullBackScanRequest.TestField("Document No.");
+        PullBackScanRequest.TestField("From Location Code");
+
+        PurchaseHeader.TestField("No.");
+        PurchaseHeader.TestField("Location Code", PullBackScanRequest."From Location Code");
+
+        // 1. Get Pull Back Header 
+        BETFNPullBackHeader.Get(PullBackScanRequest."Document No.");
+
+        // 2. Get Items from Pull Back Document
+        BETFNPullBackSKUperLoc.Reset();
+        BETFNPullBackSKUperLoc.SetRange("Document No.", PullBackScanRequest."Document No.");
+        BETFNPullBackSKUperLoc.SetRange("From Location Code", PullBackScanRequest."From Location Code");
+        BETFNPullBackSKUperLoc.SetRange("Ignore Size", false);
+        BETFNPullBackSKUperLoc.SetFilter("Variant Code", '<>%1', ''); // TODO???
+        BETFNPullBackSKUperLoc.SetFilter("Inventory Quantity", '<>%1', 0);
+        BETFNPullBackSKUperLoc.FindSet(false);    // must exist
+
+        LineNo := 10000;
+
+        repeat
+            // Get Variants from the SKU per Location // TODO???
+            // ItemVariant.Reset();
+            // ItemVariant.SetRange("Item No.", BETFNPullBackSKUperLoc."Item No.");
+            // ItemVariant.SetRange("BET FN Colour", BETFNPullBackSKUperLoc.Colour);
+            // ItemVariant.FindSet(false);
+            // repeat
+            Clear(PurchaseLine);
+            PurchaseLine.Init();
+            PurchaseLine."Document No." := PurchaseHeader."No.";
+            PurchaseLine."Document Type" := PurchaseLine."Document Type"::"Return Order";
+            PurchaseLine."Line No." := LineNo;
+            PurchaseLine.Insert(true);
+
+            PurchaseLine.Validate(Type, PurchaseLine.Type::Item);
+            PurchaseLine.Validate("No.", BETFNPullBackSKUperLoc."Item No.");
+            PurchaseLine.Validate("Variant Code", BETFNPullBackSKUperLoc."Variant Code");
+            PurchaseLine.Validate(Quantity, BETFNPullBackSKUperLoc."Inventory Quantity");
+            PurchaseLine.Validate("Return Qty. to Ship", 0); // 0 here, since we want to scan into this field   
+            PurchaseLine.Validate("Return Reason Code", BETFNPullBackHeader."Return Reason Code");
+            PurchaseLine."BET FN Source Type" := PurchaseHeader."BET FN Source Type";
+            PurchaseLine."BET FN Source Subtype" := PurchaseHeader."BET FN Source Type";
+            PurchaseLine."BET FN Source No" := PurchaseHeader."BET FN Source No";
+            PurchaseLine.Modify(true);
+
+            LineNo := LineNo + 10000;
+        //  until ItemVariant.Next() = 0;
+        until BETFNPullBackSKUperLoc.Next() = 0;
     end;
 
     #endregion source-target doc management
@@ -1025,9 +1092,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PurchaseHeader.SetRange("BET FN Source Subtype", 0);
         PurchaseHeader.SetRange("BET FN Source No", SourceDocumentNo_P);
         PurchaseHeader.SetRange("Location Code", FromLocationCode_P);
-        PurchaseHeader.SetRange(Status, PurchaseHeader.Status::Open);
-        if not PurchaseHeader.IsEmpty then begin
-            PurchaseHeader.FindFirst();
+        if PurchaseHeader.FindFirst() then begin
             TargetDocument_PT := PurchaseHeader;
 
             if TargetDocument_PT.Status <> TargetDocument_PT.Status::Open then begin
@@ -1080,6 +1145,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PullBackSKUperLocation_LT.SetRange("From Location Code", TransferHeader_PT."Transfer-from Code");
         PullBackSKUperLocation_LT.SetRange("Item No.", ItemNo_P);
         PullBackSKUperLocation_LT.SetRange(Colour, ItemVariant_LT."BET FN Colour");
+        PullBackSKUperLocation_LT.SetRange("Ignore Size", false);
         if PullBackSKUperLocation_LT.IsEmpty then
             Error(ItemNotRequestedForPullBack_Err, ItemVariant_LT."Item No.", ItemVariant_LT."BET FN Colour");
     end;
@@ -1106,6 +1172,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PullBackSKUperLocation_LT.SetRange("From Location Code", PurchaseHeader."Location Code");
         PullBackSKUperLocation_LT.SetRange("Item No.", ItemNo);
         PullBackSKUperLocation_LT.SetRange(Colour, ItemVariant_LT."BET FN Colour");
+        PullBackSKUperLocation_LT.SetRange("Ignore Size", false);
         if PullBackSKUperLocation_LT.IsEmpty() then
             Error(ItemNotRequestedForPullBack_Err, ItemVariant_LT."Item No.", ItemVariant_LT."BET FN Colour");
         exit(true)
@@ -1119,7 +1186,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         NoTransferDocumentErr: Label 'No Transfer Document was created.';
 
     begin
-        CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType::"Pull Back Document", BETFNPullBackScanRequest."Document No.", BETFNPullBackScanRequest."From Location Code", BETFNPullBackScanRequest."To Location Code", TransferHeader, true);
+        CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType::"Pull Back Document", BETFNPullBackScanRequest."Document No.", BETFNPullBackScanRequest."From Location Code", BETFNPullBackScanRequest."To Location Code", TransferHeader, false);
         Commit();
 
         if TransferHeader."No." <> '' then
@@ -1131,6 +1198,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
     procedure StartReturnOrderScan(BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request")
     var
         PurchaseHeader: Record "Purchase Header";
+        ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
         SourceDocumentType: Option " ","Pull Back Document","Restacking Document";
         NoPurchaseDocumentErr: Label 'No Purchase Document was created.';
     begin
@@ -1138,8 +1206,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         Commit();
 
         if PurchaseHeader."No." <> '' then
-            Page.Run(Page::"BET FN Mob Return Order Card", PurchaseHeader)
-        //Runmodal funktioniert nicht, da in dieser Page ein Scanfeld ist und dieses springt nur in sich selbst, wenn die Page mit Run aufgerufen wird!!!
+            ScanCheckMgt.CreateScanDocument(PurchaseHeader, true)
         else
             Error(NoPurchaseDocumentErr);
     end;
@@ -1201,7 +1268,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         RestackingScanRequest: Record "BET FN Restacking Scan Request";
         DocTypeNotDefinedErr: Label 'Document Type not defined.';
         FinishDoc_Qst: Label 'Finish Document %1. Continue?', Comment = '%1 = SourceDocumentNo_P';
-        CloseScanRequestsQst: Label 'There is no order / posted order for the scan request %1. Close the Scan request. Continue?';
+        CloseScanRequestsQst: Label 'There is no order / posted order for the scan request %1. Close the Scan request. Continue?', Comment = '%1';
         ScanRequestCompletedLbl: Label 'Scan request %1 completed successfully.', Comment = '%1 = SourceDocumentNo_P';
         IsHandled: Boolean;
     begin
@@ -1215,8 +1282,9 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         // check for existing document
         if SourceDocumentType <> SourceDocumentType::"Price Labeling" then
             if not CheckIfDocumentIsExisting(SourceDocumentType, SourceDocumentNo, FromLocationCode, ToLocationCode) then
-                if not Confirm(StrSubstNo(CloseScanRequestsQst, SourceDocumentNo), false) then
-                    exit;
+                if AskQuestion then
+                    if not Confirm(StrSubstNo(CloseScanRequestsQst, SourceDocumentNo), false) then
+                        exit;
 
         //  update scan request status
         case SourceDocumentType of

@@ -12,11 +12,17 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
     end;
 
     procedure PurchPostYesNo_FN(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean)
+    var
+        BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
     begin
         // beterna CLI 13.05.19
         // FN Funktion zum Aufruf von COD 90 "Purch-Post" ohne commit. Ersetzt COD 91 Code().
         if IsHandled_P then
             exit;
+
+        // [scancheck] Check if scan header exists
+        if PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Return Order" then
+            BETFNScanCheckMgt.ExistsScanDocumentPostAbout(PurchaseHeader_PT."No.", true);
 
         // Buchung ohne Commit
         if (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Return Order") and

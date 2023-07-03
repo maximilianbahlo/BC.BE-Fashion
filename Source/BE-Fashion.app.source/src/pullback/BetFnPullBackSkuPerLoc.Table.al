@@ -204,6 +204,11 @@ table 5594103 "BET FN Pull Back SKU per Loc."
             Caption = 'Vendor Item No.';
             DataClassification = CustomerContent;
         }
+        field(121; "Ignore Size"; Boolean)
+        {
+            Caption = 'Ignore Size';
+            DataClassification = CustomerContent;
+        }
     }
 
     keys

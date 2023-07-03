@@ -103,6 +103,11 @@ page 5594100 "BET FN Pull Back"
                 }
                 field(AllSizes; Rec."All Sizes")
                 {
+                    Visible = false;
+                    ObsoleteReason = '#26273 Pending removal - field will be removed in future updates. Use Ignore on SKU per Loc instead.';
+                    ObsoleteTag = '22.1';
+                    ObsoleteState = Pending;
+
                     Importance = Additional;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the All Sizes send back.';
@@ -211,7 +216,6 @@ page 5594100 "BET FN Pull Back"
                 part("SKU per Location"; "BET FN Pull Back SKU per Loc.")
                 {
                     Caption = 'SKU per Location';
-                    Editable = false;
                     SubPageLink = "Document No." = field("No.");
                     SubPageView = sorting("Document No.", "Line No.");
                     ApplicationArea = All;
@@ -223,6 +227,7 @@ page 5594100 "BET FN Pull Back"
                 SubPageLink = "Document No." = field("No.");
                 SubPageView = sorting("Document No.", "From Location Code");
                 ApplicationArea = All;
+                Editable = false;
             }
         }
         area(factboxes)

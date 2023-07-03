@@ -338,14 +338,15 @@ page 5594109 "BET FN Scan Pull B. and Rest."
 
     procedure StartTransferScan()
     var
-        TransferHeader_LT: Record "Transfer Header";
+        TransferHeader: Record "Transfer Header";
         BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
+        BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
     begin
-        BETFNPullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType_G, SourceDocumentNo_G, FromLocation_GT.Code, ToLocation_GT.Code, TransferHeader_LT, true);
+        BETFNPullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType_G, SourceDocumentNo_G, FromLocation_GT.Code, ToLocation_GT.Code, TransferHeader, false);
         Commit();
 
-        if TransferHeader_LT."No." <> '' then
-            Page.Run(Page::"Transfer Order", TransferHeader_LT);         //Runmodal funktioniert nicht, da in dieser Page ein Scanfeld ist und dieses springt nur in sich selbst, wenn die Page mit Run aufgerufen wird!!!
+        if TransferHeader."No." <> '' then
+            BETFNScanCheckMgt.CreateScanDocument(TransferHeader, true);        //Runmodal funktioniert nicht, da in dieser Page ein Scanfeld ist und dieses springt nur in sich selbst, wenn die Page mit Run aufgerufen wird!!!
 
         CurrPage.Close();
     end;

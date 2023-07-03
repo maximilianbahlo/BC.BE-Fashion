@@ -443,7 +443,8 @@ table 5079234 "BET FN Store Mgt Cue"
         {
             CalcFormula = count("BET FN Scan Check Header" where("Document Location Code" = field("Location Filter"),
                                                                 "Source Type" = const(Database::"Transfer Header"),
-                                                                "Scan Finished" = const(false)));
+                                                                "Scan Finished" = const(false),
+                                                                "Scan Check Process Type" = const(Shipment)));
             Caption = 'Scan Checks TO - All';
             Editable = false;
             FieldClass = FlowField;
@@ -453,7 +454,8 @@ table 5079234 "BET FN Store Mgt Cue"
             CalcFormula = count("BET FN Scan Check Header" where("Document Location Code" = field("Location Filter"),
                                                                 "Source Type" = const(Database::"Transfer Header"),
                                                                 "Origin Source Type" = const(Database::"BET FN Item Request Header"),
-                                                                "Scan Finished" = const(false)));
+                                                                "Scan Finished" = const(false),
+                                                                "Scan Check Process Type" = const(Shipment)));
             Caption = 'Scan Checks TO - Item Requests';
             Editable = false;
             FieldClass = FlowField;

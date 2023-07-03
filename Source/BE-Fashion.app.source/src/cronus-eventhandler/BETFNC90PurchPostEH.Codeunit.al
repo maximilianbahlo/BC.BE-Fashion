@@ -262,5 +262,15 @@ codeunit 5407796 "BET FN C90PurchPostEH"
             BETFNEDIExportMgt.CreateEdiExportHandlerEntry(Database::"Sales Shipment Header", 0, SalesShptNo, BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, false, 0);
         end;
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnAfterDeleteAfterPosting", '', false, false)]
+    local procedure OnAfterDeleteAfterPosting(PurchHeader: Record "Purchase Header"; PurchInvHeader: Record "Purch. Inv. Header"; PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; CommitIsSupressed: Boolean);
+    var
+        BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
+    begin
+        // [scancheck] [pmde] Finish Scan Check if Transfer Header was created from a Pull Back Scan Request
+        BETFNPullBackMgt.FinishReturnScan(PurchHeader);
+    end;
+
 }
 
