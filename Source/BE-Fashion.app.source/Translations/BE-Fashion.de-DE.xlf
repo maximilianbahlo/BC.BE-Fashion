@@ -16341,6 +16341,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Entry - Field Posting Date - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4265136149 - Field 3959258849 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purch. Diff. Order negative Entry No.</source>
+          <target state="translated">EK-Diff. Bestellung neg. Lfd. Nr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Entry - Field Purch. Diff. Ord neg. Entry No - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4265136149 - Field 2000668001 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purch. Diff. Order positive Entry No.</source>
+          <target state="translated">EK-Diff. Bestellung pos. Lfd. Nr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Entry - Field Purch. Diff. Ord pos. Entry No - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4265136149 - Field 1192297281 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purch. Diff. Order Created</source>
           <target state="translated">EK-Diff. Bestellung erstellt</target>
@@ -21496,8 +21508,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Reduction realized by transfer - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1677000640 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Group Ident Nos.</source>
-          <target state="translated">Gruppenidentnummern</target>
+          <source>Reg. Inv. Restacking Nos.</source>
+          <target state="needs-adaptation">Gruppenidentnummern</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Reg. Inv. Restacking Nos. - Property Caption</note>
         </trans-unit>
@@ -22109,13 +22121,13 @@
         </trans-unit>
         <trans-unit id="Table 3909172206 - Field 3367791877 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Background Task</source>
-          <target state="needs-l10n">Dieser Prozess wird einige Minuten dauern, da er %1 Kreditoren betrifft. Es wird empfohlen, dass Sie den Prozess als Hintergrundaufgabe einplanen.\\Möchten Sie den Prozess trotzdem sofort starten?</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Background Task - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3909172206 - Field 3997336476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Company Name</source>
-          <target state="needs-l10n">Company Name</target>
+          <target state="translated">Mandantenname</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Company Name - Property Caption</note>
         </trans-unit>
@@ -22139,7 +22151,7 @@
         </trans-unit>
         <trans-unit id="Table 3909172206 - Field 2157280740 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Current Company Status</source>
-          <target state="needs-translation"/>
+          <target state="translated">Aktueller Status des Unternehmens</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Feature Status - Property Caption</note>
         </trans-unit>
@@ -22151,7 +22163,7 @@
         </trans-unit>
         <trans-unit id="Table 3909172206 - Field 2897649021 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Session Id</source>
-          <target state="needs-l10n">Session-ID</target>
+          <target state="translated">Session-ID</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Session Id - Property Caption</note>
         </trans-unit>
@@ -67385,7 +67397,7 @@
         </trans-unit>
         <trans-unit id="Table 2538781687 - Field 3486763658 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Created from</source>
-          <target state="needs-l10n">Erstellt von</target>
+          <target state="translated">Erstellt von</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Post Consumptions - Field Created from - Property Caption</note>
         </trans-unit>
@@ -67403,7 +67415,7 @@
         </trans-unit>
         <trans-unit id="Table 2538781687 - Field 3239376298 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Not Needed</source>
-          <target state="needs-l10n">Zeitbedarf</target>
+          <target state="translated">Nicht benötigt</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Post Consumptions - Field Not Needed - Property Caption</note>
         </trans-unit>
@@ -75353,7 +75365,7 @@
         </trans-unit>
         <trans-unit id="Table 1246686446 - Field 1754184895 - Method 2126772001 - NamedType 2023288319" size-unit="char" translate="yes" xml:space="preserve">
           <source>Value cannot be changed because lines exist.</source>
-          <target state="needs-l10n">Wert kann nicht geändert werden, da für diesen WA %1 bereits eine Kommissionieranforderung besteht.</target>
+          <target state="translated">Wert kann nicht geändert werden, da Zeilen existieren.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Unit Cost Type - Method OnValidate - NamedType UnitCostLinesExistsErr</note>
         </trans-unit>
@@ -75914,6 +75926,12 @@
           <target state="translated">Von Lagerortname</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Field From Location Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1067014259 - Field 377864647 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ignore Size</source>
+          <target state="translated">Größe ignorieren</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back SKU per Loc. - Field Ignore Size - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1067014259 - Field 1473201331 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inventory Quantity</source>
@@ -87681,6 +87699,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Header - Field Qty. Recorded - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1060145151 - Field 2303427726 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Scan Check Process Type</source>
+          <target state="translated">Scanbeleg Prozessart</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Header - Field Scan Check Process Type - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1060145151 - Field 3532526167 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scannen</source>
           <target state="translated">Scannen</target>
@@ -87747,11 +87771,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Header - Field Store Location Name - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 1060145151 - Field 867172559 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Transfer Order Post</source>
-          <target state="needs-translation"/>
+        <trans-unit id="Table 1060145151 - Field 4272836170 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Cr. Memo No.</source>
+          <target state="translated">Kred.-Gutschriftsnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Header - Field Transfer Order Post Type - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Scan Check Header - Field Vendor Cr. Memo No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1060145151 - Field 556062453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor Shipment No.</source>
@@ -91523,13 +91547,13 @@
         </trans-unit>
         <trans-unit id="Table 1953677087 - Method 3616092176 - NamedType 3119582619" size-unit="char" translate="yes" xml:space="preserve">
           <source>There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.</source>
-          <target state="needs-l10n">Es gibt mehrere Varianten für %1 %2, %3 %4, %5 %6, %7 %8 vorhanden.</target>
+          <target state="translated">Es existieren mehrere Varianten für %1 %2, %3 %4, %5 %6, %7 %8.</target>
           <note from="Developer" annotates="general" priority="2">%1, %2, %3, %4, %5, %6, %7, %8</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Standard Unit Cost - Method CheckItemVariantExists - NamedType MultipleVariantsErr</note>
         </trans-unit>
         <trans-unit id="Table 1953677087 - Method 107825255 - NamedType 341875956" size-unit="char" translate="yes" xml:space="preserve">
           <source>Please use no different types in this setup</source>
-          <target state="needs-translation"/>
+          <target state="translated">Bitte verwenden Sie keine anderen Typen in diesem Setup</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Standard Unit Cost - Method CheckTypes - NamedType CheckTypesErr</note>
         </trans-unit>
@@ -98177,7 +98201,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2487948186 - Method 4017049705 - NamedType 1904527007" size-unit="char" translate="yes" xml:space="preserve">
           <source>This way of posting customer returns is not supported by BE-Fashion.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Diese Art der Buchung von Kundenretouren wird von BE-Fashion nicht unterstützt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Consignment Mgt - Method CheckConsignmentApplication - NamedType ConsignmentApplicationNotInPlaceErr</note>
         </trans-unit>
@@ -100181,7 +100205,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2788602145 - NamedType 1943873903" size-unit="char" translate="yes" xml:space="preserve">
           <source>You must sign out and then sign in again to make the changes take effect.</source>
-          <target state="needs-l10n">Melden Sie sich ab und anschließend wieder an, um die Änderungen zu übernehmen.</target>
+          <target state="translated">Melden Sie sich ab und anschließend wieder an, um die Änderungen zu übernehmen.</target>
           <note from="Developer" annotates="general" priority="2">"sign out" and "sign in" are the same terms as shown in the Business Central client.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Feature Mgt Impl. - NamedType SignInAgainMsg</note>
         </trans-unit>
@@ -104843,7 +104867,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2867867781 - Method 32012774 - NamedType 3689187608" size-unit="char" translate="yes" xml:space="preserve">
           <source>The physical inventory order posting codeunit must be called with SuppressCommit set to true.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Codeunit für die Buchung von Inventuraufträgen muss mit der Einstellung SuppressCommit auf true aufgerufen werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Phys Invt Ord Post Func - Method ShowNoSuppressCommitError - NamedType NoSuppressCommitErr</note>
         </trans-unit>
@@ -105975,12 +105999,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pull Back Mgt. - Method CreatePurchaseReturnOrderToPullBackOrRestackingDocument - NamedType DocTypeNotDefined_Err</note>
         </trans-unit>
-        <trans-unit id="Codeunit 4063393663 - Method 2207381807 - NamedType 2295812889" size-unit="char" translate="yes" xml:space="preserve">
-          <source>There exists a Purchase Return Order / Posted Purchase Return Order. Open a new Purchase Return Document. Continue?</source>
-          <target state="translated">Es existiert eine Einkaufsreklamation / eine gebuchte Einkaufsreklamation. Neue Einkaufsreklamation wird geöffnet. Fortfahren?</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pull Back Mgt. - Method CreatePurchaseReturnOrderToPullBackOrRestackingDocument - NamedType OpenNewPurchReturnDoc_Qst</note>
-        </trans-unit>
         <trans-unit id="Codeunit 4063393663 - Method 2207381807 - NamedType 1540513872" size-unit="char" translate="yes" xml:space="preserve">
           <source>Start purchase return for Document %1. Continue?</source>
           <target state="translated">Startet eine Einkaufsreklamation für den Beleg %1. Fortfahren?</target>
@@ -105989,25 +106007,25 @@
         </trans-unit>
         <trans-unit id="Codeunit 4063393663 - Method 2417283961 - NamedType 1431738091" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document Type not defined.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Belegart nicht definiert.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pull Back Mgt. - Method CreateTransferOrderToPullBackOrRestackingDocument - NamedType DocTypeNotDefinedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 4063393663 - Method 2417283961 - NamedType 3328651778" size-unit="char" translate="yes" xml:space="preserve">
           <source>Start transfer for Document %1. Continue?</source>
-          <target state="needs-translation"/>
+          <target state="translated">Für Beleg %1 die Umlagerung beginnen. Fortfahren?</target>
           <note from="Developer" annotates="general" priority="2">%1 = SourceDocumentNo</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pull Back Mgt. - Method CreateTransferOrderToPullBackOrRestackingDocument - NamedType StartTransferForDocQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 4063393663 - Method 2417283961 - NamedType 1865019090" size-unit="char" translate="yes" xml:space="preserve">
           <source>Transfer Route is missing!</source>
-          <target state="needs-translation"/>
+          <target state="translated">Umlagerungsroute fehlt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pull Back Mgt. - Method CreateTransferOrderToPullBackOrRestackingDocument - NamedType NoTransferRouteTitleErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 4063393663 - Method 2417283961 - NamedType 988582730" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no Transfer Route from Location %1 to Location %2</source>
-          <target state="needs-translation"/>
+          <target state="translated">Es existiert keine Umlagerungsroute von Lagerort %1 nach Lagerort %2.</target>
           <note from="Developer" annotates="general" priority="2">%1; %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pull Back Mgt. - Method CreateTransferOrderToPullBackOrRestackingDocument - NamedType NoTransferRouteErr</note>
         </trans-unit>
@@ -106025,7 +106043,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 4063393663 - Method 1733290946 - NamedType 1431738091" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document Type not defined.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Belegart nicht definiert.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pull Back Mgt. - Method FinishPullBackOrRestackingDocument - NamedType DocTypeNotDefinedErr</note>
         </trans-unit>
@@ -106037,13 +106055,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 4063393663 - Method 1733290946 - NamedType 3635676439" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no order / posted order for the scan request %1. Close the Scan request. Continue?</source>
-          <target state="needs-translation"/>
-          <note from="Developer" annotates="general" priority="2"/>
+          <target state="translated">Es gibt keinen Umlagerungsbeleg / geb. Umlagerungsausgangsbeleg zu dieser Scananforderung. Wollen Sie die Scananforderung abschließen?</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pull Back Mgt. - Method FinishPullBackOrRestackingDocument - NamedType CloseScanRequestsQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 4063393663 - Method 1733290946 - NamedType 3455468851" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan request %1 completed successfully.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Scananforderung %1 erfolgreich abgeschlossen.</target>
           <note from="Developer" annotates="general" priority="2">%1 = SourceDocumentNo_P</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pull Back Mgt. - Method FinishPullBackOrRestackingDocument - NamedType ScanRequestCompletedLbl</note>
         </trans-unit>
@@ -106385,13 +106403,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 3702415907 - Method 3418671283 - NamedType 678846269" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to distribute the new quantity %1 in %2 now?\Continue?</source>
-          <target state="needs-translation"/>
+          <target state="translated">Möchten Sie die neue Menge %1 jetzt in %2 verteilen?\Fortfahren?</target>
           <note from="Developer" annotates="general" priority="2">%1: New Quantity, %2: Unit of Measure Code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method UpdateQuantityOnPurchaseComponentLine - NamedType AllocateQtyOnPurchCompQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 3702415907 - Method 3418671283 - NamedType 2900304420" size-unit="char" translate="yes" xml:space="preserve">
           <source>The input was incorrect. Please enter a decimal value.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Eingabe war falsch. Bitte geben Sie einen Dezimalwert ein.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method UpdateQuantityOnPurchaseComponentLine - NamedType WrongInputErr</note>
         </trans-unit>
@@ -106721,7 +106739,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3198636141 - Method 1791715421 - NamedType 2211296189" size-unit="char" translate="yes" xml:space="preserve">
           <source>Rejection of the transfer order is processed</source>
-          <target state="needs-l10n">Die Ablehnung des Umlagerungsauftrag wird ausgeführt</target>
+          <target state="translated">Die Ablehnung des Umlagerungsauftrag wird ausgeführt</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Rej. Transfer Order Mgt - Method RejectItemRequest - NamedType RejectTransferOrderMsg</note>
         </trans-unit>
@@ -107601,6 +107619,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sanction Mgt - Method ResetStatus - NamedType SanctionAlreadyClosedErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 3273022253 - NamedType 4044088842" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Type %1 is not valid for the Document %2</source>
+          <target state="translated">Der Typ %1 ist ungültig für den Beleg %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1; %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method AddFieldsFromPurchaseLine - NamedType NotValidTypeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 3602205496 - NamedType 4044088842" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Type %1 is not valid for the Document %2</source>
+          <target state="translated">Der Typ %1 ist ungültig für den Beleg %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1; %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method AddFieldsFromTransOrderLine - NamedType NotValidTypeErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 1955983946 - NamedType 2608836237" size-unit="char" translate="yes" xml:space="preserve">
           <source>Confirm scan result?</source>
           <target state="translated">Scan-Ergebnis bestätigen?</target>
@@ -107637,9 +107667,15 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method CheckApprovalPrintjob - NamedType NoLineFoundErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 330856951 - NamedType 1782102832" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No line found.</source>
+          <target state="translated">Keine Zeile gefunden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method CheckApprovalPurchaseHeader - NamedType NoLineFoundErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 3358020183 - NamedType 2167177167" size-unit="char" translate="yes" xml:space="preserve">
           <source>Unknown SKU</source>
-          <target state="needs-translation"/>
+          <target state="translated">Unbekannte SKU</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method CheckApprovalTransferHeader - NamedType UnknownSKUTxt</note>
         </trans-unit>
@@ -107679,6 +107715,18 @@
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method ControlScan - NamedType UnkownBarcodeErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 1040123187 - NamedType 4044088842" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Type %1 is not valid for the Document %2</source>
+          <target state="translated">Der Typ %1 ist ungültig für den Beleg %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1; %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method CreateDocumentFromPurchaseHeader - NamedType NotValidTypeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 3903122268 - NamedType 4044088842" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Type %1 is not valid for the Document %2</source>
+          <target state="translated">Der Typ %1 ist ungültig für den Beleg %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1; %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method CreateDocumentFromTransferOrder - NamedType NotValidTypeErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 1843590656 - NamedType 3533372396" size-unit="char" translate="yes" xml:space="preserve">
           <source>Table %1 has to be implemented.</source>
           <target state="translated">Tabelle %1 muss noch implementiert werden.</target>
@@ -107709,11 +107757,23 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method FinishScanCheck - NamedType ScanAlreadyFinishedErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2014341560 - Method 3975499241 - NamedType 948426933" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shipment,Receive</source>
-          <target state="needs-translation"/>
+        <trans-unit id="Codeunit 2014341560 - Method 3290596846 - NamedType 2927434612" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select an option for which you want to scan:</source>
+          <target state="translated">Wähle eine Option, die Sie scannen möchten:</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method GetTransferOrderPostingOptionMenuWindow - NamedType OptionTxt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method GetPostingOptionMenuWindow - NamedType InstructionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 3290596846 - NamedType 1457694820" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipment,Receive</source>
+          <target state="translated">Ausgang,Eingang</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method GetPostingOptionMenuWindow - NamedType TransferOptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 3290596846 - NamedType 3370291860" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipment, Invoice, Shipment &amp; Invoice</source>
+          <target state="translated">Liefern,Fakturieren,Liefern und fakturieren</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method GetPostingOptionMenuWindow - NamedType PurchaseOptionTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 2817926923 - NamedType 1574759648" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document already posted.</source>
@@ -107728,9 +107788,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanCheck - NamedType DocNotApprErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 2817926923 - NamedType 2678026711" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Do You really want to finish %1 "%2"?</source>
-          <target state="translated">Möchten Sie %1 "%2" wirklich abschließen?</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2</note>
+          <source>Do You really want to post document %1 "%2" with %3 "%4"?</source>
+          <target state="translated">Möchten Sie %1 "%2" wirklich mit %3 "%4" abschließen?</target>
+          <note from="Developer" annotates="general" priority="2">%1 %2 %3 %4</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanCheck - NamedType FinishQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 2817926923 - NamedType 2628724428" size-unit="char" translate="yes" xml:space="preserve">
@@ -107751,23 +107811,59 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocPhysInvRecording - NamedType ProcessLineTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2014341560 - Method 2665389597 - NamedType 1782102832" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No line found for item %1 variant %2. Please change warehouse receipt manually.</source>
-          <target state="needs-translation"/>
-          <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocTransferHeader - NamedType NoLineFoundErr</note>
+        <trans-unit id="Codeunit 2014341560 - Method 3944794171 - NamedType 2034555300" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please Scan Items first!</source>
+          <target state="translated">Bitte scannen Sie zuerst ein Artikel!</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocPhysInvRecording - NamedType NotScannedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 3494560061 - NamedType 4044088842" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Type %1 is not valid for the Document %2</source>
+          <target state="translated">Der Typ %1 ist ungültig für den Beleg %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1; %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocPurchaseHeader - NamedType NotValidTypeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 3494560061 - NamedType 1554125975" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processing lines</source>
+          <target state="translated">Verarbeite Zeilen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocPurchaseHeader - NamedType ProcessLineTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 3494560061 - NamedType 2034555300" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please Scan Items first!</source>
+          <target state="translated">Bitte scannen Sie zuerst ein Artikel!</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocPurchaseHeader - NamedType NotScannedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 2665389597 - NamedType 4044088842" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Type %1 is not valid for the Document %2</source>
+          <target state="translated">Der Typ %1 ist ungültig für den Beleg %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1; %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocTransferHeader - NamedType NotValidTypeErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 2665389597 - NamedType 1554125975" size-unit="char" translate="yes" xml:space="preserve">
           <source>Processing lines</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verarbeite Zeilen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocTransferHeader - NamedType ProcessLineTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 2665389597 - NamedType 2034555300" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please Scan Items first!</source>
+          <target state="translated">Bitte scannen Sie zuerst ein Artikel!</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocTransferHeader - NamedType NotScannedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 3580422204 - NamedType 1554125975" size-unit="char" translate="yes" xml:space="preserve">
           <source>Processing lines</source>
           <target state="translated">Verarbeite Zeilen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocTransferReceipt - NamedType ProcessLineTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 3580422204 - NamedType 2034555300" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please Scan Items first!</source>
+          <target state="translated">Bitte scannen Sie zuerst ein Artikel!</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocTransferReceipt - NamedType NotScannedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 2969698362 - NamedType 1782102832" size-unit="char" translate="yes" xml:space="preserve">
           <source>No line found for item %1 variant %2. Please change warehouse receipt manually.</source>
@@ -107780,6 +107876,12 @@
           <target state="translated">Verarbeite Zeilen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocWarehouseReceipt - NamedType ProcessLineTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 2969698362 - NamedType 2034555300" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Please Scan Items first!</source>
+          <target state="translated">Bitte scannen Sie zuerst ein Artikel!</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method PostScanDocWarehouseReceipt - NamedType NotScannedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 1010704506 - NamedType 2928892973" size-unit="char" translate="yes" xml:space="preserve">
           <source>Confirm complete quantity in document?</source>
@@ -108803,7 +108905,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 4252565810 - Method 897400598 - NamedType 1929995317" size-unit="char" translate="yes" xml:space="preserve">
           <source>Direct Transfer must be posted using COD "TransferOrder-Without Transfer".</source>
-          <target state="needs-l10n">Direkte Umlagerung darf nicht über COD 5704/5705 gebucht werden, wenn über FN-Funktionalität gebucht werden soll. Stattdessen muss COD "TransferOrder-Without Transfer" verwendet werden.</target>
+          <target state="translated">Die direkte Umlagerung muss mit CU "TransferOrder-Without Transfer" verwendet werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Trans Ord Post Shpt Fct - Method CheckDirectTransferWithFN - NamedType DirectTransferErr</note>
         </trans-unit>
@@ -128549,13 +128651,13 @@
         </trans-unit>
         <trans-unit id="Page 3203770437 - Control 486908828 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Document No. field.</source>
-          <target state="needs-l10n">Spezifiziert das Feld Belegnr.</target>
+          <target state="translated">Gibt 'Belegnummer' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Comp.Prov.Detail.Lines - Control Document No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3203770437 - Control 3320823955 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Line No. field.</source>
-          <target state="needs-l10n">Specifies the value of the Line No. field.</target>
+          <target state="translated">Gibt 'Lfd. Nr.' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Comp.Prov.Detail.Lines - Control Line No. - Property ToolTip</note>
         </trans-unit>
@@ -128579,7 +128681,7 @@
         </trans-unit>
         <trans-unit id="Page 3203770437 - Control 1069893048 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Purch. Comp. Line No. field.</source>
-          <target state="needs-l10n">Specifies the value of the Line No. field.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Comp.Prov.Detail.Lines - Control Purch. Comp. Line No. - Property ToolTip</note>
         </trans-unit>
@@ -141346,7 +141448,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Del. Date For. IN DESADV Arch. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 2441676906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>IN INVOICE</source>
+          <source>IN INVOIC</source>
           <target state="translated">IN INVOIC</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control IN INVOICE - Property Caption</note>
@@ -151301,7 +151403,7 @@
         </trans-unit>
         <trans-unit id="Page 3463907208 - NamedType 1601324261" size-unit="char" translate="yes" xml:space="preserve">
           <source>Learn more</source>
-          <target state="needs-l10n">Weitere Informationen</target>
+          <target state="translated">Weitere Informationen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - NamedType LearnMoreLbl</note>
         </trans-unit>
@@ -151325,7 +151427,7 @@
         </trans-unit>
         <trans-unit id="Page 3463907208 - Control 1295697111 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Current Company Status</source>
-          <target state="needs-l10n">Datei für akt. Mandant gedacht</target>
+          <target state="translated">Aktueller Status des Unternehmens</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control DataUpdateStatus - Property Caption</note>
         </trans-unit>
@@ -151361,7 +151463,7 @@
         </trans-unit>
         <trans-unit id="Page 3463907208 - Control 3832370403 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Learn more</source>
-          <target state="needs-l10n">Weitere Informationen</target>
+          <target state="translated">Weitere Informationen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control LearnMore - Property Caption</note>
         </trans-unit>
@@ -151385,7 +151487,7 @@
         </trans-unit>
         <trans-unit id="Page 3463907208 - Control 1030634255 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update Start Date/Time</source>
-          <target state="needs-translation"/>
+          <target state="translated">Startdatum/-Uhrzeit aktualisieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control Start Date\Time - Property Caption</note>
         </trans-unit>
@@ -201351,6 +201453,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Transfer Order - Action PostAndPrint - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1416773058 - Action 1139653482 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reopen the transfer order after being released for warehouse handling.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Transfer Order - Action TEST - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1416773058 - Action 1139653482 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>TEST</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Transfer Order - Action TEST - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1416773058 - Action 1139653482 - Method 1377591017 - NamedType 904836643" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select 1,Select 2,Select 3</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Transfer Order - Action TEST - Method OnAction - NamedType OptionTxt2</note>
+        </trans-unit>
         <trans-unit id="Page 1416773058 - Action 4032263875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Release</source>
           <target state="translated">Freigeben</target>
@@ -201581,7 +201701,7 @@
         </trans-unit>
         <trans-unit id="Page 1352301023 - Action 2893662573 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Scan Document</source>
-          <target state="translated">Scananforderungen errichten</target>
+          <target state="translated">Scanbeleg erstellen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Whse Receipts - Action BET FN Scan Document - Property Caption</note>
         </trans-unit>
@@ -217424,6 +217544,18 @@
           <target state="translated">Gibt 'Buchungs-datum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN OUT SLSRPT Entry List - Control Posting Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3522566307 - Control 3959258849 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the Purchase Difference Order comes from a negative Item Ledger Entry</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN OUT SLSRPT Entry List - Control Purch. Diff. Ord neg. Entry No - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3522566307 - Control 2000668001 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the Purchase Difference Order comes from a positive Item Ledger Entry</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN OUT SLSRPT Entry List - Control Purch. Diff. Ord pos. Entry No - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3522566307 - Control 1192297281 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if a purchase order has been created for the differences.</source>
@@ -234671,7 +234803,7 @@
         </trans-unit>
         <trans-unit id="Page 2538781687 - Control 1476062623 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Error Text field.</source>
-          <target state="needs-l10n">Spezifiziert den Wert des Übertragungsfehlers.</target>
+          <target state="translated">Gibt das Feld 'Fehlertext' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Post Consumptions - Control Error Text - Property ToolTip</note>
         </trans-unit>
@@ -243339,23 +243471,53 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Control ToLocationCode - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3345375891 - Action 2096985165 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Finish the Pull Back Scan Request</source>
+          <target state="translated">Rückzugsanforderung abschließen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Action Finish Pull Back Scan Request - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3345375891 - Action 2096985165 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Finish Pull Back Scan Request</source>
+          <target state="translated">Rückzugsanforderung abschließen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Action Finish Pull Back Scan Request - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3345375891 - Action 2096985165 - Method 1377591017 - NamedType 202156586" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Pull Back Scan Request dont support the document type %1</source>
+          <target state="translated">Die Rückzugsanforderung unterstützt die Belegart %1 nicht.</target>
+          <note from="Developer" annotates="general" priority="2">%1="BET FN Pull Back Header"."Document Type"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Action Finish Pull Back Scan Request - Method OnAction - NamedType NoTValidTypeErr</note>
+        </trans-unit>
         <trans-unit id="Page 3345375891 - Action 3559653129 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Start Return Scan</source>
-          <target state="translated">Rückzug scannen</target>
+          <source>Creates a new scan document.</source>
+          <target state="translated">Erstellt einen neuen Scanbeleg.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Action StartScan - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3345375891 - Action 3559653129 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Start Return Scan</source>
-          <target state="translated">Rückzug scannen</target>
+          <source>Create Scan Document</source>
+          <target state="translated">Scanbeleg erstellen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Action StartScan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3345375891 - Action 3559653129 - Method 1377591017 - NamedType 202156586" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Pull Back Scan Request dont support the document type %1</source>
+          <target state="translated">Die Rückzugsanforderung unterstützt die Belegart %1 nicht.</target>
+          <note from="Developer" annotates="general" priority="2">%1="BET FN Pull Back Header"."Document Type"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Action StartScan - Method OnAction - NamedType NoTValidTypeErr</note>
         </trans-unit>
         <trans-unit id="Page 3345375891 - Action 2234406979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reports</source>
           <target state="translated">Berichte</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Action Category_Report - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3345375891 - Action 3051801611 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Scanning</source>
+          <target state="translated">Scannen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Action Scanning - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3345375891 - Action 1844072132 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan Request for Location.</source>
@@ -243524,6 +243686,12 @@
           <target state="translated">Gibt 'Von Lagerortname' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back SKU per Loc. - Control FromLocationName - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1067014259 - Control 785863684 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if you want to ignore the size for the pull back process.</source>
+          <target state="translated">Gibt an, ob die Größe für den Rückzugsprozess ignoriert werden soll.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back SKU per Loc. - Control Ignore - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1067014259 - Control 1453464331 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Inventory Quantity.</source>
@@ -244307,7 +244475,7 @@
         </trans-unit>
         <trans-unit id="Page 1010966690 - Control 2056959839 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the new quantity.</source>
-          <target state="needs-l10n">Menge neu</target>
+          <target state="translated">Gibt die neue Menge.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch.Comp.Dialog - Control GetQuantity - Property ToolTip</note>
         </trans-unit>
@@ -244781,7 +244949,7 @@
         </trans-unit>
         <trans-unit id="Page 3808110861 - Action 1792105084 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allocate new Quantity</source>
-          <target state="needs-l10n">&amp;Zuordnen</target>
+          <target state="translated">Menge neu zuordnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Component Subp - Action AllocatNewQty - Property Caption</note>
         </trans-unit>
@@ -254777,37 +254945,37 @@
         </trans-unit>
         <trans-unit id="Page 1126821154 - Action 2893662573 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Creates a new scan document.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Erstellt einen neuen Scanbeleg.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Restacking Scan Reqs. - Action BET FN Scan Document - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1126821154 - Action 2893662573 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Scan Document</source>
-          <target state="needs-translation"/>
+          <target state="translated">Scanbeleg erstellen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Restacking Scan Reqs. - Action BET FN Scan Document - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1126821154 - Action 2818920164 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Show all scan documents for the current transfer order.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Zeigt alle Scanbelege für den aktuellen Umlagerungsauftrag. </target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Restacking Scan Reqs. - Action BET FN Scan Documents - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1126821154 - Action 2818920164 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan Documents</source>
-          <target state="needs-translation"/>
+          <target state="translated">Scanbelege</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Restacking Scan Reqs. - Action BET FN Scan Documents - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1126821154 - Action 1776694752 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Finish the Restacking Scan Request</source>
-          <target state="needs-translation"/>
+          <target state="translated">Umschichtungsanforderung Abschließen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Restacking Scan Reqs. - Action Finish Restacking Scan Request - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1126821154 - Action 1776694752 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Finish Restacking Scan Request</source>
-          <target state="needs-translation"/>
+          <target state="translated">Umschichtungsanforderung Abschließen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Restacking Scan Reqs. - Action Finish Restacking Scan Request - Property Caption</note>
         </trans-unit>
@@ -254831,7 +254999,7 @@
         </trans-unit>
         <trans-unit id="Page 1126821154 - Action 3051801611 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scanning</source>
-          <target state="needs-translation"/>
+          <target state="translated">Scannen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Restacking Scan Reqs. - Action Scanning - Property Caption</note>
         </trans-unit>
@@ -261939,6 +262107,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check - Control InfoField_G[4] - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 4088433646 - Control 3940597014 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies in what scan check process type the current scan check is.</source>
+          <target state="translated">Gibt an in welcher Scanbeleg Prozessart der aktuelle Scanbeleg befindet.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check - Control ScanCheckProcessType - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4088433646 - Control 3940597014 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Scan Check Process Type</source>
+          <target state="translated">Scanbeleg Prozessart</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check - Control ScanCheckProcessType - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 4088433646 - Control 3263329074 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Source Batch Name field.</source>
           <target state="translated">Gibt 'Herkunftsbuch.-Blattname' an.</target>
@@ -262094,6 +262274,36 @@
           <target state="translated">Scannen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check - Control ScanField - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4088433646 - Control 1610549762 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Further Input</source>
+          <target state="translated">Weitere Eingaben</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check - Control Need further Input - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4088433646 - Control 4272836170 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor Cr. Memo No.</source>
+          <target state="translated">Gibt die 'Kred.-Gutschriftsnr.' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check - Control Vendor Cr. Memo No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4088433646 - Control 4272836170 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Cr. Memo No.</source>
+          <target state="translated">Kred.-Gutschriftsnr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check - Control Vendor Cr. Memo No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4088433646 - Control 556062453 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor Shipment No.</source>
+          <target state="translated">Gibt 'Kred.-Lieferungsnr.' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check - Control Vendor Shipment No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4088433646 - Control 556062453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Shipment No.</source>
+          <target state="translated">Kred.-Lieferungsnr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check - Control Vendor Shipment No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4088433646 - Action 1855163593 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Approve</source>
@@ -262292,6 +262502,18 @@
           <target state="translated">Belegnr.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Brick - Control ScanCheckHeaderSourceNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1673516877 - Control 3940597014 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies in what scan check process type the current scan check is.</source>
+          <target state="translated">Gibt an in welcher Scanbeleg Prozessart der aktuelle Scanbeleg befindet.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Brick - Control ScanCheckProcessType - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1673516877 - Control 3940597014 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Scan Check Process Type</source>
+          <target state="translated">Scanbeleg Prozessart</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Brick - Control ScanCheckProcessType - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1673516877 - Control 381010717 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the source table field.</source>
@@ -262508,6 +262730,24 @@
           <target state="translated">Artikel zufügen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Brick - Control NewItemInput_G - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1673516877 - Control 1610549762 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Further Input</source>
+          <target state="translated">Weitere Eingaben</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Brick - Control Need further Input - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1673516877 - Control 4272836170 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor Cr. Memo No.</source>
+          <target state="translated">Gibt die 'Kred.-Gutschriftsnr.' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Brick - Control Vendor Cr. Memo No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1673516877 - Control 4272836170 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Cr. Memo No.</source>
+          <target state="translated">Kred.-Gutschriftsnr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Brick - Control Vendor Cr. Memo No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1673516877 - Control 556062453 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Vendor Shipment No.</source>
@@ -266309,7 +266549,7 @@
         </trans-unit>
         <trans-unit id="Page 4153933273 - Control 2916936581 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Step 1</source>
-          <target state="needs-l10n">Schritt 1</target>
+          <target state="translated">Schritt 1</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control Step1 - Property Caption</note>
         </trans-unit>
@@ -266339,7 +266579,7 @@
         </trans-unit>
         <trans-unit id="Page 4153933273 - Control 2279239964 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Step 2</source>
-          <target state="needs-l10n">Schritt 2</target>
+          <target state="translated">Schritt 2</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control Step2 - Property Caption</note>
         </trans-unit>
@@ -266351,7 +266591,7 @@
         </trans-unit>
         <trans-unit id="Page 4153933273 - Control 3335115421 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Run In Background Session</source>
-          <target state="needs-l10n">In Benutzersession ausführen</target>
+          <target state="translated">In Hintergrundsession ausführen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control BackgroundTask - Property Caption</note>
         </trans-unit>
@@ -266381,7 +266621,7 @@
         </trans-unit>
         <trans-unit id="Page 4153933273 - Control 746829113 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Run Immediately</source>
-          <target state="needs-l10n">Sofort ausführen</target>
+          <target state="translated">Sofort ausführen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control RunNow - Property Caption</note>
         </trans-unit>
@@ -266393,7 +266633,7 @@
         </trans-unit>
         <trans-unit id="Page 4153933273 - Control 2521436282 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Start Date/Time</source>
-          <target state="needs-l10n">Startdatum/-uhrzeit</target>
+          <target state="translated">Startdatum/-uhrzeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control Start Date/Time - Property Caption</note>
         </trans-unit>
@@ -270647,37 +270887,37 @@
         </trans-unit>
         <trans-unit id="Page 1122240266 - Control 568743302 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Item No. field.</source>
-          <target state="needs-l10n">Spezifiziert das Feld Artikelnr.</target>
+          <target state="translated">Gibt den Wert des Feldes Artikelnr. an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Standard Unit Costs - Control Item No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1122240266 - Control 1038849004 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Typ field.</source>
-          <target state="needs-l10n">Gibt die Art des Kommissionierwagens an.</target>
+          <target state="translated">Gibt den Wert des Feldes 'Typ' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Standard Unit Costs - Control Season Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1122240266 - Control 3964473375 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Size Code field.</source>
-          <target state="needs-l10n">Spezifiziert das Feld Größe Code.</target>
+          <target state="translated">Gibt den Wert des Felds Größencode an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Standard Unit Costs - Control Size - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1122240266 - Control 3386280827 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Size Run Code field.</source>
-          <target state="needs-l10n">Spezifiziert das Feld Größengang Code.</target>
+          <target state="translated">Gibt 'Größengangcode' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Standard Unit Costs - Control Size Run Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1122240266 - Control 474480784 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Typ field.</source>
-          <target state="needs-l10n">Gibt die Art des Kommissionierwagens an.</target>
+          <target state="translated">Gibt den Wert des Feldes 'Typ' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Standard Unit Costs - Control Start Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1122240266 - Control 1878130204 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Typ field.</source>
-          <target state="needs-l10n">Gibt die Art des Kommissionierwagens an.</target>
+          <target state="translated">Gibt den Wert des Feldes 'Typ' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Standard Unit Costs - Control Type - Property ToolTip</note>
         </trans-unit>
@@ -270689,7 +270929,7 @@
         </trans-unit>
         <trans-unit id="Page 1122240266 - Control 3450651614 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Variant Code field.</source>
-          <target state="needs-l10n">Spezifiziert das Feld Variantencode.</target>
+          <target state="translated">Gibt 'Variantencode' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Standard Unit Costs - Control Variant Code - Property ToolTip</note>
         </trans-unit>
@@ -270755,7 +270995,7 @@
         </trans-unit>
         <trans-unit id="Page 3595028504 - Control 2758517875 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Picture.</source>
-          <target state="needs-l10n">Zeigt das Pflegesymbol.</target>
+          <target state="translated">Gibt 'Bild' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Status Colours - Control Picture (Media) - Property ToolTip</note>
         </trans-unit>
@@ -270797,7 +271037,7 @@
         </trans-unit>
         <trans-unit id="Page 2043005499 - Control 1594621544 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the picture.</source>
-          <target state="needs-l10n">Zeigt das Pflegesymbol.</target>
+          <target state="translated">Gibt 'Bild' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Status Colours Pic Part - Control Picture - Property ToolTip</note>
         </trans-unit>
@@ -287565,12 +287805,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Pull Back Scan Request - NamedType Of_Lbl</note>
         </trans-unit>
-        <trans-unit id="Report 2158419773 - NamedType 1040879807" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Only printed sizes!</source>
-          <target state="translated">Nur aufgeführte Größen!</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Pull Back Scan Request - NamedType OnlyPrintedSizes_Txt</note>
-        </trans-unit>
         <trans-unit id="Report 2158419773 - NamedType 2828131738" size-unit="char" translate="yes" xml:space="preserve">
           <source>Page</source>
           <target state="translated">Seite</target>
@@ -287600,12 +287834,6 @@
           <target state="translated">Rückzugbeleg</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Pull Back Scan Request - NamedType PullBackDoc_Lbl</note>
-        </trans-unit>
-        <trans-unit id="Report 2158419773 - NamedType 2729794754" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Return ALL sizes of the item colour!</source>
-          <target state="translated">ALLE Größen der Artikelfarbe zurücksenden!</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Pull Back Scan Request - NamedType ReturnAllSizesOfItemColour_Txt</note>
         </trans-unit>
         <trans-unit id="Report 2158419773 - NamedType 2080816380" size-unit="char" translate="yes" xml:space="preserve">
           <source>Size</source>
@@ -291929,19 +292157,19 @@
         </trans-unit>
         <trans-unit id="Report 581480608 - NamedType 3160208962" size-unit="char" translate="yes" xml:space="preserve">
           <source>Salesperson</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verkäufer</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Credit Memo FN - NamedType SalesPurchPersonCodeLbl</note>
         </trans-unit>
         <trans-unit id="Report 581480608 - NamedType 2903945849" size-unit="char" translate="yes" xml:space="preserve">
           <source>Email</source>
-          <target state="needs-translation"/>
+          <target state="translated">E-Mail</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Credit Memo FN - NamedType SalesPurchPersonEmailLbl</note>
         </trans-unit>
         <trans-unit id="Report 581480608 - NamedType 1855923498" size-unit="char" translate="yes" xml:space="preserve">
           <source>Phone No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Tel.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Credit Memo FN - NamedType SalesPurchPersonPhoneNoLbl</note>
         </trans-unit>
@@ -293333,7 +293561,7 @@
         </trans-unit>
         <trans-unit id="Report 4194163337 - NamedType 3209465279" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document Date</source>
-          <target state="needs-translation"/>
+          <target state="translated">Belegdatum</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Order Cnfrmn FN - NamedType DocumenDateLbl</note>
         </trans-unit>
@@ -293501,19 +293729,19 @@
         </trans-unit>
         <trans-unit id="Report 4194163337 - NamedType 3160208962" size-unit="char" translate="yes" xml:space="preserve">
           <source>Salesperson</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verkäufer</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Order Cnfrmn FN - NamedType SalesPurchPersonCodeLbl</note>
         </trans-unit>
         <trans-unit id="Report 4194163337 - NamedType 1389426585" size-unit="char" translate="yes" xml:space="preserve">
           <source>Email</source>
-          <target state="needs-translation"/>
+          <target state="translated">E-Mail</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Order Cnfrmn FN - NamedType SalesPurchPersonEMailLbl</note>
         </trans-unit>
         <trans-unit id="Report 4194163337 - NamedType 1855923498" size-unit="char" translate="yes" xml:space="preserve">
           <source>Phone No.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Tel.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Order Cnfrmn FN - NamedType SalesPurchPersonPhoneNoLbl</note>
         </trans-unit>
@@ -293885,7 +294113,7 @@
         </trans-unit>
         <trans-unit id="Report 4194163337 - Control 2349900609 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Show Shipment Date</source>
-          <target state="needs-translation"/>
+          <target state="translated">Lieferdatum anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Sales Order Cnfrmn FN - Control Show Shipment Date - Property Caption</note>
         </trans-unit>
@@ -310673,19 +310901,19 @@
         </trans-unit>
         <trans-unit id="PageExtension 966928889 - Action 2893662573 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
           <source>Creates a new scan document.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Erstellt einen neuen Scanbeleg.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Transfer Order Ext - Action BET FN Scan Document - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 966928889 - Action 2893662573 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
           <source>Create Scan Document</source>
-          <target state="needs-translation"/>
+          <target state="translated">Scanbeleg erstellen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Transfer Order Ext - Action BET FN Scan Document - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 966928889 - Action 2818920164 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
           <source>Show all scan documents for the current transfer order.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Zeigt alle Scanbelege für den aktuellen Umlagerungsauftrag. </target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Transfer Order Ext - Action BET FN Scan Documents - Property ToolTip</note>
         </trans-unit>
@@ -310727,7 +310955,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 966928889 - Action 710571153 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 66664215">
           <source>Scanning</source>
-          <target state="needs-translation"/>
+          <target state="translated">Scannen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Transfer Order Ext - Action BET FN Scanning_Promoted - Property Caption</note>
         </trans-unit>
@@ -335015,7 +335243,7 @@
         </trans-unit>
         <trans-unit id="Enum 2166752268 - EnumValue 2621000907 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Keep in Stock Quantities</source>
-          <target state="needs-l10n">Sollbestände</target>
+          <target state="translated">Sollmengen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Replenishment By - EnumValue Keep in Stock Quantities - Property Caption</note>
         </trans-unit>
@@ -335234,6 +335462,42 @@
           <target state="translated">Prozent</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Sales Bonus Type - EnumValue Percent - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4022597715 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source> </source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Scan Check Process Type - EnumValue   - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4022597715 - EnumValue 821689635 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invoice</source>
+          <target state="translated">Rechnung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Scan Check Process Type - EnumValue Invoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4022597715 - EnumValue 1084347373 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Receive</source>
+          <target state="translated">Annahme</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Scan Check Process Type - EnumValue Receive - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4022597715 - EnumValue 538715564 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipment</source>
+          <target state="translated">Lieferung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Scan Check Process Type - EnumValue Shipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4022597715 - EnumValue 404877713 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shippment &amp; Invoice</source>
+          <target state="translated">Liefern und fakturieren</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Scan Check Process Type - EnumValue Shipment &amp; Invoice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4022597715 - EnumValue 2615410021 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Without Transit</source>
+          <target state="translated">Ohne Transitlager</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Scan Check Process Type - EnumValue Without Transit - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2153848364 - EnumValue 1383905037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Default</source>

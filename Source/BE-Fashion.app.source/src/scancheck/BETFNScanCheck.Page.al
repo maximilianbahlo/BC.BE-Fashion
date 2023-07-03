@@ -150,7 +150,7 @@ page 5407682 "BET FN Scan Check"
                     }
                     field(ScanCheckProcessType; Rec."Scan Check Process Type")
                     {
-                        Tooltip = 'Specifies the the scan check process type.';
+                        Tooltip = 'Specifies in what scan check process type the current scan check is.';
                         ApplicationArea = All;
                         Caption = 'Scan Check Process Type';
                     }
