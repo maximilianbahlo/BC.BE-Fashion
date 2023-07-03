@@ -7,42 +7,52 @@
         .\AdditionalSetup.ps1
 #>
 
-Param (
+param (
     [string] $DependencyJSON = "BC.BE-Fashion\Source\dependency.json"
 )
 
 #Requires -RunAsAdministrator
 
+Write-Host "# ===================================================================================== #"
+Write-Host "# AdditionalSetup.ps1"
+Write-Host "# ===================================================================================== #"
+Write-Host ""
+
 $SourcePath = Join-Path -Path "$PSScriptRoot" -ChildPath "..\"
 
-# https://dev.azure.com/BE-terna-Development/BC.BE%20AppSource%20Licensing
-$ExistingApp = Get-Item -Path (Join-Path -Path "$PSScriptRoot" -ChildPath "..\..\..\..\data\dynamics\Source\BE-terna_BE-License-Management_*.app")
-if ($ExistingApp) {
-    Remove-Item -Path "$($ExistingApp.FullName)"
+$containerConfig = (Get-Content -Path (Join-Path -Path "$PSScriptRoot" -ChildPath "..\..\..\..\data\dynamics\PSScript\config.json") -Encoding UTF8) | ConvertFrom-Json
+
+Write-Host "Checking running docker container..." -ForegroundColor Magenta
+$container = $false
+docker ps --format '{{.Names}}' --filter 'name=dynamics_' | ForEach-Object {
+    if ($_ -eq $($containerConfig.docker.dynamicsContainerName)) {
+        $container = $true
+    }
 }
 
-# https://dev.azure.com/BE-terna-Development/BC.Controladdins
-$ExistingApp = Get-Item -Path (Join-Path -Path "$PSScriptRoot" -ChildPath "..\..\..\..\data\dynamics\Source\BE-terna_BE-terna Controladdins_*.app")
-if ($ExistingApp) {
-    Remove-Item -Path "$($ExistingApp.FullName)"
+if (-not($container)) {
+    throw "Dynamics container '$($containerConfig.docker.dynamicsContainerName)' not running."
 }
 
-# https://dev.azure.com/BE-terna-Development/BC.BE-Code/
-$ExistingApp = Get-Item -Path (Join-Path -Path "$PSScriptRoot" -ChildPath "..\..\..\..\data\dynamics\Source\BE-terna_BE-Code_*.app")
-if ($ExistingApp) {
-    Remove-Item -Path "$($ExistingApp.FullName)"
+Write-Host "Removing old files..." -ForegroundColor Magenta
+
+# remove old .app files
+Get-ChildItem -Path (Join-Path -Path "$PSScriptRoot" -ChildPath "..\..\..\..\data\dynamics\Source\*.app") | ForEach-Object {
+    Remove-Item -Path "$($_.FullName)"
 }
 
-# https://dev.azure.com/BE-terna-Development/BC.Shipping-Labels/
-$ExistingApp = Get-Item -Path (Join-Path -Path "$PSScriptRoot" -ChildPath "..\..\..\..\data\dynamics\Source\BE-terna_Shipping Labels_*.app")
-if ($ExistingApp) {
-    Remove-Item -Path "$($ExistingApp.FullName)"
+# remove old .json files
+Get-ChildItem -Path (Join-Path -Path "$PSScriptRoot" -ChildPath "..\..\..\..\data\dynamics\Source\*.json") | ForEach-Object {
+    Remove-Item -Path "$($_.FullName)"
 }
 
-# login to azure
-Write-Host "login to azure..." -ForegroundColor Magenta
-az login --allow-no-subscriptions
+Write-Host "Checking Azure login..." -ForegroundColor Magenta
+$null = az account list-locations
+if ($LASTEXITCODE -gt 0) {
+    az login --allow-no-subscriptions
+}
 
+Write-Host "Checking Azure CLI installation..." -ForegroundColor Magenta
 # Install azure extension. This is only needed if az version is < 2.12.0, otherwise "dynamic install" will be used.
 # https://docs.microsoft.com/de-de/cli/azure/azure-cli-extensions-overview#install-extensions-automatically
 az extension add --name azure-devops
