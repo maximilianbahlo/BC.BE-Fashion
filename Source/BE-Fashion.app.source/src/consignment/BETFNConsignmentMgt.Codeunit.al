@@ -1413,7 +1413,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
         if EDIExportEntry_PT."Exp. Direct Unit Cost" > 0 then
             PurchaseLine_LT.Validate("Direct Unit Cost", EDIExportEntry_PT."Exp. Direct Unit Cost");
-        PurchaseLine_LT.Validate("BET FN Gross Sales Price LCY", Abs(EDIExportEntry_PT."Realized Gross Sales Price"));
+        if EDIExportEntry_PT."Realized Gross Sales Price" <> 0 then
+            PurchaseLine_LT.Validate("BET FN Gross Sales Price LCY", Abs(EDIExportEntry_PT."Realized Gross Sales Price"));
 
         PurchaseLine_LT."BET FN Source Type" := Database::"BET FN EDI Export Entry";
         PurchaseLine_LT."BET FN Source Subtype" := 0;
@@ -1470,7 +1471,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
         if EDIExportEntry_PT."Exp. Direct Unit Cost" > 0 then
             PurchaseLine_LT.Validate("Direct Unit Cost", EDIExportEntry_PT."Exp. Direct Unit Cost");
-        PurchaseLine_LT.Validate("BET FN Gross Sales Price LCY", Abs(EDIExportEntry_PT."Realized Gross Sales Price"));
+        if EDIExportEntry_PT."Realized Gross Sales Price" <> 0 then
+            PurchaseLine_LT.Validate("BET FN Gross Sales Price LCY", Abs(EDIExportEntry_PT."Realized Gross Sales Price"));
 
         PurchaseLine_LT."BET FN Source Type" := Database::"BET FN EDI Export Entry";
         PurchaseLine_LT."BET FN Source Subtype" := 0;
