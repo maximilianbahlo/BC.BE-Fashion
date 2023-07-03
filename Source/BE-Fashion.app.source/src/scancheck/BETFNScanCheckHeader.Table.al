@@ -208,9 +208,13 @@ table 5407678 "BET FN Scan Check Header"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(114; "Scan Check Process Type"; Enum "BET FN Scan Check Process Type")
+
+        field(114; "Transfer Order Post Type"; Enum "Transfer Order Post")
         {
-            Caption = 'Scan Check Process Type';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.1';
+            ObsoleteReason = '#26273 Pending removal - replaced by Scan Check Process Type';
+            Caption = 'Transfer Order Post';
             DataClassification = CustomerContent;
         }
         // fields only for some scan processes
@@ -222,6 +226,11 @@ table 5407678 "BET FN Scan Check Header"
         field(115; "Vendor Cr. Memo No."; Code[35]) // Purchase Return Order
         {
             Caption = 'Vendor Cr. Memo No.';
+            DataClassification = CustomerContent;
+        }
+        field(116; "Scan Check Process Type"; Enum "BET FN Scan Check Process Type")
+        {
+            Caption = 'Scan Check Process Type';
             DataClassification = CustomerContent;
         }
     }
