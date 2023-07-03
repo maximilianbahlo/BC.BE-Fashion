@@ -6,7 +6,7 @@ codeunit 50533 "BET FN Create Unit of Measure"
     end;
 
     /// <summary>
-    /// Create Unit Of Measure Code.
+    /// Creates BE-Fashion Demo units of measure
     /// </summary>
     /// <param name="UnitOfMeasure"></param>
     /// <param name="UOMCode"></param>
@@ -23,7 +23,7 @@ codeunit 50533 "BET FN Create Unit of Measure"
     end;
 
     /// <summary>
-    /// Creates FN Unit of Measure codes
+    /// Creates fashion units of measure
     /// </summary>
     local procedure CreateUnitOfMeasureCodes()
     var

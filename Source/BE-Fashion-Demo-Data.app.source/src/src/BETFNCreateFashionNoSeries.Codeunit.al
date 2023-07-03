@@ -6,8 +6,15 @@ codeunit 50518 "BET FN Create Fashion NoSeries"
     end;
 
     /// <summary>
-    /// Create No Series Code
+    /// Creates BE-Fashion Demo no. series
     /// </summary>
+    /// <param name="NoSeries"></param>
+    /// <param name="NoSeriesCode"></param>
+    /// <param name="Description"></param>
+    /// <param name="DefaultNos"></param>
+    /// <param name="ManualNos"></param>
+    /// <param name="StartingNo"></param>
+    /// <param name="EndingNo"></param>
     local procedure CreateNoSeriesCode(var NoSeries: Record "No. Series"; NoSeriesCode: Code[20]; Description: Text[50]; DefaultNos: Boolean; ManualNos: Boolean; StartingNo: Code[20]; EndingNo: Code[20])
     var
         NoSeriesLine: Record "No. Series Line";
@@ -23,7 +30,7 @@ codeunit 50518 "BET FN Create Fashion NoSeries"
     end;
 
     /// <summary>
-    /// Create Fashion No. Series
+    /// Creates fashion no. series
     /// </summary>
     local procedure CreateFashionNoSeries()
     var

@@ -6,7 +6,7 @@ codeunit 50521 "BET FN Create Item Variant"
     end;
 
     /// <summary>
-    /// Create Item Variant
+    /// Creates BE-Fashion Demo item variants
     /// </summary>
     /// <param name="Code"></param>
     /// <param name="ItemNo"></param>
@@ -33,7 +33,7 @@ codeunit 50521 "BET FN Create Item Variant"
     end;
 
     /// <summary>
-    /// Create Item Variants
+    /// Creates fashion item variants
     /// </summary>
     local procedure CreateItemVariants()
     var

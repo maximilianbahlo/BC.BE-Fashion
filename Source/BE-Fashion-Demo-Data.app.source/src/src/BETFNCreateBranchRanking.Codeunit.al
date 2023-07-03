@@ -6,8 +6,12 @@ codeunit 50503 "BET FN Create Branch Ranking"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo branch rankings
+    /// Creates BE-Fashion Demo branch rankings
     /// </summary>
+    /// <param name="BETFNBranchRanking"></param>
+    /// <param name="BranchRankingCode"></param>
+    /// <param name="Desc"></param>
+    /// <param name="PurchaserCode"></param>
     local procedure CreateBranchRanking(var BETFNBranchRanking: Record "BET FN Branch Ranking"; BranchRankingCode: Code[10]; Desc: Text[30]; PurchaserCode: Code[20])
     begin
         BETFNBranchRanking.Init();
@@ -18,8 +22,14 @@ codeunit 50503 "BET FN Create Branch Ranking"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo branch ranking lines
+    /// Creates BE-Fashion Demo branch ranking lines
     /// </summary>
+    /// <param name="BETFNBranchRankingLines"></param>
+    /// <param name="BranchRankingCode"></param>
+    /// <param name="LocationCode"></param>
+    /// <param name="Ranking"></param>
+    /// <param name="CreateDate"></param>
+    /// <param name="Sequence"></param>
     local procedure CreateBranchRankingLines(var BETFNBranchRankingLines: Record "BET FN Branch Ranking Lines"; BranchRankingCode: Code[10]; LocationCode: Code[10]; Ranking: Decimal; CreateDate: Date; Sequence: Integer)
     begin
         BETFNBranchRankingLines.Init();
@@ -32,7 +42,7 @@ codeunit 50503 "BET FN Create Branch Ranking"
     end;
 
     /// <summary>
-    /// Create branch rankings
+    /// Creates fashion branch rankings witn ranking lines
     /// </summary>
     local procedure CreateBranchRankings()
     var

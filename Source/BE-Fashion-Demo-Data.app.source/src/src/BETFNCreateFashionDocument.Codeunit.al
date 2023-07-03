@@ -3,13 +3,13 @@ codeunit 50516 "BET FN Create Fashion Document"
     trigger OnRun()
     begin
         CreateFashionDocSrcTabs();
-        CreateAttachmentType();
+        CreateAttachmentTypes();
         CreateFashionDocTypAssgd();
-        CreateTypeOfSendDocuments();
+        CreateTypesOfSendDocument();
     end;
 
     /// <summary>
-    /// Create Fashion Document Source Tables
+    /// Creates BE-Fashion Demo fashion document source tables
     /// </summary>
     /// <param name="BETFNFashionDocSrcTabs"></param>
     /// <param name="TableNo"></param>
@@ -22,7 +22,7 @@ codeunit 50516 "BET FN Create Fashion Document"
     end;
 
     /// <summary>
-    /// Create Fashion Document Source Tables
+    /// Creates fashion document source tables
     /// </summary>
     local procedure CreateFashionDocSrcTabs()
     var
@@ -67,7 +67,7 @@ codeunit 50516 "BET FN Create Fashion Document"
     end;
 
     /// <summary>
-    /// Create Attachment Type
+    /// Creates BE-Fashion Demo attachment types
     /// </summary>
     /// <param name="BETFNAttachmentType"></param>
     /// <param name="AttachmentTypeCode"></param>
@@ -81,9 +81,9 @@ codeunit 50516 "BET FN Create Fashion Document"
     end;
 
     /// <summary>
-    /// Create Attachment Type
+    /// Creates fashion attachment types
     /// </summary>
-    local procedure CreateAttachmentType()
+    local procedure CreateAttachmentTypes()
     var
         BETFNAttachmentType: Record "BET FN Attachment Type";
     begin
@@ -120,7 +120,7 @@ codeunit 50516 "BET FN Create Fashion Document"
     end;
 
     /// <summary>
-    /// Create Fashion Document Type Assigned
+    /// Creates BE-Fashion Demo fashion document types assigned
     /// </summary>
     /// <param name="BETFNFashionDocTypAssgd"></param>
     /// <param name="TableNo"></param>
@@ -140,7 +140,7 @@ codeunit 50516 "BET FN Create Fashion Document"
     end;
 
     /// <summary>
-    /// Create Fashion Document Type Assigned
+    /// Creates fashion document types assigned
     /// </summary>
     local procedure CreateFashionDocTypAssgd()
     var
@@ -185,7 +185,7 @@ codeunit 50516 "BET FN Create Fashion Document"
     end;
 
     /// <summary>
-    /// Create Type Of Send Document
+    /// Creates BE-Fashion Demo type of send document
     /// </summary>
     /// <param name="BETFNTypeOfSendDocument"></param>
     /// <param name="Code"></param>
@@ -210,9 +210,9 @@ codeunit 50516 "BET FN Create Fashion Document"
     end;
 
     /// <summary>
-    /// Create Type Of Send Documents
+    /// Creates types of send document
     /// </summary>
-    local procedure CreateTypeOfSendDocuments()
+    local procedure CreateTypesOfSendDocument()
     var
         BETFNTypeOfSendDocument: Record "BET FN Type Of Send Document";
     begin

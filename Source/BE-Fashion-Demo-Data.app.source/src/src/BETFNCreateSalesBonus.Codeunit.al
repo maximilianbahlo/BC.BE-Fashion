@@ -6,9 +6,14 @@ codeunit 50530 "BET FN Create Sales Bonus"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo sales bonus
+    /// Creates BE-Fashion Demo sales bonus
     /// </summary>
-    local procedure CreateSalesBonusFNDemo(var BETFNSalesBonus: Record "BET FN Sales Bonus"; SalesBonusCode: Code[10]; SalesBonusDesc: Text[30]; SalesBonusAmount: Decimal; SalesBonusType: Integer)
+    /// <param name="BETFNSalesBonus"></param>
+    /// <param name="SalesBonusCode"></param>
+    /// <param name="SalesBonusDesc"></param>
+    /// <param name="SalesBonusAmount"></param>
+    /// <param name="SalesBonusType"></param>
+    local procedure CreateSalesBonus(var BETFNSalesBonus: Record "BET FN Sales Bonus"; SalesBonusCode: Code[10]; SalesBonusDesc: Text[30]; SalesBonusAmount: Decimal; SalesBonusType: Integer)
     begin
         BETFNSalesBonus.Init();
         BETFNSalesBonus.Code := SalesBonusCode;
@@ -19,25 +24,25 @@ codeunit 50530 "BET FN Create Sales Bonus"
     end;
 
     /// <summary>
-    /// Create sales bonus
+    /// Creates fashion sales bonus
     /// </summary>
     local procedure CreateSalesBonus()
     var
         BETFNSalesBonus: Record "BET FN Sales Bonus";
     begin
         Clear(BETFNSalesBonus);
-        CreateSalesBonusFNDemo(BETFNSalesBonus, 'AMT1', 'Betrag = 1,00', 1.00, 0);
+        CreateSalesBonus(BETFNSalesBonus, 'AMT1', 'Betrag = 1,00', 1.00, 0);
         Clear(BETFNSalesBonus);
-        CreateSalesBonusFNDemo(BETFNSalesBonus, 'AMT2', 'Betrag = 2,00', 2.00, 0);
+        CreateSalesBonus(BETFNSalesBonus, 'AMT2', 'Betrag = 2,00', 2.00, 0);
         Clear(BETFNSalesBonus);
-        CreateSalesBonusFNDemo(BETFNSalesBonus, 'AMT3', 'Betrag = 3,00', 3.00, 0);
+        CreateSalesBonus(BETFNSalesBonus, 'AMT3', 'Betrag = 3,00', 3.00, 0);
         Clear(BETFNSalesBonus);
-        CreateSalesBonusFNDemo(BETFNSalesBonus, 'PCTG1', 'Prozent = 1,00', 1.00, 1);
+        CreateSalesBonus(BETFNSalesBonus, 'PCTG1', 'Prozent = 1,00', 1.00, 1);
         Clear(BETFNSalesBonus);
-        CreateSalesBonusFNDemo(BETFNSalesBonus, 'PCTG2', 'Prozent = 1,50', 1.50, 1);
+        CreateSalesBonus(BETFNSalesBonus, 'PCTG2', 'Prozent = 1,50', 1.50, 1);
         Clear(BETFNSalesBonus);
-        CreateSalesBonusFNDemo(BETFNSalesBonus, 'PCTG3', 'Prozent = 2,00', 2.00, 1);
+        CreateSalesBonus(BETFNSalesBonus, 'PCTG3', 'Prozent = 2,00', 2.00, 1);
         Clear(BETFNSalesBonus);
-        CreateSalesBonusFNDemo(BETFNSalesBonus, 'PCTG4', 'Prozent = 2,75', 2.75, 1);
+        CreateSalesBonus(BETFNSalesBonus, 'PCTG4', 'Prozent = 2,75', 2.75, 1);
     end;
 }

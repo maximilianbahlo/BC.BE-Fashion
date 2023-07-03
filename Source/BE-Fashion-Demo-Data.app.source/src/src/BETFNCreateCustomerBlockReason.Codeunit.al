@@ -6,7 +6,7 @@ codeunit 50510 "BET FN Create Cust Block Rsn"
     end;
 
     /// <summary>
-    /// Create Customer Block Reason
+    /// Creates BE-Fashion Demo customer block reasons
     /// </summary>
     /// <param name="BETFNCustomerBlockReason"></param>
     /// <param name="Code"></param>
@@ -28,11 +28,12 @@ codeunit 50510 "BET FN Create Cust Block Rsn"
             BETFNCustomerBlockReason."Block Allocation" := BlockAllocation;
         if BlockShipment then
             BETFNCustomerBlockReason."Block Shipment" := BlockShipment;
+        BETFNCustomerBlockReason.CalcFields("No. of Customers");
         BETFNCustomerBlockReason.Insert(true);
     end;
 
     /// <summary>
-    /// Create Customer Block Reasons
+    /// Creates fashion customer block reasons
     /// </summary>
     local procedure CreateCustomerBlockReasons()
     var

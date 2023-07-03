@@ -6,7 +6,7 @@ codeunit 50528 "BET FN Create Report Setup"
     end;
 
     /// <summary>
-    /// Setup Single Report
+    /// Sets up single reports
     /// </summary>
     /// <param name="Usage"></param>
     /// <param name="ReportID"></param>
@@ -30,7 +30,7 @@ codeunit 50528 "BET FN Create Report Setup"
     end;
 
     /// <summary>
-    /// Setup Reports
+    /// Sets up fashion reports
     /// </summary>
     local procedure SetupReports()
     var

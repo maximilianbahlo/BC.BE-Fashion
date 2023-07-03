@@ -6,8 +6,16 @@ codeunit 50502 "BET FN Create Agent"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo agents
+    /// Creates BE-Fashion Demo agents
     /// </summary>
+    /// <param name="BETFNAgent"></param>
+    /// <param name="AgentCode"></param>
+    /// <param name="CommissionPctg"></param>
+    /// <param name="CommissionCode"></param>
+    /// <param name="Description"></param>
+    /// <param name="AccountingType"></param>
+    /// <param name="AssignedNo"></param>
+    /// <param name="AccountCommission"></param>
     local procedure CreateAgent(var BETFNAgent: Record "BET FN Agent"; AgentCode: Code[20]; CommissionPctg: Decimal; CommissionCode: Code[20]; Description: Text[50]; AccountingType: Option; AssignedNo: Code[20]; AccountCommission: Code[20])
     begin
         if not BETFNAgent.Get(AgentCode) then begin
@@ -30,6 +38,9 @@ codeunit 50502 "BET FN Create Agent"
     /// <summary>
     /// Assigns BE-Fashion Demo agents
     /// </summary>
+    /// <param name="BETFNAgentsAssigned"></param>
+    /// <param name="MainAgentCodeCode"></param>
+    /// <param name="SubAgentCodeCode"></param>
     local procedure AssignAgents(var BETFNAgentsAssigned: Record "BET FN Agents Assigned"; MainAgentCodeCode: Code[20]; SubAgentCodeCode: Code[20])
     begin
         if not BETFNAgentsAssigned.Get(MainAgentCodeCode, SubAgentCodeCode) then begin
@@ -40,9 +51,8 @@ codeunit 50502 "BET FN Create Agent"
         end;
     end;
 
-
     /// <summary>
-    /// Create agents
+    /// Creates and assigns fashion agents
     /// </summary>
     local procedure CreateAgents()
     var

@@ -6,8 +6,11 @@ codeunit 50505 "BET FN Create Cancel Reason"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo cancel reasons
+    /// Creates BE-Fashion Demo cancel reasons
     /// </summary>
+    /// <param name="BETFNCancelReason"></param>
+    /// <param name="CancelReasonCode"></param>
+    /// <param name="Description"></param>
     local procedure CreateCancelReason(var BETFNCancelReason: Record "BET FN Cancel Reason"; CancelReasonCode: Code[10]; Description: Text[50])
     begin
         BETFNCancelReason.Init();
@@ -17,7 +20,7 @@ codeunit 50505 "BET FN Create Cancel Reason"
     end;
 
     /// <summary>
-    /// Create cancel reasons
+    /// Creates fashion cancel reasons
     /// </summary>
     local procedure CreateCancelReasons()
     var

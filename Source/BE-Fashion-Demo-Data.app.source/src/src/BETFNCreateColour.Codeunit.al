@@ -7,9 +7,15 @@ codeunit 50506 "BET FN Create Colour"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo Colours
+    /// Creates BE-Fashion Demo colours
     /// </summary>
-    local procedure CreateColoursRGBFNDemo(var BETFNColour: Record "BET FN Colour"; ColourCode: Code[35]; ColourDescription: Text[50]; RGBValueRed: Integer; RGBValueGreen: Integer; RGBValueBlue: Integer)
+    /// <param name="BETFNColour"></param>
+    /// <param name="ColourCode"></param>
+    /// <param name="ColourDescription"></param>
+    /// <param name="RGBValueRed"></param>
+    /// <param name="RGBValueGreen"></param>
+    /// <param name="RGBValueBlue"></param>
+    local procedure CreateColoursRGB(var BETFNColour: Record "BET FN Colour"; ColourCode: Code[35]; ColourDescription: Text[50]; RGBValueRed: Integer; RGBValueGreen: Integer; RGBValueBlue: Integer)
     begin
         BETFNColour.Init();
         BETFNColour.Code := ColourCode;
@@ -21,10 +27,164 @@ codeunit 50506 "BET FN Create Colour"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo Statistic Colours
+    /// Creates fashion colours
+    /// </summary>
+    local procedure CreateColours()
+    var
+        BETFNColour: Record "BET FN Colour";
+    begin
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '000', 'ohne Farbangabe', 255, 255, 255);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '001', 'WEISS', 255, 255, 255);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '002', 'GELB', 255, 255, 0);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '003', 'BEIGE', 253, 210, 147);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '004', 'LINDGRÜN', 200, 230, 175);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '005', 'ERBSE', 210, 242, 178);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '006', 'GRÜN', 0, 102, 0);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '007', 'TURQUOISE', 122, 172, 172);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '008', 'ROSE', 255, 140, 198);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '009', 'ROT', 255, 0, 0);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '010', 'WEINROT', 180, 22, 0);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '011', 'BLEU', 217, 236, 255);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '012', 'BLAU', 0, 0, 255);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '013', 'MARINE', 0, 0, 76);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '014', 'CAKAO', 204, 121, 38);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '015', 'BRAUN', 153, 83, 13);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '016', 'PETROL', 0, 128, 128);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '017', 'GRAU', 140, 140, 127);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '018', 'ANTHRAZIT', 64, 64, 51);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '019', 'SCHWARZ', 0, 0, 0);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '020', 'GOLD', 235, 228, 101);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '021', 'CHAMPAGNER', 201, 166, 126);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '022', 'BRONZE', 255, 159, 64);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '023', 'SCHILF', 115, 178, 115);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '024', 'HEU', 210, 242, 178);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '025', 'OLIV', 76, 54, 0);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '026', 'CREME', 255, 251, 202);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '027', 'KUPFER', 204, 96, 0);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '028', 'TEINT', 215, 191, 155);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '029', 'COGNAC', 191, 86, 51);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '030', 'LILA', 70, 13, 127);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '031', 'BAHAMA', 167, 131, 71);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '032', 'ACAPULCO', 112, 88, 44);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '033', 'ESPRESSO', 85, 79, 64);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '034', 'PLATIN', 128, 128, 128);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '035', 'GRAPHIT', 173, 168, 165);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '036', 'CANDY', 189, 142, 117);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '037', 'TERRA', 176, 57, 0);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '038', 'ORANGE', 255, 128, 0);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '039', 'FLIEDER', 185, 127, 242);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '040', 'PINK', 255, 140, 198);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '041', 'SAND', 242, 233, 204);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '042', 'MOCCA', 75, 51, 35);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '043', 'CASHMERE', 231, 222, 180);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '044', 'NAVY', 0, 0, 128);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '045', 'DARKBROWN', 128, 64, 0);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '046', 'MERLOT', 128, 0, 64);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '047', 'FOREST', 0, 128, 0);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '048', 'FIGEROA', 64, 0, 128);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '049', 'TEAL', 64, 128, 128);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '050', 'MUSTARD', 216, 170, 31);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '051', 'DARK-FOREST', 0, 128, 0);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '052', 'MELLOW-FIG', 64, 0, 128);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '053', 'BLUE-TEAL', 64, 128, 128);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '054', 'SOFT-MUSTARD', 216, 170, 31);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '095', 'SCHWARZ/WEISS', 0, 0, 0);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '100', 'stoned', 150, 200, 250);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '101', 'dark stoned', 100, 113, 140);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '102', 'bleached', 170, 200, 210);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '103', 'used', 100, 100, 250);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '104', 'original', 0, 0, 200);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '105', 'blue black', 50, 100, 150);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '106', 'black stoned', 32, 65, 98);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '111', 'SILBER', 217, 217, 204);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '123', 'pink', 0, 0, 0);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '2055', 'blue', 0, 0, 200);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '2056', 'dark stone', 100, 113, 140);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '2057', '', 0, 0, 0);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '2089', '', 0, 0, 0);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '991', 'rot', 255, 0, 0);
+        Clear(BETFNColour);
+        CreateColoursRGB(BETFNColour, '992', 'kaki', 91, 103, 24);
+        Clear(BETFNColour);
+    end;
+
+    /// <summary>
+    /// Creates BE-Fashion Demo statistic colours
     /// </summary>
     /// <param name="BETFNStatisticColour"></param>
-    local procedure CreateStatisticColoursFNDemo(var BETFNStatisticColour: Record "BET FN Statistic Colour"; ColourCode: Code[10]; ColourDescription: Text[30])
+    /// <param name="ColourCode"></param>
+    /// <param name="ColourDescription"></param>
+    local procedure CreateStatisticColours(var BETFNStatisticColour: Record "BET FN Statistic Colour"; ColourCode: Code[10]; ColourDescription: Text[30])
     begin
         BETFNStatisticColour.Init();
         BETFNStatisticColour.Code := ColourCode;
@@ -33,8 +193,49 @@ codeunit 50506 "BET FN Create Colour"
     end;
 
     /// <summary>
-    /// Creates Colour Assigned data
+    /// Creates fashion statistic colours
     /// </summary>
+    local procedure CreateStatisticColours()
+    var
+        BETFNStatisticColour: Record "BET FN Statistic Colour";
+    begin
+        Clear(BETFNStatisticColour);
+        CreateStatisticColours(BETFNStatisticColour, '--', 'ohne Farbe');
+        Clear(BETFNStatisticColour);
+        CreateStatisticColours(BETFNStatisticColour, '00', 'weiß');
+        Clear(BETFNStatisticColour);
+        CreateStatisticColours(BETFNStatisticColour, '10', 'gelb');
+        Clear(BETFNStatisticColour);
+        CreateStatisticColours(BETFNStatisticColour, '15', 'orange');
+        Clear(BETFNStatisticColour);
+        CreateStatisticColours(BETFNStatisticColour, '20', 'rot');
+        Clear(BETFNStatisticColour);
+        CreateStatisticColours(BETFNStatisticColour, '30', 'lila');
+        Clear(BETFNStatisticColour);
+        CreateStatisticColours(BETFNStatisticColour, '40', 'blau');
+        Clear(BETFNStatisticColour);
+        CreateStatisticColours(BETFNStatisticColour, '50', 'grün');
+        Clear(BETFNStatisticColour);
+        CreateStatisticColours(BETFNStatisticColour, '60', 'braun');
+        Clear(BETFNStatisticColour);
+        CreateStatisticColours(BETFNStatisticColour, '70', 'grau');
+        Clear(BETFNStatisticColour);
+        CreateStatisticColours(BETFNStatisticColour, '80', 'beige');
+        Clear(BETFNStatisticColour);
+        CreateStatisticColours(BETFNStatisticColour, '90', 'schwarz');
+    end;
+
+    /// <summary>
+    /// Creates BE-Fashion Demo colours assigned
+    /// </summary>
+    /// <param name="BETFNColoursAssigned"></param>
+    /// <param name="ItemNo"></param>
+    /// <param name="ColourCode"></param>
+    /// <param name="ColourDescription"></param>
+    /// <param name="RGBValueRed"></param>
+    /// <param name="RGBValueGreen"></param>
+    /// <param name="RGBValueBlue"></param>
+    /// <param name="RGBValue"></param>
     local procedure CreateColourAssigned(var BETFNColoursAssigned: Record "BET FN Colours Assigned"; ItemNo: Code[20]; ColourCode: Code[35]; ColourDescription: Text[50]; RGBValueRed: Integer; RGBValueGreen: Integer; RGBValueBlue: Integer; RGBValue: Integer)
     begin
         BETFNColoursAssigned.Init();
@@ -49,192 +250,7 @@ codeunit 50506 "BET FN Create Colour"
     end;
 
     /// <summary>
-    /// Create olours
-    /// </summary>
-    local procedure CreateColours()
-    var
-        BETFNColour: Record "BET FN Colour";
-    begin
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '000', 'ohne Farbangabe', 255, 255, 255);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '001', 'WEISS', 255, 255, 255);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '002', 'GELB', 255, 255, 0);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '003', 'BEIGE', 253, 210, 147);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '004', 'LINDGRÜN', 200, 230, 175);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '005', 'ERBSE', 210, 242, 178);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '006', 'GRÜN', 0, 102, 0);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '007', 'TURQUOISE', 122, 172, 172);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '008', 'ROSE', 255, 140, 198);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '009', 'ROT', 255, 0, 0);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '010', 'WEINROT', 180, 22, 0);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '011', 'BLEU', 217, 236, 255);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '012', 'BLAU', 0, 0, 255);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '013', 'MARINE', 0, 0, 76);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '014', 'CAKAO', 204, 121, 38);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '015', 'BRAUN', 153, 83, 13);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '016', 'PETROL', 0, 128, 128);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '017', 'GRAU', 140, 140, 127);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '018', 'ANTHRAZIT', 64, 64, 51);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '019', 'SCHWARZ', 0, 0, 0);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '020', 'GOLD', 235, 228, 101);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '021', 'CHAMPAGNER', 201, 166, 126);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '022', 'BRONZE', 255, 159, 64);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '023', 'SCHILF', 115, 178, 115);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '024', 'HEU', 210, 242, 178);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '025', 'OLIV', 76, 54, 0);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '026', 'CREME', 255, 251, 202);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '027', 'KUPFER', 204, 96, 0);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '028', 'TEINT', 215, 191, 155);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '029', 'COGNAC', 191, 86, 51);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '030', 'LILA', 70, 13, 127);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '031', 'BAHAMA', 167, 131, 71);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '032', 'ACAPULCO', 112, 88, 44);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '033', 'ESPRESSO', 85, 79, 64);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '034', 'PLATIN', 128, 128, 128);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '035', 'GRAPHIT', 173, 168, 165);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '036', 'CANDY', 189, 142, 117);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '037', 'TERRA', 176, 57, 0);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '038', 'ORANGE', 255, 128, 0);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '039', 'FLIEDER', 185, 127, 242);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '040', 'PINK', 255, 140, 198);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '041', 'SAND', 242, 233, 204);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '042', 'MOCCA', 75, 51, 35);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '043', 'CASHMERE', 231, 222, 180);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '044', 'NAVY', 0, 0, 128);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '045', 'DARKBROWN', 128, 64, 0);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '046', 'MERLOT', 128, 0, 64);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '047', 'FOREST', 0, 128, 0);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '048', 'FIGEROA', 64, 0, 128);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '049', 'TEAL', 64, 128, 128);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '050', 'MUSTARD', 216, 170, 31);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '051', 'DARK-FOREST', 0, 128, 0);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '052', 'MELLOW-FIG', 64, 0, 128);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '053', 'BLUE-TEAL', 64, 128, 128);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '054', 'SOFT-MUSTARD', 216, 170, 31);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '095', 'SCHWARZ/WEISS', 0, 0, 0);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '100', 'stoned', 150, 200, 250);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '101', 'dark stoned', 100, 113, 140);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '102', 'bleached', 170, 200, 210);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '103', 'used', 100, 100, 250);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '104', 'original', 0, 0, 200);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '105', 'blue black', 50, 100, 150);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '106', 'black stoned', 32, 65, 98);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '111', 'SILBER', 217, 217, 204);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '123', 'pink', 0, 0, 0);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '2055', 'blue', 0, 0, 200);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '2056', 'dark stone', 100, 113, 140);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '2057', '', 0, 0, 0);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '2089', '', 0, 0, 0);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '991', 'rot', 255, 0, 0);
-        Clear(BETFNColour);
-        CreateColoursRGBFNDemo(BETFNColour, '992', 'kaki', 91, 103, 24);
-        Clear(BETFNColour);
-    end;
-
-    /// <summary>
-    /// Create Statistic Colours
-    /// </summary>
-    local procedure CreateStatisticColours()
-    var
-        BETFNStatisticColour: Record "BET FN Statistic Colour";
-    begin
-        Clear(BETFNStatisticColour);
-        CreateStatisticColoursFNDemo(BETFNStatisticColour, '--', 'ohne Farbe');
-        Clear(BETFNStatisticColour);
-        CreateStatisticColoursFNDemo(BETFNStatisticColour, '00', 'weiß');
-        Clear(BETFNStatisticColour);
-        CreateStatisticColoursFNDemo(BETFNStatisticColour, '10', 'gelb');
-        Clear(BETFNStatisticColour);
-        CreateStatisticColoursFNDemo(BETFNStatisticColour, '15', 'orange');
-        Clear(BETFNStatisticColour);
-        CreateStatisticColoursFNDemo(BETFNStatisticColour, '20', 'rot');
-        Clear(BETFNStatisticColour);
-        CreateStatisticColoursFNDemo(BETFNStatisticColour, '30', 'lila');
-        Clear(BETFNStatisticColour);
-        CreateStatisticColoursFNDemo(BETFNStatisticColour, '40', 'blau');
-        Clear(BETFNStatisticColour);
-        CreateStatisticColoursFNDemo(BETFNStatisticColour, '50', 'grün');
-        Clear(BETFNStatisticColour);
-        CreateStatisticColoursFNDemo(BETFNStatisticColour, '60', 'braun');
-        Clear(BETFNStatisticColour);
-        CreateStatisticColoursFNDemo(BETFNStatisticColour, '70', 'grau');
-        Clear(BETFNStatisticColour);
-        CreateStatisticColoursFNDemo(BETFNStatisticColour, '80', 'beige');
-        Clear(BETFNStatisticColour);
-        CreateStatisticColoursFNDemo(BETFNStatisticColour, '90', 'schwarz');
-    end;
-
-    /// <summary>
-    /// Create Colours Assigned
+    /// Creates fashion colours assigned
     /// </summary>
     procedure CreateColoursAssigned()
     var
@@ -858,6 +874,8 @@ codeunit 50506 "BET FN Create Colour"
         CreateColourAssigned(BETFNColoursAssigned, '5000070', '019', 'BLACK', 0, 0, 0, 0);
         Clear(BETFNColoursAssigned);
         CreateColourAssigned(BETFNColoursAssigned, '5000071', '001', 'White', 255, 255, 255, 16777215);
+        Clear(BETFNColoursAssigned);
+        CreateColourAssigned(BETFNColoursAssigned, '5000071', '002', 'GELB', 255, 255, 0, 16777215);
         Clear(BETFNColoursAssigned);
         CreateColourAssigned(BETFNColoursAssigned, '5000072', '006', 'GRÜN', 0, 255, 64, 4259584);
         Clear(BETFNColoursAssigned);

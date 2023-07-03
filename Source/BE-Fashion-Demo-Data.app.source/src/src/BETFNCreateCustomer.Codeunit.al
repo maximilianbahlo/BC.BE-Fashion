@@ -7,6 +7,7 @@ codeunit 50509 "BET FN Create Customer"
         Codeunit.Run(Codeunit::"BET FN Create Agent");
         CreateCustomerGroups();
         CreateFashionData();
+        AddCustomerBlockReasonCodes();
     end;
 
     var
@@ -15,97 +16,97 @@ codeunit 50509 "BET FN Create Customer"
         PreviousCurrencyCode: Code[10];
 
     /// <summary>
-    /// Insert Standard CRONUS Data for Customer
+    /// Inserts Standard CRONUS Data for Customer
     /// </summary>
-    /// <param name="No."></param>
+    /// <param name="No"></param>
     /// <param name="Name"></param>
     /// <param name="Address"></param>
-    /// <param name="Post Code"></param>
+    /// <param name="PostCode"></param>
     /// <param name="City"></param>
-    /// <param name="Shipment Method Code"></param>
+    /// <param name="ShipmentMethodCode"></param>
     /// <param name="County"></param>
-    /// <param name="Currency Code"></param>
-    /// <param name="Country/Region Code"></param>
-    /// <param name="Location Code"></param>
-    /// <param name="VAT Registration No."></param>
-    /// <param name="Territory Code"></param>
+    /// <param name="CurrencyCode"></param>
+    /// <param name="CountryRegionCode"></param>
+    /// <param name="LocationCode"></param>
+    /// <param name="VATRegistrationNo"></param>
+    /// <param name="TerritoryCode"></param>
     /// <param name="Address2"></param>
     /// <param name="GLN"></param>
-    /// <param name="Language Code"></param>
+    /// <param name="LanguageCode"></param>
     /// <param name="Contact"></param>
-    /// <param name="Customer Posting Group"></param>
-    /// <param name="Gen. Bus. Posting Group"></param>
-    /// <param name="Payment Terms Code"></param>
-    /// <param name="Customer Disc. Group"></param>
-    /// <param name="Salesperson Code"></param>
-    local procedure InsertStandardData("No.": Code[20]; Name: Text[100]; Address: Text[100];
-    "Post Code": Text[30]; City: Text[30]; "Shipment Method Code": Code[10]; County: Text[30];
-    "Currency Code": Code[10]; "Country/Region Code": Code[10];
-    "Location Code": Code[10]; "VAT Registration No.": Text[20]; "Territory Code": Code[10];
-    "Address 2": Text[50]; GLN: Text[13]; "Language Code": Code[10]; Contact: Text[100];
-    "Customer Posting Group": Code[20]; "Gen. Bus. Posting Group": Code[20];
-    "Payment Terms Code": Code[10]; "Customer Disc. Group": Code[20]; "Salesperson Code": Code[20])
+    /// <param name="CustomerPostingGroup"></param>
+    /// <param name="GenBusPostingGroup"></param>
+    /// <param name="PaymentTermsCode"></param>
+    /// <param name="CustomerDiscGroup"></param>
+    /// <param name="SalespersonCode"></param>
+    local procedure InsertStandardData(No: Code[20]; Name: Text[100]; Address: Text[100];
+    PostCode: Text[30]; City: Text[30]; ShipmentMethodCode: Code[10]; County: Text[30];
+    CurrencyCode: Code[10]; CountryRegionCode: Code[10];
+    LocationCode: Code[10]; VATRegistrationNo: Text[20]; TerritoryCode: Code[10];
+    Address2: Text[50]; GLN: Text[13]; LanguageCode: Code[10]; Contact: Text[100];
+    CustomerPostingGroup: Code[20]; GenBusPostingGroup: Code[20];
+    PaymentTermsCode: Code[10]; CustomerDiscGroup: Code[20]; SalespersonCode: Code[20])
     var
         DemoDataSetup: Record "BET FN Demo Data Setup";
     begin
         DemoDataSetup.Get();
-        if "Currency Code" = DemoDataSetup."Currency Code" then
-            "Currency Code" := '';
+        if CurrencyCode = DemoDataSetup."Currency Code" then
+            CurrencyCode := '';
 
         Customer.Init();
-        Customer.Validate("No.", "No.");
+        Customer.Validate("No.", No);
         Customer.Validate(Name, Name);
         Customer.Address := Address;
-        if "Country/Region Code" = DemoDataSetup."Country/Region Code" then
+        if CountryRegionCode = DemoDataSetup."Country/Region Code" then
             Customer.Validate("Country/Region Code", '')
         else
-            Customer.Validate("Country/Region Code", "Country/Region Code");
-        Customer."Post Code" := "Post Code";
+            Customer.Validate("Country/Region Code", CountryRegionCode);
+        Customer."Post Code" := PostCode;
         Customer.City := City;
-        Customer.Validate("Currency Code", "Currency Code");
-        Customer.Validate("Shipment Method Code", "Shipment Method Code");
+        Customer.Validate("Currency Code", CurrencyCode);
+        Customer.Validate("Shipment Method Code", ShipmentMethodCode);
         Customer."Combine Shipments" := true;
         Customer."Print Statements" := true;
-        Customer."Address 2" := "Address 2";
+        Customer."Address 2" := Address2;
         Customer.County := County;
 
         case PreviousCurrencyCode of
-            "Currency Code":
+            CurrencyCode:
                 Counter := Counter + 1;
             else begin
-                PreviousCurrencyCode := "Currency Code";
+                PreviousCurrencyCode := CurrencyCode;
                 Counter := 1;
             end;
         end;
 
         case (Counter - 1) mod 3 of
             0:
-                Customer.Validate("Payment Terms Code", "Payment Terms Code");
+                Customer.Validate("Payment Terms Code", PaymentTermsCode);
             1:
                 begin
                     Customer."Customer Disc. Group" := DemoDataSetup.RetailCode;
-                    Customer.Validate("Payment Terms Code", "Payment Terms Code");
+                    Customer.Validate("Payment Terms Code", PaymentTermsCode);
                 end;
             2:
                 begin
-                    Customer."Customer Disc. Group" := "Customer Disc. Group";
-                    Customer.Validate("Payment Terms Code", "Payment Terms Code");
+                    Customer."Customer Disc. Group" := CustomerDiscGroup;
+                    Customer.Validate("Payment Terms Code", PaymentTermsCode);
                 end;
         end;
 
-        Customer."Location Code" := "Location Code";
-        Customer."VAT Registration No." := "VAT Registration No.";
+        Customer."Location Code" := LocationCode;
+        Customer."VAT Registration No." := VATRegistrationNo;
         Customer.Validate(GLN, GLN);
 
-        if "Currency Code" = '' then
-            Customer.Validate("Salesperson Code", "Salesperson Code")
+        if CurrencyCode = '' then
+            Customer.Validate("Salesperson Code", SalespersonCode)
         else
-            Customer.Validate("Salesperson Code", "Salesperson Code");
+            Customer.Validate("Salesperson Code", SalespersonCode);
 
-        Customer."Customer Posting Group" := "Customer Posting Group";
-        Customer.Validate("Gen. Bus. Posting Group", "Gen. Bus. Posting Group");
-        Customer."Language Code" := "Language Code";
-        Customer."Territory Code" := "Territory Code";
+        Customer."Customer Posting Group" := CustomerPostingGroup;
+        Customer.Validate("Gen. Bus. Posting Group", GenBusPostingGroup);
+        Customer."Language Code" := LanguageCode;
+        Customer."Territory Code" := TerritoryCode;
         Customer.Insert(true);
 
         Customer.Validate(Contact, Contact);
@@ -113,7 +114,7 @@ codeunit 50509 "BET FN Create Customer"
     end;
 
     /// <summary>
-    /// CRONUS Data
+    /// Creates CRONUS data
     /// </summary>
     local procedure CreateStandardData()
     begin
@@ -350,6 +351,9 @@ codeunit 50509 "BET FN Create Customer"
         InsertStandardData('IC1030', 'Cronus Cardoxy Procurement', 'Geradeausweg 77', 'DE-20097', 'Hamburg', '', '', '', 'DE', '', '111111111', '', '', '', 'DEU', '', 'INLAND', 'INLAND', '1M(8T)', '', '');
     end;
 
+    /// <summary>
+    /// Sets Is Head Establishment and Organization Unit to true for some customers
+    /// </summary>
     local procedure IsHeadEstablishmentAndOrganizationUnit()
     begin
         Customer.Get(10200);
@@ -419,7 +423,7 @@ codeunit 50509 "BET FN Create Customer"
     end;
 
     /// <summary>
-    /// Create Customer Group
+    /// Creates BE-Fashion Demo customer groups
     /// </summary>
     /// <param name="BETFNCustomerGroup"></param>
     /// <param name="Code"></param>
@@ -432,6 +436,9 @@ codeunit 50509 "BET FN Create Customer"
         BETFNCustomerGroup.Insert(true);
     end;
 
+    /// <summary>
+    /// Creates fashion customer groups
+    /// </summary>
     local procedure CreateCustomerGroups()
     var
         BETFNCustomerGroup: Record "BET FN Customer Group";
@@ -457,47 +464,48 @@ codeunit 50509 "BET FN Create Customer"
     end;
 
     /// <summary>
-    /// Insert Fashion Data for Customer
+    /// Inserts Fashion data for Customer
     /// </summary>
-    /// <param name="No."></param>
-    /// <param name="BET FN Organization Unit No"></param>
-    /// <param name="BET FN Customer Struc Sortg"></param>
-    /// <param name="BET FN Type Of Send Cr Memo"></param>
-    /// <param name="BET FN Type Of Send Invoice"></param>
-    /// <param name="BET FN Agent No"></param>
-    /// <param name="BET FN Customer Type"></param>
-    /// <param name="BET FN Head Establishment No"></param>
-    /// <param name="BET FN Branch No"></param>
-    /// <param name="BET FN Customer Group"></param>
-    /// <param name="BET FN EDI Partner Code"></param>
-    /// <param name="BET FN Customer Block Rsn Code"></param>
-    local procedure InsertFashionData("No.": Code[20]; "BET FN Organization Unit No": Code[20]; "BET FN Customer Struc Sortg": Integer;
-    "BET FN Type Of Send Cr Memo": Code[10]; "BET FN Type Of Send Invoice": Code[10]; "BET FN Agent No": Code[20];
-    "BET FN Customer Type": Enum "BET FN Customer Type"; "BET FN Head Establishment No": Code[20]; "BET FN Branch No": Code[10];
-    "BET FN Customer Group": Code[20]; "BET FN EDI Partner Code": Code[10]; "BET FN Customer Block Rsn Code": Code[10]; IsCustomer: Boolean)
+    /// <param name="No"></param>
+    /// <param name="OrganizationUnitNo"></param>
+    /// <param name="CustomerStrucSortg"></param>
+    /// <param name="TypeOfSendCrMemo"></param>
+    /// <param name="TypeOfSendInvoice"></param>
+    /// <param name="AgentNo"></param>
+    /// <param name="CustomerType"></param>
+    /// <param name="HeadEstablishmentNo"></param>
+    /// <param name="BranchNo"></param>
+    /// <param name="CustomerGroup"></param>
+    /// <param name="EDIPartnerCode"></param>
+    /// <param name="CustomerBlockRsnCode"></param>
+    /// <param name="IsCustomer"></param>
+    local procedure InsertFashionData(No: Code[20]; OrganizationUnitNo: Code[20]; CustomerStrucSortg: Integer;
+    TypeOfSendCrMemo: Code[10]; TypeOfSendInvoice: Code[10]; AgentNo: Code[20];
+    CustomerType: Enum "BET FN Customer Type"; HeadEstablishmentNo: Code[20]; BranchNo: Code[10];
+    CustomerGroup: Code[20]; EDIPartnerCode: Code[10]; CustomerBlockRsnCode: Code[10]; IsCustomer: Boolean)
     begin
-        Customer.Get("No.");
+        Customer.Get(No);
 
-        if "BET FN Head Establishment No" <> '' then
-            Customer.Validate("BET FN Head Establishment No", "BET FN Head Establishment No");
-        Customer.Validate("BET FN Organization Unit No", "BET FN Organization Unit No");
+        if HeadEstablishmentNo <> '' then
+            Customer.Validate("BET FN Head Establishment No", HeadEstablishmentNo);
+        Customer.Validate("BET FN Organization Unit No", OrganizationUnitNo);
         if IsCustomer then
             Customer.Validate("BET FN Is Customer", IsCustomer);
-        Customer."BET FN Customer Struc Sortg" := "BET FN Customer Struc Sortg";
-        Customer.Validate("BET FN Type Of Send Cr Memo", "BET FN Type Of Send Cr Memo");
-        Customer.Validate("BET FN Type Of Send Invoice", "BET FN Type Of Send Invoice");
-        Customer."BET FN Agent No" := "BET FN Agent No";
-        Customer."BET FN Customer Type" := "BET FN Customer Type";
-        Customer."BET FN Branch No" := "BET FN Branch No";
-        Customer."BET FN Customer Group" := "BET FN Customer Group";
-        Customer."BET FN EDI Partner Code" := "BET FN EDI Partner Code";
-        Customer."BET FN Customer Block Rsn Code" := "BET FN Customer Block Rsn Code";
+        Customer."BET FN Customer Struc Sortg" := CustomerStrucSortg;
+        Customer.Validate("BET FN Type Of Send Cr Memo", TypeOfSendCrMemo);
+        Customer.Validate("BET FN Type Of Send Invoice", TypeOfSendInvoice);
+        Customer."BET FN Agent No" := AgentNo;
+        Customer."BET FN Customer Type" := CustomerType;
+        Customer."BET FN Branch No" := BranchNo;
+        Customer."BET FN Customer Group" := CustomerGroup;
+        Customer."BET FN EDI Partner Code" := EDIPartnerCode;
+        Customer."BET FN Customer Block Rsn Code" := CustomerBlockRsnCode;
 
         Customer.Modify(true);
     end;
 
     /// <summary>
-    /// Fashion Data
+    /// Creates Fashion data
     /// </summary>
     local procedure CreateFashionData()
     begin
@@ -731,5 +739,38 @@ codeunit 50509 "BET FN Create Customer"
         InsertFashionData('IC1020', '', 0, '', '', '', Customer."BET FN Customer Type"::"Whole Sale Customer", '', '', '', '', '', false);
         InsertFashionData('IC1030', '', 0, '', '', '', Customer."BET FN Customer Type"::"Whole Sale Customer", '', '', '', '', '', false);
     end;
+
+    /// <summary>
+    /// Adds customer block reason code
+    /// </summary>
+    /// <param name="No"></param>
+    /// <param name="CustomerBlockRsnCode"></param>
+    local procedure AddCustomerBlockReasonCode(No: Code[20]; CustomerBlockRsnCode: Code[10])
+    begin
+        Customer.Get(No);
+        Customer."BET FN Customer Block Rsn Code" := CustomerBlockRsnCode;
+        Customer.Modify(true);
+    end;
+
+    /// <summary>
+    /// Adds fashion customer block reason code
+    /// </summary>
+    local procedure AddCustomerBlockReasonCodes()
+    begin
+        AddCustomerBlockReasonCode('11412', '000');
+        AddCustomerBlockReasonCode('11538', '000');
+        AddCustomerBlockReasonCode('11720', '000');
+        AddCustomerBlockReasonCode('12523', '000');
+        AddCustomerBlockReasonCode('14478', '000');
+        AddCustomerBlockReasonCode('14528', '000');
+        AddCustomerBlockReasonCode('D00220', '000');
+        AddCustomerBlockReasonCode('D00250', '000');
+        AddCustomerBlockReasonCode('D00260', '000');
+        AddCustomerBlockReasonCode('D00270', '000');
+        AddCustomerBlockReasonCode('D00310', '000');
+        AddCustomerBlockReasonCode('D00330', '000');
+    end;
+
+
 }
 

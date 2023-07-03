@@ -6,8 +6,12 @@ codeunit 50507 "BET FN Create Commission"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo commissions
+    /// Creates BE-Fashion Demo commissions
     /// </summary>
+    /// <param name="BETFNCommission"></param>
+    /// <param name="CommissionCode"></param>
+    /// <param name="Description"></param>
+    /// <param name="CommissionType"></param>
     local procedure CreateCommission(var BETFNCommission: Record "BET FN Commission"; CommissionCode: Code[20]; Description: Text[50]; CommissionType: Option)
     begin
         BETFNCommission.Init();
@@ -18,8 +22,13 @@ codeunit 50507 "BET FN Create Commission"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo commission lines
+    /// Creates BE-Fashion Demo commission lines
     /// </summary>
+    /// <param name="BETFNCommissionLine"></param>
+    /// <param name="CommissionCode"></param>
+    /// <param name="MinAmount"></param>
+    /// <param name="MaxAmount"></param>
+    /// <param name="CommissionPctg"></param>
     local procedure CreateCommissionLine(var BETFNCommissionLine: Record "BET FN Commission Line"; CommissionCode: Code[10]; MinAmount: Decimal; MaxAmount: Decimal; CommissionPctg: Decimal)
     begin
         BETFNCommissionLine.Init();
@@ -31,7 +40,7 @@ codeunit 50507 "BET FN Create Commission"
     end;
 
     /// <summary>
-    /// Create commissions
+    /// Creates fashion commissions with comission lines
     /// </summary>
     local procedure CreateCommissions()
     var

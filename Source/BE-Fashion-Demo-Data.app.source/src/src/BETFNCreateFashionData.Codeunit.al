@@ -8,10 +8,11 @@ codeunit 50519 "BET FN Create Fashion Data"
         CreateGeneralLedgerSetupSettings();
         SetCompanyInformationDemoData();
         SingleIndentAllowed();
+        UseVendorColourAsInternal();
     end;
 
     /// <summary>
-    /// Checking if new Sales Price feature is enabled 
+    /// Checks if new Sales Price feature is enabled 
     /// </summary>
     local procedure CheckNewSalesPriceFeatureEnabled()
     var
@@ -25,7 +26,7 @@ codeunit 50519 "BET FN Create Fashion Data"
     end;
 
     /// <summary>
-    /// Insert Fashion and CRONUS setup tables
+    /// Inserts Fashion and CRONUS setup tables
     /// </summary>
     local procedure InsertSetupTables()
     var
@@ -111,7 +112,7 @@ codeunit 50519 "BET FN Create Fashion Data"
     end;
 
     /// <summary>
-    /// Disable Barcode Creation with BE-Code
+    /// Disables Barcode Creation with BE-Code
     /// </summary>
     local procedure DisableBarcodeCreationWithBECode()
     var
@@ -125,7 +126,7 @@ codeunit 50519 "BET FN Create Fashion Data"
     end;
 
     /// <summary>
-    /// Create General Ledger Setup Settings
+    /// Creates General Ledger Setup Settings
     /// </summary>
     local procedure CreateGeneralLedgerSetupSettings()
     var
@@ -139,7 +140,7 @@ codeunit 50519 "BET FN Create Fashion Data"
     end;
 
     /// <summary>
-    /// Set Company Information
+    /// Sets Company Information
     /// </summary>
     local procedure SetCompanyInformationDemoData()
     var
@@ -181,7 +182,7 @@ codeunit 50519 "BET FN Create Fashion Data"
     end;
 
     /// <summary>
-    /// Allow Single Indent
+    /// Allows Single Indent
     /// </summary>
     local procedure SingleIndentAllowed()
     var
@@ -189,6 +190,18 @@ codeunit 50519 "BET FN Create Fashion Data"
     begin
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Single Ident Allowed" := true;
+        BETFNFashionSetup.Modify();
+    end;
+
+    /// <summary>
+    /// Uses Vendor Colour as Internal
+    /// </summary>
+    local procedure UseVendorColourAsInternal()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Use Vendor Colour as Internal" := true;
         BETFNFashionSetup.Modify();
     end;
 }

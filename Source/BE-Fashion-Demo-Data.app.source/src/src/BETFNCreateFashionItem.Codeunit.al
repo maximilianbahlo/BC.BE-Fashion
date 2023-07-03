@@ -14,125 +14,125 @@ codeunit 50517 "BET FN Create Fashion Item"
     end;
 
     /// <summary>
-    /// Insert Standard Data
+    /// Inserts Standard Data
     /// </summary>
-    /// <param name="No."></param>
+    /// <param name="Item"></param>
+    /// <param name="No"></param>
     /// <param name="Description"></param>
-    /// <param name="Search Description"></param>
-    /// <param name="Base Unit of Measure"></param>
+    /// <param name="SearchDescription"></param>
+    /// <param name="BaseUnitOfMeasure"></param>
     /// <param name="Type"></param>
-    /// <param name="Inventory Posting Group"></param>
-    /// <param name="Unit Price"></param>
-    /// <param name="Profit %"></param>
-    /// <param name="Costing Method"></param>
-    /// <param name="Unit Cost"></param>
-    /// <param name="Standard Cost"></param>
-    /// <param name="Last Direct Cost"></param>
-    /// <param name="Cost is Adjusted"></param>
-    /// <param name="Allow Online Adjustment"></param>
-    /// <param name="Vendor No."></param>
-    /// <param name="Vendor Item No."></param>
-    /// <param name="VAT Bus. Posting Gr. (Price)"></param>
-    /// <param name="Gen. Prod. Posting Group"></param>
-    /// <param name="Picture"></param>
-    /// <param name="No. Series"></param>
-    /// <param name="VAT Prod. Posting Group"></param>
+    /// <param name="InventoryPostingGroup"></param>
+    /// <param name="UnitPrice"></param>
+    /// <param name="Profit"></param>
+    /// <param name="CostingMethod"></param>
+    /// <param name="UnitCost"></param>
+    /// <param name="StandardCost"></param>
+    /// <param name="LastDirectCost"></param>
+    /// <param name="CostIsAdjusted"></param>
+    /// <param name="AllowOnlineAdjustment"></param>
+    /// <param name="VendorNo"></param>
+    /// <param name="VendorItemNo"></param>
+    /// <param name="VATBusPostingGrPrice"></param>
+    /// <param name="GenProdPostingGroup"></param>
+    /// <param name="NoSeries"></param>
+    /// <param name="VATProdPostingGroup"></param>
     /// <param name="Reserve"></param>
-    /// <param name="Low-Level Code"></param>
-    /// <param name="Sales Unit of Measure"></param>
-    /// <param name="Purch. Unit of Measure"></param>
-    /// <param name="Item Category Code"></param>
-    /// <param name="Country/Region of Origin Code"></param>
-    /// <param name="Use Cross-Docking"></param>
-    /// <param name="Routing No."></param>
-    /// <param name="Production BOM No."></param>
-    /// <param name="Tariff No."></param>
-    /// <param name="Price Includes VAT"></param>
-    local procedure InsertStandardData(var Item: Record Item; "No.": Code[20]; Description: Text[100]; "Search Description": Code[100];
-                    "Base Unit of Measure": Code[10]; Type: Enum "Item Type"; "Inventory Posting Group": Code[20];
-                    "Unit Price": Decimal; "Profit %": Decimal; "Costing Method": Enum "Costing Method"; "Unit Cost": Decimal; "Standard Cost": Decimal;
-                    "Last Direct Cost": Decimal; "Cost is Adjusted": Boolean; "Allow Online Adjustment": Boolean; "Vendor No.": Code[20];
-                    "Vendor Item No.": Text[50]; "VAT Bus. Posting Gr. (Price)": Code[20]; "Gen. Prod. Posting Group": Code[20]; "No. Series": Code[20]; "VAT Prod. Posting Group": Code[20];
-                    Reserve: Enum "Reserve Method"; "Low-Level Code": Integer; "Sales Unit of Measure": Code[10]; "Purch. Unit of Measure": Code[10]; "Item Category Code": Code[20]; "Country/Region of Origin Code": Code[10];
-                    "Use Cross-Docking": Boolean; "Routing No.": Code[20]; "Production BOM No.": Code[20]; "Tariff No.": Code[20]; "Price Includes VAT": Boolean)
+    /// <param name="LowLevelCode"></param>
+    /// <param name="SalesUnitOfMeasure"></param>
+    /// <param name="PurchUnitOfMeasure"></param>
+    /// <param name="ItemCategoryCode"></param>
+    /// <param name="CountryRegionOfOriginCode"></param>
+    /// <param name="UseCrossDocking"></param>
+    /// <param name="RoutingNo"></param>
+    /// <param name="ProductionBOMNo"></param>
+    /// <param name="TariffNo"></param>
+    /// <param name="PriceIncludesVAT"></param>
+    local procedure InsertStandardData(var Item: Record Item; No: Code[20]; Description: Text[100]; SearchDescription: Code[100];
+                    BaseUnitOfMeasure: Code[10]; Type: Enum "Item Type"; InventoryPostingGroup: Code[20];
+                    UnitPrice: Decimal; Profit: Decimal; CostingMethod: Enum "Costing Method"; UnitCost: Decimal; StandardCost: Decimal;
+                    LastDirectCost: Decimal; CostIsAdjusted: Boolean; AllowOnlineAdjustment: Boolean; VendorNo: Code[20];
+                    VendorItemNo: Text[50]; VATBusPostingGrPrice: Code[20]; GenProdPostingGroup: Code[20]; NoSeries: Code[20]; VATProdPostingGroup: Code[20];
+                    Reserve: Enum "Reserve Method"; LowLevelCode: Integer; SalesUnitOfMeasure: Code[10]; PurchUnitOfMeasure: Code[10]; ItemCategoryCode: Code[20]; CountryRegionOfOriginCode: Code[10];
+                    UseCrossDocking: Boolean; RoutingNo: Code[20]; ProductionBOMNo: Code[20]; TariffNo: Code[20]; PriceIncludesVAT: Boolean)
     var
         ItemUnitofMeasure: Record "Item Unit of Measure";
         BETFNLibInventory: Codeunit "BET FN Lib. Inventory";
     begin
         Item.Init();
-        Item.Validate("No.", "No.");
+        Item.Validate("No.", No);
         Item.Validate(Description, Description);
-        Item."Search Description" := "Search Description";
+        Item."Search Description" := SearchDescription;
         Item.Insert(true);
-        Item.Validate("Base Unit of Measure", "Base Unit of Measure");
+        Item.Validate("Base Unit of Measure", BaseUnitOfMeasure);
         Item.Validate(Type, Type);
-        if "Inventory Posting Group" <> '' then
-            Item.Validate("Inventory Posting Group", "Inventory Posting Group");
-        Item.Validate("Unit Price", "Unit Price");
-        Item.Validate("Profit %", "Profit %");
-        Item.Validate("Costing Method", "Costing Method");
-        Item.Validate("Unit Cost", "Unit Cost");
-        Item.Validate("Standard Cost", "Standard Cost");
-        Item."Last Direct Cost" := "Last Direct Cost";
-        Item."Cost is Adjusted" := "Cost is Adjusted";
-        Item."Allow Online Adjustment" := "Allow Online Adjustment";
-        Item.Validate("Vendor No.", "Vendor No.");
-        Item."Vendor Item No." := "Vendor Item No.";
-        if "VAT Bus. Posting Gr. (Price)" <> '' then
-            Item.Validate("VAT Bus. Posting Gr. (Price)", "VAT Bus. Posting Gr. (Price)");
-        Item.Validate("Gen. Prod. Posting Group", "Gen. Prod. Posting Group");
-        Item."No. Series" := "No. Series";
-        Item.Validate("VAT Prod. Posting Group", "VAT Prod. Posting Group");
+        if InventoryPostingGroup <> '' then
+            Item.Validate("Inventory Posting Group", InventoryPostingGroup);
+        Item.Validate("Unit Price", UnitPrice);
+        Item.Validate("Profit %", Profit);
+        Item.Validate("Costing Method", CostingMethod);
+        Item.Validate("Unit Cost", UnitCost);
+        Item.Validate("Standard Cost", StandardCost);
+        Item."Last Direct Cost" := LastDirectCost;
+        Item."Cost is Adjusted" := CostIsAdjusted;
+        Item."Allow Online Adjustment" := AllowOnlineAdjustment;
+        Item.Validate("Vendor No.", VendorNo);
+        Item."Vendor Item No." := VendorItemNo;
+        if VATBusPostingGrPrice <> '' then
+            Item.Validate("VAT Bus. Posting Gr. (Price)", VATBusPostingGrPrice);
+        Item.Validate("Gen. Prod. Posting Group", GenProdPostingGroup);
+        Item."No. Series" := NoSeries;
+        Item.Validate("VAT Prod. Posting Group", VATProdPostingGroup);
         Item.Validate(Reserve, Reserve);
-        Item."Low-Level Code" := "Low-Level Code";
-        Item."Sales Unit of Measure" := "Sales Unit of Measure";
-        Item."Purch. Unit of Measure" := "Purch. Unit of Measure";
-        Item.Validate("Item Category Code", "Item Category Code");
-        Item."Country/Region of Origin Code" := "Country/Region of Origin Code";
-        Item."Use Cross-Docking" := "Use Cross-Docking";
-        Item."Routing No." := "Routing No.";
-        Item."Production BOM No." := "Production BOM No.";
-        Item.Validate("Tariff No.", "Tariff No.");
-        Item."Price Includes VAT" := "Price Includes VAT";
+        Item."Low-Level Code" := LowLevelCode;
+        Item."Sales Unit of Measure" := SalesUnitOfMeasure;
+        Item."Purch. Unit of Measure" := PurchUnitOfMeasure;
+        Item.Validate("Item Category Code", ItemCategoryCode);
+        Item."Country/Region of Origin Code" := CountryRegionOfOriginCode;
+        Item."Use Cross-Docking" := UseCrossDocking;
+        Item."Routing No." := RoutingNo;
+        Item."Production BOM No." := ProductionBOMNo;
+        Item.Validate("Tariff No.", TariffNo);
+        Item."Price Includes VAT" := PriceIncludesVAT;
     end;
 
     /// <summary>
-    /// Insert Fashion Data
+    /// Inserts Fashion Data
     /// </summary>
-    /// <param name="No."></param>
-    /// <param name="BET FN Identification Nos Type"></param>
-    /// <param name="BET FN Season"></param>
-    /// <param name="BET FN Brand"></param>
-    /// <param name="BET FN Division"></param>
-    /// <param name="BET FN Main Waregroup"></param>
-    /// <param name="BET FN Label Price LCY"></param>
-    /// <param name="BET FN Label Type"></param>
-    /// <param name="BET FN In Seas Item Trkg Activ"></param>
-    /// <param name="BET FN In Seas Show Item Trkg"></param>
-    /// <param name="BET FN Ingredient"></param>
-    /// <param name="BET FN FDim3"></param>
-    local procedure InsertFashionData(var Item: Record Item; "BET FN Identification Nos Type": Option; "BET FN Season": Code[10];
-                    "BET FN Brand": Code[10]; "BET FN Division": Code[10]; "BET FN Main Waregroup": Code[10]; "BET FN Label Price LCY": Decimal;
-                    "BET FN Label Type": Code[10]; "BET FN In Seas Item Trkg Activ": Boolean;
-                    "BET FN In Seas Show Item Trkg": Boolean; "BET FN Ingredient": Boolean; "BET FN FDim3": Code[20]; SystemId: GUID)
+    /// <param name="Item"></param>
+    /// <param name="Identification NosType"></param>
+    /// <param name="Season"></param>
+    /// <param name="Brand"></param>
+    /// <param name="Division"></param>
+    /// <param name="MainWaregroup"></param>
+    /// <param name="LabelPriceLCY"></param>
+    /// <param name="LabelType"></param>
+    /// <param name="InSeasItemTrkgActiv"></param>
+    /// <param name="InSeasShowItemTrkg"></param>
+    /// <param name="Ingredient"></param>
+    /// <param name="FDim3"></param>
+    /// <param name="SystemId"></param>
+    local procedure InsertFashionData(var Item: Record Item; "Identification NosType": Option; Season: Code[10];
+                    Brand: Code[10]; Division: Code[10]; MainWaregroup: Code[10]; LabelPriceLCY: Decimal;
+                    LabelType: Code[10]; InSeasItemTrkgActiv: Boolean;
+                    InSeasShowItemTrkg: Boolean; Ingredient: Boolean; FDim3: Code[20]; SystemId: GUID)
     begin
-        Item."BET FN Identification Nos Type" := "BET FN Identification Nos Type";
-        Item.Validate("BET FN Season", "BET FN Season");
-        Item.Validate("BET FN Brand", "BET FN Brand");
-        Item.Validate("BET FN Division", "BET FN Division");
-        Item.Validate("BET FN Main Waregroup", "BET FN Main Waregroup");
-        Item."BET FN Label Price LCY" := "BET FN Label Price LCY";
-        Item."BET FN Label Type" := "BET FN Label Type";
-        Item."BET FN In Seas Item Trkg Activ" := "BET FN In Seas Item Trkg Activ";
-        Item."BET FN In Seas Show Item Trkg" := "BET FN In Seas Show Item Trkg";
-        Item.Validate("BET FN Ingredient", "BET FN Ingredient");
-        Item.Validate("BET FN FDim3", "BET FN FDim3");
+        Item."BET FN Identification Nos Type" := "Identification NosType";
+        Item.Validate("BET FN Season", Season);
+        Item.Validate("BET FN Brand", Brand);
+        Item.Validate("BET FN Division", Division);
+        Item.Validate("BET FN Main Waregroup", MainWaregroup);
+        Item."BET FN Label Price LCY" := LabelPriceLCY;
+        Item."BET FN Label Type" := LabelType;
+        Item."BET FN In Seas Item Trkg Activ" := InSeasItemTrkgActiv;
+        Item."BET FN In Seas Show Item Trkg" := InSeasShowItemTrkg;
+        Item.Validate("BET FN Ingredient", Ingredient);
         Item."BET FN Old SystemId" := SystemId;
         Item.Modify(true);
     end;
 
     /// <summary>
-    /// Create Items
+    /// Creates BE-Fashion Demo items
     /// </summary>
     local procedure CreateItems()
     var
@@ -918,7 +918,7 @@ codeunit 50517 "BET FN Create Fashion Item"
     end;
 
     /// <summary>
-    /// Create Item Tracking
+    /// Creates BE-Fashion Demo item trackings
     /// </summary>
     /// <param name="ItemTrackingCode"></param>
     /// <param name="Code"></param>
@@ -939,7 +939,7 @@ codeunit 50517 "BET FN Create Fashion Item"
     end;
 
     /// <summary>
-    /// Create Item Trackings
+    /// Creates fashion item trackings
     /// </summary>
     local procedure CreateItemTrackings()
     var

@@ -3,6 +3,7 @@ codeunit 50534 "BET FN Create Vendor"
     trigger OnRun()
     begin
         CreateVendors();
+        AddVendorTypes();
     end;
 
     var
@@ -11,76 +12,76 @@ codeunit 50534 "BET FN Create Vendor"
         PreviousCurrencyCode: Code[10];
 
     /// <summary>
-    /// Insert CRONUS data for Vendor
+    /// Inserts CRONUS data for Vendor
     /// </summary>
-    /// <param name="No."></param>
+    /// <param name="No"></param>
     /// <param name="Name"></param>
     /// <param name="Address"></param>
-    /// <param name="Post Code"></param>
+    /// <param name="PostCode"></param>
     /// <param name="City"></param>
     /// <param name="County"></param>
     /// <param name="Contact"></param>
-    /// <param name="Currency Code"></param>
-    /// <param name="Country/Region Code"></param>
-    /// <param name="VAT Registration No."></param>
-    /// <param name="Territory Code"></param>
-    /// <param name="Location Code"></param>
+    /// <param name="CurrencyCode"></param>
+    /// <param name="CountryRegionCode"></param>
+    /// <param name="VATRegistrationNo"></param>
+    /// <param name="TerritoryCode"></param>
+    /// <param name="LocationCode"></param>
     /// <param name="Address2"></param>
     /// <param name="GLN"></param>
-    /// <param name="Purchaser Code"></param>
-    /// <param name="Payment Terms Code"></param>
-    /// <param name="Shipment Method Code"></param>
-    /// <param name="Vendor Posting Group"></param>
-    /// <param name="Gen. Bus. Posting Group"></param>
-    /// <param name="Language Code"></param>
-    local procedure InsertData("No.": Code[20]; Name: Text[100]; Address: Text[100];
-    "Post Code": Code[20]; City: Text[30]; County: Text[30]; Contact: Text[100];
-    "Currency Code": Code[10]; "Country/Region Code": Code[10];
-    "VAT Registration No.": Text[20]; "Territory Code": Code[10];
-    "Location Code": Code[10]; "Address 2": Text[50]; GLN: Code[13];
-    "Purchaser Code": Code[20]; "Payment Terms Code": Code[10];
-    "Shipment Method Code": Code[10]; "Vendor Posting Group": Code[20];
-    "Gen. Bus. Posting Group": Code[20]; "Language Code": Code[10])
+    /// <param name="PurchaserCode"></param>
+    /// <param name="PaymentTermsCode"></param>
+    /// <param name="ShipmentMethodCode"></param>
+    /// <param name="VendorPostingGroup"></param>
+    /// <param name="GenBusPostingGroup"></param>
+    /// <param name="EDIPartnerCode"></param>
+    local procedure InsertData(No: Code[20]; Name: Text[100]; Address: Text[100];
+    PostCode: Code[20]; City: Text[30]; County: Text[30]; Contact: Text[100];
+    CurrencyCode: Code[10]; CountryRegionCode: Code[10];
+    VATRegistrationNo: Text[20]; TerritoryCode: Code[10];
+    LocationCode: Code[10]; Address2: Text[50]; GLN: Code[13];
+    PurchaserCode: Code[20]; PaymentTermsCode: Code[10];
+    ShipmentMethodCode: Code[10]; VendorPostingGroup: Code[20];
+    GenBusPostingGroup: Code[20]; EDIPartnerCode: Code[10])
     var
         DemoDataSetup: Record "BET FN Demo Data Setup";
     begin
         DemoDataSetup.Get();
-        if "Currency Code" = DemoDataSetup."Currency Code" then
-            "Currency Code" := '';
+        if CurrencyCode = DemoDataSetup."Currency Code" then
+            CurrencyCode := '';
 
         Vendor.Init();
-        Vendor.Validate("No.", "No.");
+        Vendor.Validate("No.", No);
         Vendor.Validate(Name, Name);
         Vendor.Address := Address;
-        if "Country/Region Code" = DemoDataSetup."Country/Region Code" then
+        if CountryRegionCode = DemoDataSetup."Country/Region Code" then
             Vendor.Validate("Country/Region Code", '')
         else
-            Vendor.Validate("Country/Region Code", "Country/Region Code");
-        Vendor."Post Code" := "Post Code";
+            Vendor.Validate("Country/Region Code", CountryRegionCode);
+        Vendor."Post Code" := PostCode;
         Vendor.City := City;
-        Vendor.Validate("Currency Code", "Currency Code");
-        Vendor."VAT Registration No." := "VAT Registration No.";
+        Vendor.Validate("Currency Code", CurrencyCode);
+        Vendor."VAT Registration No." := VATRegistrationNo;
         Vendor.Validate(GLN, GLN);
-        Vendor.Validate("Purchaser Code", "Purchaser Code");
-        Vendor.Validate("Payment Terms Code", "Payment Terms Code");
-        Vendor."Shipment Method Code" := "Shipment Method Code";
-        Vendor."Location Code" := "Location Code";
-        Vendor."Address 2" := "Address 2";
+        Vendor.Validate("Purchaser Code", PurchaserCode);
+        Vendor.Validate("Payment Terms Code", PaymentTermsCode);
+        Vendor."Shipment Method Code" := ShipmentMethodCode;
+        Vendor."Location Code" := LocationCode;
+        Vendor."Address 2" := Address2;
         Vendor.County := County;
 
-        if PreviousCurrencyCode = "Currency Code" then
+        if PreviousCurrencyCode = CurrencyCode then
             Counter := Counter + 1
         else begin
-            PreviousCurrencyCode := "Currency Code";
+            PreviousCurrencyCode := CurrencyCode;
             Counter := 1;
         end;
         Vendor.Priority := Counter;
 
-        Vendor."Vendor Posting Group" := "Vendor Posting Group";
-        Vendor.Validate("Gen. Bus. Posting Group", "Gen. Bus. Posting Group");
+        Vendor."Vendor Posting Group" := VendorPostingGroup;
+        Vendor.Validate("Gen. Bus. Posting Group", GenBusPostingGroup);
 
-        Vendor."Language Code" := "Language Code";
-        Vendor."Territory Code" := "Territory Code";
+        Vendor."BET FN EDI Partner Code" := EDIPartnerCode;
+        Vendor."Territory Code" := TerritoryCode;
         Vendor.Insert(true);
 
         Vendor.Validate(Contact, Contact);
@@ -92,7 +93,7 @@ codeunit 50534 "BET FN Create Vendor"
     /// </summary>
     local procedure CreateVendors()
     begin
-        InsertData('70001', 'Gardeur AG', 'Alsstraße 155', '41063', 'Mönchengladbach', '', 'Fr. Müller', '', 'DE', 'DE120435399', '', '01', '', '', '', '14 TAGE', 'DDP', 'INLAND', 'INLAND', '');
+        InsertData('70001', 'Gardeur AG', 'Alsstraße 155', '41063', 'Mönchengladbach', '', 'Fr. Müller', '', 'DE', 'DE120435399', '', '01', '', '', '', '14 TAGE', 'DDP', 'INLAND', 'INLAND', '001');
         InsertData('70002', 'Puma AG', 'Wuerzburger Strasse 13', '91074', 'Herzogenaurach', '', 'Andrea Kirsch', '', 'DE', 'DE132490658', '', '01', '', '', '', '21 TAGE', 'DDP', 'INLAND', 'INLAND', '');
         InsertData('70003', 'BLUHM-KÖLN Bekleidungs-', 'Hansestr. 101', '51149', 'Köln Porz', '', '', '', 'DE', '', '', '01', '', '', '', '14 TAGE', 'LIEFERUNG', 'INLAND', 'INLAND', '');
         InsertData('70004', 'Eastpak Europe InterINLAND', 'Fountain Business Park - Building nr 3', 'BE-2880', 'Bornem', '', '', '', 'BE', '', '', '01A', 'C. VanKerckhovenstraat 110', '', '', '14 TAGE', 'FOB', 'AUSLAND', 'EU', '');
@@ -190,7 +191,31 @@ codeunit 50534 "BET FN Create Vendor"
         InsertData('K00060', 'Lowa ATC Sportschuhe GmbH', 'Haupstrasse 19', '85305', 'Jetzendorf', '', '', '', '', '', '', '', '', '', '', '', '', 'INLAND', 'INLAND', '');
         InsertData('K00070', 'Alpinestars S.P.A.', 'Viale E. Fermi 5', '31011', 'Asolo (TV)', '', '', '', 'IT', '', '', '', '', '', '', '', '', 'EU', 'EU', '');
         InsertData('K00080', 'Nitro AG', 'Im Bösch 104', '6331', 'Hünenberg', '', '', '', 'CH', '', '', '', '', '', '', '', '', 'AUSLAND', 'EXPORT', '');
-        InsertData('K00100', 'Olymp Bezner GmbH & Co. KG ', 'Höpfigheimer Straße 19', '74321', 'Bietigheim-Bissingen ', '', 'Johanne Schwarz', '', 'DE', 'DE302889580', '', '01', '', '', '', '21 TAGE', 'LIEFERUNG', 'INLAND', 'INLAND', '');
+        InsertData('K00100', 'Olymp Bezner GmbH & Co. KG ', 'Höpfigheimer Straße 19', '74321', 'Bietigheim-Bissingen ', '', 'Johanne Schwarz', '', 'DE', 'DE302889580', '', '01', '', '', '', '21 TAGE', 'LIEFERUNG', 'INLAND', 'INLAND', 'OLYMP');
         InsertData('K00110', 'Xi Ziang', 'Xuang Lu 568', '785641', 'Shanghai', '', '', '', 'CN', '', '', '03A', '', '', '', '21 TAGE', 'FOB', 'AUSLAND', 'INLAND', '');
+    end;
+
+    /// <summary>
+    /// Adds BE-Fashion Demo vendor types
+    /// </summary>
+    /// <param name="Vendor"></param>
+    /// <param name="VendorNo"></param>
+    /// <param name="FactoryType"></param>
+    local procedure AddVendorType(var Vendor: Record Vendor; VendorNo: Code[20]; FactoryType: Option)
+    begin
+        Vendor.Get(VendorNo);
+        Vendor."BET FN Vendor Type" := FactoryType;
+        Vendor.Modify(true);
+    end;
+
+    /// <summary>
+    /// Adds fashion vendor types
+    /// </summary>
+    local procedure AddVendorTypes()
+    var
+        Vendor: Record Vendor;
+    begin
+        Clear(Vendor);
+        AddVendorType(Vendor, '70313', Vendor."BET FN Vendor Type"::Factory);
     end;
 }

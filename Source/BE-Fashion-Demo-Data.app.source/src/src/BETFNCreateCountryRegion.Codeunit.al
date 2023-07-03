@@ -6,7 +6,7 @@ codeunit 50508 "BET FN Create Country/Region"
     end;
 
     /// <summary>
-    /// Create Country/Region
+    /// Creates Country/Region
     /// </summary>
     /// <param name="CountryRegion"></param>
     /// <param name="Code"></param>
@@ -21,7 +21,7 @@ codeunit 50508 "BET FN Create Country/Region"
     end;
 
     /// <summary>
-    /// Create Countries/Regions that are not included in the extended rapid start configuration package
+    /// Creates Countries/Regions that are not included in the extended rapid start configuration package
     /// </summary>
     local procedure CreateCountriesRegions()
     var

@@ -9,7 +9,7 @@ codeunit 50526 "BET FN Create Posting"
     end;
 
     /// <summary>
-    /// Set Posting Group Setup
+    /// Sets posting group setup
     /// </summary>
     local procedure SetPostingGroupSetup()
     var
@@ -22,7 +22,7 @@ codeunit 50526 "BET FN Create Posting"
     end;
 
     /// <summary>
-    /// Setup Advice Process
+    /// Sets up advice process
     /// </summary>
     local procedure SetupAdviceProcess()
     var
@@ -35,8 +35,11 @@ codeunit 50526 "BET FN Create Posting"
     end;
 
     /// <summary>
-    /// Create Inventory Posting Group
+    /// Creates BE-Fashion Demo inventory posting groups
     /// </summary>
+    /// <param name="InventoryPostingGroup"></param>
+    /// <param name="InvPostGroupCode"></param>
+    /// <param name="Description"></param>
     local procedure CreateInventoryPostingGroup(var InventoryPostingGroup: Record "Inventory Posting Group"; InvPostGroupCode: Code[20]; Description: Text[50])
     begin
         InventoryPostingGroup.Init();
@@ -46,7 +49,7 @@ codeunit 50526 "BET FN Create Posting"
     end;
 
     /// <summary>
-    /// Create Inventory Posting Groups
+    /// Creates fashion inventory posting groups
     /// </summary>
     local procedure CreateInventoryPostingGroups()
     var
@@ -61,7 +64,7 @@ codeunit 50526 "BET FN Create Posting"
     end;
 
     /// <summary>
-    /// Create Inventory Posting Setup
+    /// Creates BE-Fashion Demo inventory posting setup
     /// </summary>
     /// <param name="CustomerPostingGroup"></param>
     /// <param name="CustPostGrCode"></param>
@@ -83,7 +86,7 @@ codeunit 50526 "BET FN Create Posting"
     end;
 
     /// <summary>
-    /// Create Fashion Inventory Posting Setup
+    /// Creates fashion inventory posting setup
     /// </summary>
     local procedure CreateInventoryPostingSetup()
     var

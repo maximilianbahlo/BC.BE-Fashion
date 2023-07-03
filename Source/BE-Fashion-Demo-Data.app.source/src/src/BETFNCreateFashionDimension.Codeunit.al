@@ -6,22 +6,27 @@ codeunit 50515 "BET FN Create Fashion Dim"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo label types
+    /// Creates BE-Fashion Demo dimensions
     /// </summary>
-    procedure CreateFashionDimensionsFNDemo(var BETFNFashionDimensions: Record "BET FN Fashion Dimensions"; FNDimCode: Code[20]; FNDimName: Text[30]; FNDimCodeCaption: Text[30]; LFNDimFilterCaption: Text[30])
+    /// <param name="BETFNFashionDimensions"></param>
+    /// <param name="FNDimCode"></param>
+    /// <param name="FNDimName"></param>
+    /// <param name="FNDimCodeCaption"></param>
+    /// <param name="FNDimFilterCaption"></param>
+    procedure CreateFashionDimension(var BETFNFashionDimensions: Record "BET FN Fashion Dimensions"; FNDimCode: Code[20]; FNDimName: Text[30]; FNDimCodeCaption: Text[30]; FNDimFilterCaption: Text[30])
     begin
         BETFNFashionDimensions.Init();
         BETFNFashionDimensions.Validate(Code, FNDimCode);
         BETFNFashionDimensions.Name := FNDimName;
         BETFNFashionDimensions."Code Caption" := FNDimCodeCaption;
-        BETFNFashionDimensions."Filter Caption" := LFNDimFilterCaption;
+        BETFNFashionDimensions."Filter Caption" := FNDimFilterCaption;
         BETFNFashionDimensions.Insert(true);
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo label types
+    /// Creates fashion dimensions 1-7
     /// </summary>
-    procedure CreateFashionDimensionFNDemo(FNDimID: Integer; FNDimCode: Code[20]; FNDimDesc: Text[50])
+    procedure CreateFashionDimensions(FNDimID: Integer; FNDimCode: Code[20]; FNDimDesc: Text[50])
     var
         BETFNFashionDimension1: Record "BET FN Fashion Dimension 1";
         BETFNFashionDimension2: Record "BET FN Fashion Dimension 2";
@@ -107,7 +112,7 @@ codeunit 50515 "BET FN Create Fashion Dim"
     end;
 
     /// <summary>
-    /// Create Fashion dimensions
+    /// Creates fashion dimensions
     /// </summary>
     local procedure CreateFashionDimensions()
     var
@@ -126,57 +131,57 @@ codeunit 50515 "BET FN Create Fashion Dim"
         end;
 
         Clear(BETFNFashionDimensions);
-        CreateFashionDimensionsFNDemo(BETFNFashionDimensions, 'KF', 'Kragenform', 'Kragenform Code', 'Kragenform Filter');
-        CreateFashionDimensionFNDemo(1, 'BD', 'Button Down');
-        CreateFashionDimensionFNDemo(1, 'KENT', 'Kent');
-        CreateFashionDimensionFNDemo(1, 'RV', 'Reverskragen');
-        CreateFashionDimensionFNDemo(1, 'STEH', 'Stehkragen');
-        CreateFashionDimensionFNDemo(1, 'VN', 'V-Neck');
+        CreateFashionDimension(BETFNFashionDimensions, 'KF', 'Kragenform', 'Kragenform Code', 'Kragenform Filter');
+        CreateFashionDimensions(1, 'BD', 'Button Down');
+        CreateFashionDimensions(1, 'KENT', 'Kent');
+        CreateFashionDimensions(1, 'RV', 'Reverskragen');
+        CreateFashionDimensions(1, 'STEH', 'Stehkragen');
+        CreateFashionDimensions(1, 'VN', 'V-Neck');
 
         Clear(BETFNFashionDimensions);
-        CreateFashionDimensionsFNDemo(BETFNFashionDimensions, 'AL', 'Armlänge', 'Armlänge Code', 'Armlänge Filter');
-        CreateFashionDimensionFNDemo(2, 'HA', 'Halbarm');
-        CreateFashionDimensionFNDemo(2, 'KA', 'Kurzarm');
-        CreateFashionDimensionFNDemo(2, 'LA', 'Langarm');
-        CreateFashionDimensionFNDemo(2, 'OA', 'Ohne Arm');
+        CreateFashionDimension(BETFNFashionDimensions, 'AL', 'Armlänge', 'Armlänge Code', 'Armlänge Filter');
+        CreateFashionDimensions(2, 'HA', 'Halbarm');
+        CreateFashionDimensions(2, 'KA', 'Kurzarm');
+        CreateFashionDimensions(2, 'LA', 'Langarm');
+        CreateFashionDimensions(2, 'OA', 'Ohne Arm');
 
         Clear(BETFNFashionDimensions);
-        CreateFashionDimensionsFNDemo(BETFNFashionDimensions, 'PF', 'Passform', 'Passform Code', 'Passform Filter');
-        CreateFashionDimensionFNDemo(3, 'COMFORT', 'Comfort Fit');
-        CreateFashionDimensionFNDemo(3, 'LOOSE', 'Loose Fit');
-        CreateFashionDimensionFNDemo(3, 'MODERN', 'Modern Fit');
-        CreateFashionDimensionFNDemo(3, 'REGULAR', 'Regular Fit');
-        CreateFashionDimensionFNDemo(3, 'SLIM', 'Slim Fit');
+        CreateFashionDimension(BETFNFashionDimensions, 'PF', 'Passform', 'Passform Code', 'Passform Filter');
+        CreateFashionDimensions(3, 'COMFORT', 'Comfort Fit');
+        CreateFashionDimensions(3, 'LOOSE', 'Loose Fit');
+        CreateFashionDimensions(3, 'MODERN', 'Modern Fit');
+        CreateFashionDimensions(3, 'REGULAR', 'Regular Fit');
+        CreateFashionDimensions(3, 'SLIM', 'Slim Fit');
 
         Clear(BETFNFashionDimensions);
-        CreateFashionDimensionsFNDemo(BETFNFashionDimensions, 'HF', 'Hosenform', 'Hosenform Code', 'Hosenform Filter');
-        CreateFashionDimensionFNDemo(4, '10', 'Regular Fit');
-        CreateFashionDimensionFNDemo(4, '11', 'Straight Fit');
-        CreateFashionDimensionFNDemo(4, '12', 'Slim Fit');
-        CreateFashionDimensionFNDemo(4, '13', 'Bootcut');
-        CreateFashionDimensionFNDemo(4, '21', 'High Waist');
-        CreateFashionDimensionFNDemo(4, '22', 'Low Waist');
+        CreateFashionDimension(BETFNFashionDimensions, 'HF', 'Hosenform', 'Hosenform Code', 'Hosenform Filter');
+        CreateFashionDimensions(4, '10', 'Regular Fit');
+        CreateFashionDimensions(4, '11', 'Straight Fit');
+        CreateFashionDimensions(4, '12', 'Slim Fit');
+        CreateFashionDimensions(4, '13', 'Bootcut');
+        CreateFashionDimensions(4, '21', 'High Waist');
+        CreateFashionDimensions(4, '22', 'Low Waist');
 
         Clear(BETFNFashionDimensions);
-        CreateFashionDimensionsFNDemo(BETFNFashionDimensions, 'AS', 'Absatzhöhe', 'Absatzhöhe Code', 'Absatzhöhe Filter');
-        CreateFashionDimensionFNDemo(5, '2 CM', '2 CM');
-        CreateFashionDimensionFNDemo(5, '3 CM', '3 CM');
-        CreateFashionDimensionFNDemo(5, '4 CM', '4 CM');
-        CreateFashionDimensionFNDemo(5, '5 CM', '5 CM');
-        CreateFashionDimensionFNDemo(5, '6 CM', '6 CM');
-        CreateFashionDimensionFNDemo(5, '7 CM', '7 CM');
+        CreateFashionDimension(BETFNFashionDimensions, 'AS', 'Absatzhöhe', 'Absatzhöhe Code', 'Absatzhöhe Filter');
+        CreateFashionDimensions(5, '2 CM', '2 CM');
+        CreateFashionDimensions(5, '3 CM', '3 CM');
+        CreateFashionDimensions(5, '4 CM', '4 CM');
+        CreateFashionDimensions(5, '5 CM', '5 CM');
+        CreateFashionDimensions(5, '6 CM', '6 CM');
+        CreateFashionDimensions(5, '7 CM', '7 CM');
 
         Clear(BETFNFashionDimensions);
-        CreateFashionDimensionsFNDemo(BETFNFashionDimensions, 'SO', 'Sohle', 'Sohle Code', 'Sohle Filter');
-        CreateFashionDimensionFNDemo(6, '01', 'Ledersohle');
-        CreateFashionDimensionFNDemo(6, '02', 'Kunstledersohle');
-        CreateFashionDimensionFNDemo(6, '03', 'Gummisohle');
+        CreateFashionDimension(BETFNFashionDimensions, 'SO', 'Sohle', 'Sohle Code', 'Sohle Filter');
+        CreateFashionDimensions(6, '01', 'Ledersohle');
+        CreateFashionDimensions(6, '02', 'Kunstledersohle');
+        CreateFashionDimensions(6, '03', 'Gummisohle');
 
         Clear(BETFNFashionDimensions);
-        CreateFashionDimensionsFNDemo(BETFNFashionDimensions, 'FU', 'Futter', 'Futter Code', 'Futter Filter');
-        CreateFashionDimensionFNDemo(7, '01', 'Wildleder');
-        CreateFashionDimensionFNDemo(7, '02', 'Rindsleder');
-        CreateFashionDimensionFNDemo(7, '03', 'Textil, atmungsaktiv');
-        CreateFashionDimensionFNDemo(7, '04', 'Jersey');
+        CreateFashionDimension(BETFNFashionDimensions, 'FU', 'Futter', 'Futter Code', 'Futter Filter');
+        CreateFashionDimensions(7, '01', 'Wildleder');
+        CreateFashionDimensions(7, '02', 'Rindsleder');
+        CreateFashionDimensions(7, '03', 'Textil, atmungsaktiv');
+        CreateFashionDimensions(7, '04', 'Jersey');
     end;
 }

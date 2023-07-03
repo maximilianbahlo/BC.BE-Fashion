@@ -6,7 +6,7 @@ codeunit 50511 "BET FN Create Cust. Price Gr."
     end;
 
     /// <summary>
-    /// Create Customer Price Group
+    /// Creates BE-Fashion Demo customer price groups
     /// </summary>
     /// <param name="CustomerPriceGroup"></param>
     /// <param name="Code"></param>
@@ -34,7 +34,7 @@ codeunit 50511 "BET FN Create Cust. Price Gr."
     end;
 
     /// <summary>
-    /// Create Customer Discount Group
+    /// Creates BE-Fashion Demo customer discount groups
     /// </summary>
     /// <param name="Code"></param>
     /// <param name="Description"></param>
@@ -47,7 +47,7 @@ codeunit 50511 "BET FN Create Cust. Price Gr."
     end;
 
     /// <summary>
-    /// Create Fashion Customer Price Groups
+    /// Creates fashion customer price and discount groups
     /// </summary>
     local procedure CreateCustomerPriceGroups()
     var

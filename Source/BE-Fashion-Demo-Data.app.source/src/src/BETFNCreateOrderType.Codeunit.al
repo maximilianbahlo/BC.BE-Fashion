@@ -6,8 +6,14 @@ codeunit 50525 "BET FN Create Order Type"
     end;
 
     /// <summary>
-    /// Create Order Type
+    /// Creates BE-Fashion Demo order types
     /// </summary>
+    /// <param name="BETFNOrderType"></param>
+    /// <param name="OrderTypeType"></param>
+    /// <param name="OrdTypeCode"></param>
+    /// <param name="Description"></param>
+    /// <param name="CheckAvail"></param>
+    /// <param name="CheckSeasCol"></param>
     local procedure CreateOrderType(var BETFNOrderType: Record "BET FN Order Type"; OrderTypeType: Option Purchase,Sale; OrdTypeCode: Code[10]; Description: Text[30]; CheckAvail: Boolean; CheckSeasCol: Boolean)
     begin
         BETFNOrderType.Init();
@@ -20,7 +26,7 @@ codeunit 50525 "BET FN Create Order Type"
     end;
 
     /// <summary>
-    /// Create Fashion Order Types
+    /// Creates fashion order types
     /// </summary>
     local procedure CreateOrderTypes()
     var

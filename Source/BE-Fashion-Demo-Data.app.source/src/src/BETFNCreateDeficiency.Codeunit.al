@@ -7,8 +7,14 @@ codeunit 50512 "BET FN Create Deficiency"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo deficiency tasks
+    /// Creates BE-Fashion Demo deficiency tasks
     /// </summary>
+    /// <param name="BETFNDeficiencyTask"></param>
+    /// <param name="DeficiencyCode"></param>
+    /// <param name="Description"></param>
+    /// <param name="Description2"></param>
+    /// <param name="BaseQuantity"></param>
+    /// <param name="Price"></param>
     local procedure CreateDeficiencyTasks(var BETFNDeficiencyTask: Record "BET FN Deficiency Task"; DeficiencyCode: Code[10]; Description: Text[80]; Description2: Text[80]; BaseQuantity: Decimal; Price: Decimal)
     begin
         BETFNDeficiencyTask.Init();
@@ -22,7 +28,7 @@ codeunit 50512 "BET FN Create Deficiency"
 
 
     /// <summary>
-    /// Create deficiency tasks
+    /// Creates fashion deficiency tasks
     /// </summary>
     local procedure CreateDeficiencyTasks()
     var
@@ -47,8 +53,11 @@ codeunit 50512 "BET FN Create Deficiency"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo deficiency template headers
+    /// Creates BE-Fashion Demo deficiency template headers
     /// </summary>
+    /// <param name="BETFNDeficiencyTmpltHdr"></param>
+    /// <param name="DeficiencyTmpltCode"></param>
+    /// <param name="Description"></param>
     local procedure CreateDeficiencyTmpltHeaders(var BETFNDeficiencyTmpltHdr: Record "BET FN Deficiency Tmplt Header"; DeficiencyTmpltCode: Code[20]; Description: Text[50])
     begin
         BETFNDeficiencyTmpltHdr.Init();
@@ -58,8 +67,14 @@ codeunit 50512 "BET FN Create Deficiency"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo deficiency template lines
+    /// Creates BE-Fashion Demo deficiency template lines
     /// </summary>
+    /// <param name="BETFNDeficiencyTmpltLine"></param>
+    /// <param name="Type"></param>
+    /// <param name="TaskNo"></param>
+    /// <param name="DeficiencyTmpltCode"></param>
+    /// <param name="LineNo"></param>
+    /// <param name="Description"></param>
     local procedure CreateDeficiencyTmpltLines(var BETFNDeficiencyTmpltLine: Record "BET FN Deficiency Tmplt Line"; Type: Option; TaskNo: Code[10]; DeficiencyTmpltCode: Code[20]; LineNo: Integer; Description: Text[50])
     begin
         BETFNDeficiencyTmpltLine.Init();
@@ -75,7 +90,7 @@ codeunit 50512 "BET FN Create Deficiency"
     end;
 
     /// <summary>
-    /// Create deficiency templates
+    /// Creates fashion deficiency templates
     /// </summary>
     local procedure CreateDeficiencyTemplates()
     var

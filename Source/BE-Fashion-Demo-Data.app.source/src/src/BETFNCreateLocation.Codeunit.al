@@ -8,8 +8,16 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Create Location
+    /// Creates BE-Fashion Demo locations
     /// </summary>
+    /// <param name="Location"></param>
+    /// <param name="LocCode"></param>
+    /// <param name="Name"></param>
+    /// <param name="BinMandatory"></param>
+    /// <param name="RequirePutAway"></param>
+    /// <param name="RequirePick"></param>
+    /// <param name="RequireReceive"></param>
+    /// <param name="RequireShipment"></param>
     local procedure CreateLocation(var Location: Record Location; LocCode: Code[10]; Name: Text[50]; BinMandatory: Boolean; RequirePutAway: Boolean; RequirePick: Boolean; RequireReceive: Boolean; RequireShipment: Boolean)
     begin
         Location.Init();
@@ -28,7 +36,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Create Location Info
+    /// Creates BE-Fashion Demo location info
     /// </summary>
     /// <param name="Location"></param>
     /// <param name="Adress"></param>
@@ -50,7 +58,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Create Location Fashion Info
+    /// Creates BE-Fashion Demo location fashion info
     /// </summary>
     /// <param name="Location"></param>
     /// <param name="LocationType"></param>
@@ -71,7 +79,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Create Zone
+    /// Creates BE-Fashion Demo zones
     /// </summary>
     /// <param name="Zone"></param>
     /// <param name="ZoneCode"></param>
@@ -102,7 +110,7 @@ codeunit 50523 "BET FN Create Location"
         Zone.Insert(true);
     end;
     /// <summary>
-    /// Select Bin Type
+    /// Selects Bin Type
     /// </summary>
     /// <param name="Receive"></param>
     /// <param name="Ship"></param>
@@ -129,7 +137,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Create Bin Type
+    /// Creates BE-Fashion Demo bin types
     /// </summary>
     /// <param name="BinType"></param>
     /// <param name="BinTypeCode"></param>
@@ -152,7 +160,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Create Number Of Bins
+    /// Creates number of bins
     /// </summary>
     /// <param name="LocationCode"></param>
     /// <param name="ZoneCode"></param>
@@ -181,7 +189,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Create bin
+    /// Creates bins
     /// </summary>
     /// <param name="Bin"></param>
     /// <param name="LocationCode"></param>
@@ -202,7 +210,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Find Bin
+    /// Finds bin
     /// </summary>
     /// <param name="Bin"></param>
     /// <param name="LocationCode"></param>
@@ -222,7 +230,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Create Put Away Template Header
+    /// Creates BE-Fashion Demo put away template headers
     /// </summary>
     /// <param name="PutAwayTemplateHeader"></param>
     local procedure CreatePutAwayTemplateHeader(var PutAwayTemplateHeader: Record "Put-away Template Header")
@@ -236,7 +244,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Create Put Away Template Line
+    /// Creates BE-Fashion Demo put away template lines
     /// </summary>
     /// <param name="PutAwayTemplateHeader"></param>
     /// <param name="PutAwayTemplateLine"></param>
@@ -266,7 +274,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Create Full WMS Location
+    /// Creates full WMS Location
     /// </summary>
     /// <param name="Location"></param>
     /// <param name="BinsPerZone"></param>
@@ -356,7 +364,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Create Fashion Locations
+    /// Creates fashion Locations
     /// </summary>
     local procedure CreateLocations()
     var
@@ -521,7 +529,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Create Transit Locations
+    /// Creates BE-Fashion Demo transit locations
     /// </summary>
     /// <param name="Location"></param>
     local procedure CreateTransitLocations(var Location: Record Location)
@@ -540,8 +548,11 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Create Location Group
+    /// Creates BE-Fashion Demo location groups
     /// </summary>
+    /// <param name="BETFNLocationGroup"></param>
+    /// <param name="LocationCode"></param>
+    /// <param name="Desc"></param>
     local procedure CreatetLocationGroup(var BETFNLocationGroup: Record "BET FN Location Group"; LocationCode: Code[10]; Desc: Text[50])
     begin
         BETFNLocationGroup.Init();
@@ -551,7 +562,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Create Location Groups
+    /// Creates fashion location groups
     /// </summary>
     local procedure CreateLocationGroups()
     var
@@ -567,8 +578,11 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Create Location Group
+    /// Assigns location to location group
     /// </summary>
+    /// <param name="BETFNLocationAssigned"></param>
+    /// <param name="LocationGroupCode"></param>
+    /// <param name="LocationCode"></param>
     local procedure AssignLocationToLocationGroup(var BETFNLocationAssigned: Record "BET FN Location Assigned"; LocationGroupCode: Code[10]; LocationCode: Code[10])
     begin
         BETFNLocationAssigned.Init();
@@ -578,7 +592,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Assign Locations To Location Groups
+    /// Assigns locations to location groups
     /// </summary>
     local procedure AssignLocationsToLocationGroups()
     var
@@ -608,7 +622,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Create Transit Location
+    /// Creates BE-Fashion Demo transit locations
     /// </summary>
     /// <param name="Location"></param>
     local procedure CreateTransitLocation(Location: Record Location)

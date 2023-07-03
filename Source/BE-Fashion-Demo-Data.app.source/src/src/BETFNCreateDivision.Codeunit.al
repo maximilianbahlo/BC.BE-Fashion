@@ -6,9 +6,12 @@ codeunit 50513 "BET FN Create Division"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo Divisions
+    /// Creates BE-Fashion Demo divisions
     /// </summary>
-    local procedure CreateDivisionsFNDemo(var BETFNDivision: Record "BET FN Division"; DivisionCode: Code[10]; DivisionDescription: Text[30])
+    /// <param name="BETFNDivision"></param>
+    /// <param name="DivisionCode"></param>
+    /// <param name="DivisionDescription"></param>
+    local procedure CreateDivision(var BETFNDivision: Record "BET FN Division"; DivisionCode: Code[10]; DivisionDescription: Text[30])
     begin
         BETFNDivision.Init();
         BETFNDivision.Code := DivisionCode;
@@ -17,7 +20,7 @@ codeunit 50513 "BET FN Create Division"
     end;
 
     /// <summary>
-    /// Create Divisions
+    /// Creates fashion divisions
     /// </summary>
     local procedure CreateDivisions()
     var
@@ -29,16 +32,16 @@ codeunit 50513 "BET FN Create Division"
         BETFNFashionSetup.Modify();
 
         Clear(BETFNDivision);
-        CreateDivisionsFNDemo(BETFNDivision, '1', 'Bekleidung');
+        CreateDivision(BETFNDivision, '1', 'Bekleidung');
         Clear(BETFNDivision);
-        CreateDivisionsFNDemo(BETFNDivision, '2', 'Schuhe');
+        CreateDivision(BETFNDivision, '2', 'Schuhe');
         Clear(BETFNDivision);
-        CreateDivisionsFNDemo(BETFNDivision, '3', 'Accesoires');
+        CreateDivision(BETFNDivision, '3', 'Accesoires');
         Clear(BETFNDivision);
-        CreateDivisionsFNDemo(BETFNDivision, '4', 'Hartwaren');
+        CreateDivision(BETFNDivision, '4', 'Hartwaren');
         Clear(BETFNDivision);
-        CreateDivisionsFNDemo(BETFNDivision, '6', 'Sortimente');
+        CreateDivision(BETFNDivision, '6', 'Sortimente');
         Clear(BETFNDivision);
-        CreateDivisionsFNDemo(BETFNDivision, '9', 'Zutaten');
+        CreateDivision(BETFNDivision, '9', 'Zutaten');
     end;
 }
