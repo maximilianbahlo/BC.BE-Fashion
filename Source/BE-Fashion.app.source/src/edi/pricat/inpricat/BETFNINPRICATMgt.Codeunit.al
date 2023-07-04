@@ -1273,10 +1273,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         //Neue Funktion zur Verarbeitung der EDI Journal Line
 
-        if INPRICATLine_PT."EAN existing" then
+        if INPRICATLine_PT."EAN existing" then begin
             //Updatefkt. für Artikel- und zugerordnete Artikelinformationen..
-            UpdateItemInformation(INPRICATLine_PT)
-        else begin
+            UpdateItemInformation(INPRICATLine_PT);
+            OnAfterUpdateItemInformation(INPRICATLine_PT)
+        end else begin
             //Prüfen, ob Stammdaten angelegt werden dürfen
             EDISetup_LT.Get();
             EDISetup_LT.TestField("Create Master Data", true);
@@ -2058,6 +2059,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertColourAssigned(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; Item_PT: Record Item; var ColoursAssigned_LT: Record "BET FN Colours Assigned")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateItemInformation(var INPRICATLine_PT: Record "BET FN IN PRICAT Line")
     begin
     end;
 }
