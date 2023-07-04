@@ -272,5 +272,26 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         BETFNPullBackMgt.FinishReturnScan(PurchHeader);
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnAfterPurchRcptLineInsert", '', false, false)]
+    local procedure OnAfterPurchRcptLineInsert(PurchaseLine: Record "Purchase Line"; var PurchRcptLine: Record "Purch. Rcpt. Line"; ItemLedgShptEntryNo: Integer; WhseShip: Boolean; WhseReceive: Boolean; CommitIsSupressed: Boolean; PurchInvHeader: Record "Purch. Inv. Header"; var TempTrackingSpecification: Record "Tracking Specification" temporary; PurchRcptHeader: Record "Purch. Rcpt. Header"; TempWhseRcptHeader: Record "Warehouse Receipt Header"; xPurchLine: Record "Purchase Line"; var TempPurchLineGlobal: Record "Purchase Line" temporary);
+    var
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
+        ItemLedgerDocumentType: Enum "Item Ledger Document Type";
+    begin
+        // [consignment] fill item ledger entry on EDI Export Entry
+        BETFNConsignmentMgt.PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry, ItemLedgerDocumentType::"Purchase Receipt", PurchRcptLine."Document No.", PurchRcptLine."Line No.", PurchRcptLine.Quantity);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnAfterReturnShptLineInsert", '', false, false)]
+    local procedure OnAfterReturnShptLineInsert(var ReturnShptLine: Record "Return Shipment Line"; ReturnShptHeader: Record "Return Shipment Header"; PurchLine: Record "Purchase Line"; ItemLedgShptEntryNo: Integer; WhseShip: Boolean; WhseReceive: Boolean; CommitIsSupressed: Boolean; var TempWhseShptHeader: Record "Warehouse Shipment Header" temporary; PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; xPurchLine: Record "Purchase Line")
+    var
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
+        ItemLedgerDocumentType: Enum "Item Ledger Document Type";
+    begin
+        // [consignment] fill item ledger entry on EDI Export Entry
+        BETFNConsignmentMgt.PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry, ItemLedgerDocumentType::"Purchase Return Shipment", ReturnShptLine."Document No.", ReturnShptLine."Line No.", ReturnShptLine.Quantity);
+    end;
 }
 

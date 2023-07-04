@@ -1629,6 +1629,28 @@ codeunit 5407705 "BET FN Consignment Mgt"
             Error(ConsignmentApplicationNotInPlaceErr);
     end;
 
+    procedure PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry: Record "Item Ledger Entry"; ItemLedgerDocumentType: Enum "Item Ledger Document Type"; DocumentNo: Code[20]; LineNo: Integer; Quantity: Decimal)
+    begin
+        if Quantity = 0 then
+            exit;
+
+        ItemLedgerEntry.Reset();
+        ItemLedgerEntry.SetCurrentKey("Document No.", "Document Type", "Document Line No.");
+
+        case ItemLedgerDocumentType of
+            ItemLedgerDocumentType::"Purchase Receipt":
+                ItemLedgerEntry.SetRange("Document Type", ItemLedgerEntry."Document Type"::"Purchase Receipt");
+            ItemLedgerDocumentType::"Purchase Return Shipment":
+                ItemLedgerEntry.SetRange("Document Type", ItemLedgerEntry."Document Type"::"Purchase Return Shipment");
+        end;
+
+        ItemLedgerEntry.SetRange("Document No.", DocumentNo);
+        ItemLedgerEntry.SetRange("Document Line No.", LineNo);
+        ItemLedgerEntry.FindFirst();
+
+        PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry);
+    end;
+
     procedure PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry: Record "Item Ledger Entry")
     var
         PurchRcptLine: Record "Purch. Rcpt. Line";
@@ -1670,7 +1692,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
                     end;
                 end;
     end;
-
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckPurchLineConsignementDiffPostingGroups(PurchaseHeader: Record "Purchase Header"; ShowError: Boolean; var Result: Boolean; var IsHandled: Boolean)

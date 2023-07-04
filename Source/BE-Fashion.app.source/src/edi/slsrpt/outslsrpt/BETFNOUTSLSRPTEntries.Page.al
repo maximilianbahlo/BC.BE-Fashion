@@ -205,6 +205,16 @@ page 5407766 "BET FN OUT SLSRPT Entries"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
+                field("Purch. Diff. Ord pos. Entry No"; Rec."Purch. Diff. Ord pos. Entry No")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies if the Purchase Difference Order comes from a positive Item Ledger Entry';
+                }
+                field("Purch. Diff. Ord neg. Entry No"; Rec."Purch. Diff. Ord neg. Entry No")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies if the Purchase Difference Order comes from a negative Item Ledger Entry';
+                }
             }
         }
     }

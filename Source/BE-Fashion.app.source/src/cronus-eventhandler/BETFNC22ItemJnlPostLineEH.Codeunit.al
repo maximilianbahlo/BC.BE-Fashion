@@ -40,9 +40,6 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
         // [consignment] check if consignment application is in place
         BETFNConsignmentMgt.CheckConsignmentApplication(ItemLedgerEntry);
 
-        // [consignment] fill item ledger entry on EDI Export Entry
-        BETFNConsignmentMgt.PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry);
-
         // [stock-value] VK Lagerwertposten errichten
         StockValueEntriesMgt_LC.InsertEntriesFromItemLedgerEntry(ItemLedgerEntry);
 
