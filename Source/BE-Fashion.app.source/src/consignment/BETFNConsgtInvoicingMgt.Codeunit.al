@@ -179,10 +179,10 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
                             BETFNItemLedgerEntryTemp.Modify();
                         end;
                     end else begin
-                        InboundItemLedgerEntry.TestField("Entry Type", InboundItemLedgerEntry."Entry Type"::Sale);
+                        ItemLedgerEntry.TestField("Entry Type", ItemLedgerEntry."Entry Type"::Sale);
                         BETFNEDIExportEntry.Reset();
                         BETFNEDIExportEntry.SetCurrentKey("Item Ledger Entry No.");
-                        BETFNEDIExportEntry.SetRange("Item Ledger Entry No.", InboundItemLedgerEntry."Entry No.");
+                        BETFNEDIExportEntry.SetRange("Item Ledger Entry No.", ItemLedgerEntry."Entry No.");
                         BETFNEDIExportEntry.FindFirst();
                         BETFNEDIExportEntry.TestField("Purch. Diff. Ord pos. Entry No");
                         if not BETFNItemLedgerEntryTemp.Get(BETFNEDIExportEntry."Purch. Diff. Ord pos. Entry No") then begin
