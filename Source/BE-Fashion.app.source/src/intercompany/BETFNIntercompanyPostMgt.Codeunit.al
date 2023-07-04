@@ -1217,6 +1217,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             SalesHeader_LT.Invoice := false;
             Clear(BETFNSalesPostingFunctions);
             BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader_LT);
+
+            OnAfterPostSalesReturnOrder(SalesHeader_LT);
         end;
     end;
 
@@ -1726,6 +1728,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         TempSalesInvoiceHeader_LTT: Record "Sales Invoice Header" temporary;
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         ICInboxTransaction_LT: Record "IC Inbox Transaction";
+        ICInboxTransaction2: Record "IC Inbox Transaction";
         ICPartnerCode_L: Code[20];
     begin
         if not PostedWhseRcptHeader_PT."BET FN Crtd Frm ICInbx Transac" then
@@ -1775,8 +1778,17 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     ICInboxTransaction_LT.SetRange("Source Type", ICInboxTransaction_LT."Source Type"::"Purchase Document");
                     ICInboxTransaction_LT.SetRange("Document No.", TempSalesInvoiceHeader_LTT."No.");
                     ICInboxTransaction_LT.SetRange("BET FN Park", true);
-                    ICInboxTransaction_LT.LockTable();
-                    ICInboxTransaction_LT.ModifyAll("BET FN Park", false);
+                    //ICInboxTransaction_LT.LockTable();
+                    //ICInboxTransaction_LT.ModifyAll("BET FN Park", false);
+                    if ICInboxTransaction_LT.FindSet(true) then
+                        repeat
+                            ICInboxTransaction2 := ICInboxTransaction_LT;
+
+                            ICInboxTransaction2."BET FN Park" := false;
+                            ICInboxTransaction2.Modify();
+
+                            OnAfterUnparkICInboxTransaction(ICInboxTransaction2);
+                        until ICInboxTransaction_LT.Next() = 0;
                 end;
             until TempSalesInvoiceHeader_LTT.Next() = 0;
         end;
@@ -2894,6 +2906,16 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateWarehouseReceipt(ICInboxTransaction: Record "IC Inbox Transaction"; SalesShipmentHeader: Record "Sales Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterUnparkICInboxTransaction(ICInboxTransaction: Record "IC Inbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPostSalesReturnOrder(var SalesHeader: Record "Sales Header")
     begin
     end;
     #endregion
