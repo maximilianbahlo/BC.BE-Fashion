@@ -77,7 +77,7 @@ extends:
         feedsToUse: 'internal'
         vstsFeed: '321ee7f4-bfd4-4670-85e8-f67d0be3b91e/d92c7235-6151-47a6-a2ad-a029b856340c'
         vstsFeedPackage: '936badef-36d5-4243-996a-b68351d1e143'
-        vstsPackageVersion: '22.*'
+        vstsPackageVersion: '22.0.*'
     - task: UniversalPackages@0
       displayName: 'Download BC.BE-Code to .alpackages'
       inputs:
