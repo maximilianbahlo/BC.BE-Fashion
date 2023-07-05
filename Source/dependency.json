@@ -41,7 +41,7 @@
         "Publisher":  "BE-terna",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
-        "AppFile":  "C:\\Source\\BE-terna_Shipping Labels_*.app",
+        "AppFile":  "C:\\Source\\BE-terna_BE-terna Shipping Labels_*.app",
 		"NavAppSyncMode": "ForceSync",
 		"CopyDotnetPackages": 0,
 		"UseDevEndpoint": 0,
