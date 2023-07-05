@@ -280,7 +280,8 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         ItemLedgerDocumentType: Enum "Item Ledger Document Type";
     begin
         // [consignment] fill item ledger entry on EDI Export Entry
-        BETFNConsignmentMgt.PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry, ItemLedgerDocumentType::"Purchase Receipt", PurchRcptLine."Document No.", PurchRcptLine."Line No.", PurchRcptLine.Quantity);
+        if PurchRcptLine.Type = PurchRcptLine.Type::Item then
+            BETFNConsignmentMgt.PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry, ItemLedgerDocumentType::"Purchase Receipt", PurchRcptLine."Document No.", PurchRcptLine."Line No.", PurchRcptLine.Quantity);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnAfterReturnShptLineInsert", '', false, false)]
@@ -291,7 +292,8 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         ItemLedgerDocumentType: Enum "Item Ledger Document Type";
     begin
         // [consignment] fill item ledger entry on EDI Export Entry
-        BETFNConsignmentMgt.PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry, ItemLedgerDocumentType::"Purchase Return Shipment", ReturnShptLine."Document No.", ReturnShptLine."Line No.", ReturnShptLine.Quantity);
+        if ReturnShptLine.Type = ReturnShptLine.Type::Item then
+            BETFNConsignmentMgt.PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry, ItemLedgerDocumentType::"Purchase Return Shipment", ReturnShptLine."Document No.", ReturnShptLine."Line No.", ReturnShptLine.Quantity);
     end;
 }
 
