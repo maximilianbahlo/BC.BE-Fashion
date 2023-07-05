@@ -208,7 +208,7 @@ table 5079220 "BET FN EAN"
             DataClassification = CustomerContent;
             Caption = 'Vendor Colour';
             Description = 'Fashion Code 10 -> Code 35';
-            TableRelation = "BET FN Vendor Colour";
+            TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" WHERE("Vendor No." = FIELD("Vendor No."));
 
             trigger OnValidate()
             var
