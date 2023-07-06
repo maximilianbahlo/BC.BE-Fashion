@@ -195,13 +195,13 @@ table 5232610 "BET FN Notification Tmplt Hdr"
 
     procedure CreateSMTPMail(NotificationUseSetup_PT: Record "BET FN Notification Use Setup"; RecRef_P: RecordRef; var AdditionalText_PTT: Record "Comment Line" temporary)
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        NotificationTemplateHeader_LT: Record "BET FN Notification Tmplt Hdr";
-        NOTTempReceipassigned_LT: Record "BET FN Notif Temp Rcpt Assgd";
         CommentLine_LT: Record "Comment Line";
         EmailAccount: Record "Email Account";
         SenderUserSetup_LT: Record "User Setup";
         UserSetup_LT: Record "User Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNNotificationTmpltHdr: Record "BET FN Notification Tmplt Hdr";
+        BETFNNotifTempRcptAssgd: Record "BET FN Notif Temp Rcpt Assgd";
         Email: Codeunit Email;
         EmailMessage: Codeunit "Email Message";
         EmailScenario: Codeunit "Email Scenario";
@@ -226,64 +226,65 @@ table 5232610 "BET FN Notification Tmplt Hdr"
         SenderUserSetup_LT.Get(SenderUserID_L);
         SenderUserSetup_LT.TestField("E-Mail");
 
-        NotificationTemplateHeader_LT.Get(NotificationUseSetup_PT."Notification Template Code");
+        BETFNNotificationTmpltHdr.Get(NotificationUseSetup_PT."Notification Template Code");
 
         // Create Body
-        NOTTempReceipassigned_LT.Reset();
-        NOTTempReceipassigned_LT.SetRange("Notification Template Code", NotificationUseSetup_PT."Notification Template Code");
-        NOTTempReceipassigned_LT.SetFilter("User ID", '<>%1', '');
-        if NOTTempReceipassigned_LT.FindSet(false) then
-            repeat
-                UserSetup_LT.Get(NOTTempReceipassigned_LT."User ID");
-                if UserSetup_LT."E-Mail" <> '' then
-                    if not MailBodyCreated then begin
+        BETFNNotifTempRcptAssgd.Reset();
+        BETFNNotifTempRcptAssgd.SetRange("Notification Template Code", NotificationUseSetup_PT."Notification Template Code");
+        BETFNNotifTempRcptAssgd.SetFilter("User ID", '<>%1', '');
 
-                        CommentLine_LT.Reset();
-                        // CommentLine_LT.SetRange("Table Name", CommentLine_LT."Table Name"::Notification); #todo table name musste für AL entfernt werden. Wäre per enum möglich, wenn Modul noch benötigt.
-                        CommentLine_LT.SetRange("No.", NotificationUseSetup_PT."Notification Template Code");
-                        if CommentLine_LT.FindSet(false) then
-                            repeat
-                                EmailBody := EmailBody + CommentLine_LT.Comment;
-                            until CommentLine_LT.Next() = 0;
+        if BETFNNotifTempRcptAssgd.FindSet() then begin
+            UserSetup_LT.Get(BETFNNotifTempRcptAssgd."User ID");
+            if UserSetup_LT."E-Mail" <> '' then
+                if not MailBodyCreated then begin
+                    CommentLine_LT.Reset();
+                    // CommentLine_LT.SetRange("Table Name", CommentLine_LT."Table Name"::Notification); #todo table name musste für AL entfernt werden. Wäre per enum möglich, wenn Modul noch benötigt.
+                    CommentLine_LT.SetRange("No.", NotificationUseSetup_PT."Notification Template Code");
+                    if CommentLine_LT.FindSet() then
+                        repeat
+                            EmailBody := EmailBody + CommentLine_LT.Comment;
+                        until CommentLine_LT.Next() = 0;
 
-                        AdditionalText_PTT.Reset();
-                        if AdditionalText_PTT.FindSet() then begin
+                    AdditionalText_PTT.Reset();
+                    if AdditionalText_PTT.FindSet() then begin
+                        EmailBody := EmailBody + '<br>';
+                        repeat
                             EmailBody := EmailBody + '<br>';
-                            repeat
-                                EmailBody := EmailBody + '<br>';
-                                EmailBody := EmailBody + AdditionalText_PTT.Comment;
-                            until AdditionalText_PTT.Next() = 0;
-                        end;
+                            EmailBody := EmailBody + AdditionalText_PTT.Comment;
+                        until AdditionalText_PTT.Next() = 0;
+                    end;
 
-                        Link_L := GetThisUrl(RecRef_P, NotificationUseSetup_PT."Page No. to Show Rec in NAV");
-                        EmailBody := EmailBody + '<br><br><a href="' + Link_L + '">' + LinkToTxt + ' ' + RecRef_P.Caption() + '</a>';
-                        EmailBody := EmailBody + '<br>' + Link_L;
-                        FashionSetup_LT.Get();
-                        EmailBody := EmailBody + '<br><br>' + StrSubstNo(MailWasSentAutomaticallyTxt, FashionSetup_LT."Noti.LinkAddress Legal Details");
+                    Link_L := GetThisUrl(RecRef_P, NotificationUseSetup_PT."Page No. to Show Rec in NAV");
+                    EmailBody := EmailBody + '<br><br><a href="' + Link_L + '">' + LinkToTxt + ' ' + RecRef_P.Caption() + '</a>';
+                    EmailBody := EmailBody + '<br>' + Link_L;
+                    BETFNFashionSetup.Get();
+                    EmailBody := EmailBody + '<br><br>' + StrSubstNo(MailWasSentAutomaticallyTxt, BETFNFashionSetup."Noti.LinkAddress Legal Details");
 
-                        MailBodyCreated := true;
-                    end else begin
-                        case NOTTempReceipassigned_LT."Receiver Type" of
-                            NOTTempReceipassigned_LT."Receiver Type"::"Action necessary":
+                    MailBodyCreated := true;
+
+                    repeat
+                        case BETFNNotifTempRcptAssgd."Receiver Type" of
+                            BETFNNotifTempRcptAssgd."Receiver Type"::"Action necessary":
                                 Recipients.Add(UserSetup_LT."E-Mail");
-                            NOTTempReceipassigned_LT."Receiver Type"::Information:
+                            BETFNNotifTempRcptAssgd."Receiver Type"::Information:
                                 CCRecipients.Add(UserSetup_LT."E-Mail");
                         end;
-                    end;
-            until NOTTempReceipassigned_LT.Next() = 0;
+                    until BETFNNotifTempRcptAssgd.Next() = 0;
+                end;
 
-        // Description
-        NotificationUseSetup_PT.CalcFields("Notification Template Desc.");
-        if NotificationUseSetup_PT."Type of Use" = NotificationUseSetup_PT."Type of Use"::" " then
-            Subject := StrSubstNo(NAVNotificationTxt, NotificationTemplateHeader_LT.Description, NotificationUseSetup_PT.Code, NotificationUseSetup_PT."Notification Template Desc.")
-        else
-            Subject := StrSubstNo(NAVNotificationTxt, Format(NotificationUseSetup_PT."Type of Use"), NotificationUseSetup_PT.Code, NotificationUseSetup_PT."Notification Template Desc.");
+            // Description
+            NotificationUseSetup_PT.CalcFields("Notification Template Desc.");
+            if NotificationUseSetup_PT."Type of Use" = NotificationUseSetup_PT."Type of Use"::" " then
+                Subject := StrSubstNo(NAVNotificationTxt, BETFNNotificationTmpltHdr.Description, NotificationUseSetup_PT.Code, NotificationUseSetup_PT."Notification Template Desc.")
+            else
+                Subject := StrSubstNo(NAVNotificationTxt, Format(NotificationUseSetup_PT."Type of Use"), NotificationUseSetup_PT.Code, NotificationUseSetup_PT."Notification Template Desc.");
 
-        // Send E-Mail
-        if MailBodyCreated then begin
-            EmailMessage.Create(Recipients, Subject, EmailBody, true, CCRecipients, BCCRecipients);
-            EmailScenario.GetEmailAccount(Enum::"Email Scenario"::Notification, EmailAccount);
-            Email.Send(EmailMessage, EmailAccount."Account Id", EmailAccount.Connector)
+            // Send E-Mail
+            if MailBodyCreated then begin
+                EmailMessage.Create(Recipients, Subject, EmailBody, true, CCRecipients, BCCRecipients);
+                EmailScenario.GetEmailAccount(Enum::"Email Scenario"::Notification, EmailAccount);
+                Email.Send(EmailMessage, EmailAccount."Account Id", EmailAccount.Connector)
+            end;
         end;
     end;
 
