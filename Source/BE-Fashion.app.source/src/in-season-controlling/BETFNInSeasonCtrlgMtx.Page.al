@@ -39,6 +39,9 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
     SourceTable = "BET FN In Season Ctrlg Mtx";
     UsageCategory = ReportsAndAnalysis;
     SourceTableTemporary = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#26179 - Pending removal - page will be replaced by new page BET FN In Season Ctrlg Mtx 2';
+    ObsoleteTag = '22.1';
 
     layout
     {

@@ -152,7 +152,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     ApplicationArea = All;
                     Caption = 'Item Tracking';
                     Image = Certificate;
-                    RunObject = Page "BET FN In Season Ctrlg Mtx";
+                    RunObject = Page "BET FN In Seas Ctrlg Mtx";
                     ToolTip = 'Item Tracking.';
                 }
                 action("Item Monitoring3")

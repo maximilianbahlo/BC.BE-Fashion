@@ -162,6 +162,15 @@ page 5232688 "BET FN In Season Subpage"
         if not Rec.FindFirst() then;
     end;
 
+    procedure SetTemporaryRecord(var BETFNInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx" temporary)
+    begin
+        if not Rec.Get(BETFNInSeasonCtrlgMtx."Entry No.") then begin
+            Rec.Init();
+            Rec := BETFNInSeasonCtrlgMtx;
+            Rec.Insert();
+        end;
+    end;
+
     local procedure ShowDetails()
     var
         Item_LT: Record Item;
