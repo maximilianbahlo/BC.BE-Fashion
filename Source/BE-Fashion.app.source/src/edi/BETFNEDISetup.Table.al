@@ -508,7 +508,7 @@ table 5079440 "BET FN EDI Setup"
         field(153; "OUT RECADV-Nos."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'OUT DESADV-Nos.';
+            Caption = 'OUT RECADV-Nos.';
             Description = 'BEDAV USC 20.03.15';
             TableRelation = "No. Series";
         }

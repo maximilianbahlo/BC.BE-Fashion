@@ -60,7 +60,7 @@ table 5407709 "BET FN EDI Export Entry"
         field(11; "Realized Gross Sales Price"; Decimal)
         {
             DataClassification = CustomerContent;
-            Caption = 'Realized Gross Sales Amount';
+            Caption = 'Realized Gross Sales Price';
         }
         field(12; "Phys. Inv. Ledger Entry No."; Integer)
         {
