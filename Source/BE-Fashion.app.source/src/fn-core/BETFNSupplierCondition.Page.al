@@ -6,7 +6,7 @@ page 5079256 "BET FN Supplier Condition"
 {
 
     Caption = 'Supplier Condition';
-    DataCaptionFields = "Source No.";
+    DataCaptionFields = "Source No.", "Code";
     PageType = Card;
     SourceTable = "BET FN Supplier Condition";
     UsageCategory = None;
@@ -18,6 +18,12 @@ page 5079256 "BET FN Supplier Condition"
             group(General)
             {
                 Caption = 'General';
+                field("Source No."; Rec."Source No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Source No.';
+                    Visible = false;
+                }
                 field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
