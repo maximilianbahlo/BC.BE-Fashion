@@ -725,7 +725,7 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
             {
             }
         }
-        addlast(Category_New)
+        addlast(Category_Category6)
         {
             actionref("BET FN Create Posting Prepayment Invoice_Promoted"; "BET FN Create Posting Prepayment Invoice")
             {
