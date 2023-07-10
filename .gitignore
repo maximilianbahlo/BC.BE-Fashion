@@ -1,5 +1,6 @@
 # FN App
 Source/BE-Fashion.app.source/.vscode/.alcache/*
+Source/BE-Fashion.app.source/.vscode/rad.json
 Source/BE-Fashion.app.source/.snapshots
 Source/BE-Fashion.app.source/.netpackages
 Source/BE-Fashion.app.source/.alpackages
@@ -10,6 +11,7 @@ Source/BE-Fashion.app.source/*.docx
 
 # FN Test App
 Source/BE-Fashion-Tests.app.source/.vscode/.alcache/*
+Source/BE-Fashion-Tests.app.source/.vscode/rad.json
 Source/BE-Fashion-Tests.app.source/.netpackages
 Source/BE-Fashion-Tests.app.source/.alpackages
 Source/BE-Fashion-Tests.app.source/.snapshots
@@ -17,3 +19,14 @@ Source/BE-Fashion-Tests.app.source/*.app
 Source/BE-Fashion-Tests.app.source/Translations/*.g.xlf
 Source/BE-Fashion-Tests.app.source/*.rdlc
 Source/BE-Fashion-Tests.app.source/*.docx
+
+# FN Demo Data App
+Source/BE-Fashion-Demo-Data.app.source/.vscode/.alcache/*
+Source/BE-Fashion-Demo-Data.app.source/.vscode/rad.json
+Source/BE-Fashion-Demo-Data.app.source/.netpackages
+Source/BE-Fashion-Demo-Data.app.source/.alpackages
+Source/BE-Fashion-Demo-Data.app.source/.snapshots
+Source/BE-Fashion-Demo-Data.app.source/*.app
+Source/BE-Fashion-Demo-Data.app.source/Translations/*.g.xlf
+Source/BE-Fashion-Demo-Data.app.source/*.rdlc
+Source/BE-Fashion-Demo-Data.app.source/*.docx
