@@ -193,7 +193,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             begin
                 UpdateSalesLines(FieldCaption("BET FN Order Season"), false);
 
-                OnValidateOrderSeason(Rec, xRec);
+                BETFNOnValidateOrderSeason(Rec, xRec);
             end;
         }
         field(5079257; "BET FN Discount Type"; Option)
@@ -951,8 +951,15 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
         }
     }
+
+    [Obsolete('#25904 Pending removal - replaced by procedure BETFNOnValidateOrderSeason', '22.1')]
     [IntegrationEvent(false, false)]
     local procedure OnValidateOrderSeason(var SalesHeader: Record "Sales Header"; xSalesHeader: record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnValidateOrderSeason(var SalesHeader: Record "Sales Header"; xSalesHeader: record "Sales Header")
     begin
     end;
 }

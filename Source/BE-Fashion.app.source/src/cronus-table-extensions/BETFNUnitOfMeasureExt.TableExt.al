@@ -19,7 +19,7 @@ tableextension 5232686 "BET FN Unit Of Measure Ext" extends "Unit of Measure"
                 IsHandled: Boolean;
             begin
                 IsHandled := false;
-                OnBeforeValidate_EDIUnitOfMeasure_FN(Rec, xRec, CurrFieldNo, IsHandled);
+                BETFNOnBeforeValidate_EDIUnitOfMeasure_FN(Rec, xRec, CurrFieldNo, IsHandled);
                 if IsHandled then
                     exit;
 
@@ -41,9 +41,14 @@ tableextension 5232686 "BET FN Unit Of Measure Ext" extends "Unit of Measure"
             MaintainSIFTIndex = false;
         }
     }
-
+    [Obsolete('#25904 Pending removal - replaced by procedure BETFNOnBeforeValidate_EDIUnitOfMeasure_FN', '22.1')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidate_EDIUnitOfMeasure_FN(var Rec: Record "Unit of Measure"; var xRec: Record "Unit of Measure"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnBeforeValidate_EDIUnitOfMeasure_FN(var Rec: Record "Unit of Measure"; var xRec: Record "Unit of Measure"; CurrFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }

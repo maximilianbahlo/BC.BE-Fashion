@@ -668,7 +668,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             var
                 Currency2: Record Currency;
             begin
-                GetSalesHeader_BETFN();
+                BETFNGetSalesHeader();
                 Currency2.InitRoundingPrecision();
                 if SalesHeader_GT."Currency Code" <> '' then
                     "BET FN Net Outstanding Amt LCY" :=
@@ -994,7 +994,14 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         CurrExchRate_GT: Record "Currency Exchange Rate";
         UOMMgt_GC: Codeunit "Unit of Measure Management";
 
+    [Obsolete('#25904 Pending removal - replaced by procedure BETFNGetSalesHeader', '22.1')]
     procedure GetSalesHeader_BETFN()
+    begin
+        // beterna SKe 04.02.2020
+        GetSalesHeader(SalesHeader_GT, Currency_GT);
+    end;
+
+    procedure BETFNGetSalesHeader()
     begin
         // beterna SKe 04.02.2020
         GetSalesHeader(SalesHeader_GT, Currency_GT);

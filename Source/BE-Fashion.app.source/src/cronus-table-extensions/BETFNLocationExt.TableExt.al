@@ -123,7 +123,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                 CreateTransitLocationQst: Label 'Create Transit Location %1?', Comment = '%1';
             begin
                 IsHandled := false;
-                OnBeforeOnValidate_BETFNDeliverWithINTranst(Rec, IsHandled);
+                BETFNOnBeforeOnValidate_BETFNDeliverWithINTranst(Rec, IsHandled);
                 if IsHandled then
                     exit;
                 if "BET FN Deliver With IN Transt" then begin
@@ -657,7 +657,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             begin
                 if not IsTemporary() then
                     LocationAttributeManagement.InheritAttributesFromLocationCategory(Rec, "BET FN Location Category Code", xRec."BET FN Location Category Code");
-                UpdateLocationCategoryId();
+                BETFNUpdateLocationCategoryId();
             end;
         }
         field(5079201; "BET FN Location Category Id"; Guid)
@@ -708,6 +708,29 @@ tableextension 5407866 "BET FN Location Ext" extends Location
     #endregion [location-attributes]
 
     #region [location-attributes]
+    procedure BETFNUpdateLocationCategoryId()
+    var
+        LocationCategory: Record "BET FN Location Attr Category";
+        GraphMgtGeneralTools: Codeunit "Graph Mgt - General Tools";
+    begin
+        if IsTemporary then
+            exit;
+
+        if not GraphMgtGeneralTools.IsApiEnabled() then
+            exit;
+
+        if "BET FN Location Category Code" = '' then begin
+            Clear("BET FN Location Category Id");
+            exit;
+        end;
+
+        if not LocationCategory.Get("BET FN Location Category Code") then
+            exit;
+
+        "BET FN Location Category Id" := LocationCategory.SystemId;
+    end;
+
+    [Obsolete('#25904 Pending removal - replaced by procedure BETFNUpdateLocationCategoryId', '22.1')]
     procedure UpdateLocationCategoryId()
     var
         LocationCategory: Record "BET FN Location Attr Category";
@@ -741,8 +764,14 @@ tableextension 5407866 "BET FN Location Ext" extends Location
     end;
     #endregion [location-attributes]
 
+    [Obsolete('#25904 Pending removal - replaced by procedure BETFNOnBeforeOnValidate_BETFNDeliverWithINTranst', '22.1')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeOnValidate_BETFNDeliverWithINTranst(var Location: Record Location; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnBeforeOnValidate_BETFNDeliverWithINTranst(var Location: Record Location; var IsHandled: Boolean);
     begin
     end;
 

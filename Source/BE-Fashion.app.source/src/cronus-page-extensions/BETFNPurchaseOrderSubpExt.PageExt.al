@@ -601,7 +601,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
                 trigger OnAction()
                 begin
-                    TakePicture();
+                    BETFNTakePicture();
                 end;
             }
         }
@@ -627,7 +627,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         else begin
             IsHandled := false;
 
-            OnBETFNCreateItemBeforeTestfields(Rec, IsHandled);
+            BETFNOnCreateItemBeforeTestfields(Rec, IsHandled);
 
             if not IsHandled then begin
                 Rec.TestField("BET FN Size Run");
@@ -650,6 +650,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         end;
     end;
 
+    [Obsolete('#25904 Pending removal - replaced by procedure BETFNTakePicture', '22.1')]
     procedure TakePicture()
     var
         BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
@@ -658,7 +659,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         MyNotification: Notification;
         ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.';
     begin
-
         if not BETFNFashionDocSrcTabs.Get(Database::"Purchase Line") then begin
             MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, PurchaseLine.TableCaption);
             MyNotification.Scope := NotificationScope::LocalScope;
@@ -670,7 +670,24 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         end;
     end;
 
-
+    procedure BETFNTakePicture()
+    var
+        BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
+        PurchaseLine: Record "Purchase Line";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+        MyNotification: Notification;
+        ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.';
+    begin
+        if not BETFNFashionDocSrcTabs.Get(Database::"Purchase Line") then begin
+            MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, PurchaseLine.TableCaption);
+            MyNotification.Scope := NotificationScope::LocalScope;
+            MyNotification.Send();
+        end
+        else begin
+            SourceRef.GetTable(Rec);
+            BETFNFashionDocumentMgt.CreateDocumentFromCamera(SourceRef);
+        end;
+    end;
 
     procedure BETFNCallPurchaseLineMatrix()
     var
@@ -835,8 +852,14 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         BETFNLicenseCheckMgt.CheckLicense();
     end;
 
+    [Obsolete('#25904 Pending removal - replaced by procedure BETFNOnCreateItemBeforeTestfields', '22.1')]
     [IntegrationEvent(false, false)]
     local procedure OnBETFNCreateItemBeforeTestfields(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnCreateItemBeforeTestfields(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 }

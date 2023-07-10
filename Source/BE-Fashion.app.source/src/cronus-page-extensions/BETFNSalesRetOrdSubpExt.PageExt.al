@@ -190,7 +190,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
 
                 trigger OnAction()
                 begin
-                    TakePicture();
+                    BETFNTakePicture();
                 end;
             }
         }
@@ -215,6 +215,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
     var
         SourceRef: RecordRef;
 
+    [Obsolete('#25904 Pending removal - replaced by procedure BETFNTakePicture', '22.1')]
     procedure TakePicture()
     var
         BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
@@ -223,7 +224,25 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
         MyNotification: Notification;
         ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.';
     begin
+        if not BETFNFashionDocSrcTabs.Get(Database::"Sales Line") then begin
+            MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, SalesLine.TableCaption);
+            MyNotification.Scope := NotificationScope::LocalScope;
+            MyNotification.Send();
+        end
+        else begin
+            SourceRef.GetTable(Rec);
+            BETFNFashionDocumentMgt.CreateDocumentFromCamera(SourceRef);
+        end;
+    end;
 
+    procedure BETFNTakePicture()
+    var
+        BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
+        SalesLine: Record "Sales Line";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+        MyNotification: Notification;
+        ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.';
+    begin
         if not BETFNFashionDocSrcTabs.Get(Database::"Sales Line") then begin
             MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, SalesLine.TableCaption);
             MyNotification.Scope := NotificationScope::LocalScope;
