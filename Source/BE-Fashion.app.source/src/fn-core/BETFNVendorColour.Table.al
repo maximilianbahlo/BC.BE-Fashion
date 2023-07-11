@@ -54,6 +54,14 @@ table 5079214 "BET FN Vendor Colour"
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Colour Description';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#26370 Pending removal - field will be replaced by new field Vendor Colour Description 2';
+            ObsoleteTag = '22.2';
+        }
+        field(4; "Vendor Colour Description 2"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Vendor Colour Description';
         }
         field(5; "Colour Code"; Code[35])
         {
@@ -127,7 +135,7 @@ table 5079214 "BET FN Vendor Colour"
 
     fieldgroups
     {
-        fieldgroup(DropDown; "Vendor Colour Code", "Vendor Colour Description")
+        fieldgroup(DropDown; "Vendor Colour Code", "Vendor Colour Description 2")
         {
         }
     }

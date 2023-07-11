@@ -1095,7 +1095,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                 if not VendorColours_LT.Get(MatrixLine_PT."Buy-from Vendor No.", MatrixLine_PT."Vendor Colour Code") then begin
                     VendorColours_LT."Vendor No." := MatrixLine_PT."Buy-from Vendor No.";
                     VendorColours_LT."Vendor Colour Code" := MatrixLine_PT."Vendor Colour Code";
-                    VendorColours_LT."Vendor Colour Description" := MatrixLine_PT."Vendor Colour Description";
+                    VendorColours_LT."Vendor Colour Description 2" := MatrixLine_PT."Vendor Colour Description";
                     VendorColours_LT."Colour Code" := MatrixLine_PT.Colour;
                     VendorColours_LT."Statistic Colour Code" := MatrixLine_PT."Statistic Colour Code";
                     VendorColours_LT.Insert();

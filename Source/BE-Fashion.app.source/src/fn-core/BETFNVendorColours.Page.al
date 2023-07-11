@@ -34,6 +34,15 @@ page 5079214 "BET FN Vendor Colours"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Colour Description.';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#26370 Pending removal - field will be replaced by new field Vendor Colour Description 2';
+                    ObsoleteTag = '22.2';
+                }
+                field("Vendor Colour Description 2"; Rec."Vendor Colour Description 2")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Colour Description.';
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {

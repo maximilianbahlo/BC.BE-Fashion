@@ -76,6 +76,15 @@ table 5079445 "BET FN EDI Colour Conversion"
             DataClassification = CustomerContent;
             Caption = 'Vendor Colour Descr. (int.)';
             Description = 'BEDAV CZ 11.02.16';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#26370 Pending removal - field will be replaced by new field Vendor Colour Descr. (int.) 2';
+            ObsoleteTag = '22.2';
+        }
+        field(5407703; "Vendor Colour Descr. (int.) 2"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Vendor Colour Descr. (int.) 2';
+            Description = 'BEDAV CZ 11.02.16';
         }
     }
 

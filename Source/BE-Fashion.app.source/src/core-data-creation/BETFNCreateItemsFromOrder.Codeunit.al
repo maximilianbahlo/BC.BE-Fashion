@@ -255,7 +255,7 @@ codeunit 5079300 "BET FN Create Items From Order"
                         BETFNVendorColour.Init();
                         BETFNVendorColour."Vendor No." := Vendor."No.";
                         BETFNVendorColour."Vendor Colour Code" := PurchaseLine."BET FN Vendor Colour Code";
-                        BETFNVendorColour."Vendor Colour Description" := PurchaseLine."BET FN Vendor Colour Desc";
+                        BETFNVendorColour."Vendor Colour Description 2" := PurchaseLine."BET FN Vendor Colour Desc";
                         BETFNVendorColour."Colour Code" := PurchaseLine."BET FN Colour";
                         BETFNVendorColour."Statistic Colour Code" := PurchaseLine."BET FN Statistic Colour Code";
                         OnBeforeInsertVendorColour(BETFNVendorColour, PurchaseLine);

@@ -443,14 +443,14 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                 if Vendor_LT.Get(PurchLine_PT."Buy-from Vendor No.") and Vendor_LT."BET FN Use Vendor Colours" and FashionSetup_LT."Use Vendor Colour as Internal" then begin
                     if VendorColour_LT.Get(PurchLine_PT."Buy-from Vendor No.", PurchLine_PT."BET FN Colour") then begin
                         PurchLine_PT."BET FN Vendor Colour Code" := VendorColour_LT."Vendor Colour Code";
-                        PurchLine_PT."BET FN Vendor Colour Desc" := VendorColour_LT."Vendor Colour Description";
+                        PurchLine_PT."BET FN Vendor Colour Desc" := VendorColour_LT."Vendor Colour Description 2";
                         PurchLine_PT."BET FN Statistic Colour Code" := VendorColour_LT."Edit Statistic Colour Code";
                         case FashionSetup_LT."Source for Colour Description" of
                             FashionSetup_LT."Source for Colour Description"::"Internal Colour":
                                 if Colours_LT.Get(PurchLine_PT."BET FN Colour") then
                                     PurchLine_PT."BET FN Colour Description" := Colours_LT.Description;
                             FashionSetup_LT."Source for Colour Description"::"Vendor Colour":
-                                PurchLine_PT."BET FN Colour Description" := VendorColour_LT."Vendor Colour Description";
+                                PurchLine_PT."BET FN Colour Description" := VendorColour_LT."Vendor Colour Description 2";
                             FashionSetup_LT."Source for Colour Description"::"Statistic Colour":
                                 if StatisticColour_LT.Get(PurchLine_PT."BET FN Statistic Colour Code") then
                                     PurchLine_PT."BET FN Colour Description" := StatisticColour_LT.Description;
@@ -501,7 +501,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                             VendorColour_LT.Init();
                             VendorColour_LT."Vendor No." := PurchLine_PT."Buy-from Vendor No.";
                             VendorColour_LT."Vendor Colour Code" := PurchLine_PT."BET FN Vendor Colour Code";
-                            VendorColour_LT."Vendor Colour Description" := PurchLine_PT."BET FN Vendor Colour Desc";
+                            VendorColour_LT."Vendor Colour Description 2" := PurchLine_PT."BET FN Vendor Colour Desc";
                             VendorColour_LT."Colour Code" := PurchLine_PT."BET FN Colour";
                             VendorColour_LT."Statistic Colour Code" := PurchLine_PT."BET FN Statistic Colour Code";
                             VendorColour_LT.Insert();
@@ -550,7 +550,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                 Vendor_LT.Get(PurchLine_PT."Buy-from Vendor No.");
                 if Vendor_LT."BET FN Unified Vend Colour Lt" then
                     if VendorColour_LT.Get(PurchLine_PT."Buy-from Vendor No.", PurchLine_PT."BET FN Vendor Colour Code") then begin
-                        PurchLine_PT."BET FN Vendor Colour Desc" := VendorColour_LT."Vendor Colour Description";
+                        PurchLine_PT."BET FN Vendor Colour Desc" := VendorColour_LT."Vendor Colour Description 2";
                         // beterna DAN 15.11.17 Kreditorfarbe..
                         FashionSetup_LT.Get();
                         if FashionSetup_LT."Use Vendor Colour as Internal" then begin
@@ -616,7 +616,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                         VendorColour_LT.Init();
                         VendorColour_LT."Vendor No." := PurchLine_PT."Buy-from Vendor No.";
                         VendorColour_LT."Vendor Colour Code" := PurchLine_PT."BET FN Vendor Colour Code";
-                        VendorColour_LT."Vendor Colour Description" := PurchLine_PT."BET FN Vendor Colour Desc";
+                        VendorColour_LT."Vendor Colour Description 2" := PurchLine_PT."BET FN Vendor Colour Desc";
                         VendorColour_LT."Colour Code" := PurchLine_PT."BET FN Colour";
                         VendorColour_LT."Statistic Colour Code" := PurchLine_PT."BET FN Statistic Colour Code";
                         VendorColour_LT.Insert();

@@ -78,14 +78,14 @@ table 5079329 "BET FN Colour Entry Buffer"
                                 if Colour_LT.Get("Colour Code") then
                                     "Colour Description" := Colour_LT.Description;
                             FashionSetup_LT."Source for Colour Description"::"Vendor Colour":
-                                "Colour Description" := VendorColours_LT."Vendor Colour Description";
+                                "Colour Description" := VendorColours_LT."Vendor Colour Description 2";
                             FashionSetup_LT."Source for Colour Description"::"Statistic Colour":
                                 if StatisticColour_LT.Get(VendorColours_LT."Edit Statistic Colour Code") then
                                     "Colour Description" := StatisticColour_LT.Description;
                         end;
                         "Statistic Colour Code" := VendorColours_LT."Edit Statistic Colour Code";
                         "Vendor Colour Code" := VendorColours_LT."Vendor Colour Code";
-                        "Vendor Colour Description" := VendorColours_LT."Vendor Colour Description";
+                        "Vendor Colour Description" := VendorColours_LT."Vendor Colour Description 2";
                         if StatisticColour_LT.Get(VendorColours_LT."Edit Statistic Colour Code") then begin
                             "RGB Value (Red)" := StatisticColour_LT."RGB Value (Red)";
                             "RGB Value (Green)" := StatisticColour_LT."RGB Value (Green)";

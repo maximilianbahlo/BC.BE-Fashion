@@ -849,14 +849,14 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 VendorColour_LT."Vendor No." := EDIColourConversion_LT."Vendor No. internal";
                 VendorColour_LT."Vendor Colour Code" := EDIColourConversion_LT."Vendor Colour";
                 VendorColour_LT."PRICAT Colour and Description" := EDIColourConversion_LT."Vendor Colour" + ' ' + EDIColourConversion_LT."Vendor Colour Text";
-                VendorColour_LT."Vendor Colour Description" := CopyStr(VendorColour_LT."PRICAT Colour and Description", 1, MaxStrLen(VendorColour_LT."Vendor Colour Description"));
+                VendorColour_LT."Vendor Colour Description 2" := CopyStr(VendorColour_LT."PRICAT Colour and Description", 1, MaxStrLen(VendorColour_LT."Vendor Colour Description 2"));
                 if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then
                     VendorColour_LT.Validate("Colour Code", EDIColourConversion_LT."Vendor Colour");
                 VendorColour_LT.Insert();
             end;
 
             EDIColourConversion_LT."Vendor Colour (internal)" := VendorColour_LT."Vendor Colour Code";
-            EDIColourConversion_LT."Vendor Colour Descr. (int.)" := VendorColour_LT."Vendor Colour Description";
+            EDIColourConversion_LT."Vendor Colour Descr. (int.) 2" := VendorColour_LT."Vendor Colour Description 2";
 
             // Ansatzpunkt, dass Kreditorenfarbe = int. Farbcode ist
             if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then begin

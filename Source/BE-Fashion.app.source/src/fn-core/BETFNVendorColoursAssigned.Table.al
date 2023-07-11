@@ -56,7 +56,7 @@ table 5079217 "BET FN Vendor Colours Assigned"
                 VendorColour_LT: Record "BET FN Vendor Colour";
             begin
                 if VendorColour_LT.Get("Vendor No.", "Vendor Colour Code") then
-                    "Vendor Colour Description" := VendorColour_LT."Vendor Colour Description";
+                    "Vendor Colour Description" := VendorColour_LT."Vendor Colour Description 2";
             end;
         }
         field(5; "Vendor Colour Description"; Text[50])

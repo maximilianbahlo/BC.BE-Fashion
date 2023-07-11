@@ -1026,7 +1026,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                     Vendor_LT.Get("Buy-from Vendor No.");
                     if Vendor_LT."BET FN Unified Vend Colour Lt" then
                         if VendorColour_LT.Get("Buy-from Vendor No.", "BET FN Vendor Colour Code") then begin
-                            VendorColour_LT."Vendor Colour Description" := "BET FN Vendor Colour Desc";
+                            VendorColour_LT."Vendor Colour Description 2" := "BET FN Vendor Colour Desc";
                             VendorColour_LT.Modify();
                         end;
                     if VendorColoursAssigned_LT.Get("No.", "BET FN Colour", "Buy-from Vendor No.", "BET FN Vendor Colour Code") then begin

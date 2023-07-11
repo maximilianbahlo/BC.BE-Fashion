@@ -67,7 +67,7 @@ table 5079216 "BET FN Colours Assigned"
                             if Colour_LT.Get("Colour Code") then
                                 "Colour Description" := Colour_LT.Description;
                         FashionSetup_LT."Source for Colour Description"::"Vendor Colour":
-                            "Colour Description" := VendorColours_LT."Vendor Colour Description";
+                            "Colour Description" := VendorColours_LT."Vendor Colour Description 2";
                         FashionSetup_LT."Source for Colour Description"::"Statistic Colour":
                             if StatisticColour_LT.Get(VendorColours_LT."Edit Statistic Colour Code") then
                                 "Colour Description" := StatisticColour_LT.Description;
@@ -84,7 +84,7 @@ table 5079216 "BET FN Colours Assigned"
                         VendorColoursAssigned_LT."Colour Code" := "Colour Code";
                         VendorColoursAssigned_LT."Vendor No." := Item_LT."Vendor No.";
                         VendorColoursAssigned_LT."Vendor Colour Code" := "Colour Code";
-                        VendorColoursAssigned_LT."Vendor Colour Description" := VendorColours_LT."Vendor Colour Description";
+                        VendorColoursAssigned_LT."Vendor Colour Description" := VendorColours_LT."Vendor Colour Description 2";
                         VendorColoursAssigned_LT."Colour Description" := "Colour Description";
                         VendorColoursAssigned_LT."Statistic Colour Code" := "Statistic Colour Code";
                         VendorColoursAssigned_LT.Insert();
@@ -383,7 +383,7 @@ table 5079216 "BET FN Colours Assigned"
             PurchaseLine_LT.SetRange("BET FN Colour", xRec."Colour Code");
             if not PurchaseLine_LT.IsEmpty() then begin
                 PurchaseLine_LT.ModifyAll("BET FN Vendor Colour Code", "Colour Code");
-                PurchaseLine_LT.ModifyAll("BET FN Vendor Colour Desc", VendorColour_LT."Vendor Colour Description");
+                PurchaseLine_LT.ModifyAll("BET FN Vendor Colour Desc", VendorColour_LT."Vendor Colour Description 2");
                 PurchaseLine_LT.ModifyAll("BET FN Colour Description", "Colour Description");
                 PurchaseLine_LT.ModifyAll("BET FN Colour", "Colour Code");
             end;

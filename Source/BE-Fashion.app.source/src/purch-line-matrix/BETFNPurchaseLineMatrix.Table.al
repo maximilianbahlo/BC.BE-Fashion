@@ -264,7 +264,7 @@ table 5079330 "BET FN Purchase Line Matrix"
                         Vendor_LT.Get("Buy-from Vendor No.");
                         if Vendor_LT."BET FN Unified Vend Colour Lt" then
                             if VendorColour_LT.Get("Buy-from Vendor No.", "Vendor Colour Code") then begin
-                                "Vendor Colour Description" := VendorColour_LT."Vendor Colour Description";
+                                "Vendor Colour Description" := VendorColour_LT."Vendor Colour Description 2";
                                 if Colour = '' then begin
                                     Colour := VendorColour_LT."Colour Code";
                                     "Statistic Colour Code" := VendorColour_LT."Statistic Colour Code";
@@ -288,7 +288,7 @@ table 5079330 "BET FN Purchase Line Matrix"
                         VendorColour_LT.Init();
                         VendorColour_LT."Vendor No." := "Buy-from Vendor No.";
                         VendorColour_LT."Vendor Colour Code" := "Vendor Colour Code";
-                        VendorColour_LT."Vendor Colour Description" := "Vendor Colour Description";
+                        VendorColour_LT."Vendor Colour Description 2" := "Vendor Colour Description";
                         VendorColour_LT."Colour Code" := Colour;
                         VendorColour_LT."Statistic Colour Code" := "Statistic Colour Code";
                         VendorColour_LT.Insert();
@@ -313,7 +313,7 @@ table 5079330 "BET FN Purchase Line Matrix"
                     Vendor_LT.Get("Buy-from Vendor No.");
                     if Vendor_LT."BET FN Unified Vend Colour Lt" then
                         if VendorColour_LT.Get("Buy-from Vendor No.", "Vendor Colour Code") then begin
-                            VendorColour_LT."Vendor Colour Description" := "Vendor Colour Description";
+                            VendorColour_LT."Vendor Colour Description 2" := "Vendor Colour Description";
                             VendorColour_LT.Modify();
                         end;
                     if VendorColoursAssigned_LT.Get("Item No.", Colour, "Buy-from Vendor No.", "Vendor Colour Code") then begin

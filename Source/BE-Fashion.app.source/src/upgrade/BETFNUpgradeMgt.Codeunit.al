@@ -13,7 +13,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpgradeTagMgt.SetUpgradeTag(GetMoveBrandPicturesUpgradeTag());
         end;
 
-        // CopyItemDescriptionToItemVariant
+        // Copy Item Description to Item Variant
         if not UpgradeTagMgt.HasUpgradeTag(GetSyncItemVariantDescriptionTag()) then begin
             CopyItemDescriptionToItemVariant();
             UpgradeTagMgt.SetUpgradeTag(GetSyncItemVariantDescriptionTag());
@@ -67,16 +67,22 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpgradeTagMgt.SetUpgradeTag(GetUpdatePriceNotifReductionDateTag());
         end;
 
-        // insert EDI IN Interface implementations
+        // Insert EDI IN Interface implementations
         if not UpgradeTagMgt.HasUpgradeTag(GetInsertEDIINInterfaceImplematationsTag()) then begin
             InsertEDIINInterfaceImplementations();
             UpgradeTagMgt.SetUpgradeTag(GetInsertEDIINInterfaceImplematationsTag());
         end;
 
-        // move Azure Blob storage keys to isolated storage
+        // Move Azure Blob storage keys to isolated storage
         if not UpgradeTagMgt.HasUpgradeTag(GetMoveAzBlobStorageKeysToIsolatedStorageTag()) then begin
             MoveAzBlobStorageKeysToIsolatedStorage();
             UpgradeTagMgt.SetUpgradeTag(GetMoveAzBlobStorageKeysToIsolatedStorageTag());
+        end;
+
+        // Copy Vendor Colour Description
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateVendorColourDescriptionTag()) then begin
+            UpdateVendorColourDescription();
+            UpgradeTagMgt.SetUpgradeTag(GetUpdateVendorColourDescriptionTag());
         end;
     end;
 
@@ -483,6 +489,37 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion
 
+    #region Vendor Colour Description
+    procedure UpdateVendorColourDescription()
+    var
+        BETFNVendorColour: Record "BET FN Vendor Colour";
+        BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion";
+    begin
+        BETFNVendorColour.Reset();
+        if BETFNVendorColour.FindSet(true) then
+            repeat
+                BETFNVendorColour."Vendor Colour Description 2" := BETFNVendorColour."Vendor Colour Description";
+                BETFNVendorColour."Vendor Colour Description" := '';
+                BETFNVendorColour.Modify();
+            until BETFNVendorColour.Next() = 0;
+
+        BETFNEDIColourConversion.Reset();
+        if BETFNEDIColourConversion.FindSet(true) then
+            repeat
+                BETFNEDIColourConversion."Vendor Colour Descr. (int.) 2" := BETFNEDIColourConversion."Vendor Colour Descr. (int.)";
+                BETFNEDIColourConversion."Vendor Colour Descr. (int.)" := '';
+                BETFNEDIColourConversion.Modify();
+            until BETFNEDIColourConversion.Next() = 0;
+    end;
+
+    local procedure GetUpdateVendorColourDescriptionTag(): Code[250]
+    begin
+        // #26370
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-26370-UpdateVendorColourDescription-20230710');
+    end;
+    #endregion
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", "OnGetPerCompanyUpgradeTags", '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
@@ -499,6 +536,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetUpdatePriceNotifReductionDateTag());
         PerCompanyUpgradeTags.Add(GetInsertEDIINInterfaceImplematationsTag());
         PerCompanyUpgradeTags.Add(GetMoveAzBlobStorageKeysToIsolatedStorageTag());
+        PerCompanyUpgradeTags.Add(GetUpdateVendorColourDescriptionTag());
     end;
 
 }
