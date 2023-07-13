@@ -295,7 +295,6 @@ page 5594081 "BET FN Inventory Val."
                     trigger OnAction()
                     begin
                         BETFNInventoryValMgt_GC.SetStatus(Rec, Rec.Status::Released);
-                        CurrPage.Update();
                     end;
                 }
             }
@@ -317,7 +316,6 @@ page 5594081 "BET FN Inventory Val."
                             exit;
 
                         BETFNInventoryValMgt_GC.CreateJournal(Rec);
-                        CurrPage.Update();
                     end;
                 }
                 action(OpenJournal)
@@ -358,7 +356,6 @@ page 5594081 "BET FN Inventory Val."
                             exit;
 
                         BETFNInventoryValMgt_GC.PostJournal(Rec);
-                        CurrPage.Update();
                     end;
                 }
                 action(Navigate)
