@@ -390,7 +390,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                 {
                     ApplicationArea = All;
                     Caption = 'Keep on Stock Quantity';
-                    RunObject = Page "BET FN Keep In Stock Qties";
+                    RunObject = Page "BET FN Keep In Stock Qty Lt";
                     ToolTip = 'Keep on Stock Quantity';
                 }
                 action("NOS Correction Factor")

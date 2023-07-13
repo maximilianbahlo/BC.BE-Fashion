@@ -6,7 +6,7 @@ page 5079409 "BET FN Keep In Stock Qties"
 {
     // Fashion NOS
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Keep in Stock Quantities';
     PageType = List;
     SourceTable = "BET FN Keep In Stock Qties";

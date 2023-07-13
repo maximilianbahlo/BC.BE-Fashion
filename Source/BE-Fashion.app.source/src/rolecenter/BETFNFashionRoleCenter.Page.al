@@ -2072,7 +2072,7 @@ page 5232620 "BET FN Fashion Role Center"
                     ApplicationArea = All;
                     Caption = 'Keep on Stock Quantity';
                     Tooltip = 'Keep on Stock Quantity';
-                    RunObject = Page "BET FN Keep In Stock Qties";
+                    RunObject = Page "BET FN Keep In Stock Qty Lt";
                 }
                 action("NOS Correction Factor")
                 {
