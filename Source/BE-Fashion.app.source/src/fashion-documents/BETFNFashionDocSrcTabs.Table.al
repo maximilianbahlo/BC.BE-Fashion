@@ -15,7 +15,7 @@ table 5232724 "BET FN Fashion Doc Src Tabs"
             BlankZero = true;
             Caption = 'Source Table No.';
             NotBlank = true;
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = const(Table));
+            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = const(Table));
         }
         field(2; "Source Table Name"; Text[30])
         {
