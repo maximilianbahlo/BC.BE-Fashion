@@ -147,7 +147,6 @@ extends:
     deployToQAJobs:
       - deployment: DeploymentQA
         displayName: 'Deploy to QA system'
-        # creates an environment if it doesn't exist
         environment: 'main-cloud'
         strategy:
           runOnce:
