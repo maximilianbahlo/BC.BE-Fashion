@@ -336,8 +336,8 @@ page 5232671 "BET FN Quality Check"
             action(Release)
             {
                 ApplicationArea = All;
-                Caption = 'Release';
-                Tooltip = 'Release';
+                Caption = 'Release QS';
+                Tooltip = 'Release QS';
                 Image = ReleaseShipment;
 
                 trigger OnAction()
@@ -546,17 +546,31 @@ page 5232671 "BET FN Quality Check"
             group(Category_Process)
             {
                 Caption = 'Process';
-
+                actionref("Co&mments_Promoted"; "Co&mments")
+                {
+                }
                 actionref(Release_Promoted; Release)
                 {
                 }
                 actionref(Finish_Promoted; Finish)
                 {
                 }
-                actionref("Co&mments_Promoted"; "Co&mments")
+                actionref(ResetStatus_Promoted; ResetStatus)
                 {
                 }
                 actionref("&External Documents_Promoted"; "&External Documents")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#26463 - Pending removal - Not needed in new grouping, will be removed.';
+                    ObsoleteTag = '22.2';
+                    Visible = false;
+                }
+            }
+            group(Transfer)
+            {
+                Caption = 'Transfer';
+
+                actionref(TransferOutstandingQtyQM2_Promoted; "Transfer Outstanding Qty (QM)2")
                 {
                 }
             }
