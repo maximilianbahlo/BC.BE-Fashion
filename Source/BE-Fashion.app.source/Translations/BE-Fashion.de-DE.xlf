@@ -15105,6 +15105,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Colour Conversion - Field Vendor Colour Descr. (int.) - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 357958701 - Field 1737935553 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Colour Descr. (int.) 2</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Colour Conversion - Field Vendor Colour Descr. (int.) 2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 357958701 - Field 888291571 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor Colour Text</source>
           <target state="translated">Kred.-Farbtext</target>
@@ -18360,7 +18366,6 @@
         <trans-unit id="Table 2988888992 - Field 1547079444 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>OUT RECADV-Nos.</source>
           <target state="translated">OUT RECADV-Nummern</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field OUT RECADV-Nos. - Property Caption</note>
         </trans-unit>
@@ -22122,7 +22127,7 @@
         </trans-unit>
         <trans-unit id="Table 3909172206 - Field 3367791877 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Background Task</source>
-          <target state="needs-translation"/>
+          <target state="translated">Hintergrundaufgabe</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Background Task - Property Caption</note>
         </trans-unit>
@@ -22140,13 +22145,13 @@
         </trans-unit>
         <trans-unit id="Table 3909172206 - Field 3947663796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Data Update Required</source>
-          <target state="needs-l10n">Erforderliche Aktualisierung prüfen ...</target>
+          <target state="translated">Datenaktualisierung notwendig</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Data Update Required - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3909172206 - Field 42252997 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Feature Key</source>
-          <target state="needs-l10n">Funktions-GUID</target>
+          <target state="translated">Funktionsschlüssel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Feature Key - Property Caption</note>
         </trans-unit>
@@ -22158,7 +22163,7 @@
         </trans-unit>
         <trans-unit id="Table 3909172206 - Field 2907113995 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Server Instance Id</source>
-          <target state="needs-l10n">Serverinstanz-ID</target>
+          <target state="translated">Serverinstanz-ID</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Server Instance Id - Property Caption</note>
         </trans-unit>
@@ -22182,13 +22187,13 @@
         </trans-unit>
         <trans-unit id="Table 104955548 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BE-Fashion Feature Key</source>
-          <target state="needs-l10n">Fashion Barcodeschlüssel EAN13</target>
+          <target state="translated">BE-Fashion Funktionsschlüssel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Key - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 104955548 - Field 3947663796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Data Update Required</source>
-          <target state="needs-l10n">Erforderliche Aktualisierung prüfen ...</target>
+          <target state="translated">Datenaktualisierung notwendig</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Key - Field Data Update Required - Property Caption</note>
         </trans-unit>
@@ -22212,7 +22217,7 @@
         </trans-unit>
         <trans-unit id="Table 104955548 - Field 2426491291 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Is One Way</source>
-          <target state="needs-l10n">Sortierungsmöglichkeit</target>
+          <target state="translated">One Way</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Key - Field Is One Way - Property Caption</note>
         </trans-unit>
@@ -94582,6 +94587,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Vendor Colour - Field Vendor Colour Description - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1721344177 - Field 2810873852 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Colour Description</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Vendor Colour - Field Vendor Colour Description 2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1721344177 - Field 1527594213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor No.</source>
           <target state="translated">Kreditorennr.</target>
@@ -141672,13 +141683,13 @@
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 789588704 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the azure blob storage shared key for the storage account that is used for EDI-files.</source>
-          <target state="needs-l10n">Gibt den gemeinsamen Azure Blob Storage-Schlüssel für das Speicherkonto an, das für EDI-Dateien verwendet wird.</target>
+          <target state="translated">Gibt den Azure Blob Storage Shared Key für das Speicherkonto an, das für EDI-Dateien verwendet wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Key IS - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 789588704 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>ABS Shared Key Import IS</source>
-          <target state="needs-l10n">ABS Shared Key Import</target>
+          <target state="translated">ABS Shared Key Import</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Key IS - Property Caption</note>
         </trans-unit>
@@ -141714,19 +141725,19 @@
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 292278334 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the SAS-Token (account level).</source>
-          <target state="translated">Gibt 'ABS Shared Access Signature' an.</target>
+          <target state="translated">Gibt das SAS-Token (Kontoebene) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Az Shared Access Signature - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 2365561668 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the SAS-Token (account level).</source>
-          <target state="needs-l10n">Gibt 'ABS Shared Access Signature' an.</target>
+          <target state="translated">Gibt das SAS-Token (Kontoebene) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Az Shared Access Signature IS - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 2365561668 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>ABS SAS-token IS</source>
-          <target state="needs-l10n">ABS SAS-Token-Test</target>
+          <target state="translated">ABS SAS-Token-Test</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control Az Shared Access Signature IS - Property Caption</note>
         </trans-unit>
@@ -141750,13 +141761,13 @@
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 1002941008 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the SAS-Token (account level) for the test system.</source>
-          <target state="needs-l10n">Gibt das SAS-Token (Kontoebene) für das Testsystem an.</target>
+          <target state="translated">Gibt das SAS-Token (Kontoebene) für das Testsystem an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Access Sign. Test IS - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 1002941008 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>ABS SAS-token Test IS</source>
-          <target state="needs-l10n">ABS SAS-Token-Test</target>
+          <target state="translated">ABS SAS-Token-Test</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Access Sign. Test IS - Property Caption</note>
         </trans-unit>
@@ -141768,13 +141779,13 @@
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 561426262 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the azure blob storage shared key for the storage account that is used for EDI-files.</source>
-          <target state="needs-l10n">Gibt den gemeinsamen Azure Blob Storage-Schlüssel für das Speicherkonto an, das für EDI-Dateien verwendet wird.</target>
+          <target state="translated">Gibt den Azure Blob Storage Shared Key für das Speicherkonto an, das für EDI-Dateien verwendet wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Key Test IS - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 561426262 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>ABS Shared Key Import Test IS</source>
-          <target state="needs-l10n">ABS Shared Key Import Test</target>
+          <target state="translated">ABS Shared Key Import Test</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control ABS Shared Key Test IS - Property Caption</note>
         </trans-unit>
@@ -144678,7 +144689,7 @@
         </trans-unit>
         <trans-unit id="Page 1911337900 - Control 2365561668 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Az Shared Access Signature</source>
-          <target state="needs-l10n">Az Shared Access Signature</target>
+          <target state="translated">Az Shared Access Signature</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Typ Assgd - Control Az Shared Access Signature IS - Property Caption</note>
         </trans-unit>
@@ -144714,13 +144725,13 @@
         </trans-unit>
         <trans-unit id="Page 1911337900 - Control 949982128 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Azure Blob Storage Shared Key.</source>
-          <target state="needs-l10n">Gibt den Azure Blob Storage Shared Key an.</target>
+          <target state="translated">Gibt den Azure Blob Storage Shared Key an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Typ Assgd - Control Shared Key IS - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1911337900 - Control 949982128 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Az Shared Key</source>
-          <target state="needs-l10n">Az Shared Key</target>
+          <target state="translated">Az Shared Key</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Doc Typ Assgd - Control Shared Key IS - Property Caption</note>
         </trans-unit>
@@ -151398,13 +151409,13 @@
         </trans-unit>
         <trans-unit id="Page 3463907208 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BE-Fashion Feature Management</source>
-          <target state="needs-l10n">Funktionsverwaltung</target>
+          <target state="translated">BE-Fashion Funktionsverwaltung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3463907208 - Property 3863440606" size-unit="char" translate="yes" xml:space="preserve">
           <source>new features,feature key,opt in,turn off features,enable features,early access,preview</source>
-          <target state="needs-translation"/>
+          <target state="translated">Neue Funktion,Funktionsschlüssel,Opt in,Funktion deaktivieren,Funktion aktivieren,Früher Zugang,Vorschau</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Property AdditionalSearchTerms</note>
         </trans-unit>
@@ -151416,19 +151427,19 @@
         </trans-unit>
         <trans-unit id="Page 3463907208 - NamedType 2696496991" size-unit="char" translate="yes" xml:space="preserve">
           <source>This feature has already been enabled and cannot be disabled.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Diese Funktion wurde bereits aktiviert und kann nicht deaktiviert werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - NamedType OneWayAlreadyEnabledErr</note>
         </trans-unit>
         <trans-unit id="Page 3463907208 - NamedType 1040507220" size-unit="char" translate="yes" xml:space="preserve">
           <source>After you enable this feature for all users, you cannot turn it off again. This is because the feature may include changes to your data and may initiate an upgrade of some database tables as soon as you enable it.\\We strongly recommend that you first enable and test this feature on a sandbox environment that has a copy of production data before doing this on a production environment.\\For detailed information about the impact of enabling this feature, you should choose No and use the Learn more link.\\Are you sure you want to enable this feature?</source>
-          <target state="needs-translation"/>
+          <target state="translated">Nachdem Sie diese Funktion für alle Benutzer aktiviert haben, können Sie sie nicht wieder deaktivieren. Dies liegt daran, dass die Funktion möglicherweise Änderungen an Ihren Daten umfasst und eine Aktualisierung einiger Datenbanktabellen initiiert, sobald Sie sie aktivieren.\\Wir empfehlen dringend, dass Sie diese Funktion zunächst in einer Sandbox-Umgebung aktivieren und testen, die über eine Produktionskopie verfügt, bevor Sie dies in einer Produktionsumgebung tun.\\Für detaillierte Informationen zu den Auswirkungen der Aktivierung dieser Funktion sollten Sie "Nein" wählen und den Link „Weitere Informationen“ verwenden.\\Sind Sie sicher, dass Sie diese Funktion aktivieren möchten?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - NamedType OneWayWarningMsg</note>
         </trans-unit>
         <trans-unit id="Page 3463907208 - Control 1295697111 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the status of data update in the current company. Until it is complete the feature is not fully enabled in the current company.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Status der Datenaktualisierung im aktuellen Unternehmen an. Bis zur Fertigstellung ist die Funktion im aktuellen Unternehmen nicht vollständig aktiviert.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control DataUpdateStatus - Property ToolTip</note>
         </trans-unit>
@@ -151440,7 +151451,7 @@
         </trans-unit>
         <trans-unit id="Page 3463907208 - Control 3489456882 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies whether the feature is enabled or not.</source>
-          <target state="needs-l10n">Gibt an, ob das Gerät aktiviert ist.</target>
+          <target state="translated">Gibt an, ob die Funktion aktiviert ist oder nicht.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control EnabledFor - Property ToolTip</note>
         </trans-unit>
@@ -151452,19 +151463,19 @@
         </trans-unit>
         <trans-unit id="Page 3463907208 - Control 2325998030 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>The name of the new capability or change in design.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Der Name der neuen Funktion oder Designänderung.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control FeatureDescription - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3463907208 - Control 2325998030 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Feature</source>
-          <target state="needs-l10n">Funktion zur Protokollierung von Feldeinträgen</target>
+          <target state="translated">Funktion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control FeatureDescription - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3463907208 - Control 3832370403 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>View a detailed description of new capabilities and behaviors that are available when the feature is enabled (opens in a new tab).</source>
-          <target state="needs-translation"/>
+          <target state="translated">Sehen Sie sich eine detaillierte Beschreibung der neuen Funktionen und Verhaltensweisen an, die verfügbar sind, wenn die Funktion aktiviert ist (öffnet sich in einer neuen Registerkarte).</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control LearnMore - Property ToolTip</note>
         </trans-unit>
@@ -151476,19 +151487,19 @@
         </trans-unit>
         <trans-unit id="Page 3463907208 - Control 3975658731 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the service instance id where the task is being ran.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Dienstinstanz-ID an, auf der die Aufgabe ausgeführt wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control Server Instance ID - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3463907208 - Control 2897649021 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the session id where the task is being ran.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Sitzungs-ID an, in der die Aufgabe ausgeführt wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control Session Id - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3463907208 - Control 1030634255 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the earliest date and time when the data update task should be run.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt das früheste Datum und die früheste Uhrzeit an, zu der die Datenaktualisierungsaufgabe ausgeführt werden soll.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control Start Date\Time - Property ToolTip</note>
         </trans-unit>
@@ -151500,55 +151511,55 @@
         </trans-unit>
         <trans-unit id="Page 3463907208 - Control 2889527988 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the id of the scheduled task.</source>
-          <target state="needs-l10n">Gibt die ID der geplanten Aufgabe an.</target>
+          <target state="translated">Gibt die ID der geplanten Aufgabe an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Control Task Id - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3463907208 - Action 1706775459 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Data Update</source>
-          <target state="needs-l10n">Sendet die Datenaktualisierung an Dataverse.,Ruft die Datenaktualisierung von Dataverse ab.</target>
+          <target state="translated">Datenaktualisierung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Action DataUpdate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3463907208 - Action 966664442 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cancel the scheduled data update task.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Geplante Datenaktualisierung stornieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Action CancelScheduling - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3463907208 - Action 966664442 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cancel Scheduled Job</source>
-          <target state="needs-l10n">Letztes geplantes Projekt</target>
+          <target state="translated">Geplante Aufgabe abbrechen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Action CancelScheduling - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3463907208 - Action 2019212495 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Schedule or run the data update task in the current or background session.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Planen Sie die Datenaktualisierungsaufgabe oder führen Sie sie in der aktuellen oder Hintergrundsitzung aus.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Action Schedule - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3463907208 - Action 2019212495 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Schedule</source>
-          <target state="needs-l10n">Plan</target>
+          <target state="translated">Zeitplan</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Action Schedule - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3463907208 - Action 2764035238 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Show the error log entry.</source>
-          <target state="needs-l10n">Nr. des Protokolleintrags</target>
+          <target state="translated">Zeigt das Fehlerprotokoll an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Action ShowTaskLog - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3463907208 - Action 2764035238 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Show Log</source>
-          <target state="needs-l10n">&amp;Protokoll</target>
+          <target state="translated">Protokoll anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Action ShowTaskLog - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3463907208 - Action 1587086413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Data Upgrade</source>
-          <target state="needs-l10n">Fehler beim Planen des Aktualisierungsauftrags für Daten.</target>
+          <target state="translated">Datenaktualisierung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Action Category_Category4 - Property Caption</note>
         </trans-unit>
@@ -151824,7 +151835,7 @@
         </trans-unit>
         <trans-unit id="Page 3013698149 - Control 2365561668 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Az Shared Access Signature</source>
-          <target state="needs-l10n">Az Shared Access Signature</target>
+          <target state="translated">Az Shared Access Signature</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Az Shared Access Signature IS - Property Caption</note>
         </trans-unit>
@@ -151866,13 +151877,13 @@
         </trans-unit>
         <trans-unit id="Page 3013698149 - Control 949982128 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Azure Blob Storage Shared Key.</source>
-          <target state="needs-l10n">Gibt den Azure Blob Storage Shared Key an.</target>
+          <target state="translated">Gibt den Azure Blob Storage Shared Key an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Shared Key IS - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3013698149 - Control 949982128 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Az Shared Key</source>
-          <target state="needs-l10n">Az Shared Key</target>
+          <target state="translated">Az Shared Key</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN FN Doc Typ Assgd Part - Control Shared Key IS - Property Caption</note>
         </trans-unit>
@@ -249413,14 +249424,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Quality Check - Action Finish - Method OnAction - NamedType FinishQualityControlQst</note>
         </trans-unit>
         <trans-unit id="Page 1503581524 - Action 4032263875 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Release</source>
-          <target state="translated">Freigeben</target>
+          <source>Release QS</source>
+          <target state="needs-adaptation">Freigeben</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Quality Check - Action Release - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1503581524 - Action 4032263875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Release</source>
-          <target state="translated">Freigeben</target>
+          <source>Release QS</source>
+          <target state="needs-adaptation">Freigeben</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Quality Check - Action Release - Property Caption</note>
         </trans-unit>
@@ -249471,6 +249484,12 @@
           <target state="translated">Verarbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Quality Check - Action Category_Process - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1503581524 - Action 4224198349 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Quality Check - Action Transfer - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1503581524 - Action 3364159248 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>QS Report</source>
@@ -267180,25 +267199,25 @@
         </trans-unit>
         <trans-unit id="Page 4153933273 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BE-Fashion Feature Data Update</source>
-          <target state="needs-l10n">Datenaktualisierungsübersicht</target>
+          <target state="translated">BE-Fashion Funktionsdatenaktualisierung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4153933273 - NamedType 3970746100" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no data to be updated. Complete the update in the current session to enable the feature.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Es liegen keine zu aktualisierenden Daten vor. Schließen Sie das Update in der aktuellen Sitzung ab, um die Funktion zu aktivieren.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - NamedType NoDataMsg</note>
         </trans-unit>
         <trans-unit id="Page 4153933273 - NamedType 2247491078" size-unit="char" translate="yes" xml:space="preserve">
           <source>The feature %1 cannot be enabled because data update handling is not implemented.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Funktion %1 kann nicht aktiviert werden, da die Datenaktualisierungsbehandlung nicht implementiert ist.</target>
           <note from="Developer" annotates="general" priority="2">%1 - feature key id</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - NamedType NotImplementedMsg</note>
         </trans-unit>
         <trans-unit id="Page 4153933273 - NamedType 1154975446" size-unit="char" translate="yes" xml:space="preserve">
           <source>Review affected data</source>
-          <target state="needs-l10n">Betroffene Menge</target>
+          <target state="translated">Betroffene Daten prüfen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - NamedType ReviewDataTok</note>
         </trans-unit>
@@ -267210,19 +267229,19 @@
         </trans-unit>
         <trans-unit id="Page 4153933273 - Control 2758287844 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies whether the user does understand the update procedure and agree to proceed.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob der Benutzer den Aktualisierungsvorgang versteht und dem Fortfahren zustimmt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control Agreed - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4153933273 - Control 2758287844 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>I accept the data update</source>
-          <target state="needs-l10n">Ich akzeptiere die Nutzungsbedingungen</target>
+          <target state="translated">Ich akzeptiere die Datenaktualisierung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control Agreed - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4153933273 - Control 872480034 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>What is updated</source>
-          <target state="needs-l10n">Nicht aktualisiert</target>
+          <target state="translated">Was aktualisiert wurde</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control general - Property Caption</note>
         </trans-unit>
@@ -267240,7 +267259,7 @@
         </trans-unit>
         <trans-unit id="Page 4153933273 - Control 3335115421 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies whether the task should be run in the current or in the background session.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob die Aufgabe in der aktuellen oder in der Hintergrundsitzung ausgeführt werden soll.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control BackgroundTask - Property ToolTip</note>
         </trans-unit>
@@ -267252,25 +267271,25 @@
         </trans-unit>
         <trans-unit id="Page 4153933273 - Control 3752326231 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
           <source>The data update task will be running in the background session.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Datenaktualisierungsaufgabe wird in der Hintergrundsitzung ausgeführt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control BackgroundSessionText - Property InstructionalText</note>
         </trans-unit>
         <trans-unit id="Page 4153933273 - Control 518794847 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
           <source>The data update task will be running in the current session.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Die Datenaktualisierungsaufgabe wird in der aktuellen Sitzung ausgeführt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control CurrSessionText - Property InstructionalText</note>
         </trans-unit>
         <trans-unit id="Page 4153933273 - Control 1207971745 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Schedule Background Task</source>
-          <target state="needs-l10n">Hintergrundaktualisierung planen</target>
+          <target state="translated">Hintergrundaktualisierung planen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4153933273 - Control 746829113 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies whether the task should be run immediately in the background session.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob die Aufgabe sofort in der Hintergrundsitzung ausgeführt werden soll.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control RunNow - Property ToolTip</note>
         </trans-unit>
@@ -267282,7 +267301,7 @@
         </trans-unit>
         <trans-unit id="Page 4153933273 - Control 2521436282 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the earliest date and time when the task should be run in the background session.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt das früheste Datum und die früheste Uhrzeit an, zu der die Aufgabe in der Hintergrundsitzung ausgeführt werden soll.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Control Start Date/Time - Property ToolTip</note>
         </trans-unit>
@@ -267306,7 +267325,7 @@
         </trans-unit>
         <trans-unit id="Page 4153933273 - Action 2019212495 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>&amp;Schedule</source>
-          <target state="needs-l10n">Plan</target>
+          <target state="translated">Zeitplan</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Action Schedule - Property Caption</note>
         </trans-unit>
@@ -274048,6 +274067,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Supplier Condition - Control Season - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1860699320 - Control 1882905478 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Supplier Condition - Control Source No. - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 1860699320 - Control 825539400 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Valuta Days.</source>
           <target state="translated">Gibt 'Valuta-Tage' an.</target>
@@ -274137,6 +274162,12 @@
           <target state="translated">Gibt 'Saison' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Supplier Conditions - Control Season - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 352729817 - Control 1882905478 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Source No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Supplier Conditions - Control Source No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 352729817 - Control 825539400 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Valuta Days.</source>
@@ -275727,6 +275758,12 @@
           <target state="translated">Gibt 'Kred.-Farbbeschreibung' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Vendor Colours - Control Vendor Colour Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 857794856 - Control 2810873852 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Vendor Colour Description.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Vendor Colours - Control Vendor Colour Description 2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 857794856 - Control 1527594213 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Vendor No.</source>
@@ -307444,6 +307481,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Method BETFNDefNewVendorItem - NamedType NewVendorItemQst</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3388045917 - Method 360520864 - NamedType 3254202692" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3388045917">
+          <source>No external documents can be created for table %1. Please add the table in the external documents setup.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Method BETFNTakePicture - NamedType ExternalDocumentErrorLbl</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Method 3051446377 - NamedType 3254202692" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3388045917">
           <source>No external documents can be created for table %1. Please add the table in the external documents setup.</source>
           <target state="translated">Für Tabelle %1 können keine Externen Dokumente erstellt werden. Bitte fügen Sie die Tabelle im Setup für Externe Dokumente hinzu.</target>
@@ -310707,6 +310750,12 @@
           <target state="translated">Gibt 'Restauftragsmenge' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Quotes Ext - Control BET FN Outstanding Order Qty - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3427774304 - Method 360520864 - NamedType 3254202692" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3427774304">
+          <source>No external documents can be created for table %1. Please add the table in the external documents setup.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Ret Ord Subp Ext - Method BETFNTakePicture - NamedType ExternalDocumentErrorLbl</note>
         </trans-unit>
         <trans-unit id="PageExtension 3427774304 - Method 3051446377 - NamedType 3254202692" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 3427774304">
           <source>No external documents can be created for table %1. Please add the table in the external documents setup.</source>
@@ -335052,7 +335101,7 @@
         </trans-unit>
         <trans-unit id="Enum 4263087909 - EnumValue 2588201939 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Completed Data Update</source>
-          <target state="needs-l10n">Datenaktualisierungsübersicht</target>
+          <target state="translated">Datenaktualisierung abgeschlossen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Feature Status - EnumValue Complete - Property Caption</note>
         </trans-unit>
@@ -335070,19 +335119,19 @@
         </trans-unit>
         <trans-unit id="Enum 4263087909 - EnumValue 4037505346 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Incomplete Data Update</source>
-          <target state="needs-l10n">Die Einrichtung ist nicht abgeschlossen.</target>
+          <target state="translated">Unvollständige Datenaktualisierung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Feature Status - EnumValue Incomplete - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 4263087909 - EnumValue 3481143665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Pending Data Update</source>
-          <target state="needs-l10n">Datenaktualisierungsübersicht</target>
+          <target state="translated">Datenaktualisierung ausstehend</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Feature Status - EnumValue Pending - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 4263087909 - EnumValue 3431804371 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scheduled Data Update</source>
-          <target state="needs-l10n">Datenaktualisierungsübersicht</target>
+          <target state="translated">Geplante Datenaktualisierung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Feature Status - EnumValue Scheduled - Property Caption</note>
         </trans-unit>
