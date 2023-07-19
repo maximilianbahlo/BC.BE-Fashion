@@ -161,5 +161,47 @@ page 5079426 "BET FN OUT SLSRPT List"
 
     actions
     {
+        area(processing)
+        {
+            group("F&unctions")
+            {
+                Caption = 'Functions';
+                action("Selected Lines &Export to file")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Selected Lines Export to file';
+                    ToolTip = 'Selected Lines Export to file';
+                    Image = Export;
+
+                    trigger OnAction()
+                    var
+                        OUTSLSRPTHeader_LT: Record "BET FN OUT SLSRPT Header";
+                        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+                        OUTSLSRPTMgt_LC: Codeunit "BET FN OUT SLSRPT Mgt";
+                        ExportOutSlsrptToFileQst: Label 'Should selected OUT SLSRPT be exported to file?';
+                    begin
+                        if Confirm(ExportOutSlsrptToFileQst, false) then begin
+                            CurrPage.SetSelectionFilter(OUTSLSRPTHeader_LT);
+                            OUTSLSRPTHeader_LT.FindSet();
+                            repeat
+                                OUTSLSRPTMgt_LC.AddSLSRPTToGlobalTempRec(OUTSLSRPTHeader_LT);
+                            until OUTSLSRPTHeader_LT.Next() = 0;
+                            OUTSLSRPTMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"BET FN OUT SLSRPT Header"));
+                        end;
+                    end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Selected Lines &Export to file_Promoted"; "Selected Lines &Export to file")
+                {
+                }
+            }
+        }
     }
 }

@@ -201,5 +201,47 @@ page 5079477 "BET FN OUT INVRPT List"
 
     actions
     {
+        area(processing)
+        {
+            group("F&unctions")
+            {
+                Caption = 'Functions';
+                action("Selected Lines &Export to file")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Selected Lines Export to file';
+                    ToolTip = 'Selected Lines Export to file';
+                    Image = Export;
+
+                    trigger OnAction()
+                    var
+                        OUTINVRPTHeader_LT: Record "BET FN OUT INVRPT Header";
+                        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+                        OUTINVRPTMgt_LC: Codeunit "BET FN OUT INVRPT Mgt";
+                        ExportOutInvrptToFileQst: Label 'Should selected OUT INVRPT be exported to file?';
+                    begin
+                        if Confirm(ExportOutInvrptToFileQst, false) then begin
+                            CurrPage.SetSelectionFilter(OUTINVRPTHeader_LT);
+                            OUTINVRPTHeader_LT.FindSet();
+                            repeat
+                                OUTINVRPTMgt_LC.AddINVRPTToGlobalTempRec(OUTINVRPTHeader_LT);
+                            until OUTINVRPTHeader_LT.Next() = 0;
+                            OUTINVRPTMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"BET FN OUT INVRPT Header"));
+                        end;
+                    end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Selected Lines &Export to file_Promoted"; "Selected Lines &Export to file")
+                {
+                }
+            }
+        }
     }
 }

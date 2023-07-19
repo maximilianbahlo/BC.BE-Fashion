@@ -271,5 +271,47 @@ page 5079463 "BET FN OUT ORDERS List"
 
     actions
     {
+        area(processing)
+        {
+            group("F&unctions")
+            {
+                Caption = 'Functions';
+                action("Selected Lines &Export to file")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Selected Lines Export to file';
+                    ToolTip = 'Selected Lines Export to file';
+                    Image = Export;
+
+                    trigger OnAction()
+                    var
+                        OUTORDERSHeader_LT: Record "BET FN OUT ORDERS Header";
+                        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+                        OUTORDERSMgt_LC: Codeunit "BET FN OUT ORDERS Mgt";
+                        ExportOutOrdersToFileQst: Label 'Should selected OUT ORDERS be exported to file?';
+                    begin
+                        if Confirm(ExportOutOrdersToFileQst, false) then begin
+                            CurrPage.SetSelectionFilter(OUTORDERSHeader_LT);
+                            OUTORDERSHeader_LT.FindSet();
+                            repeat
+                                OUTORDERSMgt_LC.AddORDERSToGlobalTempRec(OUTORDERSHeader_LT);
+                            until OUTORDERSHeader_LT.Next() = 0;
+                            OUTORDERSMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(Database::"BET FN OUT ORDERS Header"));
+                        end;
+                    end;
+                }
+            }
+        }
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref("Selected Lines &Export to file_Promoted"; "Selected Lines &Export to file")
+                {
+                }
+            }
+        }
     }
 }
