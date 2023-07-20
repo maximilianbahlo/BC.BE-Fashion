@@ -854,6 +854,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                                    + ProdOrderLine_LT."Remaining Qty. (Base)"
                                                    + PosAdjTransferLine_LT."Outstanding Qty. (Base)";
                     //...BEDAV SF 09.05.16 / 19.05.16 / 14.06.16
+                    OnCalculateValuesOnAfterSetExpiredOrdersArray(ExpiredOrdersDec_L, Index_L);
                 end;
             until SizeBuffer_PT.Next() = 0;
         end;
@@ -2884,6 +2885,11 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetQtyFromSalesLineMatrix(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; DateFilter_P: Text[250]; ActiveSalesOrderNo_P: Code[20]; LocationFilter_P: Text[250]; CompanyName_P: Text[30]; IsAvailPerLatestShipDate_P: Boolean; DecimalBuffer: Decimal; IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalculateValuesOnAfterSetExpiredOrdersArray(var ExpiredOrdersDec: array[40] of Decimal; Index: integer)
     begin
     end;
     #endregion    
