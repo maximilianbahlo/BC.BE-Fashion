@@ -809,7 +809,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                         '', SalesLocationFilter_L, CompanyName_P) +
                       GetQuantityInJournalLines(SalesLine_PT."No.", VariantCode_L, SalesLocationFilter_L,
                         CompanyName_P);
-
+                    OnCalculateValuesOnAfterInventoryCalc(SalesLine_PT."No.", VariantCode_L, InventoryQty_L);
                     if InventoryDec_L[Index_L] <> 0 then
                         InventoryCode_L[Index_L] := Format(InventoryDec_L[Index_L]);
 
@@ -2890,6 +2890,11 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCalculateValuesOnAfterSetExpiredOrdersArray(var ExpiredOrdersDec: array[40] of Decimal; Index: integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalculateValuesOnAfterInventoryCalc(ItemNo: Code[20]; VariantCode: Code[10]; InventoryQuantity: Decimal)
     begin
     end;
     #endregion    
