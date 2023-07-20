@@ -42,6 +42,7 @@ table 5079288 "BET FN Item Request Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Release Transfer Orders';
+            InitValue = true;
         }
         field(8; "Open Matrix for Scan"; Boolean)
         {

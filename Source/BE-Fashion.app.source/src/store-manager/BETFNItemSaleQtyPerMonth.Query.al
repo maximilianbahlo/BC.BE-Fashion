@@ -1,3 +1,6 @@
+/// <summary>
+/// [store-manager]
+/// </summary>
 query 5079201 "BET FN Item Sale Qty. per Mth"
 {
     Caption = 'Item Sales in Period';

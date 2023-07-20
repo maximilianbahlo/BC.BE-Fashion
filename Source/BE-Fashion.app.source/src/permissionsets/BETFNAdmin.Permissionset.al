@@ -24,5 +24,6 @@ permissionset 5079200 "BET FN Admin"
                 tabledata "BET FN Planning Setup" = RIMD,
                 tabledata "BET FN Quality Check Setup" = RIMD,
                 tabledata "BET FN Shipping Agt Lbl Setup" = RIMD,
-                tabledata "BET FN Item Request Setup" = RIMD;
+                tabledata "BET FN Item Request Setup" = RIMD,
+                tabledata "BET FN Mob Storemanager Setup" = RIMD;
 }

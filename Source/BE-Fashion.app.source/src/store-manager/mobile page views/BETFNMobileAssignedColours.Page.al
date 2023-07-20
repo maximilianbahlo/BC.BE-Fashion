@@ -1,7 +1,8 @@
+/// <summary>
+/// [store-manager]
+/// </summary>
 page 5407570 "BET FN Mobile Assigned Colours"
 {
-    // version FN10.00,BE-Store,Demo
-
     Caption = 'Assigned Colours';
     DataCaptionFields = "Item No.", "Colour Code";
     DeleteAllowed = false;
@@ -10,6 +11,7 @@ page 5407570 "BET FN Mobile Assigned Colours"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Colours Assigned";
+    UsageCategory = None;
 
     layout
     {
@@ -38,7 +40,6 @@ page 5407570 "BET FN Mobile Assigned Colours"
                     ToolTip = 'Specifies the value of the Statistic Colour Code field.';
                     ApplicationArea = All;
                 }
-                // #TODO beterna CLI 21.10.21 fehlende Felder auskommentiert...
                 // field(Inventory; Inventory)
                 // {
                 // }

@@ -62,6 +62,12 @@ page 5232693 "BET FN Mobile Item Info"
                     Style = StandardAccent;
                     Tooltip = 'Specifies the Unit Price.';
                 }
+                field("Inventory on Store"; Rec."Inventory on Store")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the quantity of the Inventory on your Store.';
+                    DecimalPlaces = 0 : 5;
+                }
                 field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
@@ -235,7 +241,7 @@ page 5232693 "BET FN Mobile Item Info"
         }
 
     }
-    actions
+    actions //TODO create actionrefs for the obsoleted actions 
     {
         area(Processing)
         {
@@ -244,16 +250,22 @@ page 5232693 "BET FN Mobile Item Info"
                 ApplicationArea = All;
                 Caption = 'Change Colour';
                 Image = Change;
+                ToolTip = 'Change the colour of the item.';
+
                 Promoted = true;
                 PromotedIsBig = true;
                 PromotedCategory = Process;
-                ToolTip = 'Change the colour of the item.';
+
+                ObsoleteState = Pending;
+                ObsoleteReason = '#26677 Pending - Action will be removed in future updates and later replaced.';
+                ObsoleteTag = '22.2';
+
                 trigger OnAction()
                 var
                     BETFNColoursAssigned: Record "BET FN Colours Assigned";
-                    BETFNMobileAssignedColors: Page "BET FN Mobile Assigned Colors";
                     ItemVariant: Record "Item Variant";
                     BETFNMobileItemInfoMgt: Codeunit "BET FN Mobile Item Info Mgt";
+                    BETFNMobileAssignedColors: Page "BET FN Mobile Assigned Colors";
                 begin
 
                     BETFNColoursAssigned.SetRange("Item No.", Rec."Item No.");
@@ -277,10 +289,16 @@ page 5232693 "BET FN Mobile Item Info"
                 ApplicationArea = All;
                 Caption = 'Change Size';
                 Image = Change;
+                ToolTip = 'Change the size of the item.';
+
                 Promoted = true;
                 PromotedIsBig = true;
                 PromotedCategory = Process;
-                ToolTip = 'Change the size of the item.';
+
+                ObsoleteState = Pending;
+                ObsoleteReason = '#26677 Pending - Action will be removed in future updates and later replaced.';
+                ObsoleteTag = '22.2';
+
                 trigger OnAction()
                 var
                     BETFNMobileItemInfoMgt: Codeunit "BET FN Mobile Item Info Mgt";
@@ -294,16 +312,22 @@ page 5232693 "BET FN Mobile Item Info"
                 ApplicationArea = All;
                 Caption = 'Change Location';
                 Image = Warehouse;
+                ToolTip = 'Change the current location.';
+
                 Promoted = true;
                 PromotedIsBig = true;
                 PromotedCategory = Process;
-                ToolTip = 'Change the current location.';
+
+                ObsoleteState = Pending;
+                ObsoleteReason = '#26677 Pending - Action will be removed in future updates and later replaced.';
+                ObsoleteTag = '22.2';
+
                 trigger OnAction()
                 var
-                    BETFNMobileItemLocation: Page "BET FN Mobile Item Location";
                     WarehouseEmployee: Record "Warehouse Employee";
                     ItemVariant: Record "Item Variant";
                     BETFNMobileItemInfoMgt: Codeunit "BET FN Mobile Item Info Mgt";
+                    BETFNMobileItemLocation: Page "BET FN Mobile Item Location";
                 begin
                     WarehouseEmployee.Reset();
                     WarehouseEmployee.SetRange("User ID", UserId());
@@ -322,9 +346,15 @@ page 5232693 "BET FN Mobile Item Info"
                 ApplicationArea = All;
                 Caption = 'Inventory Matrix';
                 Tooltip = 'Inventory Matrix';
-                Image = ShowList;
+
                 Promoted = true;
                 PromotedCategory = Process;
+
+                ObsoleteState = Pending;
+                ObsoleteReason = '#26677 Pending - Action will be removed in future updates and later replaced.';
+                ObsoleteTag = '22.2';
+
+                Image = ShowList;
 
                 trigger OnAction()
                 var
@@ -334,8 +364,10 @@ page 5232693 "BET FN Mobile Item Info"
                     BETFNMobileInventoryMatrix.SetItemNoFilter(Rec."Item No.");
                     BETFNMobileInventoryMatrix.SetColourFilter(Rec."Colour Code");
                     BETFNMobileInventoryMatrix.SetSizeRunFilter(Rec."Size Run Code");
+                    BETFNMobileInventoryMatrix.SetLocationFilter(Rec."Location Code");
                     BETFNMobileInventoryMatrix.SetSkipSales(true);
                     BETFNMobileInventoryMatrix.SetSkipPurchases(true);
+                    BETFNMobileInventoryMatrix.SetOnlyItemWithInv(true);
                     BETFNMobileInventoryMatrix.Run();
                 end;
             }
@@ -347,26 +379,46 @@ page 5232693 "BET FN Mobile Item Info"
                 ApplicationArea = All;
                 Caption = 'Model Card';
                 Image = Card;
-                Promoted = true;
-                PromotedIsBig = true;
-                PromotedCategory = Process;
                 ToolTip = 'Shows Model Card for the current Item No.';
                 RunObject = Page "BET FN Model Card";
                 RunPageLink = "No." = FIELD("Item No.");
+
+                Promoted = true;
+                PromotedIsBig = true;
+                PromotedCategory = Process;
+
+                ObsoleteState = Pending;
+                ObsoleteReason = '#26677 Pending - Action will be removed in future updates and later replaced.';
+                ObsoleteTag = '22.2';
             }
             action(ItemVariants)
             {
                 ApplicationArea = All;
                 Caption = 'Item Variants';
                 Image = ShowList;
+                ToolTip = 'Shows Item Variants for current Item No.';
+                RunPageMode = View;
+                RunObject = Page "BET FN Item Search Mob. Vrnts.";
+                RunPageLink = "Item No." = FIELD("Item No.");
+
                 Promoted = true;
                 PromotedIsBig = true;
                 PromotedCategory = Process;
-                ToolTip = 'Shows Item Variants for current Item No.';
-                RunObject = Page "BET FN Item Search Mob. Vrnts.";
-                RunPageLink = "Item No." = FIELD("Item No.");
+
+                ObsoleteState = Pending;
+                ObsoleteReason = '#26677 Pending - Action will be removed in future updates and later replaced.';
+                ObsoleteTag = '22.2';
             }
         }
+        // area(Promoted)
+        // {
+        //     actionref(AssignedColour_Promoted; AssignedColour) { }
+        //     actionref(Sizes_Promoted; Sizes) { }
+        //     actionref(Locations_Promoted; Locations) { }
+        //     actionref(ItemVariants_Promoted; ItemVariants) { }
+        //     actionref(ModelCard_Promoted; ModelCard) { }
+        //     actionref("BET FN Items b&y Colours And Sizes_Promoted"; "BET FN Items b&y Colours And Sizes") { }
+        // }
     }
 
     trigger OnOpenPage()
@@ -406,7 +458,4 @@ page 5232693 "BET FN Mobile Item Info"
         FDim8Visible: Boolean;
         FDim9Visible: Boolean;
         FDim10Visible: Boolean;
-
-
-
 }

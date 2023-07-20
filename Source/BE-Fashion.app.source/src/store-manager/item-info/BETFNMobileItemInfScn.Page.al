@@ -21,10 +21,10 @@ page 5232692 "BET FN Mobile Item Inf Scn"
 
                 trigger OnReady()
                 begin
-                    CurrPage.FocusHandler.Focus(Instance.FieldCaption(Instance.Barcode));
+                    CurrPage.FocusHandler.Focus(BETFNMobileItemInfScn.FieldCaption(BETFNMobileItemInfScn.Barcode));
                 end;
             }
-            field(Barcode; Instance.Barcode)
+            field(Barcode; BETFNMobileItemInfScn.Barcode)
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Barcode.';
@@ -34,14 +34,14 @@ page 5232692 "BET FN Mobile Item Inf Scn"
                 var
                     BETFNMobileItemInfoMgt: Codeunit "BET FN Mobile Item Info Mgt";
                 begin
-                    BETFNMobileItemInfoMgt.FindItemVariant(Instance, LocationCode);
+                    BETFNMobileItemInfoMgt.FindItemVariant(BETFNMobileItemInfScn, LocationCode);
                 end;
             }
         }
     }
 
     var
-        Instance: Record "BET FN Mobile Item Inf Scn";
+        BETFNMobileItemInfScn: Record "BET FN Mobile Item Inf Scn";
         LocationCode: Code[10];
 
     trigger OnOpenPage()
@@ -51,17 +51,14 @@ page 5232692 "BET FN Mobile Item Inf Scn"
 
     local procedure Init()
     var
-        WarehouseEmployee: Record "Warehouse Employee";
-        NoDefaultLocationLbl: Label 'No default location defined for employee "%1". Please define one in "Warehouse Employee".', Comment = '%1: user id';
+        BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
         MyNotification: Notification;
+        NoDefaultLocationLbl: Label 'No default location defined for employee "%1". Please define one in "Warehouse Employee".', Comment = '%1: user id';
     begin
-        WarehouseEmployee.Reset();
-        WarehouseEmployee.SetRange("User ID", UserId());
-        WarehouseEmployee.SetRange(Default, true);
-        if WarehouseEmployee.FindFirst() then
-            LocationCode := WarehouseEmployee."Location Code"
-        else begin
-            MyNotification.Message := StrSubstNo(NoDefaultLocationLbl, UserId());
+        LocationCode := BETFNMobileStoremanagerMgt.GetStore(false);
+
+        if LocationCode = '' then begin
+            MyNotification.Message := StrSubstNo(NoDefaultLocationLbl, UserId()); // TODO refactor Notification Mgt!
             MyNotification.Scope := NotificationScope::LocalScope;
             MyNotification.Send();
         end;

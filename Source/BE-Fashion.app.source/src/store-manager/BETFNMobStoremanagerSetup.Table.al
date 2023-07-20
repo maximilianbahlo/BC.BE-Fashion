@@ -23,6 +23,9 @@ table 5079317 "BET FN Mob Storemanager Setup"
         {
             Caption = 'Show Inventory';
             DataClassification = CustomerContent;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#26677 Pending - field will be reomved in future updates';
+            ObsoleteTag = '22.2';
         }
         field(4; "Contact Statistic Source Type"; Enum "BET FN Cont Stat Source Type")
         {
@@ -39,6 +42,13 @@ table 5079317 "BET FN Mob Storemanager Setup"
             DataClassification = CustomerContent;
             Caption = 'Allow Print Shipping Label Pullback/Restacking';
         }
+        field(14; "Default Label Type"; Code[10])
+        {
+            Caption = 'Default Label Type';
+            DataClassification = CustomerContent;
+            TableRelation = "BET FN Label Type";
+        }
+        #region Completed Date Formula
         field(11; "Price Mgt Compl Date Formula"; DateFormula)
         {
             Caption = 'Price Mgt Completed Date Formula';
@@ -57,12 +67,15 @@ table 5079317 "BET FN Mob Storemanager Setup"
             DataClassification = CustomerContent;
             InitValue = '-30D';
         }
-        field(14; "Default Label Type"; Code[10])
+        field(20; "Rejected Items Date Formula"; DateFormula)
         {
-            Caption = 'Default Label Type';
+            Caption = 'Rejected Items Date Formula';
             DataClassification = CustomerContent;
-            TableRelation = "BET FN Label Type";
+            InitValue = '-30D';
         }
+        #endregion Completed Date Formula
+
+        #region RC Visiblities
         field(15; "Show Warehouse Receipt tiles"; Boolean)
         {
             Caption = 'Show Warehouse Receipt tiles';
@@ -87,13 +100,55 @@ table 5079317 "BET FN Mob Storemanager Setup"
             DataClassification = CustomerContent;
             InitValue = false;
         }
-        field(20; "Rejected Items Date Formula"; DateFormula)
+        field(21; "Show Item Request tiles"; Boolean)
         {
-            Caption = 'Rejected Items Date Formula';
+            Caption = 'Show Item Request tiles';
             DataClassification = CustomerContent;
-            InitValue = '-30D';
+            InitValue = true;
         }
-
+        field(22; "Show Restacking tiles"; Boolean)
+        {
+            Caption = 'Show Restacking tiles';
+            DataClassification = CustomerContent;
+            InitValue = true;
+        }
+        field(23; "Show Pull Back tiles"; Boolean)
+        {
+            Caption = 'Show Pull Back tiles';
+            DataClassification = CustomerContent;
+            InitValue = true;
+        }
+        field(24; "Show Price Mgt tiles"; Boolean)
+        {
+            Caption = 'Show Price Mgt tiles';
+            DataClassification = CustomerContent;
+            InitValue = true;
+        }
+        field(28; "Show Print Jobs tiles"; Boolean)
+        {
+            Caption = 'Show Print Jobs tiles';
+            DataClassification = CustomerContent;
+            InitValue = true;
+        }
+        field(25; "Show Contact Actions"; Boolean)
+        {
+            Caption = 'Show Contact Actions';
+            DataClassification = CustomerContent;
+            InitValue = true;
+        }
+        field(26; "Show Document Actions"; Boolean)
+        {
+            Caption = 'Show Document Actions';
+            DataClassification = CustomerContent;
+            InitValue = true;
+        }
+        field(27; "Show Item Actions"; Boolean)
+        {
+            Caption = 'Show Item Actions';
+            DataClassification = CustomerContent;
+            InitValue = true;
+        }
+        #endregion RC Visiblities
     }
 
     keys

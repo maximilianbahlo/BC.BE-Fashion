@@ -87,7 +87,7 @@ page 5232731 "BET FN Mobile Contact Creation"
                         trigger OnDrillDown()
                         begin
                             CurrPage.Update(true);
-                            Rec.DisplayMap;
+                            Rec.DisplayMap();
                         end;
                     }
                 }
@@ -150,7 +150,7 @@ page 5232731 "BET FN Mobile Contact Creation"
     var
         WarehouseEmployee: Record "Warehouse Employee";
         MyNotification: Notification;
-        NoDefaultLocationLbl: Label 'No default location defined for employee "%1". Please define one in "Warehouse Employee".';
+        NoDefaultLocationLbl: Label 'No default location defined for employee "%1". Please define one in "Warehouse Employee".', Comment = '%1';
     begin
         WarehouseEmployee.Reset();
         WarehouseEmployee.SetRange("User ID", UserId());

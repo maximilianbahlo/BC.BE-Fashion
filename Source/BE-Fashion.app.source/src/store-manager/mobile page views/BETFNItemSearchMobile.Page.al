@@ -1,15 +1,9 @@
 /// <summary>
 /// [item-search]
-/// Modules: 
+/// Modules: [store-manager]
 /// </summary>
 page 5407555 "BET FN Item Search Mobile"
 {
-    // USC 17.07.2014
-    // USC 15.10.2015 - Anpassungen an neues Farbdatenmodell.
-    // CLI 17.12.2015 - OnLookUp-Trigger angepasst.
-    // KWE 22.07.2019 - Action5079248() Aufruf angepasst.
-    // SKe 30.08.2021 - #15345 refactoring to cronus sales order list.
-
     ApplicationArea = All;
     Caption = 'Item Search';
     DataCaptionExpression = ItemSearchLbl;
@@ -19,7 +13,7 @@ page 5407555 "BET FN Item Search Mobile"
     ModifyAllowed = false;
     PageType = ListPlus;
     SourceTable = "BET FN Item Search";
-    UsageCategory = Tasks;
+    UsageCategory = None;
     SourceTableTemporary = true;
 
     layout
@@ -616,6 +610,11 @@ page 5407555 "BET FN Item Search Mobile"
                 Caption = 'Items by colours and sizes';
                 ToolTip = 'Items by colours and sizes';
                 Image = ItemTrackingLines;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#26677 Pending -  action will be replaced with action "BET FN Items b&y Colours And Sizes"';
+                ObsoleteTag = '22.2';
+                Visible = false;
+                Enabled = false;
 
                 trigger OnAction()
                 var
@@ -645,14 +644,17 @@ page 5407555 "BET FN Item Search Mobile"
                     BETFNMobileInventoryMatrix: Page "BET FN Mobile Inventory Matrix";
                 begin
                     Clear(BETFNMobileInventoryMatrix);
-                    BETFNMobileInventoryMatrix.SetItemNoFilter(Rec."Item No.");
+                    BETFNMobileInventoryMatrix.SetItemNoFilter(ItemSearch_GT."Item No.");
+                    BETFNMobileInventoryMatrix.SetOnlyItemWithInv(true);
                     BETFNMobileInventoryMatrix.SetSkipSales(true);
                     BETFNMobileInventoryMatrix.SetSkipPurchases(true);
-                    // BETFNMobileInventoryMatrix.SetOnlyItemWithInv(true);
-                    if Rec.GetFilter("Colour Filter") <> '' then
-                        BETFNMobileInventoryMatrix.SetColourFilter(CopyStr(Rec.GetFilter("Colour Filter"), 1, 250));
-                    if Rec.GetFilter("Size Run Filter") <> '' then
-                        BETFNMobileInventoryMatrix.SetSizeRunFilter(CopyStr(Rec.GetFilter("Size Run Filter"), 1, 250));
+
+                    if ItemSearch_GT."Location Filter" <> '' then
+                        BETFNMobileInventoryMatrix.SetLocationFilter(CopyStr(ItemSearch_GT."Location Filter", 1, 250));
+                    if ItemSearch_GT."Colour Filter" <> '' then
+                        BETFNMobileInventoryMatrix.SetColourFilter(CopyStr(ItemSearch_GT."Colour Filter", 1, 250));
+                    if ItemSearch_GT."Size Run Filter" <> '' then
+                        BETFNMobileInventoryMatrix.SetSizeRunFilter(CopyStr(ItemSearch_GT."Size Run Filter", 1, 250));
                     BETFNMobileInventoryMatrix.Run();
                 end;
             }
@@ -662,6 +664,7 @@ page 5407555 "BET FN Item Search Mobile"
                 Caption = 'Item Availability Matrix';
                 Tooltip = 'Item Availability Matrix';
                 Image = CalculateLines;
+                Visible = false;
 
                 trigger OnAction()
                 var
@@ -802,9 +805,14 @@ page 5407555 "BET FN Item Search Mobile"
                 var
                     TempBETFNItemSearch: Record "BET FN Item Search" temporary;
                     BETFNItemSearchMgt: Codeunit "BET FN Item Search Mgt.";
+                    FindItemsFirstErr: Label 'Please search and find items you want to include in the Transfer Order first';
                 begin
                     TempBETFNItemSearch.Copy(Rec, true);
                     CurrPage.SetSelectionFilter(TempBETFNItemSearch);
+
+                    if (TempBETFNItemSearch.IsEmpty()) then
+                        Error(FindItemsFirstErr);
+
                     BETFNItemSearchMgt.CreateTransferOrder(TempBETFNItemSearch, LocationCode);
                 end;
             }
@@ -817,9 +825,17 @@ page 5407555 "BET FN Item Search Mobile"
 
                 trigger OnAction()
                 var
+                    TempBETFNItemSearch: Record "BET FN Item Search" temporary;
                     BETFNItemSearchMgt: Codeunit "BET FN Item Search Mgt.";
+                    FindItemsFirstErr: Label 'Please search and find items you want to include in the Label Print Job first';
                 begin
-                    BETFNItemSearchMgt.CreateLabelPrintJob(Rec, LocationCode);
+                    TempBETFNItemSearch.Copy(Rec, true);
+                    CurrPage.SetSelectionFilter(TempBETFNItemSearch);
+
+                    if (TempBETFNItemSearch.IsEmpty()) then
+                        Error(FindItemsFirstErr);
+
+                    BETFNItemSearchMgt.CreateLabelPrintJob(TempBETFNItemSearch, LocationCode);
                 end;
             }
         }
@@ -896,7 +912,7 @@ page 5407555 "BET FN Item Search Mobile"
         WarehouseEmployee.SetRange(Default, true);
         if WarehouseEmployee.FindFirst() then
             LocationCode := WarehouseEmployee."Location Code"
-            //ItemSearch_GT."Location Filter" := LocationCode; 
+        //ItemSearch_GT."Location Filter" := LocationCode; 
         else begin
             MyNotification.Message := StrSubstNo(NoDefaultLocationLbl, UserId());
             MyNotification.Scope := NotificationScope::LocalScope;

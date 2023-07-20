@@ -11,6 +11,7 @@ page 5232697 "BET FN Mobile Assigned Colors"
     Editable = false;
     InsertAllowed = false;
     DeleteAllowed = false;
+    UsageCategory = None;
 
     layout
     {
@@ -39,7 +40,6 @@ page 5232697 "BET FN Mobile Assigned Colors"
                     Tooltip = 'Specifies the Colour Description.';
                 }
             }
-
         }
     }
 }

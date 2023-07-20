@@ -189,6 +189,7 @@ page 5407685 "BET FN Scan Check Brick"
                     group(Status)
                     {
                         Caption = 'Status';
+                        Visible = not IsTabletClient;
                         field(ScanFinished; ScanCheckHeader_GT."Scan Finished")
                         {
                             Tooltip = 'Specifies the value of the Scan Finished field.';
@@ -723,9 +724,14 @@ page 5407685 "BET FN Scan Check Brick"
     end;
 
     trigger OnOpenPage()
+    var
+        BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
     begin
         Qty_G := 1;
         SetGlobals(ScanCheckHeader_GT);
+
+        // [store-manager]
+        IsTabletClient := BETFNMobileStoremanagerMgt.CheckTabletClient()
     end;
 
     var
@@ -769,6 +775,7 @@ page 5407685 "BET FN Scan Check Brick"
         NeedFurtherInput: Boolean;
         VendorShipmentNoVis_G: Boolean;
         VendorCrMemoNoVisible: Boolean;
+        IsTabletClient: Boolean; // [store-manager]
         BarcodeScanCapLbl: Label 'Scan Barcode';
 
     local procedure FilterLines(LineType_P: Option Tree,Item,Colour,Variant,SKU; Update_P: Boolean)

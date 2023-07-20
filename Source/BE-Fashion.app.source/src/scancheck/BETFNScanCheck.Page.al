@@ -30,7 +30,7 @@ page 5407682 "BET FN Scan Check"
                             ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
                             Barcode_L: Code[20];
                         begin
-                            Barcode_L := Rec."Scan Field";
+                            Barcode_L := CopyStr(Rec."Scan Field", 1, 20);
 
                             Clear(ScanCheckMgt_LC);
                             ScanCheckMgt_LC.ControlScan(Barcode_L, Cancel_G, Qty_G, Rec);
@@ -208,6 +208,7 @@ page 5407682 "BET FN Scan Check"
                 group(Control50009)
                 {
                     ShowCaption = false;
+                    Visible = not IsTabletClient;
                     field("Creation Date"; Rec."Creation Date")
                     {
                         Tooltip = 'Specifies the value of the Creation Date field.';
@@ -416,6 +417,11 @@ page 5407682 "BET FN Scan Check"
         }
     }
 
+    trigger OnAfterGetCurrRecord()
+    begin
+        SetStatus();
+    end;
+
     trigger OnAfterGetRecord()
     begin
         if xNo_G <> Rec."Document No." then begin
@@ -426,10 +432,15 @@ page 5407682 "BET FN Scan Check"
     end;
 
     trigger OnOpenPage()
+    var
+        BETFNMobileStoremanager: Codeunit "BET FN Mobile Storemanager Mgt";
     begin
         Qty_G := 1;
         if Rec."Document No." <> '' then
             SetGlobals(Rec);
+
+        // [store-manager]
+        IsTabletClient := BETFNMobileStoremanager.CheckTabletClient();
     end;
 
     var
@@ -454,6 +465,7 @@ page 5407682 "BET FN Scan Check"
         NeedFurtherInput: Boolean;
         VendorShipmentNoVis_G: Boolean;
         VendorCrMemoNoVisible: Boolean;
+        IsTabletClient: Boolean; // [store-manager]
 
     procedure SetGlobals(ScanCheckHeader_PT: Record "BET FN Scan Check Header")
     var

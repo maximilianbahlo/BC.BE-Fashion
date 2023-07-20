@@ -1,3 +1,6 @@
+/// <summary>
+/// [store-manager]
+/// </summary>
 page 5407567 "BET FN Contact Statistic View"
 {
     DeleteAllowed = false;
@@ -7,6 +10,7 @@ page 5407567 "BET FN Contact Statistic View"
     PageType = List;
     SourceTable = "BET FN Contact Statistic View";
     SourceTableTemporary = true;
+    UsageCategory = None;
 
     layout
     {
@@ -117,7 +121,7 @@ page 5407567 "BET FN Contact Statistic View"
         ShowQuantity: Boolean;
         ShowSource: Boolean;
         ShowSource2: Boolean;
-        PageCaption: Text;
+        PageCaptionG: Text;
         Source2Caption: Text;
         SourceCaption: Text;
 
@@ -154,18 +158,18 @@ page 5407567 "BET FN Contact Statistic View"
                 begin
                     ShowSource2 := true;
                     ShowDescription := false;
-                    PageCaption := Text001;
+                    PageCaptionG := Text001;
                     SourceCaption := BETFNSizesAssigned.FieldCaption("Size Run");
                     Source2Caption := BETFNSizesAssigned.FieldCaption(Size);
                 end;
             Database::"Item Category":
                 begin
-                    PageCaption := Text002;
+                    PageCaptionG := Text002;
                     SourceCaption := ItemCategory.TableCaption;
                 end;
             Database::Location:
                 begin
-                    PageCaption := Text003;
+                    PageCaptionG := Text003;
                     SourceCaption := Location.TableCaption;
                 end;
             // Database::"POS Receipt":
@@ -183,13 +187,13 @@ page 5407567 "BET FN Contact Statistic View"
                     ShowLocation := true;
                     ShowPostingDate := true;
                     ShowDescription := false;
-                    PageCaption := Text005;
+                    PageCaptionG := Text005;
                 end;
         end;
 
         ContactTable.Get(Contact);
-        PageCaption := ContactTable.Name + ' - ' + PageCaption;
-        CurrPage.Caption := PageCaption;
+        PageCaptionG := ContactTable.Name + ' - ' + PageCaptionG;
+        CurrPage.Caption := PageCaptionG;
     end;
 }
 

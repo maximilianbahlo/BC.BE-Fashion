@@ -55,6 +55,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 ToolTip = 'Opens the item list.';
                 RunObject = Page "Item List";
                 RunPageMode = View;
+                Visible = false;
             }
             action("Item Requests")
             {
@@ -63,6 +64,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 ToolTip = 'Opens the item request list.';
                 RunObject = Page "BET FN Item Requests";
                 RunPageMode = View;
+                Visible = false;
             }
             action("Contacts")
             {
@@ -73,6 +75,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 RunPageLink = "Type" = CONST(Person),
                             "Contact Business Relation" = CONST(Customer);
                 RunPageMode = View;
+                Visible = false;
             }
             action("Customers")
             {
@@ -81,6 +84,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 ToolTip = 'Opens the customer list.';
                 RunObject = Page "Customer List";
                 RunPageMode = View;
+                Visible = false;
             }
             action("Sales Orders")
             {
@@ -89,22 +93,29 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 ToolTip = 'Record your agreements with customers to sell certain products on certain delivery and payment terms. Sales orders, unlike sales invoices, allow you to ship partially, deliver directly from your vendor to your customer, initiate warehouse handling, and print various customer-facing documents. Sales invoicing is integrated in the sales order process.';
                 RunObject = Page "Sales Order List";
                 RunPageMode = Edit;
+                Visible = false;
             }
             action(Shops)
             {
                 ApplicationArea = All;
                 Caption = 'Shops';
+                ToolTip = 'Shops';
                 RunObject = Page "Location List";
                 RunPageLink = "BET FN Shop" = CONST(true),
                               "BET FN Active" = CONST(true);
-                ToolTip = 'Shops';
+                Visible = false;
             }
             action("Price Management Locations")
             {
                 ApplicationArea = All;
                 Caption = 'Price Management Locations';
-                RunObject = Page "BET FN Price Mgt Locs";
                 ToolTip = 'Price Management Locations';
+                RunObject = Page "BET FN Price Mgt Locs";
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#26677 Pending -  action field will be removed in future updates';
+                ObsoleteTag = '22.2';
             }
             action("Price Notification Worksheet")
             {
@@ -112,34 +123,43 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 Caption = 'Price Notification Worksheet';
                 RunObject = Page "BET FN Price Notif. Worksheet";
                 ToolTip = 'Price Notification Worksheet';
+                Visible = false;
             }
             action(RestackingRequests)
             {
                 ApplicationArea = All;
                 Caption = 'Restacking Requests';
-                RunObject = Page "BET FN Restacking Scan Reqs.";
                 ToolTip = 'Restacking Requests.';
+                RunObject = Page "BET FN Restacking Scan Reqs.";
+                Visible = false;
             }
             action(PullBackRequests)
             {
                 ApplicationArea = All;
                 Caption = 'Pull Back Requests';
-                RunObject = Page "BET FN Pull Back Scan Req.s";
                 ToolTip = 'Pull Back Requests.';
+                RunObject = Page "BET FN Pull Back Scan Req.s";
+                Visible = false;
             }
             action("Label Print Jobs")
             {
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
-                RunObject = Page "BET FN Label Print Jobs";
                 ToolTip = 'Label Print Jobs';
+                RunObject = Page "BET FN Label Print Jobs";
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#26677 Pending -  action will be replaced by cue "Label Print Jobs"';
+                ObsoleteTag = '22.2';
+
             }
             action(PriceManagement)
             {
                 ApplicationArea = All;
                 Caption = 'Price Managements';
-                RunObject = Page "BET FN Price Mgt List";
                 ToolTip = 'Price Managements';
+                RunObject = Page "BET FN Price Mgt List";
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Price Management2';
                 ObsoleteTag = '21.4';
@@ -152,29 +172,33 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 Caption = 'Price Managements';
                 ToolTip = 'Price Managements.';
                 RunObject = Page "BET FN Price Mgt List";
+                Visible = false;
             }
             action(Campaigns)
             {
                 ApplicationArea = All;
                 Caption = 'Campaigns';
-                RunObject = Page "Campaign List";
                 ToolTip = 'Campaigns';
+                RunObject = Page "Campaign List";
+                Visible = false;
             }
             action(Segments)
             {
                 ApplicationArea = All;
                 Caption = 'Segments';
+                ToolTip = 'Segments';
                 Image = Segment;
                 RunObject = Page "Segment List";
-                ToolTip = 'Segments';
+                Visible = false;
             }
             action(Salespeople)
             {
                 ApplicationArea = All;
                 Caption = 'Salespeople';
+                ToolTip = 'Salespeople';
                 Image = ExportSalesPerson;
                 RunObject = Page "Salespersons/Purchasers";
-                ToolTip = 'Salespeople';
+                Visible = false;
             }
         }
         area(Processing)
@@ -186,28 +210,46 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 {
                     ApplicationArea = All;
                     Caption = 'Replenishment Document';
+                    ToolTip = 'Replenishment Document';
                     Image = NewDocument;
                     RunObject = Page "BET FN Replenishment";
                     RunPageMode = Create;
-                    ToolTip = 'Replenishment Document';
+                    Visible = false;
+                    Enabled = false;
+
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#26677 Pending - action will be removed in future updates';
+                    ObsoleteTag = '22.2';
                 }
                 action("Transfer Order")
                 {
                     ApplicationArea = All;
                     Caption = 'Transfer Order';
+                    ToolTip = 'Transfer Order';
                     Image = NewTransferOrder;
                     RunObject = Page "Transfer Order";
                     RunPageMode = Create;
-                    ToolTip = 'Transfer Order';
+                    Visible = false;
+                    Enabled = false;
+
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#26677 Pending - action will be removed in future updates';
+                    ObsoleteTag = '22.2';
                 }
                 action("Price Management")
                 {
                     ApplicationArea = All;
                     Caption = 'Price Management';
+                    ToolTip = 'Price Management';
                     Image = NewDocument;
                     RunObject = Page "BET FN Price Mgt";
                     RunPageMode = Create;
-                    ToolTip = 'Price Management';
+                    Visible = false;
+                    Enabled = false;
+
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#26677 Pending - action will be removed in future updates';
+                    ObsoleteTag = '22.2';
                 }
             }
             group(Information)
@@ -217,71 +259,118 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 {
                     ApplicationArea = All;
                     Caption = 'Inventory Matrix';
-                    Image = ItemTrackingLines;
-                    RunObject = Page "BET FN Mobile Inventory Matrix";
                     ToolTip = 'Inventory Matrix';
+                    Image = ShowMatrix;
+                    RunObject = Page "BET FN Mobile Inventory Matrix";
+                    Visible = false;
+                    Enabled = false;
+
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#26677 Pending - action will be removed in future updates';
+                    ObsoleteTag = '22.2';
                 }
                 action("Item Search")
                 {
                     ApplicationArea = All;
                     Caption = 'Item Search';
-                    Image = Item;
-                    RunObject = Page "BET FN Item Search";
                     ToolTip = 'Item Search';
+                    Image = Item;
+                    RunObject = Page "BET FN Item Search Mobile";
+                    Visible = false;
+                    Enabled = false;
+
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#26677 Pending - action will be removed in future updates';
+                    ObsoleteTag = '22.2';
                 }
                 action("Document Search")
                 {
                     ApplicationArea = All;
                     Caption = 'Document Search';
+                    ToolTip = 'Document Search';
                     Image = Find;
                     RunObject = Page "BET FN Document Search Fashion";
-                    ToolTip = 'Document Search';
+                    Visible = false;
+                    Enabled = false;
+
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#26677 Pending - action will be removed in future updates';
+                    ObsoleteTag = '22.2';
                 }
                 action("Customer Search")
                 {
                     ApplicationArea = All;
                     Caption = 'Customer Search';
-                    Image = Find;
-                    RunObject = Page "BET FN Document Search Fashion";
                     ToolTip = 'Customer Search';
+                    Image = Find;
+                    RunObject = Page "BET FN Customer Search";
+
+                    Visible = false;
+                    Enabled = false;
+
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#26677 Pending - action will be removed in future updates';
+                    ObsoleteTag = '22.2';
                 }
             }
             group("Posted Documents")
             {
                 Caption = 'Posted Documents';
-                Image = FiledPosted;
+                Image = ViewPostedOrder;
                 action("Posted Whse. Receipts")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Whse. Receipts';
+                    ToolTip = 'Posted Whse. Receipts';
                     Image = PostedReceipts;
                     RunObject = Page "Posted Whse. Receipt List";
-                    ToolTip = 'Posted Whse. Receipts';
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#26677 Pending -  action field will be removed in future updates';
+                    ObsoleteTag = '22.2';
                 }
                 action("Posted Transfer Shipments")
                 {
                     ApplicationArea = All;
-                    Caption = 'Posted Transfer Shipments';
-                    RunObject = Page "Posted Transfer Shipments";
                     ToolTip = 'Posted Transfer Shipments';
+                    Caption = 'Posted Transfer Shipments';
+                    Image = PostedShipment;
+                    RunObject = Page "Posted Transfer Shipments";
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#26677 Pending -  action field will be removed in future updates';
+                    ObsoleteTag = '22.2';
                 }
                 action("Posted Transfer Receipts")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Transfer Receipts';
-                    RunObject = Page "Posted Transfer Receipts";
                     ToolTip = 'Posted Transfer Receipts';
+                    Image = PostedReceipts;
+                    RunObject = Page "Posted Transfer Receipts";
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#26677 Pending -  action field will be removed in future updates';
+                    ObsoleteTag = '22.2';
                 }
                 action("Posted Price Management")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Price Management';
-                    RunObject = Page "BET FN Posted Price Mgt Lt";
                     ToolTip = 'Posted Price Management';
+                    Image = PostedPayment;
+                    RunObject = Page "BET FN Posted Price Mgt Lt";
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#26677 Pending -  action field will be removed in future updates';
+                    ObsoleteTag = '22.2';
                 }
             }
 
         }
-
     }
 }

@@ -16,6 +16,8 @@ page 5407560 "BET FN Mobile Storemngr Act2"
             cuegroup("Item")
             {
                 Caption = 'Item';
+                Visible = ItemActionsVisible;
+
                 actions
                 {
                     action("Item Information")
@@ -39,6 +41,8 @@ page 5407560 "BET FN Mobile Storemngr Act2"
             cuegroup("Documents")
             {
                 Caption = 'Documents';
+                Visible = DocumentActionsVisible;
+
                 actions
                 {
                     action("Create New Transfer Order")
@@ -47,8 +51,33 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                         Caption = 'New Transfer Order';
                         ToolTip = 'Creates a new transfer order in order to perform a manual transfer.';
                         Image = TileNew;
-                        RunObject = Page "BET FN Mobile Transfer Order";
+
+                        trigger OnAction()
+                        var
+                            TransferHeader: Record "Transfer Header";
+                            BETFNMobileTransferOrder: Page "BET FN Mobile Transfer Order";
+                        begin
+                            //Open Page with current location as Transfer-From Code
+                            TransferHeader.Init();
+                            TransferHeader."No." := '';
+                            TransferHeader.Insert(true);
+
+                            TransferHeader.Validate("Transfer-from Code", LocationFilter);
+                            TransferHeader.Modify();
+
+                            BETFNMobileTransferOrder.SetTableView(TransferHeader);
+                            BETFNMobileTransferOrder.SetRecord(TransferHeader);
+                            BETFNMobileTransferOrder.Run();
+                        end;
+                    }
+                    action("New Item Request")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'New Item Request';
+                        ToolTip = 'Create a new item request.';
+                        RunObject = Page "BET FN Item Request";
                         RunPageMode = Create;
+                        Image = TileNew;
                     }
                     action("Create New Print Job")
                     {
@@ -80,18 +109,46 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                             UserSetup.Get(UserId);
 
                             BETFNLabelPrintJobMgt.CreateLabelPrintJobHeader(BETFNLabelPrintJobHeader, 0, 0, '', BETFNMobStoremanagerSetup."Default Label Type", UserSetup."BET FN Default Printer Name", Location.Code, '',
-              BETFNLabelPrintJobHeader."Sales Type"::"Customer Price Group", SalesCode, WorkDate());
+                            BETFNLabelPrintJobHeader."Sales Type"::"Customer Price Group", SalesCode, WorkDate());
 
                             BETFNLabelPrintJob.SetTableView(BETFNLabelPrintJobHeader);
                             BETFNLabelPrintJob.SetRecord(BETFNLabelPrintJobHeader);
                             BETFNLabelPrintJob.Run();
                         end;
                     }
+                    action("Replenishment Document")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'New Replenishment Document';
+                        ToolTip = 'Create a new Replenishment Document';
+                        Image = TileNew;
+                        RunObject = Page "BET FN Replenishment";
+                        RunPageMode = Create;
+                    }
+                    action("Document Search")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Document Search';
+                        ToolTip = 'Opens the document search.';
+                        Image = TileInfo;
+                        RunObject = Page "BET FN Document Search Fashion";
+                    }
+                    action("Posted Documents")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Posted Documents';
+                        ToolTip = 'Opens Posted Docuemnts Cues.';
+                        Image = TileInfo;
+                        RunObject = Page "BET FN Posted Documents Activs";
+                        RunPageMode = View;
+                    }
                 }
             }
             cuegroup("Contact")
             {
                 Caption = 'Contacts';
+                Visible = ContactActionsVisible;
+
                 actions
                 {
                     action("Customer Search")
@@ -99,7 +156,6 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                         ApplicationArea = All;
                         Caption = 'Customer Search';
                         ToolTip = 'Search a customer.';
-                        Visible = false;
                         Image = TileInfo;
                         RunObject = Page "BET FN Customer Search";
                     }
@@ -151,15 +207,20 @@ page 5407560 "BET FN Mobile Storemngr Act2"
     var
         BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
         SetupVisible: Boolean;
-        CentralLocationFilter: Text;
         LocationFilter: Text;
+        ContactActionsVisible: Boolean;
+        DocumentActionsVisible: Boolean;
+        ItemActionsVisible: Boolean;
 
     procedure GetFilterValues()
     var
-        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+        BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
     begin
-        LocationFilter := BETFNPackageScanMgt.GetDefaultLocation(UserId(), false);
+        LocationFilter := BETFNMobileStoremanagerMgt.GetStore(false);
 
         SetupVisible := BETFNMobStoremanagerSetup."Show Setup";
+        ContactActionsVisible := BETFNMobStoremanagerSetup."Show Contact Actions";
+        DocumentActionsVisible := BETFNMobStoremanagerSetup."Show Document Actions";
+        ItemActionsVisible := BETFNMobStoremanagerSetup."Show Item Actions";
     end;
 }

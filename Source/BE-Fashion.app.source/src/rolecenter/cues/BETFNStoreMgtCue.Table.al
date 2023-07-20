@@ -129,14 +129,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(58; "Price Management - Posted"; Integer)
-        {
-            CalcFormula = Count("BET FN Posted Price Mgt Header");
-            Caption = 'Price Management - Posted';
-            Editable = false;
-            FieldClass = FlowField;
-            BlankZero = true;
-        }
+
         field(59; "Price Management - Open"; Integer)
         {
             CalcFormula = Count("BET FN Price Mgt Header" where(Status = filter(Open)));
@@ -147,14 +140,16 @@ table 5079234 "BET FN Store Mgt Cue"
         }
         field(60; "Label Print Jobs - Open"; Integer)
         {
-            CalcFormula = Count("BET FN Label Print Job Header" where(Status = const(Open)));
+            CalcFormula = Count("BET FN Label Print Job Header" where(Status = const(Open),
+                                                                    "Location Code" = field("Location Filter")));
             Caption = 'Label Print Jobs - Open';
             Editable = false;
             FieldClass = FlowField;
         }
         field(61; "Label Print Jobs - Released"; Integer)
         {
-            CalcFormula = Count("BET FN Label Print Job Header" WHERE(Status = CONST(Released)));
+            CalcFormula = Count("BET FN Label Print Job Header" WHERE(Status = CONST(Released),
+                                                                    "Location Code" = field("Location Filter")));
             Caption = 'Label Print Jobs - Released';
             Editable = false;
             FieldClass = FlowField;
@@ -217,7 +212,17 @@ table 5079234 "BET FN Store Mgt Cue"
                                                         "Transfer-from Code" = field("Location Filter"),
                                                         "BET FN Outstanding Quantity" = filter(> 0),
                                                         Status = filter(Released)));
-            Caption = 'Requested Items';
+            Caption = 'Item Request - To Ship';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(700; "Item Request To Receive"; Integer)
+        {
+            CalcFormula = Count("Transfer Header" where("BET FN Source Type2" = const("Item Request"),
+                                                        "Transfer-to Code" = field("Location Filter"),
+                                                        "BET FN Quantity Shipped" = filter(> 0),
+                                                        Status = filter(Released)));
+            Caption = 'Item Request - To Receive';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -460,6 +465,37 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowField;
         }
+        #region posted documents
+        field(110; "Posted Whse. Receipts"; Integer)
+        {
+            Caption = 'Posted Whse. Receipts';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = count("Posted Whse. Receipt Header" where("Location Code" = field("Location Filter")));
+        }
+        field(111; "Posted Trnsfr Shipments"; Integer)
+        {
+            Caption = 'Posted Transfer Shipments';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = count("Transfer Shipment Header" where("Transfer-from Code" = field("Location Filter")));
+        }
+        field(112; "Posted Trnsfr Receipts"; Integer)
+        {
+            Caption = 'Posted Transfer Receipts';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = count("Transfer Receipt Header" where("Transfer-to Code" = field("Location Filter")));
+        }
+        field(58; "Price Management - Posted"; Integer)
+        {
+            Caption = 'Price Management - Posted';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = Count("BET FN Posted Price Mgt Header");
+            BlankZero = true;
+        }
+        #endregion posted documents
     }
 
     keys

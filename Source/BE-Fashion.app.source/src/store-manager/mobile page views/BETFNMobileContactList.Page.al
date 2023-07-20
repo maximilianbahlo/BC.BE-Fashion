@@ -1,3 +1,6 @@
+/// <summary>
+/// [store-manager]
+/// </summary>
 page 5407563 "BET FN Mobile Contact List"
 {
     ApplicationArea = Basic, Suite, Service;
@@ -348,7 +351,7 @@ page 5407563 "BET FN Mobile Contact List"
                         trigger OnAction()
                         var
                             Contact: Record Contact;
-                            CRMIntegrationManagement: Codeunit "CRM Integration Management";
+                            //CRMIntegrationManagement: Codeunit "CRM Integration Management";
                             RecRef: RecordRef;
                         begin
                             CurrPage.SetSelectionFilter(Contact);
@@ -804,13 +807,17 @@ page 5407563 "BET FN Mobile Contact List"
                     {
                         ApplicationArea = Basic, Suite;
                         Caption = 'Employee';
+                        Enabled = false;
                         Visible = false;
                         Image = Employee;
                         ToolTip = 'Create the contact as an employee.';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#26677 Pending - Action will be removed in future updates';
+                        ObsoleteTag = '22.2';
 
                         trigger OnAction()
                         begin
-                            //Rec.CreateEmployee();
+                            ;
                         end;
                     }
                 }
@@ -861,13 +868,16 @@ page 5407563 "BET FN Mobile Contact List"
                     {
                         ApplicationArea = Basic, Suite;
                         Visible = false;
+                        Enabled = false;
                         Caption = 'Employee';
                         Image = Employee;
                         ToolTip = 'Link the contact to an existing employee.';
-
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#26677 Pending - Action will be removed in future updates';
+                        ObsoleteTag = '22.2';
                         trigger OnAction()
                         begin
-                            //Rec.CreateEmployeeLink();
+                            ;
                         end;
                     }
                 }
@@ -956,12 +966,15 @@ page 5407563 "BET FN Mobile Contact List"
                 ApplicationArea = Basic, Suite;
                 Caption = 'Sync with Office 365';
                 Visible = false;
+                Enabled = false;
                 Image = Refresh;
                 ToolTip = 'Synchronize with Office 365 based on last sync date and last modified date. All changes in Office 365 since the last sync date will be synchronized back.';
-
+                ObsoleteState = Pending;
+                ObsoleteReason = '#26677 Pending - action will be removed in future updates';
+                ObsoleteTag = '22.2';
                 trigger OnAction()
                 begin
-                    //SyncExchangeContacts(false);
+                    ;
                 end;
             }
             action(FullSyncWithExchange)
@@ -969,12 +982,16 @@ page 5407563 "BET FN Mobile Contact List"
                 ApplicationArea = Basic, Suite;
                 Caption = 'Full Sync with Office 365';
                 Visible = false;
+                Enabled = false;
                 Image = RefreshLines;
                 ToolTip = 'Synchronize, but ignore the last synchronized and last modified dates. All changes will be pushed to Office 365 and take all contacts from your Exchange folder and sync back.';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#26677 Pending - Action will be removed in future updates';
+                ObsoleteTag = '22.2';
 
                 trigger OnAction()
                 begin
-                    //SyncExchangeContacts(true);
+                    ;
                 end;
             }
         }
@@ -1116,9 +1133,15 @@ page 5407563 "BET FN Mobile Contact List"
 
                     actionref(SyncWithExchange_Promoted; SyncWithExchange)
                     {
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#26677 Pending - actionref will be removed in future updates';
+                        ObsoleteTag = '22.2';
                     }
                     actionref(FullSyncWithExchange_Promoted; FullSyncWithExchange)
                     {
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#26677 Pending - actionref will be removed in future updates';
+                        ObsoleteTag = '22.2';
                     }
                 }
                 group(Category_Coupling)

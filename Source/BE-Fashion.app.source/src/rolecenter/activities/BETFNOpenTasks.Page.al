@@ -10,6 +10,10 @@ page 5232574 "BET FN Open Tasks"
     Editable = false;
     SourceTable = "BET FN Store Mgt Cue";
 
+    ObsoleteState = Pending;
+    ObsoleteReason = '#26677 Pending - page will be removed in future updates';
+    ObsoleteTag = '22.2';
+
     layout
     {
         area(Content)

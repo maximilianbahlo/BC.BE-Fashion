@@ -1,9 +1,12 @@
+/// <summary>
+/// [store-manager]
+/// </summary>
 page 5407569 "BET FN Mobile Item Dtl. FactB"
 {
-
     Caption = 'Item Details';
     PageType = CardPart;
     SourceTable = Item;
+    UsageCategory = None;
 
     layout
     {

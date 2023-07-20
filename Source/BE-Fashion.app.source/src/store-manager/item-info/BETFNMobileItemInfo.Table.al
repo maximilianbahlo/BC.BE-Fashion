@@ -260,6 +260,11 @@ table 5079304 "BET FN Mobile Item Info"
             DataClassification = CustomerContent;
             Caption = 'Unit Price';
         }
+        field(47; "Inventory on Store"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Inventory on Store';
+        }
     }
 
     keys

@@ -8,6 +8,7 @@ page 5407574 "BET FN Mobile Transfer Order"
     PageType = Document;
     RefreshOnActivate = true;
     SourceTable = "Transfer Header";
+    UsageCategory = None;
 
     layout
     {
@@ -171,11 +172,11 @@ page 5407574 "BET FN Mobile Transfer Order"
                         Clear(TransferLine_LT);
 
                         Rec.Modify(true);
-                        Barcode_L := Value;
+                        Barcode_L := CopyStr(Value, 1, 20);
 
                         BarcodeScanMgt_LC.InsertTransLineFromScanfield(Barcode_L, Rec, Cancel_G);
 
-                        Barcode_L := Value;
+                        Barcode_L := CopyStr(Value, 1, 20);
 
                         TransferHeaderFunctions_LC.GetLastScannInformation_FN(Rec, Barcode_L,
                                                    LastScanItemNo_G,
@@ -474,6 +475,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                     Caption = 'Reject definitively';
                     ToolTip = 'Reject this transfer order definitively. Do not forward the request to the next location. The Outstanding Qty. will be cancelled on the item request.';
                     Image = Cancel;
+                    Visible = Rec."BET FN Source Type2" = Rec."BET FN Source Type2"::"Item Request";
 
                     trigger OnAction()
                     var

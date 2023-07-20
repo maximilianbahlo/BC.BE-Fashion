@@ -128,7 +128,7 @@ page 5407562 "BET FN Mobile Contact Card"
                         trigger OnDrillDown()
                         begin
                             CurrPage.Update(true);
-                            Rec.DisplayMap;
+                            Rec.DisplayMap();
                         end;
                     }
                 }

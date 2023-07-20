@@ -236,10 +236,9 @@ codeunit 5079232 "BET FN Item Search Mgt."
         // VK-Preis Filter
         Clear(UnitPrice_L);
         if Copy_L then
-            if SearchTable_PT.GetFilter("Sales Price Filter") <> '' then begin
+            if SearchTable_PT.GetFilter("Sales Price Filter") <> '' then
                 // V16 Price Calculation
                 Copy_L := FilterSalesPriceV16(SearchTable_PT, Item_PT, UnitPrice_L, '', WorkDate());
-            end;
 
         // Lagerortfilter / Nur Artikel mit Bestand
         if Copy_L then
@@ -476,14 +475,15 @@ codeunit 5079232 "BET FN Item Search Mgt."
     end;
 
     /// <summary>
-    /// Create a label print job based on the found item.
-    /// [label-print-job]
+    /// Create a label print job based on the found item from the mobile item search page
+    /// [label-print-job] [store-manager]
     /// </summary>
     /// <param name="BETFNItemSearch"></param>
     /// <param name="LocationCode"></param>
     procedure CreateLabelPrintJob(var BETFNItemSearch: Record "BET FN Item Search" temporary; LocationCode: Code[10])
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
         BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
         BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line";
         Item: Record Item;
@@ -493,6 +493,7 @@ codeunit 5079232 "BET FN Item Search Mgt."
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
         SalesCode: Code[20];
+        Labelype: Code[10];
         NextLineNo: Integer;
     begin
         if LocationCode = '' then
@@ -509,24 +510,34 @@ codeunit 5079232 "BET FN Item Search Mgt."
         UserSetup.Get(UserId);
         UserSetup.TestField("BET FN Default Printer Name");
 
-        Item.Get(BETFNItemSearch."Item No.");
-        Item.TestField("BET FN Label Type");
-        BETFNLabelPrintJobMgt.CreateLabelPrintJobHeader(BETFNLabelPrintJobHeader, Database::"BET FN Item Search", 0, BETFNItemSearch."Item No.", Item."BET FN Label Type", UserSetup."BET FN Default Printer Name", Location.Code, '',
+        BETFNMobStoremanagerSetup.Get();
+        if BETFNMobStoremanagerSetup."Default Label Type" <> '' then
+            Labelype := BETFNMobStoremanagerSetup."Default Label Type"
+        else begin
+            Item.Get(BETFNItemSearch."Item No.");
+            if Item."BET FN Label Type" <> '' then
+                Labelype := Item."BET FN Label Type";
+        end;
+
+        BETFNLabelPrintJobMgt.CreateLabelPrintJobHeader(BETFNLabelPrintJobHeader, Database::"BET FN Item Search", 0, BETFNItemSearch."Item No.", Labelype, UserSetup."BET FN Default Printer Name", Location.Code, '',
                           1, SalesCode, WorkDate());
 
         NextLineNo := 10000;
 
-        ItemVariant.Reset();
-        ItemVariant.SetCurrentKey("BET FN Sequence");
-        ItemVariant.SetRange("Item No.", BETFNItemSearch."Item No.");
-        if ItemVariant.FindSet(true) then begin
-            repeat
-                BETFNLabelPrintJobMgt.CreateLabelPrintJobLine(BETFNLabelPrintJobHeader, BETFNLabelPrintJobLine, NextLineNo, Database::"BET FN Item Search", 0, BETFNItemSearch."Item No.", 0, 0,
-                                        BETFNItemSearch."Item No.", ItemVariant.Code, '', 1, LocationCode, '', '', 0, 0,
-                                        '');
-            until ItemVariant.Next() = 0;
-        end;
-
+        BETFNItemSearch.Reset();
+        BETFNItemSearch.MarkedOnly;
+        BETFNItemSearch.FindSet();
+        repeat
+            ItemVariant.Reset();
+            ItemVariant.SetCurrentKey("BET FN Sequence");
+            ItemVariant.SetRange("Item No.", BETFNItemSearch."Item No.");
+            if ItemVariant.FindSet(true) then
+                repeat
+                    BETFNLabelPrintJobMgt.CreateLabelPrintJobLine(BETFNLabelPrintJobHeader, BETFNLabelPrintJobLine, NextLineNo, Database::"BET FN Item Search", 0, BETFNItemSearch."Item No.", 0, 0,
+                                            BETFNItemSearch."Item No.", ItemVariant.Code, '', 1, LocationCode, '', '', 0, 0,
+                                            '');
+                until ItemVariant.Next() = 0;
+        until BETFNItemSearch.Next = 0;
         CreateLPJNotification(BETFNLabelPrintJobHeader."No.");
         Page.Run(Page::"BET FN Label Print Job", BETFNLabelPrintJobHeader);
     end;
@@ -564,9 +575,8 @@ codeunit 5079232 "BET FN Item Search Mgt."
     begin
         TransferRoute.GetTransferRoute(TransferFromCode, TransferToCode, InTransitCode, ShippingAgentCode, ShippingAgentServiceCode);
 
-        if InTransitCode = '' then begin
+        if InTransitCode = '' then
             Error(MissingInTransLocErr, TransferFromCode, TransferToCode, TransferHeader.FieldCaption("In-Transit Code"));
-        end;
 
         TransferHeader.Init();
         TransferHeader."No." := '';
@@ -581,8 +591,6 @@ codeunit 5079232 "BET FN Item Search Mgt."
     end;
 
     local procedure CreateTransferLine(var TransferHeader: Record "Transfer Header"; var TransferLine: Record "Transfer Line"; var NextLineNo: Integer; ItemNo: Code[20])
-    var
-        ShippedQuantity: Decimal;
     begin
         Clear(TransferLine);
         TransferLine.Init();

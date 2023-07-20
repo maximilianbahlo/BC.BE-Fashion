@@ -1,3 +1,6 @@
+/// <summary>
+/// [store-manager]
+/// </summary>
 codeunit 5079324 "BET FN Tr. Order Scan Mgt."
 {
     ObsoleteState = Pending;

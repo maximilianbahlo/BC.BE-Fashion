@@ -1,3 +1,6 @@
+/// <summary>
+/// [store-manager]
+/// </summary>
 page 5407565 "BET FN Loc. Sale Qty. per Mth."
 {
     Caption = 'Monthly Item Sales';
@@ -5,6 +8,7 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
     PageType = CardPart;
     ShowFilter = false;
     SourceTable = Location;
+    UsageCategory = None;
 
     layout
     {
@@ -16,7 +20,7 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
 
                 trigger DataPointClicked(point: JSONObject)
                 var
-                    LocationFilter_L: Code[250]; //TODO it is not using anywhere
+                    LocationFilter_L: Code[250]; //TODO not used yet
                     Measures, Measure, XValueString, YValues, YValue : JsonToken;
                 begin
                     point.Get('Measures', Measures);

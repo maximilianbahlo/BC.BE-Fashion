@@ -7,7 +7,7 @@ page 5407568 "BET FN Temp Item List"
     PromotedActionCategories = 'New,Process,Report,Item,History,Special Prices & Discounts,Request Approval,Periodic Activities,Inventory,Attributes';
     SourceTable = Item;
     SourceTableTemporary = true;
-    ApplicationArea = None;
+    UsageCategory = None;
 
     layout
     {

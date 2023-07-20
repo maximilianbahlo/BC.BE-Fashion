@@ -4,7 +4,6 @@
 /// </summary>
 page 5407564 "BET FN Mobile Inv Matrix Subp"
 {
-
     Caption = 'Inventory';
     DataCaptionFields = "Item No.";
     DeleteAllowed = false;

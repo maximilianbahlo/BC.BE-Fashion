@@ -1,9 +1,12 @@
+/// <summary>
+/// [store-manager]
+/// </summary>
 page 5594150 "BET FN Contact FactBox"
 {
     Caption = 'Contact Statistics';
     PageType = CardPart;
     SourceTable = Contact;
-
+    UsageCategory = None;
     layout
     {
         area(content)
@@ -181,12 +184,12 @@ page 5594150 "BET FN Contact FactBox"
 
     trigger OnAfterGetRecord()
     begin
-        CalcValues;
+        CalcValues();
     end;
 
     var
-        BETFNContactStatisticView: Record "BET FN Contact Statistic View" temporary;
-        BETFNContactStatisticView1Y: Record "BET FN Contact Statistic View" temporary;
+        TempBETFNContactStatisticView: Record "BET FN Contact Statistic View" temporary;
+        TempBETFNContactStatisticView1Y: Record "BET FN Contact Statistic View" temporary;
         BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
         BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
         AmoutPerReceipt: Decimal;
@@ -216,19 +219,19 @@ page 5594150 "BET FN Contact FactBox"
         BETFNMobileStoremanagerMgt.GetContactSalesValues(BETFNMobStoremanagerSetup."Contact Statistic Source Type", SourceNo, SaleQty, SaleAmount, 0D, 0D);
         BETFNMobileStoremanagerMgt.GetContactSalesValues(BETFNMobStoremanagerSetup."Contact Statistic Source Type", SourceNo, SaleQty1Y, SaleAmount1Y, CalcDate('<-1Y>', Today), Today);
 
-        BETFNMobileStoremanagerMgt.GetContactStatistic(BETFNMobStoremanagerSetup."Contact Statistic Source Type", SourceNo, BETFNContactStatisticView, 0D, 0D);
+        BETFNMobileStoremanagerMgt.GetContactStatistic(BETFNMobStoremanagerSetup."Contact Statistic Source Type", SourceNo, TempBETFNContactStatisticView, 0D, 0D);
         // NoOfBuys := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(BETFNContactStatisticView, Database::"POS Receipt");
-        NoOfSizeRun := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(BETFNContactStatisticView, Database::"BET FN Sizes Assigned");
-        NoOfItemCat := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(BETFNContactStatisticView, Database::"Item Category");
-        NoOfIItem := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(BETFNContactStatisticView, Database::Item);
-        NoOfChannels := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(BETFNContactStatisticView, Database::Location);
+        NoOfSizeRun := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(TempBETFNContactStatisticView, Database::"BET FN Sizes Assigned");
+        NoOfItemCat := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(TempBETFNContactStatisticView, Database::"Item Category");
+        NoOfIItem := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(TempBETFNContactStatisticView, Database::Item);
+        NoOfChannels := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(TempBETFNContactStatisticView, Database::Location);
 
-        BETFNMobileStoremanagerMgt.GetContactStatistic(BETFNMobStoremanagerSetup."Contact Statistic Source Type", SourceNo, BETFNContactStatisticView1Y, CalcDate('<-1Y>', Today), Today);
+        BETFNMobileStoremanagerMgt.GetContactStatistic(BETFNMobStoremanagerSetup."Contact Statistic Source Type", SourceNo, TempBETFNContactStatisticView1Y, CalcDate('<-1Y>', Today), Today);
         // NoOfBuys1Y := BEStoreManagement_GC.GetNoOfStoreStatisticEntries(BETFNContactStatisticView1Y, Database::"POS Receipt");
-        NoOfSizeRun1Y := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(BETFNContactStatisticView1Y, Database::"BET FN Sizes Assigned");
-        NoOfItemCat1Y := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(BETFNContactStatisticView1Y, Database::"Item Category");
-        NoOfIItem1Y := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(BETFNContactStatisticView1Y, Database::Item);
-        NoOfChannels1Y := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(BETFNContactStatisticView1Y, Database::Location);
+        NoOfSizeRun1Y := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(TempBETFNContactStatisticView1Y, Database::"BET FN Sizes Assigned");
+        NoOfItemCat1Y := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(TempBETFNContactStatisticView1Y, Database::"Item Category");
+        NoOfIItem1Y := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(TempBETFNContactStatisticView1Y, Database::Item);
+        NoOfChannels1Y := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(TempBETFNContactStatisticView1Y, Database::Location);
 
         if NoOfBuys <> 0 then begin
             ItemsPerReceipt := SaleQty / NoOfBuys;
@@ -242,13 +245,10 @@ page 5594150 "BET FN Contact FactBox"
     local procedure GetSourceNo(): Code[20]
     var
         Customer: Record Customer;
-        Vendor: Record Vendor;
     begin
         case BETFNMobStoremanagerSetup."Contact Statistic Source Type" of
             BETFNMobStoremanagerSetup."Contact Statistic Source Type"::Contact:
-                begin
-                    exit(Rec."No.");
-                end;
+                exit(Rec."No.");
             BETFNMobStoremanagerSetup."Contact Statistic Source Type"::Customer:
                 begin
                     Customer.Reset();
@@ -263,11 +263,11 @@ page 5594150 "BET FN Contact FactBox"
     local procedure ShowValues(SourceTable: Integer; Is1Y: Boolean)
     begin
         if Is1Y then begin
-            BETFNContactStatisticView1Y.Reset;
-            BETFNMobileStoremanagerMgt.ShowStoreStatisticEntries(BETFNContactStatisticView1Y, SourceTable, Rec."No.");
+            TempBETFNContactStatisticView1Y.Reset();
+            BETFNMobileStoremanagerMgt.ShowStoreStatisticEntries(TempBETFNContactStatisticView1Y, SourceTable, Rec."No.");
         end else begin
-            BETFNContactStatisticView.Reset;
-            BETFNMobileStoremanagerMgt.ShowStoreStatisticEntries(BETFNContactStatisticView, SourceTable, Rec."No.");
+            TempBETFNContactStatisticView.Reset();
+            BETFNMobileStoremanagerMgt.ShowStoreStatisticEntries(TempBETFNContactStatisticView, SourceTable, Rec."No.");
         end;
     end;
 }

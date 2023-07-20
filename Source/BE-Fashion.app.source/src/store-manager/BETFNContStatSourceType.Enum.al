@@ -1,3 +1,6 @@
+/// <summary>
+/// [store-manager]
+/// </summary>
 enum 5594150 "BET FN Cont Stat Source Type"
 {
     Extensible = true;

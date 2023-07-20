@@ -1,3 +1,6 @@
+/// <summary>
+/// [store-manager]
+/// </summary>
 page 5407572 "BET FN Mob Return Order Card"
 {
     PageType = Card;

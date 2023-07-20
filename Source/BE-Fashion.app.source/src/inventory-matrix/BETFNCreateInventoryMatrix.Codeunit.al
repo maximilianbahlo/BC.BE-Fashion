@@ -51,7 +51,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
     begin
         //FN ROP 12.06.18...Sizes_L[20] --> Sizes_L[40]
         Location_LT.Reset();
-        if BETFNTypeofSortingGlobal <> BETFNTypeofSortingGlobal::Default then
+        if BETFNTypeofSortingGlobal = BETFNTypeofSortingGlobal::"Storemanager Sequence" then
             Location_LT.SetCurrentKey("BET FN Store Manager Sequence");
         Location_LT.SetFilter(Code, InventoryMatrixFilter_PT.GetFilter("Location Filter"));
 

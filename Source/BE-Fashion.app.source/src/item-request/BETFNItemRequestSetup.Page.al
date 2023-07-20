@@ -36,7 +36,7 @@ page 5232651 "BET FN Item Request Setup"
                 }
                 field("Release Transfer Orders"; Rec."Release Transfer Orders")
                 {
-                    ToolTip = 'Specifies if transfer orders will be released after creation.';
+                    ToolTip = 'Specifies if all created transfer orders by the item request document will be released immediately.';
                     ApplicationArea = All;
                 }
                 field("Rejection Date Formula"; Rec."Rejection Date Formula")

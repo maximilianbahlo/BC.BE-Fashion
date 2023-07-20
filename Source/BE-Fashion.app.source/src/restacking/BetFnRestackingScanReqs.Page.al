@@ -292,14 +292,14 @@ page 5594122 "BET FN Restacking Scan Reqs."
 
     trigger OnOpenPage()
     var
-        WMSManagementFunctions_LC: Codeunit "BET FN WMS Mgt Functions";
+        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
         IsHandled: Boolean;
     begin
         IsHandled := false;
         OnBeforeOnOpenPage(Rec, IsHandled);
         if IsHandled then
             exit;
-        Rec.SetFilter("From Location Code", WMSManagementFunctions_LC.GetLocationFilterFromWhseEmployee_FN(UserId()));
+        Rec.SetFilter("From Location Code", BETFNPackageScanMgt.GetDefaultLocation(CopyStr(UserId(), 1, 50), false));
     end;
 
     [IntegrationEvent(false, false)]

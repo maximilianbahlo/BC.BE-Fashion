@@ -1,3 +1,6 @@
+/// <summary>
+/// [store-manager]
+/// </summary>
 page 5407573 "BET FN Mob Return Order Sub"
 {
     PageType = ListPart;
@@ -6,6 +9,11 @@ page 5407573 "BET FN Mob Return Order Sub"
     SourceTable = "Purchase Line";
     Caption = 'Purchase Lines';
     Editable = false;
+
+    ObsoleteState = Pending;
+    ObsoleteTag = '22.2';
+    ObsoleteReason = '#26273 Pending removal - page will be replaced by Scan Check Page.';
+
     layout
     {
         area(Content)

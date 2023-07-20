@@ -67,23 +67,21 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                                 ColoursAssigned_LT.SetRange("Item No.", ItemNoFilter_G);
                                 if not (Page.RunModal(0, ColoursAssigned_LT) = Action::LookupOK) then
                                     exit(false)
-                                else begin
+                                else
                                     if Text = '' then
                                         Text := ColoursAssigned_LT."Colour Code"
                                     else
                                         Text := Text + '|' + ColoursAssigned_LT."Colour Code";
-                                end;
                             end else begin
                                 // ...BEDAV USC 30.10.13
                                 Colour_LT.Reset();
                                 if not (Page.RunModal(0, Colour_LT) = Action::LookupOK) then
                                     exit(false)
-                                else begin
+                                else
                                     if Text = '' then
                                         Text := Colour_LT.Code
                                     else
                                         Text := Text + '|' + Colour_LT.Code;
-                                end;
                             end;  // BEDAV USC 30.10.13
                             exit(true);  // BEDAV USC 30.10.13
                         end;
@@ -110,7 +108,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                                 if SizeRunFilter_G = '' then
                                     SizeRunFilter_G := SizeRun_LT.Code
                                 else
-                                    SizeRunFilter_G := SizeRunFilter_G + '|' + SizeRun_LT.Code;
+                                    SizeRunFilter_G := CopyStr(SizeRunFilter_G + '|' + SizeRun_LT.Code, 1, 250);
 
                             SizeRunFilterGOnAfterValidate(); //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
                         end;
@@ -355,19 +353,19 @@ page 5232708 "BET FN Mobile Inventory Matrix"
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
         isHandled: Boolean;
     begin
-        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Inventory Matrix");
-        DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Inventory Matrix");
+        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Inventory Matrix"); // TODO Not used yet
+        DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Inventory Matrix"); // TODO not used yet
 
-        SetItemNoFilter(Rec.GetFilter("Item No. Filter"));
+        SetItemNoFilter(CopyStr(Rec.GetFilter("Item No. Filter"), 1, 20));
 
         if Rec.GetFilter("Colour Filter") <> '' then
-            SetColourFilter(Rec.GetFilter("Colour Filter"));
+            SetColourFilter(CopyStr(Rec.GetFilter("Colour Filter"), 1, 250));
 
         if Rec.GetFilter("Location Filter") <> '' then
-            SetLocationFilter(Rec.GetFilter("Location Filter"));
+            SetLocationFilter(CopyStr(Rec.GetFilter("Location Filter"), 1, 50));
 
         if Rec.GetFilter("Size Run Filter") <> '' then
-            SetSizeRunFilter(Rec.GetFilter("Size Run Filter"));
+            SetSizeRunFilter(CopyStr(Rec.GetFilter("Size Run Filter"), 1, 250));
 
         DateFilterInventory_G := '';
         Rec.SetFilter("Date Filter Inventory", DateFilterInventory_G);
@@ -520,7 +518,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
     begin
         ShowOnPush();
         Rec.SetFilter("Item No. Filter", ItemNoFilter_G);
-        ItemNoFilter_G := Rec.GetFilter("Item No. Filter");
+        ItemNoFilter_G := CopyStr(Rec.GetFilter("Item No. Filter"), 1, 250);
     end;
 
     // local procedure ItemNo2FilterGOnAfterValidate()
@@ -569,21 +567,21 @@ page 5232708 "BET FN Mobile Inventory Matrix"
     begin
         ShowOnPush();
         Rec.SetFilter("Colour Filter", ColourFilter_G);
-        ColourFilter_G := Rec.GetFilter("Colour Filter");  // BEDAV USC 30.10.13
+        ColourFilter_G := CopyStr(Rec.GetFilter("Colour Filter"), 1, 250);  // BEDAV USC 30.10.13
     end;
 
     local procedure SizeRunFilterGOnAfterValidate()
     begin
         ShowOnPush();
         Rec.SetFilter("Size Run Filter", SizeRunFilter_G);
-        SizeRunFilter_G := Rec.GetFilter("Size Run Filter");  // BEDAV USC 30.10.13
+        SizeRunFilter_G := CopyStr(Rec.GetFilter("Size Run Filter"), 1, 250);  // BEDAV USC 30.10.13
     end;
 
     local procedure LocationFilterGOnAfterValidate()
     begin
         ShowOnPush();
         Rec.SetFilter("Location Filter", LocationFilter_G);
-        LocationFilter_G := Rec.GetFilter("Location Filter");  // BEDAV USC 30.10.13
+        LocationFilter_G := CopyStr(Rec.GetFilter("Location Filter"), 1, 250);  // BEDAV USC 30.10.13
     end;
 
     // local procedure SeasonFilterGOnAfterValidate()
