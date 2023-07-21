@@ -295,7 +295,7 @@ report 5138644 "BET FN Cost Of BOM"
                 // 1. EK Preis auf alle Einkaufsartikel schreiben
                 TempCostOfBOM_GTT.Reset();
                 TempCostOfBOM_GTT.SetRange("Ingredient Replenishment Syst", TempCostOfBOM_GTT."Ingredient Replenishment Syst"::Purchase);
-                if TempCostOfBOM_GTT.Find('-') then begin
+                if TempCostOfBOM_GTT.Find('-') then
                     repeat
                         // EK Preisfindung umstellen + mit Menge multiplizieren
                         Item_LT.Get(TempCostOfBOM_GTT."Ingredient No.");
@@ -303,7 +303,6 @@ report 5138644 "BET FN Cost Of BOM"
                         TempCostOfBOM_GTT."Unit Amount" := TempCostOfBOM_GTT."Unit Cost" * TempCostOfBOM_GTT."BOM Qty Total.";
                         TempCostOfBOM_GTT.Modify();
                     until TempCostOfBOM_GTT.Next() = 0;
-                end;
 
                 // TempCostOfBOMAtachLine_GTT aktualisieren
                 TempCostOfBOMAtachLine_GTT.Reset();
@@ -322,17 +321,16 @@ report 5138644 "BET FN Cost Of BOM"
                 TempCostOfBOM_GTT.SetCurrentKey(Level);
                 TempCostOfBOM_GTT.Ascending(false);
                 TempCostOfBOM_GTT.SetRange("Ingredient Replenishment Syst", TempCostOfBOM_GTT."Ingredient Replenishment Syst"::"Prod. Order");
-                if TempCostOfBOM_GTT.Find('-') then begin
+                if TempCostOfBOM_GTT.Find('-') then
                     repeat
                         // Filtern auf Zugehörige Zeilennr.
                         TempCostOfBOMAtachLine_GTT.Reset();
                         TempCostOfBOMAtachLine_GTT.SetRange("Attach to Line No.", TempCostOfBOM_GTT."Line No.");
-                        if TempCostOfBOMAtachLine_GTT.Find('-') then begin
+                        if TempCostOfBOMAtachLine_GTT.Find('-') then
                             repeat
                                 TempCostOfBOM_GTT."Unit Amount" := TempCostOfBOM_GTT."Unit Amount" + TempCostOfBOMAtachLine_GTT."Unit Amount";
                                 TempCostOfBOM_GTT.Modify();
                             until TempCostOfBOMAtachLine_GTT.Next() = 0;
-                        end;
 
                         // Wert auf anderer Tmp.Tab. aktualisieren
                         TempCostOfBOMAtachLine_GTT.Reset();
@@ -341,7 +339,6 @@ report 5138644 "BET FN Cost Of BOM"
                         TempCostOfBOMAtachLine_GTT.Modify();
 
                     until TempCostOfBOM_GTT.Next() = 0;
-                end;
 
                 /*
                 // Test für Ergebnisse
@@ -394,13 +391,11 @@ report 5138644 "BET FN Cost Of BOM"
 
             trigger OnAfterGetRecord()
             begin
-                if FirstLineZeile_G then begin
-                    if TempCostOfBOM_GTT.Find('-') then begin
-                        FirstLineZeile_G := false;
-                    end else begin
+                if FirstLineZeile_G then
+                    if TempCostOfBOM_GTT.Find('-') then
+                        FirstLineZeile_G := false
+                    else
                         TempCostOfBOM_GTT.Next(1);
-                    end;
-                end;
 
                 Item_GT.Reset();
                 if not Item_GT.Get(TempCostOfBOM_GTT."Ingredient No.") then

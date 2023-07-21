@@ -215,13 +215,12 @@ page 5407832 "BET FN Get Purchase Comp Lns"
         TEMPPurchaseCompLine_GTT.Reset();
         TEMPPurchaseCompLine_GTT.DeleteAll();
 
-        if Rec.FindSet() then begin
+        if Rec.FindSet() then
             repeat
                 TEMPPurchaseCompLine_GTT.Init();
                 TEMPPurchaseCompLine_GTT := Rec;
                 TEMPPurchaseCompLine_GTT.Insert();
             until Rec.Next() = 0;
-        end;
     end;
 
     var
@@ -257,13 +256,12 @@ page 5407832 "BET FN Get Purchase Comp Lns"
     begin
 
         TEMPPurchaseCompLine_GTT.Reset();
-        if TEMPPurchaseCompLine_GTT.FindSet() then begin
+        if TEMPPurchaseCompLine_GTT.FindSet() then
             repeat
                 TEMPPurchaseCompLine_PTT.Init();
                 TEMPPurchaseCompLine_PTT := TEMPPurchaseCompLine_GTT;
                 TEMPPurchaseCompLine_PTT.Insert();
             until TEMPPurchaseCompLine_GTT.Next() = 0;
-        end;
     end;
 }
 

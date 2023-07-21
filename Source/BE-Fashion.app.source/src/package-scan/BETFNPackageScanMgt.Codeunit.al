@@ -160,32 +160,26 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         AlreadyReceivedErr: Label 'Package %1 is already marked as having been received.', Comment = '%1: Package ID';
         AlreadyClaimedErr: Label 'Package %1 is already marked as having been claimed', Comment = '%1: Package ID';
     begin
-        if BETFNPackageScanHeader."Location Code" = '' then begin
-            BETFNPackageScanHeader."Location Code" := BETFNPackageHeaderArchive."BET FN Receiving Location Code";
-        end else begin
-            if BETFNPackageHeaderArchive."BET FN Receiving Location Code" <> BETFNPackageScanHeader."Location Code" then begin
+        if BETFNPackageScanHeader."Location Code" = '' then
+            BETFNPackageScanHeader."Location Code" := BETFNPackageHeaderArchive."BET FN Receiving Location Code"
+        else
+            if BETFNPackageHeaderArchive."BET FN Receiving Location Code" <> BETFNPackageScanHeader."Location Code" then
                 if ThrowError then
                     Error(LocationMismatchErr, BETFNPackageHeaderArchive."BET FN Receiving Location Code", BETFNPackageScanHeader."Location Code")
                 else
                     exit(false);
-            end;
-        end;
 
         case true of
             (BETFNPackageScanHeader."Document Type" = BETFNPackageScanHeader."Document Type"::Receive) and BETFNPackageHeaderArchive."Package Received":
-                begin
-                    if ThrowError then
-                        Error(AlreadyReceivedErr, BETFNPackageHeaderArchive."No.")
-                    else
-                        exit(false);
-                end;
+                if ThrowError then
+                    Error(AlreadyReceivedErr, BETFNPackageHeaderArchive."No.")
+                else
+                    exit(false);
             (BETFNPackageScanHeader."Document Type" = BETFNPackageScanHeader."Document Type"::Claim) and BETFNPackageHeaderArchive."Package Claimed":
-                begin
-                    if ThrowError then
-                        Error(AlreadyClaimedErr, BETFNPackageHeaderArchive."No.")
-                    else
-                        exit(false);
-                end;
+                if ThrowError then
+                    Error(AlreadyClaimedErr, BETFNPackageHeaderArchive."No.")
+                else
+                    exit(false);
         end;
 
         exit(true);
@@ -275,25 +269,21 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         LocationMismatchErr: Label 'Location of the posted warehouse shipment (%1) does not match that of the current document (%2).', Comment = '%1: Location Code, %2: Current Location Code';
         AlreadyCollectedErr: Label 'Posted Warehouse Shipment %1 is already marked as having been collected.', Comment = '%1: External Document No.';
     begin
-        if BETFNPackageScanHeader."Location Code" = '' then begin
-            BETFNPackageScanHeader."Location Code" := PostedWhseShipmentHeader."Location Code";
-        end else begin
-            if PostedWhseShipmentHeader."Location Code" <> BETFNPackageScanHeader."Location Code" then begin
+        if BETFNPackageScanHeader."Location Code" = '' then
+            BETFNPackageScanHeader."Location Code" := PostedWhseShipmentHeader."Location Code"
+        else
+            if PostedWhseShipmentHeader."Location Code" <> BETFNPackageScanHeader."Location Code" then
                 if ThrowError then
                     Error(LocationMismatchErr, PostedWhseShipmentHeader."Location Code", BETFNPackageScanHeader."Location Code")
                 else
                     exit(false);
-            end;
-        end;
 
         case true of
             (BETFNPackageScanHeader."Document Type" = BETFNPackageScanHeader."Document Type"::"In-house Collect") and PostedWhseShipmentHeader."BET FN Collected":
-                begin
-                    if ThrowError then
-                        Error(AlreadyCollectedErr, PostedWhseShipmentHeader."External Document No.")
-                    else
-                        exit(false);
-                end;
+                if ThrowError then
+                    Error(AlreadyCollectedErr, PostedWhseShipmentHeader."External Document No.")
+                else
+                    exit(false);
         end;
 
         exit(true);
@@ -471,7 +461,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         Clear(CustomerNo);
         Clear(SendToAddress);
 
-        if PostedWhseShipmentHeader.Get(BETFNPackageHeaderArchive."Posted Ship. No.") then begin
+        if PostedWhseShipmentHeader.Get(BETFNPackageHeaderArchive."Posted Ship. No.") then
             case PostedWhseShipmentHeader."BET FN Destination Type" of
                 PostedWhseShipmentHeader."BET FN Destination Type"::Customer:
                     begin
@@ -485,7 +475,6 @@ codeunit 5079316 "BET FN Package Scan Mgt."
                             SendToAddress := Customer."E-Mail";
                     end;
             end;
-        end;
     end;
 
     /// <summary>
@@ -519,12 +508,11 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         BETFNPackageScanLine.Reset();
         BETFNPackageScanLine.SetRange("Document No.", BETFNPackageScanHeader."No.");
         BETFNPackageScanLine.SetRange("Document Type", BETFNPackageScanHeader."Document Type");
-        if BETFNPackageScanLine.IsEmpty() then begin
-            BETFNPackageScanHeader.Delete(true);
-        end else begin
+        if BETFNPackageScanLine.IsEmpty() then
+            BETFNPackageScanHeader.Delete(true)
+        else
             if WithFinish then
                 FinishPackageScan(BETFNPackageScanHeader, true);
-        end;
 
         exit(true);
     end;

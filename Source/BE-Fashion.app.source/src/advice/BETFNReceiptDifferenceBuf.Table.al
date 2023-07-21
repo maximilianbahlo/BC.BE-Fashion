@@ -523,8 +523,6 @@ table 5407691 "BET FN Receipt Difference Buf"
         DiffTxt: Label 'DIFF';
         DiffItemTxt: Label 'Diff. Artikel %1, Farbe %2-%3 Größe %4', Comment = '%1, %2, %3, %4';
         DiffItem2Txt: Label 'Diff. Item %1, Colour %2-%3 Size %4', Comment = '%1, %2, %3, %4';
-        EnterCreditMemoPostingDateTxt: Label 'Please enter the Credit Memo Posting Date:';
-        PostingDateInvalidErr: Label 'Posting Date %1 is invalid.', Comment = '%1';
     begin
         TempRcptDiffBuffer_LTT.Reset();
         TempRcptDiffBuffer_LTT.DeleteAll();

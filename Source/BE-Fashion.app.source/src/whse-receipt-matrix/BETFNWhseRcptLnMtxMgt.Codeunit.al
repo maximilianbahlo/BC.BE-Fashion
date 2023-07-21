@@ -296,13 +296,9 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         WhseReceiptLineMatrix_LT.SetFilter("Line No.", '<>%1', WhseReceiptLineMatrix_PT."Line No.");
 
         case WhseReceiptLineMatrix_PT."Line Type" of
-
             WhseReceiptLineMatrix_PT."Line Type"::Receipt:
-                begin
-                    if not Evaluate(DecQty_L, CodeQty_L) then
-                        DecQty_L := 0;
-                end;
-
+                if not Evaluate(DecQty_L, CodeQty_L) then
+                    DecQty_L := 0;
             WhseReceiptLineMatrix_PT."Line Type"::"To Receive":
                 begin
                     // Ermittle Wareneingangsmenge
@@ -322,10 +318,8 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
                     DecTemp_L := DecTemp_L - DecQty_L;
                     DecQty_L := DecTemp_L;
                 end;
-
-            else begin
-                    exit;
-                end;
+            else
+                exit;
         end;
 
         WhseReceiptLineMatrix_LT.SetRange("Line Type", WhseReceiptLineMatrix_LT."Line Type"::"To Receive");
@@ -381,10 +375,8 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
                         WhseReceiptLineMatrix_LT."Total Quantity" := CalculateSum(WhseReceiptLineMatrix_LT);
                         WhseReceiptLineMatrix_LT.Modify();
                     end;
-
-                else begin
-                        exit;
-                    end;
+                else
+                    exit;
             end;
 
             DecQty_L := 0;
@@ -439,23 +431,21 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
                 FieldTab_R_L.SetRange(TableNo, Database::"BET FN Warehouse Rcpt Ln Mtx");
                 FieldTab_R_L.SetFilter(FieldName, 'Field*');
 
-                if FieldTab_R_L.Find('-') then begin
+                if FieldTab_R_L.Find('-') then
                     repeat
                         // Schleife über Größenfelder
                         FR_L := RR_L.Field(FieldTab_R_L."No.");
                         FR_L.Value := Format('');
                     until FieldTab_R_L.Next() = 0;
-                end;
 
                 FieldTab_R_L.SetFilter(FieldName, 'Total*');
 
-                if FieldTab_R_L.Find('-') then begin
+                if FieldTab_R_L.Find('-') then
                     repeat
                         // Schleife über Summenfelder
                         FR_L := RR_L.Field(FieldTab_R_L."No.");
                         FR_L.Value := 0;
                     until FieldTab_R_L.Next() = 0;
-                end;
 
                 RR_L.Modify();
                 RR_L.Close();
@@ -525,7 +515,7 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         FieldTab_R_L.SetRange(TableNo, Database::"BET FN Warehouse Rcpt Ln Mtx");
         FieldTab_R_L.SetFilter(FieldName, 'Field*');
 
-        if FieldTab_R_L.Find('-') then begin
+        if FieldTab_R_L.Find('-') then
             repeat
                 // Schleife über Größen bzw. Mengenfelder
                 FROut_L := RROut_L.Field(FieldTab_R_L."No.");
@@ -565,7 +555,6 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
                     FRToReceive_L.Value := '';
 
             until FieldTab_R_L.Next() = 0;
-        end;
 
         // Speicherung Records
         RROut_L.Modify();
@@ -739,13 +728,12 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         FieldTab_LT.SetRange(TableNo, Database::"BET FN Warehouse Rcpt Ln Mtx");
         FieldTab_LT.SetFilter(FieldName, 'Field*');
 
-        if FieldTab_LT.Find('-') then begin
+        if FieldTab_LT.Find('-') then
             repeat
                 FROut_L := RROut_L.Field(FieldTab_LT."No.");
                 FROut_L.Value := Format('');
                 RROut_L.Modify();
             until FieldTab_LT.Next() = 0;
-        end;
 
         WhseReceiptLineMatrix_LT.SetRange("Line Type", WhseReceiptLineMatrix_LT."Line Type"::Receipt);
 
@@ -763,7 +751,7 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         WhseReceiptLineMatrix2_LT.Reset();
         WhseReceiptLineMatrix2_LT.CopyFilters(WhseReceiptLineMatrix_LT);
 
-        if WhseReceiptLineMatrix_LT.Find('-') then begin
+        if WhseReceiptLineMatrix_LT.Find('-') then
             repeat
                 // Recordref "To Receive"-Mengen
                 RRToReceive_L.GetTable(WhseReceiptLineMatrix_LT);
@@ -780,7 +768,7 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
                     FieldTab_LT.SetRange(TableNo, Database::"BET FN Warehouse Rcpt Ln Mtx");
                     FieldTab_LT.SetFilter(FieldName, 'Field*');
 
-                    if FieldTab_LT.Find('-') then begin
+                    if FieldTab_LT.Find('-') then
                         repeat
                             // Schleife über Größen bzw. Mengenfelder
                             FROut_L := RROut_L.Field(FieldTab_LT."No.");
@@ -801,7 +789,6 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
                             else
                                 FRToReceive_L.Value := '';
                         until FieldTab_LT.Next() = 0;
-                    end;
 
                     // Speicherung Records
                     RROut_L.Modify();
@@ -810,7 +797,6 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
                 end;
 
             until WhseReceiptLineMatrix_LT.Next() = 0;
-        end;
 
         RROut_L.Close();
 

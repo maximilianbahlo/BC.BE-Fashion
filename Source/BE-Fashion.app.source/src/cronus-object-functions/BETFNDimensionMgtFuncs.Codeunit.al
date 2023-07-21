@@ -81,16 +81,14 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
         // Use Location for dim-creation - replaces Type4, No4 in ItemJournalLine.CreateDim()/CreateDimWithProdOrderLine()
         case CallingFieldNo_P of
             ItemJournalLine_PT.FieldNo(ItemJournalLine_PT."No."):
-                begin
-                    if ((ItemJournalLine_PT."No." = '') and (ItemJournalLine_PT.Type in [ItemJournalLine_PT.Type::"Work Center", ItemJournalLine_PT.Type::"Machine Center"])) or (ItemJournalLine_PT."Work Center No." <> '') then begin
-                        // called from CreateDimWithProdOrderLine()
-                        TableID_P[3] := Database::Location;
-                        No_P[3] := ItemJournalLine_PT."Location Code";
-                    end else begin
-                        // called from CreateDim()
-                        TableID_P[4] := Database::Location;
-                        No_P[4] := ItemJournalLine_PT."Location Code";
-                    end;
+                if ((ItemJournalLine_PT."No." = '') and (ItemJournalLine_PT.Type in [ItemJournalLine_PT.Type::"Work Center", ItemJournalLine_PT.Type::"Machine Center"])) or (ItemJournalLine_PT."Work Center No." <> '') then begin
+                    // called from CreateDimWithProdOrderLine()
+                    TableID_P[3] := Database::Location;
+                    No_P[3] := ItemJournalLine_PT."Location Code";
+                end else begin
+                    // called from CreateDim()
+                    TableID_P[4] := Database::Location;
+                    No_P[4] := ItemJournalLine_PT."Location Code";
                 end;
             ItemJournalLine_PT.FieldNo(ItemJournalLine_PT."Item No."), ItemJournalLine_PT.FieldNo(ItemJournalLine_PT."Salespers./Purch. Code"):
                 begin

@@ -106,7 +106,6 @@ page 5079260 "BET FN Colours Assgd Pic Part"
 
     var
         UserHideAttachment: Boolean;
-        HideAttachment: Boolean;
         NoOfPicturesText: Text[30];
 
     procedure SetHideAttachment(HideAttachment: Boolean)
@@ -129,8 +128,6 @@ page 5079260 "BET FN Colours Assgd Pic Part"
     end;
 
     local procedure GetPicture()
-    var
-        BETFNFashionDocument: Record "BET FN Fashion Document";
     begin
         // Get image for item
         if UserHideAttachment then

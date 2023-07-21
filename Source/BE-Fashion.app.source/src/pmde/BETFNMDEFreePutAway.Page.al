@@ -142,9 +142,8 @@ page 5407678 "BET FN MDE Free Put Away"
                 var
                     BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
                 begin
-                    if not BETFNMDEGeneralMgt.SKUInformationShowBinsFromItemVariant(TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code") then begin
+                    if not BETFNMDEGeneralMgt.SKUInformationShowBinsFromItemVariant(TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code") then
                         BETFNMDEGeneralMgt.ShowErrorText(GetLastErrorText);
-                    end;
                 end;
             }
             action(Picture)
@@ -185,14 +184,9 @@ page 5407678 "BET FN MDE Free Put Away"
     var
         WarehouseEmployee: Record "Warehouse Employee";
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
-        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        BETFNMDEGeneralMgtGlobal: Codeunit "BET FN MDE General Mgt";
         BETFNMDEFreeMovementMgt: Codeunit "BET FN MDE Free Movement Mgt";
-        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
         DeactivateScan: Boolean;
-        ScanValueIsNotValidErr: Label 'The value %1 is no valid %2.', Comment = '%1 %2';
-        EnterADecimalErr: Label 'Enter a decimal number.';
-        ChooseLocationErr: Label 'Select Location.';
-        ActivateCancelLbl: Label 'Cancel';
 
     /// <summary>
     /// Initialize the guiding button.
@@ -208,7 +202,7 @@ page 5407678 "BET FN MDE Free Put Away"
     /// </summary>
     local procedure ValidateButton()
     begin
-        if BETFNMDEGeneralMgt.LookupWarehouseEmpoyee(WarehouseEmployee, '') then begin
+        if BETFNMDEGeneralMgtGlobal.LookupWarehouseEmpoyee(WarehouseEmployee, '') then begin
             TempBETFNMDEProcess."Location Code" := WarehouseEmployee."Location Code";
             BETFNMDEFreeMovementMgt.InitMDEProcessForFreePutAway(TempBETFNMDEProcess);
             UpdateXpansionControls();
@@ -221,7 +215,7 @@ page 5407678 "BET FN MDE Free Put Away"
     /// </summary>
     local procedure InitializeScanField()
     begin
-        CurrPage.BETFNScanField.Caption(BETFNMDEGeneralMgt.GetScanLocationLabel());
+        CurrPage.BETFNScanField.Caption(BETFNMDEGeneralMgtGlobal.GetScanLocationLabel());
         CurrPage.BETFNScanField.Focus();
         CurrPage.BETFNScanField.Create();
     end;
@@ -253,7 +247,7 @@ page 5407678 "BET FN MDE Free Put Away"
     /// </summary>
     local procedure InitializeToggleSwitch()
     begin
-        CurrPage.BETFNToggleSwitch.Caption(BETFNMDEGeneralMgt.GetCancelLabel());
+        CurrPage.BETFNToggleSwitch.Caption(BETFNMDEGeneralMgtGlobal.GetCancelLabel());
         CurrPage.BETFNToggleSwitch.Create();
     end;
 

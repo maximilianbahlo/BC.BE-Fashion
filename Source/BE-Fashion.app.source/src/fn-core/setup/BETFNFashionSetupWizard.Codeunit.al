@@ -6,10 +6,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
 {
     var
         BETFNWizardNotif: Notification;
-        Info: ModuleInfo;
         SetupTxt: Label 'Set up BE-Fashion';
-        SetupInstallationQst: Label 'Do you want to set up BE-Fashion?';
-        SetupWizardCounter: Integer;
 
     /// <summary>
     /// RegistrySetupWizard.
@@ -34,9 +31,8 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
     /// <param name="Runmode">Boolean.</param>
     procedure OpenWizard(Runmode: Boolean)
     begin
-        if Runmode = true then begin
+        if Runmode = true then
             Page.RunModal(Page::"BET FN Fashion Setup Wizard")
-        end
         else begin
             //BETFNWizardNotif.Id('BET FN Fashion Setup Wizard Notification ID');
             BETFNWizardNotif.Message('Do you need help setting up BE-Fashion?');

@@ -55,7 +55,6 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         OptionalParameters: Codeunit "ABS Optional Parameters";
         ABSOperationResponse: Codeunit "ABS Operation Response";
         SourceStream: InStream;
-        FriendlyName: Text;
         FullBlobName: Text;
         FileName: Text;
         SelectPictureTxt: Label 'Select a file to upload';
@@ -77,15 +76,10 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
 
     procedure UploadBase64(var BETFNFashionDocument: Record "BET FN Fashion Document"; Data: Text; FileName: Text)
     var
-        BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
-        ABSBlobClient: Codeunit "ABS Blob Client";
-        ABSOperationResponse: Codeunit "ABS Operation Response";
         Base64Convert: Codeunit "Base64 Convert";
         TempBlob: Codeunit "Temp Blob";
         FileInStream: InStream;
         FileOutStream: OutStream;
-        FriendlyName: Text;
-        FullBlobName: Text;
     begin
 
         TempBlob.CreateOutStream(FileOutStream);
@@ -100,7 +94,6 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
         ABSBlobClient: Codeunit "ABS Blob Client";
         ABSOperationResponse: Codeunit "ABS Operation Response";
-        FriendlyName: Text;
         FullBlobName: Text;
     begin
         ThrowErrorIfStoragePointerNotEmpty(BETFNFashionDocument);
@@ -123,7 +116,6 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         ABSBlobClient: Codeunit "ABS Blob Client";
         ABSOperationResponse: Codeunit "ABS Operation Response";
         MyNotification: Notification;
-        CannotDeleteErr: Label 'The file %1 cannot be deleted.', Comment = '%1 = storage pointer';
     begin
         BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
         if not BETFNFashionDocTypAssgd."Delete Storage File" then
@@ -131,7 +123,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
 
         InitializeABSClient(BETFNFashionDocTypAssgd, ABSBlobClient);
         ABSOperationResponse := ABSBlobClient.DeleteBlob(BETFNFashionDocument."File Name");
-        if not ABSOperationResponse.IsSuccessful() then begin
+        if not ABSOperationResponse.IsSuccessful() then
             if ThrowError then
                 Error(ABSOperationResponse.GetError())
             else begin
@@ -139,7 +131,6 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
                 MyNotification.Scope := NotificationScope::LocalScope;
                 MyNotification.Send();
             end;
-        end;
     end;
 
     procedure CheckConnection(BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd")

@@ -114,7 +114,7 @@ report 5079335 "BET FN Create Consignment Inv"
                                     GetReceipts_LC.CreateInvLines(PurchReceiptLine_LT);
                                     InvLineInserted_G := true;
                                 end;
-                                if InvLine_GT.Find('-') then begin
+                                if InvLine_GT.Find('-') then
                                     repeat
                                         CopyHandledItemTrkgToInvLine_G(InvLine_GT, TempSalesLedgEntry_GT);
                                         SalesLedgEntry2_GT.Get(TempSalesLedgEntry_GT."Entry No.");
@@ -141,10 +141,9 @@ report 5079335 "BET FN Create Consignment Inv"
                                         ConsignInvEntry_GT."Consigm. Invoice Qty." := TempSalesLedgEntry_GT."Invoiced Quantity";
                                         ConsignInvEntry_GT.Insert();
                                     until TempSalesLedgEntry_GT.Next() = 0;
-                                end;
                             end;
                         end;
-                        if InvLineInserted_G then begin
+                        if InvLineInserted_G then
                             if TrackingLinesExists_G then begin
                                 InvLine_GT.Validate(Quantity, TrackingLinesSum_G);
                                 InvLine_GT.Modify();
@@ -170,7 +169,6 @@ report 5079335 "BET FN Create Consignment Inv"
                                 InvLine_GT.Validate(InvLine_GT.Quantity, SalesLineSum_G);
                                 InvLine_GT.Modify();
                             end;
-                        end;
                     end;
 
                     trigger OnPreDataItem()

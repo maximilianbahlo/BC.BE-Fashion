@@ -112,9 +112,8 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
                 Item_LT.Reset();
                 if ("Item No." <> '') then
                     Item_LT.Get("Item No.");   // BEDAV LT 30.06.15  "Item No." statt "No."
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then begin
+                if Page.RunModal(0, Item_LT) = Action::LookupOK then
                     Validate("BET FN Item No 2", Item_LT."No. 2");
-                end;
             end;
 
             trigger OnValidate()
@@ -126,9 +125,9 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "BET FN Item No 2");
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then begin
-                        Validate("Item No.", Item_LT."No.");   //BEDAV LT 27.05.15 "Item No." statt "No."
-                    end else
+                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+                        Validate("Item No.", Item_LT."No.")   //BEDAV LT 27.05.15 "Item No." statt "No."
+                    else
                         Error(NoIsNotUniqueErr);
                 end;
             end;

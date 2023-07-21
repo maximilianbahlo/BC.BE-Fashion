@@ -318,10 +318,9 @@ table 5079211 "BET FN Lot Header"
             LotLine_LT.SetRange("Line Type", LotLine_LT."Line Type"::Colour);
 
             if LotHead_PT."No. of Colours" = 1 then begin
-                if LotLine_LT.Find('-') then begin
+                if LotLine_LT.Find('-') then
                     LotDescription := CopyStr(LotDescription + InTxt + DelChr(LotLine_LT.Text, '>', ' '), 1, 200);
-                end;
-            end else begin
+            end else
                 if LotLine_LT.Find('-') then begin
                     LotDescription := CopyStr(LotDescription + InTxt + Format(LotHead_PT."No. of Colours") + ColoursTxt, 1, 200);
                     repeat
@@ -330,7 +329,6 @@ table 5079211 "BET FN Lot Header"
                     LotDescription := DelChr(LotDescription, '>', '/');
                     LotDescription := CopyStr(LotDescription + ')', 1, 200);
                 end;
-            end;
         end;
     end;
 

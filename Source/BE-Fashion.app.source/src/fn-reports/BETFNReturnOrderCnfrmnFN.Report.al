@@ -1348,12 +1348,9 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
                 SalesPost: Codeunit "Sales-Post";
-                BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                 Language_LC: Codeunit Language;
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
-                InStream_L: InStream;
-                OutStream_L: OutStream;
             begin
                 // FN TB 22.07.14 ...
                 Customer_GT.Get("Sell-to Customer No.");

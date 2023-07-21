@@ -125,7 +125,6 @@ codeunit 5407666 "BET FN MDE General Mgt"
     procedure GetItemVariantFromItemReferenceBarcode(Barcode: Code[20]; var ItemVariant2: Record "Item Variant"): Boolean
     var
         ItemReference: Record "Item Reference";
-        ItemVariant: Record "Item Variant";
         BETFNEAN: Record "BET FN EAN";
     begin
         if BETFNEAN.Get(Barcode) then begin
@@ -518,12 +517,11 @@ codeunit 5407666 "BET FN MDE General Mgt"
                 if not WarehouseShipmentHeader.Get(InputBarcode) then
                     exit(false);
 
-                if BETFNMDEProcess."Location Code" <> '' then begin
+                if BETFNMDEProcess."Location Code" <> '' then
                     if WarehouseShipmentHeader."Location Code" <> BETFNMDEProcess."Location Code" then begin
                         Message(CurrentLocMsg, WarehouseShipmentHeader."No.", WarehouseShipmentHeader."Location Code", BETFNMDEProcess."Location Code");
                         exit(false);
                     end;
-                end;
                 Clear(WarehouseActivityLine);
                 WarehouseActivityLine.SetCurrentKey("Whse. Document No.", "Whse. Document Type", "Activity Type", "Whse. Document Line No.", "Action Type", "Unit of Measure Code", "Original Breakbulk", "Breakbulk No.", "Lot No.", "Serial No.", "Assemble to Order");
                 WarehouseActivityLine.SetRange("Whse. Document Type", WarehouseActivityLine."Whse. Document Type"::Shipment);
@@ -623,10 +621,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     procedure DrillDownActivityHeader(BETFNPickingType: Enum "BET FN Picking Type"; Location: Code[10]; UserId: Text; var TempWarehouseActivityHeader: Record "Warehouse Activity Header" temporary): Boolean
     var
         WarehouseActivityHeader: Record "Warehouse Activity Header";
-        WarehouseActivityLine: Record "Warehouse Activity Line";
-        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
-        DiffPickDocuments: Integer;
         NoOfDocumentsAllowed: Integer;
         DocsCounter: Integer;
         EnoughDocs: Boolean;
@@ -677,8 +672,6 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <param name="LocationCode_P"></param>
     /// <returns></returns>
     procedure LookUpWhseReceiptHeader(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; InputBarcode: Text; LocationCode_P: Code[10]): Boolean
-    var
-        BETFNMDEWarehouseReceipts: Page "BET FN MDE Warehouse Receipts";
     begin
         if InputBarcode <> '' then begin
             if not WarehouseReceiptHeader.Get(InputBarcode) then
@@ -715,7 +708,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         if EnoughDocs then
             exit;
 
-        if WarehouseActivityHeader.FindSet() then begin
+        if WarehouseActivityHeader.FindSet() then
             repeat
                 DocsCounter += 1;
                 TempWarehouseActivityHeader.Init();
@@ -725,7 +718,6 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
                 EnoughDocs := DocsCounter = NoOfDocumentsAllowed;
             until (WarehouseActivityHeader.Next() = 0) or EnoughDocs;
-        end;
         // ... beterna SFI 06.05.20
     end;
 
@@ -770,10 +762,9 @@ codeunit 5407666 "BET FN MDE General Mgt"
         if InputBarcode <> '' then begin
             if not BETFNPackageHeader.Get(InputBarcode) then
                 exit(false);
-        end else begin
+        end else
             if not (Page.RunModal(0, BETFNPackageHeader) = Action::LookupOK) then
                 exit(false);
-        end;
         exit(true);
     end;
 
@@ -879,13 +870,6 @@ codeunit 5407666 "BET FN MDE General Mgt"
     procedure SKUInformationShowBinsFromItemVariant(ItemNo2: Code[20]; VariantCode: Code[10])
     var
         BETFNMDEBinContents: Page "BET FN MDE Bin Contents";
-        Barcode: Code[20];
-        ItemNo: Code[20];
-        ItemVariant: Code[10];
-        Colour: Code[10];
-        SizeRun: Code[10];
-        Size: Code[10];
-        SerialNo: Code[20];
     begin
         //GeneralMDE_LC.GetBarcode(Input_P,Barcode_L,ItemNo_L,ItemVariant_L,Colour_L,SizeRun_L,Size_L,SerialNo_L);
         Clear(BETFNMDEBinContents);
@@ -981,7 +965,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         BinContent.SetRange("Variant Code", VariantCode);
         BinContent.SetFilter("Block Movement", '<>%1&<>%2', BinContent."Block Movement"::All, BinContent."Block Movement"::Outbound);
         BinContent.SetFilter("Bin Code", '<>%1', Location."Shipment Bin Code");//Beterna SFI 22.06.20 BIN IS empty, Get Next Bin
-        if BinContent.FindSet(false) then begin
+        if BinContent.FindSet(false) then
             repeat
                 TempBinContent.Init();
                 TempBinContent.TransferFields(BinContent);
@@ -989,7 +973,6 @@ codeunit 5407666 "BET FN MDE General Mgt"
                 if TempBinContent."Min. Qty." > 0 then
                     TempBinContent.Insert();
             until BinContent.Next() = 0;
-        end;
     end;
 
     /// <summary>

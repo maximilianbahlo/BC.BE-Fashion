@@ -12,9 +12,8 @@ codeunit 5407649 "BET FN T115SalesCrMemoLineEH"
         SalesCrMemoLineFunctions_LC: Codeunit "BET FN Sales Cr Memo Ln Funcs";
     begin
         // [commission] Delete Posted Document Commission Line.
-        if RunTrigger and not Rec.IsTemporary() then begin
+        if RunTrigger and not Rec.IsTemporary() then
             SalesCrMemoLineFunctions_LC.DeletePstdDocCommissionLines_FN(Rec);
-        end;
     end;
 }
 

@@ -88,12 +88,11 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                             ColoursAssigned_LT.SetRange("Item No.", Rec."No.");
                             if not (Page.RunModal(0, ColoursAssigned_LT) = Action::LookupOK) then
                                 exit(false)
-                            else begin
+                            else
                                 if Text = '' then
                                     Text := ColoursAssigned_LT."Colour Code"
                                 else
                                     Text := Text + '|' + ColoursAssigned_LT."Colour Code";
-                            end;
                             exit(true);
                         end;
 
@@ -119,12 +118,11 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                             SizeRunsAssigned_LT.SetRange("Item No.", Rec."No.");
                             if not (Page.RunModal(0, SizeRunsAssigned_LT) = Action::LookupOK) then
                                 exit(false)
-                            else begin
+                            else
                                 if Text = '' then
                                     Text := SizeRunsAssigned_LT."Size Run"
                                 else
                                     Text := Text + '|' + SizeRunsAssigned_LT."Size Run";
-                            end;
                             exit(true);
                         end;
 
@@ -524,7 +522,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
         PrintsFoundDiscardChangesQst: Label 'Already printed %1 found for %2 %3. Really discard changes?', Comment = '%1 %2 %3';
     begin
         UpdateLinesExisting();
-        if LinesExisting_G then begin
+        if LinesExisting_G then
             if Confirm(DiscardChangesQst, false, InvRestackingLines_LT.TableCaption(), InvRestackingLines_LT.FieldCaption("User ID"), UserId()) then begin
                 InvRestackingLines_LT.Reset();
                 InvRestackingLines_LT.SetRange("User ID", UserId());
@@ -541,7 +539,6 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                     InvRestackingLines_LT.DeleteAll();
                 end;
             end;
-        end;
     end;
 
     trigger OnOpenPage()

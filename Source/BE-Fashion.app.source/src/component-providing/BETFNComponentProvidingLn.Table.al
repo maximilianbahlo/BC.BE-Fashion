@@ -178,9 +178,8 @@ table 5407833 "BET FN Component Providing Ln"
             var
                 ColoursAssigned_LT: Record "BET FN Colours Assigned";
             begin
-                if ColoursAssigned_LT.Get("Item No.", Colour) then begin
+                if ColoursAssigned_LT.Get("Item No.", Colour) then
                     "Colour Description" := ColoursAssigned_LT."Colour Description";
-                end;
 
                 if Colour <> xRec.Colour then
                     VerfiyFashionAttributes();
@@ -405,14 +404,13 @@ table 5407833 "BET FN Component Providing Ln"
     var
         ItemVariant_LT: Record "Item Variant";
     begin
-        if CheckItemVariantExists(ItemVariant_LT, "Item No.", Colour, "Size Run", Size, true) then begin
-            Validate("Variant Code", ItemVariant_LT.Code);
-        end else begin
+        if CheckItemVariantExists(ItemVariant_LT, "Item No.", Colour, "Size Run", Size, true) then
+            Validate("Variant Code", ItemVariant_LT.Code)
+        else
             if "Variant Code" <> '' then begin
                 TestField("Providing Registered", false);
                 "Variant Code" := '';
             end;
-        end;
     end;
 
     procedure CheckItemVariantExists(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
@@ -432,12 +430,11 @@ table 5407833 "BET FN Component Providing Ln"
                   ItemVariant_PT.FieldCaption("BET FN Size Run"), ItemVariant_PT."BET FN Size Run",
                   ItemVariant_PT.FieldCaption("BET FN Size"), ItemVariant_PT."BET FN Size",
                   ItemVariant_PT.FieldCaption("BET FN Colour"), ItemVariant_PT."BET FN Colour");
-        end else begin
+        end else
             if ItemVariant_PT.FindFirst() and (ItemVariant_PT.Next() = 0) then
                 exit(true)
             else
                 exit(false);
-        end;
     end;
 
     local procedure CheckValues()
@@ -460,11 +457,12 @@ table 5407833 "BET FN Component Providing Ln"
             Error(QuantityProvideMustNotBeGreaterThanRequiredQuantityErr);
 
         //### Menge Bereitstellung + Zuschlag darf nicht größer sein als verfügbare Menge + umzulagernde Menge:
-        if ("Quantity to Provide (Base)" > ("Avail. Qty. (Vendor) (Base)" + "Quantity to Transfer (Base)")) and ("Quantity to Provide (Base)" <> 0)
-        then begin
+        if ("Quantity to Provide (Base)" > ("Avail. Qty. (Vendor) (Base)" + "Quantity to Transfer (Base)"))
+            and ("Quantity to Provide (Base)" <> 0)
+        then
             if Confirm(InvalidQuantityErr, true, FieldCaption("Quantity to Provide (Base)")) then begin
                 CorrectionQty_L := "Quantity to Provide (Base)" - "Avail. Qty. (Vendor) (Base)" + "Quantity to Transfer (Base)";
-                if CorrectionQty_L <> 0 then begin
+                if CorrectionQty_L <> 0 then
                     if CorrectionQty_L > "Quantity to Provide (Base)" then begin
                         CorrectionQty_L := CorrectionQty_L - "Quantity to Provide (Base)";
                         "Quantity to Provide (Base)" := CorrectionQty_L;
@@ -472,11 +470,9 @@ table 5407833 "BET FN Component Providing Ln"
                         "Quantity to Provide (Base)" := "Quantity to Provide (Base)" - CorrectionQty_L;
                         CorrectionQty_L := 0;
                     end;
-                end;
                 Validate("Quantity to Provide (Base)");
             end else
                 Error(QuantityProvideMustNotBeGreaterThanAvailableQuantityErr);
-        end;
 
         //### Menge umzulagern darf nicht kleiner Bestand RWL sein - nicht bei Vorab-Bereitstellung prüfen
         if ("Quantity to Transfer (Base)" > "Inv. Qty. Comp. Loc. (Base)") and ("Quantity to Transfer (Base)" <> 0) then

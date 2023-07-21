@@ -266,20 +266,20 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
                 //check ident nr. 
                 Item.Get(WarehouseReceiptLine."Item No.");
-                if Item."BET FN Identification Nos Type" in [Item."BET FN Identification Nos Type"::"Single Ident", Item."BET FN Identification Nos Type"::"Group Ident"] then begin
-                    Error('Identnummern für Wareneingang nicht implementiert');
-                    /*
-                    if ItemLedgerEntry_LTT.FindSet() then begin
-                      repeat
-                        if CreateSKULine(ScanCheckLine_LT,ScanCheckHeader_LT,WarehouseReceiptLine_LT."Item No.",WarehouseReceiptLine_LT."Variant Code",ItemLedgerEntry_LTT."Serial No.",
-                                      ItemLedgerEntry_LTT."Lot No.",ItemLedgerEntry_LTT."Qty. Outstanding",WarehouseReceiptLine_LT."Line No.",LineNo_L) then begin
-                          AddFieldsFromItemLedgerEntry(ScanCheckLine_LT,ItemLedgerEntry_LTT,1);
-                          ScanCheckLine_LT.Modify();
-                        end;
-                      until ItemLedgerEntry_LTT.Next() = 0;
+                if Item."BET FN Identification Nos Type" in [Item."BET FN Identification Nos Type"::"Single Ident", Item."BET FN Identification Nos Type"::"Group Ident"] then
+                    Error('Identnummern für Wareneingang nicht implementiert')
+                /*
+                if ItemLedgerEntry_LTT.FindSet() then begin
+                  repeat
+                    if CreateSKULine(ScanCheckLine_LT,ScanCheckHeader_LT,WarehouseReceiptLine_LT."Item No.",WarehouseReceiptLine_LT."Variant Code",ItemLedgerEntry_LTT."Serial No.",
+                                  ItemLedgerEntry_LTT."Lot No.",ItemLedgerEntry_LTT."Qty. Outstanding",WarehouseReceiptLine_LT."Line No.",LineNo_L) then begin
+                      AddFieldsFromItemLedgerEntry(ScanCheckLine_LT,ItemLedgerEntry_LTT,1);
+                      ScanCheckLine_LT.Modify();
                     end;
-                    */
-                end else
+                  until ItemLedgerEntry_LTT.Next() = 0;
+                end;
+                */
+                else
                     if CreateSKULine(ScanCheckLine, ScanCheckHeader, WarehouseReceiptLine."Item No.", WarehouseReceiptLine."Variant Code", '',
                                   '', WarehouseReceiptLine."Qty. Outstanding", WarehouseReceiptLine."Line No.", LineNo) then begin
                         AddFieldsFromWhseReceiptLine(ScanCheckLine, WarehouseReceiptLine);
@@ -1502,12 +1502,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         PhysInvtRecordingLine: Record "Phys. Invt. Record Line";
         ScanCheckLine2: Record "BET FN Scan Check Line";
         ScanCheckLine: Record "BET FN Scan Check Line";
-        BarcodeScanMgt: Codeunit "BET FN Barcode Scan Mgt";
         DialogMgt: Codeunit "BET FN Dialog Mgt";
-        PhysInvtRecFinish: Codeunit "Phys. Invt. Rec.-Finish";
         Barcode: Code[20];
         QtyToAssign: Decimal;
-        LineNo: Integer;
         BarcodeNotFoundErr: Label 'No Barcode found in line %1', Comment = '%1';
         ProcessLineTxt: Label 'Processing lines';
         NotScannedErr: Label 'Please Scan Items first!';

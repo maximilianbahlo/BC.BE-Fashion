@@ -148,10 +148,8 @@ page 5407692 "BET FN MDE Warehouse Statistic"
         TotalWeight_G: Decimal;
         TotalWSQuantity_G: Decimal;
         TotalPQuantity_G: Decimal;
-        Details_G: Option "True","False";
         [InDataSet]
         ActionEnabled_G: Boolean;
-        WhsShipNo_G: Code[20];
 
 
     procedure SetWhsShipNo(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
@@ -181,7 +179,7 @@ page 5407692 "BET FN MDE Warehouse Statistic"
         TotalWeight_G := 0;
         TotalPQuantity_G := 0;
 
-        if PackageHeader_GT.FindSet() then begin
+        if PackageHeader_GT.FindSet() then
             repeat
                 NumberOfPackage_G := NumberOfPackage_G + 1;
                 TotalWeight_G := TotalWeight_G + PackageHeader_GT.Weight;
@@ -190,7 +188,6 @@ page 5407692 "BET FN MDE Warehouse Statistic"
                 PackageLine_GT.CalcSums(Quantity);
                 TotalPQuantity_G := TotalPQuantity_G + PackageLine_GT.Quantity;
             until PackageHeader_GT.Next() = 0;
-        end;
     end;
 }
 

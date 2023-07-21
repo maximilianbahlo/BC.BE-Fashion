@@ -98,13 +98,13 @@ report 5079285 "BET FN Area Difference List"
                         StocktakingAreaLines_LT.SetRange("Document No.", "Document No.");
                         StocktakingAreaLines_LT.SetRange("Shelf/Bin No.", "Shelf/Bin No.");
                         StocktakingAreaLines_LT.SetRange("Serial No.", "Serial No.");
-                        if StocktakingAreaLines_LT.Find('-') then begin
+                        if StocktakingAreaLines_LT.Find('-') then
                             if StocktakingAreaLines_LT.Count() > 1 then begin
                                 DoubleText_G := Format(StocktakingAreaLines_LT.Count()) + TimesInSameAreaTxt;
                                 Show_G := true;
                             end else begin  // doppelte Einzelidentnummern in unterschiedlichen Fächern
                                 StocktakingAreaLines_LT.SetRange("Shelf/Bin No.");
-                                if StocktakingAreaLines_LT.Find('-') then begin
+                                if StocktakingAreaLines_LT.Find('-') then
                                     if StocktakingAreaLines_LT.Count() > 1 then begin
                                         DoubleText_G := Format(StocktakingAreaLines_LT.Count()) + TimesInDiffAreasTxt;
                                         Show_G := true;
@@ -113,9 +113,7 @@ report 5079285 "BET FN Area Difference List"
                                         until StocktakingAreaLines_LT.Next() = 0;
                                         DoubleText_G := CopyStr(DoubleText_G + DoubleIdentAreas_G, 1, 100);
                                     end;
-                                end
                             end;
-                        end;
 
                         if ShowAllLines_G then
                             Show_G := true;

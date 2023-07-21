@@ -51,9 +51,7 @@ codeunit 5407680 "BET FN MDE Information Mgt"
     local procedure LookUpWarehouseActivity(InputBarcode_P: Text; var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"): Boolean
     var
         TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
-        BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
         MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
-        DiffPickDocuments_L: Integer;
         NoOfDocumentsAllow_L: Integer;
         DocsCounter_L: Integer;
         EnoughDocs_L: Boolean;
@@ -91,15 +89,12 @@ codeunit 5407680 "BET FN MDE Information Mgt"
     end;
 
     local procedure LookUpWarehouseShipment(InputBarcode_P: Text; var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"): Boolean
-    var
-        TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
     begin
         if InputBarcode_P <> '' then begin
             if not WarehouseShipmentHeader_PT.Get(InputBarcode_P) then
                 exit(false)
-            else begin
+            else
                 CheckAndChooseWhseActivityHeader(WarehouseActivityHeader_PT, WarehouseShipmentHeader_PT);
-            end;
         end else begin
 
             WarehouseShipmentHeader_PT.Reset();
@@ -164,7 +159,6 @@ codeunit 5407680 "BET FN MDE Information Mgt"
     var
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        MDEPickWhseMgt_LC: Codeunit "BET FN MDE Pick Whse Mgt";
         GetQtyFromRegWhseActLine_LQ: Query "BET FN GetQtyFrmRegWhseActivLn";
     begin
         Clear(Quantity_P);

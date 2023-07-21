@@ -545,7 +545,6 @@ codeunit 5079410 "BET FN Item Functions"
 
     procedure OnAfterValidateFDim1(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
-        ItemFunctions_LC: Codeunit "BET FN Item Functions";
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
         // beterna KWE 09.08.2019
@@ -559,7 +558,6 @@ codeunit 5079410 "BET FN Item Functions"
 
     procedure OnAfterValidateFDim2_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
-        ItemFunctions_LC: Codeunit "BET FN Item Functions";
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
         // beterna KWE 09.08.2019
@@ -572,7 +570,6 @@ codeunit 5079410 "BET FN Item Functions"
 
     procedure OnAfterValidateFDim3_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
-        ItemFunctions_LC: Codeunit "BET FN Item Functions";
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
         // beterna KWE 09.08.2019
@@ -585,7 +582,6 @@ codeunit 5079410 "BET FN Item Functions"
 
     procedure OnAfterValidateFDim4_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
-        ItemFunctions_LC: Codeunit "BET FN Item Functions";
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
         // beterna KWE 09.08.2019
@@ -598,7 +594,6 @@ codeunit 5079410 "BET FN Item Functions"
 
     procedure OnAfterValidateFDim5_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
-        ItemFunctions_LC: Codeunit "BET FN Item Functions";
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
         // beterna KWE 09.08.2019
@@ -611,7 +606,6 @@ codeunit 5079410 "BET FN Item Functions"
 
     procedure OnAfterValidateFDim6_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
-        ItemFunctions_LC: Codeunit "BET FN Item Functions";
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
         // beterna KWE 09.08.2019
@@ -624,7 +618,6 @@ codeunit 5079410 "BET FN Item Functions"
 
     procedure OnAfterValidateFDim7_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
-        ItemFunctions_LC: Codeunit "BET FN Item Functions";
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
         // beterna KWE 09.08.2019
@@ -637,7 +630,6 @@ codeunit 5079410 "BET FN Item Functions"
 
     procedure OnAfterValidateFDim8_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
-        ItemFunctions_LC: Codeunit "BET FN Item Functions";
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
         // beterna KWE 09.08.2019
@@ -650,7 +642,6 @@ codeunit 5079410 "BET FN Item Functions"
 
     procedure OnAfterValidateFDim9_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
-        ItemFunctions_LC: Codeunit "BET FN Item Functions";
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
         // beterna KWE 09.08.2019
@@ -663,7 +654,6 @@ codeunit 5079410 "BET FN Item Functions"
 
     procedure OnAfterValidateFDim10_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
-        ItemFunctions_LC: Codeunit "BET FN Item Functions";
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
         // beterna KWE 09.08.2019

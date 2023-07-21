@@ -81,9 +81,6 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
     }
 
     trigger OnDelete()
-    var
-        LocationAttributeValue: Record "BET FN Loc Attr Value";
-        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
     begin
         if HasBeenUsed() then
             if not Confirm(DeleteUsedAttributeQst) then

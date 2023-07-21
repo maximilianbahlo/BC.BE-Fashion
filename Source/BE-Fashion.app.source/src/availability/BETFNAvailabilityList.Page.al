@@ -812,7 +812,7 @@ page 5232537 "BET FN Availability List"
             TextAttention := false;
     end;
 
-    local procedure TotalQuantityOnFormat(Text: Text[1024])
+    local procedure TotalQuantityOnFormat(TextParam: Text[1024])
     begin
         if Rec.Negative then
             "Total QuantityAttention" := true
@@ -820,10 +820,10 @@ page 5232537 "BET FN Availability List"
             "Total QuantityAttention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field1OnFormat(Text: Text[1024])
+    local procedure Field1OnFormat(TextParam: Text[1024])
     begin
         "Field 1Emphasize" := IsBold(Rec);
 
@@ -833,10 +833,10 @@ page 5232537 "BET FN Availability List"
             "Field 1Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field2OnFormat(Text: Text[1024])
+    local procedure Field2OnFormat(TextParam: Text[1024])
     begin
         "Field 2Emphasize" := IsBold(Rec);
 
@@ -846,10 +846,10 @@ page 5232537 "BET FN Availability List"
             "Field 2Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field3OnFormat(Text: Text[1024])
+    local procedure Field3OnFormat(TextParam: Text[1024])
     begin
         "Field 3Emphasize" := IsBold(Rec);
 
@@ -859,10 +859,10 @@ page 5232537 "BET FN Availability List"
             "Field 3Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field4OnFormat(Text: Text[1024])
+    local procedure Field4OnFormat(TextParam: Text[1024])
     begin
         "Field 4Emphasize" := IsBold(Rec);
 
@@ -872,10 +872,10 @@ page 5232537 "BET FN Availability List"
             "Field 4Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field5OnFormat(Text: Text[1024])
+    local procedure Field5OnFormat(TextParam: Text[1024])
     begin
         "Field 5Emphasize" := IsBold(Rec);
 
@@ -885,10 +885,10 @@ page 5232537 "BET FN Availability List"
             "Field 5Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field6OnFormat(Text: Text[1024])
+    local procedure Field6OnFormat(TextParam: Text[1024])
     begin
         "Field 6Emphasize" := IsBold(Rec);
 
@@ -898,10 +898,10 @@ page 5232537 "BET FN Availability List"
             "Field 6Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field7OnFormat(Text: Text[1024])
+    local procedure Field7OnFormat(TextParam: Text[1024])
     begin
         "Field 7Emphasize" := IsBold(Rec);
 
@@ -911,10 +911,10 @@ page 5232537 "BET FN Availability List"
             "Field 7Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field8OnFormat(Text: Text[1024])
+    local procedure Field8OnFormat(TextParam: Text[1024])
     begin
         "Field 8Emphasize" := IsBold(Rec);
 
@@ -924,10 +924,10 @@ page 5232537 "BET FN Availability List"
             "Field 8Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field9OnFormat(Text: Text[1024])
+    local procedure Field9OnFormat(TextParam: Text[1024])
     begin
         "Field 9Emphasize" := IsBold(Rec);
 
@@ -937,10 +937,10 @@ page 5232537 "BET FN Availability List"
             "Field 9Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field10OnFormat(Text: Text[1024])
+    local procedure Field10OnFormat(TextParam: Text[1024])
     begin
         "Field 10Emphasize" := IsBold(Rec);
 
@@ -950,10 +950,10 @@ page 5232537 "BET FN Availability List"
             "Field 10Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field11OnFormat(Text: Text[1024])
+    local procedure Field11OnFormat(TextParam: Text[1024])
     begin
         "Field 11Emphasize" := IsBold(Rec);
 
@@ -963,10 +963,10 @@ page 5232537 "BET FN Availability List"
             "Field 11Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field12OnFormat(Text: Text[1024])
+    local procedure Field12OnFormat(TextParam: Text[1024])
     begin
         "Field 12Emphasize" := IsBold(Rec);
 
@@ -976,10 +976,10 @@ page 5232537 "BET FN Availability List"
             "Field 12Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field13OnFormat(Text: Text[1024])
+    local procedure Field13OnFormat(TextParam: Text[1024])
     begin
         "Field 13Emphasize" := IsBold(Rec);
 
@@ -989,10 +989,10 @@ page 5232537 "BET FN Availability List"
             "Field 13Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field14OnFormat(Text: Text[1024])
+    local procedure Field14OnFormat(TextParam: Text[1024])
     begin
         "Field 14Emphasize" := IsBold(Rec);
 
@@ -1002,10 +1002,10 @@ page 5232537 "BET FN Availability List"
             "Field 14Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field15OnFormat(Text: Text[1024])
+    local procedure Field15OnFormat(TextParam: Text[1024])
     begin
         "Field 15Emphasize" := IsBold(Rec);
 
@@ -1015,10 +1015,10 @@ page 5232537 "BET FN Availability List"
             "Field 15Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field16OnFormat(Text: Text[1024])
+    local procedure Field16OnFormat(TextParam: Text[1024])
     begin
         "Field 16Emphasize" := IsBold(Rec);
 
@@ -1028,10 +1028,10 @@ page 5232537 "BET FN Availability List"
             "Field 16Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field17OnFormat(Text: Text[1024])
+    local procedure Field17OnFormat(TextParam: Text[1024])
     begin
         "Field 17Emphasize" := IsBold(Rec);
 
@@ -1041,10 +1041,10 @@ page 5232537 "BET FN Availability List"
             "Field 17Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field18OnFormat(Text: Text[1024])
+    local procedure Field18OnFormat(TextParam: Text[1024])
     begin
         "Field 18Emphasize" := IsBold(Rec);
 
@@ -1054,10 +1054,10 @@ page 5232537 "BET FN Availability List"
             "Field 18Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field19OnFormat(Text: Text[1024])
+    local procedure Field19OnFormat(TextParam: Text[1024])
     begin
         "Field 19Emphasize" := IsBold(Rec);
 
@@ -1067,10 +1067,10 @@ page 5232537 "BET FN Availability List"
             "Field 19Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field20OnFormat(Text: Text[1024])
+    local procedure Field20OnFormat(TextParam: Text[1024])
     begin
         "Field 20Emphasize" := IsBold(Rec);
 
@@ -1080,7 +1080,7 @@ page 5232537 "BET FN Availability List"
             "Field 20Attention" := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 }
 

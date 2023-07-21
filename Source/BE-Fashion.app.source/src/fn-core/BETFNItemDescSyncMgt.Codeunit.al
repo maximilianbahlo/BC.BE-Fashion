@@ -18,12 +18,11 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
             ItemVariant.SetCurrentKey("Item Id", "Code");
             ItemVariant.SetRange("Item Id", Item.SystemId);
             ItemVariant.SetRange("BET FN Manual Description", false);
-            if ItemVariant.FindSet(true) then begin
+            if ItemVariant.FindSet(true) then
                 repeat
                     ItemVariant.Validate(Description, Item.Description);
                     ItemVariant.Modify();
                 until ItemVariant.Next() = 0;
-            end;
         end;
     end;
 
@@ -35,12 +34,11 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
             ItemVariant.SetCurrentKey("Item Id", "Code");
             ItemVariant.SetRange("Item Id", Item.SystemId);
             ItemVariant.SetRange("BET FN Manual Description 2", false);
-            if ItemVariant.FindSet(true) then begin
+            if ItemVariant.FindSet(true) then
                 repeat
                     ItemVariant.Validate("Description 2", Item."Description 2");
                     ItemVariant.Modify();
                 until ItemVariant.Next() = 0;
-            end;
         end;
     end;
 
@@ -50,16 +48,14 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
 
     procedure SetManualDescriptionFlag(var ItemVariant: Record "Item Variant"; xItemVariant: Record "Item Variant"; CurrFieldNo: Integer)
     begin
-        if (ItemVariant.Description <> xItemVariant.Description) and (CurrFieldNo = ItemVariant.FieldNo(Description)) then begin
+        if (ItemVariant.Description <> xItemVariant.Description) and (CurrFieldNo = ItemVariant.FieldNo(Description)) then
             ItemVariant."BET FN Manual Description" := true;
-        end;
     end;
 
     procedure SetManualDescription2Flag(var ItemVariant: Record "Item Variant"; xItemVariant: Record "Item Variant"; CurrFieldNo: Integer)
     begin
-        if (ItemVariant."Description 2" <> xItemVariant."Description 2") and (CurrFieldNo = ItemVariant.FieldNo("Description 2")) then begin
+        if (ItemVariant."Description 2" <> xItemVariant."Description 2") and (CurrFieldNo = ItemVariant.FieldNo("Description 2")) then
             ItemVariant."BET FN Manual Description 2" := true;
-        end;
     end;
 
     procedure ResetManualDescription(var ItemVariant: Record "Item Variant")

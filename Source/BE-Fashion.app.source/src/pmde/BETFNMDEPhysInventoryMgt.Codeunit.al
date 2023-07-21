@@ -134,13 +134,11 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         WarehouseEmployee_LT.Reset();
         WarehouseEmployee_LT.SetRange("User ID", UserId);
         WarehouseEmployee_LT.SetRange(Default, true);
-        if WarehouseEmployee_LT.FindFirst() then begin
-            if WarehouseEmployee_LT.Count = 1 then begin
+        if WarehouseEmployee_LT.FindFirst() then
+            if WarehouseEmployee_LT.Count = 1 then
                 if Location_LT.Get(WarehouseEmployee_LT."Location Code") then
                     if (Location_LT."Bin Mandatory" and BinMandantory_P) or ((not Location_LT."Bin Mandatory") and (not BinMandantory_P)) then
                         MDEProcess_PT."Location Code" := WarehouseEmployee_LT."Location Code";
-            end;
-        end;
     end;
 
 
@@ -149,12 +147,9 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         Bin_LT: Record Bin;
         BinContent_LT: Record "Bin Content";
         TempInventoryBuffer_LTT: Record "Inventory Buffer" temporary;
-        Item_LT: Record Item;
-        Location_LT: Record Location;
         GetBinContentsForPhysInventory_LQ: Query "BET FN GetBinCtntForPhysInvt";
         ItemMissed_L: Boolean;
         Quantity_L: Decimal;
-        NextLineNo_L: Integer;
         UnscannedItemsQst: Label 'There are expected items on bin %1 that are not scanned. These items will be registered as negative adjustment. Do you want to continue?', Comment = '%1';
     begin
         // Es wird immer der gesamte Lagerplatz inventiert! Nicht erfasste Artikelvarianten werden zu Null ausgebucht!
@@ -164,7 +159,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         TempInventoryBuffer_LTT.Reset();
         TempInventoryBuffer_LTT.DeleteAll();
         MDEProcess2_PT.Reset();
-        if MDEProcess2_PT.FindSet() then begin
+        if MDEProcess2_PT.FindSet() then
             repeat
                 if not TempInventoryBuffer_LTT.Get(MDEProcess2_PT."Item No.", MDEProcess2_PT."Variant Code", 0, MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code", MDEProcess2_PT."Lot No.", MDEProcess2_PT."Serial No.")
                 then begin
@@ -181,7 +176,6 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
                 TempInventoryBuffer_LTT.Quantity += MDEProcess2_PT.Quantity;
                 TempInventoryBuffer_LTT.Modify();
             until MDEProcess2_PT.Next() = 0;
-        end;
 
         // Fehlende, erwartete Artikel mit Menge 0 merken
         Clear(GetBinContentsForPhysInventory_LQ);
@@ -189,7 +183,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         GetBinContentsForPhysInventory_LQ.SetRange(Bin_Code, MDEProcess_PT."Bin Code");
         GetBinContentsForPhysInventory_LQ.SetRange(Open_Filter, true);
         GetBinContentsForPhysInventory_LQ.Open();
-        while GetBinContentsForPhysInventory_LQ.Read() do begin
+        while GetBinContentsForPhysInventory_LQ.Read() do
             if not TempInventoryBuffer_LTT.Get(GetBinContentsForPhysInventory_LQ.Item_No, GetBinContentsForPhysInventory_LQ.Variant_Code, 0, GetBinContentsForPhysInventory_LQ.Location_Code, GetBinContentsForPhysInventory_LQ.Bin_Code,
                                            GetBinContentsForPhysInventory_LQ.Lot_No, GetBinContentsForPhysInventory_LQ.Serial_No)
             then begin
@@ -204,7 +198,6 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
                 TempInventoryBuffer_LTT.Insert();
                 ItemMissed_L := true;
             end;
-        end;
         GetBinContentsForPhysInventory_LQ.Close();
 
         // Wenn keine einzige Variante eines erwarteten Artikels gescannt wurde, dann nachfragen
@@ -214,11 +207,10 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
 
         // Registrieren
         TempInventoryBuffer_LTT.Reset();
-        if TempInventoryBuffer_LTT.FindSet() then begin
+        if TempInventoryBuffer_LTT.FindSet() then
             repeat
                 CreateAndRegPhysInvtMDE(TempInventoryBuffer_LTT, WorkDate(), TempInventoryBuffer_LTT.Quantity, Quantity_L, '', Database::"BET FN MDE Process", MDEProcess_PT.Type, '', 0, true);
             until TempInventoryBuffer_LTT.Next() = 0;
-        end;
 
         // Inventurkennzeichnung setzen
         Bin_LT.Reset();
@@ -249,9 +241,8 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     begin
         if (WarehouseJournalLine_PT."Whse. Document Type" = WarehouseJournalLine_PT."Whse. Document Type"::"Whse. Phys. Inventory") and WarehouseJournalLine_PT."Phys. Inventory" and
            (WarehouseJournalLine_PT."Source Type" = Database::"BET FN MDE Process")
-        then begin
+        then
             HideDialog_P := true;
-        end;
     end;
 
 
@@ -268,14 +259,14 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         MDEProcess_PT.TestField("Phys. Inventory Recording No.", 0);
         WarehouseEmployee_LT.Reset();
         WarehouseEmployee_LT.SetRange("User ID", UserId);
-        if WarehouseEmployee_LT.FindSet() then begin
+        if WarehouseEmployee_LT.FindSet() then
             repeat
                 if LocationFilter_L = '' then
                     LocationFilter_L := WarehouseEmployee_LT."Location Code"
                 else
                     LocationFilter_L += '|' + WarehouseEmployee_LT."Location Code";
-            until WarehouseEmployee_LT.Next() = 0;
-        end else begin
+            until WarehouseEmployee_LT.Next() = 0
+        else begin
             Message(NoWhseEmplExistMsg, UserId);
             exit;
         end;

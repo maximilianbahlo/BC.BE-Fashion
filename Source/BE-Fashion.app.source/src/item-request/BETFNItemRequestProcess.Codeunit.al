@@ -228,10 +228,10 @@ codeunit 5079298 "BET FN Item Request Process"
         TransferLine.Validate("Variant Code", BETFNItemRequestLine."Variant Code");
         TransferLine.Validate("BET FN EAN Code", BETFNItemRequestLine."EAN-Code");
 
-        if IsForwarding then begin
+        if IsForwarding then
             // based on existing but forwarded transfer order
-            TransferLine.Validate(Quantity, BETFNItemRequestLine."Outstanding Quantity");
-        end else begin
+            TransferLine.Validate(Quantity, BETFNItemRequestLine."Outstanding Quantity")
+        else begin
             // new transfer order that is crated from a item request line and not from a forwarding process.
             // new transfer order must contain the outstanding qty but not the qty that is already contained in existing transfer orders.
             BETFNItemRequestLine.CalcFields("Quantity In Transfer Orders");
@@ -262,7 +262,7 @@ codeunit 5079298 "BET FN Item Request Process"
     begin
         BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
-        if BETFNItemRequestLine.FindSet(true) then begin
+        if BETFNItemRequestLine.FindSet(true) then
             repeat
                 if not TempLocationBuffer.Get(BETFNItemRequestLine."Transfer-from Code") then begin
                     TempLocationBuffer.Init();
@@ -270,11 +270,10 @@ codeunit 5079298 "BET FN Item Request Process"
                     TempLocationBuffer.Insert();
                 end;
             until BETFNItemRequestLine.Next() = 0;
-        end;
 
         Counter := 0;
         TempLocationBuffer.Reset();
-        if TempLocationBuffer.FindSet() then begin
+        if TempLocationBuffer.FindSet() then
             repeat
                 BETFNItemRequestLine.Reset();
                 BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
@@ -283,7 +282,6 @@ codeunit 5079298 "BET FN Item Request Process"
                 CreateTransferOrder(BETFNItemRequestHeader, BETFNItemRequestLine, false);
                 Counter := Counter + 1;
             until TempLocationBuffer.Next() = 0;
-        end;
 
         ShowNotification(StrSubstNo(TransferOrderCreatedMsg, Counter));
     end;

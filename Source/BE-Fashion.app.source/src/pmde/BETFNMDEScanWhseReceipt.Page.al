@@ -210,9 +210,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         DeactivateScan_G: Boolean;
         FirstLine_G: Text;
         ValueIsNotValidErr: Label 'The value %1 is no valid %2.', Comment = '%1 %2';
-        EnterADecimalErr: Label 'Put a decimal number.';
         ScanValueNotImplementedErr: Label 'Scan Value %1 not implemented.', Comment = '%1';
-        NodeValueNotImplementedErr: Label 'Node id %1 not implemented.', Comment = '%1';
         RecordWhseReceiptLbl: Label 'Record Whs. Receipt';
         ScanLocationLbl: Label 'Scan/Record Location';
         ActivateCancelLbl: Label 'Cancel';
@@ -241,9 +239,8 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
             exit;
 
         if TempMDEProcess_GTT."Location Code" = '' then begin
-            if MDEGeneralMgt_GC.LookupWarehouseEmpoyee(WarehouseEmployee_GT, '') then begin
+            if MDEGeneralMgt_GC.LookupWarehouseEmpoyee(WarehouseEmployee_GT, '') then
                 TempMDEProcess_GTT."Location Code" := WarehouseEmployee_GT."Location Code";
-            end;
         end else begin
             Clear(WarehouseReceiptHeader_GT);
             TempMDEProcess_GTT."Whse. Receipt No." := '';
@@ -286,7 +283,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                     HasError_L := true;
                 end;
 
-                if not HasError_L then begin
+                if not HasError_L then
                     case BETFNMDEScannedValue of
                         BETFNMDEScannedValue::Location:
                             ScanLocation(TempMDEProcess_GTT, WarehouseEmployee_GT, HasError_L, Value);
@@ -296,23 +293,20 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                             ScanQuantity(TempMDEProcess_GTT, Value);
                         BETFNMDEScannedValue::EAN:
                             ScanEAN(TempMDEProcess_GTT, WarehouseReceiptHeader_GT, HasError_L, ErrorOption_G, Value);
-                        else begin
+                        else
                             if Value <> '' then begin
                                 ClearPutBox();
                                 PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ScanValueNotImplementedErr, Value));
                             end;
-                        end;
                     end;
-                end;
                 if HasError_L then begin
                     ClearPutBox();
                     PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, Value, MDEWhseReceiptProcessMgt_GC.GetWhseReceiptCaption()));
                 end else
                     PlaySound(Enum::"BET ADD AudioType"::Success, '');
             end;
-        end else begin
+        end else
             PlaySound(Enum::"BET ADD AudioType"::Error, StrSubstNo(ValueIsNotValidErr, Value, MDEWhseReceiptProcessMgt_GC.GetWhseReceiptCaption()));
-        end;
 
         UpdateStatistic();
 

@@ -294,7 +294,6 @@ page 5407683 "BET FN Scan Check Sub"
 
     procedure UpdateSubFilter(SourceType_P: Integer)
     var
-        ScanCheckHeader_LT: Record "BET FN Scan Check Header";
         ScanCheckSourceTable_LT: Record "BET FN Scan Check Source Table";
     begin
         if ScanCheckSourceTable_LT.Get(SourceType_P) then
@@ -326,7 +325,7 @@ page 5407683 "BET FN Scan Check Sub"
         //Restliche Felder
         if LineView_G <> LineView_G::Tree then
             StyleNormalField_G := 'Standard'
-        else begin
+        else
             case Rec."Line Type" of
                 Rec."Line Type"::Item:
                     StyleNormalField_G := 'StrongAccent';
@@ -337,7 +336,6 @@ page 5407683 "BET FN Scan Check Sub"
                 Rec."Line Type"::SKU:
                     StyleNormalField_G := 'Standard';
             end;
-        end;
     end;
 }
 

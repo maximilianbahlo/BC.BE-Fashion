@@ -561,7 +561,6 @@ report 5407609 "BET FN Brief Info By Mth"
         Apostrophe: Char;
         EndDate: Date;
         StartDate: Date;
-        ListID: Integer;
         RequestID: Integer;
         BrandFilterText: Text[250];
         DivisionFilterText: Text[250];

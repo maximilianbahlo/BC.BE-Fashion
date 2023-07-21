@@ -57,7 +57,6 @@ codeunit 5079295 "BET FN Item Request Mgt"
     /// <param name="BETFNItemRequestHeader">The selected Item Request Header</param>
     procedure OpenMatrixFromItemRequestHeader(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
     var
-        BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
         BETFNGenericMatrixPage: Page "BET FN Generic Matrix";
     begin
@@ -68,9 +67,8 @@ codeunit 5079295 "BET FN Item Request Mgt"
         BETFNGenericMatrixPage.InsertSelectionInMatrix(BETFNItemRequestHeader."No.");
 
         BETFNGenericMatrixPage.LookupMode(true);
-        if BETFNGenericMatrixPage.RunModal() = Action::LookupOK then begin
+        if BETFNGenericMatrixPage.RunModal() = Action::LookupOK then
             BETFNGenericMatrixPage.InsertSelectionInItemRequest(BETFNItemRequestHeader."No.");
-        end;
     end;
 
     procedure SearchContact(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
@@ -184,12 +182,11 @@ codeunit 5079295 "BET FN Item Request Mgt"
                 OpenMatrixFromItemRequestLine(BETFNItemRequestLine, ItemNo);
             end;
         end;
-        if not OpenMatrix and (SourceTable = Database::"BET FN Identification Card") then begin
+        if not OpenMatrix and (SourceTable = Database::"BET FN Identification Card") then
             if (BETFNItemRequestLine.Quantity <> 0) and not IsCancel then begin
                 BETFNIdentCard.Get(Barcode);
                 BETFNIdentNoMgt.InsertReservationEntry(BETFNItemRequestLine, BETFNIdentCard, 1);
             end;
-        end;
         Barcode := '';
     end;
 
@@ -293,9 +290,8 @@ codeunit 5079295 "BET FN Item Request Mgt"
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
     begin
         BETFNItemRequestSetup.Get();
-        if BETFNItemRequestSetup."Archive Document" = true then begin
+        if BETFNItemRequestSetup."Archive Document" = true then
             ArchiveItemRequestDocument(BETFNItemRequestHeader);
-        end
     end;
 
     /// <summary>
@@ -323,7 +319,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
         // Archive Lines
         BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
-        if BETFNItemRequestLine.FindSet() then begin
+        if BETFNItemRequestLine.FindSet() then
             repeat
                 BETFNItemRequestLineArchive.Init();
                 BETFNItemRequestLineArchive.TransferFields(BETFNItemRequestLine);
@@ -332,7 +328,6 @@ codeunit 5079295 "BET FN Item Request Mgt"
                 RecordLinkManagement.CopyLinks(BETFNItemRequestLine, BETFNItemRequestLineArchive);
                 BETFNItemRequestLineArchive.Insert();
             until BETFNItemRequestLine.Next() = 0;
-        end;
     end;
 
     /// <summary>
@@ -341,7 +336,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
     /// <param name="DocNo">The number of the document.</param>
     /// <param name="DocNoOccurrence">The number of the document occurence.</param>
     /// <returns>The version number</returns>
-    local procedure GetNextVersionNo(DocNo: Code[20]; DocNoOccurrence: Integer) VersionNo: Integer
+    local procedure GetNextVersionNo(DocNo: Code[20]; DocNoOccurrence: Integer): Integer
     var
         BETFNItemRequestHeadArch: Record "BET FN Item Request Head Arch";
     begin
@@ -383,7 +378,6 @@ codeunit 5079295 "BET FN Item Request Mgt"
     var
         ItemRequestHeader: Record "BET FN Item Request Header";
         ItemRequestLine: Record "BET FN Item Request Line";
-        FindItemsFirstErr: Label 'Please search and find items you want to include in the Item Request first';
         NextLineNo: Integer;
     begin
         if (BETFNItemSearch."Item No." = '') then
@@ -413,7 +407,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
         CreateItemRequestHeader(ItemRequestHeader, DocumentNo);
         NextLineNo := GetNextItemRequestLineNo(ItemRequestHeader."No.");
 
-        if BETFNItemSearch.FindSet() then begin
+        if BETFNItemSearch.FindSet() then
             repeat
                 Clear(ItemRequestLine);
                 ItemRequestLine.Init();
@@ -423,7 +417,6 @@ codeunit 5079295 "BET FN Item Request Mgt"
                 ItemRequestLine.Validate("Item No.", BETFNItemSearch."Item No.");
                 ItemRequestLine.Insert();
             until BETFNItemSearch.Next() = 0;
-        end;
 
         ItemRequestPage.SetRecord(ItemRequestHeader);
         ItemRequestPage.Run();

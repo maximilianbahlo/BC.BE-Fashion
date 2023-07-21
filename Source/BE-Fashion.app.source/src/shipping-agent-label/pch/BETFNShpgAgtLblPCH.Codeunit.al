@@ -449,7 +449,6 @@ codeunit 5232723 "BET FN Shpg Agt Lbl PCH"
         OutStream_L: OutStream;
         LabelFileName_L: Text;
         ErrorMsg_L: Text;
-        PrintLabelLbl: Label 'Print label %1\', Comment = '%1';
     begin
         FileName_R := '';
         SalSetup_PT.TestField("PCH Archive Response");

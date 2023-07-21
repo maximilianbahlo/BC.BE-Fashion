@@ -115,10 +115,10 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         Item.Get(ItemNo);
         SalesLine."VAT Prod. Posting Group" := Item."VAT Prod. Posting Group";
 
-        if (SalesLine."Sell-to Customer No." <> '') and (Customer.Get(SalesLine."Sell-to Customer No.")) then begin
+        if (SalesLine."Sell-to Customer No." <> '') and (Customer.Get(SalesLine."Sell-to Customer No.")) then
             // SalesHeader."Prices Including Tax" := Customer."Prices Including VAT";
-            SalesLine."VAT Bus. Posting Group" := Customer."VAT Bus. Posting Group";
-        end else
+            SalesLine."VAT Bus. Posting Group" := Customer."VAT Bus. Posting Group"
+        else
             if SalesLine."Customer Price Group" <> '' then begin
                 CustomerPriceGroup.Get(SalesLine."Customer Price Group");
                 SalesLine."VAT Bus. Posting Group" := CustomerPriceGroup."VAT Bus. Posting Gr. (Price)";
@@ -140,12 +140,11 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         Customer: Record Customer;
         CustomerPriceGroup: Record "Customer Price Group";
     begin
-        if (SalesLine."Sell-to Customer No." <> '') and Customer.Get(SalesLine."Sell-to Customer No.") then begin
-            SalesHeader."Prices Including VAT" := Customer."Prices Including VAT";
-        end else
-            if (SalesLine."Customer Price Group" <> '') and CustomerPriceGroup.Get(SalesLine."Customer Price Group") then begin
+        if (SalesLine."Sell-to Customer No." <> '') and Customer.Get(SalesLine."Sell-to Customer No.") then
+            SalesHeader."Prices Including VAT" := Customer."Prices Including VAT"
+        else
+            if (SalesLine."Customer Price Group" <> '') and CustomerPriceGroup.Get(SalesLine."Customer Price Group") then
                 SalesHeader."Prices Including VAT" := CustomerPriceGroup."Price Includes VAT";
-            end;
 
         SalesHeader.Validate("Currency Code", SalesLine."Currency Code");
         SalesHeader."Order Date" := SalesLine."Shipment Date";

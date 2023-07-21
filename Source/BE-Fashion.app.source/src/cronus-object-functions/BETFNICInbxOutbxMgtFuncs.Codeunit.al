@@ -17,11 +17,10 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
     begin
         // beterna SKe 27.06.2019
         // CreateOutboxSalesInvTrans() deaktivieren
-        if ICSetup_LT.Get() then begin
-            IsHandled := ICSetup_LT."Use Fashion IC";
-        end else begin
+        if ICSetup_LT.Get() then
+            IsHandled := ICSetup_LT."Use Fashion IC"
+        else
             IsHandled := false;
-        end;
     end;
 
     procedure DisableCreateOutboxSalesCrMemoTrans(var SalesCrMemoHdr: Record "Sales Cr.Memo Header"; var IsHandled: Boolean)
@@ -30,11 +29,10 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
     begin
         // beterna SKe 27.06.2019
         // CreateOutboxSalesCrMemoTrans() deaktivieren
-        if ICSetup_LT.Get() then begin
-            IsHandled := ICSetup_LT."Use Fashion IC";
-        end else begin
+        if ICSetup_LT.Get() then
+            IsHandled := ICSetup_LT."Use Fashion IC"
+        else
             IsHandled := false;
-        end;
     end;
 
     procedure FillFNFieldsInOutboxTransToInbox(ICOutboxTrans_PT: Record "IC Outbox Transaction"; var ICInboxTrans_PT: Record "IC Inbox Transaction")
@@ -67,7 +65,7 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
         ICInboxItemChargeAs_LT.ChangeCompany(ICPartner_LT."Inbox Details");
         ICOutboxItemChargeAs_LT.Reset();
         ICOutboxItemChargeAs_LT.SetRange("IC Transaction No.", ICOutboxTransaction_PT."Transaction No.");
-        if ICOutboxItemChargeAs_LT.FindSet(true) then begin
+        if ICOutboxItemChargeAs_LT.FindSet(true) then
             repeat
                 ICInboxItemChargeAs_LT.Init();
                 ICInboxItemChargeAs_LT.TransferFields(ICOutboxItemChargeAs_LT);
@@ -82,7 +80,6 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
                 ICOutboxItemChargeAs_LT.Handled := true;
                 ICOutboxItemChargeAs_LT.Modify();
             until ICOutboxItemChargeAs_LT.Next() = 0;
-        end;
     end;
 }
 

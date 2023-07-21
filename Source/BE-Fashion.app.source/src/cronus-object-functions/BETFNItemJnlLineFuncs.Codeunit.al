@@ -556,10 +556,8 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     procedure CalcUnitCostConsignment(var ItemJnlLine: Record "Item Journal Line"): Boolean
     var
         Item: Record Item;
-        VATPostingSetup: Record "VAT Posting Setup";
-        GeneralLedgerSetup: Record "General Ledger Setup";
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
-        UnitCost, UnitPrice, RealizedItemJnlLineAmount : Decimal;
+        UnitCost: Decimal;
     begin
         // [consignment]
         if (ItemJnlLine."Entry Type" <> ItemJnlLine."Entry Type"::Sale) then
@@ -708,9 +706,8 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     procedure SkipGetUnitAmountForSerialNoAndLotNo(var ItemJournalLine: Record "Item Journal Line"; var IsHandled: Boolean)
     begin
-        if (ItemJournalLine."Serial No." <> '') or (ItemJournalLine."Lot No." <> '') then begin
+        if (ItemJournalLine."Serial No." <> '') or (ItemJournalLine."Lot No." <> '') then
             IsHandled := true;
-        end;
     end;
 
     /// <summary>
@@ -724,10 +721,8 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         GLSetup: Record "General Ledger Setup";
         Item: Record Item;
         BETFNKeyDataCalculateMgt: Codeunit "BET FN Key Data Calculate Mgt";
-        UOMMgt: Codeunit "Unit of Measure Management";
         UnitCost: Decimal;
         UnitCostValue: Decimal;
-        PriceType: Enum "Price Type";
     begin
         // exit if unit amount calculation already handled by SkipGetUnitAmountForSerialNoAndLotNo();
         // #todo event erweiterung beantragen für Item, GLSetup

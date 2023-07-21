@@ -296,7 +296,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
 
     var
         BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup";
-        User_GT: Record "User Setup";
         PackageHeader_GT: Record "BET FN Package Header";
         WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
         ShippingUnit_GT: Record "BET FN Shipping Unit";
@@ -369,16 +368,12 @@ page 5407704 "BET FN Scnp Repack Multi Order"
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         ShippingUnit_LT: Record "BET FN Shipping Unit";
-        EAN_LT: Record "BET FN EAN";
-        PackageHeader_LT: Record "BET FN Package Header";
         PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
         PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
-        ScanMgt_LC: Codeunit "BET FN General Scan Mgt";
         MDEMultiPickWhseMgt_LC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         PickingCarriageFunctions_LC: Codeunit "BET FN Picking Carriage Funcs";
         ScanpageControlScanning_LP: Page "BET FN Scanpage Control Scng";
         NewPackageNo_L: Code[20];
-        Weight_L: Decimal;
     begin
         MultiplierEditable_G := false;
         ErrorMsg_G := '';
@@ -387,7 +382,7 @@ page 5407704 "BET FN Scnp Repack Multi Order"
             exit;
 
         //1. Behälter
-        if StrLen(Input_G) <= MaxStrLen(PickingCarriageLine_LT.Barcode) then begin
+        if StrLen(Input_G) <= MaxStrLen(PickingCarriageLine_LT.Barcode) then
             if MDEMultiPickWhseMgt_LC.FindContainerNoFromBarCode(PickingCarriageLine_LT, Input_G) then begin
 
                 PickingCarriageHeader_LT.Get(PickingCarriageLine_LT."Document No.");
@@ -414,12 +409,11 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                 Hint_G := StrSubstNo(ContainerNoLbl, PickingCarriageLine_GT.Barcode);
                 exit;
             end;
-        end;
 
         //2. Pakettyp
-        if StrLen(Input_G) <= MaxStrLen(ShippingUnit_LT.Code) then begin
-            if ShippingUnit_LT.Get(Input_G) then begin    // Pakettyp
-                                                          //Behälter muss als 1. gescannt werden
+        if StrLen(Input_G) <= MaxStrLen(ShippingUnit_LT.Code) then
+            if ShippingUnit_LT.Get(Input_G) then     // Pakettyp
+                                                     //Behälter muss als 1. gescannt werden
                 if CheckStep(2, Input_G) then begin
 
                     ShippingUnit_GT := ShippingUnit_LT;
@@ -431,11 +425,8 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                     ClearValues(0); // alles
                     Hint_G := StrSubstNo(PackageTypeLbl, ShippingUnit_GT.Code);
                     exit;
-                end else begin
+                end else
                     ClearValues(0);//alles;
-                end;
-            end;
-        end;
 
         ClearValues(5);                                                          // ungültiger Wert
     end;
@@ -546,21 +537,17 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                     Clear(PackageHeader_GT);
                 end;
             2: // Pakettyp
-                begin
-                end;
+                ;
             3: // EAN oder Gewicht-Barcode
-                begin
-                    //Multiplier_G := 1;
-                end;
+                ;
+            //Multiplier_G := 1;
             4: // Gewichtseingabe
                 begin
                     Clear(ShippingUnit_GT);
                     Clear(PackageHeader_GT);
                 end;
             5: // ungültiger Wert
-                begin
-                    SetError(StrSubstNo(InvalidValueErr, Input_G));
-                end;
+                SetError(StrSubstNo(InvalidValueErr, Input_G));
         end;
         Input_G := '';
         // if OpenShipment_G = '' then

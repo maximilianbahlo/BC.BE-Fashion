@@ -47,11 +47,9 @@ codeunit 5079244 "BET FN Price Calculation Mgt"
             (PriceListHeader."Source Type" <> PriceListHeader."Source Type"::"Customer Price Group") then
             exit;
 
-        if (PriceListHeader."Currency Code" <> xPriceListHeader."Currency Code") and (PriceListHeader."Currency Code" <> '') then begin
-            if CustomerPriceGroup.GetBySystemId(PriceListHeader."Source ID") then begin
-                Error(CurrencyNotCorrErr, PriceListHeader."Currency Code", CustomerPriceGroup.Code, CustomerPriceGroup."BET FN Currency Code")
-            end;
-        end;
+        if (PriceListHeader."Currency Code" <> xPriceListHeader."Currency Code") and (PriceListHeader."Currency Code" <> '') then
+            if CustomerPriceGroup.GetBySystemId(PriceListHeader."Source ID") then
+                Error(CurrencyNotCorrErr, PriceListHeader."Currency Code", CustomerPriceGroup.Code, CustomerPriceGroup."BET FN Currency Code");
     end;
 
     #endregion called from eh
@@ -99,9 +97,8 @@ codeunit 5079244 "BET FN Price Calculation Mgt"
                 end;
             // [retail-action]
             SourceType::"Retail Action":
-                if BETFNRetailActionAssigned.GetBySystemId(SourceID) then begin
+                if BETFNRetailActionAssigned.GetBySystemId(SourceID) then
                     exit;
-                end;
             // [calculation]
             SourceType::Calculation:
                 if BETFNCalculationLine.GetBySystemId(SourceID) then begin

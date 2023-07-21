@@ -239,7 +239,6 @@ report 5079399 "BET FN Transfer Receipt FN"
                     var
                         BETFNFashionSetup: Record "BET FN Fashion Setup";
                         SizesAssigned_LT: Record "BET FN Sizes Assigned";
-                        CreateVariantsandmore_LC: Codeunit "BET FN Create Vrnts And More";
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         BETCODFunctions: Codeunit "BET COD Functions";
                         BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
@@ -712,10 +711,6 @@ report 5079399 "BET FN Transfer Receipt FN"
             }
 
             trigger OnAfterGetRecord()
-            var
-                BETFNFashionSetup: Record "BET FN Fashion Setup";
-                BETCODFunctions: Codeunit "BET COD Functions";
-                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
 
@@ -862,7 +857,6 @@ report 5079399 "BET FN Transfer Receipt FN"
         OldDimText: Text[75];
         ShowInternalInfo: Boolean;
         Continue: Boolean;
-        DocNoBarcodeBase64: Text;
         EANBarcodeBase64: Text;
         [InDataSet]
         PrintMatrix_G: Boolean;

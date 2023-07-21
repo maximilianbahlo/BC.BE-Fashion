@@ -62,8 +62,8 @@ codeunit 5079418 "BET FN Assembly Line Functions"
     begin
         // beterna CLI 09.05.19
         FashionSetup_LT.Get();
-        if FashionSetup_LT."Assembly Order with Produc.Bom" then begin
-            if SetLinkToProductionBOM(AsmHeader_PT, ProductionBOMLine_LT) then begin
+        if FashionSetup_LT."Assembly Order with Produc.Bom" then
+            if SetLinkToProductionBOM(AsmHeader_PT, ProductionBOMLine_LT) then
                 if ProductionBOMLine_LT.FindSet() then begin
                     repeat
                         InsertAsmLine(AsmHeader_PT, TempAssemblyLine_PTT, true);
@@ -71,8 +71,6 @@ codeunit 5079418 "BET FN Assembly Line Functions"
                     until ProductionBOMLine_LT.Next() <= 0;
                     IsHandled_P := true
                 end;
-            end;
-        end;
     end;
 
     local procedure SetLinkToProductionBOM(AssemblyHeader_PT: Record "Assembly Header"; var ProductionBOMLine_PT: Record "Production BOM Line"): Boolean
@@ -91,9 +89,8 @@ codeunit 5079418 "BET FN Assembly Line Functions"
             ProductionBOMLine_PT.SetRange("BET FN Base BOM", false);
             ProductionBOMLine_PT.SetFilter("BET FN Model Variant", AssemblyHeader_PT."Variant Code");
             exit(true);
-        end else begin
+        end else
             exit(false);
-        end;
     end;
 
     local procedure AddProductionBOMLine2(AsmHeader: Record "Assembly Header"; var AssemblyLine: Record "Assembly Line"; AsmLineRecordIsTemporary: Boolean; ProductionBOMLine_PT: Record "Production BOM Line"; ShowDueDateBeforeWorkDateMessage: Boolean)
@@ -229,39 +226,35 @@ codeunit 5079418 "BET FN Assembly Line Functions"
     begin
         case true of
             CalledByFieldNo_P in [AssemblyLine_PT.FieldNo("Variant Code")]:
-                begin
-                    if AssemblyLine_PT."Variant Code" <> '' then begin
-                        ItemVariant_LT.Get(AssemblyLine_PT."No.", AssemblyLine_PT."Variant Code");
-                        AssemblyLine_PT."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
-                        AssemblyLine_PT."BET FN Size" := ItemVariant_LT."BET FN Size";
-                        AssemblyLine_PT."BET FN Colour" := ItemVariant_LT."BET FN Colour";
-                        AssemblyLine_PT.Validate("BET FN Size Run");
-                        AssemblyLine_PT.Validate("BET FN Size");
-                        AssemblyLine_PT.Validate("BET FN Colour");
-                    end else begin
-                        AssemblyLine_PT.Validate("BET FN Size Run", '');
-                        AssemblyLine_PT.Validate("BET FN Size", '');
-                        AssemblyLine_PT.Validate("BET FN Colour", '');
-                    end;
+                if AssemblyLine_PT."Variant Code" <> '' then begin
+                    ItemVariant_LT.Get(AssemblyLine_PT."No.", AssemblyLine_PT."Variant Code");
+                    AssemblyLine_PT."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
+                    AssemblyLine_PT."BET FN Size" := ItemVariant_LT."BET FN Size";
+                    AssemblyLine_PT."BET FN Colour" := ItemVariant_LT."BET FN Colour";
+                    AssemblyLine_PT.Validate("BET FN Size Run");
+                    AssemblyLine_PT.Validate("BET FN Size");
+                    AssemblyLine_PT.Validate("BET FN Colour");
+                end else begin
+                    AssemblyLine_PT.Validate("BET FN Size Run", '');
+                    AssemblyLine_PT.Validate("BET FN Size", '');
+                    AssemblyLine_PT.Validate("BET FN Colour", '');
                 end;
             (CalledByFieldNo_P = AssemblyLine_PT.FieldNo("BET FN Size Run")) or
             (CalledByFieldNo_P = AssemblyLine_PT.FieldNo("BET FN Size")) or
             (CalledByFieldNo_P = AssemblyLine_PT.FieldNo("BET FN Colour")):
-                begin
-                    if (AssemblyLine_PT."BET FN Size Run" <> '') and (AssemblyLine_PT."BET FN Size" <> '') and (AssemblyLine_PT."BET FN Colour" <> '') then begin
-                        GetItemVariant_FN(ItemVariant_LT,
-                                            AssemblyLine_PT."No.",
-                                            AssemblyLine_PT."BET FN Size Run",
-                                            AssemblyLine_PT."BET FN Size",
-                                            AssemblyLine_PT."BET FN Colour",
-                                            true);
+                if (AssemblyLine_PT."BET FN Size Run" <> '') and (AssemblyLine_PT."BET FN Size" <> '') and (AssemblyLine_PT."BET FN Colour" <> '') then begin
+                    GetItemVariant_FN(ItemVariant_LT,
+                                        AssemblyLine_PT."No.",
+                                        AssemblyLine_PT."BET FN Size Run",
+                                        AssemblyLine_PT."BET FN Size",
+                                        AssemblyLine_PT."BET FN Colour",
+                                        true);
 
-                        if ItemVariant_LT.Code <> AssemblyLine_PT."Variant Code" then
-                            AssemblyLine_PT.Validate("Variant Code", ItemVariant_LT.Code);
-                    end else
-                        if AssemblyLine_PT."Variant Code" <> '' then
-                            AssemblyLine_PT.Validate("Variant Code", '');
-                end;
+                    if ItemVariant_LT.Code <> AssemblyLine_PT."Variant Code" then
+                        AssemblyLine_PT.Validate("Variant Code", ItemVariant_LT.Code);
+                end else
+                    if AssemblyLine_PT."Variant Code" <> '' then
+                        AssemblyLine_PT.Validate("Variant Code", '');
         end;
     end;
 
@@ -292,12 +285,11 @@ codeunit 5079418 "BET FN Assembly Line Functions"
                   ItemVariant_PT.FieldCaption("BET FN Size Run"), ItemVariant_PT."BET FN Size Run",
                   ItemVariant_PT.FieldCaption("BET FN Size"), ItemVariant_PT."BET FN Size",
                   ItemVariant_PT.FieldCaption("BET FN Colour"), ItemVariant_PT."BET FN Colour");
-        end else begin
+        end else
             if ItemVariant_PT.FindFirst() and (ItemVariant_PT.Next() = 0) then
                 exit(true)
             else
                 exit(false);
-        end;
     end;
 
     /// <summary>

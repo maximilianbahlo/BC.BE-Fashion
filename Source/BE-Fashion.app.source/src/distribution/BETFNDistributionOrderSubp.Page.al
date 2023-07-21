@@ -683,12 +683,11 @@ page 5079294 "BET FN Distribution Order Subp"
         // beterna DAN 09.05.17..
         // if Value_L = '' then begin
         //  exit(false);
-        if Value_L = '' then begin
+        if Value_L = '' then
             if Rec."Line Type" = Rec."Line Type"::Distribute then
                 exit(CheckInventoryRecRef(FieldNo_P))
             else
                 exit(false);
-        end;
         // ..beterna DAN 09.05.17
 
         if Evaluate(Qty_L, Value_L) and (Qty_L > 0) then
@@ -760,7 +759,7 @@ page 5079294 "BET FN Distribution Order Subp"
     begin
         SizeRunsAssigned_LT.Reset();
         SizeRunsAssigned_LT.SetRange("Item No.", Rec."Item No.");
-        if SizeRunsAssigned_LT.FindSet(false) then begin
+        if SizeRunsAssigned_LT.FindSet(false) then
             repeat
                 SizesAssigned_LT.Reset();
                 SizesAssigned_LT.SetRange("Size Run", SizeRunsAssigned_LT."Size Run");
@@ -768,7 +767,6 @@ page 5079294 "BET FN Distribution Order Subp"
                 if IntegerBuffer_L > Max_R then
                     Max_R := IntegerBuffer_L;
             until SizeRunsAssigned_LT.Next() = 0;
-        end;
     end;
 
     local procedure UpdateSizeCaption()

@@ -17,16 +17,15 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         BETFNOnBeforeRun(Rec);
         // ... BE-Fashion 
 
-        WhseShptLine.Copy(Rec);
+        WarehouseShipmentLineGlobal.Copy(Rec);
 
         Code();
-        Rec := WhseShptLine;
+        Rec := WarehouseShipmentLineGlobal;
 
         OnAfterRun(Rec);
     end;
 
     var
-        ItemUnitOfMeasure: Record "Item Unit of Measure";
         Location: Record Location;
         TempPostWhsShipHeader_GTT: Record "Posted Whse. Shipment Header" temporary;
         PurchCrMemHeader: Record "Purch. Cr. Memo Hdr.";
@@ -43,7 +42,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         TransShptHeader: Record "Transfer Shipment Header";
         WhseRqst: Record "Warehouse Request";
         WhseShptHeader: Record "Warehouse Shipment Header";
-        WhseShptLine: Record "Warehouse Shipment Line";
+        WarehouseShipmentLineGlobal: Record "Warehouse Shipment Line";
         ItemTrackingMgt: Codeunit "Item Tracking Management";
         NoSeriesMgt: Codeunit NoSeriesManagement;
         WhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line";
@@ -53,8 +52,6 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         InvoiceService: Boolean;
         Print: Boolean;
         SuppressCommit: Boolean;
-        LastShptNo: Code[20];
-        PostingDate: Date;
         CounterSourceDocOK: Integer;
         CounterSourceDocTotal: Integer;
         FullATONotPostedErr: Label 'Warehouse shipment %1, Line No. %2 cannot be posted, because the full assemble-to-order quantity on the source document line must be shipped first.', Comment = '%1 %2';
@@ -73,38 +70,38 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         BETFNClearWhseJnlBuffer();
         // ... BE-Fashion
 
-        WhseShptLine.SetCurrentKey(WhseShptLine."No.");
-        WhseShptLine.SetRange(WhseShptLine."No.", WhseShptLine."No.");
-        OnBeforeCheckWhseShptLines(WhseShptLine, WhseShptHeader, Invoice, SuppressCommit);
-        WhseShptLine.SetFilter(WhseShptLine."Qty. to Ship", '>0');
-        if WhseShptLine.Find('-') then
+        WarehouseShipmentLineGlobal.SetCurrentKey(WarehouseShipmentLineGlobal."No.");
+        WarehouseShipmentLineGlobal.SetRange(WarehouseShipmentLineGlobal."No.", WarehouseShipmentLineGlobal."No.");
+        OnBeforeCheckWhseShptLines(WarehouseShipmentLineGlobal, WhseShptHeader, Invoice, SuppressCommit);
+        WarehouseShipmentLineGlobal.SetFilter(WarehouseShipmentLineGlobal."Qty. to Ship", '>0');
+        if WarehouseShipmentLineGlobal.Find('-') then
             repeat
-                WhseShptLine.TestField(WhseShptLine."Unit of Measure Code");
+                WarehouseShipmentLineGlobal.TestField(WarehouseShipmentLineGlobal."Unit of Measure Code");
                 CheckShippingAdviceComplete();
                 WhseRqst.Get(
-                  WhseRqst.Type::Outbound, WhseShptLine."Location Code", WhseShptLine."Source Type", WhseShptLine."Source Subtype", WhseShptLine."Source No.");
+                  WhseRqst.Type::Outbound, WarehouseShipmentLineGlobal."Location Code", WarehouseShipmentLineGlobal."Source Type", WarehouseShipmentLineGlobal."Source Subtype", WarehouseShipmentLineGlobal."Source No.");
                 CheckDocumentStatus();
-                GetLocation(WhseShptLine."Location Code");
-                if Location."Require Pick" and (WhseShptLine."Shipping Advice" = WhseShptLine."Shipping Advice"::Complete) then
-                    CheckItemTrkgPicked(WhseShptLine);
+                GetLocation(WarehouseShipmentLineGlobal."Location Code");
+                if Location."Require Pick" and (WarehouseShipmentLineGlobal."Shipping Advice" = WarehouseShipmentLineGlobal."Shipping Advice"::Complete) then
+                    CheckItemTrkgPicked(WarehouseShipmentLineGlobal);
                 if Location."Bin Mandatory" then
-                    WhseShptLine.TestField(WhseShptLine."Bin Code");
-                if not WhseShptLine."Assemble to Order" then
-                    if not WhseShptLine.FullATOPosted() then
-                        Error(FullATONotPostedErr, WhseShptLine."No.", WhseShptLine."Line No.");
+                    WarehouseShipmentLineGlobal.TestField(WarehouseShipmentLineGlobal."Bin Code");
+                if not WarehouseShipmentLineGlobal."Assemble to Order" then
+                    if not WarehouseShipmentLineGlobal.FullATOPosted() then
+                        Error(FullATONotPostedErr, WarehouseShipmentLineGlobal."No.", WarehouseShipmentLineGlobal."Line No.");
 
-                OnAfterCheckWhseShptLine(WhseShptLine);
-            until WhseShptLine.Next() = 0
+                OnAfterCheckWhseShptLine(WarehouseShipmentLineGlobal);
+            until WarehouseShipmentLineGlobal.Next() = 0
         else
             Error(NothingToPostErr);
 
         CounterSourceDocOK := 0;
         CounterSourceDocTotal := 0;
 
-        GetLocation(WhseShptLine."Location Code");
-        WhseShptHeader.Get(WhseShptLine."No.");
+        GetLocation(WarehouseShipmentLineGlobal."Location Code");
+        WhseShptHeader.Get(WarehouseShipmentLineGlobal."No.");
         WhseShptHeader.TestField("Posting Date");
-        OnAfterCheckWhseShptLines(WhseShptHeader, WhseShptLine, Invoice, SuppressCommit);
+        OnAfterCheckWhseShptLines(WhseShptHeader, WarehouseShipmentLineGlobal, Invoice, SuppressCommit);
         if WhseShptHeader."Shipping No." = '' then begin
             WhseShptHeader.TestField("Shipping No. Series");
             WhseShptHeader."Shipping No." :=
@@ -127,9 +124,9 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         // ClearRecordsToPrint();
         // ... BE-Fashion
 
-        WhseShptLine.SetCurrentKey(WhseShptLine."No.", WhseShptLine."Source Type", WhseShptLine."Source Subtype", WhseShptLine."Source No.", WhseShptLine."Source Line No.");
-        OnAfterSetCurrentKeyForWhseShptLine(WhseShptLine);
-        WhseShptLine.FindSet(true);
+        WarehouseShipmentLineGlobal.SetCurrentKey(WarehouseShipmentLineGlobal."No.", WarehouseShipmentLineGlobal."Source Type", WarehouseShipmentLineGlobal."Source Subtype", WarehouseShipmentLineGlobal."Source No.", WarehouseShipmentLineGlobal."Source Line No.");
+        OnAfterSetCurrentKeyForWhseShptLine(WarehouseShipmentLineGlobal);
+        WarehouseShipmentLineGlobal.FindSet(true);
 
         // BE-Fashion ... 
         // Nachgelagerte Lagerplatzpostenbuchung
@@ -137,8 +134,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         // ... BE-Fashion
 
         repeat
-            WhseShptLine.SetSourceFilter(WhseShptLine."Source Type", WhseShptLine."Source Subtype", WhseShptLine."Source No.", -1, false);
-            OnAfterSetSourceFilterForWhseShptLine(WhseShptLine);
+            WarehouseShipmentLineGlobal.SetSourceFilter(WarehouseShipmentLineGlobal."Source Type", WarehouseShipmentLineGlobal."Source Subtype", WarehouseShipmentLineGlobal."Source No.", -1, false);
+            OnAfterSetSourceFilterForWhseShptLine(WarehouseShipmentLineGlobal);
             GetSourceDocument();
             MakePreliminaryChecks();
             // BE-Fashion ...
@@ -148,21 +145,21 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
             // if not SuppressCommit then
             //     Commit();
             InitSourceDocumentHeader();
-            InitSourceDocumentLines(WhseShptLine);
+            InitSourceDocumentLines(WarehouseShipmentLineGlobal);
             // ... BE-Fashion
 
             CounterSourceDocTotal := CounterSourceDocTotal + 1;
 
-            OnBeforePostSourceDocument(WhseShptLine, PurchHeader, SalesHeader, TransHeader, ServiceHeader);
-            PostSourceDocument(WhseShptLine);
+            OnBeforePostSourceDocument(WarehouseShipmentLineGlobal, PurchHeader, SalesHeader, TransHeader, ServiceHeader);
+            PostSourceDocument(WarehouseShipmentLineGlobal);
             WhseJnlRegisterLine.LockTables();
 
-            if WhseShptLine.FindLast() then;
-            WhseShptLine.SetRange("Source Type");
-            WhseShptLine.SetRange("Source Subtype");
-            WhseShptLine.SetRange("Source No.");
-            OnAfterReleaseSourceForFilterWhseShptLine(WhseShptLine);
-        until WhseShptLine.Next() = 0;
+            if WarehouseShipmentLineGlobal.FindLast() then;
+            WarehouseShipmentLineGlobal.SetRange("Source Type");
+            WarehouseShipmentLineGlobal.SetRange("Source Subtype");
+            WarehouseShipmentLineGlobal.SetRange("Source No.");
+            OnAfterReleaseSourceForFilterWhseShptLine(WarehouseShipmentLineGlobal);
+        until WarehouseShipmentLineGlobal.Next() = 0;
 
         // BE-Fashion ...
         BETFNCreatePostedWhseAdditionalCosts(WhseShptHeader);
@@ -190,7 +187,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         Clear(WMSMgt);
         Clear(WhseJnlRegisterLine);
 
-        WhseShptLine.Reset();
+        WarehouseShipmentLineGlobal.Reset();
     end;
 
     local procedure CheckDocumentStatus()
@@ -198,25 +195,25 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeCheckDocumentStatus(WhseShptLine, IsHandled);
+        OnBeforeCheckDocumentStatus(WarehouseShipmentLineGlobal, IsHandled);
         if IsHandled then
             exit;
 
         if WhseRqst."Document Status" <> WhseRqst."Document Status"::Released then
-            Error(SourceDocNotReleasedErr, WhseShptLine."Source Document", WhseShptLine."Source No.");
+            Error(SourceDocNotReleasedErr, WarehouseShipmentLineGlobal."Source Document", WarehouseShipmentLineGlobal."Source No.");
     end;
 
     local procedure GetSourceDocument()
     var
         SourceHeader: Variant;
     begin
-        case WhseShptLine."Source Type" of
+        case WarehouseShipmentLineGlobal."Source Type" of
             Database::"Sales Line":
                 begin
                     // BE-Fashion ...
                     SalesHeader.LockTable();
                     // ... BE-Fashion
-                    SalesHeader.Get(WhseShptLine."Source Subtype", WhseShptLine."Source No.");
+                    SalesHeader.Get(WarehouseShipmentLineGlobal."Source Subtype", WarehouseShipmentLineGlobal."Source No.");
                     SourceHeader := SalesHeader;
                 end;
             Database::"Purchase Line":
@@ -225,7 +222,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     // BE-Fashion ...
                     PurchHeader.LockTable();
                     // ... BE-Fashion
-                    PurchHeader.Get(WhseShptLine."Source Subtype", WhseShptLine."Source No.");
+                    PurchHeader.Get(WarehouseShipmentLineGlobal."Source Subtype", WarehouseShipmentLineGlobal."Source No.");
                     SourceHeader := PurchHeader;
                 end;
             Database::"Transfer Line":
@@ -233,7 +230,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     // BE-Fashion ...
                     TransHeader.LockTable();
                     // ... BE-Fashion
-                    TransHeader.Get(WhseShptLine."Source No.");
+                    TransHeader.Get(WarehouseShipmentLineGlobal."Source No.");
                     SourceHeader := TransHeader;
                 end;
             Database::"Service Line":
@@ -241,7 +238,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     // BE-Fashion ...
                     ServiceHeader.LockTable();
                     // ... BE-Fashion
-                    ServiceHeader.Get(WhseShptLine."Source Subtype", WhseShptLine."Source No.");
+                    ServiceHeader.Get(WarehouseShipmentLineGlobal."Source Subtype", WarehouseShipmentLineGlobal."Source No.");
                     SourceHeader := ServiceHeader;
                 end;
             else
@@ -270,25 +267,25 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         ReRelease_L: Boolean;
     // ... BE-Fashion
     begin
-        OnBeforeInitSourceDocumentHeader(WhseShptLine);
+        OnBeforeInitSourceDocumentHeader(WarehouseShipmentLineGlobal);
 
         // with WhseShptLine do
-        case WhseShptLine."Source Type" of
+        case WarehouseShipmentLineGlobal."Source Type" of
             Database::"Sales Line":
                 begin
                     IsHandled := false;
-                    OnInitSourceDocumentHeaderOnBeforeValidatePostingDate(SalesHeader, WhseShptLine, ValidatePostingDate, IsHandled, ModifyHeader);
+                    OnInitSourceDocumentHeaderOnBeforeValidatePostingDate(SalesHeader, WarehouseShipmentLineGlobal, ValidatePostingDate, IsHandled, ModifyHeader);
                     if not IsHandled then
                         if (SalesHeader."Posting Date" = 0D) or
                         (SalesHeader."Posting Date" <> WhseShptHeader."Posting Date") or ValidatePostingDate
                         then begin
                             OnInitSourceDocumentHeaderOnBeforeReopenSalesHeader(SalesHeader, Invoice);
                             SalesRelease.Reopen(SalesHeader);
-                            SalesRelease.SetSkipCheckReleaseRestrictions;
+                            SalesRelease.SetSkipCheckReleaseRestrictions();
                             SalesHeader.SetHideValidationDialog(true);
                             SalesHeader.SetCalledFromWhseDoc(true);
                             SalesHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
-                            OnInitSourceDocumentHeaderOnBeforeReleaseSalesHeader(SalesHeader, WhseShptHeader, WhseShptLine);
+                            OnInitSourceDocumentHeaderOnBeforeReleaseSalesHeader(SalesHeader, WhseShptHeader, WarehouseShipmentLineGlobal);
 
                             // BE-Fashion ...
                             // statt: 
@@ -333,7 +330,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                         SalesHeader."Shipment Method Code" := WhseShptHeader."Shipment Method Code";
                         ModifyHeader := true;
                     end;
-                    OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify(SalesHeader, WhseShptHeader, ModifyHeader, Invoice, WhseShptLine);
+                    OnInitSourceDocumentHeaderOnBeforeSalesHeaderModify(SalesHeader, WhseShptHeader, ModifyHeader, Invoice, WarehouseShipmentLineGlobal);
                     if ModifyHeader then begin
                         SalesHeader.Modify();
                         // BE-Fashion ...
@@ -347,9 +344,9 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     if (PurchHeader."Posting Date" = 0D) or
                         (PurchHeader."Posting Date" <> WhseShptHeader."Posting Date")
                     then begin
-                        OnInitSourceDocumentHeaderOnBeforeReopenPurchHeader(WhseShptLine, PurchHeader);
+                        OnInitSourceDocumentHeaderOnBeforeReopenPurchHeader(WarehouseShipmentLineGlobal, PurchHeader);
                         PurchRelease.Reopen(PurchHeader);
-                        PurchRelease.SetSkipCheckReleaseRestrictions;
+                        PurchRelease.SetSkipCheckReleaseRestrictions();
                         PurchHeader.SetHideValidationDialog(true);
                         PurchHeader.SetCalledFromWhseDoc(true);
                         PurchHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
@@ -379,7 +376,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
             Database::"Transfer Line":
                 begin
                     IsHandled := false;
-                    OnInitSourceDocumentHeaderOnBeforeTransferHeaderUpdatePostingDate(TransHeader, WhseShptHeader, WhseShptLine, ValidatePostingDate, ModifyHeader, IsHandled);
+                    OnInitSourceDocumentHeaderOnBeforeTransferHeaderUpdatePostingDate(TransHeader, WhseShptHeader, WarehouseShipmentLineGlobal, ValidatePostingDate, ModifyHeader, IsHandled);
                     if not IsHandled then
                         if (TransHeader."Posting Date" = 0D) or
                             (TransHeader."Posting Date" <> WhseShptHeader."Posting Date")
@@ -456,33 +453,33 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                         ServiceHeader.Modify();
                 end;
             else
-                OnInitSourceDocumentHeader(WhseShptHeader, WhseShptLine);
+                OnInitSourceDocumentHeader(WhseShptHeader, WarehouseShipmentLineGlobal);
         end;
 
-        OnAfterInitSourceDocumentHeader(WhseShptLine);
+        OnAfterInitSourceDocumentHeader(WarehouseShipmentLineGlobal);
     end;
 
-    local procedure InitSourceDocumentLines(var WhseShptLine: Record "Warehouse Shipment Line")
+    local procedure InitSourceDocumentLines(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
-        WhseShptLine2: Record "Warehouse Shipment Line";
+        WarehouseShipmentLine2: Record "Warehouse Shipment Line";
     begin
-        WhseShptLine2.Copy(WhseShptLine);
-        case WhseShptLine2."Source Type" of
+        WarehouseShipmentLine2.Copy(WarehouseShipmentLine);
+        case WarehouseShipmentLine2."Source Type" of
             Database::"Sales Line":
-                HandleSalesLine(WhseShptLine2);
+                HandleSalesLine(WarehouseShipmentLine2);
             Database::"Purchase Line": // Return Order
-                HandlePurchaseLine(WhseShptLine2);
+                HandlePurchaseLine(WarehouseShipmentLine2);
             Database::"Transfer Line":
-                HandleTransferLine(WhseShptLine2);
+                HandleTransferLine(WarehouseShipmentLine2);
             Database::"Service Line":
-                HandleServiceLine(WhseShptLine2);
+                HandleServiceLine(WarehouseShipmentLine2);
             else
-                OnAfterInitSourceDocumentLines(WhseShptLine2);
+                OnAfterInitSourceDocumentLines(WarehouseShipmentLine2);
         end;
-        WhseShptLine2.SetRange("Source Line No.");
+        WarehouseShipmentLine2.SetRange("Source Line No.");
     end;
 
-    local procedure PostSourceDocument(WhseShptLine: Record "Warehouse Shipment Line")
+    local procedure PostSourceDocument(WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         WhseSetup: Record "Warehouse Setup";
         SalesPost: Codeunit "Sales-Post";
@@ -495,12 +492,12 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     // ... BE-Fashion
     begin
         WhseSetup.Get();
-        WhseShptHeader.Get(WhseShptLine."No.");
-        OnPostSourceDocumentAfterGetWhseShptHeader(WhseShptLine, WhseShptHeader);
-        case WhseShptLine."Source Type" of
+        WhseShptHeader.Get(WarehouseShipmentLine."No.");
+        OnPostSourceDocumentAfterGetWhseShptHeader(WarehouseShipmentLine, WhseShptHeader);
+        case WarehouseShipmentLine."Source Type" of
             Database::"Sales Line":
                 begin
-                    if WhseShptLine."Source Document" = WhseShptLine."Source Document"::"Sales Order" then
+                    if WarehouseShipmentLine."Source Document" = WarehouseShipmentLine."Source Document"::"Sales Order" then
                         SalesHeader.Ship := true
                     else
                         SalesHeader.Receive := true;
@@ -518,7 +515,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     OnPostSourceDocumentOnBeforePrintSalesDocuments(SalesHeader."Last Shipping No.");
 
                     if Print then
-                        if WhseShptLine."Source Document" = WhseShptLine."Source Document"::"Sales Order" then begin
+                        if WarehouseShipmentLine."Source Document" = WarehouseShipmentLine."Source Document"::"Sales Order" then begin
                             // BE-Fashion ...
                             // statt:
                             // if "Source Document" = "Source Document"::"Sales Order" then begin
@@ -549,12 +546,12 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                             // ... BE-Fashion
                         end;
 
-                    OnAfterSalesPost(WhseShptLine, SalesHeader, Invoice);
+                    OnAfterSalesPost(WarehouseShipmentLine, SalesHeader, Invoice);
                     Clear(SalesPost);
                 end;
             Database::"Purchase Line": // Return Order
                 begin
-                    if WhseShptLine."Source Document" = WhseShptLine."Source Document"::"Purchase Order" then
+                    if WarehouseShipmentLine."Source Document" = WarehouseShipmentLine."Source Document"::"Purchase Order" then
                         PurchHeader.Receive := true
                     else
                         PurchHeader.Ship := true;
@@ -569,7 +566,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     end;
 
                     if Print then
-                        if WhseShptLine."Source Document" = WhseShptLine."Source Document"::"Purchase Return Order" then begin
+                        if WarehouseShipmentLine."Source Document" = WarehouseShipmentLine."Source Document"::"Purchase Return Order" then begin
                             IsHandled := false;
                             OnPostSourceDocumentOnBeforePrintPurchReturnShipment(PurchHeader, IsHandled);
                             if not IsHandled then begin
@@ -586,7 +583,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                             end;
                         end;
 
-                    OnAfterPurchPost(WhseShptLine, PurchHeader, Invoice, WhseShptHeader);
+                    OnAfterPurchPost(WarehouseShipmentLine, PurchHeader, Invoice, WhseShptHeader);
                     Clear(PurchPost);
                 end;
             Database::"Transfer Line":
@@ -610,7 +607,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
                     end else begin
                         // ... BE-Fashion
-                        OnPostSourceDocumentOnBeforeCaseTransferLine(TransHeader, WhseShptLine);
+                        OnPostSourceDocumentOnBeforeCaseTransferLine(TransHeader, WarehouseShipmentLine);
                         TransferPostShipment.SetWhseShptHeader(WhseShptHeader);
                         case WhseSetup."Shipment Posting Policy" of
                             WhseSetup."Shipment Posting Policy"::"Posting errors are not processed":
@@ -630,7 +627,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                         end;
                     end;
 
-                    OnAfterTransferPostShipment(WhseShptLine, TransHeader);
+                    OnAfterTransferPostShipment(WarehouseShipmentLine, TransHeader);
                     Clear(TransferPostShipment);
 
                     // BE-Fashion ...
@@ -656,7 +653,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                             end;
                     end;
                     if Print then
-                        if WhseShptLine."Source Document" = WhseShptLine."Source Document"::"Service Order" then begin
+                        if WarehouseShipmentLine."Source Document" = WarehouseShipmentLine."Source Document"::"Service Order" then begin
                             IsHandled := false;
                             OnPostSourceDocumentOnBeforePrintServiceShipment(ServiceHeader, IsHandled);
                             if not IsHandled then begin
@@ -672,13 +669,13 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                                 end;
                             end;
                         end;
-                    OnAfterServicePost(WhseShptLine, ServiceHeader, Invoice);
+                    OnAfterServicePost(WarehouseShipmentLine, ServiceHeader, Invoice);
                     Clear(ServicePost);
                 end;
             else
-                OnPostSourceDocument(WhseShptHeader, WhseShptLine, CounterSourceDocOK);
+                OnPostSourceDocument(WhseShptHeader, WarehouseShipmentLine, CounterSourceDocOK);
         end;
-        OnAfterPostSourceDocument(WhseShptLine, Print);
+        OnAfterPostSourceDocument(WarehouseShipmentLine, Print);
     end;
 
     local procedure TryPostSourceSalesDocument(var SalesPost: Codeunit "Sales-Post")
@@ -817,33 +814,33 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                 Location.Get(LocationCode);
     end;
 
-    local procedure CheckItemTrkgPicked(WhseShptLine: Record "Warehouse Shipment Line")
+    local procedure CheckItemTrkgPicked(WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         ReservationEntry: Record "Reservation Entry";
         WhseItemTrkgLine: Record "Whse. Item Tracking Line";
         QtyPickedBase: Decimal;
     begin
-        if WhseShptLine."Assemble to Order" then
+        if WarehouseShipmentLine."Assemble to Order" then
             exit;
-        if not ItemTrackingMgt.GetWhseItemTrkgSetup(WhseShptLine."Item No.") then
+        if not ItemTrackingMgt.GetWhseItemTrkgSetup(WarehouseShipmentLine."Item No.") then
             exit;
 
         ReservationEntry.SetSourceFilter(
-          WhseShptLine."Source Type", WhseShptLine."Source Subtype", WhseShptLine."Source No.", WhseShptLine."Source Line No.", true);
+          WarehouseShipmentLine."Source Type", WarehouseShipmentLine."Source Subtype", WarehouseShipmentLine."Source No.", WarehouseShipmentLine."Source Line No.", true);
         if ReservationEntry.Find('-') then
             repeat
-                if ReservationEntry.TrackingExists then begin
+                if ReservationEntry.TrackingExists() then begin
                     QtyPickedBase := 0;
                     WhseItemTrkgLine.SetCurrentKey("Serial No.", "Lot No.");
                     WhseItemTrkgLine.SetTrackingFilterFromReservEntry(ReservationEntry);
-                    WhseItemTrkgLine.SetSourceFilter(Database::"Warehouse Shipment Line", -1, WhseShptLine."No.", WhseShptLine."Line No.", false);
+                    WhseItemTrkgLine.SetSourceFilter(Database::"Warehouse Shipment Line", -1, WarehouseShipmentLine."No.", WarehouseShipmentLine."Line No.", false);
                     if WhseItemTrkgLine.Find('-') then
                         repeat
                             QtyPickedBase := QtyPickedBase + WhseItemTrkgLine."Qty. Registered (Base)";
                         until WhseItemTrkgLine.Next() = 0;
                     if QtyPickedBase < Abs(ReservationEntry."Qty. to Handle (Base)") then
                         Error(YouCannotShipMoreThanPickedErr,
-                          WhseShptLine."No.", WhseShptLine.FieldCaption("Line No."), WhseShptLine."Line No.");
+                          WarehouseShipmentLine."No.", WarehouseShipmentLine.FieldCaption("Line No."), WarehouseShipmentLine."Line No.");
                 end;
             until ReservationEntry.Next() = 0;
     end;
@@ -854,12 +851,12 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     begin
         // shipping advice check is performed when posting a source document
         IsHandled := false;
-        OnBeforeCheckShippingAdviceComplete(WhseShptLine, IsHandled);
+        OnBeforeCheckShippingAdviceComplete(WarehouseShipmentLineGlobal, IsHandled);
         if IsHandled then
             exit;
     end;
 
-    local procedure HandleSalesLine(var WhseShptLine: Record "Warehouse Shipment Line")
+    local procedure HandleSalesLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         SalesLine: Record "Sales Line";
         ATOWhseShptLine: Record "Warehouse Shipment Line";
@@ -875,32 +872,32 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         MoreThanOneXForOneYFoundErr: Label 'More than one %1 for one %2 found.', Comment = '%1 %2';
     begin
         IsHandled := false;
-        OnBeforeHandleSalesLine(WhseShptLine, SalesLine, SalesHeader, WhseShptHeader, ModifyLine, IsHandled);
+        OnBeforeHandleSalesLine(WarehouseShipmentLine, SalesLine, SalesHeader, WhseShptHeader, ModifyLine, IsHandled);
         if IsHandled then
             exit;
 
         // with WhseShptLine do begin
-        SalesLine.SetRange("Document Type", WhseShptLine."Source Subtype");
-        SalesLine.SetRange("Document No.", WhseShptLine."Source No.");
+        SalesLine.SetRange("Document Type", WarehouseShipmentLine."Source Subtype");
+        SalesLine.SetRange("Document No.", WarehouseShipmentLine."Source No.");
         OnHandleSalesLineOnBeforeSalesLineFind(SalesLine);
         // BE-Fashion ...
         SalesLine.LockTable();
         // ... BE-Fashion
         if SalesLine.Find('-') then
             repeat
-                WhseShptLine.SetRange("Source Line No.", SalesLine."Line No.");
+                WarehouseShipmentLine.SetRange("Source Line No.", SalesLine."Line No.");
 
                 // BE-Fashion ...
-                if WhseShptLine.FindFirst() and (WhseShptLine.Next() = 1) then
-                    Error(MoreThanOneXForOneYFoundErr, WhseShptLine.TableCaption(), SalesLine.TableCaption());
+                if WarehouseShipmentLine.FindFirst() and (WarehouseShipmentLine.Next() = 1) then
+                    Error(MoreThanOneXForOneYFoundErr, WarehouseShipmentLine.TableCaption(), SalesLine.TableCaption());
                 // ... BE-Fashion
 
-                if WhseShptLine.Find('-') then begin
-                    OnAfterFindWhseShptLineForSalesLine(WhseShptLine, SalesLine);
-                    if WhseShptLine."Source Document" = WhseShptLine."Source Document"::"Sales Order" then begin
+                if WarehouseShipmentLine.Find('-') then begin
+                    OnAfterFindWhseShptLineForSalesLine(WarehouseShipmentLine, SalesLine);
+                    if WarehouseShipmentLine."Source Document" = WarehouseShipmentLine."Source Document"::"Sales Order" then begin
                         SumOfQtyToShip := 0;
                         SumOfQtyToShipBase := 0;
-                        WhseShptLine.GetATOAndNonATOLines(ATOWhseShptLine, NonATOWhseShptLine, ATOLineFound, NonATOLineFound);
+                        WarehouseShipmentLine.GetATOAndNonATOLines(ATOWhseShptLine, NonATOWhseShptLine, ATOLineFound, NonATOLineFound);
                         if ATOLineFound then begin
                             SumOfQtyToShip += ATOWhseShptLine."Qty. to Ship";
                             SumOfQtyToShipBase += ATOWhseShptLine."Qty. to Ship (Base)";
@@ -910,7 +907,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                             SumOfQtyToShipBase += NonATOWhseShptLine."Qty. to Ship (Base)";
                         end;
 
-                        OnHandleSalesLineOnSourceDocumentSalesOrderOnBeforeModifyLine(SalesLine, WhseShptLine, Invoice);
+                        OnHandleSalesLineOnSourceDocumentSalesOrderOnBeforeModifyLine(SalesLine, WarehouseShipmentLine, Invoice);
 
                         // BE-Fashion ... or ModifyLine added
                         // statt: 
@@ -918,7 +915,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                         ModifyLine := (SalesLine."Qty. to Ship" <> SumOfQtyToShip) or ModifyLine;
                         // ... BE-Fashion
                         if ModifyLine then begin
-                            UpdateSaleslineQtyToShip(SalesLine, WhseShptLine, ATOWhseShptLine, NonATOWhseShptLine, ATOLineFound, NonATOLineFound, SumOfQtyToShip, SumOfQtyToShipBase);
+                            UpdateSaleslineQtyToShip(SalesLine, WarehouseShipmentLine, ATOWhseShptLine, NonATOWhseShptLine, ATOLineFound, NonATOLineFound, SumOfQtyToShip, SumOfQtyToShipBase);
                             if ATOLineFound then
                                 ATOLink.UpdateQtyToAsmFromWhseShptLine(ATOWhseShptLine);
                             if Invoice then
@@ -927,19 +924,19 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                                     SalesLine."Qty. to Ship" + SalesLine."Quantity Shipped" - SalesLine."Quantity Invoiced");
                         end;
                     end else begin
-                        ModifyLine := SalesLine."Return Qty. to Receive" <> -WhseShptLine."Qty. to Ship";
+                        ModifyLine := SalesLine."Return Qty. to Receive" <> -WarehouseShipmentLine."Qty. to Ship";
                         if ModifyLine then begin
-                            SalesLine.Validate("Return Qty. to Receive", -WhseShptLine."Qty. to Ship");
-                            OnHandleSalesLineOnAfterValidateRetQtytoReceive(SalesLine, WhseShptLine);
+                            SalesLine.Validate("Return Qty. to Receive", -WarehouseShipmentLine."Qty. to Ship");
+                            OnHandleSalesLineOnAfterValidateRetQtytoReceive(SalesLine, WarehouseShipmentLine);
                             if Invoice then
                                 SalesLine.Validate(
                                     "Qty. to Invoice",
-                                    -WhseShptLine."Qty. to Ship" + SalesLine."Return Qty. Received" - SalesLine."Quantity Invoiced");
+                                    -WarehouseShipmentLine."Qty. to Ship" + SalesLine."Return Qty. Received" - SalesLine."Quantity Invoiced");
                         end;
                     end;
                     if (WhseShptHeader."Shipment Date" <> 0D) and
                         (SalesLine."Shipment Date" <> WhseShptHeader."Shipment Date") and
-                        (WhseShptLine."Qty. to Ship" = WhseShptLine."Qty. Outstanding")
+                        (WarehouseShipmentLine."Qty. to Ship" = WarehouseShipmentLine."Qty. Outstanding")
                     then begin
                         SalesLine."Shipment Date" := WhseShptHeader."Shipment Date";
                         ModifyLine := true;
@@ -949,13 +946,13 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                                 AsmHeader.Modify(true);
                             end;
                     end;
-                    if SalesLine."Bin Code" <> WhseShptLine."Bin Code" then begin
-                        SalesLine."Bin Code" := WhseShptLine."Bin Code";
+                    if SalesLine."Bin Code" <> WarehouseShipmentLine."Bin Code" then begin
+                        SalesLine."Bin Code" := WarehouseShipmentLine."Bin Code";
                         ModifyLine := true;
                         if ATOLineFound then
                             ATOLink.UpdateAsmBinCodeFromWhseShptLine(ATOWhseShptLine);
                     end;
-                end else begin
+                end else
                     // BE-Fashion ...
                     if SalesLine.Type = SalesLine.Type::Item then begin
                         // ... BE-Fashion
@@ -965,10 +962,10 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                             ((SalesLine."Qty. to Ship" <> 0) or
                             (SalesLine."Return Qty. to Receive" <> 0) or
                             (SalesLine."Qty. to Invoice" <> 0));
-                        OnHandleSalesLineOnNonWhseLineOnAfterCalcModifyLine(SalesLine, ModifyLine, WhseShptLine);
+                        OnHandleSalesLineOnNonWhseLineOnAfterCalcModifyLine(SalesLine, ModifyLine, WarehouseShipmentLine);
 
                         if ModifyLine then begin
-                            if WhseShptLine."Source Document" = WhseShptLine."Source Document"::"Sales Order" then
+                            if WarehouseShipmentLine."Source Document" = WarehouseShipmentLine."Source Document"::"Sales Order" then
                                 SalesLine.Validate("Qty. to Ship", 0)
                             else
                                 SalesLine.Validate("Return Qty. to Receive", 0);
@@ -976,24 +973,23 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                         end;
                         // BE-Fashion ...
                     end;
-                    // ... BE-Fashion 
-                end;
-                OnBeforeSalesLineModify(SalesLine, WhseShptLine, ModifyLine, Invoice);
+                // ... BE-Fashion 
+                OnBeforeSalesLineModify(SalesLine, WarehouseShipmentLine, ModifyLine, Invoice);
                 if ModifyLine then
                     SalesLine.Modify();
                 OnHandleSalesLineOnAfterSalesLineModify(SalesLine, ModifyLine);
             until SalesLine.Next() = 0;
         // end;
 
-        OnAfterHandleSalesLine(WhseShptLine, SalesHeader, Invoice);
+        OnAfterHandleSalesLine(WarehouseShipmentLine, SalesHeader, Invoice);
     end;
 
-    local procedure UpdateSaleslineQtyToShip(var SalesLine: Record "Sales Line"; var WhseShptLine: Record "Warehouse Shipment Line"; var ATOWhseShptLine: Record "Warehouse Shipment Line"; var NonATOWhseShptLine: Record "Warehouse Shipment Line"; var ATOLineFound: Boolean; var NonATOLineFound: Boolean; SumOfQtyToShip: Decimal; SumOfQtyToShipBase: Decimal)
+    local procedure UpdateSaleslineQtyToShip(var SalesLine: Record "Sales Line"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var ATOWhseShptLine: Record "Warehouse Shipment Line"; var NonATOWhseShptLine: Record "Warehouse Shipment Line"; var ATOLineFound: Boolean; var NonATOLineFound: Boolean; SumOfQtyToShip: Decimal; SumOfQtyToShipBase: Decimal)
     var
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeUpdateSaleslineQtyToShip(SalesLine, WhseShptLine, ATOWhseShptLine, NonATOWhseShptLine, ATOLineFound, NonATOLineFound, SumOfQtyToShip, SumOfQtyToShipBase, IsHandled);
+        OnBeforeUpdateSaleslineQtyToShip(SalesLine, WarehouseShipmentLine, ATOWhseShptLine, NonATOWhseShptLine, ATOLineFound, NonATOLineFound, SumOfQtyToShip, SumOfQtyToShipBase, IsHandled);
         if IsHandled then
             exit;
 
@@ -1001,57 +997,57 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         SalesLine."Qty. to Ship (Base)" := SumOfQtyToShipBase;
     end;
 
-    local procedure HandlePurchaseLine(var WhseShptLine: Record "Warehouse Shipment Line")
+    local procedure HandlePurchaseLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         PurchLine: Record "Purchase Line";
         ModifyLine: Boolean;
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeHandlePurchaseLine(WhseShptLine, PurchLine, WhseShptHeader, ModifyLine, IsHandled);
+        OnBeforeHandlePurchaseLine(WarehouseShipmentLine, PurchLine, WhseShptHeader, ModifyLine, IsHandled);
         if IsHandled then
             exit;
 
-        PurchLine.SetRange("Document Type", WhseShptLine."Source Subtype");
-        PurchLine.SetRange("Document No.", WhseShptLine."Source No.");
+        PurchLine.SetRange("Document Type", WarehouseShipmentLine."Source Subtype");
+        PurchLine.SetRange("Document No.", WarehouseShipmentLine."Source No.");
         // BE-Fashion ...
         PurchLine.LockTable();
         // ... BE-Fashion
         if PurchLine.Find('-') then
             repeat
-                WhseShptLine.SetRange(WhseShptLine."Source Line No.", PurchLine."Line No.");
-                if WhseShptLine.Find('-') then begin
-                    OnAfterFindWhseShptLineForPurchLine(WhseShptLine, PurchLine);
-                    if WhseShptLine."Source Document" = WhseShptLine."Source Document"::"Purchase Order" then begin
-                        ModifyLine := PurchLine."Qty. to Receive" <> -WhseShptLine."Qty. to Ship";
+                WarehouseShipmentLine.SetRange(WarehouseShipmentLine."Source Line No.", PurchLine."Line No.");
+                if WarehouseShipmentLine.Find('-') then begin
+                    OnAfterFindWhseShptLineForPurchLine(WarehouseShipmentLine, PurchLine);
+                    if WarehouseShipmentLine."Source Document" = WarehouseShipmentLine."Source Document"::"Purchase Order" then begin
+                        ModifyLine := PurchLine."Qty. to Receive" <> -WarehouseShipmentLine."Qty. to Ship";
                         if ModifyLine then begin
-                            PurchLine.Validate("Qty. to Receive", -WhseShptLine."Qty. to Ship");
-                            OnHandlePurchaseLineOnAfterValidateQtytoReceive(PurchLine, WhseShptLine);
+                            PurchLine.Validate("Qty. to Receive", -WarehouseShipmentLine."Qty. to Ship");
+                            OnHandlePurchaseLineOnAfterValidateQtytoReceive(PurchLine, WarehouseShipmentLine);
                             if Invoice then
                                 PurchLine.Validate(
                                   "Qty. to Invoice",
-                                  -WhseShptLine."Qty. to Ship" + PurchLine."Quantity Received" - PurchLine."Quantity Invoiced");
+                                  -WarehouseShipmentLine."Qty. to Ship" + PurchLine."Quantity Received" - PurchLine."Quantity Invoiced");
                         end;
                     end else begin
-                        ModifyLine := PurchLine."Return Qty. to Ship" <> WhseShptLine."Qty. to Ship";
+                        ModifyLine := PurchLine."Return Qty. to Ship" <> WarehouseShipmentLine."Qty. to Ship";
                         if ModifyLine then begin
-                            PurchLine.Validate("Return Qty. to Ship", WhseShptLine."Qty. to Ship");
-                            OnHandlePurchaseLineOnAfterValidateRetQtytoShip(PurchLine, WhseShptLine);
+                            PurchLine.Validate("Return Qty. to Ship", WarehouseShipmentLine."Qty. to Ship");
+                            OnHandlePurchaseLineOnAfterValidateRetQtytoShip(PurchLine, WarehouseShipmentLine);
                             if Invoice then
                                 PurchLine.Validate(
                                   "Qty. to Invoice",
-                                  WhseShptLine."Qty. to Ship" + PurchLine."Return Qty. Shipped" - PurchLine."Quantity Invoiced");
+                                  WarehouseShipmentLine."Qty. to Ship" + PurchLine."Return Qty. Shipped" - PurchLine."Quantity Invoiced");
                         end;
                     end;
                     if (WhseShptHeader."Shipment Date" <> 0D) and
                        (PurchLine."Expected Receipt Date" <> WhseShptHeader."Shipment Date") and
-                       (WhseShptLine."Qty. to Ship" = WhseShptLine."Qty. Outstanding")
+                       (WarehouseShipmentLine."Qty. to Ship" = WarehouseShipmentLine."Qty. Outstanding")
                     then begin
                         PurchLine."Expected Receipt Date" := WhseShptHeader."Shipment Date";
                         ModifyLine := true;
                     end;
-                    if PurchLine."Bin Code" <> WhseShptLine."Bin Code" then begin
-                        PurchLine."Bin Code" := WhseShptLine."Bin Code";
+                    if PurchLine."Bin Code" <> WarehouseShipmentLine."Bin Code" then begin
+                        PurchLine."Bin Code" := WarehouseShipmentLine."Bin Code";
                         ModifyLine := true;
                     end;
                 end else begin
@@ -1061,54 +1057,54 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                       (PurchLine."Qty. to Invoice" <> 0);
                     OnHandlePurchLineOnNonWhseLineOnAfterCalcModifyLine(PurchLine, ModifyLine);
                     if ModifyLine then begin
-                        if WhseShptLine."Source Document" = WhseShptLine."Source Document"::"Purchase Order" then
+                        if WarehouseShipmentLine."Source Document" = WarehouseShipmentLine."Source Document"::"Purchase Order" then
                             PurchLine.Validate("Qty. to Receive", 0)
                         else
                             PurchLine.Validate("Return Qty. to Ship", 0);
                         PurchLine.Validate("Qty. to Invoice", 0);
                     end;
                 end;
-                OnBeforePurchLineModify(PurchLine, WhseShptLine, ModifyLine, Invoice);
+                OnBeforePurchLineModify(PurchLine, WarehouseShipmentLine, ModifyLine, Invoice);
                 if ModifyLine then
                     PurchLine.Modify();
             until PurchLine.Next() = 0;
 
-        OnAfterHandlePurchaseLine(WhseShptLine, PurchHeader);
+        OnAfterHandlePurchaseLine(WarehouseShipmentLine, PurchHeader);
     end;
 
-    local procedure HandleTransferLine(var WhseShptLine: Record "Warehouse Shipment Line")
+    local procedure HandleTransferLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         TransLine: Record "Transfer Line";
         ModifyLine: Boolean;
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeHandleTransferLine(WhseShptLine, TransLine, WhseShptHeader, ModifyLine, IsHandled);
+        OnBeforeHandleTransferLine(WarehouseShipmentLine, TransLine, WhseShptHeader, ModifyLine, IsHandled);
         if IsHandled then
             exit;
 
-        TransLine.SetRange("Document No.", WhseShptLine."Source No.");
+        TransLine.SetRange("Document No.", WarehouseShipmentLine."Source No.");
         TransLine.SetRange("Derived From Line No.", 0);
         // BE-Fashion ...
         TransLine.LockTable();
         // ... BE-Fashion
         if TransLine.Find('-') then
             repeat
-                WhseShptLine.SetRange(WhseShptLine."Source Line No.", TransLine."Line No.");
-                if WhseShptLine.Find('-') then begin
-                    OnAfterFindWhseShptLineForTransLine(WhseShptLine, TransLine);
-                    ModifyLine := TransLine."Qty. to Ship" <> WhseShptLine."Qty. to Ship";
+                WarehouseShipmentLine.SetRange(WarehouseShipmentLine."Source Line No.", TransLine."Line No.");
+                if WarehouseShipmentLine.Find('-') then begin
+                    OnAfterFindWhseShptLineForTransLine(WarehouseShipmentLine, TransLine);
+                    ModifyLine := TransLine."Qty. to Ship" <> WarehouseShipmentLine."Qty. to Ship";
                     if ModifyLine then
-                        ValidateTransferLineQtyToShip(TransLine, WhseShptLine);
+                        ValidateTransferLineQtyToShip(TransLine, WarehouseShipmentLine);
                     if (WhseShptHeader."Shipment Date" <> 0D) and
                        (TransLine."Shipment Date" <> WhseShptHeader."Shipment Date") and
-                       (WhseShptLine."Qty. to Ship" = WhseShptLine."Qty. Outstanding")
+                       (WarehouseShipmentLine."Qty. to Ship" = WarehouseShipmentLine."Qty. Outstanding")
                     then begin
                         TransLine."Shipment Date" := WhseShptHeader."Shipment Date";
                         ModifyLine := true;
                     end;
-                    if TransLine."Transfer-from Bin Code" <> WhseShptLine."Bin Code" then begin
-                        TransLine."Transfer-from Bin Code" := WhseShptLine."Bin Code";
+                    if TransLine."Transfer-from Bin Code" <> WarehouseShipmentLine."Bin Code" then begin
+                        TransLine."Transfer-from Bin Code" := WarehouseShipmentLine."Bin Code";
                         ModifyLine := true;
                     end;
                 end else begin
@@ -1118,7 +1114,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                         TransLine.Validate("Qty. to Receive", 0);
                     end;
                 end;
-                OnBeforeTransLineModify(TransLine, WhseShptLine, ModifyLine);
+                OnBeforeTransLineModify(TransLine, WarehouseShipmentLine, ModifyLine);
                 if ModifyLine then
                     TransLine.Modify();
             until TransLine.Next() = 0;
@@ -1136,38 +1132,38 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         TransferLine.Validate("Qty. to Ship", WarehouseShipmentLine."Qty. to Ship");
     end;
 
-    local procedure HandleServiceLine(var WhseShptLine: Record "Warehouse Shipment Line")
+    local procedure HandleServiceLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         ServLine: Record "Service Line";
         ModifyLine: Boolean;
     begin
-        ServLine.SetRange("Document Type", WhseShptLine."Source Subtype");
-        ServLine.SetRange("Document No.", WhseShptLine."Source No.");
+        ServLine.SetRange("Document Type", WarehouseShipmentLine."Source Subtype");
+        ServLine.SetRange("Document No.", WarehouseShipmentLine."Source No.");
         // BE-Fashion ...
         ServLine.LockTable();
         // ... BE-Fashion
         if ServLine.Find('-') then
             repeat
-                WhseShptLine.SetRange(WhseShptLine."Source Line No.", ServLine."Line No.");
+                WarehouseShipmentLine.SetRange(WarehouseShipmentLine."Source Line No.", ServLine."Line No.");
                 // Whse Shipment Line
-                if WhseShptLine.Find('-') then begin
+                if WarehouseShipmentLine.Find('-') then begin
                     // Whse Shipment Line
-                    if WhseShptLine."Source Document" = WhseShptLine."Source Document"::"Service Order" then begin
-                        ModifyLine := ServLine."Qty. to Ship" <> WhseShptLine."Qty. to Ship";
+                    if WarehouseShipmentLine."Source Document" = WarehouseShipmentLine."Source Document"::"Service Order" then begin
+                        ModifyLine := ServLine."Qty. to Ship" <> WarehouseShipmentLine."Qty. to Ship";
                         if ModifyLine then begin
-                            ServLine.Validate("Qty. to Ship", WhseShptLine."Qty. to Ship");
-                            ServLine."Qty. to Ship (Base)" := WhseShptLine."Qty. to Ship (Base)";
+                            ServLine.Validate("Qty. to Ship", WarehouseShipmentLine."Qty. to Ship");
+                            ServLine."Qty. to Ship (Base)" := WarehouseShipmentLine."Qty. to Ship (Base)";
                             if InvoiceService then begin
                                 ServLine.Validate("Qty. to Consume", 0);
                                 ServLine.Validate(
                                   "Qty. to Invoice",
-                                  WhseShptLine."Qty. to Ship" + ServLine."Quantity Shipped" - ServLine."Quantity Invoiced" -
+                                  WarehouseShipmentLine."Qty. to Ship" + ServLine."Quantity Shipped" - ServLine."Quantity Invoiced" -
                                   ServLine."Quantity Consumed");
                             end;
                         end;
                     end;
-                    if ServLine."Bin Code" <> WhseShptLine."Bin Code" then begin
-                        ServLine."Bin Code" := WhseShptLine."Bin Code";
+                    if ServLine."Bin Code" <> WarehouseShipmentLine."Bin Code" then begin
+                        ServLine."Bin Code" := WarehouseShipmentLine."Bin Code";
                         ModifyLine := true;
                     end;
                 end else begin
@@ -1179,7 +1175,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                        (ServLine."Qty. to Invoice" <> 0));
 
                     if ModifyLine then begin
-                        if WhseShptLine."Source Document" = WhseShptLine."Source Document"::"Service Order" then
+                        if WarehouseShipmentLine."Source Document" = WarehouseShipmentLine."Source Document"::"Service Order" then
                             ServLine.Validate("Qty. to Ship", 0);
                         ServLine.Validate("Qty. to Invoice", 0);
                         ServLine.Validate("Qty. to Consume", 0);
@@ -1221,7 +1217,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCheckWhseShptLines(var WhseShptHeader: Record "Warehouse Shipment Header"; var WhseShptLine: Record "Warehouse Shipment Line"; Invoice: Boolean; var SuppressCommit: Boolean)
+    local procedure OnAfterCheckWhseShptLines(var WhseShptHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; Invoice: Boolean; var SuppressCommit: Boolean)
     begin
     end;
 
@@ -1261,12 +1257,12 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnInitSourceDocumentHeader(var WhseShptHeader: Record "Warehouse Shipment Header"; var WhseShptLine: Record "Warehouse Shipment Line")
+    local procedure OnInitSourceDocumentHeader(var WhseShptHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnPostSourceDocument(var WhseShptHeader: Record "Warehouse Shipment Header"; var WhseShptLine: Record "Warehouse Shipment Line"; var CounterDocOK: Integer)
+    local procedure OnPostSourceDocument(var WhseShptHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var CounterDocOK: Integer)
     begin
     end;
 
@@ -1286,7 +1282,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePostSourceDocument(var WhseShptLine: Record "Warehouse Shipment Line"; PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header"; TransferHeader: Record "Transfer Header"; var ServiceHeader: Record "Service Header")
+    local procedure OnBeforePostSourceDocument(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header"; TransferHeader: Record "Transfer Header"; var ServiceHeader: Record "Service Header")
     begin
     end;
 
@@ -1326,7 +1322,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnInitSourceDocumentHeaderOnBeforeReleaseSalesHeader(var SalesHeader: Record "Sales Header"; var WhseShptHeader: Record "Warehouse Shipment Header"; var WhseShptLine: Record "Warehouse Shipment Line")
+    local procedure OnInitSourceDocumentHeaderOnBeforeReleaseSalesHeader(var SalesHeader: Record "Sales Header"; var WhseShptHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     begin
     end;
 
@@ -1336,7 +1332,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnInitSourceDocumentHeaderOnBeforeReopenPurchHeader(var WhseShptLine: Record "Warehouse Shipment Line"; var PurchaseHeader: Record "Purchase Header")
+    local procedure OnInitSourceDocumentHeaderOnBeforeReopenPurchHeader(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var PurchaseHeader: Record "Purchase Header")
     begin
     end;
 
@@ -1396,7 +1392,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCheckShippingAdviceComplete(var WhseShptLine: Record "Warehouse Shipment Line"; var IsHandled: Boolean)
+    local procedure OnBeforeCheckShippingAdviceComplete(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -1436,12 +1432,12 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnHandleSalesLineOnSourceDocumentSalesOrderOnBeforeModifyLine(var SalesLine: Record "Sales Line"; WhseShptLine: Record "Warehouse Shipment Line"; Invoice: Boolean)
+    local procedure OnHandleSalesLineOnSourceDocumentSalesOrderOnBeforeModifyLine(var SalesLine: Record "Sales Line"; WarehouseShipmentLine: Record "Warehouse Shipment Line"; Invoice: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnHandleSalesLineOnAfterValidateRetQtytoReceive(var SalesLine: Record "Sales Line"; var WhseShptLine: Record "Warehouse Shipment Line");
+    local procedure OnHandleSalesLineOnAfterValidateRetQtytoReceive(var SalesLine: Record "Sales Line"; var WarehouseShipmentLine: Record "Warehouse Shipment Line");
     begin
     end;
 
@@ -1451,17 +1447,17 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeUpdateSaleslineQtyToShip(var SalesLine: Record "Sales Line"; var WhseShptLine: Record "Warehouse Shipment Line"; var ATOWhseShptLine: Record "Warehouse Shipment Line"; var NonATOWhseShptLine: Record "Warehouse Shipment Line"; var ATOLineFound: Boolean; var NonATOLineFound: Boolean; SumOfQtyToShip: Decimal; SumOfQtyToShipBase: Decimal; var IsHandled: Boolean)
+    local procedure OnBeforeUpdateSaleslineQtyToShip(var SalesLine: Record "Sales Line"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var ATOWhseShptLine: Record "Warehouse Shipment Line"; var NonATOWhseShptLine: Record "Warehouse Shipment Line"; var ATOLineFound: Boolean; var NonATOLineFound: Boolean; SumOfQtyToShip: Decimal; SumOfQtyToShipBase: Decimal; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnHandlePurchaseLineOnAfterValidateQtytoReceive(var PurchLine: Record "Purchase Line"; var WhseShptLine: Record "Warehouse Shipment Line");
+    local procedure OnHandlePurchaseLineOnAfterValidateQtytoReceive(var PurchLine: Record "Purchase Line"; var WarehouseShipmentLine: Record "Warehouse Shipment Line");
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnHandlePurchaseLineOnAfterValidateRetQtytoShip(var PurchLine: Record "Purchase Line"; var WhseShptLine: Record "Warehouse Shipment Line");
+    local procedure OnHandlePurchaseLineOnAfterValidateRetQtytoShip(var PurchLine: Record "Purchase Line"; var WarehouseShipmentLine: Record "Warehouse Shipment Line");
     begin
     end;
 
@@ -1486,7 +1482,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnPostSourceDocumentAfterGetWhseShptHeader(WhseShptLine: Record "Warehouse Shipment Line"; var WhseShptHeader: Record "Warehouse Shipment Header")
+    local procedure OnPostSourceDocumentAfterGetWhseShptHeader(WarehouseShipmentLine: Record "Warehouse Shipment Line"; var WhseShptHeader: Record "Warehouse Shipment Header")
     begin
     end;
 
@@ -1562,7 +1558,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
 
     [IntegrationEvent(false, false)]
-    local procedure OnHandleSalesLineOnNonWhseLineOnAfterCalcModifyLine(var SalesLine: Record "Sales Line"; var ModifyLine: Boolean; WhseShptLine: Record "Warehouse Shipment Line")
+    local procedure OnHandleSalesLineOnNonWhseLineOnAfterCalcModifyLine(var SalesLine: Record "Sales Line"; var ModifyLine: Boolean; WarehouseShipmentLine: Record "Warehouse Shipment Line")
     begin
     end;
 

@@ -53,8 +53,6 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
     end;
 
     procedure OnBeforeCheckLines(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; var WarehouseActivityLine_PT: Record "Warehouse Activity Line")
-    var
-        RegWhseActReqFunctions_LC: Codeunit "BET FN Regd WhseActivReq Funcs";
     begin
         // beterna SFI 16.04.20
         SetRegisteringNoFromLast(WarehouseActivityHeader_PT);
@@ -68,19 +66,17 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
         //Wenn für den Komm Beleg bereits ein registrierter Beleg existiert, dann auf isHandled = ja stellen, dann wird keiner mehr erstellt
         if WhseActivityHeader_PT.Type = WhseActivityHeader_PT.Type::"Invt. Movement" then begin
             Clear(InsertNewHeader_L);
-            if RegisteredInvtMovementHdr_PT.Get(WhseActivityHeader_PT."Last Registering No.") then begin
-                RegisteredInvtMovementHdr_PT.TestField("Invt. Movement No.", WhseActivityHeader_PT."No.");
-            end else begin
+            if RegisteredInvtMovementHdr_PT.Get(WhseActivityHeader_PT."Last Registering No.") then
+                RegisteredInvtMovementHdr_PT.TestField("Invt. Movement No.", WhseActivityHeader_PT."No.")
+            else
                 InsertNewHeader_L := true;
-            end;
 
         end else begin
             Clear(InsertNewHeader_L);
-            if RegisteredWhseActivityHdr_PT.Get(WhseActivityHeader_PT.Type, WhseActivityHeader_PT."Last Registering No.") then begin
-                RegisteredWhseActivityHdr_PT.TestField("Whse. Activity No.", WhseActivityHeader_PT."No.");
-            end else begin
+            if RegisteredWhseActivityHdr_PT.Get(WhseActivityHeader_PT.Type, WhseActivityHeader_PT."Last Registering No.") then
+                RegisteredWhseActivityHdr_PT.TestField("Whse. Activity No.", WhseActivityHeader_PT."No.")
+            else
                 InsertNewHeader_L := true;
-            end;
         end;
 
         IsHandled_P := not InsertNewHeader_L;

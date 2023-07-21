@@ -427,7 +427,6 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
     var
         PurchCommentLine: Record "Purch. Comment Line";
         DstPurchaseLine: Record "Purchase Line";
-        SrcPurchaseLine: Record "Purchase Line";
     begin
         DstPurchaseLine.Reset();
         DstPurchaseLine.SetRange("Document Type", DstPurchaseHeader."Document Type");

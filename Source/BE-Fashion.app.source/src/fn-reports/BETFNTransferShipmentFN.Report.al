@@ -249,7 +249,6 @@ report 5079398 "BET FN Transfer Shipment FN"
                     var
                         BETFNFashionSetup: Record "BET FN Fashion Setup";
                         SizesAssigned_LT: Record "BET FN Sizes Assigned";
-                        CreateVariantsandmore_LC: Codeunit "BET FN Create Vrnts And More";
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         BETCODFunctions: Codeunit "BET COD Functions";
                         BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
@@ -723,10 +722,6 @@ report 5079398 "BET FN Transfer Shipment FN"
             }
 
             trigger OnAfterGetRecord()
-            var
-                BETFNFashionSetup: Record "BET FN Fashion Setup";
-                BETCODFunctions: Codeunit "BET COD Functions";
-                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
 
@@ -891,7 +886,6 @@ report 5079398 "BET FN Transfer Shipment FN"
         TransShptShptDateCaptionLbl: Label 'Shipment Date';
         HdrDimCaptionLbl: Label 'Header Dimensions';
         LineDimCaptionLbl: Label 'Line Dimensions';
-        DocNoBarcodeBase64: Text;
         EANBarcodeBase64: Text;
 
     procedure GetReportItemNo(ItemNo_P: Code[20]): Code[20]

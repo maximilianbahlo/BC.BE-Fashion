@@ -200,7 +200,6 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             var
                 PurchaseLine_LT: Record "Purchase Line";
                 PurchaseLineBuffer_LT: Record "Purchase Line";
-                PurchaseHeader_LT: Record "Purchase Header";
                 WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
                 PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
                 SetOutstandingQtyToZeroQst: Label 'Do Your really want to set the outstanding quantity to "0"?';

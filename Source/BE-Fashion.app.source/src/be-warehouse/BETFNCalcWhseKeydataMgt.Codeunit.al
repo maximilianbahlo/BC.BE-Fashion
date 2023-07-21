@@ -133,7 +133,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
 
         if ShowOnlyLines_P then
             Page.Run(0, WarehouseActivityLine_LT)
-        else begin
+        else
             case QuantityType_P of
                 QuantityType_P::Quantity:
                     begin
@@ -146,7 +146,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
                         OutputQty_RP := WarehouseActivityLine_LT."Qty. Outstanding";
                     end;
             end;
-        end;
     end;
 
     procedure "-GetPositiveWhseActLine"(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; ZoneCode_P: Code[10]; BinCode_P: Code[20]; QuantityType_P: Option Quantity,"Qty. Outstanding"; ShowOnlyLines_P: Boolean) OutputQty_RP: Decimal
@@ -200,7 +199,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
 
         if ShowOnlyLines_P then
             Page.Run(0, TransferLine_LT)
-        else begin
+        else
             case QuantityType_P of
                 QuantityType_P::Quantity:
                     begin
@@ -213,7 +212,6 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
                         OutputQty_RP := TransferLine_LT."Outstanding Quantity";
                     end;
             end;
-        end;
     end;
 
     procedure "-GetPositiveTransferLine"(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; ZoneCode_P: Code[10]; BinCode_P: Code[20]; QuantityType_P: Option Quantity,"Qty. Outstanding"; ShowOnlyLines_P: Boolean) OutputQty_RP: Decimal

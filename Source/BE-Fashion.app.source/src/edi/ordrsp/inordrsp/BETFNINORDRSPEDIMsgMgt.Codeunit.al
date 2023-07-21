@@ -37,8 +37,6 @@ codeunit 5079341 "BET FN IN ORDRSP EDI Msg. Mgt." implements "BET FN IN EDI Mess
     procedure Archive(var RecordVariant: Variant; HideDialog: Boolean): Boolean
     var
         RecordRef: RecordRef;
-        BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header";
-        WasArchived: Boolean;
         RecordVariantIsNotINORDRSPHeaderErr: Label 'The given RecordVariant is not a valid IN ORDRSP Header record.';
     begin
         if not RecordVariant.IsRecord() then

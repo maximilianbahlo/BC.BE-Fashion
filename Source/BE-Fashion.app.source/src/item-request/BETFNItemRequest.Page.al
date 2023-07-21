@@ -290,9 +290,8 @@ page 5232591 "BET FN Item Request"
                         var
                             EmailAccount: Codeunit "Email Account";
                         begin
-                            if not EmailAccount.ValidateEmailAddresses(Rec."E-Mail") then begin
+                            if not EmailAccount.ValidateEmailAddresses(Rec."E-Mail") then
                                 Error(EmailInvalidErr);
-                            end;
                             CurrPage.SaveRecord();
                         end;
                     }
@@ -332,9 +331,7 @@ page 5232591 "BET FN Item Request"
                     trigger OnValidate(Value: Text)
                     var
                         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
-                        BarcodeScanMgt: Codeunit "BET FN Barcode Scan Mgt";
                         BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
-                        BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
                         Barcode: Code[20];
                     begin
                         BETFNItemRequestSetup.Get();

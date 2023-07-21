@@ -157,13 +157,11 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
                 end;
 
             Database::"BET FN Advice Line":
-                begin
-                    if WarehouseReceiptLine_PT."Qty. to Receive" > WarehouseReceiptLine_PT."Qty. Outstanding" then begin
-                        WarehouseReceiptLine_PT.Quantity := WarehouseReceiptLine_PT."Qty. to Receive" + WarehouseReceiptLine_PT."Qty. Received";
-                        WarehouseReceiptLine_PT."Qty. Outstanding" := WarehouseReceiptLine_PT.Quantity - WarehouseReceiptLine_PT."Qty. Received";
-                        WarehouseReceiptLine_PT."Qty. (Base)" := CalcBaseQty(WarehouseReceiptLine_PT, WarehouseReceiptLine_PT.Quantity);
-                        WarehouseReceiptLine_PT."Qty. Outstanding (Base)" := CalcBaseQty(WarehouseReceiptLine_PT, WarehouseReceiptLine_PT."Qty. Outstanding");
-                    end;
+                if WarehouseReceiptLine_PT."Qty. to Receive" > WarehouseReceiptLine_PT."Qty. Outstanding" then begin
+                    WarehouseReceiptLine_PT.Quantity := WarehouseReceiptLine_PT."Qty. to Receive" + WarehouseReceiptLine_PT."Qty. Received";
+                    WarehouseReceiptLine_PT."Qty. Outstanding" := WarehouseReceiptLine_PT.Quantity - WarehouseReceiptLine_PT."Qty. Received";
+                    WarehouseReceiptLine_PT."Qty. (Base)" := CalcBaseQty(WarehouseReceiptLine_PT, WarehouseReceiptLine_PT.Quantity);
+                    WarehouseReceiptLine_PT."Qty. Outstanding (Base)" := CalcBaseQty(WarehouseReceiptLine_PT, WarehouseReceiptLine_PT."Qty. Outstanding");
                 end;
         end;
     end;
@@ -196,7 +194,7 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         if (WhsReceiptLine_PT."BET FN Colour" = '') or (WhsReceiptLine_PT."BET FN Size Run" = '') or (WhsReceiptLine_PT."BET FN Size" = '') then begin
             if WhsReceiptLine_PT."Variant Code" <> '' then
                 WhsReceiptLine_PT."Variant Code" := '';
-        end else begin
+        end else
             if WhsReceiptLine_PT."Variant Code" <> '' then begin
                 Variant_LT.Get(WhsReceiptLine_PT."Item No.", WhsReceiptLine_PT."Variant Code");
                 WhsReceiptLine_PT.TestField("BET FN Colour", Variant_LT."BET FN Colour");
@@ -210,7 +208,6 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
                 Variant_LT.FindFirst();
                 WhsReceiptLine_PT."Variant Code" := Variant_LT.Code;
             end;
-        end;
     end;
 
     procedure ChangeOutstandQty_FN(WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")

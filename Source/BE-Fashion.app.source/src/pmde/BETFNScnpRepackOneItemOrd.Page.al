@@ -275,7 +275,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
     var
         BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup";
-        User_GT: Record "User Setup";
         PackageHeader_GT: Record "BET FN Package Header";
         WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
         ShippingUnit_GT: Record "BET FN Shipping Unit";
@@ -376,13 +375,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
     procedure EvaluateInput()
     var
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         ShippingUnit_LT: Record "BET FN Shipping Unit";
         EAN_LT: Record "BET FN EAN";
         PackageHeader_LT: Record "BET FN Package Header";
         PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
         PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
-        ScanMgt_LC: Codeunit "BET FN General Scan Mgt";
         MDEMultiPickWhseMgt_LC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         PickingCarriageFunctions_LC: Codeunit "BET FN Picking Carriage Funcs";
         NewPackageNo_L: Code[20];
@@ -400,7 +397,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         if Input_G = '' then
             exit;
 
-        if StrLen(Input_G) <= MaxStrLen(BEWarehouseSetup_GT."Scan Code Weight") then begin
+        if StrLen(Input_G) <= MaxStrLen(BEWarehouseSetup_GT."Scan Code Weight") then
             if Input_G = BEWarehouseSetup_GT."Scan Code Weight" then begin                  // Modus Gewicht
                 if CheckStep(3, Input_G) then begin
                     ModeWeight_G := true;
@@ -411,10 +408,9 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     ClearValues(2);
                 exit;
             end;
-        end;
 
         //1. Behälter
-        if StrLen(Input_G) <= MaxStrLen(PickingCarriageLine_LT.Barcode) then begin
+        if StrLen(Input_G) <= MaxStrLen(PickingCarriageLine_LT.Barcode) then
             if MDEMultiPickWhseMgt_LC.FindContainerNoFromBarCode(PickingCarriageLine_LT, Input_G) then begin
 
                 PickingCarriageHeader_LT.Get(PickingCarriageLine_LT."Document No.");
@@ -437,10 +433,9 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                 Hint_G := StrSubstNo(ScannedContainerLbl, PickingCarriageLine_GT.Barcode);
                 exit;
             end;
-        end;
 
         //2. EAN
-        if StrLen(Input_G) <= MaxStrLen(EAN_LT.Code) then begin
+        if StrLen(Input_G) <= MaxStrLen(EAN_LT.Code) then
             if EAN_LT.Get(Input_G) then begin                                      // EAN
                 if CheckStep(3, Input_G) then begin
                     if not GetItem(EAN_LT."Item No.") then begin
@@ -474,25 +469,21 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     ClearValues(2);
                 exit;
             end;
-        end;
         //3. Pakettyp
-        if StrLen(Input_G) <= MaxStrLen(ShippingUnit_LT.Code) then begin
-            if ShippingUnit_LT.Get(Input_G) then begin    // Pakettyp
-                                                          //Behälter muss als 1. gescannt werden
+        if StrLen(Input_G) <= MaxStrLen(ShippingUnit_LT.Code) then
+            if ShippingUnit_LT.Get(Input_G) then     // Pakettyp
+                                                     //Behälter muss als 1. gescannt werden
                 if CheckStep(2, Input_G) then begin
 
                     ShippingUnit_GT := ShippingUnit_LT;
                     ClearValues(9); // alles
                     Hint_G := StrSubstNo(ScannedPackageTypeLbl, ShippingUnit_GT.Code);
                     exit;
-                end else begin
+                end else
                     ClearValues(0);//alles;
-                end;
-            end;
-        end;
 
         //4. Gewicht
-        if ModeWeight_G then begin
+        if ModeWeight_G then
             if Evaluate(Weight_L, Input_G) then begin                               // Gewicht
                 if CheckStep(4, Input_G) then begin
                     if not CheckWeight(Weight_L) then begin
@@ -573,7 +564,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                 ClearValues(3);
                 exit;
             end;
-        end;
 
         ClearValues(5);                                                          // ungültiger Wert
     end;
@@ -674,20 +664,18 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         exit(false);
                 end;
             3: // EAN
-                begin
-                    //Behälter muss gescannt sein
-                    if PickingCarriageLine_GT."Document No." = '' then begin
-                        SetError(ScanContainerNoErr);
-                        exit;
-                    end;
-                    //WA wird über EAN Scan und Paket ermittelt, da N WAs drin stecken
-                    //      if not CheckWhseShipment then
-                    //        Exit(false);
-                    //      if not CheckPackageType then
-                    //        Exit(false);
-                    //      if not CheckPackage then
-                    //        Exit(false);
+                //Behälter muss gescannt sein
+                if PickingCarriageLine_GT."Document No." = '' then begin
+                    SetError(ScanContainerNoErr);
+                    exit;
                 end;
+            //WA wird über EAN Scan und Paket ermittelt, da N WAs drin stecken
+            //      if not CheckWhseShipment then
+            //        Exit(false);
+            //      if not CheckPackageType then
+            //        Exit(false);
+            //      if not CheckPackage then
+            //        Exit(false);
             4: // Gewicht
                 begin
                     if EAN_GT.Code = '' then begin
@@ -980,9 +968,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     QtyEanTotal_G := 0;
                 end;
             5: // ungültiger Wert
-                begin
-                    SetError(StrSubstNo(InvalidValueOnePlaceHolderErr, Input_G));
-                end;
+                SetError(StrSubstNo(InvalidValueOnePlaceHolderErr, Input_G));
         end;
         Input_G := '';
     end;
@@ -1080,23 +1066,19 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     procedure CheckBeforePosting(ShowError_P: Boolean): Boolean
     var
         PackageHeader_LT: Record "BET FN Package Header";
-        UserSetup_LT: Record "User Setup";
         PackWithNoWeight_L: Integer;
     begin
         UpdateQuantities();
-        if PackageCount_G = 0 then begin
+        if PackageCount_G = 0 then
             if ShowError_P then begin
                 SetError(StrSubstNo(NoPackageForWhsShipmentErr, WarehouseShipmentHeader_GT."No."));
                 exit(false);
-            end else begin
+            end else
                 if not Confirm(NoPackageScanErr, false, WarehouseShipmentHeader_GT."No.") then
                     exit(false);
-            end;
-        end;
-        if QtyTotalToPack_G > 0 then begin
+        if QtyTotalToPack_G > 0 then
             if not Confirm(NotCompletlyScannedErr, false, WarehouseShipmentHeader_GT."No.", QtyTotalToPack_G) then
                 exit(false);
-        end;
 
         PackageHeader_LT.SetCurrentKey("Shipment No.");
         PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_GT."No.");
@@ -1105,15 +1087,13 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                 if PackageHeader_LT.Weight = 0 then
                     PackWithNoWeight_L += 1;
             until PackageHeader_LT.Next() = 0;
-        if PackWithNoWeight_L > 0 then begin
+        if PackWithNoWeight_L > 0 then
             if ShowError_P then begin
                 SetError(StrSubstNo(PackagesWithoutWeightErr, WarehouseShipmentHeader_GT."No."));
                 exit(false);
-            end else begin
+            end else
                 if Confirm(PackagesWithoutWeightErr, true, PackWithNoWeight_L) then
                     exit(false);
-            end;
-        end;
 
         exit(true);
     end;

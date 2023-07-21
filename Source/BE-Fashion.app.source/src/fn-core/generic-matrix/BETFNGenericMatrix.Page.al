@@ -1540,13 +1540,12 @@ page 5232667 "BET FN Generic Matrix"
 
         RecRef.GetTable(TempBETFNGenericMatrix);
 
-        for I := 1 to 40 do begin
+        for I := 1 to 40 do
             if RecRef.FieldExist(I + 1000) then begin
                 FieldRef := RecRef.Field(I + 1000);
                 SizeCaptionArray[I] := FieldRef.Value();
                 SizeSelectionCaptionArray[I] := StrSubstNo('Select %1', FieldRef.Value());
             end;
-        end;
     end;
 
     /// <summary>
@@ -1558,7 +1557,6 @@ page 5232667 "BET FN Generic Matrix"
     /// <returns></returns>
     local procedure IncreaseSelection(SizeField: Code[10]; var SelectionField: Integer; FieldNo: Integer): Boolean
     var
-        BETFNGenericMatrix: Record "BET FN Generic Matrix";
         Str: Text;
         FieldAsInt: Integer;
         IsHandled: Boolean;
@@ -1571,13 +1569,12 @@ page 5232667 "BET FN Generic Matrix"
         Str := Format(SizeField);
         Evaluate(FieldAsInt, Str);
 
-        if (Rec."Line Type" = Rec."Line Type"::Inventory) or (Rec."Line Type" = Rec."Line Type"::Availability) then begin
+        if (Rec."Line Type" = Rec."Line Type"::Inventory) or (Rec."Line Type" = Rec."Line Type"::Availability) then
             if (FieldAsInt > 0) and ((SelectionField + 1) <= FieldAsInt) then begin
                 SelectionField := SelectionField + 1;
                 SaveSelectionInRecord(1, FieldNo);
                 exit(true);
             end;
-        end;
         exit(false);
     end;
 
@@ -1596,13 +1593,12 @@ page 5232667 "BET FN Generic Matrix"
         if IsHandled then
             exit;
 
-        if (Rec."Line Type" = Rec."Line Type"::Inventory) or (Rec."Line Type" = Rec."Line Type"::Availability) then begin
+        if (Rec."Line Type" = Rec."Line Type"::Inventory) or (Rec."Line Type" = Rec."Line Type"::Availability) then
             if ((SelectionField - 1) >= 0) then begin
                 SelectionField := SelectionField - 1;
                 SaveSelectionInRecord(-1, FieldNo);
                 exit(true);
             end;
-        end;
         exit(false);
     end;
 
@@ -1617,7 +1613,6 @@ page 5232667 "BET FN Generic Matrix"
         TempBETFNGenericMatrixRecCopy: Record "BET FN Generic Matrix" temporary;
         RecRef: RecordRef;
         FieldRef: FieldRef;
-        EntryNo: Integer;
         NextLineNo: Integer;
         IsHandled: Boolean;
     begin
@@ -1782,7 +1777,7 @@ page 5232667 "BET FN Generic Matrix"
 
                             // Get Size and save FieldNo to insert selection amount in matrix
                             RecRef.GetTable(Rec);
-                            for i := 1001 to 1040 do begin
+                            for i := 1001 to 1040 do
                                 if RecRef.FieldExist(i) then begin
                                     FieldRef := RecRef.Field(i);
                                     SizeMatch := FieldRef.Value();
@@ -1791,10 +1786,9 @@ page 5232667 "BET FN Generic Matrix"
                                         i := 1040; // Break loop
                                     end;
                                 end;
-                            end;
                             RecRef.Close();
                         end;
-                        if (SizeRunMatch <> '') and (ItemNoMatch <> '') and (SizeMatch <> '') then begin
+                        if (SizeRunMatch <> '') and (ItemNoMatch <> '') and (SizeMatch <> '') then
                             if (ItemRequestLine.Colour = Rec.Colour) and (ItemRequestLine."Transfer-from Code" = Rec."Location Code") then begin
                                 // Set selection amount in the right field
                                 RecRef.GetTable(Rec);
@@ -1808,7 +1802,6 @@ page 5232667 "BET FN Generic Matrix"
                                 SizeFieldNo := 0;
                                 SizeMatch := '';
                             end;
-                        end;
                     until Rec.Next() = 0;
             until ItemRequestLine.Next() = 0;
     end;

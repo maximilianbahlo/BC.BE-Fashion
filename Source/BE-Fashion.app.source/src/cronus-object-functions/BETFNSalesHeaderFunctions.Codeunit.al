@@ -808,12 +808,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
         //Execute checks
         Location.Get(SalesHeader."Location Code");
-        if not Location."Require Shipment" then begin
+        if not Location."Require Shipment" then
             if WithError then
                 Error(LocationInvalidErr, Location.Code, BETFNSalesChannel.Code, Location.FieldCaption("Require Shipment"))
             else
                 exit(false);
-        end;
 
         exit(true);
     end;

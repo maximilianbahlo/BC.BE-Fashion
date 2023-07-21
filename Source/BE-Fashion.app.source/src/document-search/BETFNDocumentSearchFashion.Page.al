@@ -551,18 +551,16 @@ page 5407525 "BET FN Document Search Fashion"
                     SalesHeaderArchive_LT.Reset();
                     SalesHeaderArchive_LT.SetRange("Document Type", DocumentSearch_PT."Source Subtype");
                     SalesHeaderArchive_LT.SetRange("No.", DocumentSearch_PT."Source No.");
-                    if SalesHeaderArchive_LT.FindFirst() then begin
+                    if SalesHeaderArchive_LT.FindFirst() then
                         Page.Run(0, SalesHeaderArchive_LT);
-                    end;
                 end;
             Database::"Purchase Header Archive":
                 begin
                     PurchHeaderArchive_LT.Reset();
                     PurchHeaderArchive_LT.SetRange("Document Type", DocumentSearch_PT."Source Subtype");
                     PurchHeaderArchive_LT.SetRange("No.", DocumentSearch_PT."Source No.");
-                    if PurchHeaderArchive_LT.FindFirst() then begin
+                    if PurchHeaderArchive_LT.FindFirst() then
                         Page.Run(0, PurchHeaderArchive_LT);
-                    end;
                 end;
             Database::"Sales Invoice Header":
                 begin
@@ -739,13 +737,12 @@ page 5407525 "BET FN Document Search Fashion"
         TempDocumentSearchBuffer_GTT.Reset();
         TempDocumentSearchBuffer_GTT.DeleteAll();
 
-        if Rec.FindSet() then begin
+        if Rec.FindSet() then
             repeat
                 TempDocumentSearchBuffer_GTT.Init();
                 TempDocumentSearchBuffer_GTT := Rec;
                 TempDocumentSearchBuffer_GTT.Insert();
             until Rec.Next() = 0;
-        end;
 
         if Rec.FindFirst() then;
     end;
@@ -787,15 +784,13 @@ page 5407525 "BET FN Document Search Fashion"
         case Rec."Source Type" of
             Database::"Sales Header",
             Database::"Purchase Header":
-                begin
-                    case Rec."Source Subtype" of
-                        1:
-                            exit('Standard');        //schwarz Auftrag
-                        2:
-                            exit('Attention');      //rot     ungeb. Rechnung
-                        3:
-                            exit('Ambiguous');    //gelb    ungeb. Gutschrift
-                    end;
+                case Rec."Source Subtype" of
+                    1:
+                        exit('Standard');        //schwarz Auftrag
+                    2:
+                        exit('Attention');      //rot     ungeb. Rechnung
+                    3:
+                        exit('Ambiguous');    //gelb    ungeb. Gutschrift
                 end;
             Database::"Sales Header Archive",
           Database::"Purchase Header Archive":

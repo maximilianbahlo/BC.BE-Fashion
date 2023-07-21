@@ -281,7 +281,6 @@ table 5079390 "BET FN Receipt Book"
         SalesHeader_LT: Record "Sales Header";
         AdviceHeader_LT: Record "BET FN Advice Header";
         GetSourceDocInbound_LC: Codeunit "Get Source Doc. Inbound";
-        GetSourceDocInboundFunc_LC: Codeunit "BET FN Get Src Doc Inbnd Func";
         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
         IsHandled: Boolean;
     begin

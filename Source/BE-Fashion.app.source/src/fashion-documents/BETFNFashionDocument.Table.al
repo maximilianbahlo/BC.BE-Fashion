@@ -42,9 +42,6 @@ table 5232722 "BET FN Fashion Document"
 
             trigger OnValidate()
             var
-                BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-                FileManagement: Codeunit "File Management";
-                FileNameErr: Label '%1 is not a valide file name.', Comment = '%1 = file name';
                 StorageTypeEmptyErr: Label 'The attachment type cannot be empty.';
                 StorageTypeErr: Label 'The storage type of this attachment type cannot be embedded.';
             begin
@@ -95,10 +92,9 @@ table 5232722 "BET FN Fashion Document"
                     BETFNColoursAssigned.FilterGroup(0);
                     if Page.RunModal(0, BETFNColoursAssigned) = Action::LookupOK then
                         Validate("Colour Code", BETFNColoursAssigned."Colour Code");
-                end else begin
+                end else
                     if Page.RunModal(0, BETFNColour) = Action::LookupOK then
                         Validate("Colour Code", BETFNColour.Code);
-                end;
             end;
 
             trigger OnValidate()
@@ -109,7 +105,7 @@ table 5232722 "BET FN Fashion Document"
                 FieldMustNotBeSetErr: Label '%1 must not be set if you want to remove the colour code.', Comment = '%1';
                 ColourNotFoundErr: Label 'Colour %1 is not assigned to item %2.', Comment = '%1 %2';
             begin
-                if "Colour Code" <> '' then begin
+                if "Colour Code" <> '' then
                     if "Source Table" = Database::Item then begin
                         BETFNColoursAssigned.Reset();
                         Item.GetBySystemId("Source SystemId");
@@ -117,10 +113,8 @@ table 5232722 "BET FN Fashion Document"
                         BETFNColoursAssigned.SetRange("Colour Code", "Colour Code");
                         if BETFNColoursAssigned.IsEmpty() then
                             Error(ColourNotFoundErr, "Colour Code", Item."No.");
-                    end else begin
+                    end else
                         BETFNColour.Get("Colour Code");
-                    end;
-                end;
 
                 if "Show in Colours Assigned" and ("Colour Code" = '') then
                     Error(FieldMustNotBeSetErr, FieldCaption("Show in Colours Assigned"));

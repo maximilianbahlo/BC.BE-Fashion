@@ -258,9 +258,8 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
     begin
         // [edi] Create OUT DESADV after posting Drop Shipment
-        if SalesShipmentHeader.Get(SalesShptNo) then begin
+        if SalesShipmentHeader.Get(SalesShptNo) then
             BETFNEDIExportMgt.CreateEdiExportHandlerEntry(Database::"Sales Shipment Header", 0, SalesShptNo, BETFNEDIExportHandler."EDI Document Type"::"OUT DESADV", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, false, 0);
-        end;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnAfterDeleteAfterPosting", '', false, false)]

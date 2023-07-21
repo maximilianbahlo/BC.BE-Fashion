@@ -165,11 +165,9 @@ page 5407726 "BET FN MDE Picking Stats Info"
         MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
         MDEInformationMgt_GC: Codeunit "BET FN MDE Information Mgt";
         DeactivateScan_G: Boolean;
-        LocationCode_G: Code[10];
         ValueIsNotValidErr: Label '%1 %2 is not valid.', Comment = '%1 %2';
         BinContentLbl: Label 'Bin';
         LogisticDocumentLbl: Label 'Logistic Document';
-        SwitchDocTypLbl: Label 'Whse.Shipment/Picking';
         LogisticType_G: Option WarehouseShipment,WarehouseActivity;
         Quantity_G: Decimal;
         OutstandingQuantity_G: Decimal;
@@ -199,15 +197,13 @@ page 5407726 "BET FN MDE Picking Stats Info"
     local procedure ValidateScanField(Value: Text)
     begin
         if (not DeactivateScan_G) then begin
-            if Value <> '' then begin
+            if Value <> '' then
                 if not MDEInformationMgt_GC.LookUpLogisticDocument(WarehouseActivityHeader_GT, WarehouseShipmentHeader_GT, Value, LogisticType_G) then
                     PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value))
                 else
                     CalcValues();
-            end;
-        end else begin
+        end else
             PlaySound(Enum::"BET ADD AudioType"::Error, '');
-        end;
         ClearPutBox();
     end;
 
@@ -257,8 +253,6 @@ page 5407726 "BET FN MDE Picking Stats Info"
     end;
 
     local procedure StartNodeQuantityField(Value_P: Text)
-    var
-        DecimalBuffer_L: Decimal;
     begin
     end;
 

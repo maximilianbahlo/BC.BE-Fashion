@@ -131,7 +131,6 @@ page 5407694 "BET FN MDE Package Statistic"
 
     var
         WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
-        WarehouseShipmentLine_GT: Record "Warehouse Shipment Line";
         Customer_GT: Record Customer;
         PackageHeader_GT: Record "BET FN Package Header";
         PackageHeader2_GT: Record "BET FN Package Header";
@@ -142,9 +141,7 @@ page 5407694 "BET FN MDE Package Statistic"
         NumberOfLines_G: Integer;
         NumberOfPackage_G: Integer;
         TotalWeight_G: Decimal;
-        TotalWSQuantity_G: Decimal;
         TotalPQuantity_G: Decimal;
-        Details_G: Option "True","False";
         PQuantity_G: Decimal;
         PWeight_G: Decimal;
         [InDataSet]
@@ -178,7 +175,7 @@ page 5407694 "BET FN MDE Package Statistic"
         TotalPQuantity_G := 0;
 
         PackageHeader2_GT.SetRange("Shipment No.", WarehouseShipmentHeader_GT."No.");
-        if PackageHeader2_GT.FindSet() then begin
+        if PackageHeader2_GT.FindSet() then
             repeat
                 NumberOfPackage_G := NumberOfPackage_G + 1;
                 TotalWeight_G := TotalWeight_G + PackageHeader2_GT.Weight;
@@ -187,7 +184,6 @@ page 5407694 "BET FN MDE Package Statistic"
                 PackageLine_GT.CalcSums(Quantity);
                 TotalPQuantity_G := TotalPQuantity_G + PackageLine_GT.Quantity;
             until PackageHeader2_GT.Next() = 0;
-        end;
     end;
 }
 

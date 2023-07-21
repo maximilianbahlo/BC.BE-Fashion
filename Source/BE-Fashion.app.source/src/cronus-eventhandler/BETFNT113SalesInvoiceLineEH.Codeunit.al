@@ -21,10 +21,9 @@ codeunit 5407629 "BET FN T113SalesInvoiceLineEH"
     var
         SalesInvoiceLineFunctions_LC: Codeunit "BET FN Sales Invoice Ln Funcs";
     begin
-        if RunTrigger and not Rec.IsTemporary() then begin
+        if RunTrigger and not Rec.IsTemporary() then
             // [commission] Delete Posted Document Commission Line.
             SalesInvoiceLineFunctions_LC.DeletePstdDocCommissionLines_FN(Rec);
-        end;
     end;
 }
 

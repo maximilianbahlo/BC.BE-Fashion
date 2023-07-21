@@ -52,13 +52,9 @@ report 5079351 "BET FN Calculate Stock Depr"
                         CalcFields("Cost Amount (Actual)");
                         case StocktakingDepreciation."Calculation Base" of
                             StocktakingDepreciation."Calculation Base"::"Current Inventory":
-                                begin
-                                    QuantBuffer_L := "Remaining Quantity";
-                                end;
+                                QuantBuffer_L := "Remaining Quantity";
                             StocktakingDepreciation."Calculation Base"::"Inventory at Stocktaking Date":
-                                begin
-                                    QuantBuffer_L := Quantity;
-                                end;
+                                QuantBuffer_L := Quantity;
                         end;
                         if Quantity <> 0 then
                             ActualPrice_G := "Cost Amount (Actual)" / Quantity;

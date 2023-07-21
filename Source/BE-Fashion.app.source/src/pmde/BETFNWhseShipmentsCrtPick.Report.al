@@ -80,15 +80,15 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
                     CreatePickParameters: Record "Create Pick Parameters";
                 begin
                     //Error('Anzahl WAs: '+FORMAT("Warehouse Shipment Header".COUNT));
-                    CreatePickParameters."Assigned ID" := AssignedID;
+                    CreatePickParameters."Assigned ID" := AssignedIDGlobal;
                     CreatePickParameters."Whse. Document" := 1;
                     CreatePickParameters."Sorting Method" := SortActivity;
                     CreatePickParameters."Whse. Document Type" := 1;
                     CreatePickParameters."Max No. of Source Doc." := 0;
                     CreatePickParameters."Max No. of Lines" := 0;
                     CreatePickParameters."Per Zone" := false;
-                    CreatePickParameters."Do Not Fill Qty. to Handle" := DoNotFillQtytoHandle;
-                    CreatePickParameters."Breakbulk Filter" := BreakbulkFilter;
+                    CreatePickParameters."Do Not Fill Qty. to Handle" := DoNotFillQtytoHandleGlobal;
+                    CreatePickParameters."Breakbulk Filter" := BreakbulkFilterGlobal;
                     CreatePickParameters."Per Bin" := false;
                     CreatePick.SetParameters(CreatePickParameters);
 
@@ -108,7 +108,7 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
                 group(Options)
                 {
                     Caption = 'Options';
-                    field(AssignedID; AssignedID)
+                    field(AssignedID; AssignedIDGlobal)
                     {
                         ApplicationArea = Warehouse;
                         Caption = 'Assigned User ID';
@@ -126,7 +126,7 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
                             LookupWhseEmployee.SetTableView(WhseEmployee);
                             if LookupWhseEmployee.RunModal() = Action::LookupOK then begin
                                 LookupWhseEmployee.GetRecord(WhseEmployee);
-                                AssignedID := WhseEmployee."User ID";
+                                AssignedIDGlobal := WhseEmployee."User ID";
                             end;
                         end;
 
@@ -134,8 +134,8 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
                         var
                             WhseEmployee: Record "Warehouse Employee";
                         begin
-                            if AssignedID <> '' then
-                                WhseEmployee.Get(AssignedID, Location.Code);
+                            if AssignedIDGlobal <> '' then
+                                WhseEmployee.Get(AssignedIDGlobal, Location.Code);
                         end;
                     }
                     field(SortingMethodForActivityLines; SortActivity)
@@ -145,19 +145,19 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
                         MultiLine = true;
                         ToolTip = 'Specifies the method by which the lines in the instruction will be sorted. The options are by item, document, shelf or bin (if the location uses bins, this functions as the bin code), due date, bin ranking, or action type.';
                     }
-                    field(BreakbulkFilter; BreakbulkFilter)
+                    field(BreakbulkFilter; BreakbulkFilterGlobal)
                     {
                         ApplicationArea = Warehouse;
                         Caption = 'Set Breakbulk Filter';
                         ToolTip = 'Specifies if you want the program to hide intermediate break-bulk lines when an entire larger unit of measure is converted to a smaller unit of measure and picked completely.';
                     }
-                    field(DoNotFillQtytoHandle; DoNotFillQtytoHandle)
+                    field(DoNotFillQtytoHandle; DoNotFillQtytoHandleGlobal)
                     {
                         ApplicationArea = Warehouse;
                         Caption = 'Do Not Fill Qty. to Handle';
                         ToolTip = 'Specifies if you want to manually fill in the Quantity to Handle field on each line.';
                     }
-                    field(PrintDoc; PrintDoc)
+                    field(PrintDoc; PrintDocGlobal)
                     {
                         ApplicationArea = Warehouse;
                         Caption = 'Print Document';
@@ -174,7 +174,7 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
         trigger OnOpenPage()
         begin
             if Location."Use ADCS" then
-                DoNotFillQtytoHandle := true;
+                DoNotFillQtytoHandleGlobal := true;
             SortActivity := SortActivity::"Bin Ranking";
         end;
     }
@@ -203,7 +203,7 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
                     WhseActivHeader.SortWhseDoc();
             until WhseActivHeader.Next() = 0;
 
-            if PrintDoc then begin
+            if PrintDocGlobal then begin
                 IsHandled := false;
                 if not IsHandled then
                     Report.Run(Report::"Picking List", false, false, WhseActivHeader);
@@ -227,15 +227,15 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
         CreatePick: Codeunit "Create Pick";
         FirstActivityNo: Code[20];
         LastActivityNo: Code[20];
-        AssignedID: Code[50];
+        AssignedIDGlobal: Code[50];
         SortActivity: Enum "Whse. Activity Sorting Method";
-        PrintDoc: Boolean;
+        PrintDocGlobal: Boolean;
         EverythingHandled: Boolean;
         WhseWkshLineFound: Boolean;
         HideValidationDialog: Boolean;
         HideNothingToHandleErr: Boolean;
-        DoNotFillQtytoHandle: Boolean;
-        BreakbulkFilter: Boolean;
+        DoNotFillQtytoHandleGlobal: Boolean;
+        BreakbulkFilterGlobal: Boolean;
         SingleActivCreatedMsg: Label '%1 activity no. %2 has been created.%3', Comment = '%1=WhseActivHeader.Type;%2=Whse. Activity No.;%3=Concatenates ExpiredItemMessageText';
         SingleActivAndWhseShptCreatedMsg: Label '%1 activity no. %2 has been created.\For Warehouse Shipment lines that have existing Pick Worksheet lines, no %3 lines have been created.%4', Comment = '%1=WhseActivHeader.Type;%2=Whse. Activity No.;%3=WhseActivHeader.Type;%4=Concatenates ExpiredItemMessageText';
         MultipleActivCreatedMsg: Label '%1 activities no. %2 to %3 have been created.%4', Comment = '%1=WhseActivHeader.Type;%2=First Whse. Activity No.;%3=Last Whse. Activity No.;%4=Concatenates ExpiredItemMessageText';
@@ -264,7 +264,7 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
                       StrSubstNo(
                         MultipleActivAndWhseShptCreatedMsg, Format(WhseActivHeader.Type), FirstActivityNo, LastActivityNo,
                         Format(WhseActivHeader.Type), CannotBeHandledReason));
-            end else begin
+            end else
                 if FirstActivityNo = LastActivityNo then
                     Message(
                       StrSubstNo(SingleActivCreatedMsg, Format(WhseActivHeader.Type), FirstActivityNo, CannotBeHandledReason))
@@ -272,7 +272,6 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
                     Message(
                       StrSubstNo(MultipleActivCreatedMsg, Format(WhseActivHeader.Type),
                         FirstActivityNo, LastActivityNo, CannotBeHandledReason));
-            end;
         end;
         exit(EverythingHandled);
     end;
@@ -289,21 +288,20 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
 
     local procedure GetLocation(LocationCode: Code[10])
     begin
-        if Location.Code <> LocationCode then begin
+        if Location.Code <> LocationCode then
             if LocationCode = '' then
                 Clear(Location)
             else
                 Location.Get(LocationCode);
-        end;
     end;
 
     procedure Initialize(AssignedID2: Code[50]; SortActivity2: Enum "Whse. Activity Sorting Method"; PrintDoc2: Boolean; DoNotFillQtytoHandle2: Boolean; BreakbulkFilter2: Boolean)
     begin
-        AssignedID := AssignedID2;
+        AssignedIDGlobal := AssignedID2;
         SortActivity := SortActivity2;
-        PrintDoc := PrintDoc2;
-        DoNotFillQtytoHandle := DoNotFillQtytoHandle2;
-        BreakbulkFilter := BreakbulkFilter2;
+        PrintDocGlobal := PrintDoc2;
+        DoNotFillQtytoHandleGlobal := DoNotFillQtytoHandle2;
+        BreakbulkFilterGlobal := BreakbulkFilter2;
     end;
 
     procedure OnAfterPostReport(var FirstActivityNo_P: Code[20]; var LastActivityNo_P: Code[20])

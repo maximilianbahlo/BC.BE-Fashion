@@ -16,7 +16,6 @@ codeunit 5079222 "BET FN Copy Item Mgt"
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
         BETFNColoursAssigned2: Record "BET FN Colours Assigned";
-        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
     begin
         if CopyItemBuffer."BET FN Copy Only Colours" then begin
             BETFNColoursAssigned.Reset();
@@ -41,13 +40,12 @@ codeunit 5079222 "BET FN Copy Item Mgt"
     var
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
     begin
-        if CopyItemBuffer."BET FN Copy Fashion Documents" then begin
+        if CopyItemBuffer."BET FN Copy Fashion Documents" then
             BETFNFashionDocumentMgt.CopyDocumentsEx(
                 Database::Item, SourceItem.SystemId,
                 Database::Item, TargetItem.SystemId,
                 false
             );
-        end;
     end;
 
     /// <summary>
@@ -208,13 +206,12 @@ codeunit 5079222 "BET FN Copy Item Mgt"
     var
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
     begin
-        if CopyItemBuffer."BET FN Copy Fashion Documents" then begin
+        if CopyItemBuffer."BET FN Copy Fashion Documents" then
             BETFNFashionDocumentMgt.CopyDocumentsEx(
                 Database::"BET FN Colours Assigned", BETFNColoursAssigned.SystemId,
                 Database::"BET FN Colours Assigned", BETFNColoursAssigned2.SystemId,
                 false
             );
-        end;
     end;
 
     /// <summary>
@@ -255,14 +252,13 @@ codeunit 5079222 "BET FN Copy Item Mgt"
 
         BETFNWashingLabelsAssignedSource.Reset();
         BETFNWashingLabelsAssignedSource.SetRange("Item No.", SourceItem."No.");
-        if BETFNWashingLabelsAssignedSource.FindSet(true) then begin
+        if BETFNWashingLabelsAssignedSource.FindSet(true) then
             repeat
                 BETFNWashingLabelsAssignedTarget.Init();
                 BETFNWashingLabelsAssignedTarget := BETFNWashingLabelsAssignedSource;
                 BETFNWashingLabelsAssignedTarget."Item No." := TargetItem."No.";
                 BETFNWashingLabelsAssignedTarget.Insert(true);
             until BETFNWashingLabelsAssignedSource.Next() = 0;
-        end;
     end;
 
     /// <summary>
@@ -281,14 +277,13 @@ codeunit 5079222 "BET FN Copy Item Mgt"
 
         BETFNModelPropertySource.Reset();
         BETFNModelPropertySource.SetRange("Item No.", SourceItem."No.");
-        if BETFNModelPropertySource.FindSet(true) then begin
+        if BETFNModelPropertySource.FindSet(true) then
             repeat
                 BETFNModelPropertyTarget.Init();
                 BETFNModelPropertyTarget := BETFNModelPropertySource;
                 BETFNModelPropertyTarget."Item No." := TargetItem."No.";
                 BETFNModelPropertyTarget.Insert(true);
             until BETFNModelPropertySource.Next() = 0;
-        end;
     end;
 
     /// <summary>
@@ -307,7 +302,7 @@ codeunit 5079222 "BET FN Copy Item Mgt"
 
         BETFNProcessChainHeaderSource.Reset();
         BETFNProcessChainHeaderSource.SetRange("Item No.", SourceItem."No.");
-        if BETFNProcessChainHeaderSource.FindSet(true) then begin
+        if BETFNProcessChainHeaderSource.FindSet(true) then
             repeat
                 BETFNProcessChainHeaderTarget.Init();
                 ;
@@ -317,7 +312,6 @@ codeunit 5079222 "BET FN Copy Item Mgt"
                 BETFNProcessChainHeaderTarget.Insert(true);
                 CopyModelProcedureLines(BETFNProcessChainHeaderSource, BETFNProcessChainHeaderTarget);
             until BETFNProcessChainHeaderSource.Next() = 0;
-        end;
     end;
 
     /// <summary>
@@ -333,7 +327,7 @@ codeunit 5079222 "BET FN Copy Item Mgt"
         BETFNModelProcedureLineSource.Reset();
         BETFNModelProcedureLineSource.SetRange("Process Chain No.", SourceBETFNProcessChainHeader."No.");
         BETFNModelProcedureLineSource.SetRange("Item No.", SourceBETFNProcessChainHeader."Item No.");
-        if BETFNModelProcedureLineSource.FindSet(true) then begin
+        if BETFNModelProcedureLineSource.FindSet(true) then
             repeat
                 BETFNModelProcedureLineTarget.Init();
                 BETFNModelProcedureLineTarget := BETFNModelProcedureLineSource;
@@ -345,7 +339,6 @@ codeunit 5079222 "BET FN Copy Item Mgt"
                 BETFNModelProcedureLineTarget.Status := BETFNModelProcedureLineTarget.Status::Open;
                 BETFNModelProcedureLineTarget.Insert(true);
             until BETFNModelProcedureLineSource.Next() = 0;
-        end;
     end;
 
     /// <summary>
@@ -365,7 +358,7 @@ codeunit 5079222 "BET FN Copy Item Mgt"
 
         BETFNColourPositionMatrixSource.Reset();
         BETFNColourPositionMatrixSource.SetRange("Item No.", SourceItem."No.");
-        if BETFNColourPositionMatrixSource.FindSet(true) then begin
+        if BETFNColourPositionMatrixSource.FindSet(true) then
             repeat
                 if BETFNColoursAssigned.Get(TargetItem."No.", BETFNColourPositionMatrixSource.Colour) then begin
                     BETFNColourPositionMatrixTarget.Init();
@@ -374,7 +367,6 @@ codeunit 5079222 "BET FN Copy Item Mgt"
                     BETFNColourPositionMatrixTarget.Insert(true);
                 end;
             until BETFNColourPositionMatrixSource.Next() = 0;
-        end;
     end;
 
     /// <summary>
@@ -390,13 +382,12 @@ codeunit 5079222 "BET FN Copy Item Mgt"
     begin
         BETFNColourPositionSource.Reset();
         BETFNColourPositionSource.SetRange("Item No.", SourceItem."No.");
-        if BETFNColourPositionSource.FindSet(true) then begin
+        if BETFNColourPositionSource.FindSet(true) then
             repeat
                 BETFNColourPositionTarget.Init();
                 BETFNColourPositionTarget := BETFNColourPositionSource;
                 BETFNColourPositionTarget."Item No." := TargetItem."No.";
                 BETFNColourPositionTarget.Insert(true);
             until BETFNColourPositionSource.Next() = 0;
-        end;
     end;
 }

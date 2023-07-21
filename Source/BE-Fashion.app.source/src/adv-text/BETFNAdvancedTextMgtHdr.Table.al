@@ -175,9 +175,8 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
 
             trigger OnValidate()
             begin
-                if ("Text Category Code" <> xRec."Text Category Code") then begin
+                if ("Text Category Code" <> xRec."Text Category Code") then
                     ValidateTextCategoryCode("Source Table", "Text Category Code", -1);
-                end;
             end;
         }
         field(23; "Text Category Description"; Text[50])
@@ -436,13 +435,12 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
 
         AdvancedTextMgtLine_LT.Reset();
         AdvancedTextMgtLine_LT.SetRange("Advanced Text Mgt. No.", "Entry No.");
-        if AdvancedTextMgtLine_LT.FindSet(false) then begin
+        if AdvancedTextMgtLine_LT.FindSet(false) then
             repeat
                 TempCommentLine_LTT."Line No." := TempCommentLine_LTT."Line No." + 1;
                 TempCommentLine_LTT.Comment := AdvancedTextMgtLine_LT.Text;
                 TempCommentLine_LTT.Insert();
             until AdvancedTextMgtLine_LT.Next() = 0;
-        end;
 
         // TODO beterna KWE 11.07.19 - Derzeit eingeschränkter Funktionsumfang bis AL-Konvertierung
         BigTextDialog_LP.AddBigTextLines(TempCommentLine_LTT);
@@ -450,7 +448,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
             BigTextDialog_LP.GetBigTextLines(TempCommentLine_LTT);
             if not AdvancedTextMgtLine_LT.IsEmpty() then
                 AdvancedTextMgtLine_LT.DeleteAll();
-            if TempCommentLine_LTT.Find('-') then begin
+            if TempCommentLine_LTT.Find('-') then
                 repeat
                     AdvancedTextMgtLine_LT.Init();
                     AdvancedTextMgtLine_LT."Advanced Text Mgt. No." := "Entry No.";
@@ -458,7 +456,6 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
                     AdvancedTextMgtLine_LT.Text := TempCommentLine_LTT.Comment;
                     AdvancedTextMgtLine_LT.Insert(true);
                 until TempCommentLine_LTT.Next() = 0;
-            end;
         end;
     end;
 
@@ -466,7 +463,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
     var
         i: Integer;
     begin
-        for i := 1 to ArrayLen(SourceArray_P) do begin
+        for i := 1 to ArrayLen(SourceArray_P) do
             case i of
                 1:
                     begin
@@ -493,7 +490,6 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
                         "Source Field 4" := SourceArray_P[i] [3];
                     end;
             end;
-        end;
 
         "Source Table" := TableNo_P;
     end;

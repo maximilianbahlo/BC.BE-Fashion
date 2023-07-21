@@ -364,12 +364,11 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         AdmeasProdRecordingHeader_LT: Record "BET FN Admeas Prod Rcdg Hdr";
     begin
         // beterna FD 22.06.17
-        if AdmeasProdRecordingHeader_LT.CreateNewRecording(AdmeasProdDev_PT, AdmeasProdRecordingHeader_LT, Confirm_P) then begin
+        if AdmeasProdRecordingHeader_LT.CreateNewRecording(AdmeasProdDev_PT, AdmeasProdRecordingHeader_LT, Confirm_P) then
             if Confirm_P then begin
                 AdmeasProdRecordingHeader_LT.SetRecFilter();
                 Page.Run(Page::"BET FN Admeasurement Prod Rcdg", AdmeasProdRecordingHeader_LT);
             end;
-        end;
     end;
 
     procedure TransferTemplate(var AdmeasProdDev_PT: Record "BET FN Admeas Prod Dvlpmt")
@@ -494,10 +493,9 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         CannotBeReleasedErr: Label '%1 %2 cannot be released, because of existing open recordings.', Comment = '%1, %2';
     begin
         // beterna FD 22.06.17...
-        if P_Status = P_Status::Released then begin
+        if P_Status = P_Status::Released then
             if not CheckOpenRecordings(LP_AdmeasurementScale) then
                 Error(CannotBeReleasedErr, TableCaption(), LP_AdmeasurementScale."No.");
-        end;
         // ...beterna FD 22.06.17
 
         LP_AdmeasurementScale.Validate(Status, P_Status);
@@ -619,7 +617,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         MeasureLine_LT.Reset();
         MeasureLine_LT.SetRange("Document No.", AdmeasProdDevelopment_PT."No.");
         MeasureLine_LT.SetRange("Line Type", MeasureLine_LT."Line Type"::Admeasurement);
-        if MeasureLine_LT.FindSet(true) then begin
+        if MeasureLine_LT.FindSet(true) then
             repeat
                 RecRefMeasure_LRR.GetTable(MeasureLine_LT);
                 Clear(FieldNo_L);
@@ -637,12 +635,11 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
                         Clear(RecRefRecValue_LRR);
                         RecRefRecValue_LRR.GetTable(AdmeasProdRecordingLine_LT);
                         Clear(SizeIndex_L);
-                        for SizeIndex_L := AdmeasProdRecordingLine_LT.FieldNo("Size 1") to AdmeasProdRecordingLine_LT.FieldNo("Size 20") do begin
+                        for SizeIndex_L := AdmeasProdRecordingLine_LT.FieldNo("Size 1") to AdmeasProdRecordingLine_LT.FieldNo("Size 20") do
                             if Format(RecRefRecValue_LRR.Field(SizeIndex_L)) = AdmeasProdDevelopment_PT."Gradin Reference Size" then begin
                                 ColumnNo_L := SizeIndex_L;
                                 SizeIndex_L := AdmeasProdRecordingLine_LT.FieldNo("Size 20")
                             end;
-                        end;
                     end;
 
                     if ColumnNo_L <> 0 then begin
@@ -672,7 +669,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
                 RecRefMeasure_LRR.SetTable(MeasureLine_LT);
                 MeasureLine_LT.Modify();
             until MeasureLine_LT.Next() = 0;
-        end;
     end;
 }
 

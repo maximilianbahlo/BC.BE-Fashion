@@ -210,7 +210,6 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         TempLabelPrintJobHeader_LTT: Record "BET FN Label Print Job Header" temporary;
         LabelPrintJobHeader_LT: Record "BET FN Label Print Job Header";
         LabelPrintJobLine_LT: Record "BET FN Label Print Job Line";
-        LabelPrintJobTrackingLine_LT: Record "BET FN Label Print Job Trkg Ln";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         PrinterName_L: Text;
         CurrencyCode_L: Code[10];
@@ -415,7 +414,6 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         TempLabelPrintJobHeader_LTT: Record "BET FN Label Print Job Header" temporary;
         LabelPrintJobHeader_LT: Record "BET FN Label Print Job Header";
         LabelPrintJobLine_LT: Record "BET FN Label Print Job Line";
-        LabelPrintJobTrackingLine_LT: Record "BET FN Label Print Job Trkg Ln";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         PrinterName_L: Text;
         CurrencyCode_L: Code[10];
@@ -815,13 +813,11 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                     // Ausdruck über Report
                     IsHandled_L := false;
                     OnPrintSelfPrinting(LabelPrintJobHeader_PT, LabelType_LT, HideDialog_P, IsHandled_L);
-                    if not IsHandled_L then begin
-                        if LabelType_LT."Report ID" <> 0 then begin
-                            Report.Print(LabelType_LT."Report ID", CreateXMLRequest(LabelPrintJobHeader_PT."No."), LabelPrintJobHeader_PT."Printer Name");  // umgeht Druckerauswahl und Request-Page
-                        end else begin
+                    if not IsHandled_L then
+                        if LabelType_LT."Report ID" <> 0 then
+                            Report.Print(LabelType_LT."Report ID", CreateXMLRequest(LabelPrintJobHeader_PT."No."), LabelPrintJobHeader_PT."Printer Name")  // umgeht Druckerauswahl und Request-Page
+                        else
                             Report.Print(Report::"BET FN Item Label", CreateXMLRequest(LabelPrintJobHeader_PT."No."), LabelPrintJobHeader_PT."Printer Name");  // umgeht Druckerauswahl und Request-Page
-                        end;
-                    end;
                 end;
             LabelType_LT."Label Type Process"::"Text output":
                 begin
@@ -872,9 +868,9 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 begin
                     LabelPrintJobLine_LT.Reset();
                     LabelPrintJobLine_LT.SetRange("Document No.", LabelPrintJobHeader_PT."No.");
-                    if LabelType_LT."Report ID" <> 0 then begin
-                        Report.RunModal(LabelType_LT."Report ID", true, false, LabelPrintJobLine_LT);
-                    end else begin
+                    if LabelType_LT."Report ID" <> 0 then
+                        Report.RunModal(LabelType_LT."Report ID", true, false, LabelPrintJobLine_LT)
+                    else begin
                         Clear(ItemLabel_LR);
                         ItemLabel_LR.SetTableView(LabelPrintJobLine_LT);
                         ItemLabel_LR.RunModal();
@@ -1481,7 +1477,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         FilterText: Text;
     begin
         BETFNPriceNotifBuffer.Reset();
-        if BETFNPriceNotifBuffer.findset then begin
+        if BETFNPriceNotifBuffer.findset() then
             repeat
                 LineNo := 10000;
 
@@ -1526,7 +1522,6 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 else
                     FilterText += '|' + BETFNLabelPrintJobHeader."No.";
             until BETFNPriceNotifBuffer.next() = 0;
-        end;
 
         BETFNLabelPrintJobHeader.Reset();
         BETFNLabelPrintJobHeader.SetFilter("No.", FilterText);

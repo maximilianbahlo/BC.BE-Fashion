@@ -106,7 +106,6 @@ page 5079304 "BET FN BE-Fashion Contact"
         MediaRepositoryStandard: Record "Media Repository";
         MediaResourcesDone: Record "Media Resources";
         MediaResourcesStandard: Record "Media Resources";
-        PhoneNoLbl: Label '+49 34297 648 0';
         EmailAdressLbl: Label 'be-fashion-info@be-terna.com';
         EmailAdressMailToLbl: Label 'mailto:be-fashion-info@be-terna.com';
         UrlTxt: Label 'https://www.be-terna.com/de/industrien/fashion';

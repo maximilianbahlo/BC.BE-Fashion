@@ -53,9 +53,8 @@ table 5407832 "BET FN Component Providing Hdr"
                     Vendor_LT.Get("Vendor No.");
                     Vendor_LT.TestField("BET FN Prodctn Comp Loc Code");
                     "Vendor Component Location Code" := Vendor_LT."BET FN Prodctn Comp Loc Code";
-                end else begin
+                end else
                     "Vendor Component Location Code" := '';
-                end;
             end;
         }
         field(11; "Vendor Component Location Code"; Code[10])

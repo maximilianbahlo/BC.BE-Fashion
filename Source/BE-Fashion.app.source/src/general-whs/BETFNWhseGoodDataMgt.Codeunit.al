@@ -412,7 +412,7 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
                 Count2 := 1;
             a := 0;
 
-            if ItemJournalLine_PT.Find('-') then begin
+            if ItemJournalLine_PT.Find('-') then
                 repeat
                     a += 1;
                     if a mod Count2 = 0 then begin
@@ -430,7 +430,7 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
                         exit(false);
                     end;
 
-                    if ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer then begin
+                    if ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer then
                         if Location_LT.Get(ItemJournalLine_PT."New Location Code") and
                          Location_LT."Bin Mandatory" and
                          (ItemJournalLine_PT."New Bin Code" = '') then begin
@@ -439,9 +439,7 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
                             exit(false);
                             // Window_L.Close();
                         end;
-                    end;
                 until ItemJournalLine_PT.Next() = 0;
-            end;
 
             Window_L.Close();
             exit(true);
@@ -507,8 +505,8 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         WhseJnlRegisterLine_LC: Codeunit "Whse. Jnl.-Register Line";
     begin
         // beterna THK 07.05.20
-        if ItemJournalLine_PT."Bin Code" <> '' then begin
-            if Location_LT.Get(WarehouseJournalLine_PT."Location Code") and Location_LT."Directed Put-away and Pick" then begin
+        if ItemJournalLine_PT."Bin Code" <> '' then
+            if Location_LT.Get(WarehouseJournalLine_PT."Location Code") and Location_LT."Directed Put-away and Pick" then
                 if ((WarehouseJournalLine_PT."Entry Type" = WarehouseJournalLine_PT."Entry Type"::"Positive Adjmt.") and (Location_LT."Adjustment Bin Code" = WarehouseJournalLine_PT."To Bin Code")) or
                    ((WarehouseJournalLine_PT."Entry Type" = WarehouseJournalLine_PT."Entry Type"::"Negative Adjmt.") and (Location_LT."Adjustment Bin Code" = WarehouseJournalLine_PT."From Bin Code"))
                 then begin
@@ -561,8 +559,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
                     Clear(WhseJnlRegisterBatch_LC);
                     WhseJnlRegisterBatch_LC.Run(WarehouseJournalLine_LT);
                 end;
-            end;
-        end;
     end;
 
 }

@@ -10,12 +10,10 @@ codeunit 5079281 "BET FN T114SalesCrMemoHdrEH"
     var
         BETFNDocumentDeliveryMgt: Codeunit "BET FN Document Sending Mgt";
     begin
-        if not Rec.IsTemporary() then begin
-            if RunTrigger then begin
+        if not Rec.IsTemporary() then
+            if RunTrigger then
                 // [email]
                 BETFNDocumentDeliveryMgt.SetToPrintOnSalesCrMemoHeader(Rec);
-            end;
-        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Cr.Memo Header", "OnAfterInsertEvent", '', false, false)]
@@ -23,11 +21,9 @@ codeunit 5079281 "BET FN T114SalesCrMemoHdrEH"
     var
         BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
     begin
-        if not Rec.IsTemporary() then begin
-            if RunTrigger then begin
+        if not Rec.IsTemporary() then
+            if RunTrigger then
                 // [email]
                 BETFNEmailDocumentMgt.CreateEmailDocumentEntry(Database::"Sales Cr.Memo Header", Rec.SystemId, false, "BET FN Email Doc. Entry Type"::Default);
-            end;
-        end;
     end;
 }

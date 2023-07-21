@@ -22,9 +22,8 @@ codeunit 5079303 "BET FN Del Rec Item Requests"
                 if BETFNItemRequestLine.FindSet(true) then
                     repeat
                         if not (BETFNItemRequestLine."Outstanding Quantity" = 0) and not
-                            (BETFNItemRequestLine.Quantity = BETFNItemRequestLine."Quantity Received" + BETFNItemRequestLine."Canceled Quantity") then begin
+                            (BETFNItemRequestLine.Quantity = BETFNItemRequestLine."Quantity Received" + BETFNItemRequestLine."Canceled Quantity") then
                             deleteDocument := false;
-                        end;
                     until BETFNItemRequestLine.Next() = 0;
 
                 if deleteDocument then begin

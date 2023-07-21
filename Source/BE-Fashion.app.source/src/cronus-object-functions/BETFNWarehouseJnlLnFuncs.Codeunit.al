@@ -65,7 +65,6 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
         WarehouseJournalLine_PT."BET FN Size" := WarehouseActivityLine_PT."BET FN Size";
         WarehouseJournalLine_PT."BET FN Colour" := WarehouseActivityLine_PT."BET FN Colour";
         WarehouseJournalLine_PT."BET FN Item Category Code" := Item_LT."Item Category Code";
-
     end;
 
     procedure VerifyFashionAttributes_FN(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; CalledByFieldNo_P: Integer)
@@ -79,36 +78,32 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
 
         case true of
             CalledByFieldNo_P in [WarehouseJournalLine_PT.FieldNo("Variant Code")]:
-                begin
-                    if WarehouseJournalLine_PT."Variant Code" <> '' then begin
-                        ItemVariant_LT.Get(WarehouseJournalLine_PT."Item No.", WarehouseJournalLine_PT."Variant Code");
-                        WarehouseJournalLine_PT."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
-                        WarehouseJournalLine_PT."BET FN Size" := ItemVariant_LT."BET FN Size";
-                        WarehouseJournalLine_PT."BET FN Colour" := ItemVariant_LT."BET FN Colour";
-                        WarehouseJournalLine_PT.Validate("BET FN Size Run");
-                        WarehouseJournalLine_PT.Validate("BET FN Size");
-                        WarehouseJournalLine_PT.Validate("BET FN Colour");
-                    end else begin
-                        WarehouseJournalLine_PT.Validate("BET FN Size Run", '');
-                        WarehouseJournalLine_PT.Validate("BET FN Size", '');
-                        WarehouseJournalLine_PT.Validate("BET FN Colour", '');
-                    end;
+                if WarehouseJournalLine_PT."Variant Code" <> '' then begin
+                    ItemVariant_LT.Get(WarehouseJournalLine_PT."Item No.", WarehouseJournalLine_PT."Variant Code");
+                    WarehouseJournalLine_PT."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
+                    WarehouseJournalLine_PT."BET FN Size" := ItemVariant_LT."BET FN Size";
+                    WarehouseJournalLine_PT."BET FN Colour" := ItemVariant_LT."BET FN Colour";
+                    WarehouseJournalLine_PT.Validate("BET FN Size Run");
+                    WarehouseJournalLine_PT.Validate("BET FN Size");
+                    WarehouseJournalLine_PT.Validate("BET FN Colour");
+                end else begin
+                    WarehouseJournalLine_PT.Validate("BET FN Size Run", '');
+                    WarehouseJournalLine_PT.Validate("BET FN Size", '');
+                    WarehouseJournalLine_PT.Validate("BET FN Colour", '');
                 end;
             (CalledByFieldNo_P = WarehouseJournalLine_PT.FieldNo("BET FN Size Run")) or
             (CalledByFieldNo_P = WarehouseJournalLine_PT.FieldNo("BET FN Size")) or
             (CalledByFieldNo_P = WarehouseJournalLine_PT.FieldNo("BET FN Colour")):
-                begin
-                    if (WarehouseJournalLine_PT."BET FN Size Run" <> '') and (WarehouseJournalLine_PT."BET FN Size" <> '')
-                        and (WarehouseJournalLine_PT."BET FN Colour" <> '')
-                    then begin
-                        GetItemVariant_FN(ItemVariant_LT, WarehouseJournalLine_PT."Item No.", WarehouseJournalLine_PT."BET FN Size Run",
-                                        WarehouseJournalLine_PT."BET FN Size", WarehouseJournalLine_PT."BET FN Colour", true);
-                        if ItemVariant_LT.Code <> WarehouseJournalLine_PT."Variant Code" then
-                            WarehouseJournalLine_PT.Validate("Variant Code", ItemVariant_LT.Code);
-                    end else
-                        if WarehouseJournalLine_PT."Variant Code" <> '' then
-                            WarehouseJournalLine_PT.Validate("Variant Code", '');
-                end;
+                if (WarehouseJournalLine_PT."BET FN Size Run" <> '') and (WarehouseJournalLine_PT."BET FN Size" <> '')
+                    and (WarehouseJournalLine_PT."BET FN Colour" <> '')
+                then begin
+                    GetItemVariant_FN(ItemVariant_LT, WarehouseJournalLine_PT."Item No.", WarehouseJournalLine_PT."BET FN Size Run",
+                                    WarehouseJournalLine_PT."BET FN Size", WarehouseJournalLine_PT."BET FN Colour", true);
+                    if ItemVariant_LT.Code <> WarehouseJournalLine_PT."Variant Code" then
+                        WarehouseJournalLine_PT.Validate("Variant Code", ItemVariant_LT.Code);
+                end else
+                    if WarehouseJournalLine_PT."Variant Code" <> '' then
+                        WarehouseJournalLine_PT.Validate("Variant Code", '');
         end;
     end;
 
@@ -132,12 +127,11 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
                   ItemVariant_PT.FieldCaption("BET FN Size Run"), ItemVariant_PT."BET FN Size Run",
                   ItemVariant_PT.FieldCaption("BET FN Size"), ItemVariant_PT."BET FN Size",
                   ItemVariant_PT.FieldCaption("BET FN Colour"), ItemVariant_PT."BET FN Colour");
-        end else begin
+        end else
             if ItemVariant_PT.FindFirst() and (ItemVariant_PT.Next() = 0) then
                 exit(true)
             else
                 exit(false);
-        end;
     end;
 
     procedure OnBeforeValidateWhseDocumentType_FN(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; var xWarehouseJournalLine_PT: Record "Warehouse Journal Line"; CurrFieldNo_P: Integer)
@@ -151,7 +145,8 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
            (xWarehouseJournalLine_PT."Whse. Document Type" = WarehouseJournalLine_PT."Whse. Document Type"::"Whse. Journal") and
            (WarehouseJournalLine_PT."Whse. Document Type" <> WarehouseJournalLine_PT."Whse. Document Type"::"Whse. Journal") and
            (WarehouseJournalLine_PT."Whse. Document Type" <> WarehouseJournalLine_PT."Whse. Document Type"::"Whse. Phys. Inventory") and
-           (WarehouseJournalLine_PT."From Bin Code" = Location_LT."Adjustment Bin Code") then
+           (WarehouseJournalLine_PT."From Bin Code" = Location_LT."Adjustment Bin Code")
+        then
             WarehouseJournalLine_PT.Validate(WarehouseJournalLine_PT."From Zone Code", '');
 
         if WarehouseJournalLine_PT."Whse. Document Type" = WarehouseJournalLine_PT."Whse. Document Type"::Receipt then
@@ -161,7 +156,8 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
             WarehouseJournalLine_PT.Validate(WarehouseJournalLine_PT."Entry Type", WarehouseJournalLine_PT."Entry Type"::"Negative Adjmt.");
 
         if (WarehouseJournalLine_PT."Whse. Document Type" <> xWarehouseJournalLine_PT."Whse. Document Type") and
-           (WarehouseJournalLine_PT."Whse. Document Type" = WarehouseJournalLine_PT."Whse. Document Type"::"Whse. Journal") then
+           (WarehouseJournalLine_PT."Whse. Document Type" = WarehouseJournalLine_PT."Whse. Document Type"::"Whse. Journal")
+        then
             WarehouseJournalLine_PT.Validate(WarehouseJournalLine_PT."Entry Type", WarehouseJournalLine_PT."Entry Type"::Movement);
 
     end;
@@ -179,9 +175,8 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
 
     procedure GetItem(var Item: Record Item; var WarehouseJournalLine: Record "Warehouse Journal Line"; var xWarehouseJournalLine: Record "Warehouse Journal Line"; CurrFieldNo: Integer)
     begin
-        if (WarehouseJournalLine."Item No." <> '') then begin
+        if (WarehouseJournalLine."Item No." <> '') then
             Item.Get(WarehouseJournalLine."Item No.");
-        end;
     end;
 }
 

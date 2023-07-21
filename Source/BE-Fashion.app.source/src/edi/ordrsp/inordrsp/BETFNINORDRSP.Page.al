@@ -284,7 +284,6 @@ page 5079478 "BET FN IN ORDRSP"
                         BETFNEDISetup: Record "BET FN EDI Setup";
                         BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                        INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
                         RecordVariant: Variant;
                         CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                     begin
@@ -322,7 +321,6 @@ page 5079478 "BET FN IN ORDRSP"
                         BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                         RecordVariant: Variant;
-                        INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
                     begin
                         //INORDRSPMgt_LC.StartProcessInORDRSP(Rec, false);
                         BETFNEDISetup.Get();
@@ -350,7 +348,6 @@ page 5079478 "BET FN IN ORDRSP"
                         BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                         RecordVariant: Variant;
-                        INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
                     begin
                         //INORDRSPMgt_LC.StartProcessInORDRSP(Rec, false);
                         BETFNEDISetup.Get();

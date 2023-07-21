@@ -586,7 +586,7 @@ table 5138709 "BET FN Collection Line"
 
         CollHead_LT.Get(CollLine_PT."Collection No.");
         CollHead_LT.TestField(Season);
-        if i > 0 then begin
+        if i > 0 then
             for k := 1 to i do begin
                 // Create Item
                 Item_LT.Init();
@@ -646,7 +646,6 @@ table 5138709 "BET FN Collection Line"
                 Item_LT."BET FN FDim10" := CollLine_PT.FDim10;
                 Item_LT.Insert();
             end;
-        end;
     end;
 
     procedure CalcCreatedItems(CollLine_PT: Record "BET FN Collection Line"; var NosCreated_P: Integer; var NosReleased_P: Integer)

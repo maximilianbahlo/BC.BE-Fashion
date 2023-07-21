@@ -576,13 +576,12 @@ page 5079314 "BET FN Availability Info"
             AvailabilityMatrixLine_PT.DeleteAll();
 
             TempAvailabilityMatrixLine_GTT.Reset();
-            if TempAvailabilityMatrixLine_GTT.Find('-') then begin
+            if TempAvailabilityMatrixLine_GTT.Find('-') then
                 repeat
                     AvailabilityMatrixLine_PT.Init();
                     AvailabilityMatrixLine_PT.TransferFields(TempAvailabilityMatrixLine_GTT);
                     AvailabilityMatrixLine_PT.Insert();
                 until TempAvailabilityMatrixLine_GTT.Next() = 0;
-            end;
         end else begin
             AvailabilityMatrixLine_PT.Reset();
             AvailabilityMatrixLine_PT.SetRange("Line Type", AvailabilityMatrixLine_PT."Line Type"::Size);
@@ -620,17 +619,16 @@ page 5079314 "BET FN Availability Info"
                     if TempAvailabilityMatrixLine_GTT.FindFirst() then begin
                         FieldRef_LFR.Value(TempAvailabilityMatrixLine_GTT."Field 1");
                         RecRef_LTR.Modify();
-                    end else begin
+                    end else
                         if AvailabilityMatrixLine_PT."Line Type" = AvailabilityMatrixLine_PT."Line Type"::Available then begin
                             FieldRef_LFR.Value('');
                             RecRef_LTR.Modify();
                         end;
-                    end;
                 until AvailabilityMatrixLine_PT.Next() = 0;
 
                 TempAvailabilityMatrixLine_GTT.Reset();
                 TempAvailabilityMatrixLine_GTT.SetRange("Line Type", TempAvailabilityMatrixLine_GTT."Line Type"::Available);
-                if TempAvailabilityMatrixLine_GTT.Find('-') then begin
+                if TempAvailabilityMatrixLine_GTT.Find('-') then
                     repeat
                         AvailabilityMatrixLine_PT.Reset();
                         AvailabilityMatrixLine_PT.SetRange("Source Type", AvailabilityMatrixLine_PT."Source Type"::"Sales Order");
@@ -658,7 +656,6 @@ page 5079314 "BET FN Availability Info"
                             AvailabilityMatrixLine_PT.Modify();
                         end;
                     until TempAvailabilityMatrixLine_GTT.Next() = 0;
-                end;
 
                 TempAvailabilityMatrixLine_GTT.Reset();
                 TempAvailabilityMatrixLine_GTT.DeleteAll();
@@ -680,26 +677,25 @@ page 5079314 "BET FN Availability Info"
         Rec.DeleteAll();
 
         TempAvailabilityMatrixLine_GTT.Reset();
-        if TempAvailabilityMatrixLine_GTT.Find('-') then begin
+        if TempAvailabilityMatrixLine_GTT.Find('-') then
             repeat
                 Rec.Init();
                 Rec.TransferFields(TempAvailabilityMatrixLine_GTT);
                 Rec.Insert();
             until TempAvailabilityMatrixLine_GTT.Next() = 0;
-        end;
 
         FashionSetup_LT.Get();
         if FashionSetup_LT."Cumulative Availability" then begin
             Rec.Reset();
             Rec.SetRange("Line Type", Rec."Line Type"::Available);
-            if Rec.Find('+') then begin
+            if Rec.Find('+') then
                 repeat
                     RecRefShow_LTR.GetTable(Rec);
 
                     TempAvailabilityMatrixLine_GTT.Reset();
                     TempAvailabilityMatrixLine_GTT.SetRange("Line Type", TempAvailabilityMatrixLine_GTT."Line Type"::Available);
                     TempAvailabilityMatrixLine_GTT.SetFilter(Date, '<%1', Rec.Date);
-                    if TempAvailabilityMatrixLine_GTT.Find('-') then begin
+                    if TempAvailabilityMatrixLine_GTT.Find('-') then
                         repeat
                             RecRef_LTR.GetTable(TempAvailabilityMatrixLine_GTT);
 
@@ -725,10 +721,8 @@ page 5079314 "BET FN Availability Info"
 
                             FieldRef_LFR.Value(DecimalBufferShow_L + TempAvailabilityMatrixLine_GTT."Total Quantity");
                         until TempAvailabilityMatrixLine_GTT.Next() = 0;
-                    end;
                     RecRefShow_LTR.Modify();
                 until Rec.Next(-1) = 0;
-            end;
         end;
 
         if not CalledFromExtern_P then begin
@@ -778,22 +772,20 @@ page 5079314 "BET FN Availability Info"
         AvailMatrixLineShow_PT.DeleteAll();
 
         TempAvailabilityMatrixLine_GTT.Reset();
-        if TempAvailabilityMatrixLine_GTT.Find('-') then begin
+        if TempAvailabilityMatrixLine_GTT.Find('-') then
             repeat
                 AvailabilityMatrixLine_PT.Init();
                 AvailabilityMatrixLine_PT.TransferFields(TempAvailabilityMatrixLine_GTT);
                 AvailabilityMatrixLine_PT.Insert();
             until TempAvailabilityMatrixLine_GTT.Next() = 0;
-        end;
 
         Rec.Reset();
-        if Rec.Find('-') then begin
+        if Rec.Find('-') then
             repeat
                 AvailMatrixLineShow_PT.Init();
                 AvailMatrixLineShow_PT.TransferFields(Rec);
                 AvailMatrixLineShow_PT.Insert();
             until Rec.Next() = 0;
-        end;
     end;
 
     procedure DisplaySizes()
@@ -804,7 +796,7 @@ page 5079314 "BET FN Availability Info"
     begin
         TempAvailabilityMatrixLine_GTT.Reset();
         TempAvailabilityMatrixLine_GTT.SetRange("Line Type", TempAvailabilityMatrixLine_GTT."Line Type"::Size);
-        if TempAvailabilityMatrixLine_GTT.Find('-') then begin
+        if TempAvailabilityMatrixLine_GTT.Find('-') then
             repeat
                 TempMatrixBuffer_LTT.Init();
                 TempMatrixBuffer_LTT."Entry No." := TempAvailabilityMatrixLine_GTT."Line No.";
@@ -812,7 +804,6 @@ page 5079314 "BET FN Availability Info"
                 TempMatrixBuffer_LTT."Size Run" := TempAvailabilityMatrixLine_GTT."Size Run";
                 TempMatrixBuffer_LTT.Insert();
             until TempAvailabilityMatrixLine_GTT.Next() = 0;
-        end;
         TempAvailabilityMatrixLine_GTT.Reset();
 
         IntegerBuffer_L := MatrixMgt_LC.GetMaxSizeRange(TempMatrixBuffer_LTT);
@@ -879,13 +870,12 @@ page 5079314 "BET FN Availability Info"
     begin
         AvailMatrixLine_PT.Reset();
         AvailMatrixLine_PT.SetRange("Line Type", AvailMatrixLine_PT."Line Type"::"To ship");
-        if AvailMatrixLine_PT.Find('-') then begin
+        if AvailMatrixLine_PT.Find('-') then
             repeat
                 TempAvailMatrixLine_LTT.Init();
                 TempAvailMatrixLine_LTT.TransferFields(AvailMatrixLine_PT);
                 TempAvailMatrixLine_LTT.Insert();
             until AvailMatrixLine_PT.Next() = 0;
-        end;
 
         TempAvailMatrixLine_LTT.Reset();
         if TempAvailMatrixLine_LTT.Find('-') then begin
@@ -988,250 +978,250 @@ page 5079314 "BET FN Availability Info"
         AvailMatrixLineWrite_PT.Insert();
     end;
 
-    local procedure Field1_OnFormat(Text: Text[1024])
+    local procedure Field1_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field2_OnFormat(Text: Text[1024])
+    local procedure Field2_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field3_OnFormat(Text: Text[1024])
+    local procedure Field3_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field4_OnFormat(Text: Text[1024])
+    local procedure Field4_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field5_OnFormat(Text: Text[1024])
+    local procedure Field5_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field6_OnFormat(Text: Text[1024])
+    local procedure Field6_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field7_OnFormat(Text: Text[1024])
+    local procedure Field7_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field8_OnFormat(Text: Text[1024])
+    local procedure Field8_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field9_OnFormat(Text: Text[1024])
+    local procedure Field9_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field10_OnFormat(Text: Text[1024])
+    local procedure Field10_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field11_OnFormat(Text: Text[1024])
+    local procedure Field11_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field12_OnFormat(Text: Text[1024])
+    local procedure Field12_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field13_OnFormat(Text: Text[1024])
+    local procedure Field13_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field14_OnFormat(Text: Text[1024])
+    local procedure Field14_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field15_OnFormat(Text: Text[1024])
+    local procedure Field15_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field16_OnFormat(Text: Text[1024])
+    local procedure Field16_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field17_OnFormat(Text: Text[1024])
+    local procedure Field17_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field18_OnFormat(Text: Text[1024])
+    local procedure Field18_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field19_OnFormat(Text: Text[1024])
+    local procedure Field19_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field20_OnFormat(Text: Text[1024])
+    local procedure Field20_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field21_OnFormat(Text: Text[1024])
+    local procedure Field21_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field22_OnFormat(Text: Text[1024])
+    local procedure Field22_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field23_OnFormat(Text: Text[1024])
+    local procedure Field23_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field24_OnFormat(Text: Text[1024])
+    local procedure Field24_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field25_OnFormat(Text: Text[1024])
+    local procedure Field25_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field26_OnFormat(Text: Text[1024])
+    local procedure Field26_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field27_OnFormat(Text: Text[1024])
+    local procedure Field27_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field28_OnFormat(Text: Text[1024])
+    local procedure Field28_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field29_OnFormat(Text: Text[1024])
+    local procedure Field29_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field30_OnFormat(Text: Text[1024])
+    local procedure Field30_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field31_OnFormat(Text: Text[1024])
+    local procedure Field31_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field32_OnFormat(Text: Text[1024])
+    local procedure Field32_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field33_OnFormat(Text: Text[1024])
+    local procedure Field33_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field34_OnFormat(Text: Text[1024])
+    local procedure Field34_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field35_OnFormat(Text: Text[1024])
+    local procedure Field35_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field36_OnFormat(Text: Text[1024])
+    local procedure Field36_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field37_OnFormat(Text: Text[1024])
+    local procedure Field37_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field38_OnFormat(Text: Text[1024])
+    local procedure Field38_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field39_OnFormat(Text: Text[1024])
+    local procedure Field39_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field40_OnFormat(Text: Text[1024])
+    local procedure Field40_OnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure TotalQuantityOnFormat(Text: Text[1024])
+    local procedure TotalQuantityOnFormat(TextParam: Text[1024])
     begin
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
     local procedure GetCaptionClassValue(FieldNo_P: Integer): Text

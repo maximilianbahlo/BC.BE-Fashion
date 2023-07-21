@@ -750,7 +750,6 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
         LabelFileName_L: Text;
         InStream_L: InStream;
         ErrorMsg_L: Text;
-        PrintLabelLbl: Label 'Print label %1\', Comment = '%1';
     begin
         FileName_R := '';
         SalSetup_PT.TestField("DHL Shipping Archive Response");
@@ -955,7 +954,6 @@ codeunit 5232721 "BET FN Shpg Agt Lbl DHL Ship"
 
     local procedure GetRespValues_Sendungsverfolgung(var XmlDocument_P: XmlDocument; var ErrorMsg_P: Text): Boolean
     var
-        SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
         XmlNode_L, XmlNode2_L : XmlNode;
         XmlNodeList_L, XmlNodeList2_L : XmlNodeList;
         XmlAttribute_L: XmlAttribute;

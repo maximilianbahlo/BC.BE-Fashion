@@ -1708,14 +1708,14 @@ report 5079402 "BET FN Sales Shipment Fashion"
         LogInteraction := SegManagement.FindInteractTmplCode(5) <> '';
     end;
 
-    procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean; NewShowCorrectionLines: Boolean; NewShowLotSN: Boolean; DisplayAsmInfo: Boolean)
+    procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean; NewShowCorrectionLines: Boolean; NewShowLotSN: Boolean; DisplayAsmInfoParam: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;
         ShowInternalInfo := NewShowInternalInfo;
         LogInteraction := NewLogInteraction;
         ShowCorrectionLines := NewShowCorrectionLines;
         ShowLotSN := NewShowLotSN;
-        DisplayAssemblyInformation := DisplayAsmInfo;
+        DisplayAssemblyInformation := DisplayAsmInfoParam;
     end;
 
     local procedure FormatAddressFields(var SalesShipmentHeader_PT: Record "Sales Shipment Header")

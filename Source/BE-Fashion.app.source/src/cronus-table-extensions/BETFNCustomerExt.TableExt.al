@@ -32,10 +32,9 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
 
             trigger OnValidate()
             begin
-                if CurrFieldNo = FieldNo("BET FN Transfer Customer") then begin
+                if CurrFieldNo = FieldNo("BET FN Transfer Customer") then
                     if not "BET FN Transfer Customer" then
                         Validate("BET FN Transfer Cust Loc Code", '');
-                end;
             end;
         }
         field(5079246; "BET FN Transfer Cust Loc Code"; Code[10])
@@ -62,12 +61,11 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                 CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
             begin
                 // [customer-structure] BEDAV SF 14.03.16 Struktur
-                if "BET FN Is Head Establishment" then begin
+                if "BET FN Is Head Establishment" then
                     if "BET FN Head Establishment No" = '' then
                         "BET FN Head Establishment No" := "No."
                     else
                         TestField("BET FN Head Establishment No", "No.");
-                end;
 
                 CustomerStructureMgt_LC.SetCustomerStructureSorting(Rec);
 
@@ -93,12 +91,11 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                 CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
             begin
                 // [customer-structure] BEDAV SF 14.03.16 Struktur
-                if "BET FN Is Organization Unit" then begin
+                if "BET FN Is Organization Unit" then
                     if "BET FN Organization Unit No" = '' then
                         "BET FN Organization Unit No" := "No."
                     else
                         TestField("BET FN Organization Unit No", "No.");
-                end;
                 TestField("BET FN Head Establishment No");
 
                 CustomerStructureMgt_LC.SetCustomerStructureSorting(Rec);
@@ -180,13 +177,11 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                     TypeofSendDocument_LT.Get("BET FN Type Of Send Cr Memo");
                     case TypeofSendDocument_LT.Type of
                         TypeofSendDocument_LT.Type::"Sales Cr.Memo":
-                            begin
-                                //BEDAV LT 21.06.16 Bedingung
-                                if TypeofSendDocument_LT.EDI then begin
-                                    TestField("BET FN EDI Partner Code");
-                                    EDIPartner_LT.Get("BET FN EDI Partner Code");
-                                    // vll. Testfield auf Out Invoic?
-                                end;
+                            //BEDAV LT 21.06.16 Bedingung
+                            if TypeofSendDocument_LT.EDI then begin
+                                TestField("BET FN EDI Partner Code");
+                                EDIPartner_LT.Get("BET FN EDI Partner Code");
+                                // vll. Testfield auf Out Invoic?
                             end;
                     end;
                 end;
@@ -207,13 +202,11 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                     TypeofSendDocument_LT.Get("BET FN Type Of Send Invoice");
                     case TypeofSendDocument_LT.Type of
                         TypeofSendDocument_LT.Type::"Sales Invoice":
-                            begin
-                                //BEDAV LT 21.06.16 Bedingung
-                                if TypeofSendDocument_LT.EDI then begin
-                                    TestField("BET FN EDI Partner Code");
-                                    EDIPartner_LT.Get("BET FN EDI Partner Code");
-                                    // vll. Testfield auf Out Invoic?
-                                end;
+                            //BEDAV LT 21.06.16 Bedingung
+                            if TypeofSendDocument_LT.EDI then begin
+                                TestField("BET FN EDI Partner Code");
+                                EDIPartner_LT.Get("BET FN EDI Partner Code");
+                                // vll. Testfield auf Out Invoic?
                             end;
                     end;
                 end;

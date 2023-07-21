@@ -137,9 +137,8 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
                     trigger OnAction()
                     begin
-                        if not BETFNMDEGeneralMgt.SKUInformationShowBinsFromItemVariant(TempBETFNMDEProcess."Next Item No For Pick", TempBETFNMDEProcess."Next Variant For Pick") then begin    // beterna DS CW  18.06.18
+                        if not BETFNMDEGeneralMgt.SKUInformationShowBinsFromItemVariant(TempBETFNMDEProcess."Next Item No For Pick", TempBETFNMDEProcess."Next Variant For Pick") then     // beterna DS CW  18.06.18
                             BETFNMDEGeneralMgt.ShowErrorText(GetLastErrorText);
-                        end;
                     end;
                 }
                 action(Picture)
@@ -172,9 +171,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                     ToolTip = 'Show all assigned Package (Container) there are in use.';
 
                     trigger OnAction()
-                    var
-                        PackageHeader_LT: Record "BET FN Package Header";
-                        MDEPackages_LP: Page "BET FN MDE Packages";
                     begin
                         BETFNMDEPickWhseMgt.ShowPackages('', TempBETFNMDEProcess."Source Document No.");
                     end;
@@ -359,16 +355,13 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
         WarehouseActivityHeader: Record "Warehouse Activity Header";
         BETFNMDEMultiPickWhseMgt: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
-        BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";
         BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
-        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
         DeactivateScan_G: Boolean;
         StyleNextEAN_G: Text;
         FromExternal_G: Boolean;
         LastLine_G: Text;
         ScanQty_G: Decimal;
         TotalQty_G: Decimal;
-        ScanValueIsNotValidErr: Label 'The value %1 is not valid.', Comment = '%1';
         LastLineLbl: Label '%1 | %2 (%3 | %4)', Comment = '%1 %2 %3 %4';
         RecordBinLbl: Label 'Record Bin';
         PickingCarriageLbl: Label 'Picking Carriage';
@@ -382,9 +375,8 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
     local procedure ValidateButton()
     begin
-        if BETFNMDEMultiPickWhseMgt.LookupPickingCarriage(BETFNPickingCarriageHeader, '', 0) then begin
+        if BETFNMDEMultiPickWhseMgt.LookupPickingCarriage(BETFNPickingCarriageHeader, '', 0) then
             BETFNMDEMultiPickWhseMgt.InitMDEProcessFromMultiOrder(TempBETFNMDEProcess, BETFNPickingCarriageHeader, WarehouseActivityHeader);
-        end;
 
         BETFNMDEPickWhseMgt.GetScanQuantitiesFromWarehouseActivity(WarehouseActivityHeader, TotalQty_G, ScanQty_G);
         FillLines();
@@ -394,11 +386,10 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
     local procedure InitializeScanField()
     begin
         //wenn alles befüllt, dann direkt starte mit Container oder EAN
-        if (TempBETFNMDEProcess."Source Document No." <> '') and (TempBETFNMDEProcess."Picking Carriage No." <> '') then begin
-            CurrPage.BETFNScanField.Caption(RecordBinLbl);
-        end else begin
+        if (TempBETFNMDEProcess."Source Document No." <> '') and (TempBETFNMDEProcess."Picking Carriage No." <> '') then
+            CurrPage.BETFNScanField.Caption(RecordBinLbl)
+        else
             CurrPage.BETFNScanField.Caption(ScanRecordPickingCarriageLbl);
-        end;
         CurrPage.BETFNScanField.Focus();
         CurrPage.BETFNScanField.Create();
     end;
@@ -491,16 +482,12 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
             0:
                 Error(ErrorMsg); //nichts gewählt
             1: //Komm Beenden
-                begin
-                    BETFNMDEPickWhseMgt.ManuallyCompletePicking(TempBETFNMDEProcess);
-                end;
+                BETFNMDEPickWhseMgt.ManuallyCompletePicking(TempBETFNMDEProcess);
             2: //Pause
-                begin
-                    //Page schließen, Prozess kann normal wieder aufgenommen werden!
-                end;
+                ;
+            //Page schließen, Prozess kann normal wieder aufgenommen werden!
             3:
                 Error(ErrorMsg);//Abbruch
-
         end;
     end;
 

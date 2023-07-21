@@ -52,24 +52,21 @@ codeunit 5079390 "BET FN Crt Purch Ord Frm Sales"
                     Item_LT.Reset();
                     Item_LT.Get(SalesLine_LT."No.");
                     if (Item_LT."Vendor No." <> '') and (Vendor_LT.Get(Item_LT."Vendor No.")) then begin
-                        if not PurchHeaderExists(Item_LT, PurchaseHeader_LT) then begin
+                        if not PurchHeaderExists(Item_LT, PurchaseHeader_LT) then
                             CreateNewPurchHeader(Item_LT, PurchaseHeader_LT, SalesLine_LT);
-                        end;
 
                         Window_L.Update(2, PurchaseHeader_LT."No.");
                         Window_L.Update(3, Round(i_L / Ges_L * 10000, 1));
                         CreateNewPurchLine(PurchaseHeader_LT, SalesLine_LT);
 
-                    end else begin
+                    end else
                         Message(NoVendorForItemErr, SalesLine_LT."No.");
-                    end;
                 end;                                                                                    //beterna DAN 10.08.17
             until SalesLine_LT.Next() = 0;
             Message(OrdersCreatedMsg);
 
-        end else begin
+        end else
             Message(NoPurchaseOrderCreatedMsg);
-        end;
     end;
 
     procedure PurchHeaderExists(Item_PT: Record Item; var PurchHeader_PT: Record "Purchase Header"): Boolean
@@ -85,9 +82,8 @@ codeunit 5079390 "BET FN Crt Purch Ord Frm Sales"
         if PurchHeader_LT.Find('-') then begin
             PurchHeader_PT := PurchHeader_LT;
             exit(true);
-        end else begin
+        end else
             exit(false);
-        end;
     end;
 
     procedure CreateNewPurchHeader(Item_PT: Record Item; var PurchHeader_PT: Record "Purchase Header"; SalesLine_PT: Record "Sales Line")

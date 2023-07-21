@@ -217,10 +217,9 @@ table 5079220 "BET FN EAN"
                 // BEDAV USC 14.10.15 ..
                 if "Vendor Colour" = '' then
                     "Vendor Colour Desription" := ''
-                else begin
+                else
                     if VendorColourAss_LT.Get("Item No.", "Colour Code", "Vendor No.", "Vendor Colour") then
                         "Vendor Colour Desription" := VendorColourAss_LT."Vendor Colour Description";
-                end;
                 // .. BEDAV USC 14.10.15
             end;
         }
@@ -546,9 +545,8 @@ table 5079220 "BET FN EAN"
 
     local procedure GetItem()
     begin
-        if Item_GT."No." <> "Item No." then begin
+        if Item_GT."No." <> "Item No." then
             Item_GT.Get("Item No.");
-        end;
     end;
 
     procedure GetItemUnitOfMeasure()
@@ -617,9 +615,8 @@ table 5079220 "BET FN EAN"
         EAN_PT.SetCurrentKey("Item No.", "Variant Code");
         EAN_PT.SetRange("Item No.", ItemNo_P);
         EAN_PT.SetRange("Variant Code", ItemVariantCode_P);
-        if EAN_PT.Find('-') and (EAN_PT.Next() = 0) then begin
+        if EAN_PT.Find('-') and (EAN_PT.Next() = 0) then
             exit(true);
-        end;
 
         exit(false);
     end;

@@ -492,7 +492,6 @@ codeunit 5232716 "BET FN Shpg Agt Lbl DHL Intshp"
         LabelFileName_L: Text;
         InStream_L: InStream;
         ErrorMsg_L: Text;
-        PrintLabelLbl: Label 'Print label %1\', Comment = '%1';
     begin
         FileName_R := '';
         SalSetup_PT.TestField("DHL Intraship Archive Response");
@@ -550,7 +549,6 @@ codeunit 5232716 "BET FN Shpg Agt Lbl DHL Intshp"
 
     local procedure GetRespValues_GetLabelDD(var XmlDocument_P: XmlDocument; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; LabelFileName_P: Text)
     var
-        SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
         XmlNode_L: XmlNode;
         xPath_L: Text;
         NodeNotFoundErr: Label 'Node %1 not found.', Comment = '%1';
@@ -568,7 +566,6 @@ codeunit 5232716 "BET FN Shpg Agt Lbl DHL Intshp"
     local procedure GetRespValues_CreateShipmentDD(var XmlDocument_P: XmlDocument; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; LabelFileName_P: Text; var ErrorMsg_P: Text): Boolean
     var
         TempSalLine_LTT: Record "BET FN Shpg Agt Lbl Buf Ln" temporary;
-        SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
         XmlNode_L: XmlNode;
         XmlNodeList_L: XmlNodeList;
         xPath_L: Text;

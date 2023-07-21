@@ -266,13 +266,11 @@ page 5407716 "BET FN MDE Warehouse Cor"
         NegAdjustment_G: Boolean;
         ConfirmBeforeCloseQst: Label 'The negative Adjustment was not registered.\Do you really want to close, because the Scan results will be  lost.';
         CanceldbyUserErr: Label 'Canceld by User.';
-        DeactivateScan_G: Boolean;
         PostLbl: Label 'Post';
         BinLbl: Label 'Bin';
         CancelScanLbl: Label 'Cancel';
         ItemLbl: Label 'Item';
         LocationLbl: Label 'Location';
-        NodeNotImplementedErr: Label 'Node id %1 not implemented.', Comment = '%1';
         ScannedNoItemErr: Label 'No items scanned.';
         ScannedNoBinErr: Label 'A bin must be selected first.';
         WasPostedMsg: Label 'Warehouse Correction posted.';
@@ -372,13 +370,12 @@ page 5407716 "BET FN MDE Warehouse Cor"
     var
         Location_LT: Record Location;
     begin
-        if Rec."Location Code" = '' then begin
-            ScanState_G := ScanState_G::Location;
-        end else begin
+        if Rec."Location Code" = '' then
+            ScanState_G := ScanState_G::Location
+        else begin
             ScanState_G := ScanState_G::Item;
-            if Location_LT.Get(Rec."Location Code") and Location_LT."Bin Mandatory" then begin
+            if Location_LT.Get(Rec."Location Code") and Location_LT."Bin Mandatory" then
                 ScanState_G := ScanState_G::Bin;
-            end;
         end;
 
         CurrPage.BETADDToggleSwitch.Caption(CancelScanLbl);

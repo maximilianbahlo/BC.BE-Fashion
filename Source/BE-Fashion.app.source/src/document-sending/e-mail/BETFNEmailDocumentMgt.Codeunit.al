@@ -13,7 +13,6 @@ codeunit 5079207 "BET FN Email Document Mgt"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         GotFashionSetup: Boolean;
         CancelledByUserErr: Label 'Cancelled by user.';
-        FilePathNotFoundErr: Label 'Could not find a file path.';
         EmailEmptyErr: Label 'Email address is empty.';
         EmailInvalidErr: Label 'Email address is not valid.';
         FileTypeHtmlTxt: Label 'html', Locked = true;
@@ -318,17 +317,14 @@ codeunit 5079207 "BET FN Email Document Mgt"
     end;
 
     local procedure GetEmailBodyTextForCust(var OStream: OutStream; ReportUsage: Enum "Report Selection Usage"; SourceRecord: RecordRef;
-                                                                                               CustNo: Code[20]; var CustEmailAddress: Text[250]; EmailBodyText: Text) Result: Boolean
+                                                                                               CustNo: Code[20]; var CustEmailAddress: Text[250]; EmailBodyText: Text): Boolean
     var
         TempBodyReportSelections: Record "Report Selections" temporary;
         ReportSelections: Record "Report Selections";
-        O365HTMLTemplMgt: Codeunit "O365 HTML Templ. Mgt.";
-        IsHandled: Boolean;
     begin
         // analog table 77 report selection GetEmailBodyTextForCust()
-        if not ReportSelections.FindEmailBodyUsageForCust(ReportUsage, CustNo, TempBodyReportSelections) then begin
+        if not ReportSelections.FindEmailBodyUsageForCust(ReportUsage, CustNo, TempBodyReportSelections) then
             exit(false);
-        end;
 
         case ReportSelections."Email Body Layout Type" of
             ReportSelections."Email Body Layout Type"::"Custom Report Layout":
@@ -389,7 +385,6 @@ codeunit 5079207 "BET FN Email Document Mgt"
         BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
         PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
         DocumentMailing: Codeunit "Document-Mailing";
-        FileManagement: Codeunit "File Management";
         MailManagement: Codeunit "Mail Management";
         ReportDistributionMgt: Codeunit "Report Distribution Management";
         BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
@@ -504,12 +499,9 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
                     case BETFNEmailDocumentEntry."Entry Type" of
                         BETFNEmailDocumentEntry."Entry Type"::"Rec.Package":
-                            begin
-                                DocumentName := RecPackageDocNameLbl;
-                            end;
-                        else begin
+                            DocumentName := RecPackageDocNameLbl;
+                        else
                             DocumentName := BETFNPackageHeaderArchive.TableCaption();
-                        end;
                     end;
 
                     DocumentNo := BETFNPackageHeaderArchive."No.";
@@ -657,7 +649,6 @@ codeunit 5079207 "BET FN Email Document Mgt"
     /// <param name="TempBlob">The blob that contains the printed report.</param>
     local procedure StreamBlobToExtendedDoc(BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; TempReportSelections: Record "Report Selections" temporary; TempBlob: Codeunit "Temp Blob"; FileName: Text[250])
     var
-        ReportSelection: Record "Report Selections";
         BETFNFashionDocument: Record "BET FN Fashion Document";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         InStream: InStream;

@@ -53,8 +53,6 @@ table 5407653 "BET FN Logistic Correction Hdr"
             TableRelation = Location;
 
             trigger OnValidate()
-            var
-                Location_LT: Record Location;
             begin
                 if (xRec."Location Code" <> "Location Code") then
                     UpdateLines(FieldCaption("Location Code"), CurrFieldNo <> 0);

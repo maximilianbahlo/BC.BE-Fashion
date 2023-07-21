@@ -45,8 +45,6 @@ codeunit 5079325 "BET FN Consgt Calc Mgt" implements "BET FN Consignment Calcula
     procedure CalcPurchasePriceFromSalesPriceInclVAT("Vendor No.": Code[20]; "Item No.": Code[20]; Date: Date; "VAT Bus. Posting Gr. (Price)": Code[20]; "VAT Prod. Posting Group": Code[20]; "Sales Price incl. VAT (LCY)": Decimal; "Realized Sales Price incl. VAT (LCY)": Decimal) "Purchase Price": Decimal;
     var
         BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
-        PriceListLine: Record "Price List Line";
-        PriceCalculationBufferMgt: Codeunit "Price Calculation Buffer Mgt.";
         SalesPrice: Decimal;
     begin
         CalcVendorConsignmentCondition("Vendor No.", "Item No.", Date, BETFNVendorConsgtCondition);

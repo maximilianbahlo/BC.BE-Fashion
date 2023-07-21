@@ -39,7 +39,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
             ItemLedgerEntry_PT."BET FN Source Purchase Date" := OldItemLedgerEntry_PT."BET FN Source Purchase Date";
             ItemLedgerEntry_PT."BET FN Season" := OldItemLedgerEntry_PT."BET FN Season";
             ItemLedgerEntry_PT."BET FN Campaign Code" := OldItemLedgerEntry_PT."BET FN Campaign Code";
-        end else begin
+        end else
             //BET FN TK 13.10.21 #15346 Posten Renovierung ...
             // if (ItemLedgerEntry_PT."BET FN Identification Nos Type" <> ItemLedgerEntry_PT."BET FN Identification Nos Type"::"Single Ident") and
             //   (ItemLedgerEntry_PT."BET FN Identification Nos Type" <> ItemLedgerEntry_PT."BET FN Identification Nos Type"::"Group Ident")
@@ -52,7 +52,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
                 OldItemLedgerEntry_PT."BET FN Season" := ItemLedgerEntry_PT."BET FN Season";
                 OldItemLedgerEntry_PT."BET FN Campaign Code" := ItemLedgerEntry_PT."BET FN Campaign Code";
             end;
-        end;
     end;
 
     procedure CheckIfNegativInventoryallowed(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; ItemJournalLine_PT: Record "Item Journal Line")
@@ -64,7 +63,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     begin
         // beterna SKe 02.05.2019
         // Negative Bestandsprüfung für Artikel mit Item Tracking Code
-        if ItemLedgerEntry_PT.Open then begin
+        if ItemLedgerEntry_PT.Open then
             if not ((ItemJournalLine_PT."Document Type" in [ItemJournalLine_PT."Document Type"::"Purchase Return Shipment", ItemJournalLine_PT."Document Type"::"Purchase Receipt"]) and
                     (ItemJournalLine_PT."Job No." <> ''))
             then begin
@@ -80,7 +79,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
                 then
                     Error(ItemTrackingSerialNoCannotBeAppliedErr, ItemJournalLine_PT."Serial No.", ItemJournalLine_PT."Lot No.", ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code");
             end;
-        end;
     end;
 
     procedure FillFNFieldsInInsertPhysInventoryEntry(var PhysInvtLedgEntry_PT: Record "Phys. Inventory Ledger Entry"; ItemJournalLine_PT: Record "Item Journal Line")
@@ -176,7 +174,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         // ausgelagert aus COD22.
         // Seriennr.-Information anlegen
         FashionSetup_LT.Get();
-        if (SerialNo_P <> '') and FashionSetup_LT."Save Serial-No.-Info-Record" then begin
+        if (SerialNo_P <> '') and FashionSetup_LT."Save Serial-No.-Info-Record" then
             if not SerialNoInformation_LT.Get(ItemNo_P, VariantCode_P, SerialNo_P) then begin
                 SerialNoInformation_LT.Init();
                 SerialNoInformation_LT."Item No." := ItemNo_P;
@@ -185,9 +183,8 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
                 SerialNoInformation_LT.Description := Description_P;
                 SerialNoInformation_LT.Insert();
             end;
-        end;
 
-        if (LotNo_P <> '') and FashionSetup_LT."Save Lot-No.-Info-Record" then begin
+        if (LotNo_P <> '') and FashionSetup_LT."Save Lot-No.-Info-Record" then
             if not LotNoInformation_LT.Get(ItemNo_P, VariantCode_P, LotNo_P) then begin
                 LotNoInformation_LT.Init();
                 LotNoInformation_LT."Item No." := ItemNo_P;
@@ -197,7 +194,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
                 LotNoInformation_LT.Description := Description_P;
                 LotNoInformation_LT.Insert();
             end;
-        end;
     end;
 
     procedure FillFNFieldsInInsertValueEntry(var ValueEntry_PT: Record "Value Entry"; ItemJournalLine_PT: Record "Item Journal Line"; var ItemLedgerEntry_PT: Record "Item Ledger Entry")
@@ -265,9 +261,8 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
                (ItemJournalLine_PT."BET FN Shipment Posted" and ValueEntry_PT.Adjustment))
             then
                 ValueEntry_PT."BET FN Shipment Posted" := true;
-        end else begin
+        end else
             ValueEntry_PT."BET FN Shipment Posted" := ItemJournalLine_PT."BET FN Shipment Posted";
-        end;
 
         ValueEntry_PT."BET FN Realized Gs Sales Amt" :=
           ValueEntry_PT."BET FN Real Gs Sales Pr LCY" * ValueEntry_PT."Item Ledger Entry Quantity";
@@ -416,12 +411,11 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     var
         Item_LT: Record Item;
     begin
-        if (ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer) then begin
+        if (ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer) then
             if (NewItemLedgEntry_PT."Location Code" <> ItemJournalLine_PT."New Location Code") then
                 NewItemLedgEntry_PT."BET FN Equation Location Code" := ItemJournalLine_PT."New Location Code"
             else
                 NewItemLedgEntry_PT."BET FN Equation Location Code" := ItemJournalLine_PT."Location Code";
-        end;
 
         NewItemLedgEntry_PT."BET FN Colour" := ItemJournalLine_PT."BET FN Colour";
         NewItemLedgEntry_PT."BET FN Size Run" := ItemJournalLine_PT."BET FN Size Run";

@@ -661,7 +661,6 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
 
     local procedure SaveResponseToFile(SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; FileNamePart_P: Text; ResponseText_P: BigText; MsgType_P: Text) FileName_R: Text
     var
-        FileMgt_LC: Codeunit "File Management";
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
         TempBlob: Codeunit "Temp Blob";
         XmlDocument_L: XmlDocument;
@@ -669,7 +668,6 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
         LabelFileName_L: Text;
         InStream_L: InStream;
         ErrorMsg_L: Text;
-        PrintLabelLbl: Label 'Print label "%1"\', Comment = '%1';
     begin
         FileName_R := '';
         SalSetup_PT.TestField("DPD Core Archive Response");
@@ -794,7 +792,6 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
     local procedure GetRespValues_getAuth(var XmlDocument_P: XmlDocument; LabelFileName_P: Text; var ErrorMsg_P: Text): Boolean
     var
         SalSetup_LT: Record "BET FN Shipping Agt Lbl Setup";
-        SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
         XmlNode_L: XmlNode;
         xPath_L: Text;
         NodeNotFoundErr: Label 'Node %1 not found.', Comment = '%1';
@@ -833,7 +830,6 @@ codeunit 5232720 "BET FN Shpg Agt Lbl DPD Core"
 
     local procedure GetRespValues_getTrackingData(var XmlDocument_P: XmlDocument; var ErrorMsg_P: Text): Boolean
     var
-        SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
         XmlNode_L, XmlNode2_L : Xmlnode;
         LineNo_L: Integer;
         xPath_L: Text;

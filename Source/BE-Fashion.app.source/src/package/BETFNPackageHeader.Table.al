@@ -441,7 +441,6 @@ table 5079415 "BET FN Package Header"
             trigger OnValidate()
             var
                 MultipickingColour_LT: Record "BET FN Multipicking Colour";
-                ColorFunctions_LC: Codeunit "BET FN Colour Functions FN";
                 OutStream_L: OutStream;
                 Width_L: Integer;
                 Height_L: Integer;

@@ -39,9 +39,8 @@ codeunit 5407859 "BET FN External Link Mgt"
         if ExternalLinks_LP.RunModal() = Action::LookupOK then begin
             ExternalLinks_LP.GetRecord(ExternalLink_LT);
             exit(ExternalLink_LT.Code);
-        end else begin
+        end else
             exit('');
-        end;
     end;
 }
 

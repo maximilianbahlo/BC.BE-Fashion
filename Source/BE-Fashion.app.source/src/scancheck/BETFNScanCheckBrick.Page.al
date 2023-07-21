@@ -526,8 +526,6 @@ page 5407685 "BET FN Scan Check Brick"
                 Visible = false;
 
                 trigger OnAction()
-                var
-                    Colour_L: Code[35];
                 begin
                     // Colour_L := Colour;
                     // BEStoreManagement_GC.GetItemColour("Item No.",Colour_L);
@@ -570,8 +568,6 @@ page 5407685 "BET FN Scan Check Brick"
                 Visible = false;
 
                 trigger OnAction()
-                var
-                    Qty_L: Decimal;
                 begin
                     // if BEStoreManagement_GC.GetQtyNumPad(0,Qty_L) then begin
                     //  Validate("Qty. Recorded",Qty_L);
@@ -736,7 +732,6 @@ page 5407685 "BET FN Scan Check Brick"
 
     var
         ScanCheckHeader_GT: Record "BET FN Scan Check Header";
-        ScanCheckMgt_GC: Codeunit "BET FN Scan Check Mgt";
         SumItem_G: Boolean;
         SumColour_G: Boolean;
         SumVariant_G: Boolean;
@@ -747,12 +742,10 @@ page 5407685 "BET FN Scan Check Brick"
         LineView_G: Option Tree,Item,Colour,Variant,SKU;
         ShowDifferenceFct_G: Boolean;
         ShowAllFct_G: Boolean;
-        Scan_G: Code[35];
         VendorShipmentNo_G: Code[35];
         VendorCrMemoNo: Code[35];
         Cancel_G: Boolean;
         Qty_G: Decimal;
-        xNo_G: Code[20];
         ShowCompleteConfirmation_G: Boolean;
         SourceTable_G: Text;
         AddNewLineVis_G: Boolean;

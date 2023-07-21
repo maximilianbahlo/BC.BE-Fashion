@@ -74,10 +74,9 @@ codeunit 5407848 "BET FN T5071CampaignEH"
     var
         RetailActionMgt_LC: Codeunit "BET FN Retail Action Mgt";
     begin
-        if RunTrigger and not Rec.IsTemporary() then begin
+        if RunTrigger and not Rec.IsTemporary() then
             // [retail-action]
             RetailActionMgt_LC.DeleteRetailActionFromCampaign(Rec);
-        end;
     end;
 }
 

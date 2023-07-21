@@ -235,7 +235,6 @@ page 5594121 "BET FN Restacking Qty. Stat."
         From_Lbl: Label 'from';
         To_Lbl: Label 'to';
         Colour_Lbl: Label 'Colour';
-        Size_Lbl: Label 'Size';
     begin
         // Gruppierung erstellen
         if FromLoc_P then begin

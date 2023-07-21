@@ -7,10 +7,7 @@ codeunit 5079233 "BET FN Customer Search Mgt."
         Count_G: Integer;
         Total_G: Integer;
         MaxNoOfEntries_G: Integer;
-        Indentation_G: Integer;
         SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
-        OnlyWithInventory_G: Boolean;
-        InclArchiv_G: Boolean;
         CustomerLbl: Label 'Customer';
         FilteringCustomersLbl: Label 'Filtering Customers';
         StepLbl: Label 'Step';

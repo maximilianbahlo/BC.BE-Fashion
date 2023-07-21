@@ -128,9 +128,8 @@ table 5407683 "BET FN Picking Carriage Line"
 
     trigger OnInsert()
     begin
-        if Barcode = '' then begin
+        if Barcode = '' then
             Barcode := "Container No.";
-        end;
     end;
 
     var

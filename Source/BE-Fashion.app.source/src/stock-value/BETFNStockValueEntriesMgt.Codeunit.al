@@ -93,12 +93,12 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
             if StockValueEntry_GT."Valued Quantity" >= 0 then begin
                 StockValueEntry_GT."Valuation Price" := ItemLedgerEntry_PT."BET FN Valuation Price";
                 StockValueEntry_GT."Reduction (Actual)" := 0;
-            end else begin
+            end else
                 if ItemLedgerEntry_PT.Quantity <> ItemLedgerEntry_PT."Remaining Quantity" then begin
                     // ein Ausgleich ist vorhanden
                     FindAppliedEntries(ItemLedgerEntry_PT, ValuationPrice_L, ReductionExp_L, ReductionAct_L, TotalApplQty_L);
                     StockValueEntry_GT."Valuation Price" := ValuationPrice_L;
-                    if StockValueEntry_GT."Valued Quantity" < 0 then begin
+                    if StockValueEntry_GT."Valued Quantity" < 0 then
                         if ItemLedgerEntry_PT."Entry Type" = ItemLedgerEntry_PT."Entry Type"::Sale then begin
                             if (StockValueEntry_GT."Valued Quantity" * -1) <= TotalApplQty_L then begin
                                 StockValueEntry_GT."Reduction (Expected)" := ReductionExp_L * StockValueEntry_GT."Valued Quantity";
@@ -121,12 +121,9 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
                                 if (StockValueEntry_GT."Reduction (Expected)" <> 0) or (StockValueEntry_GT."Reduction (Actual)" <> 0) then
                                     StockValueEntry_GT."Reduction Quantity" := TotalApplQty_L * -1;
                             end;
-                    end;
-                end else begin
+                end else
                     // kein Ausgleich, Bewertung mit Preis
                     StockValueEntry_GT."Valuation Price" := ItemLedgerEntry_PT."BET FN Valuation Price";
-                end;
-            end;
             StockValueEntry_GT."Sales Stock Value" := StockValueEntry_GT."Valuation Price" * StockValueEntry_GT."Valued Quantity";
         end else begin
             // Transfer
@@ -213,20 +210,19 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
             //  ...BEDAV USC 09.10.14
             if ItemApplicationEntry_LT.FindSet() then
                 repeat
-                    if ItemLedgerEntry_PT."Entry Type" <> ItemLedgerEntry_PT."Entry Type"::Transfer then begin
+                    if ItemLedgerEntry_PT."Entry Type" <> ItemLedgerEntry_PT."Entry Type"::Transfer then
                         CalcValues(ItemApplicationEntry_LT."Outbound Item Entry No.",
                                    TotalStockValue_L,
                                    TotalReductionExp_L,
                                    TotalReductionAct_L,
                                    ItemApplicationEntry_LT.Quantity)
-                    end else begin
+                    else
                         CalcValues(ItemApplicationEntry_LT."BET FN Fashion Old Entry No",
                                    // BEDAV USC 09.10.14 statt: ItemApplicationEntry_LT."Transferred-from Entry No.",
                                    TotalStockValue_L,
                                    TotalReductionExp_L,
                                    TotalReductionAct_L,
                                    ItemApplicationEntry_LT.Quantity);
-                    end;
                     TotalQuantity_L := TotalQuantity_L + ItemApplicationEntry_LT.Quantity;
                 until ItemApplicationEntry_LT.Next() = 0;
             // BEDAV FL 29.09.14...

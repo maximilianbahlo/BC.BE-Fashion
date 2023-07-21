@@ -713,7 +713,6 @@ codeunit 5232722 "BET FN Shpg Agt Lbl DHL Exps"
         OutStream_L: OutStream;
         LabelFileName_L: Text;
         ErrorMsg_L: Text;
-        PrintLabelLbl: Label 'Print label %1\', Comment = '%1';
     begin
         FileName_R := '';
         SalSetup_PT.TestField("DHL Express Archive Response");

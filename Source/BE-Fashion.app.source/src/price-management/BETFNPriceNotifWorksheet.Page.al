@@ -331,7 +331,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
     var
         BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
         BETFNPriceNotifEntry2: Record "BET FN Price Notif. Entry";
-        Item: Record Item;
+        ItemVariab: Record Item;
         Location: Record Location;
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
@@ -417,8 +417,8 @@ page 5407571 "BET FN Price Notif. Worksheet"
                 Rec."Current Gross Sales Price" := BETFNPriceNotifEntry."Current Gross Sales Price";
                 Rec."New Gross Sales Price" := BETFNPriceNotifEntry."New Gross Sales Price";
                 Rec.Status := BETFNPriceNotifEntry.Status;
-                Item.Get(BETFNPriceNotifEntry."Item No.");
-                Rec.Description := Item.Description;
+                ItemVariab.Get(BETFNPriceNotifEntry."Item No.");
+                Rec.Description := ItemVariab.Description;
                 Rec."Reduction Date" := BETFNPriceNotifEntry."Reduction Date";
                 OnBeforeInsertItemLine(Rec, BETFNPriceNotifEntry);
                 Rec.Insert();

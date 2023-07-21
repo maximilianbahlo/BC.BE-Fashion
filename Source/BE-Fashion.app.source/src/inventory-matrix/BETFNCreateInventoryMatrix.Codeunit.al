@@ -83,8 +83,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 Index_L := Index_L + 1;
                 Window_L.Update(1, Round(Index_L / Count_L * 10000, 1));
 
-                if CheckIfItemHasInventory(InventoryMatrixFilter_PT, Item_LT."No.", '', '', '') then begin
-                    if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
+                if CheckIfItemHasInventory(InventoryMatrixFilter_PT, Item_LT."No.", '', '', '') then
+                    if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
                         CreateMatrixForStandardItem(Item_LT,
                                                     NextLineNo_P,
                                                     InventoryMatrixFilter_PT,
@@ -94,8 +94,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                                     ShowPurchase_P,
                                                     ShowSalesOrder_P,
                                                     ShowPurchaseOrder_P,
-                                                    ShowKeepInStockQty_P);
-                    end else begin
+                                                    ShowKeepInStockQty_P)
+                    else begin
                         SizeRunsAssigned_LT.Reset();
                         SizeRunsAssigned_LT.SetFilter("Size Run", InventoryMatrixFilter_PT.GetFilter("Size Run Filter"));
                         SizeRunsAssigned_LT.SetRange("Item No.", Item_LT."No.");
@@ -168,7 +168,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                                 repeat
                                                     // Transitlager sollen nur angezeigt werden, wenn es eine "Transfer Route" gibt.
                                                     // D.h. inaktive Transitlager werden übersprungen
-                                                    if CheckLocation(Location_LT) then begin
+                                                    if CheckLocation(Location_LT) then
                                                         if CheckIfItemHasInventory(InventoryMatrixFilter_PT, Item_LT."No.",
                                                                                    ColourAssigned_LT."Colour Code",
                                                                                    SizeRunsAssigned_LT."Size Run",
@@ -221,7 +221,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                                                                   InventoryMatrixFilter_PT.GetFilter("Date Filter Whs. Shipment"), NextLineNo_P, Sizes_L); //BEDAV bf SF 16.02.16 "Date Filter Sales"
                                                                                                                                                                            //...BEDAV SF 22.02.16
                                                         end;
-                                                    end;
                                                 until Location_LT.Next() = 0;
                                                 CreateEmptyLine(Item_LT."No.", SizeRunsAssigned_LT."Size Run", InventoryMatrix_PT, NextLineNo_P); //HB AxS 05.03.14
                                             end;
@@ -231,7 +230,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                             until SizeRunsAssigned_LT.Next() = 0;
                         end;
                     end;
-                end;
             until Item_LT.Next() = 0;
             Window_L.Close();
         end;
@@ -264,7 +262,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             ItemVariant_LT.Reset();
             ItemVariant_LT.SetCurrentKey("Item No.");
             ItemVariant_LT.SetRange("Item No.", Item_PT."No.");
-            if ItemVariant_LT.Find('-') then begin
+            if ItemVariant_LT.Find('-') then
                 repeat
                     Count_L := Count_L + 1;
                     //FN ROP 12.06.18...
@@ -275,7 +273,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     FieldRef_L.Value(ItemVariant_LT.Code);
                     Sizes_P[Count_L] := ItemVariant_LT.Code;
                 until ItemVariant_LT.Next() = 0;
-            end;
             RecRef_L.Modify();
         end else begin
             InventoryMatrix_PT."Size Run" := SizeRunsAssigned_PT."Size Run";
@@ -365,16 +362,15 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     CheckCompanyInLocationFilter_L := Location_LT.IsEmpty();
                 end;
                 // else all Companies
-            end else begin
+            end else
                 if Location_LT."BET FN Attached To Company" <> '' then
                     Company_LT.SetFilter(Name, Location_LT."BET FN Attached To Company");
-                // else all Companies
-            end;
+            // else all Companies
         end else
             Company_LT.SetRange(Name, Company_P);
 
         // calculate Values per Company
-        if Company_LT.FindSet() then begin
+        if Company_LT.FindSet() then
             repeat
                 if CalculateThisCompany(Company_LT.Name,
                                         InventoryMatrixFilter_PT,
@@ -384,9 +380,9 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                         ValueEntry_LT.SetCurrentKey("Item No.", "Variant Code", "BET FN Colour", "BET FN Size Run", "BET FN Size", "Item Ledger Entry Type", "Location Code");
                         ValueEntry_LT.SetRange("Item No.", ItemNo_P);
 
-                        if LocationCode_P = '' then begin          // wg. Zahlen für Gesamtunternehmen
-                            ValueEntry_LT.SetFilter("Location Code", InventoryMatrixFilter_PT.GetFilter("Location Filter"));
-                        end else
+                        if LocationCode_P = '' then           // wg. Zahlen für Gesamtunternehmen
+                            ValueEntry_LT.SetFilter("Location Code", InventoryMatrixFilter_PT.GetFilter("Location Filter"))
+                        else
                             ValueEntry_LT.SetRange("Location Code", LocationCode_P);
 
                         ValueEntry_LT.SetFilter("BET FN Colour", Colour_P);
@@ -395,7 +391,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                         if Datefilter_P <> 0D then
                             ValueEntry_LT.SetFilter("Posting Date", '..%1', Datefilter_P);
 
-                        for i_L := 1 to ArrayLen(Sizes_P) do begin
+                        for i_L := 1 to ArrayLen(Sizes_P) do
                             if Sizes_P[i_L] <> '' then begin
                                 if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
                                     ValueEntry_LT.SetRange("Variant Code", Sizes_P[i_L])
@@ -415,7 +411,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                     end;
                                 end;
                             end;
-                        end;
 
                         if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
                             ItemVariant_LT.Reset();
@@ -437,7 +432,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     end;
                 end;
             until Company_LT.Next() = 0;
-        end;
 
         FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Total Quantity"));
         FieldRef_L.Value(QtyBuffer_L);
@@ -500,7 +494,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         InventoryMatrix_PT.Modify();
 
         RecRef_L.GetTable(InventoryMatrix_PT);
-        for i_L := 1 to ArrayLen(Sizes_P) do begin
+        for i_L := 1 to ArrayLen(Sizes_P) do
             if Sizes_P[i_L] <> '' then begin
 
                 if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
@@ -515,7 +509,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     QtyBuffer_L := QtyBuffer_L + (ValueEntry_LT."Item Ledger Entry Quantity" * -1);
                 end;
             end;
-        end;
 
         if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
             ItemVariant_LT.Reset();
@@ -591,7 +584,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         InventoryMatrix_PT.Modify();
 
         RecRef_L.GetTable(InventoryMatrix_PT);
-        for i_L := 1 to ArrayLen(Sizes_P) do begin
+        for i_L := 1 to ArrayLen(Sizes_P) do
             if Sizes_P[i_L] <> '' then begin
                 if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
                     ValueEntry_LT.SetRange("Variant Code", Sizes_P[i_L])
@@ -605,7 +598,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     QtyBuffer_L := QtyBuffer_L + (ValueEntry_LT."Item Ledger Entry Quantity");
                 end;
             end;
-        end;
 
         if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
             ItemVariant_LT.Reset();
@@ -678,7 +670,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         InventoryMatrix_PT.Modify();
 
         RecRef_L.GetTable(InventoryMatrix_PT);
-        for i_L := 1 to ArrayLen(Sizes_P) do begin
+        for i_L := 1 to ArrayLen(Sizes_P) do
             if Sizes_P[i_L] <> '' then begin
                 ItemVariant_LT.Reset();
 
@@ -704,7 +696,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     end;
                 end;
             end;
-        end;
 
         if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
             ItemVariant_LT.SetCurrentKey("Item No.", Code);
@@ -781,7 +772,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         InventoryMatrix_PT.Modify();
 
         RecRef_L.GetTable(InventoryMatrix_PT);
-        for i_L := 1 to ArrayLen(Sizes_P) do begin
+        for i_L := 1 to ArrayLen(Sizes_P) do
             if Sizes_P[i_L] <> '' then begin
                 if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
                     PurchaseLine_LT.SetCurrentKey("No.", "Variant Code", "Document Type", Type, "Location Code", "Expected Receipt Date");
@@ -796,7 +787,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     QtyBuffer_L := QtyBuffer_L + (PurchaseLine_LT."Outstanding Qty. (Base)");
                 end;
             end;
-        end;
 
         if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
             ItemVariant_LT.SetCurrentKey("Item No.", Code);
@@ -869,7 +859,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         InventoryMatrix_PT.Modify();
 
         RecRef_L.GetTable(InventoryMatrix_PT);
-        for i_L := 1 to ArrayLen(Sizes_P) do begin
+        for i_L := 1 to ArrayLen(Sizes_P) do
             if Sizes_P[i_L] <> '' then begin
 
                 if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then
@@ -884,7 +874,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     QtyBuffer_L := QtyBuffer_L + (WarehouseShipmentLine_LT."Qty. Outstanding (Base)");
                 end;
             end;
-        end;
 
         if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
             ItemVariant_LT.Reset();
@@ -969,7 +958,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
         RecRef_L.GetTable(InventoryMatrix_PT);
 
-        for i_L := 1 to ArrayLen(Sizes_P) do begin
+        for i_L := 1 to ArrayLen(Sizes_P) do
             if Sizes_P[i_L] <> '' then begin
                 if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
                     ItemVariant_LT.Reset();
@@ -984,7 +973,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     ItemVariant_LT.SetRange("BET FN Size", Sizes_P[i_L]);
                     ItemVariant_LT.SetRange("BET FN Colour", Colour_P);
                 end;
-                if ItemVariant_LT.FindFirst() then begin
+                if ItemVariant_LT.FindFirst() then
                     if KeepInStockQty_LT.Get(ItemVariant_LT."Item No.", ItemVariant_LT.Code, Location_P, 0D) and
                       (KeepInStockQty_LT."Keep in Stock Quantity" <> 0)
                     then begin
@@ -992,14 +981,12 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                         FieldRef_L.Value(Format(KeepInStockQty_LT."Keep in Stock Quantity"));
                         QtyBuffer_L := QtyBuffer_L + (KeepInStockQty_LT."Keep in Stock Quantity");
                     end;
-                end;
             end;
-        end;
 
         if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
             ItemVariant_LT.SetCurrentKey("Item No.", Code);
             ItemVariant_LT.SetRange("Item No.", ItemNo_P);
-            if ItemVariant_LT.IsEmpty() then begin
+            if ItemVariant_LT.IsEmpty() then
                 if KeepInStockQty_LT.Get(ItemVariant_LT."Item No.", '', Location_P, 0D) and
                   (KeepInStockQty_LT."Keep in Stock Quantity" <> 0)
                 then begin
@@ -1007,7 +994,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     FieldRef_L.Value(Format(KeepInStockQty_LT."Keep in Stock Quantity"));
                     QtyBuffer_L := QtyBuffer_L + (KeepInStockQty_LT."Keep in Stock Quantity");
                 end;
-            end;
         end;
 
         FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Total Quantity"));
@@ -1065,7 +1051,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
         RecRef_L.GetTable(InventoryMatrix_PT);
 
-        for i_L := 1 to ArrayLen(Sizes_P) do begin
+        for i_L := 1 to ArrayLen(Sizes_P) do
             if Sizes_P[i_L] <> '' then begin
                 if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
                     ItemVariant_LT.Reset();
@@ -1103,12 +1089,11 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo("Field 1") + i_L - 1);
                 FieldRef_L.Value(Format(BETFNFashionSetup."Symb. Invalid Variants Matrix"));
             end;
-        end;
 
         if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
             ItemVariant_LT.SetCurrentKey("Item No.", Code);
             ItemVariant_LT.SetRange("Item No.", ItemNo_P);
-            if ItemVariant_LT.IsEmpty() then begin
+            if ItemVariant_LT.IsEmpty() then
                 if KeepInStockQty_LT.Get(ItemVariant_LT."Item No.", '', Location_P, InventoryMatrix_PT."Start Date Keep in Stock Qty.") and
                   (KeepInStockQty_LT."Keep in Stock Quantity" <> 0)
                 then begin
@@ -1116,7 +1101,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     FieldRef_L.Value(Format(KeepInStockQty_LT."Keep in Stock Quantity"));
                     QtyBuffer_L := QtyBuffer_L + (KeepInStockQty_LT."Keep in Stock Quantity");
                 end;
-            end;
         end;
 
         FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Total Quantity"));
@@ -1148,21 +1132,19 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         SaveKeepInStockQtyQst: Label 'Would you like to save the keep in stock quantities?';
     begin
         //FN ROP 12.09.18 Size_L 20--> 40
-        if SetConfirm_P then begin
+        if SetConfirm_P then
             if not Confirm(SaveKeepInStockQtyQst) then
                 exit;
-        end;
         // BEDAV TK 06.05.13..
         TempInventoryMatrix_LTT.Reset();
         TempInventoryMatrix_LTT.DeleteAll();
         InventoryMatrix_PT.Reset();
-        if InventoryMatrix_PT.Find('-') then begin
+        if InventoryMatrix_PT.Find('-') then
             repeat
                 TempInventoryMatrix_LTT.Init();
                 TempInventoryMatrix_LTT := InventoryMatrix_PT;
                 TempInventoryMatrix_LTT.Insert();
             until InventoryMatrix_PT.Next() = 0;
-        end;
         // ..BEDAV TK 06.05.13
 
         InventoryMatrix_PT.Reset();
@@ -1221,10 +1203,9 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                             // KeepinStockQuantities_LT."Start Date" := InventoryMatrix_PT."Start Date Keep in Stock Qty.";  BEDAV USC 04.02.13
                             KeepinStockQuantities_LT."Keep in Stock Quantity" := DecimalBuffer_L;
                             KeepinStockQuantities_LT.Modify();
-                        end else begin
+                        end else
                             if KeepinStockQuantities_LT.Get(ItemVariant_LT."Item No.", ItemVariant_LT.Code, InventoryMatrix_PT."Location Code", 0D) then
                                 KeepinStockQuantities_LT.Delete(true);
-                        end;
                     end;
                 end;
 
@@ -1251,10 +1232,9 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                             KeepinStockQuantities_LT."Starting Date" := InventoryMatrix_PT."Start Date Keep in Stock Qty.";
                             KeepinStockQuantities_LT."Keep in Stock Quantity" := DecimalBuffer_L;
                             KeepinStockQuantities_LT.Modify();
-                        end else begin
+                        end else
                             if KeepinStockQuantities_LT.Get(InventoryMatrix_PT."Item No.", '', InventoryMatrix_PT."Location Code", 0D) then
                                 KeepinStockQuantities_LT.Delete(true);
-                        end;
                     end;
                 end;
             until InventoryMatrix_PT.Next() = 0;
@@ -1281,21 +1261,19 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         SaveKeepInStockQst: Label 'Save the keep in stock quantities?';
     begin
         //FN ROP 12.09.18 Size_L 20--> 40
-        if SetConfirm_P then begin
+        if SetConfirm_P then
             if not Confirm(SaveKeepInStockQst) then
                 exit;
-        end;
         // BEDAV TK 06.05.13..
         TempInventoryMatrix_LTT.Reset();
         TempInventoryMatrix_LTT.DeleteAll();
         InventoryMatrix_PT.Reset();
-        if InventoryMatrix_PT.FindSet() then begin
+        if InventoryMatrix_PT.FindSet() then
             repeat
                 TempInventoryMatrix_LTT.Init();
                 TempInventoryMatrix_LTT := InventoryMatrix_PT;
                 TempInventoryMatrix_LTT.Insert();
             until InventoryMatrix_PT.Next() = 0;
-        end;
         // ..BEDAV TK 06.05.13
 
         InventoryMatrix_PT.Reset();
@@ -1388,10 +1366,9 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                             // KeepinStockQuantities_LT."Starting Date" := InventoryMatrix_PT."Start Date Keep in Stock Qty.";
                             KeepinStockQuantities_LT."Keep in Stock Quantity" := DecimalBuffer_L;
                             KeepinStockQuantities_LT.Modify();
-                        end else begin
+                        end else
                             if KeepinStockQuantities_LT.Get(InventoryMatrix_PT."Item No.", '', InventoryMatrix_PT."Location Code", 0D) then
                                 KeepinStockQuantities_LT.Delete(true);
-                        end;
                     end;
                 end;
             until InventoryMatrix_PT.Next() = 0;
@@ -1537,12 +1514,10 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                         TempInventoryMatrix_LTT.TransferFields(InventoryMatrix_PT);
                         TempInventoryMatrix_LTT.Insert();
                         UseLine_L := true;
-                    end else begin
+                    end else
                         UseLine_L := false;
-                    end;
-                end else begin
+                end else
                     UseLine_L := true;
-                end;
 
                 Dialog_L.Update(1, InventoryMatrix_PT."Item No.");
                 Dialog_L.Update(2, InventoryMatrix_PT.Colour);
@@ -1559,13 +1534,13 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     KeepInStockQty_LT.SetRange("Item No.", InventoryMatrix_PT."Item No.");
                     KeepInStockQty_LT.SetRange("Size Run", InventoryMatrix_PT."Size Run");
                     KeepInStockQty_LT.SetRange(Colour, InventoryMatrix_PT.Colour);
-                    if KeepInStockQty_LT.Find('-') then begin
+                    if KeepInStockQty_LT.Find('-') then
                         repeat
                             Item_LT.Reset();
                             Item_LT.CopyFilters(Item_PT);
                             CountItem_L := Item_LT.Count();
                             IndexItem_L := 0;
-                            if Item_LT.Find('-') then begin
+                            if Item_LT.Find('-') then
                                 repeat
                                     if Item_LT."BET FN Identification Nos Type" <> Item_LT."BET FN Identification Nos Type"::Default then
                                         Error(NotAllowedForDefaultItemsErr);
@@ -1583,17 +1558,14 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                         if not IgnoreColours_P then
                                             ItemVariant_LT.SetRange("BET FN Colour", KeepInStockQty_LT.Colour);
 
-                                        if ItemVariant_LT.Find('-') then begin
+                                        if ItemVariant_LT.Find('-') then
                                             repeat
                                                 CreateKeepInStockQtyFromCopy(KeepInStockQty_LT, ItemVariant_LT);
                                                 CountItemVariants_L := CountItemVariants_L + 1;
                                             until ItemVariant_LT.Next() = 0;
-                                        end;
                                     end;
                                 until Item_LT.Next() = 0;
-                            end;
                         until KeepInStockQty_LT.Next() = 0;
-                    end;
                 end;
             until InventoryMatrix_PT.Next() = 0;
             Dialog_L.Close();
@@ -1669,20 +1641,18 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                 CheckCompanyInLocationFilter_L := Location_LT.IsEmpty();
             end;
             // else all Companies
-        end else begin
+        end else
             if Location_LT."BET FN Attached To Company" <> '' then
                 Company_LT.SetFilter(Name, Location_LT."BET FN Attached To Company");
-        end;
 
         if Company_LT.FindSet() then
             repeat
 
                 if CalculateThisCompany(Company_LT.Name,
                                         InventoryMatrixFilter_PT,
-                                        CheckCompanyInLocationFilter_L) then begin
+                                        CheckCompanyInLocationFilter_L) then
                     if CheckIfCompanyItemHasInventory(InventoryMatrixFilter_PT, ItemNo_P, Colour_P, SizeRun_P, LocationCode_P, Company_LT.Name) then
                         exit(true);
-                end;
 
             until Company_LT.Next() = 0;
         exit(false);
@@ -1721,10 +1691,9 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             TransferRoute_LT.SetRange(TransferRoute_LT."In-Transit Code", Loc_PT.Code);
             if not TransferRoute_LT.IsEmpty() then
                 LocaActiv_R := true;
-        end else begin
+        end else
             // Zentrallager und aktive Läden anzeigen
             LocaActiv_R := Loc_PT."BET FN Main Warehouse" or Loc_PT."BET FN Active";
-        end;
     end;
 
     procedure CreateMatrixForStandardItem(var Item_PT: Record Item; var NextLineNo_P: Integer; var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; ShowInventory_P: Boolean; ShowSale_P: Boolean; ShowPurchase_P: Boolean; ShowSalesOrder_P: Boolean; ShowPurchaseOrder_P: Boolean; ShowKeepInStockQty_P: Boolean)
@@ -1775,7 +1744,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         repeat
             // Transitlager sollen nur angezeigt werden, wenn es eine "Transfer Route" gibt.
             // D.h. inaktive Transitlager werden übersprungen
-            if CheckLocation(Location_LT) then begin
+            if CheckLocation(Location_LT) then
                 if CheckIfItemHasInventory(InventoryMatrixFilter_PT, Item_PT."No.", '', '', Location_LT.Code) then begin
 
                     if ShowPurchase_P then
@@ -1813,7 +1782,6 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                            InventoryMatrixFilter_PT.GetFilter("Date Filter Sales Order"), NextLineNo_P, Sizes_L);
 
                 end;
-            end;
         until Location_LT.Next() = 0;
 
     end;

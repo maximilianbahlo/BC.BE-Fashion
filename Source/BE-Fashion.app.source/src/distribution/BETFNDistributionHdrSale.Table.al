@@ -82,12 +82,11 @@ table 5079291 "BET FN Distribution Hdr Sale"
 
             trigger OnValidate()
             begin
-                if "Distribute %" <> xRec."Distribute %" then begin
+                if "Distribute %" <> xRec."Distribute %" then
                     case "Allocation Type" of
                         "Allocation Type"::Inventory:
                             DistributionLine_GT.CreateInventoryLine(Rec);
                     end;
-                end;
             end;
         }
         field(6; "Size Run"; Code[10])
@@ -147,25 +146,18 @@ table 5079291 "BET FN Distribution Hdr Sale"
             begin
                 case "Distribution Option" of
                     "Distribution Option"::Proposal:
-                        begin
-                            "Qty. of Proposal Lines" := 2;
-                        end;
+                        "Qty. of Proposal Lines" := 2;
                     "Distribution Option"::"Packing Unit":
-                        begin
-                            "Qty. of Proposal Lines" := 0;
-                        end;
+                        "Qty. of Proposal Lines" := 0;
                     "Distribution Option"::Ranking:
-                        begin
-                            "Qty. of Proposal Lines" := 0;
-                        end;
+                        "Qty. of Proposal Lines" := 0;
                 end;
 
-                if "Distribution Option" <> xRec."Distribution Option" then begin
+                if "Distribution Option" <> xRec."Distribution Option" then
                     case "Allocation Type" of
                         "Allocation Type"::Inventory:
                             DistributionLine_GT.CreateInventoryLine(Rec);
                     end;
-                end;
             end;
         }
         field(25; "Item Description"; Text[100])
@@ -512,23 +504,21 @@ table 5079291 "BET FN Distribution Hdr Sale"
                     end;
                 end;
             DistribHead_PT."Allocation Type"::Receivable:
-                begin
-                    if SalesHeader_LT.Get(DistribHead_PT."Document Type", DistribHead_PT."Document No.") then begin
-                        Clear(TempSizeRun_GT);
-                        TempSizeRun_GT.DeleteAll();
+                if SalesHeader_LT.Get(DistribHead_PT."Document Type", DistribHead_PT."Document No.") then begin
+                    Clear(TempSizeRun_GT);
+                    TempSizeRun_GT.DeleteAll();
 
-                        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-                        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-                        SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-                        SalesLine_LT.SetRange("No.", DistribHead_PT."Item No.");
-                        if SalesLine_LT.Find('-') then
-                            repeat
-                                if SizeRun_LT.Get(SalesLine_LT."BET FN Size Run", SalesLine_LT."No.") then begin
-                                    TempSizeRun_GT := SizeRun_LT;
-                                    if TempSizeRun_GT.Insert() then;
-                                end;
-                            until SalesLine_LT.Next() = 0;
-                    end;
+                    SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
+                    SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
+                    SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+                    SalesLine_LT.SetRange("No.", DistribHead_PT."Item No.");
+                    if SalesLine_LT.Find('-') then
+                        repeat
+                            if SizeRun_LT.Get(SalesLine_LT."BET FN Size Run", SalesLine_LT."No.") then begin
+                                TempSizeRun_GT := SizeRun_LT;
+                                if TempSizeRun_GT.Insert() then;
+                            end;
+                        until SalesLine_LT.Next() = 0;
                 end;
         end;
     end;
@@ -1157,9 +1147,8 @@ table 5079291 "BET FN Distribution Hdr Sale"
 
             IsHandled := false;
             OnBeforeSetAgentNoFromSourceSalesHeader(SalesHeader_PT, SourceSalesHeader_LT, IsHandled);
-            if not IsHandled then begin
+            if not IsHandled then
                 SalesHeader_PT."BET FN Agent No" := SourceSalesHeader_LT."BET FN Agent No";
-            end;
             OnCreateSalesHeaderfromSourceSalesHeader(SalesHeader_PT, SourceSalesHeader_LT);
             SalesHeader_PT.Modify();
             NextLineNo_G := 10000;
@@ -1168,7 +1157,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             SalesCommentLineSource_LT.SetRange("Document Type", SourceSalesHeader_LT."Document Type");
             SalesCommentLineSource_LT.SetRange("No.", SourceSalesHeader_LT."No.");
             SalesCommentLineSource_LT.SetRange("Document Line No.", 0);
-            if SalesCommentLineSource_LT.Find('-') then begin
+            if SalesCommentLineSource_LT.Find('-') then
                 repeat
                     SalesCommentLine_LT.Init();
                     SalesCommentLine_LT.TransferFields(SalesCommentLineSource_LT);
@@ -1176,7 +1165,6 @@ table 5079291 "BET FN Distribution Hdr Sale"
                     SalesCommentLine_LT."No." := SalesHeader_PT."No.";
                     SalesCommentLine_LT.Insert();
                 until SalesCommentLineSource_LT.Next() = 0;
-            end;
         end;
 
         DistribLineBranch_PT."Order Created" := true;
@@ -1212,9 +1200,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
                         BlockOrderLine_LT.SetRange("BET FN Colour", DistribLineBranch_PT.Colour);
                     end;
                 DistributionHeader_PT."Item Allocation Type"::Lot:
-                    begin
-                        BlockOrderLine_LT.SetRange("BET FN Lot Code", SizeCode_P);
-                    end;
+                    BlockOrderLine_LT.SetRange("BET FN Lot Code", SizeCode_P);
             end;
             BlockOrderLine_LT.Find('-');
 
@@ -1223,19 +1209,15 @@ table 5079291 "BET FN Distribution Hdr Sale"
             TmpQty_L := BlockOrderLine_LT."BET FN Block Order Quantity";
             case DistributionHeader_PT."Item Allocation Type" of
                 DistributionHeader_PT."Item Allocation Type"::Size, DistributionHeader_PT."Item Allocation Type"::Branch:
-                    begin
-                        if (BlockOrderLine_LT.Quantity - Quant_P) < 0 then
-                            BlockOrderLine_LT.Validate(Quantity, 0)
-                        else
-                            BlockOrderLine_LT.Validate(Quantity, (BlockOrderLine_LT.Quantity - Quant_P));
-                    end;
+                    if (BlockOrderLine_LT.Quantity - Quant_P) < 0 then
+                        BlockOrderLine_LT.Validate(Quantity, 0)
+                    else
+                        BlockOrderLine_LT.Validate(Quantity, (BlockOrderLine_LT.Quantity - Quant_P));
                 DistributionHeader_PT."Item Allocation Type"::Lot:
-                    begin
-                        if (BlockOrderLine_LT."BET FN Lot Quantity" - Quant_P) < 0 then
-                            BlockOrderLine_LT.Validate("BET FN Lot Quantity", 0)
-                        else
-                            BlockOrderLine_LT.Validate("BET FN Lot Quantity", (BlockOrderLine_LT."BET FN Lot Quantity" - Quant_P));
-                    end;
+                    if (BlockOrderLine_LT."BET FN Lot Quantity" - Quant_P) < 0 then
+                        BlockOrderLine_LT.Validate("BET FN Lot Quantity", 0)
+                    else
+                        BlockOrderLine_LT.Validate("BET FN Lot Quantity", (BlockOrderLine_LT."BET FN Lot Quantity" - Quant_P));
             end;
 
             // Konditionen erhalten
@@ -1304,7 +1286,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             SalesCommentLineSource_LT.SetRange("Document Type", BlockOrderLine_LT."Document Type");
             SalesCommentLineSource_LT.SetRange("No.", BlockOrderLine_LT."Document No.");
             SalesCommentLineSource_LT.SetRange("Document Line No.", BlockOrderLine_LT."Line No.");
-            if SalesCommentLineSource_LT.Find('-') then begin
+            if SalesCommentLineSource_LT.Find('-') then
                 repeat
                     SalesCommentLine_LT.Init();
                     SalesCommentLine_LT.TransferFields(SalesCommentLineSource_LT);
@@ -1313,7 +1295,6 @@ table 5079291 "BET FN Distribution Hdr Sale"
                     SalesCommentLine_LT."Document Line No." := SalesLine_LT."Line No.";
                     if SalesCommentLine_LT.Insert() then;
                 until SalesCommentLineSource_LT.Next() = 0;
-            end;
         end;
     end;
 

@@ -218,7 +218,6 @@ page 5079480 "BET FN IN ORDRSP List"
                     INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
                     BETFNEDISetup: Record "BET FN EDI Setup";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                    INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
                     RecordVariant: Variant;
                     CheckInOrdrspDocQst: Label 'Check %1 IN ORDRSP Documents?', Comment = '%1';
                 begin
@@ -254,7 +253,6 @@ page 5079480 "BET FN IN ORDRSP List"
                     INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
                     BETFNEDISetup: Record "BET FN EDI Setup";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                    INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
                     RecordVariant: Variant;
                     ProcessInOrdrspDocQst: Label 'Do you want to process %1 IN ORDRSP Documents?', Comment = '%1';
                 begin
@@ -285,7 +283,6 @@ page 5079480 "BET FN IN ORDRSP List"
                     INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
                     BETFNEDISetup: Record "BET FN EDI Setup";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                    INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
                     RecordVariant: Variant;
                     ProcessInOrdrspDocQst: Label 'Do you want to process %1 IN ORDRSP Documents?', Comment = '%1';
                 begin

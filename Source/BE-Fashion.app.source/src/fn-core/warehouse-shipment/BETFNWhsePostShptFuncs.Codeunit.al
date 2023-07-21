@@ -397,13 +397,12 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         BETFNWarehouseJnlLnBuf: Codeunit "BET FN Warehouse Jnl Ln Buf";
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
-        if (not BETFNTransferCustomerMgt.CheckPostWhseJnlForTransferCustomer(PostedWhseShipmentLine)) then begin
+        if (not BETFNTransferCustomerMgt.CheckPostWhseJnlForTransferCustomer(PostedWhseShipmentLine)) then
             // [transfer-customer] [innercompany-posting] Keine Buchung von Lagerplatzposten für Umlagerungsdebitoren + Innercompany (Uml. per Rechnung). Buchung der Posten erfolgt aus VK-Rechnung.
-            IsHandled := true;
-        end else begin
+            IsHandled := true
+        else
             // Nachgelagerte Lagerplatzpostenbuchung
             BETFNWarehouseJnlLnBuf.FashionWhsePostingForWhseShipment_FN(PostedWhseShipmentLine, TempTrackingSpecification, IsHandled);
-        end;
     end;
 
 

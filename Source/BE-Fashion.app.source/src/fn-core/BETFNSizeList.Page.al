@@ -63,8 +63,6 @@ page 5079204 "BET FN Size List"
     }
 
     trigger OnOpenPage()
-    var
-        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
         // [licensing]
         CheckLicence();

@@ -22,7 +22,7 @@ codeunit 5079276 "BET FN Brand Management"
     begin
         ZipFileName := BETFNBrand."Code" + '_Picture.zip';
         DataCompression.CreateZipArchive();
-        if BETFNBrand.Picture2.Count() > 0 then begin
+        if BETFNBrand.Picture2.Count() > 0 then
             for Index := 1 to BETFNBrand.Picture2.Count() do begin
                 PicCount := PicCount + 1;
                 if TenantMedia.Get(BETFNBrand.Picture2.Item(Index)) then begin
@@ -33,7 +33,6 @@ codeunit 5079276 "BET FN Brand Management"
                     end;
                 end;
             end;
-        end;
 
         TempBlob.CreateOutStream(ZipOutStream);
         DataCompression.SaveZipArchive(ZipOutStream);
@@ -47,8 +46,6 @@ codeunit 5079276 "BET FN Brand Management"
     /// </summary>
     procedure UploadBrandPicture(BETFNBrand: Record "BET FN Brand")
     var
-        FileManagement: Codeunit "File Management";
-        FileName: Text;
         ClientFileName: Text;
         SelectPictureTxt: Label 'Select a file to upload';
         FileInStream: InStream;

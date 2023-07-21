@@ -92,11 +92,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     /// Move brand pictures from blob to mediaset. #11158
     /// </summary>
     procedure MoveBrandPictures()
-    var
-        BETFNBrand: Record "BET FN Brand";
-        TempBlob: Codeunit "Temp Blob";
-        InStream: InStream;
-        OutStream_L: OutStream;
     begin
         // if not BETFNBrand.FindSet() then
         //     exit;

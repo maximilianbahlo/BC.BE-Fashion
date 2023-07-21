@@ -1335,7 +1335,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
             if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then begin
-                if TempSalesHeader_LTT.Find('-') then begin
+                if TempSalesHeader_LTT.Find('-') then
                     repeat
                         InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, false);
                         GetAssignedSalesDocuments(TempSalesHeader_LTT,
@@ -1343,9 +1343,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
                                                   DocumentSearch_PT,
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
-                    until TempSalesHeader_LTT.Next() = 0
-                end;
-            end else begin
+                    until TempSalesHeader_LTT.Next() = 0;
+            end else
                 if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
                     if TempSalesHeader_LTT.Find('-') then
                         repeat
@@ -1356,7 +1355,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
                                                       RootDocNo_L,
                                                       DocumentSearch_PT.Indentation);
                         until TempSalesHeader_LTT.Next() = 0;
-            end;
         end;
 
         exit(Copy_L);
@@ -2304,18 +2302,10 @@ codeunit 5407520 "BET FN Document Search Mgt."
         TempSalesHeader_LTT: Record "Sales Header" temporary;
         SalesLine_LT: Record "Sales Line";
         PackageHeaderArchive_LT: Record "BET FN Package Header Archive";
-        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
         TempSalesCrMemoHeader_LTT: Record "Sales Cr.Memo Header" temporary;
         TempReturnReceiptHeader_LTT: Record "Return Receipt Header" temporary;
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
         PurchaseLine_LT: Record "Purchase Line";
         TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
-        WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
-        TempWarehouseReceiptHeader_LTT: Record "Warehouse Receipt Header" temporary;
-        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
-        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
-        TempPostedWhseReceiptHeader_LTT: Record "Posted Whse. Receipt Header" temporary;
-        PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
         NextEntryNo_L: Integer;
         LastAttachedToEntryNo_L: Integer;
         xLastAttachedToEntryNo_L: Integer;
@@ -2327,13 +2317,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
         InvoiceLbl: Label 'Sales Invoice %1', Comment = '%1';
         PostedInvoiceLbl: Label 'Posted Sales Invoice %1', Comment = '%1';
         ShipmentLbl: Label 'Sales Shipment %1', Comment = '%1';
-        PostedCreditMemoLbl: Label 'Posted Sales Credit Memo %1', Comment = '%1';
-        CreditMemoLbl: Label 'Sales Credit Memo %1', Comment = '%1';
         PackageArchiveLbl: Label 'Package Archive %1', Comment = '%1';
-        PostedReturnOrderLbl: Label 'Posted Return Receipt %1', Comment = '%1';
         PurchaseSpecialLbl: Label 'Purchase Order (special) %1', Comment = '%1';
-        WarehouseReceiptLineLbl: Label 'Warehouse Receipt %1', Comment = '%1';
-        PostedWhseReceiptHeaderLbl: Label 'Posted Warehouse Receipt %1', Comment = '%1';
     begin
         NextEntryNo_L := LastEntry_P;
 
@@ -3284,8 +3269,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
         WhseShptLine_LT: Record "Warehouse Shipment Line";
         PostedWhseShptLine_LT: Record "Posted Whse. Shipment Line";
-        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
     begin
         SalesHeaderTemp_PT.Reset();
         SalesHeaderTemp_PT.DeleteAll();
@@ -3458,8 +3441,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
         WhseShptLine_LT: Record "Warehouse Shipment Line";
         PostedWhseShptLine_LT: Record "Posted Whse. Shipment Line";
-        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
     begin
         SalesHeaderTemp_PT.Reset();
         SalesHeaderTemp_PT.DeleteAll();

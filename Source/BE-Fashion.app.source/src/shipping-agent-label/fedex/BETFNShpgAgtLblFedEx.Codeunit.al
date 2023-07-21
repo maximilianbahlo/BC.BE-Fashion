@@ -252,12 +252,11 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
             IsHandled_L := false;
             OnCreateRequest_CreateShipmentBeforeContactHandling(TempBuffer_PTT, Contact_LT, IsHandled_L);
 
-            if not IsHandled_L then begin
+            if not IsHandled_L then
                 if Contact_LT.Type = Contact_LT.Type::Person then
                     ShipAgLabelMgt_LC.ValueNode(TempBuffer_PTT, 'PersonName', Contact_LT.Name)
                 else
                     ShipAgLabelMgt_LC.ValueNode(TempBuffer_PTT, 'CompanyName', Contact_LT.Name);
-            end;
 
             ShipAgLabelMgt_LC.EndNode(TempBuffer_PTT, 'Contact');
             ShipAgLabelMgt_LC.StartNode(TempBuffer_PTT, 'Address');
@@ -326,10 +325,7 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
 
     local procedure CreateRequest_CreateShipmentTest(var TempBuffer_PTT: Record "BET FN Shpg Agt Lbl XML Buf" temporary; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup")
     var
-        Contact_LT: Record Contact;
         ShipAgLabelMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-        Currency_L: Code[10];
-        Amount_L: Decimal;
     begin
         ShipAgLabelMgt_LC.StartNode(TempBuffer_PTT, 'soapenv:Envelope');
         ShipAgLabelMgt_LC.SetAttrib(TempBuffer_PTT, 'xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"');
@@ -467,37 +463,23 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
     end;
 
     local procedure GetValuesForTagCommodities(var TempBuffer_PTT: Record "BET FN Shpg Agt Lbl XML Buf" temporary)
-    var
-        Item_LT: Record Item;
-        PackageLine_LT: Record "BET FN Package Line";
-        TempPackageLine_LTT: Record "BET FN Package Line" temporary;
-        PackageLineArchive_LT: Record "BET FN Package Line Archive";
-        TempPackageLineArchive_LTT: Record "BET FN Package Line Archive" temporary;
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        TempWarehouseShipmentLine_LTT: Record "Warehouse Shipment Line" temporary;
     begin
         case TempSalLine_GTT."Source Document" of
             TempSalLine_GTT."Source Document"::Package:
-                begin
-                    BuildTagCommoditiesFromPackage(TempBuffer_PTT);
-                end;
+                BuildTagCommoditiesFromPackage(TempBuffer_PTT);
+
             TempSalLine_GTT."Source Document"::"Pack. Archive":
-                begin
-                    BuildTagCommoditiesFromPackageArchive(TempBuffer_PTT);
-                end;
+                BuildTagCommoditiesFromPackageArchive(TempBuffer_PTT);
+
             TempSalLine_GTT."Source Document"::"Whse. Shipment":
-                begin
-                    BuildTagCommoditiesFromWhsShipment(TempBuffer_PTT);
-                end;
+                BuildTagCommoditiesFromWhsShipment(TempBuffer_PTT);
+
             TempSalLine_GTT."Source Document"::"Pst. Whse. Shipment":
-                begin
-                    BuildTagCommoditiesFromPstWhsShipment(TempBuffer_PTT);
-                end;
+                BuildTagCommoditiesFromPstWhsShipment(TempBuffer_PTT);
+                
             TempSalLine_GTT."Source Document"::"Sales Order",
             TempSalLine_GTT."Source Document"::"Sales Return Order":
-                begin
-                    BuildTagCommoditiesFromSalesOrders(TempBuffer_PTT);
-                end;
+                BuildTagCommoditiesFromSalesOrders(TempBuffer_PTT);
         end;
     end;
 
@@ -507,7 +489,6 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
         PackageLine_LT: Record "BET FN Package Line";
         TempPackageLine_LTT: Record "BET FN Package Line" temporary;
         SalesLine_LT: Record "Sales Line";
-        ItemCategory_LT: Record "Item Category";
     begin
         TempPackageLine_LTT.Reset();
         TempPackageLine_LTT.DeleteAll();
@@ -528,7 +509,7 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
                 end;
             until PackageLine_LT.Next() = 0;
             TempPackageLine_LTT.Reset();
-            if TempPackageLine_LTT.FindSet() then begin
+            if TempPackageLine_LTT.FindSet() then
                 repeat
                     Item_LT.Get(TempPackageLine_LTT."Item No.");
                     // beterna KWE 09.03.21 ...
@@ -548,7 +529,6 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
                                         SalesLine_LT."Currency Code",
                                         SalesLine_LT."Unit Price" * TempPackageLine_LTT.Quantity);
                 until TempPackageLine_LTT.Next() = 0;
-            end;
         end;
     end;
 
@@ -558,7 +538,6 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
         PackageLineArchive_LT: Record "BET FN Package Line Archive";
         TempPackageLineArchive_LTT: Record "BET FN Package Line Archive" temporary;
         SalesLine_LT: Record "Sales Line";
-        ItemCategory_LT: Record "Item Category";
     begin
         TempPackageLineArchive_LTT.Reset();
         TempPackageLineArchive_LTT.DeleteAll();
@@ -579,7 +558,7 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
                 end;
             until PackageLineArchive_LT.Next() = 0;
             TempPackageLineArchive_LTT.Reset();
-            if TempPackageLineArchive_LTT.FindSet() then begin
+            if TempPackageLineArchive_LTT.FindSet() then
                 repeat
                     Item_LT.Get(TempPackageLineArchive_LTT."Item No.");
                     // beterna KWE 09.03.21 ...
@@ -599,7 +578,6 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
                                         SalesLine_LT."Currency Code",
                                         SalesLine_LT."Unit Price" * TempPackageLineArchive_LTT.Quantity);
                 until TempPackageLineArchive_LTT.Next() = 0;
-            end;
         end;
     end;
 
@@ -608,7 +586,6 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
         Item_LT: Record Item;
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         TempWarehouseShipmentLine_LTT: Record "Warehouse Shipment Line" temporary;
-        ItemCategory_LT: Record "Item Category";
     begin
         TempWarehouseShipmentLine_LTT.Reset();
         TempWarehouseShipmentLine_LTT.DeleteAll();
@@ -630,7 +607,7 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
                 end;
             until WarehouseShipmentLine_LT.Next() = 0;
             TempWarehouseShipmentLine_LTT.Reset();
-            if TempWarehouseShipmentLine_LTT.FindSet() then begin
+            if TempWarehouseShipmentLine_LTT.FindSet() then
                 repeat
                     Item_LT.Get(TempWarehouseShipmentLine_LTT."Item No.");
                     // beterna KWE 09.03.21 ...
@@ -649,7 +626,6 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
                                         TempWarehouseShipmentLine_LTT."BET FN Currency Code",
                                         TempWarehouseShipmentLine_LTT."BET FN Amount")
                 until TempWarehouseShipmentLine_LTT.Next() = 0;
-            end;
         end;
     end;
 
@@ -658,7 +634,6 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
         Item_LT: Record Item;
         PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
         TempPostedWhseShipmentLine: Record "Posted Whse. Shipment Line" temporary;
-        ItemCategory_LT: Record "Item Category";
     begin
         TempPostedWhseShipmentLine.Reset();
         TempPostedWhseShipmentLine.DeleteAll();
@@ -680,7 +655,7 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
                 end;
             until PostedWhseShipmentLine_LT.Next() = 0;
             TempPostedWhseShipmentLine.Reset();
-            if TempPostedWhseShipmentLine.FindSet() then begin
+            if TempPostedWhseShipmentLine.FindSet() then
                 repeat
                     Item_LT.Get(TempPostedWhseShipmentLine."Item No.");
                     // beterna KWE 09.03.21 ...
@@ -699,7 +674,6 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
                                         TempPostedWhseShipmentLine."BET FN Currency Code",
                                         TempPostedWhseShipmentLine."BET FN Amount")
                 until TempPostedWhseShipmentLine.Next() = 0;
-            end;
         end;
     end;
 
@@ -708,7 +682,6 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
         Item_LT: Record Item;
         SalesLine_LT: Record "Sales Line";
         TempSalesLine_LTT: Record "Sales Line" temporary;
-        ItemCategory_LT: Record "Item Category";
     begin
         TempSalesLine_LTT.Reset();
         TempSalesLine_LTT.DeleteAll();
@@ -737,7 +710,7 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
                 end;
             until SalesLine_LT.Next() = 0;
             TempSalesLine_LTT.Reset();
-            if TempSalesLine_LTT.FindSet() then begin
+            if TempSalesLine_LTT.FindSet() then
                 repeat
                     Item_LT.Get(TempSalesLine_LTT."No.");
                     // beterna KWE 09.03.21 ...
@@ -756,7 +729,6 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
                                         TempSalesLine_LTT."Currency Code",
                                         TempSalesLine_LTT."Line Amount") // ToDO
                 until TempSalesLine_LTT.Next() = 0;
-            end;
         end;
     end;
 
@@ -815,7 +787,6 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
         OutStream_L: OutStream;
         LabelFileName_L: Text;
         ErrorMsg_L: Text;
-        FileAlreadyExistsErr: Label 'File already exists.\\%1', Comment = '%1';
     begin
         FileName_R := '';
         SalSetup_PT.TestField("FedEx Archive Response");
@@ -1075,7 +1046,6 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
     local procedure GetCustomsValue(var Currency_P: Code[10]; var Amount_P: Decimal)
     var
         SalesLine_LT: Record "Sales Line";
-        TempSalesLine_LTT: Record "Sales Line" temporary;
         PackageLine_LT: Record "BET FN Package Line";
         PackageLineArchive_LT: Record "BET FN Package Line Archive";
         PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
@@ -1092,27 +1062,25 @@ codeunit 5079254 "BET FN Shpg Agt Lbl FedEx"
                     begin
                         PackageLine_LT.Reset();
                         PackageLine_LT.SetRange("Document No.", TempSalLine_GTT."Source No.");
-                        if PackageLine_LT.FindSet() then begin
+                        if PackageLine_LT.FindSet() then
                             repeat
                                 SalesLine_LT.Get(PackageLine_LT."Source Document", PackageLine_LT."Source No.", PackageLine_LT."Source Line No.");
                                 Amount_P += PackageLine_LT.Quantity * SalesLine_LT."Unit Price";
                                 if (Currency_P = '') and (SalesLine_LT."Currency Code" <> '') then
                                     Currency_P := SalesLine_LT."Currency Code";
                             until PackageLine_LT.Next() = 0;
-                        end;
                     end;
                 TempSalLine_GTT."Source Document"::"Pack. Archive":
                     begin
                         PackageLineArchive_LT.Reset();
                         PackageLineArchive_LT.SetRange("Document No.", TempSalLine_GTT."Source No.");
-                        if PackageLineArchive_LT.FindSet() then begin
+                        if PackageLineArchive_LT.FindSet() then
                             repeat
                                 SalesLine_LT.Get(PackageLineArchive_LT."Source Document", PackageLineArchive_LT."Source No.", PackageLineArchive_LT."Source Line No.");
                                 Amount_P += PackageLineArchive_LT.Quantity * SalesLine_LT."Unit Price";
                                 if (Currency_P = '') and (SalesLine_LT."Currency Code" <> '') then
                                     Currency_P := SalesLine_LT."Currency Code";
                             until PackageLineArchive_LT.Next() = 0;
-                        end;
                     end;
                 TempSalLine_GTT."Source Document"::"Pst. Whse. Shipment":
                     begin

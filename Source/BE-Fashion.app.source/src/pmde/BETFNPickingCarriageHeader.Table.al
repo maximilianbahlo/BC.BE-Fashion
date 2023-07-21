@@ -88,8 +88,6 @@ table 5407682 "BET FN Picking Carriage Header"
             ValidateTableRelation = false;
 
             trigger OnLookup()
-            var
-                UserManagement_LC: Codeunit "User Management";
             begin
             end;
 

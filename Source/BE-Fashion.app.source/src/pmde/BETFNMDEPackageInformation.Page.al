@@ -123,9 +123,6 @@ page 5407723 "BET FN MDE Package Information"
                 ToolTip = 'Show all assigned Package';
 
                 trigger OnAction()
-                var
-                    PackageHeader_LT: Record "BET FN Package Header";
-                    MDEPackages_LP: Page "BET FN MDE Packages";
                 begin
                     MDEPickWhseMgt_GC.ShowPackages(WarehouseShipmentHeader_GT."No.", '');
                 end;
@@ -169,7 +166,6 @@ page 5407723 "BET FN MDE Package Information"
         MDEInformationMgt_GC: Codeunit "BET FN MDE Information Mgt";
         MDEPickWhseMgt_GC: Codeunit "BET FN MDE Pick Whse Mgt";
         DeactivateScan_G: Boolean;
-        LocationCode_G: Code[10];
         PackageCount_G: Integer;
         QtyTotalPacked_G: Decimal;
         QtyTotal_G: Decimal;
@@ -200,15 +196,13 @@ page 5407723 "BET FN MDE Package Information"
     local procedure ValidateScanField(Value: Text)
     begin
         if (not DeactivateScan_G) then begin
-            if Value <> '' then begin
+            if Value <> '' then
                 if not MDEGeneralMgt_GC.LookUpPackage(PackageHeader_GT, Value) then
                     PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, BinContentLbl, Value))
                 else
                     PlaySound(Enum::"BET ADD AudioType"::Success, '');
-            end;
-        end else begin
+        end else
             PlaySound(Enum::"BET ADD AudioType"::Error, '');
-        end;
 
         UpdateValues();
         ClearPutBox();

@@ -21,6 +21,5 @@ codeunit 5079257 "BET FN Phys Invt Order-P YN"
     end;
 
     var
-        PhysInvtOrderPost: Codeunit "Phys. Invt. Order-Post";
         ConfirmPostQst: Label 'Do you want to post the order?';
 }

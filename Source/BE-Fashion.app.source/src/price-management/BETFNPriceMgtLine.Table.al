@@ -54,7 +54,6 @@ table 5079252 "BET FN Price Mgt Line"
 
             trigger OnValidate()
             var
-                PriceManagement_LT: Record "BET FN Price Mgt Header";
                 PriceManagementLine_LT: Record "BET FN Price Mgt Line";
                 Item_LT: Record Item;
                 PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
@@ -530,11 +529,6 @@ table 5079252 "BET FN Price Mgt Line"
     end;
 
     trigger OnInsert()
-    var
-        PriceManagement_LT: Record "BET FN Price Mgt Header";
-        PriceManagementLine_LT: Record "BET FN Price Mgt Line";
-        PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
-        ItemAlreadyExistsErr: Label 'The Item %1 does already exist in this document.', Comment = '%1';
     begin
         // analog anderer Belegzeilen bei Validierung der Nr.
         // GetFashionSetup();
@@ -588,8 +582,6 @@ table 5079252 "BET FN Price Mgt Line"
     end;
 
     local procedure GetHeader()
-    var
-        myInt: Integer;
     begin
         TestField("Document No.");
         If "Document No." <> BETFNPriceMgtHeader."No." then

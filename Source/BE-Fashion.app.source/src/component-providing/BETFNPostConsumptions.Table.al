@@ -2,7 +2,7 @@ table 5079369 "BET FN Post Consumptions"
 {
     Caption = 'Post Consumptions';
     DataClassification = CustomerContent;
-    
+
     fields
     {
         field(1; "Purch. Rcpt. No."; Code[20])

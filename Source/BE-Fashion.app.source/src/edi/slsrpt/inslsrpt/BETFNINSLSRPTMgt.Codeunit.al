@@ -39,7 +39,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         DialogMgt_L: Codeunit "BET FN Dialog Mgt";
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ImportFileList: List of [Text];
-        ReadText: Text;
         LineIndex_L: Integer;
         RecordKey_L: Text[6];
         NextLineNo_L: Integer;
@@ -85,7 +84,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
                 RecordKey_L := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
 
-                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then begin
+                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyHeader_L)) or
                        ((PreviousRecordKey_L = ConstKeyHeader_L) and (RecordKey_L = ConstKeyLine_L)) or
                        ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L in [ConstKeyLine_L, ConstKeyHeader_L])))
@@ -94,7 +93,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                         EDIMgt_LC.RollbackImport(Database::"BET FN IN SLSRPT Header", EDIEventJournal_LT."Event No.");
                         exit;
                     end;
-                end;
 
                 PreviousRecordKey_L := RecordKey_L;
 
@@ -464,7 +462,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         end;
 
 
-        if INSLSPRTHeader_PT."SLSRPT Proccesing Type" <> INSLSPRTHeader_PT."SLSRPT Proccesing Type"::"Statistic only" then begin//HB AxS 18.03.15
+        if INSLSPRTHeader_PT."SLSRPT Proccesing Type" <> INSLSPRTHeader_PT."SLSRPT Proccesing Type"::"Statistic only" then //HB AxS 18.03.15
             if INSLSPRTHeader_PT."New Posting Date" <> 0D then begin
                 if GenJnlCheckLine_LC.DateNotAllowed(INSLSPRTHeader_PT."New Posting Date") then begin
                     INSLSRPTLine_PT."Has Error" := true;
@@ -472,15 +470,13 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                     EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
                                                       EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
                 end;
-            end else begin
+            end else
                 if GenJnlCheckLine_LC.DateNotAllowed(INSLSRPTLine_PT."Sales Period End (internal)") then begin
                     INSLSRPTLine_PT."Has Error" := true;
                     ErrorText_L := PostingDateNotAllowedErr;
                     EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
                                                         EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
                 end;
-            end;
-        end;
 
         if not EAN_LT.Get(INSLSRPTLine_PT.EAN) then begin
             INSLSRPTLine_PT."Has Error" := true;
@@ -656,20 +652,15 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             if (INSLSRPTHeader_PT."SLSRPT Proccesing Type" = INSLSRPTHeader_PT."SLSRPT Proccesing Type"::"Shipment and Invoice") then begin
                 if INSLSRPTHeader_PT."New Posting Date" <> 0D then
                     DateNotAllowed_L := GenJnlCheckLine_LC.DateNotAllowed(INSLSRPTHeader_PT."New Posting Date")
-                else begin
+                else
                     case INSLSRPTHeader_PT."SLSRPT Invoice Posting Date" of
                         INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Document Date":
-                            begin
-                                DateNotAllowed_L := GenJnlCheckLine_LC.DateNotAllowed(INSLSRPTHeader_PT."Document Date (internal)");
-                            end;
+                            DateNotAllowed_L := GenJnlCheckLine_LC.DateNotAllowed(INSLSRPTHeader_PT."Document Date (internal)");
                         INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Sales Period End (Header)":
-                            begin
-                                DateNotAllowed_L := GenJnlCheckLine_LC.DateNotAllowed(INSLSRPTHeader_PT."Sales Period End (internal)");
-                            end;
+                            DateNotAllowed_L := GenJnlCheckLine_LC.DateNotAllowed(INSLSRPTHeader_PT."Sales Period End (internal)");
                         else
                             DateNotAllowed_L := false;
                     end;
-                end;
                 if DateNotAllowed_L then begin
                     INSLSRPTHeader_PT."Has Error" := true;
                     ErrorText_L := PostingDateNotAllowedErr;
@@ -684,14 +675,13 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                     exit(false);
                 end;
             end;
-        end else begin
+        end else
             if INSLSRPTHeader_PT."EDI Partner Code" <> Customer_LT."BET FN EDI Partner Code" then begin
                 INSLSRPTLine_PT."Has Error" := true;
                 ErrorText_L := StrSubstNo(IsNotAssignedErr, INSLSRPTHeader_PT.FieldCaption("EDI Partner Code"), INSLSRPTLine_PT.FieldCaption("Sell-to Customer No."), INSLSRPTLine_PT."Sell-to Customer No.");
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
             end;
-        end;
 
         if not EDIMgt_LC.CheckCustomerForOrderImport(Customer_LT, false, Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.") then
             INSLSRPTLine_PT."Has Error" := true;
@@ -779,14 +769,10 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         case INSLSRPTLine_PT."SLSRPT Price Type" of
             INSLSRPTLine_PT."SLSRPT Price Type"::"Customer Price Group":
-                begin
-                    CheckSLSRPTLineCustPriceGroup(INSLSRPTHeader_PT, INSLSRPTLine_PT);
-                end;
+                CheckSLSRPTLineCustPriceGroup(INSLSRPTHeader_PT, INSLSRPTLine_PT);
             INSLSRPTLine_PT."SLSRPT Price Type"::Calculation:
-                begin
-                    if INSLSRPTLine_PT."SLSRPT Price Calculation %" = 0 then
-                        INSLSRPTLine_PT.WriteError(StrSubstNo(NotDefinedErr, INSLSRPTLine_PT.FieldCaption("SLSRPT Price Calculation %")));
-                end;
+                if INSLSRPTLine_PT."SLSRPT Price Calculation %" = 0 then
+                    INSLSRPTLine_PT.WriteError(StrSubstNo(NotDefinedErr, INSLSRPTLine_PT.FieldCaption("SLSRPT Price Calculation %")));
             else
                 INSLSRPTLine_PT.WriteError(StrSubstNo(NotDefinedErr, INSLSRPTLine_PT.FieldCaption("SLSRPT Price Type")));
 
@@ -835,9 +821,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                     INSLSRPTLine_PT."Unit Price" := TempSalesLine_LTT."Unit Price";
                 end;
             INSLSRPTLine_PT."SLSRPT Price Type"::Calculation:
-                begin
-                    INSLSRPTLine_PT."Unit Price" := Round(INSLSRPTLine_PT."Realized Sales Price (int.)" * (INSLSRPTLine_PT."SLSRPT Price Calculation %" / 100), Currency_LT."Unit-Amount Rounding Precision");
-                end;
+                INSLSRPTLine_PT."Unit Price" := Round(INSLSRPTLine_PT."Realized Sales Price (int.)" * (INSLSRPTLine_PT."SLSRPT Price Calculation %" / 100), Currency_LT."Unit-Amount Rounding Precision");
         end;
 
         INSLSRPTLine_PT."Line Amount" := Round(INSLSRPTLine_PT."Sales Quantity (internal)" * INSLSRPTLine_PT."Unit Price", Currency_LT."Amount Rounding Precision");
@@ -845,7 +829,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         if (INSLSRPTLine_PT."Unit Price" = 0)
           and (INSLSRPTHeader_PT."SLSRPT Proccesing Type" <> INSLSRPTHeader_PT."SLSRPT Proccesing Type"::"Statistic only")
           and (INSLSRPTHeader_PT."SLSRPT Proccesing Type" <> INSLSRPTHeader_PT."SLSRPT Proccesing Type"::"Item Posting only") //HB AxS 05.03.15
-        then begin
+        then
             if INSLSRPTLine_PT."No Unit Price" then begin
                 if not ItemVariant_LT.Get(INSLSRPTLine_PT."Item No. (internal)", INSLSRPTLine_PT."Variant Code (internal)") then
                     exit(false);
@@ -872,11 +856,10 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
             end;
-        end;
 
         if INSLSRPTLine_PT."Realized Sales Price incl. VAT" then
             INSLSRPTLine_PT."Real. Gross Sales Price (int.)" := INSLSRPTLine_PT."Realized Sales Price (int.)"
-        else begin
+        else
             if INSLSRPTLine_PT."Real. Gross Sales Price VAT %" <> 0 then
                 INSLSRPTLine_PT."Real. Gross Sales Price (int.)" := Round(INSLSRPTLine_PT."Realized Sales Price (int.)" * (100 + INSLSRPTLine_PT."Real. Gross Sales Price VAT %") / 100, Currency_LT."Unit-Amount Rounding Precision")
             else begin
@@ -885,7 +868,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
             end;
-        end;
 
         exit(true);
     end;
@@ -959,9 +941,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         case INSLSRPTHeader_PT."SLSRPT Proccesing Type" of
             INSLSRPTHeader_PT."SLSRPT Proccesing Type"::"Statistic only":
-                begin
-                    CreateStatEntriesForSLSRPT(INSLSRPTHeader_PT, true);
-                end;
+                CreateStatEntriesForSLSRPT(INSLSRPTHeader_PT, true);
             INSLSRPTHeader_PT."SLSRPT Proccesing Type"::Shipment:
                 begin
                     CreateStatEntriesForSLSRPT(INSLSRPTHeader_PT, false);
@@ -977,12 +957,11 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                     CreateStatEntriesForSLSRPT(INSLSRPTHeader_PT, false);
                     ProcessSLSRPTwithItemJournal(INSLSRPTHeader_PT);
                 end;
-            else begin
+            else
                 if GuiAllowed() then
                     INSLSRPTHeader_PT.FieldError("SLSRPT Proccesing Type")
                 else
                     exit;
-            end;
         end;
 
         exit(true);
@@ -1135,12 +1114,11 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     procedure FindSalesHeader(INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; Invoice_P: Boolean; var SalesHeaderCreated_LTT: Record "Sales Header" temporary; var SalesHeader_PT: Record "Sales Header"): Boolean
     begin
         SalesHeaderCreated_LTT.Reset();
-        if not Invoice_P and INSLSRPTHeader_PT."Return Order Mandatory" then begin
+        if not Invoice_P and INSLSRPTHeader_PT."Return Order Mandatory" then
             if INSLSRPTLine_PT."Sales Quantity (internal)" < 0 then
                 SalesHeaderCreated_LTT.SetRange("Document Type", SalesHeaderCreated_LTT."Document Type"::"Return Order")
             else
                 SalesHeaderCreated_LTT.SetRange("Document Type", SalesHeaderCreated_LTT."Document Type"::Order);
-        end;
         SalesHeaderCreated_LTT.SetRange("Sell-to Customer No.", INSLSRPTLine_PT."Sell-to Customer No.");
         if INSLSRPTHeader_PT."New Posting Date" <> 0D then
             SalesHeaderCreated_LTT.SetRange("Posting Date", INSLSRPTHeader_PT."New Posting Date")
@@ -1179,10 +1157,9 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             INSLSRPTLine_LT.CalcSums("Line Amount");
             if INSLSRPTLine_LT."Line Amount" < 0 then
                 CreateReturnOrder_L := true;
-        end else begin
+        end else
             if INSLSRPTHeader_PT."Return Order Mandatory" and (INSLSRPTLine_PT."Sales Quantity (internal)" < 0) then
                 CreateReturnOrder_L := true;
-        end;
 
         SalesHeader_PT.Init();
         if CreateReturnOrder_L then
@@ -1425,7 +1402,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             SalesInvoiceBuffer_PTT.SetRange("Sell-to Customer No.", INSLSRPTLine_PT."Sell-to Customer No.");
         if INSLSRPTHeader_PT."New Posting Date" <> 0D then
             SalesInvoiceBuffer_PTT.SetRange("Posting Date", INSLSRPTHeader_PT."New Posting Date")
-        else begin
+        else
             case INSLSRPTHeader_PT."SLSRPT Invoice Posting Date" of
                 INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Document Date":
                     SalesInvoiceBuffer_PTT.SetRange("Posting Date", INSLSRPTHeader_PT."Document Date (internal)");
@@ -1434,7 +1411,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                 INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Sales Period End (Line)":
                     SalesInvoiceBuffer_PTT.SetRange("Posting Date", INSLSRPTLine_PT."Sales Period End (internal)");
             end;
-        end;
         SalesInvoiceBuffer_PTT.SetRange("Invoice Disc. Code", INSLSRPTLine_PT."Invoice Disc. Code"); //HB AxS 26.06.14
 
         if not SalesInvoiceBuffer_PTT.FindFirst() then begin
@@ -1450,7 +1426,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             //HB AxS 16.03.15...
             if INSLSRPTHeader_PT."New Posting Date" <> 0D then
                 SalesInvoiceBuffer_PTT."Posting Date" := INSLSRPTHeader_PT."New Posting Date"
-            else begin
+            else
                 //...HB AxS 16.03.15
                 case INSLSRPTHeader_PT."SLSRPT Invoice Posting Date" of
                     INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Document Date":
@@ -1460,7 +1436,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                     INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::"Sales Period End (Line)":
                         SalesInvoiceBuffer_PTT."Posting Date" := INSLSRPTLine_PT."Sales Period End (internal)";
                 end;
-            end;
             SalesInvoiceBuffer_PTT."Invoice Disc. Code" := INSLSRPTLine_PT."Invoice Disc. Code"; //HB AxS 26.06.14
 
             SalesInvoiceBuffer_PTT.Insert();
@@ -1510,11 +1485,11 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             INSLSRPTStatisticEntry_PT."Original Sales Price (LCY)" := INSLSRPTLine_PT."Original Sales Price (int.)";
         end;
 
-        if INSLSRPTStatisticEntry_PT."Original Sales Price (LCY)" <> 0 then begin
+        if INSLSRPTStatisticEntry_PT."Original Sales Price (LCY)" <> 0 then
             INSLSRPTStatisticEntry_PT."Discount Amount Gross (LCY)" :=
                     Round((INSLSRPTLine_PT."Original Sales Price (int.)" - INSLSRPTLine_PT."Real. Gross Sales Price (int.)") *
-                           INSLSRPTLine_PT."Sales Quantity (internal)", GLSetup_LT."Amount Rounding Precision");
-        end else
+                           INSLSRPTLine_PT."Sales Quantity (internal)", GLSetup_LT."Amount Rounding Precision")
+        else
             INSLSRPTStatisticEntry_PT."Discount Amount Gross (LCY)" := 0;
 
         //HB AxS 17.10.14...

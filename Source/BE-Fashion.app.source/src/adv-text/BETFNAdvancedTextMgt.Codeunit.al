@@ -45,33 +45,32 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
                     DstRecRef_PRR.SetTable(SalesLine_LT);
                     case FieldNo_P of
                         SalesLine_LT.FieldNo("No."):      //No.
-                            begin
-                                if SalesLine_LT."No." <> '' then begin
-                                    case SalesLine_LT.Type of
-                                        SalesLine_LT.Type::"G/L Account":
-                                            begin
-                                                GLAccount_LT.Get(SalesLine_LT."No.");
-                                                SrcRecRef_LRR.GetTable(GLAccount_LT);
-                                                if Unconditionally_P then
-                                                    AutoText_L := GLAccount_LT."Automatic Ext. Texts";
-                                            end;
-                                        SalesLine_LT.Type::Item:
-                                            begin
-                                                Item_LT.Get(SalesLine_LT."No.");
-                                                SrcRecRef_LRR.GetTable(Item_LT);
-                                                if Unconditionally_P then
-                                                    AutoText_L := Item_LT."Automatic Ext. Texts";
-                                            end;
-                                        SalesLine_LT.Type::Resource:
-                                            begin
-                                                Resource_LT.Get(SalesLine_LT."No.");
-                                                SrcRecRef_LRR.GetTable(Resource_LT);
-                                                if Unconditionally_P then
-                                                    AutoText_L := Resource_LT."Automatic Ext. Texts";
-                                            end;
-                                    end;
+
+
+                            if SalesLine_LT."No." <> '' then
+                                case SalesLine_LT.Type of
+                                    SalesLine_LT.Type::"G/L Account":
+                                        begin
+                                            GLAccount_LT.Get(SalesLine_LT."No.");
+                                            SrcRecRef_LRR.GetTable(GLAccount_LT);
+                                            if Unconditionally_P then
+                                                AutoText_L := GLAccount_LT."Automatic Ext. Texts";
+                                        end;
+                                    SalesLine_LT.Type::Item:
+                                        begin
+                                            Item_LT.Get(SalesLine_LT."No.");
+                                            SrcRecRef_LRR.GetTable(Item_LT);
+                                            if Unconditionally_P then
+                                                AutoText_L := Item_LT."Automatic Ext. Texts";
+                                        end;
+                                    SalesLine_LT.Type::Resource:
+                                        begin
+                                            Resource_LT.Get(SalesLine_LT."No.");
+                                            SrcRecRef_LRR.GetTable(Resource_LT);
+                                            if Unconditionally_P then
+                                                AutoText_L := Resource_LT."Automatic Ext. Texts";
+                                        end;
                                 end;
-                            end;
                     end;
                     SalesHeader_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.");
                     Date_L := SalesHeader_LT."Document Date";
@@ -82,26 +81,25 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
                     DstRecRef_PRR.SetTable(PurchaseLine_LT);
                     case FieldNo_P of
                         PurchaseLine_LT.FieldNo("No."):      //No.
-                            begin
-                                if PurchaseLine_LT."No." <> '' then begin
-                                    case PurchaseLine_LT.Type of
-                                        PurchaseLine_LT.Type::"G/L Account":
-                                            begin
-                                                GLAccount_LT.Get(PurchaseLine_LT."No.");
-                                                SrcRecRef_LRR.GetTable(GLAccount_LT);
-                                                if Unconditionally_P then
-                                                    AutoText_L := GLAccount_LT."Automatic Ext. Texts";
-                                            end;
-                                        PurchaseLine_LT.Type::Item:
-                                            begin
-                                                Item_LT.Get(PurchaseLine_LT."No.");
-                                                SrcRecRef_LRR.GetTable(Item_LT);
-                                                if Unconditionally_P then
-                                                    AutoText_L := Item_LT."Automatic Ext. Texts";
-                                            end;
-                                    end;
+
+
+                            if PurchaseLine_LT."No." <> '' then
+                                case PurchaseLine_LT.Type of
+                                    PurchaseLine_LT.Type::"G/L Account":
+                                        begin
+                                            GLAccount_LT.Get(PurchaseLine_LT."No.");
+                                            SrcRecRef_LRR.GetTable(GLAccount_LT);
+                                            if Unconditionally_P then
+                                                AutoText_L := GLAccount_LT."Automatic Ext. Texts";
+                                        end;
+                                    PurchaseLine_LT.Type::Item:
+                                        begin
+                                            Item_LT.Get(PurchaseLine_LT."No.");
+                                            SrcRecRef_LRR.GetTable(Item_LT);
+                                            if Unconditionally_P then
+                                                AutoText_L := Item_LT."Automatic Ext. Texts";
+                                        end;
                                 end;
-                            end;
                     end;
                     PurchaseHeader_LT.Get(PurchaseLine_LT."Document Type", PurchaseLine_LT."Document No.");
                     Date_L := PurchaseHeader_LT."Document Date";
@@ -136,22 +134,19 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         if not IsAdvancedTextInFilter(SrcAdvancedTextMgtHeader_LT, SrcRecRef_PRR, DstRecRef_PRR, SrcArray_L, Date_P, LanguageCode_P) then begin
             if not Unconditionally_P then begin
                 Message(CreateFailureMessage(SrcArray_L));
-                if CheckAdvancedTextExist(DstRecRef_PRR, DstArray_L) then begin
+                if CheckAdvancedTextExist(DstRecRef_PRR, DstArray_L) then
                     if Confirm(EditExistingTextsQst, true) then
                         EditAdvancedText(DstRecRef_PRR, false);
-                end;
             end;
             exit;
         end;
 
-        if CheckAdvancedTextExist(DstRecRef_PRR, DstArray_L) then begin
+        if CheckAdvancedTextExist(DstRecRef_PRR, DstArray_L) then
             if not Unconditionally_P then begin
-                if Confirm(OverwriteTextsQst, false) then begin
-                    DeleteAdvancedText(DstRecRef_PRR, DstArray_L, DeleteManuallyTexts_P, SrcRecRef_PRR.Number())
-                end;
+                if Confirm(OverwriteTextsQst, false) then
+                    DeleteAdvancedText(DstRecRef_PRR, DstArray_L, DeleteManuallyTexts_P, SrcRecRef_PRR.Number());
             end else
                 DeleteAdvancedText(DstRecRef_PRR, DstArray_L, DeleteManuallyTexts_P, SrcRecRef_PRR.Number());
-        end;
 
         repeat
             DstAdvancedTextMgtHeader_LT.Init();
@@ -164,21 +159,18 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
 
             SrcAdvancedTextMgtLine_LT.Reset();
             SrcAdvancedTextMgtLine_LT.SetRange("Advanced Text Mgt. No.", SrcAdvancedTextMgtHeader_LT."Entry No.");
-            if SrcAdvancedTextMgtLine_LT.FindSet(false) then begin
+            if SrcAdvancedTextMgtLine_LT.FindSet(false) then
                 repeat
                     DstAdvancedTextMgtLine_LT.Init();
                     DstAdvancedTextMgtLine_LT.TransferFields(SrcAdvancedTextMgtLine_LT);
                     DstAdvancedTextMgtLine_LT."Advanced Text Mgt. No." := DstAdvancedTextMgtHeader_LT."Entry No.";
                     DstAdvancedTextMgtLine_LT.Insert(true);
                 until SrcAdvancedTextMgtLine_LT.Next() = 0;
-            end;
         until SrcAdvancedTextMgtHeader_LT.Next() = 0;
 
-        if not Unconditionally_P then begin
-            if Confirm(EditTextsQst, true) then begin
+        if not Unconditionally_P then
+            if Confirm(EditTextsQst, true) then
                 EditAdvancedText(DstRecRef_PRR, false);
-            end;
-        end;
     end;
 
     procedure CheckAdvancedTextExist(RecRef_PRR: RecordRef; AdvancedTextArray_P: array[4, 3] of Text): Boolean
@@ -198,7 +190,7 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
                                                "Starting Date",
                                                "Ending Date");
         AdvancedTextMgtHeader_LT.SetRange("Source Table", RecRef_PRR.Number());
-        for i := 1 to ArrayLen(AdvancedTextArray_P) do begin
+        for i := 1 to ArrayLen(AdvancedTextArray_P) do
             case i of
                 1:
                     AdvancedTextMgtHeader_LT.SetRange("Source Field 1", AdvancedTextArray_P[i] [3]);
@@ -209,7 +201,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
                 4:
                     AdvancedTextMgtHeader_LT.SetRange("Source Field 4", AdvancedTextArray_P[i] [3]);
             end;
-        end;
 
         exit(not AdvancedTextMgtHeader_LT.IsEmpty());
     end;
@@ -232,7 +223,7 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
                                                "Starting Date",
                                                "Ending Date");
         AdvancedTextMgtHeader_PT.SetRange("Source Table", SrcRecRef_PRR.Number());
-        for i := 1 to ArrayLen(Array_P) do begin
+        for i := 1 to ArrayLen(Array_P) do
             case i of
                 1:
                     AdvancedTextMgtHeader_PT.SetRange("Source Field 1", Array_P[i] [3]);
@@ -243,7 +234,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
                 4:
                     AdvancedTextMgtHeader_PT.SetRange("Source Field 4", Array_P[i] [3]);
             end;
-        end;
 
         case DstRecRef_PRR.Number() of
             37:
@@ -328,7 +318,7 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
             AdvancedTextMgtHeader_LT.SetRange("Originally Table No.", OriginallyTableNo_P);
         if not DeleteMauallyTexts_P then
             AdvancedTextMgtHeader_LT.SetRange("Manually Text", false);
-        for i := 1 to ArrayLen(AdvancedTextArray_P) do begin
+        for i := 1 to ArrayLen(AdvancedTextArray_P) do
             case i of
                 1:
                     AdvancedTextMgtHeader_LT.SetRange("Source Field 1", AdvancedTextArray_P[i] [3]);
@@ -339,7 +329,6 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
                 4:
                     AdvancedTextMgtHeader_LT.SetRange("Source Field 4", AdvancedTextArray_P[i] [3]);
             end;
-        end;
 
         if not AdvancedTextMgtHeader_LT.IsEmpty() then
             AdvancedTextMgtHeader_LT.DeleteAll(true);
@@ -387,34 +376,25 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
     begin
         FailureMessage := ForTxt;
 
-        for i := 1 to ArrayLen(AdvancedTextArray_P) do begin
+        for i := 1 to ArrayLen(AdvancedTextArray_P) do
             case i of
                 1:
-                    begin
-                        if AdvancedTextArray_P[i] [3] <> '' then begin
-                            FailureMessage := FailureMessage + ' ' + AdvancedTextArray_P[i] [2] + ' ' + AdvancedTextArray_P[i] [3];
-                        end;
-                    end;
+
+                    if AdvancedTextArray_P[i] [3] <> '' then
+                        FailureMessage := FailureMessage + ' ' + AdvancedTextArray_P[i] [2] + ' ' + AdvancedTextArray_P[i] [3];
                 2:
-                    begin
-                        if AdvancedTextArray_P[i] [3] <> '' then begin
-                            FailureMessage := FailureMessage + ' ' + AdvancedTextArray_P[i] [2] + ' ' + AdvancedTextArray_P[i] [3];
-                        end;
-                    end;
+
+                    if AdvancedTextArray_P[i] [3] <> '' then
+                        FailureMessage := FailureMessage + ' ' + AdvancedTextArray_P[i] [2] + ' ' + AdvancedTextArray_P[i] [3];
                 3:
-                    begin
-                        if AdvancedTextArray_P[i] [3] <> '' then begin
-                            FailureMessage := FailureMessage + ' ' + AdvancedTextArray_P[i] [2] + ' ' + AdvancedTextArray_P[i] [3];
-                        end;
-                    end;
+
+                    if AdvancedTextArray_P[i] [3] <> '' then
+                        FailureMessage := FailureMessage + ' ' + AdvancedTextArray_P[i] [2] + ' ' + AdvancedTextArray_P[i] [3];
                 4:
-                    begin
-                        if AdvancedTextArray_P[i] [3] <> '' then begin
-                            FailureMessage := FailureMessage + ' ' + AdvancedTextArray_P[i] [2] + ' ' + AdvancedTextArray_P[i] [3];
-                        end;
-                    end;
+
+                    if AdvancedTextArray_P[i] [3] <> '' then
+                        FailureMessage := FailureMessage + ' ' + AdvancedTextArray_P[i] [2] + ' ' + AdvancedTextArray_P[i] [3];
             end;
-        end;
 
         FailureMessage := FailureMessage + ' ' + NoTextsRecordedTxt;
 
@@ -470,9 +450,8 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         Object_LT.Reset();
         Object_LT.SetRange("Object Type", Object_LT."Object Type"::Table);
         Object_LT.SetRange("Object ID", TableNo_P);
-        if Object_LT.FindFirst() then begin
+        if Object_LT.FindFirst() then
             TableCaption_L := Object_LT."Object Caption";
-        end;
 
         AdvTextMgtTableCatAss_LT.Reset();
         AdvTextMgtTableCatAss_LT.SetRange("Source Table", TableNo_P);
@@ -505,10 +484,9 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
                 for i := FromFieldNo_L to ToFieldNo_L do begin
                     FieldRef_LFR := RecRef_LRR.Field(i);
                     Clear(BooleanBuffer_L);
-                    if Evaluate(BooleanBuffer_L, Format(RecRef_LRR.Field(i))) then begin
+                    if Evaluate(BooleanBuffer_L, Format(RecRef_LRR.Field(i))) then
                         if BooleanBuffer_L then
                             Error(CannotBeSetForTableErr, FieldRef_LFR.Caption(), TableCaption_L, AdvTextMgtTableCatAss_LT.TableCaption());
-                    end;
                 end;
             until AdvTextMgtTableCatAss_LT.Next() = 0;
         end;

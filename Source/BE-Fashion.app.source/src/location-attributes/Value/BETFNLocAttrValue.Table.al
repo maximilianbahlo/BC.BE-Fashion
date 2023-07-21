@@ -64,8 +64,6 @@ table 5079225 "BET FN Loc Attr Value"
             DataClassification = CustomerContent;
 
             trigger OnValidate()
-            var
-                LocationAttribute: Record "BET FN Location Attribute";
             begin
                 if xRec."Numeric Value" = "Numeric Value" then
                     exit;
@@ -78,8 +76,6 @@ table 5079225 "BET FN Loc Attr Value"
             Caption = 'Date Value';
             DataClassification = CustomerContent;
             trigger OnValidate()
-            var
-                LocationAttribute: Record "BET FN Location Attribute";
             begin
                 if xRec."Date Value" = "Date Value" then
                     exit;
@@ -93,8 +89,6 @@ table 5079225 "BET FN Loc Attr Value"
             DataClassification = CustomerContent;
 
             trigger OnValidate()
-            var
-                LocationAttribute: Record "BET FN Location Attribute";
             begin
                 if xRec."Code Value" = "Code Value" then
                     exit;
@@ -167,7 +161,6 @@ table 5079225 "BET FN Loc Attr Value"
 
     procedure GetValueInCurrentLanguage(): Text[250]
     var
-        LocationAttribute: Record "BET FN Location Attribute";
         ValueTxt: Text;
     begin
         ValueTxt := GetValueInCurrentLanguageWithoutUnitOfMeasure();
@@ -193,9 +186,9 @@ table 5079225 "BET FN Loc Attr Value"
                 LocationAttribute.Type::Date:
                     exit(Format("Date Value"));
                 else begin
-                        OnGetValueInCurrentLanguage(LocationAttribute, Rec);
-                        exit(Value);
-                    end;
+                    OnGetValueInCurrentLanguage(LocationAttribute, Rec);
+                    exit(Value);
+                end;
             end;
         exit('');
     end;
@@ -272,7 +265,6 @@ table 5079225 "BET FN Loc Attr Value"
     procedure HasBeenUsed() AttributeHasBeenUsed: Boolean
     var
         LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
-        LocationAttributeValue: Record "BET FN Loc Attr Value";
     begin
         LocationAttributeValueMapping.SetRange("Location Attribute ID", "Attribute ID");
         LocationAttributeValueMapping.SetRange("Location Attribute Value ID", ID);

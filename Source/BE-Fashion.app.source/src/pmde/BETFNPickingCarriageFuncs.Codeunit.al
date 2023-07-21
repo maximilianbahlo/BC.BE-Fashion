@@ -143,12 +143,11 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
     begin
         Clear(PickingCarriageLine_LT);
         PickingCarriageLine_LT.SetRange("Document No.", PickingCarriageHeader_PT."No.");
-        if PickingCarriageLine_LT.FindSet() then begin
+        if PickingCarriageLine_LT.FindSet() then
             repeat
                 if PackageHeader_LT.Get(PickingCarriageLine_LT.Barcode) then
                     exit(false);
             until PickingCarriageLine_LT.Next() = 0;
-        end;
         exit(true);
     end;
 

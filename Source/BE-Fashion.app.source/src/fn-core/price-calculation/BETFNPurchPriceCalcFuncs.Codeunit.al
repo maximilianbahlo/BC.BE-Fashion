@@ -8,7 +8,6 @@ codeunit 5079238 "BET FN Purch Price Calc Funcs"
     procedure SkipPurchPriceCalculation(PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
     var
         BETFNPurchaseLineFlags: Codeunit "BET FN Purchase Line Flags";
-        BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
     begin
         if BETFNPurchaseLineFlags.GetFashNoPriceActualizing() then
             IsHandled := true;

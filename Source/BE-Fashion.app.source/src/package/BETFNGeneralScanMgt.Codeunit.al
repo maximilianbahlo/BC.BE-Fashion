@@ -127,7 +127,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
                 WhsShipLine_LT.CalcFields("BET FN Quantity In Package");
                 MaxQtyForWhsShipLine_L := WhsShipLine_LT."Qty. Outstanding (Base)" - WhsShipLine_LT."BET FN Quantity In Package";
 
-                if MaxQtyForWhsShipLine_L > 0 then begin
+                if MaxQtyForWhsShipLine_L > 0 then
                     if MaxQtyForWhsShipLine_L >= DecimalBuffer_L then begin
                         CreatePackageLine(PackageHeader_PT, WhsShipLine_LT, EAN_LT, DecimalBuffer_L);
                         DecimalBuffer_L := 0;
@@ -136,15 +136,13 @@ codeunit 5407507 "BET FN General Scan Mgt"
                         CreatePackageLine(PackageHeader_PT, WhsShipLine_LT, EAN_LT, MaxQtyForWhsShipLine_L);
                         DecimalBuffer_L := DecimalBuffer_L - MaxQtyForWhsShipLine_L;
                     end;
-                end;
             until (WhsShipLine_LT.Next() = 0) or (DecimalBuffer_L = 0);
 
             if DecimalBuffer_L > 0 then
                 Error(ScanValueTooHighErr, DecimalBuffer_L);
 
-        end else begin
+        end else
             Error(EanDoesNotExistInWhsShipmentErr, EAN_P, PackageHeader_PT."Shipment No.");
-        end;
     end;
 
     procedure ScannEANRetourePackage(PackageHeader_PT: Record "BET FN Package Header"; EAN_P: Code[20]; Quantity_P: Decimal)
@@ -196,7 +194,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
             repeat
                 MaxQtyForWhsShipLine_L := PackageLine_LT.Quantity;
 
-                if MaxQtyForWhsShipLine_L > 0 then begin
+                if MaxQtyForWhsShipLine_L > 0 then
                     if MaxQtyForWhsShipLine_L > DecimalBuffer_L then begin
                         PackageLine_LT.Quantity := PackageLine_LT.Quantity - DecimalBuffer_L;
                         PackageLine_LT.Modify();
@@ -206,15 +204,13 @@ codeunit 5407507 "BET FN General Scan Mgt"
                         DecimalBuffer_L := DecimalBuffer_L - MaxQtyForWhsShipLine_L;
                         PackageLine_LT.Delete(true);
                     end;
-                end;
             until (PackageLine_LT.Next() = 0) or (DecimalBuffer_L = 0);
 
             if DecimalBuffer_L > 0 then
                 Error(ScanQtyTooHighErr, DecimalBuffer_L);
 
-        end else begin
+        end else
             Error(EANDoesNotExistInWHSShipmentErr, EAN_P, PackageHeader_PT."No.");
-        end;
     end;
 
     procedure CreatePackageLine(PackageHeader_PT: Record "BET FN Package Header"; WhsShipLine_PT: Record "Warehouse Shipment Line"; EAN_PT: Record "BET FN EAN"; Quantity_P: Decimal)
@@ -306,7 +302,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
     begin
         PackageLine_LT.Reset();
         PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
-        if PackageLine_LT.Find('-') then begin
+        if PackageLine_LT.Find('-') then
             repeat
                 PackageLineArchive_LT.Init();
                 PackageLineArchive_LT.TransferFields(PackageLine_LT);
@@ -318,7 +314,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
                 PackageLine_LT.Delete(true);
             until PackageLine_LT.Next() = 0;
-        end;
 
         PackageHeaderArchiv_LT.Init();
         PackageHeaderArchiv_LT.TransferFields(PackageHeader_PT);
@@ -337,10 +332,9 @@ codeunit 5407507 "BET FN General Scan Mgt"
         ProposalManualPackageTxt: Label 'Proposal manual package';
         ProposeNotPickedQtyQst: Label 'Would you like to propose the not picked qty. for a manual package for whs. shipment %1?', Comment = '%1';
     begin
-        if AskConfirm_P then begin
+        if AskConfirm_P then
             if not Confirm(StrSubstNo(ProposeNotPickedQtyQst, WarehouseShipmentHeader_PT."No.")) then
                 exit;
-        end;
         WarehouseShipmentLine_LT.Reset();
         WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_PT."No.");
         if WarehouseShipmentLine_LT.FindSet(true) then begin
@@ -374,10 +368,9 @@ codeunit 5407507 "BET FN General Scan Mgt"
         NoQuantitiesExistErr: Label 'No quantitites for manuel packages exists.';
         CreateManualPackageQst: Label 'Wouly you like to create a manual package for whs. shipment %1?', Comment = '%1';
     begin
-        if AskConfirm_P then begin
+        if AskConfirm_P then
             if not Confirm(StrSubstNo(CreateManualPackageQst, WarehouseShipmentHeader_PT."No.")) then
                 exit;
-        end;
 
         WarehouseShipmentLine_LT.Reset();
         WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_PT."No.");

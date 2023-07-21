@@ -24,7 +24,7 @@ codeunit 5079301 "BET FN Item Request Loc Calc" implements "BET FN Item Request 
         // find location with highest availability that has not rejected a transfer order
         Location.Reset();
         Location.SetFilter(Code, LocationFilter);
-        if Location.FindSet() then begin
+        if Location.FindSet() then
             repeat
                 if (Location.Code <> BETFNItemRequestLine."Location Code") and (Location.Code <> BETFNItemRequestLine."Transfer-from Code") then begin // skip own location and current transfer-from
                     ImmediateAvailableQty := GetAvailabilityForLocation(BETFNItemRequestLine, Location.Code);
@@ -34,7 +34,6 @@ codeunit 5079301 "BET FN Item Request Loc Calc" implements "BET FN Item Request 
                     end;
                 end;
             until Location.Next() = 0;
-        end;
 
         exit(LocationWithHighestAvailability);
     end;
@@ -45,12 +44,11 @@ codeunit 5079301 "BET FN Item Request Loc Calc" implements "BET FN Item Request 
     /// <param name="BETFNItemRequestLine">The requested item</param>
     /// <param name="LocationCode">The requested location</param>
     /// <param name="ImmediateAvailableQty">The immediate available quantity</param>
-    local procedure GetAvailabilityForLocation(BETFNItemRequestLine: Record "BET FN Item Request Line"; LocationCode: Code[10]) ImmediateAvailableQty: Decimal
+    local procedure GetAvailabilityForLocation(BETFNItemRequestLine: Record "BET FN Item Request Line"; LocationCode: Code[10]): Decimal
     var
         ItemVariant_LT: Record "Item Variant";
         BETFNAvailabilityCalcMgt: Codeunit "BET FN Availability Calc Mgt";
         DecimalBuffer: Decimal;
-        RequirementQty: Decimal;
         RequirementDate: Date;
     begin
         ItemVariant_LT.Get(BETFNItemRequestLine."Item No.", BETFNItemRequestLine."Variant Code");
@@ -88,12 +86,11 @@ codeunit 5079301 "BET FN Item Request Loc Calc" implements "BET FN Item Request 
             DateTimeField := CreateDateTime(CalcDate(FormulaRejectedByShop, WorkDate()), 0T);
             BETFNTransOrderRejection.SetFilter(BETFNTransOrderRejection.SystemCreatedAt, '>%1', DateTimeField);
         end;
-        if BETFNTransOrderRejection.FindSet(true) then begin
+        if BETFNTransOrderRejection.FindSet(true) then
             repeat
                 if BETFNTransOrderRejection.Quantity > BETFNItemRequestLine."Outstanding Quantity" then
                     QtyHasBeenRejectedByLocation := true
             until BETFNTransOrderRejection.Next() = 0;
-        end;
 
         if QtyHasBeenRejectedByLocation then
             exit(false)

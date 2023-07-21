@@ -497,7 +497,7 @@ page 5232550 "BET FN Package"
             }
         }
     }
-    
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforePrintPackageContenlist(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean)
     begin

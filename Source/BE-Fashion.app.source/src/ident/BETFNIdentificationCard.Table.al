@@ -666,7 +666,7 @@ table 5079201 "BET FN Identification Card"
         ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Purchase);
         ValueEntry_LT.SetRange("BET FN Shipment Posted", true);
 
-        if ValueEntry_LT.FindFirst() then begin
+        if ValueEntry_LT.FindFirst() then
             if ValueEntry_LT."Invoiced Quantity" = 0 then begin
                 // Lieferung u. Rechnung getrennt gebucht
                 ValueEntryInv_LT.Reset();
@@ -683,7 +683,6 @@ table 5079201 "BET FN Identification Card"
                 if ValueEntryInv_LT.FindFirst() then
                     InvoiceNo_L := ValueEntryInv_LT."Document No.";
             end;
-        end;
 
         PurchInvHeader_LT.Reset();
         PurchInvHeader_LT.SetRange("No.", InvoiceNo_L);

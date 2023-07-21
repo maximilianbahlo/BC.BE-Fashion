@@ -287,7 +287,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
         BETFNSizesAssigned.SetCurrentKey("Size Run", Sequence);
         BETFNSizesAssigned.SetRange("Size Run", SizeRunCode);
 
-        if BETFNSizesAssigned.FindSet() then begin
+        if BETFNSizesAssigned.FindSet() then
             repeat
                 NextFieldNo := NextFieldNo + 1;
                 if RecRef.FieldExist(NextFieldNo + 1000) then begin
@@ -295,7 +295,6 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
                     FieldRef.Value(BETFNSizesAssigned.Size);
                 end;
             until (BETFNSizesAssigned.Next() = 0) or (NextFieldNo = 40);
-        end;
         RecRef.SetTable(TempBETFNGenericMatrixCopy);
         exit(NextFieldNo);
     end;
@@ -308,7 +307,6 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
     /// <returns>true if at leat one size has an inventory.</returns>
     procedure GetInventoryFields(var TempBETFNGenericMatrixCopy: Record "BET FN Generic Matrix") hasInventory: Boolean
     var
-        ItemLedgerEntry: Record "Item Ledger Entry";
         ItemVariant: Record "Item Variant";
         RecRef: RecordRef;
         FieldRef: FieldRef;
@@ -320,7 +318,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
         RecRef.GetTable(TempBETFNGenericMatrixCopy);
         hasInventory := False;
 
-        for i := 1001 to 1040 do begin
+        for i := 1001 to 1040 do
             if RecRef.FieldExist(i) then begin
                 FieldRef := RecRef.Field(i);
                 str := '';
@@ -337,7 +335,6 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
                         hasInventory := true;
                 end;
             end;
-        end;
         if hasInventory then begin
             RecRef.SetTable(TempBETFNGenericMatrixCopy);
             TempBETFNGenericMatrixCopy."Total Quantity" := TotalQuantity;
@@ -382,7 +379,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
         RecRef.GetTable(TempBETFNGenericMatrixCopy);
         hasAvailability := False;
 
-        for i := 1001 to 1040 do begin
+        for i := 1001 to 1040 do
             if RecRef.FieldExist(i) then begin
                 FieldRef := RecRef.Field(i);
                 str := '';
@@ -399,7 +396,6 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
                         hasAvailability := true;
                 end;
             end;
-        end;
         if hasAvailability then begin
             RecRef.SetTable(TempBETFNGenericMatrixCopy);
             TempBETFNGenericMatrixCopy."Total Quantity" := TotalQuantity;
@@ -429,11 +425,10 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
                     ItemVariant.FieldCaption("BET FN Size Run"), ItemVariant."BET FN Size Run",
                     ItemVariant.FieldCaption("BET FN Size"), ItemVariant."BET FN Size",
                     ItemVariant.FieldCaption("BET FN Colour"), ItemVariant."BET FN Colour");
-        end else begin
+        end else
             if ItemVariant.FindFirst() and (ItemVariant.Next() = 0) then
                 exit(true)
             else
                 exit(false);
-        end;
     end;
 }

@@ -145,19 +145,15 @@ report 5079340 "BET FN Item Label"
 
     var
         LabelPrintJobTrackingLine_GT: Record "BET FN Label Print Job Trkg Ln";
-        TempTenantMedia_GTT: Record "Tenant Media" temporary;
         CompanyInformation_GT: Record "Company Information";
         Brand_GT: Record "BET FN Brand";
-        BarcodeTempBlob_GC: Codeunit "Temp Blob";
         UnitPrice_G: Text;
         LabelPriceLCY_G: Text;
         ItemColour_G: Text;
         CompanyName_G: Text;
         LotSerialNo_G: Text;
         TrackingExists_G: Boolean;
-        OutStream_L: OutStream;
         EANBarcodeBase64: Text;
-        InStream_L: InStream;
 
     local procedure FormatPrice(Price_P: Decimal; CurrencyCode_P: Code[10]): Text
     var

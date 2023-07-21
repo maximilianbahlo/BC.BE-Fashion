@@ -48,10 +48,9 @@ codeunit 5232540 "BET FN Dialog Mgt"
         if Period_P <> 0 then begin
             if Index_G mod Period_P = 0 then
                 Window_G.Update(1, Round(Index_G / Count_G * 10000, 1));
-        end else begin
+        end else
             if Index_G mod PeriodCount_G = 0 then
                 Window_G.Update(1, Round(Index_G / Count_G * 10000, 1));
-        end;
     end;
 
     procedure UpdateDialogToIndexValue(NewIndexValue_P: Integer)
@@ -90,27 +89,23 @@ codeunit 5232540 "BET FN Dialog Mgt"
         if CaptionText_P <> '' then
             DialogText_L := CaptionText_P + '\';
 
-        for Index_L := 1 to NoOfLines_P do begin
+        for Index_L := 1 to NoOfLines_P do
             if MaxTextLength_L < StrLen(TextArray_P[Index_L]) then
                 MaxTextLength_L := StrLen(TextArray_P[Index_L]);
-        end;
         Clear(PlaceHolderText_L);
 
         for Index_L := 1 to NoOfLines_P do begin
-            if MaxTextLength_L > 0 then begin
-                if MaxTextLength_L > 3 then begin
-                    PlaceHolderText_L := PadStr('#' + Format(Index_L + 5) + '#', MaxTextLength_L, '#') + ' ';
-                end else begin
+            if MaxTextLength_L > 0 then
+                if MaxTextLength_L > 3 then
+                    PlaceHolderText_L := PadStr('#' + Format(Index_L + 5) + '#', MaxTextLength_L, '#') + ' '
+                else
                     PlaceHolderText_L := '#' + Format(Index_L + 5) + '# ';
-                end;
-            end;
             DialogText_L := DialogText_L + PlaceHolderText_L + '@' + Format(Index_L) + '@@@@@@@@@@@@@@@@@@@@\';
         end;
 
         Window_G.Open(DialogText_L);
-        for Index_L := 1 to NoOfLines_P do begin
+        for Index_L := 1 to NoOfLines_P do
             Window_G.Update(Index_L + 5, TextArray_P[Index_L]);
-        end;
     end;
 
     procedure UpdateDialogMultiLine(NoOfLine_P: Integer; Period_P: Integer)
@@ -124,10 +119,9 @@ codeunit 5232540 "BET FN Dialog Mgt"
         if Period_P <> 0 then begin
             if IndexArray_G[NoOfLine_P] mod Period_P = 0 then
                 Window_G.Update(NoOfLine_P, Round(IndexArray_G[NoOfLine_P] / CountArray_G[NoOfLine_P] * 10000, 1))
-        end else begin
+        end else
             if IndexArray_G[NoOfLine_P] mod PeriodCountArray_G[NoOfLine_P] = 0 then
                 Window_G.Update(NoOfLine_P, Round(IndexArray_G[NoOfLine_P] / CountArray_G[NoOfLine_P] * 10000, 1));
-        end;
     end;
 
     procedure SetCountArray(NoOfLines_P: Integer; CountArray_P: array[5] of Integer)
@@ -183,10 +177,9 @@ codeunit 5232540 "BET FN Dialog Mgt"
         if not GuiAllowed() then
             exit;
 
-        if Period_P <> 0 then begin
+        if Period_P <> 0 then
             if CurrentDateTime() - LastUpdate_G < Period_P then
                 exit;
-        end;
 
         Window_G.Update(1, UpdateText_P);
         LastUpdate_G := CurrentDateTime();
@@ -199,10 +192,9 @@ codeunit 5232540 "BET FN Dialog Mgt"
         if not GuiAllowed() then
             exit;
 
-        if PeriodInMilliSeconds_P <> 0 then begin
+        if PeriodInMilliSeconds_P <> 0 then
             if CurrentDateTime() - LastUpdate_G < PeriodInMilliSeconds_P then
                 exit;
-        end;
 
         if Donut_G < 3 then
             Donut_G := Donut_G + 1

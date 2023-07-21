@@ -67,7 +67,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 CorrectionEntryItem_LT.SetCurrentKey("Item No.", "Correction Done");
                 CorrectionEntryItem_LT.SetRange("Item No.", ItemCorrection_LQ.ItemNo);
                 CorrectionEntryItem_LT.SetRange("Correction Done", false);
-                if CorrectionEntryItem_LT.FindSet(true) then begin
+                if CorrectionEntryItem_LT.FindSet(true) then
                     repeat
                         CorrectionEntryItem2_LT.Get(CorrectionEntryItem_LT."Entry No.");
                         if StartCorrection(CorrectionEntryItem2_LT) then begin
@@ -79,7 +79,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                             CorrectionEntryItem2_LT.Modify();
                         end;
                     until CorrectionEntryItem_LT.Next() = 0;
-                end;
             end;
 
             Commit();
@@ -226,9 +225,8 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         ItemLedgerEntry_LT.SetRange("Item No.", Item_LT."No.");
         if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
             ItemLedgerEntry_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Season") then begin
+        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Season") then
             ItemLedgerEntry_LT.ModifyAll("BET FN Season", Item_LT."BET FN Season");
-        end;
 
         SalesLine_LT.SetCurrentKey("No.");
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
@@ -688,9 +686,8 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         ValueEntry_LT.SetRange("Item No.", Item_LT."No.");
         if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
             ValueEntry_LT.ModifyAll("BET FN Item Category Code", Item_LT."Item Category Code");
-        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Season") then begin
+        if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Season") then
             ValueEntry_LT.ModifyAll("BET FN Season", Item_LT."BET FN Season");
-        end;
 
         ReturnShipmLine_LT.Reset();
         ReturnShipmLine_LT.SetCurrentKey("No.", Type);

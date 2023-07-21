@@ -17,8 +17,6 @@ codeunit 5407669 "BET FN MDE Free Movement Mgt"
     /// </summary>
     /// <param name="BETFNMDEProcess">MDE Buffer Table</param>
     procedure InitMDEProcessForFreePutAway(var BETFNMDEProcess: Record "BET FN MDE Process")
-    var
-        WarehouseActivityHeader: Record "Warehouse Activity Header";
     begin
         //Steuerung TEMP extern
         BETFNMDEProcess.Type := BETFNMDEProcess.Type::"Free Put-away";
@@ -29,8 +27,6 @@ codeunit 5407669 "BET FN MDE Free Movement Mgt"
     /// </summary>
     /// <param name="BETFNMDEProcess">MDE Buffer Table</param>
     procedure InitMDEProcessForFreeTake(var BETFNMDEProcess: Record "BET FN MDE Process")
-    var
-        WarehouseActivityHeader: Record "Warehouse Activity Header";
     begin
         //Steuerung TEMP extern
         BETFNMDEProcess.Type := BETFNMDEProcess.Type::"Free Take";
@@ -105,9 +101,9 @@ codeunit 5407669 "BET FN MDE Free Movement Mgt"
             BETFNMDEScannedValue::Bin, BETFNMDEScannedValue::EAN:
                 exit(ScanEANOrBin(TempBETFNMDEProcess, Value, ErrorText));
             else begin
-                    ErrorText := BETFNMDEGeneralMgt.GetScanValueNotValid(Value);
-                    exit(false);
-                end;
+                ErrorText := BETFNMDEGeneralMgt.GetScanValueNotValid(Value);
+                exit(false);
+            end;
         end;
     end;
 

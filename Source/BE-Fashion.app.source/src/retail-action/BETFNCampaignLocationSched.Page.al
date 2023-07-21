@@ -188,10 +188,9 @@ page 5407859 "BET FN Campaign Location Sched"
 
         CampLocationSchedule_LT.Reset();
         CampLocationSchedule_LT.SetRange("Campaign No.", Campaign_LT."No.");
-        if not CampLocationSchedule_LT.IsEmpty() then begin
+        if not CampLocationSchedule_LT.IsEmpty() then
             if not Confirm(AddMoreStoresQst, false) then
                 exit;
-        end;
 
         Location_LT.Reset();
         Location_LT.FilterGroup(2);
@@ -211,7 +210,7 @@ page 5407859 "BET FN Campaign Location Sched"
                         Location2_LT.SetRange("BET FN Active", true);
                         Location2_LT.SetRange("Use As In-Transit", false);
                         Location2_LT.SetRange("BET FN Shop");
-                        if Location2_LT.Find('-') then begin
+                        if Location2_LT.Find('-') then
                             repeat
                                 if not CampLocationSchedule_LT.Get(Campaign_LT."No.", Location2_LT.Code) then begin
                                     CampLocationSchedule_LT.Reset();
@@ -224,13 +223,12 @@ page 5407859 "BET FN Campaign Location Sched"
                                     Counter_L += 1;
                                 end;
                             until Location2_LT.Next() = 0;
-                        end;
                     end;
                 end;
             FilterOption_P::Area:
                 begin
                     Location_LT.SetFilter("BET FN Area", FilterString_P);
-                    if Location_LT.FindSet() then begin
+                    if Location_LT.FindSet() then
                         repeat
                             if not CampLocationSchedule_LT.Get(Campaign_LT."No.", Location_LT.Code) then begin
                                 CampLocationSchedule_LT.Reset();
@@ -243,7 +241,6 @@ page 5407859 "BET FN Campaign Location Sched"
                                 Counter_L += 1;
                             end;
                         until Location_LT.Next() = 0;
-                    end;
                 end;
             FilterOption_P::Region:
                 ;
@@ -251,12 +248,12 @@ page 5407859 "BET FN Campaign Location Sched"
                 begin
                     Locationassigned_LT.Reset();
                     Locationassigned_LT.SetFilter("Location Group Code", FilterString_P);
-                    if Locationassigned_LT.FindSet() then begin
+                    if Locationassigned_LT.FindSet() then
                         repeat
                             if (not CampLocationSchedule_LT.Get(Campaign_LT."No.",
                                                                 Locationassigned_LT."Location Code")) and
                                (Locationassigned_LT."Location Code" <> '')
-                            then begin
+                            then
                                 if Location_LT.Get(Locationassigned_LT."Location Code") then begin
                                     CampLocationSchedule_LT.Reset();
                                     CampLocationSchedule_LT.Init();
@@ -267,9 +264,7 @@ page 5407859 "BET FN Campaign Location Sched"
                                     CampLocationSchedule_LT.Insert();
                                     Counter_L += 1;
                                 end;
-                            end;
                         until Locationassigned_LT.Next() = 0;
-                    end;
                 end;
         end;
 

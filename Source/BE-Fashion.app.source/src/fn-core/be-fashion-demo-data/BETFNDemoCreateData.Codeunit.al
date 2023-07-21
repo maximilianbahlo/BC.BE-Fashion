@@ -3,7 +3,6 @@ codeunit 5079287 "BET FN Demo Create Data"
 
     var
         BETFNDemoLibraryInventory: Codeunit "BET FN Demo Library Inventory";
-        LibraryERM: Codeunit "BET FN Lib. ERM";
 
     trigger OnRun()
     begin
@@ -280,15 +279,8 @@ codeunit 5079287 "BET FN Demo Create Data"
 
     procedure CreatePostingGroupSetup()
     var
-        CustomerPostingGroup: Record "Customer Posting Group";
-        GLAccount: Record "G/L Account";
         GenBusinessPostingGroup: Record "Gen. Business Posting Group";
-        GenProductPostingGroup: Record "Gen. Product Posting Group";
-        GeneralPostingSetup: Record "General Posting Setup";
         InventoryPostingGroup: Record "Inventory Posting Group";
-        VATBusinessPostingGroup: Record "VAT Business Posting Group";
-        VATPostingSetup: Record "VAT Posting Setup";
-        VATProductPostingGroup: Record "VAT Product Posting Group";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Creates FN Posting Group Setup

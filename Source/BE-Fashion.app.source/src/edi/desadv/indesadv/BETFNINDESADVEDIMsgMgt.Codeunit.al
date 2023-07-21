@@ -37,8 +37,6 @@ codeunit 5079349 "BET FN IN DESADV EDI Msg. Mgt." implements "BET FN IN EDI Mess
     procedure Archive(var RecordVariant: Variant; HideDialog: Boolean): Boolean
     var
         RecordRef: RecordRef;
-        BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
-        WasArchived: Boolean;
         RecordVariantIsNotINDESADVHeaderErr: Label 'The given RecordVariant is not a valid IN DESADV Header record.';
     begin
         if not RecordVariant.IsRecord() then

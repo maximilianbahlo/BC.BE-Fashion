@@ -855,7 +855,7 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         Zone_LT.SetRange("Location Code", Location_LT.Code);
         Zone_LT.Find('-');
         repeat
-            if Zone_LT.Code <> Bin_LT."Zone Code" then begin
+            if Zone_LT.Code <> Bin_LT."Zone Code" then
                 if not ZoneAssigned_LT.Get(ZoneGroup_LT.Code, Zone_LT."Location Code", Zone_LT.Code) then begin
                     ZoneAssigned_LT.Init();
                     ZoneAssigned_LT."Zone Group" := ZoneGroup_LT.Code;
@@ -863,7 +863,6 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
                     ZoneAssigned_LT."Zone Code" := Zone_LT.Code;
                     ZoneAssigned_LT.Insert();
                 end;
-            end;
         until Zone_LT.Next() = 0;
 
         Location_LT.Validate("BET FN Available Invt Zn Gr", ZoneGroup_LT.Code);
@@ -885,7 +884,7 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         Zone_LT.SetRange("Location Code", Location_LT.Code);
         Zone_LT.Find('-');
         repeat
-            if Zone_LT.Code <> Bin_LT."Zone Code" then begin
+            if Zone_LT.Code <> Bin_LT."Zone Code" then
                 if not ZoneAssigned_LT.Get(ZoneGroup_LT.Code, Zone_LT."Location Code", Zone_LT.Code) then begin
                     ZoneAssigned_LT.Init();
                     ZoneAssigned_LT."Zone Group" := ZoneGroup_LT.Code;
@@ -893,7 +892,6 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
                     ZoneAssigned_LT."Zone Code" := Zone_LT.Code;
                     ZoneAssigned_LT.Insert();
                 end;
-            end;
         until Zone_LT.Next() = 0;
 
         Location_LT.Validate("BET FN Available Invt Zn Gr", ZoneGroup_LT.Code);

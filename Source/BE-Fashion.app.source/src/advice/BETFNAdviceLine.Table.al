@@ -550,36 +550,32 @@ table 5079407 "BET FN Advice Line"
 
         case true of
             CalledByFieldNo_P in [AdviceLine_PT.FieldNo("Variant Code")]:
-                begin
-                    if AdviceLine_PT."Variant Code" <> '' then begin
-                        ItemVariant_LT.Get(AdviceLine_PT."Item No.", AdviceLine_PT."Variant Code");
-                        AdviceLine_PT."Size Run" := ItemVariant_LT."BET FN Size Run";
-                        AdviceLine_PT.Size := ItemVariant_LT."BET FN Size";
-                        AdviceLine_PT.Colour := ItemVariant_LT."BET FN Colour";
-                        AdviceLine_PT.Validate("Size Run");
-                        AdviceLine_PT.Validate(Size);
-                        AdviceLine_PT.Validate(Colour);
-                    end else begin
-                        AdviceLine_PT.Validate("Size Run", '');
-                        AdviceLine_PT.Validate(Size, '');
-                        AdviceLine_PT.Validate(Colour, '');
-                    end;
+
+                if AdviceLine_PT."Variant Code" <> '' then begin
+                    ItemVariant_LT.Get(AdviceLine_PT."Item No.", AdviceLine_PT."Variant Code");
+                    AdviceLine_PT."Size Run" := ItemVariant_LT."BET FN Size Run";
+                    AdviceLine_PT.Size := ItemVariant_LT."BET FN Size";
+                    AdviceLine_PT.Colour := ItemVariant_LT."BET FN Colour";
+                    AdviceLine_PT.Validate("Size Run");
+                    AdviceLine_PT.Validate(Size);
+                    AdviceLine_PT.Validate(Colour);
+                end else begin
+                    AdviceLine_PT.Validate("Size Run", '');
+                    AdviceLine_PT.Validate(Size, '');
+                    AdviceLine_PT.Validate(Colour, '');
                 end;
             (CalledByFieldNo_P = AdviceLine_PT.FieldNo("Size Run")) or
             (CalledByFieldNo_P = AdviceLine_PT.FieldNo(Size)) or
             (CalledByFieldNo_P = AdviceLine_PT.FieldNo(Colour)):
-                begin
-                    if (AdviceLine_PT."Size Run" <> '') and (AdviceLine_PT.Size <> '')
-                    and (AdviceLine_PT.Colour <> '')
-                    then begin
-                        GetItemVariant(ItemVariant_LT, AdviceLine_PT."Item No.", AdviceLine_PT."Size Run",
-                                    AdviceLine_PT.Size, AdviceLine_PT.Colour, true);
-                        if ItemVariant_LT.Code <> AdviceLine_PT."Variant Code" then
-                            AdviceLine_PT.Validate("Variant Code", ItemVariant_LT.Code);
-                    end else
-                        if AdviceLine_PT."Variant Code" <> '' then
-                            AdviceLine_PT.Validate("Variant Code", '');
-                end;
+
+                if (AdviceLine_PT."Size Run" <> '') and (AdviceLine_PT.Size <> '') and (AdviceLine_PT.Colour <> '') then begin
+                    GetItemVariant(ItemVariant_LT, AdviceLine_PT."Item No.", AdviceLine_PT."Size Run",
+                                AdviceLine_PT.Size, AdviceLine_PT.Colour, true);
+                    if ItemVariant_LT.Code <> AdviceLine_PT."Variant Code" then
+                        AdviceLine_PT.Validate("Variant Code", ItemVariant_LT.Code);
+                end else
+                    if AdviceLine_PT."Variant Code" <> '' then
+                        AdviceLine_PT.Validate("Variant Code", '');
         end;
     end;
 
@@ -601,12 +597,11 @@ table 5079407 "BET FN Advice Line"
                   ItemVariant_PT.FieldCaption("BET FN Size Run"), ItemVariant_PT."BET FN Size Run",
                   ItemVariant_PT.FieldCaption("BET FN Size"), ItemVariant_PT."BET FN Size",
                   ItemVariant_PT.FieldCaption("BET FN Colour"), ItemVariant_PT."BET FN Colour");
-        end else begin
+        end else
             if ItemVariant_PT.FindFirst() and (ItemVariant_PT.Next() = 0) then
                 exit(true)
             else
                 exit(false);
-        end;
     end;
 
     procedure GetSingleFashionAttributes(var AdviceLine_PT: Record "BET FN Advice Line")

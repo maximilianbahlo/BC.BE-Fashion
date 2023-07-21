@@ -236,12 +236,8 @@ report 5594111 "BET FN Restacking Scan Req."
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
                 Location_LT: Record Location;
-                CreateBarcode_LC: Codeunit "BET FN Create Vrnts And More";
-                BarcodeManagement_LC: Codeunit "BET FN Barcode Mgt";
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
-                OutStream_L: OutStream;
-                InStream_L: InStream;
             begin
                 Location_LT.ChangeCompany(CompanyToUse_G);
                 Location_LT.Get("From Location Code");

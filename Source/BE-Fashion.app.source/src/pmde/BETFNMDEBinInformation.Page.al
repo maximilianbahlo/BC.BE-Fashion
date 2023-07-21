@@ -120,7 +120,6 @@ page 5407721 "BET FN MDE Bin Information"
     }
 
     var
-        Employee_GT: Record Employee;
         Bin_GT: Record Bin;
         MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
         MDEInformationMgt_GC: Codeunit "BET FN MDE Information Mgt";
@@ -170,9 +169,8 @@ page 5407721 "BET FN MDE Bin Information"
                     PlaySound(Enum::"BET ADD AudioType"::Success, '');
                 Bin_GT.CalcFields("BET FN No Of Bin Contents");
             end;
-        end else begin
+        end else
             PlaySound(Enum::"BET ADD AudioType"::Error, '');
-        end;
         ClearPutBox();
     end;
 

@@ -30,7 +30,7 @@ codeunit 5079297 "BET FN Item Req Process YesNo"
             exit;
     end;
 
-    local procedure ConfirmProcessing(var ItemRequestHeader: Record "BET FN Item Request Header"; DefaultOption: Integer) Result: Boolean
+    local procedure ConfirmProcessing(var ItemRequestHeader: Record "BET FN Item Request Header"; DefaultOption: Integer): Boolean
     var
         BETFNItemRequestProcess: Codeunit "BET FN Item Request Process";
         Selection: Integer;

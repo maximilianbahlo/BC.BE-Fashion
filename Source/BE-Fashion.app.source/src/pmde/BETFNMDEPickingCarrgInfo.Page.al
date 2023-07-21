@@ -125,7 +125,6 @@ page 5407725 "BET FN MDE Picking Carrg Info"
         MDEInformationMgt_GC: Codeunit "BET FN MDE Information Mgt";
         MDEMultiPickWhseMgt_GC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         DeactivateScan_G: Boolean;
-        LocationCode_G: Code[10];
         ValueIsNotValidErr: Label '%1 %2 is not valid.', Comment = '%1 %2';
 
 
@@ -153,17 +152,13 @@ page 5407725 "BET FN MDE Picking Carrg Info"
     begin
         if (not DeactivateScan_G) then begin
             Clear(Rec);
-            if Value <> '' then begin
-                if not MDEMultiPickWhseMgt_GC.LookupPickingCarriage(PickingCarriageHeader_GT, Value, 6) then begin
-                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, MDEInformationMgt_GC.GetPickingCarriageCaption(), Value));
-                end else begin
+            if Value <> '' then
+                if not MDEMultiPickWhseMgt_GC.LookupPickingCarriage(PickingCarriageHeader_GT, Value, 6) then
+                    PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, MDEInformationMgt_GC.GetPickingCarriageCaption(), Value))
+                else
                     InsertPickingCarriageToShow();
-                end;
-
-            end;
-        end else begin
+        end else
             PlaySound(Enum::"BET ADD AudioType"::Error, '');
-        end;
         ClearPutBox();
     end;
 

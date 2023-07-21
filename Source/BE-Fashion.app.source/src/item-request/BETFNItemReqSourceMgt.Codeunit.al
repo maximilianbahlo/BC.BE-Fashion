@@ -15,11 +15,9 @@ codeunit 5079344 "BET FN Item Req. Source Mgt."
     begin
         case BETFNItemRequestLine."Source Type" of
             Database::"Sales Line":
-                begin
-                    if (BETFNItemRequestLine."Quantity Received" > 0) then
-                        if SalesLine.Get(BETFNItemRequestLine."Source Subtype", BETFNItemRequestLine."Source No.", BETFNItemRequestLine."Source Line No.") then
-                            UpdateSalesOrderFromQtyReceived(BETFNItemRequestLine, SalesLine);
-                end;
+                if (BETFNItemRequestLine."Quantity Received" > 0) then
+                    if SalesLine.Get(BETFNItemRequestLine."Source Subtype", BETFNItemRequestLine."Source No.", BETFNItemRequestLine."Source Line No.") then
+                        UpdateSalesOrderFromQtyReceived(BETFNItemRequestLine, SalesLine);
         end;
     end;
 
@@ -61,11 +59,9 @@ codeunit 5079344 "BET FN Item Req. Source Mgt."
     begin
         case BETFNItemRequestLine."Source Type" of
             Database::"Sales Line":
-                begin
-                    if (BETFNItemRequestLine."Expected Receipt Date" <> 0D) then
-                        if SalesLine.Get(BETFNItemRequestLine."Source Subtype", BETFNItemRequestLine."Source No.", BETFNItemRequestLine."Source Line No.") then
-                            UpdateSalesOrderFromExpectedReceiptDate(SalesLine, BETFNItemRequestLine."Expected Receipt Date");
-                end;
+                if (BETFNItemRequestLine."Expected Receipt Date" <> 0D) then
+                    if SalesLine.Get(BETFNItemRequestLine."Source Subtype", BETFNItemRequestLine."Source No.", BETFNItemRequestLine."Source Line No.") then
+                        UpdateSalesOrderFromExpectedReceiptDate(SalesLine, BETFNItemRequestLine."Expected Receipt Date");
         end;
     end;
 
@@ -92,10 +88,8 @@ codeunit 5079344 "BET FN Item Req. Source Mgt."
     begin
         case BETFNItemRequestLine."Source Type" of
             Database::"Sales Line":
-                begin
-                    if SalesLine.Get(BETFNItemRequestLine."Source Subtype", BETFNItemRequestLine."Source No.", BETFNItemRequestLine."Source Line No.") then
-                        UpdateSalesOrderFromDelete(SalesLine);
-                end;
+                if SalesLine.Get(BETFNItemRequestLine."Source Subtype", BETFNItemRequestLine."Source No.", BETFNItemRequestLine."Source Line No.") then
+                    UpdateSalesOrderFromDelete(SalesLine);
         end;
     end;
 
@@ -119,10 +113,8 @@ codeunit 5079344 "BET FN Item Req. Source Mgt."
     begin
         case BETFNItemRequestLine."Source Type" of
             Database::"Sales Line":
-                begin
-                    if SalesLine.Get(BETFNItemRequestLine."Source Subtype", BETFNItemRequestLine."Source No.", BETFNItemRequestLine."Source Line No.") then
-                        UpdateSalesOrderFromLineCancel(SalesLine, BETFNItemRequestLine);
-                end;
+                if SalesLine.Get(BETFNItemRequestLine."Source Subtype", BETFNItemRequestLine."Source No.", BETFNItemRequestLine."Source Line No.") then
+                    UpdateSalesOrderFromLineCancel(SalesLine, BETFNItemRequestLine);
         end;
     end;
 
@@ -133,7 +125,6 @@ codeunit 5079344 "BET FN Item Req. Source Mgt."
     local procedure UpdateSalesOrderFromLineCancel(SalesLine: Record "Sales Line"; BETFNItemRequestLine: Record "BET FN Item Request Line")
     var
         QuantityInRequest: Decimal;
-        CancelQty: Decimal;
     begin
         QuantityInRequest := BETFNItemRequestLine.Quantity - BETFNItemRequestLine."Quantity Received" - BETFNItemRequestLine."Canceled Quantity";
 

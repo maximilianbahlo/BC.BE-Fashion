@@ -76,13 +76,9 @@ codeunit 5232719 "BET FN Shpg Agt Lbl DPD Cloud"
         TempHeaderValue_LTT: Record "Name/Value Buffer" temporary;
         SalSetup_LT: Record "BET FN Shipping Agt Lbl Setup";
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-        TempBlob: Codeunit "Temp Blob";
         RequestText_L: BigText;
         ResponseText_L: BigText;
-        InStream: InStream;
-        OutStream: OutStream;
         HttpMethod_L: Option GET,POST;
-        Response: Text;
         RequestFileName_L: Text[250];
         URL_L: Text;
         ContentType_L: Text;
@@ -345,7 +341,6 @@ codeunit 5232719 "BET FN Shpg Agt Lbl DPD Cloud"
         OutStream_L: OutStream;
         LabelFileName_L: Text;
         ErrorMsg_L: Text;
-        PrintLabelLbl: Label 'Print label "%1"\', Comment = '%1';
     begin
         FileName_R := '';
         SalSetup_PT.TestField("DPD Cloud Archive Response");
@@ -428,7 +423,6 @@ codeunit 5232719 "BET FN Shpg Agt Lbl DPD Cloud"
 
     local procedure GetRespValues_getOrderStatus(var XmlDocument_P: XmlDocument; var ErrorMsg_P: Text): Boolean
     var
-        SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
         XmlNode_L, XmlNode2_L : XmlNode;
         LineNo_L: Integer;
         xPath_L: Text;

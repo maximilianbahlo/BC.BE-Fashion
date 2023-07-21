@@ -298,7 +298,7 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
                         trigger OnAfterGetRecord()
                         begin
                             LineCount := LineCount + 1;
-                            if LineCount > NoOfBufferLines then
+                            if LineCount > NoOfBufferLinesGlobal then
                                 CurrReport.Break();
 
                             if LineCount = 1 then
@@ -309,7 +309,7 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
 
                         trigger OnPreDataItem()
                         begin
-                            if NoOfBufferLines = 0 then
+                            if NoOfBufferLinesGlobal = 0 then
                                 CurrReport.Break();
 
                             LineCount := 0;
@@ -416,11 +416,11 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
 
                         // Tracking Information:
                         TempPhysInvtCountBuffer.DeleteAll();
-                        NoOfBufferLines := 0;
+                        NoOfBufferLinesGlobal := 0;
                         if not LineIsEmpty and "Use Item Tracking" then
-                            CreateDiffListBuffer("Pstd. Phys. Invt. Order Line", NoOfBufferLines);
+                            CreateDiffListBuffer("Pstd. Phys. Invt. Order Line", NoOfBufferLinesGlobal);
 
-                        PrintAnEmptyLine := NoOfBufferLines > 0;
+                        PrintAnEmptyLine := NoOfBufferLinesGlobal > 0;
                         NewAmountPos += AmountPos;
                         NewAmountNeg += AmountNeg;
                     end;
@@ -470,7 +470,7 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
         DimSetEntry: Record "Dimension Set Entry";
         DimText: Text[120];
         OldDimText: Text[120];
-        NoOfBufferLines: Integer;
+        NoOfBufferLinesGlobal: Integer;
         LineCount: Integer;
         QtyPos: Decimal;
         QtyNeg: Decimal;
@@ -646,7 +646,7 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
             UpdateBufferTracking(SerialNo, LotNo, PosQty, NegQty);
             TempPhysInvtCountBuffer.Insert();
             NextLineNo := NextLineNo + 1;
-            NoOfBufferLines := NoOfBufferLines + 1;
+            NoOfBufferLinesGlobal := NoOfBufferLinesGlobal + 1;
         end;
 
     end;

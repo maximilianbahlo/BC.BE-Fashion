@@ -22,7 +22,7 @@ codeunit 5138661 "BET FN WhsePostShpt Print Func"
         // beterna SKe 16.05.2019
         // Warenausgang buchen und drucken. Ersetzt COD5765 Whse.-Post Shipment + Print
         IsPosted_P := true;
-        if WhseShptLine_PT.Find() then begin
+        if WhseShptLine_PT.Find() then
             if not HideDialog_P then begin
                 case true of
                     // Sammelrechnung
@@ -42,7 +42,6 @@ codeunit 5138661 "BET FN WhsePostShpt Print Func"
                 CreateInvoice_L := Selection in [3];
                 Invoice := (Selection = 2);
             end;
-        end;
         // FN Warenausgangsbuchung
         WhsePostShipmentFN_LC.BETFNSetCreateInvoice(CreateInvoice_L);
         WhsePostShipmentFN_LC.SetPostingSettings(Invoice);

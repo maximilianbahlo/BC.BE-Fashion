@@ -210,9 +210,6 @@ page 5407681 "BET FN Scan Check List"
     end;
 
     trigger OnOpenPage()
-    var
-        SourceTableText_L: Text;
-        SourceTable_L: Integer;
     begin
         SetVisibilityAndCaption();
     end;
@@ -237,7 +234,7 @@ page 5407681 "BET FN Scan Check List"
     begin
         Clear(InfoCaption_G);
         Clear(InfoField_G);
-        if ScanCheckSourceTable_LT.Get(ScanCheckHeader_PT."Source Type") then begin
+        if ScanCheckSourceTable_LT.Get(ScanCheckHeader_PT."Source Type") then
             if (ScanCheckSourceTable_LT."Info Field No. 1" <> 0) then begin
                 RecordRef_LRR.Open(ScanCheckHeader_PT."Source Type");
                 RecordRef_LRR.FindFirst();
@@ -277,7 +274,6 @@ page 5407681 "BET FN Scan Check List"
                     end;
                 end;
             end;
-        end;
 
         SourceTable_G := ScanCheckMgt_LC.GetTableCaption(ScanCheckHeader_PT."Source Type");
     end;

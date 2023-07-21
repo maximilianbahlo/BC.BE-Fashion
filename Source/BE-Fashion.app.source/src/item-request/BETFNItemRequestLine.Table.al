@@ -48,9 +48,8 @@ table 5079284 "BET FN Item Request Line"
                     Item.TestField(Blocked, false);
                     Item.TestField("Gen. Prod. Posting Group");
 
-                    if Item.Type = Item.Type::Inventory then begin
+                    if Item.Type = Item.Type::Inventory then
                         Item.TestField("Inventory Posting Group");
-                    end;
                     Description := Item.Description;
                     Validate(Brand, Item."BET FN Brand");
 
@@ -88,9 +87,8 @@ table 5079284 "BET FN Item Request Line"
                 Item.Reset();
                 if ("Item No." <> '') then
                     Item.Get("Item No.");
-                if Page.RunModal(0, Item) = Action::LookupOK then begin
+                if Page.RunModal(0, Item) = Action::LookupOK then
                     Validate("Item No. 2", Item."No. 2");
-                end;
             end;
 
             trigger OnValidate()
@@ -108,10 +106,8 @@ table 5079284 "BET FN Item Request Line"
                         Validate("Item No.", Item."No.");
                         if CurrFieldNo = FieldNo("Item No. 2") then
                             GetSingleFashionAttributes(Rec);
-
-                    end else begin
+                    end else
                         Error(DoesNotExistErr, FieldCaption("Item No. 2"), "Item No. 2");
-                    end;
                 end;
             end;
         }
@@ -173,9 +169,8 @@ table 5079284 "BET FN Item Request Line"
                 CheckAssocTransferOrder(FieldCaption("Variant Code"));
                 VerifyFashionAttributes(Rec, FieldNo("Variant Code"));
 
-                if xRec."Variant Code" <> "Variant Code" then begin
+                if xRec."Variant Code" <> "Variant Code" then
                     "EAN-Code" := '';
-                end;
 
                 UpdateUnitPrice(FieldNo("Variant Code"));
 
@@ -494,9 +489,8 @@ table 5079284 "BET FN Item Request Line"
     begin
         TestField("Document No.");
 
-        if ("Document No." <> BETFNItemRequestHeader."No.") then begin
+        if ("Document No." <> BETFNItemRequestHeader."No.") then
             BETFNItemRequestHeader.Get("Document No.");
-        end;
     end;
 
     local procedure GetItem()
@@ -509,52 +503,45 @@ table 5079284 "BET FN Item Request Line"
     local procedure VerifyFashionAttributes(var BETFNItemRequestLine: Record "BET FN Item Request Line"; CalledByFieldNo: Integer)
     var
         ItemVariant: Record "Item Variant";
-        BETFNOrderType: Record "BET FN Order Type";
-        BETFNColoursAssigned: Record "BET FN Colours Assigned";
         ItemDoesNotExistErr: Label 'Item does not exist in this size.';
     begin
-
         if BETFNItemRequestLine."Item No." = '' then
             exit;
 
         case true of
             CalledByFieldNo in [BETFNItemRequestLine.FieldNo("Variant Code"), BETFNItemRequestLine.FieldNo("EAN-Code")]:
-                begin
-                    if BETFNItemRequestLine."Variant Code" <> '' then begin
-                        ItemVariant.Get(BETFNItemRequestLine."Item No.", BETFNItemRequestLine."Variant Code");
-                        BETFNItemRequestLine."Size Run" := ItemVariant."BET FN Size Run";
-                        BETFNItemRequestLine.Size := ItemVariant."BET FN Size";
-                        BETFNItemRequestLine.Colour := ItemVariant."BET FN Colour";
-                        BETFNItemRequestLine.Validate("Size Run");
-                        BETFNItemRequestLine.Validate(Size);
-                        BETFNItemRequestLine.Validate(Colour);
-                    end else begin
-                        BETFNItemRequestLine.Validate("Size Run", '');
-                        BETFNItemRequestLine.Validate(Size, '');
-                        BETFNItemRequestLine.Validate(Colour, '');
-                    end;
+                if BETFNItemRequestLine."Variant Code" <> '' then begin
+                    ItemVariant.Get(BETFNItemRequestLine."Item No.", BETFNItemRequestLine."Variant Code");
+                    BETFNItemRequestLine."Size Run" := ItemVariant."BET FN Size Run";
+                    BETFNItemRequestLine.Size := ItemVariant."BET FN Size";
+                    BETFNItemRequestLine.Colour := ItemVariant."BET FN Colour";
+                    BETFNItemRequestLine.Validate("Size Run");
+                    BETFNItemRequestLine.Validate(Size);
+                    BETFNItemRequestLine.Validate(Colour);
+                end else begin
+                    BETFNItemRequestLine.Validate("Size Run", '');
+                    BETFNItemRequestLine.Validate(Size, '');
+                    BETFNItemRequestLine.Validate(Colour, '');
                 end;
             (CalledByFieldNo = BETFNItemRequestLine.FieldNo("Size Run")) or
             (CalledByFieldNo = BETFNItemRequestLine.FieldNo(Size)) or
             (CalledByFieldNo = BETFNItemRequestLine.FieldNo(Colour)):
-                begin
-                    if (BETFNItemRequestLine."Size Run" <> '') and (BETFNItemRequestLine.Size <> '') and (BETFNItemRequestLine.Colour <> '')
-                    then begin
-                        ItemVariant.Reset();
-                        ItemVariant.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
-                        ItemVariant.SetRange("Item No.", BETFNItemRequestLine."Item No.");
-                        ItemVariant.SetRange("BET FN Size Run", BETFNItemRequestLine."Size Run");
-                        ItemVariant.SetRange("BET FN Size", BETFNItemRequestLine.Size);
-                        ItemVariant.SetRange("BET FN Colour", BETFNItemRequestLine.Colour);
-                        if not ItemVariant.FindFirst() then
-                            Error(ItemDoesNotExistErr);
+                if (BETFNItemRequestLine."Size Run" <> '') and (BETFNItemRequestLine.Size <> '') and (BETFNItemRequestLine.Colour <> '')
+                then begin
+                    ItemVariant.Reset();
+                    ItemVariant.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
+                    ItemVariant.SetRange("Item No.", BETFNItemRequestLine."Item No.");
+                    ItemVariant.SetRange("BET FN Size Run", BETFNItemRequestLine."Size Run");
+                    ItemVariant.SetRange("BET FN Size", BETFNItemRequestLine.Size);
+                    ItemVariant.SetRange("BET FN Colour", BETFNItemRequestLine.Colour);
+                    if not ItemVariant.FindFirst() then
+                        Error(ItemDoesNotExistErr);
 
-                        if ItemVariant.Code <> BETFNItemRequestLine."Variant Code" then
-                            BETFNItemRequestLine.Validate("Variant Code", ItemVariant.Code);
-                    end else
-                        if BETFNItemRequestLine."Variant Code" <> '' then
-                            BETFNItemRequestLine.Validate("Variant Code", '');
-                end;
+                    if ItemVariant.Code <> BETFNItemRequestLine."Variant Code" then
+                        BETFNItemRequestLine.Validate("Variant Code", ItemVariant.Code);
+                end else
+                    if BETFNItemRequestLine."Variant Code" <> '' then
+                        BETFNItemRequestLine.Validate("Variant Code", '');
         end;
     end;
 
@@ -572,9 +559,7 @@ table 5079284 "BET FN Item Request Line"
 
     local procedure UpdateUnitPrice(CalledByFieldNo: Integer)
     var
-        Item: Record Item;
         GeneralLedgerSetup: Record "General Ledger Setup";
-        TempSalesPriceListLine: Record "Price List Line" temporary;
         BETFNSalesPriceCalcMgt: Codeunit "BET FN Sales Price Calc Funcs";
     begin
 
@@ -622,9 +607,8 @@ table 5079284 "BET FN Item Request Line"
         else begin
             BETFNColoursAssigned.Reset();
             BETFNColoursAssigned.SetRange("Item No.", BETFNItemRequestLine."Item No.");
-            if BETFNColoursAssigned.Find('-') and (BETFNColoursAssigned.Next() = 0) then begin
+            if BETFNColoursAssigned.Find('-') and (BETFNColoursAssigned.Next() = 0) then
                 BETFNItemRequestLine.Validate(Colour, BETFNColoursAssigned."Colour Code");
-            end;
 
             BETFNSizeRunsAssigned.Reset();
             BETFNSizeRunsAssigned.SetRange("Item No.", BETFNItemRequestLine."Item No.");

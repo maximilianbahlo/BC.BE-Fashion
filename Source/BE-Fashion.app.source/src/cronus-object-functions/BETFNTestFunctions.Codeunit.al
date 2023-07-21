@@ -224,7 +224,6 @@ codeunit 5407683 "BET FN Test Functions"
         PurchaseLine_LT: Record "Purchase Line";
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
-        PurchPost_LC: Codeunit "Purch.-Post";
         ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";

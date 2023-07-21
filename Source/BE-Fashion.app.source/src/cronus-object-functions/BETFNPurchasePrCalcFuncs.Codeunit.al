@@ -21,8 +21,6 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     end;
 
     procedure GetPurchPrice_FN(var PurchaseLine: Record "Purchase Line"; VendorCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; CurrencyCode: Code[10]; PriceDate: Date; UOMCode: Code[10]; SeasonCode: Code[10])
-    var
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
     begin
         GetPurchasePriceV16(PurchaseLine, VendorCode, ItemNo, ItemVariant, CurrencyCode, PriceDate, UOMCode, SeasonCode);
     end;
@@ -83,8 +81,6 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     var
         TempPurchaseHeader: Record "Purchase Header" temporary;
         PriceCalculationMgt: codeunit "Price Calculation Mgt.";
-        PurchaseLinePrice: Codeunit "Purchase Line - Price";
-        IsHandled: Boolean;
         PriceType: Enum "Price Type";
         LineWithPrice: Interface "Line With Price";
         PriceCalculation: Interface "Price Calculation";
@@ -111,8 +107,6 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     var
 
         PriceCalculationMgt: codeunit "Price Calculation Mgt.";
-        PurchaseLinePrice: Codeunit "Purchase Line - Price";
-        IsHandled: Boolean;
         PriceType: Enum "Price Type";
         LineWithPrice: Interface "Line With Price";
         PriceCalculation: Interface "Price Calculation";

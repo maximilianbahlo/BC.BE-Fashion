@@ -13,9 +13,6 @@ codeunit 5407701 "BET FN EDI Process Batch Mgt"
         ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
         INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
         EDISetup_LT: Record "BET FN EDI Setup";
-        //INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
-        INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
-        INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
         ININVOICMgt_LC: Codeunit "BET FN IN INVOIC Mgt";
         INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
@@ -63,9 +60,8 @@ codeunit 5407701 "BET FN EDI Process Batch Mgt"
                     INORDERSMgt_LC.SetHideDialog(HideDialog_G);
                     INORDERSMgt_LC.BatchProcessInORDERS(INORDERSHeader_LT, FromImport_G);
                 end;
-            else begin
+            else
                 Error(MessageTypeNotAllowedErr);
-            end;
         end;
     end;
 

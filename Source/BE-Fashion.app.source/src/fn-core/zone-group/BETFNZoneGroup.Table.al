@@ -55,7 +55,7 @@ table 5232654 "BET FN Zone Group"
             ZoneAssigned_LT.ChangeCompany(CompanyName_P);
 
         ZoneAssigned_LT.SetRange("Zone Group", ZoneGroupCode_P);
-        if ZoneAssigned_LT.Find('-') then begin
+        if ZoneAssigned_LT.Find('-') then
             repeat
                 if ZoneFilter_P = '' then
                     ZoneFilter_P := ZoneAssigned_LT."Zone Code"
@@ -63,7 +63,6 @@ table 5232654 "BET FN Zone Group"
                     ZoneFilter_P := StrSubstNo(TextTxt, ZoneFilter_P, ZoneAssigned_LT."Zone Code");
             until (ZoneAssigned_LT.Next() = 0) or
               (StrLen(StrSubstNo(TextTxt, ZoneFilter_P, ZoneAssigned_LT."Zone Code")) > MaxStrLen(ZoneFilter_P));
-        end;
     end;
 }
 

@@ -370,14 +370,13 @@ table 5407679 "BET FN Scan Check Line"
         else
             Colour_L := Colour;
 
-        if ColoursAssigned_LT.Get("Item No.", Colour_L) and (ColoursAssigned_LT."Picture (Media)".Count > 0) then begin
+        if ColoursAssigned_LT.Get("Item No.", Colour_L) and (ColoursAssigned_LT."Picture (Media)".Count > 0) then
             for i_L := 1 to ColoursAssigned_LT."Picture (Media)".Count do
-                Picture.Insert(ColoursAssigned_LT."Picture (Media)".Item(i_L));
-        end else
-            if Item_LT.Picture.Count > 0 then begin
+                Picture.Insert(ColoursAssigned_LT."Picture (Media)".Item(i_L))
+        else
+            if Item_LT.Picture.Count > 0 then
                 for i_L := 1 to Item_LT.Picture.Count do
                     Picture.Insert(Item_LT.Picture.Item(i_L));
-            end;
     end;
 
     local procedure SetVariantText()
@@ -385,13 +384,12 @@ table 5407679 "BET FN Scan Check Line"
         if "Variant Code" <> '' then begin
             CalcFields("Colour Description");
             "Variant Text" := Colour + ' - ' + "Colour Description" + ', ' + "Size Run" + ' ' + Size;
-        end else begin
+        end else
             if Colour <> '' then begin
                 CalcFields("Colour Description");
                 "Variant Text" := Colour + ' - ' + "Colour Description";
             end else
                 "Variant Text" := '';
-        end;
     end;
 }
 

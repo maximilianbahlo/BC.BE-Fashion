@@ -178,7 +178,7 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         PurchaseLine_GT.SetRange("Document Type", PurchaseLine_GT."Document Type"::Order);
         PurchaseLine_GT.SetRange(Type, PurchaseLine_GT.Type::Item);
         PurchaseLine_GT.SetRange("No.", Item_GT."No.");
-        if PurchaseLine_GT.Find('-') then begin
+        if PurchaseLine_GT.Find('-') then
             repeat
                 TempInventoryMatrix_GT.Reset();
                 TempInventoryMatrix_GT.SetRange("Item No.", PurchaseLine_GT."No.");
@@ -219,7 +219,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
                     end;
                 end;
             until PurchaseLine_GT.Next() = 0;
-        end;
 
         CreateEmptyLine(SizeRunsAssi_GT."Size Run", ColoursAssi_GT."Colour Code", '');
         CreateEmptyLine(SizeRunsAssi_GT."Size Run", ColoursAssi_GT."Colour Code", '');
@@ -231,7 +230,7 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         SalesLine_GT.SetRange("Document Type", SalesLine_GT."Document Type"::Order);
         SalesLine_GT.SetRange(Type, SalesLine_GT.Type::Item);
         SalesLine_GT.SetRange("No.", Item_GT."No.");
-        if SalesLine_GT.Find('-') then begin
+        if SalesLine_GT.Find('-') then
             repeat
                 TempInventoryMatrix_GT.Reset();
                 TempInventoryMatrix_GT.SetRange("Item No.", SalesLine_GT."No.");
@@ -278,7 +277,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
                     end;
                 end;
             until SalesLine_GT.Next() = 0;
-        end;
         CreateEmptyLine(SizeRunsAssi_GT."Size Run", ColoursAssi_GT."Colour Code", '');
         CreateEmptyLine(SizeRunsAssi_GT."Size Run", ColoursAssi_GT."Colour Code", '');
     end;
@@ -714,13 +712,12 @@ codeunit 5079331 "BET FN Create Sales Matrix"
             ColoursAssi_LT.Init();
         if SumLine_P then
             TempInventoryMatrix_GT.Text := SalesLine_PT."BET FN Colour" + ' ' + ColoursAssi_LT."Colour Description"
-        else begin
+        else
             if SalesLine_PT."Document No." <> '' then begin
                 SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, SalesLine_PT."Document No.");
                 Customer_LT.Get(SalesHeader_LT."Sell-to Customer No.");
                 TempInventoryMatrix_GT.Text := Customer_LT."No." + ' ' + Customer_LT.Name;
             end;
-        end;
 
         lfd_G := lfd_G + 100;
         TempInventoryMatrix_GT."Line No." := lfd_G;
@@ -789,13 +786,12 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         InventoryMatrix_PT.DeleteAll();
 
         TempInventoryMatrix_GT.Reset();
-        if TempInventoryMatrix_GT.Find('-') then begin
+        if TempInventoryMatrix_GT.Find('-') then
             repeat
                 InventoryMatrix_PT.Init();
                 InventoryMatrix_PT.TransferFields(TempInventoryMatrix_GT);
                 InventoryMatrix_PT.Insert();
             until TempInventoryMatrix_GT.Next() = 0;
-        end;
     end;
 }
 

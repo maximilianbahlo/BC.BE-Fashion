@@ -64,7 +64,6 @@ codeunit 5079309 "BET FN FN Doc DB Storage Ex" implements "BET FN Fashion Doc St
 
     procedure UploadFile(var BETFNFashionDocument: Record "BET FN Fashion Document")
     var
-        FileManagement: Codeunit "File Management";
         FileInStream: InStream;
         SelectPictureTxt: Label 'Select a file to upload';
         ClientFileName: Text;
@@ -86,7 +85,6 @@ codeunit 5079309 "BET FN FN Doc DB Storage Ex" implements "BET FN Fashion Doc St
     var
         TempBlob: Codeunit "Temp Blob";
         Base64Convert: Codeunit "Base64 Convert";
-        FileManagement: Codeunit "File Management";
         FileOutStream: OutStream;
         FileInStream: InStream;
     begin
@@ -99,9 +97,6 @@ codeunit 5079309 "BET FN FN Doc DB Storage Ex" implements "BET FN Fashion Doc St
     end;
 
     procedure UploadFromStream(var BETFNFashionDocument: Record "BET FN Fashion Document"; DataInStream: InStream; FileName: Text)
-    var
-        FileManagement: Codeunit "File Management";
-        FileOutStream: OutStream;
     begin
         Clear(BETFNFashionDocument.Media);
         UpdateFields(BETFNFashionDocument, FileName);

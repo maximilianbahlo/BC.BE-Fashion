@@ -71,15 +71,13 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
             // Buchungsgruppen
             //BEDAV SF 18.03.16...
-            if not FashSetup_GT."PostWithemptGen.Bus.PosGr.allo" then begin
+            if not FashSetup_GT."PostWithemptGen.Bus.PosGr.allo" then
                 Rec.TestField("Gen. Bus. Posting Group");
-            end;
             //...BEDAV SF 18.03.16
-            if not FashSetup_GT.PostWithEmptVATBusPosGrAllowed then begin
+            if not FashSetup_GT.PostWithEmptVATBusPosGrAllowed then
                 if not Rec.Adjustment and
                    not (Rec."Value Entry Type" = Rec."Value Entry Type"::Rounding) then
                     Rec.TestField("BET FN VAT Bus Posting Gr Pr");
-            end;
 
         end;
 
@@ -234,10 +232,8 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
     begin
         case true of
             RecRefToDelete_PTR.Name() = ColoursAssigned_LT.TableName():
-                begin
-                    if FindItemVariant(RecRefToDelete_PTR) then
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemVariant_LT.TableCaption());
-                end;
+                if FindItemVariant(RecRefToDelete_PTR) then
+                    Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemVariant_LT.TableCaption());
             RecRefToDelete_PTR.Name() = SizeRunsAssigned_LT.TableName():
                 begin
                     if FindItemVariant(RecRefToDelete_PTR) then
@@ -253,34 +249,30 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                         Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemOversize_LT.TableCaption());
                 end;
             RecRefToDelete_PTR.Name() = ItemVariant_LT.TableName():
-                begin
-                    case true of
-                        FindEAN(RecRefToDelete_PTR):
-                            Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), EAN_LT.TableCaption());
-                        FindLot(RecRefToDelete_PTR):
-                            Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), LotLine_LT.TableCaption());
-                        FindSalesPrice2(RecRefToDelete_PTR): // V16
-                            Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), PriceListLine_LT.TableCaption());
-                        FindItemReference(RecRefToDelete_PTR):
-                            Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemReference_LT.TableCaption());
-                        FindItemOversize(RecRefToDelete_PTR):
-                            Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemOversize_LT.TableCaption());
-                        FindItemSubstitution(RecRefToDelete_PTR):
-                            Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemSubstitution_LT.TableCaption());
-                        FindTransactions(Format(RecRefToDelete_PTR.Field(ItemVariant_LT.FieldNo("Item No."))),
-                        Format(RecRefToDelete_PTR.Field(ItemVariant_LT.FieldNo(Code))), '', '', '', '', ErrorMessageTableCaption_L):
-                            Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ErrorMessageTableCaption_L);
-                    end;
+                case true of
+                    FindEAN(RecRefToDelete_PTR):
+                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), EAN_LT.TableCaption());
+                    FindLot(RecRefToDelete_PTR):
+                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), LotLine_LT.TableCaption());
+                    FindSalesPrice2(RecRefToDelete_PTR): // V16
+                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), PriceListLine_LT.TableCaption());
+                    FindItemReference(RecRefToDelete_PTR):
+                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemReference_LT.TableCaption());
+                    FindItemOversize(RecRefToDelete_PTR):
+                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemOversize_LT.TableCaption());
+                    FindItemSubstitution(RecRefToDelete_PTR):
+                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemSubstitution_LT.TableCaption());
+                    FindTransactions(Format(RecRefToDelete_PTR.Field(ItemVariant_LT.FieldNo("Item No."))),
+                    Format(RecRefToDelete_PTR.Field(ItemVariant_LT.FieldNo(Code))), '', '', '', '', ErrorMessageTableCaption_L):
+                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ErrorMessageTableCaption_L);
                 end;
             // BEDAV THK 14.04.16...
             RecRefToDelete_PTR.Name() = LotDetailLine_LT.TableName():
-                begin
-                    if FindTransactions(Format(RecRefToDelete_PTR.Field(LotDetailLine_LT.FieldNo("Item No."))), '',
-                        Format(RecRefToDelete_PTR.Field(LotDetailLine_LT.FieldNo("Lot Code"))), '', '', '',
-                        ErrorMessageTableCaption_L)
-                    then
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ErrorMessageTableCaption_L);
-                end;
+                if FindTransactions(Format(RecRefToDelete_PTR.Field(LotDetailLine_LT.FieldNo("Item No."))), '',
+                    Format(RecRefToDelete_PTR.Field(LotDetailLine_LT.FieldNo("Lot Code"))), '', '', '',
+                    ErrorMessageTableCaption_L)
+                then
+                    Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ErrorMessageTableCaption_L);
             /*
             RecRefToDelete_PTR.Name() = LotLine_LT.TableName() : begin
               if FindTransactions(FORMAT(RecRefToDelete_PTR.Field(LotLine_LT.FieldNo("Item No."))),'',
@@ -308,15 +300,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                         Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemCategory_LT.TableCaption());
                 end;
             RecRefToDelete_PTR.Name() = ItemCategory_LT.TableName():
-                begin
-                    if FindItem(RecRefToDelete_PTR) then
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), Item_LT.TableCaption());
-                end;
+                if FindItem(RecRefToDelete_PTR) then
+                    Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), Item_LT.TableCaption());
             RecRefToDelete_PTR.Name() = Vendor_LT.TableName():
-                begin
-                    if FindItem(RecRefToDelete_PTR) then
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), Item_LT.TableCaption());
-                end;
+                if FindItem(RecRefToDelete_PTR) then
+                    Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), Item_LT.TableCaption());
             RecRefToDelete_PTR.Name() = Brand_LT.TableName():
                 begin
                     if FindItem(RecRefToDelete_PTR) then
@@ -325,18 +313,14 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                         Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), BrandsAssigned_LT.TableCaption());
                 end;
             RecRefToDelete_PTR.Name() = Season_LT.TableName():
-                begin
-                    if FindItem(RecRefToDelete_PTR) then
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), Item_LT.TableCaption());
-                end;
+                if FindItem(RecRefToDelete_PTR) then
+                    Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), Item_LT.TableCaption());
             // BEDAV THK 29.01.16...
             RecRefToDelete_PTR.Name() = EAN_LT.TableName():
-                begin
-                    if FindTransactions('', '', '', '', '',
-                                        Format(RecRefToDelete_PTR.Field(EAN_LT.FieldNo(Code))), ErrorMessageTableCaption_L)
-                    then
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ErrorMessageTableCaption_L);
-                end;
+                if FindTransactions('', '', '', '', '',
+                                    Format(RecRefToDelete_PTR.Field(EAN_LT.FieldNo(Code))), ErrorMessageTableCaption_L)
+                then
+                    Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ErrorMessageTableCaption_L);
             // ...BEDAV THK 29.01.16
 
             // BEDAV THK 11.02.16...
@@ -349,13 +333,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                                         SupplierCondition_LT.TableName(),
                                         ShiptoAddress_LT.TableName() //BEDAV SF 16.02.16
                                         ]:
-                begin
-                    if FindDocument(RecRefToDelete_PTR, ErrorMessageTableCaption_L) then
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ErrorMessageTableCaption_L);
-                end;
+
+                if FindDocument(RecRefToDelete_PTR, ErrorMessageTableCaption_L) then
+                    Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ErrorMessageTableCaption_L);
         // ...BEDAV THK 11.02.16
         end;
-
     end;
 
     procedure FindItemVariant(RecRefToFindWith_PTR: RecordRef): Boolean
@@ -501,9 +483,8 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                       Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo("Item No."))));
                     ItemSubstitution_LT.SetRange(ItemSubstitution_LT."Substitute Variant Code",
                       Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo(Code))));
-                    if not ItemSubstitution_LT.IsEmpty() then begin
+                    if not ItemSubstitution_LT.IsEmpty() then
                         exit(true);
-                    end;
                 end;
         end;
     end;
@@ -524,7 +505,7 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
         FieldSearch_LT.Reset();
         FieldSearch_LT.SetRange(FieldName, FieldToFindWith_LT.FieldName);
-        if FieldSearch_LT.FindFirst() then begin
+        if FieldSearch_LT.FindFirst() then
             repeat
                 RecRefSearch_L.Open(FieldSearch_LT.TableNo);
                 ViewText_L := StrSubstNo('SORTING(%1) WHERE(%2=%3)', RecRefSearch_L.CurrentKey(), FieldRefToFindWith_P.Caption(),
@@ -536,7 +517,6 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                     TempObject_LT.Insert();
                 end;
             until FieldSearch_LT.Next() = 0;
-        end;
     end;
 
     procedure FindTransactions(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LotCode_P: Code[10]; SerialNo_P: Code[20]; LotNo_P: Code[20]; EANCode_P: Code[20]; var TableCaption_P: Text[250]): Boolean
@@ -586,12 +566,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                         ItemJnlLine_LT.SetRange("Variant Code", VariantCode_P);
                         TransferLine_LT.SetRange("Variant Code", VariantCode_P);
                         PhysInvRecLine_LT.SetRange("Variant Code", VariantCode_P);
-                    end else begin
+                    end else
                         if LotCode_P <> '' then begin
                             SalesLine_LT.SetRange("BET FN Lot Code", LotCode_P);
                             PurchLine_LT.SetRange("BET FN Lot Code", LotCode_P);
                         end;
-                    end;
                 end;
             (SerialNo_P <> '') and (LotNo_P <> ''):
                 begin
@@ -642,20 +621,18 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
         case true of
             LotCode_P <> '':
-                begin
-                    // Check T37 and T39 only
-                    case true of
-                        SalesLine_LT.FindFirst():
-                            begin
-                                TableCaption_P := SalesLine_LT.TableCaption();
-                                exit(true);
-                            end;
-                        PurchLine_LT.FindFirst():
-                            begin
-                                TableCaption_P := PurchLine_LT.TableCaption();
-                                exit(true);
-                            end;
-                    end;
+                // Check T37 and T39 only
+                case true of
+                    SalesLine_LT.FindFirst():
+                        begin
+                            TableCaption_P := SalesLine_LT.TableCaption();
+                            exit(true);
+                        end;
+                    PurchLine_LT.FindFirst():
+                        begin
+                            TableCaption_P := PurchLine_LT.TableCaption();
+                            exit(true);
+                        end;
                 end;
             ItemLedgerEntry_LT.FindFirst():
                 begin
@@ -705,31 +682,25 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
     begin
         case true of
             RecRefToModify_PTR.Name() = ItemVariant_LT.TableName():
-                begin
-                    case true of
-                        FindEAN(RecRefToModify_PTR):
-                            Error(DependentEntryFoundErr, RecRefToModify_PTR.Caption(), RecRefToModify_PTR.GetPosition(), EAN_LT.TableCaption());
-                        FindTransactions(Format(RecRefToModify_PTR.Field(ItemVariant_LT.FieldNo("Item No."))),
-                        Format(RecRefToModify_PTR.Field(ItemVariant_LT.FieldNo(Code))), '', '', '', '', ErrorMessageTableCaption_L):
-                            Error(DependentEntryFoundErr, RecRefToModify_PTR.Caption(), RecRefToModify_PTR.GetPosition(), ErrorMessageTableCaption_L);
-                    end;
+                case true of
+                    FindEAN(RecRefToModify_PTR):
+                        Error(DependentEntryFoundErr, RecRefToModify_PTR.Caption(), RecRefToModify_PTR.GetPosition(), EAN_LT.TableCaption());
+                    FindTransactions(Format(RecRefToModify_PTR.Field(ItemVariant_LT.FieldNo("Item No."))),
+                    Format(RecRefToModify_PTR.Field(ItemVariant_LT.FieldNo(Code))), '', '', '', '', ErrorMessageTableCaption_L):
+                        Error(DependentEntryFoundErr, RecRefToModify_PTR.Caption(), RecRefToModify_PTR.GetPosition(), ErrorMessageTableCaption_L);
                 end;
             RecRefToModify_PTR.Name() = EAN_LT.TableName():
-                begin
-                    if FindTransactions('', '', '', '', '', Format(RecRefToModify_PTR.Field(EAN_LT.FieldNo(Code))),
-                        ErrorMessageTableCaption_L)
-                    then
-                        Error(DependentEntryFoundErr, RecRefToModify_PTR.Caption(), RecRefToModify_PTR.GetPosition(), ErrorMessageTableCaption_L);
-                end;
+                if FindTransactions('', '', '', '', '', Format(RecRefToModify_PTR.Field(EAN_LT.FieldNo(Code))),
+                    ErrorMessageTableCaption_L)
+                then
+                    Error(DependentEntryFoundErr, RecRefToModify_PTR.Caption(), RecRefToModify_PTR.GetPosition(), ErrorMessageTableCaption_L);
             // BEDAV THK 14.04.16...
             RecRefToModify_PTR.Name() = LotDetailLine_LT.TableName():
-                begin
-                    if FindTransactions(Format(RecRefToModify_PTR.Field(LotDetailLine_LT.FieldNo("Item No."))), '',
-                        Format(RecRefToModify_PTR.Field(LotDetailLine_LT.FieldNo("Lot Code"))), '', '', '',
-                        ErrorMessageTableCaption_L)
-                    then
-                        Error(DependentEntryFoundErr, RecRefToModify_PTR.Caption(), RecRefToModify_PTR.GetPosition(), ErrorMessageTableCaption_L);
-                end;
+                if FindTransactions(Format(RecRefToModify_PTR.Field(LotDetailLine_LT.FieldNo("Item No."))), '',
+                    Format(RecRefToModify_PTR.Field(LotDetailLine_LT.FieldNo("Lot Code"))), '', '', '',
+                    ErrorMessageTableCaption_L)
+                then
+                    Error(DependentEntryFoundErr, RecRefToModify_PTR.Caption(), RecRefToModify_PTR.GetPosition(), ErrorMessageTableCaption_L);
         /*
         RecRefToModify_PTR.Name() = LotLine_LT.TableName() : begin
           if FindTransactions(FORMAT(RecRefToModify_PTR.Field(LotLine_LT.FieldNo("Item No."))),'',
@@ -808,13 +779,9 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         Item_LT.Reset();
         case RecRefToFindWith_PTR.Name() of
             Division_LT.TableName():
-                begin
-                    Item_LT.SetRange("BET FN Division", Format(RecRefToFindWith_PTR.Field(Division_LT.FieldNo(Code))));
-                end;
+                Item_LT.SetRange("BET FN Division", Format(RecRefToFindWith_PTR.Field(Division_LT.FieldNo(Code))));
             MainWaregroup_LT.TableName():
-                begin
-                    Item_LT.SetRange("BET FN Main Waregroup", Format(RecRefToFindWith_PTR.Field(MainWaregroup_LT.FieldNo(Code))));
-                end;
+                Item_LT.SetRange("BET FN Main Waregroup", Format(RecRefToFindWith_PTR.Field(MainWaregroup_LT.FieldNo(Code))));
             ItemCategory_LT.TableName():
                 begin
                     Item_LT.SetCurrentKey("Item Category Code");
@@ -826,13 +793,9 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                     Item_LT.SetRange("Vendor No.", Format(RecRefToFindWith_PTR.Field(Vendor_LT.FieldNo("No."))));
                 end;
             Brand_LT.TableName():
-                begin
-                    Item_LT.SetRange("BET FN Brand", Format(RecRefToFindWith_PTR.Field(Brand_LT.FieldNo(Code))));
-                end;
+                Item_LT.SetRange("BET FN Brand", Format(RecRefToFindWith_PTR.Field(Brand_LT.FieldNo(Code))));
             Season_LT.TableName():
-                begin
-                    Item_LT.SetRange("BET FN Season", Format(RecRefToFindWith_PTR.Field(Season_LT.FieldNo(Code))));
-                end;
+                Item_LT.SetRange("BET FN Season", Format(RecRefToFindWith_PTR.Field(Season_LT.FieldNo(Code))));
         end;
         exit(not Item_LT.IsEmpty());
     end;
@@ -845,9 +808,7 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         MainWaregroup_LT.Reset();
         case RecRefToFindWith_PTR.Name() of
             Division_LT.TableName():
-                begin
-                    MainWaregroup_LT.SetRange(Division, Format(RecRefToFindWith_PTR.Field(Division_LT.FieldNo(Code))));
-                end;
+                MainWaregroup_LT.SetRange(Division, Format(RecRefToFindWith_PTR.Field(Division_LT.FieldNo(Code))));
         end;
         exit(not MainWaregroup_LT.IsEmpty());
     end;
@@ -861,13 +822,9 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         ItemCategory_LT.Reset();
         case RecRefToFindWith_PTR.Name() of
             MainWaregroup_LT.TableName():
-                begin
-                    ItemCategory_LT.SetRange("BET FN Main Waregroup", Format(RecRefToFindWith_PTR.Field(MainWaregroup_LT.FieldNo(Code))));
-                end;
+                ItemCategory_LT.SetRange("BET FN Main Waregroup", Format(RecRefToFindWith_PTR.Field(MainWaregroup_LT.FieldNo(Code))));
             Division_LT.TableName():
-                begin
-                    ItemCategory_LT.SetRange("BET FN Division", Format(RecRefToFindWith_PTR.Field(Division_LT.FieldNo(Code))));
-                end;
+                ItemCategory_LT.SetRange("BET FN Division", Format(RecRefToFindWith_PTR.Field(Division_LT.FieldNo(Code))));
         end;
         exit(not ItemCategory_LT.IsEmpty());
     end;

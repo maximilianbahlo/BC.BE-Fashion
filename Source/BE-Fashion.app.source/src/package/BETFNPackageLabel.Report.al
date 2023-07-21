@@ -137,14 +137,9 @@ report 5407507 "BET FN Package Label"
                 Customer_LT: Record Customer;
                 ShippingAgent_LT: Record "Shipping Agent";
                 Location_LT: Record Location;
-                BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                 FormatAddress_LC: Codeunit "BET FN Format Address Funcs";
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
-                WhseShptNoOutStream_L: OutStream;
-                WhseShptNoInStream_L: InStream;
-                PackageNoOutStream_L: OutStream;
-                PackageNoInStream_L: InStream;
                 VatIdNoLbl: Label 'VAT-ID No.: ';
                 PackageFromLbl: Label 'Package %1 of %2', Comment = '%1 %2';
             begin
@@ -233,12 +228,7 @@ report 5407507 "BET FN Package Label"
         WhseShipmentHeader_GT: Record "Warehouse Shipment Header";
         CompanyInfo_GT: Record "Company Information";
         Customer_GT: Record Customer;
-        WhseShptNoTempBlob_GC: Codeunit "Temp Blob";
-        PackageNoTempBlob_GC: Codeunit "Temp Blob";
-        CreateVariants_GC: Codeunit "BET FN Create Vrnts And More";
         FormatAddr: Codeunit "Format Address";
-        BarcodePackageNo_G: Code[20];
-        WhsNo_G: Code[20];
         ShipToAddr: array[8] of Text[50];
         ShippingAgentText_G: Text[250];
         CustomerNo_G: Code[20];

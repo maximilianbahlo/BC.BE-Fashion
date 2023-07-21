@@ -13,9 +13,6 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
     procedure CreateControlLines(var MDEControlLine_PT: Record "BET FN MDE Control Line"; InitLines_P: Boolean)
     var
         ControlLineCompanySetup_LT: Record "BET FN Control Line Co Setup";
-        PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         EntryNo_L: Integer;
         UpdateListTxt: Label 'Update List: ';

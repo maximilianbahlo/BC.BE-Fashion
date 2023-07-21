@@ -266,7 +266,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
         CreateLogisticsDefaultSettings: Boolean;
         CreateMasterdataDefaultSettings: Boolean;
         NextActionEnabled: Boolean;
-        NoSeriesDefaultBooleanSettings: Boolean;
         CreatePurchaseDefaultSettings: Boolean;
         CreateSalesDefaultSettings: Boolean;
         CreateDemoData: Boolean;

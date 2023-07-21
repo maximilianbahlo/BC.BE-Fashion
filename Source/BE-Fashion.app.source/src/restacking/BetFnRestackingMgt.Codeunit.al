@@ -898,7 +898,6 @@ codeunit 5594111 "BET FN Restacking Mgt."
     procedure WriteColourToLocationLineEx(RestackingHeader_PT: Record "BET FN Restacking Header"; RestToLoc_PT: Record "BET FN Restacking To-Loc."; RestItemColour_PT: Record "BET FN Restacking Item Colour"; SizeRun_P: Code[10]; Size_P: Code[10]; VariantCode_P: Code[10])
     var
         ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc.";
-        BETFNRestackingColToLoc2: Record "BET FN Restacking Col. To-Loc.";
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
         SalesLine_LT: Record "Sales Line";

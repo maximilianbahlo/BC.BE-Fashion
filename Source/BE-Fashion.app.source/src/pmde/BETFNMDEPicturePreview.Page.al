@@ -77,14 +77,12 @@ page 5407688 "BET FN MDE Picture Preview"
         CurrPage.BETADDPicture.Source(Base64Img);
         CurrPage.BETADDPicture.Width('100%');
 
-        if ShowMorePictures_G then begin
+        if ShowMorePictures_G then
             CurrPage.BETADDButton.Text(NextPictureLbl);
-        end;
     end;
 
     local procedure GetImage(var Base64Img: Text): Boolean
     var
-        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         Base64Convert: Codeunit "Base64 Convert";
         TempBlob: Codeunit "Temp Blob";

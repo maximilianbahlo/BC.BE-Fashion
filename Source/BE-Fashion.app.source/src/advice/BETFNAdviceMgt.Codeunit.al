@@ -240,14 +240,13 @@ codeunit 5079203 "BET FN Advice Mgt"
           AdviceLine_PT."EAN-Code" := EAN_LT.Code;
         */
 
-        if not AdviceHeader_PT."Automatically created" then begin
+        if not AdviceHeader_PT."Automatically created" then
             //BEDAV FD 01.02.17...
             AdviceLine_PT.Validate("Quantity Received Total", AdviceLine_PT.Quantity);
-            //statt:
-            //AdviceLine_PT."Quantity Received Total" := AdviceLine_PT.Quantity;
-            //AdviceLine_PT."Outstanding Quantity" := 0;
-            //...BEDAV FD 01.02.17
-        end;
+        //statt:
+        //AdviceLine_PT."Quantity Received Total" := AdviceLine_PT.Quantity;
+        //AdviceLine_PT."Outstanding Quantity" := 0;
+        //...BEDAV FD 01.02.17
 
         AdviceLine_PT."Gen. Bus. Posting Group" := FashionSetup_LT."Dif. AdviceGenB. Posting Group";
         AdviceLine_PT."Reason Code" := FashionSetup_LT."Dif. Advice Reason Code";
@@ -353,7 +352,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         CheckAdviceLineOverShip_LT.SetRange("Document No.", AdviceHeader_LT."No.");
         CheckAdviceLineOverShip_LT.SetFilter("Qty. to Receive Total", '<>%1', 0);
         CheckAdviceLineOverShip_LT.LockTable();
-        if CheckAdviceLineOverShip_LT.Find('-') then begin
+        if CheckAdviceLineOverShip_LT.Find('-') then
             repeat
                 QtyPosAdj_L := 0;
                 if not CheckAdviceLineOverShip_LT."Not orderd" then begin
@@ -361,17 +360,14 @@ codeunit 5079203 "BET FN Advice Mgt"
                       (CheckAdviceLineOverShip_LT.Quantity - CheckAdviceLineOverShip_LT."Quantity Received Total"))
                     then begin
                         // Keine Überlieferung
-                    end else begin
-                        if CheckAdviceLineOverShip_LT."Quantity Received Total" >= CheckAdviceLineOverShip_LT.Quantity then begin
+                    end else
+                        if CheckAdviceLineOverShip_LT."Quantity Received Total" >= CheckAdviceLineOverShip_LT.Quantity then
                             QtyPosAdj_L := CheckAdviceLineOverShip_LT."Qty. to Receive Total"
-                        end else begin
+                        else
                             QtyPosAdj_L := CheckAdviceLineOverShip_LT."Qty. to Receive Total" -
                                                      (CheckAdviceLineOverShip_LT.Quantity - CheckAdviceLineOverShip_LT."Quantity Received Total");
-                        end;
-                    end;
-                end else begin
+                end else
                     QtyPosAdj_L := CheckAdviceLineOverShip_LT."Qty. to Receive Total";
-                end;
 
                 if QtyPosAdj_L > 0 then begin
                     CheckAdviceLineOverShip_LT.TestField("Gen. Bus. Posting Group");
@@ -393,7 +389,6 @@ codeunit 5079203 "BET FN Advice Mgt"
                     ItemJnlPostLine_LC.Run(ItemJournalLine_LT);
                 end;
             until CheckAdviceLineOverShip_LT.Next() = 0;
-        end;
 
         // Umlagerung von Schwimmend auf Hauptlager
         AdviceLine_LT.Reset();
@@ -431,10 +426,9 @@ codeunit 5079203 "BET FN Advice Mgt"
                     AdviceLine_LT."Outstanding Quantity" := 0;
                     AdviceLine_LT."Outstanding Quantity (Base)" := 0;
                     AdviceLine_LT."Qty. to Receive Total" := 0;
-                end else begin
+                end else
                     if not FinishAdviceAfterTransfer_L then
                         AdviceLine_LT."Qty. to Receive Total" := 0;
-                end;
                 //statt:
                 //AdviceLine_LT."Quantity Received Total" := AdviceLine_LT."Quantity Received Total" + AdviceLine_LT."Qty. to Receive Total";
                 //AdviceLine_LT."Outstanding Quantity" := AdviceLine_LT."Outstanding Quantity" - AdviceLine_LT."Qty. to Receive Total";
@@ -474,13 +468,13 @@ codeunit 5079203 "BET FN Advice Mgt"
             FinishAdvice(AdviceHeader_LT, true);   //BEDAV DAN 22.11.16 2. Parameter ergänzt wg. Erstellung geb. Beleg inkl. der letzten Liefermenge
 
         AdviceHeader_LT.LockTable(); //BEDAV FD 21.03.16
-        if AdviceHeader_LT.Get(AdviceHeader_LT."No.") then begin//BEDAV FD 21.03.16
+        if AdviceHeader_LT.Get(AdviceHeader_LT."No.") then //BEDAV FD 21.03.16
             if AdviceHeader_LT."No." <> '' then begin
                 AdviceHeader_LT."Shipping No. Series" := '';
                 AdviceHeader_LT."Shipping No." := '';
                 AdviceHeader_LT.Modify();
             end;
-        end; //BEDAV FD 21.03.16
+        //BEDAV FD 21.03.16
     end;
 
     procedure CreateItemJnlLineTransfer(AdviceHeader_PT: Record "BET FN Advice Header"; AdviceLine_PT: Record "BET FN Advice Line"; var ItemJnlIne_PT: Record "Item Journal Line"; DocumentNo_P: Code[20])
@@ -778,15 +772,13 @@ codeunit 5079203 "BET FN Advice Mgt"
 
         case FashionSetup_LT."Advice Qty.Diff.Type" of
             FashionSetup_LT."Advice Qty.Diff.Type"::"Pos./Neg. Adj.":
-                begin
-                    if ItemJnlIne_PT.Quantity < 0 then
-                        Error(QuantityNegativeErr);
-                end;
+
+                if ItemJnlIne_PT.Quantity < 0 then
+                    Error(QuantityNegativeErr);
             FashionSetup_LT."Advice Qty.Diff.Type"::Purchase:
-                begin
-                    if ItemJnlIne_PT.Quantity > 0 then
-                        Error(QuantityPositiveErr);
-                end;
+
+                if ItemJnlIne_PT.Quantity > 0 then
+                    Error(QuantityPositiveErr);
         end;
 
         OnAfterCreateItemJnlLineNegAdj(ItemJnlIne_PT, AdviceLine_PT);
@@ -864,9 +856,9 @@ codeunit 5079203 "BET FN Advice Mgt"
         PurchRcptLine2_LT.SetRange("Document No.", PurchRcptHeader_PT."No.");
         PurchRcptLine2_LT.SetRange(Correction, false);
         PurchRcptLine2_LT.SetFilter(Quantity, '<>%1', 0);
-        if not PurchRcptLine2_LT.IsEmpty() then begin
-            UndoPurchaseReceiptLine_LC.Run(PurchRcptLine2_LT);
-        end else
+        if not PurchRcptLine2_LT.IsEmpty() then
+            UndoPurchaseReceiptLine_LC.Run(PurchRcptLine2_LT)
+        else
             Message(NothingToUndoMsg);
     end;
 
@@ -888,7 +880,7 @@ codeunit 5079203 "BET FN Advice Mgt"
 
                 AdviceLine_LT.Reset();
                 AdviceLine_LT.SetRange("Document No.", AdviceHeader_LT."No.");
-                if AdviceLine_LT.FindSet(true) then begin
+                if AdviceLine_LT.FindSet(true) then
                     repeat
                         AdviceLine_LT.Canceled := true;
                         AdviceLine_LT."Canceled Qty." := AdviceLine_LT.Quantity;
@@ -902,7 +894,6 @@ codeunit 5079203 "BET FN Advice Mgt"
                         OnBeforeModifyAdviceLine(AdviceLine_LT);
                         AdviceLine_LT.Modify();
                     until AdviceLine_LT.Next() = 0;
-                end;
             end;
         end;
 
@@ -951,7 +942,7 @@ codeunit 5079203 "BET FN Advice Mgt"
 
         BETFNAdviceLine.Reset();
         BETFNAdviceLine.SetRange("Document No.", AdviceHeader."No.");
-        if BETFNAdviceLine.Find('-') then begin
+        if BETFNAdviceLine.Find('-') then
             repeat
                 BETFNPostedAdviceLine.Init();
                 BETFNPostedAdviceLine.TransferFields(BETFNAdviceLine);
@@ -963,7 +954,6 @@ codeunit 5079203 "BET FN Advice Mgt"
                 BETFNPostedAdviceLine.Finished := Finish;
                 BETFNPostedAdviceLine.Insert();
             until BETFNAdviceLine.Next() = 0;
-        end;
 
         if Finish then begin
             BETFNPostedAdviceHeader.Finished := Finish;
@@ -1058,10 +1048,9 @@ codeunit 5079203 "BET FN Advice Mgt"
         CreateWhseRecQst: Label 'Would you like to create a whs. receipt for advice %1?', Comment = '%1';
         CancelledByUserErr: Label 'Canceled by user.';
     begin
-        if AskConfirm_P then begin
+        if AskConfirm_P then
             if not Confirm(StrSubstNo(CreateWhseRecQst, AdviceHeader_PT."No.")) then
                 Error(CancelledByUserErr);
-        end;
 
         FindWarehouseRequestForAdvice_FN(WhseRqst_LT, AdviceHeader_PT);
 
@@ -1119,14 +1108,12 @@ codeunit 5079203 "BET FN Advice Mgt"
                 UnitCostLCY_L := ((ValueEntry_LT."Cost Amount (Actual)" + ValueEntry_LT."Cost Amount (Expected)") / PurchRcptLine_LT.Quantity);
                 if UnitCostLCY_L = 0 then
                     Error(NoPurchasePriceFoundErr, ItemNo_P, ItemVariant_LT."BET FN Colour", ItemVariant_LT."BET FN Size Run", ItemVariant_LT."BET FN Size", ItemVariant_LT.Code, Orderno_P);
-            end else begin
+            end else
                 UnitCostLCY_L := PurchaseLine_LT."BET FN Amount LCY" / PurchaseLine_LT.Quantity;
-            end;
 
             exit(UnitCostLCY_L);
-        end else begin
+        end else
             Error(NoPurchasePriceFoundErr, ItemNo_P, ItemVariant_LT."BET FN Colour", ItemVariant_LT."BET FN Size Run", ItemVariant_LT."BET FN Size", ItemVariant_LT.Code, Orderno_P);
-        end;
         exit(UnitCostLCY_L);
     end;
 
@@ -1147,13 +1134,12 @@ codeunit 5079203 "BET FN Advice Mgt"
         PostedAdvPerPostedWhsRecNo_LQ.SetFilter(PostedWhsRecNo_Filter, PostedWhseReceiptHeader_PT."No.");
         PostedAdvPerPostedWhsRecNo_LQ.SetFilter(PostedWhsRecSourceType_Filter, Format(Database::"BET FN Advice Line"));
         PostedAdvPerPostedWhsRecNo_LQ.Open();
-        while PostedAdvPerPostedWhsRecNo_LQ.Read() do begin
+        while PostedAdvPerPostedWhsRecNo_LQ.Read() do
             if AdviceHeader_LT.Get(PostedAdvPerPostedWhsRecNo_LQ.Source_No) then begin
                 AdviceHeader_LT.CalcFields("Qty. Outstanding");
                 if AdviceHeader_LT."Qty. Outstanding" = 0 then
                     FinishAdvice(AdviceHeader_LT, false);    //BEDAV DAN 22.11.16 2. Parameter ergänzt
             end;
-        end;
         PostedAdvPerPostedWhsRecNo_LQ.Close();
     end;
 
@@ -1166,7 +1152,7 @@ codeunit 5079203 "BET FN Advice Mgt"
 
         AdvLine_LT.Reset();
         AdvLine_LT.SetRange("Document No.", AdvHeader_PT."No.");
-        if AdvLine_LT.Find('-') then begin
+        if AdvLine_LT.Find('-') then
             repeat
                 if not TempOrderType_LTT.Get(TempOrderType_LTT.Type::Purchase, AdvLine_LT."Order Type (variable)") then begin
                     TempOrderType_LTT.Init();
@@ -1187,7 +1173,6 @@ codeunit 5079203 "BET FN Advice Mgt"
 
                 end;
             until AdvLine_LT.Next() = 0;
-        end;
         AdvHeader_PT.Modify();
     end;
 

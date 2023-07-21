@@ -411,27 +411,27 @@ table 5594111 "BET FN Restacking Header"
     begin
         RestackingItemColour_LT.Reset();
         RestackingItemColour_LT.SetRange("Document No.", "No.");
-        RestackingItemColour_LT.DeleteAll;
+        RestackingItemColour_LT.DeleteAll();
 
         RestackingFromLocation_LT.Reset();
         RestackingFromLocation_LT.SetRange("Document No.", "No.");
-        RestackingFromLocation_LT.DeleteAll;
+        RestackingFromLocation_LT.DeleteAll();
 
         RestackingToLocation_LT.Reset();
         RestackingToLocation_LT.SetRange("Document No.", "No.");
-        RestackingToLocation_LT.DeleteAll;
+        RestackingToLocation_LT.DeleteAll();
 
         RestackColourFromLocation_LT.Reset();
         RestackColourFromLocation_LT.SetRange("Document No.", "No.");
-        RestackColourFromLocation_LT.DeleteAll;
+        RestackColourFromLocation_LT.DeleteAll();
 
         RestackingTransferQuantity_LT.Reset();
         RestackingTransferQuantity_LT.SetRange("Document No.", "No.");
-        RestackingTransferQuantity_LT.DeleteAll;
+        RestackingTransferQuantity_LT.DeleteAll();
 
         RestackingScanRequest_LT.Reset();
         RestackingScanRequest_LT.SetRange("Document No.", "No.");
-        RestackingScanRequest_LT.DeleteAll;
+        RestackingScanRequest_LT.DeleteAll();
 
         BETFNRestackingColToLoc.Reset();
         BETFNRestackingColToLoc.SetRange("Document No.", "No.");

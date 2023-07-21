@@ -193,14 +193,13 @@ table 5079342 "BET FN Fashion Analysis View"
     procedure CheckDimensionsAreRetained(ObjectType_P: Integer; ObjectID_P: Integer)
     begin
         Reset();
-        if Find('-') then begin
+        if Find('-') then
             repeat
                 CheckDimIsRetained(ObjectType_P, ObjectID_P, "Dimension 1 Code", Code, Name);
                 CheckDimIsRetained(ObjectType_P, ObjectID_P, "Dimension 2 Code", Code, Name);
                 CheckDimIsRetained(ObjectType_P, ObjectID_P, "Dimension 3 Code", Code, Name);
                 CheckDimIsRetained(ObjectType_P, ObjectID_P, "Dimension 4 Code", Code, Name);
             until Next() = 0;
-        end;
     end;
 
     local procedure CheckDimIsRetained(ObjectType_P: Integer; ObjectID_P: Integer; DimCode_P: Code[20]; AnalysisViewCode_P: Code[10]; AnalysisViewName_P: Text[50])
@@ -236,21 +235,17 @@ table 5079342 "BET FN Fashion Analysis View"
                 ValidateModify(DimFieldName_P);
                 case DimFieldName_P of
                     FieldCaption("Dimension 1 Code"):
-                        begin
-                            AnalysisViewEntry_GT.SetFilter("Dimension 1 Value Code", '<>%1', '');
-                        end;
+
+                        AnalysisViewEntry_GT.SetFilter("Dimension 1 Value Code", '<>%1', '');
                     FieldCaption("Dimension 2 Code"):
-                        begin
-                            AnalysisViewEntry_GT.SetFilter("Dimension 2 Value Code", '<>%1', '');
-                        end;
+
+                        AnalysisViewEntry_GT.SetFilter("Dimension 2 Value Code", '<>%1', '');
                     FieldCaption("Dimension 3 Code"):
-                        begin
-                            AnalysisViewEntry_GT.SetFilter("Dimension 3 Value Code", '<>%1', '');
-                        end;
+
+                        AnalysisViewEntry_GT.SetFilter("Dimension 3 Value Code", '<>%1', '');
                     FieldCaption("Dimension 4 Code"):
-                        begin
-                            AnalysisViewEntry_GT.SetFilter("Dimension 4 Value Code", '<>%1', '');
-                        end;
+
+                        AnalysisViewEntry_GT.SetFilter("Dimension 4 Value Code", '<>%1', '');
                 end;
                 AnalysisViewEntry_GT.SetRange("Analysis View Code", Code);
                 if AnalysisViewEntry_GT.Find('-') then

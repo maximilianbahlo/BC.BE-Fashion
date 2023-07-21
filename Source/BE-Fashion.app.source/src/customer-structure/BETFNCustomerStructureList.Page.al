@@ -546,9 +546,8 @@ page 5407529 "BET FN Customer Structure List"
                 var
                     Customer_LT: Record Customer;
                 begin
-                    if Customer_LT.Get(Rec."Customer No.") then begin
+                    if Customer_LT.Get(Rec."Customer No.") then
                         Page.Run(Page::"Customer Card", Customer_LT);
-                    end;
                 end;
             }
             action("Ship-to Addresses")
@@ -566,9 +565,8 @@ page 5407529 "BET FN Customer Structure List"
                     if Customer_LT.Get(Rec."Customer No.") then begin
                         ShipToAdress_LT.Reset();
                         ShipToAdress_LT.SetRange("Customer No.", Customer_LT."No.");
-                        if ShipToAdress_LT.FindSet() then begin
+                        if ShipToAdress_LT.FindSet() then
                             Page.Run(Page::"Ship-to Address List", ShipToAdress_LT);
-                        end;
                     end;
                 end;
             }
@@ -662,26 +660,21 @@ page 5407529 "BET FN Customer Structure List"
             ShipToAddress_LT.Reset();
             case Index_L of
                 1:
-                    begin
-                        if Customer_PT."BET FN Head Establishment No" <> '' then
-                            ShipToAddress_LT.SetRange("Customer No.", Customer_PT."BET FN Head Establishment No")
-                        else
-                            ShipToAddress_LT.SetRange("Customer No.", Customer_PT."No.");
-                    end;
+                    if Customer_PT."BET FN Head Establishment No" <> '' then
+                        ShipToAddress_LT.SetRange("Customer No.", Customer_PT."BET FN Head Establishment No")
+                    else
+                        ShipToAddress_LT.SetRange("Customer No.", Customer_PT."No.");
                 2:
-                    begin
-                        if Customer_PT."BET FN Organization Unit No" <> '' then
-                            ShipToAddress_LT.SetRange("Customer No.", Customer_PT."BET FN Organization Unit No")
-                        else
-                            exit;
-                    end;
+                    if Customer_PT."BET FN Organization Unit No" <> '' then
+                        ShipToAddress_LT.SetRange("Customer No.", Customer_PT."BET FN Organization Unit No")
+                    else
+                        exit;
             end;
             ShipToAddress_LT.SetRange("BET FN Distribution Center", true);
-            if ShipToAddress_LT.FindSet(false) then begin
+            if ShipToAddress_LT.FindSet(false) then
                 repeat
                     CustomerStructureMgt_LC.UpdateDCAddress(ShipToAddress_LT);
                 until ShipToAddress_LT.Next() = 0;
-            end;
         end;
     end;
 }

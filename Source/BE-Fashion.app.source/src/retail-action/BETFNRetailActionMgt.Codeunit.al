@@ -414,10 +414,8 @@ codeunit 5407719 "BET FN Retail Action Mgt"
         CampLocationSchedule_LT: Record "BET FN Campaign Location Sched";
         ItemHasNoCampaignSalesPriceErr: Label 'Item %1 has no Campaign Sales Price', Comment = '%1';
         NothingToReleaseErr: Label 'Nothing to release.';
-        DocumentIsFinishedErr: Label 'The document is finished.';
-        DocumentIsNotReleasedErr: Label 'The document isn''t released.';
     begin
-        if Action_P = Action_P::Release then begin
+        if Action_P = Action_P::Release then
             case Status_P of
                 Status_P::Open:
                     begin
@@ -434,25 +432,19 @@ codeunit 5407719 "BET FN Retail Action Mgt"
                         Campaign_PT."BET FN Status" := Campaign_PT."BET FN Status"::Released;
                     end;
                 Status_P::Release:
-                    begin
-                        Campaign_PT."BET FN Status" := Campaign_PT."BET FN Status"::Finished;
-
-                    end;
+                    Campaign_PT."BET FN Status" := Campaign_PT."BET FN Status"::Finished;
                 Status_P::Finished:
                     exit;
-
-            end;
-        end else begin
+            end
+        else
             case Status_P of
                 Status_P::Open:
                     exit;
                 Status_P::Release:
                     Campaign_PT."BET FN Status" := Campaign_PT."BET FN Status"::Open;
-
                 Status_P::Finished:
                     Campaign_PT."BET FN Status" := Campaign_PT."BET FN Status"::Released;
             end;
-        end;
 
         Campaign_PT.Modify();
 

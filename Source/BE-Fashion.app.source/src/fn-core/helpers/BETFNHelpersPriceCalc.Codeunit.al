@@ -30,13 +30,9 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     begin
         case PriceType of
             PriceType::Purchase:
-                begin
-                    DefaultPriceListCode := PriceListManagement.GetDefaultPriceListCode(PriceType, SourceGroup, false);
-                end;
+                DefaultPriceListCode := PriceListManagement.GetDefaultPriceListCode(PriceType, SourceGroup, false);
             PriceType::Sale:
-                begin
-                    DefaultPriceListCode := PriceListManagement.GetDefaultPriceListCode(PriceType, SourceGroup, false);
-                end;
+                DefaultPriceListCode := PriceListManagement.GetDefaultPriceListCode(PriceType, SourceGroup, false);
             else
                 OnAfterFindDefaultPriceListHeaderForSalesType(PriceListHeader, DefaultPriceListCode, PriceType);
         end;
@@ -198,17 +194,13 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
         PriceListLine.Validate("Amount Type", AmountType);
         case AmountType of
             AmountType::Discount:
-                begin
-                    PriceListLine.Validate("Line Discount %", DiscountValue);
-                end;
+                PriceListLine.Validate("Line Discount %", DiscountValue);
             AmountType::Price:
-                begin
-                    case PriceType of
-                        PriceType::Sale:
-                            PriceListLine.Validate("Unit Price", PriceValue);
-                        PriceType::Purchase:
-                            PriceListLine.Validate("Direct Unit Cost", PriceValue);
-                    end;
+                case PriceType of
+                    PriceType::Sale:
+                        PriceListLine.Validate("Unit Price", PriceValue);
+                    PriceType::Purchase:
+                        PriceListLine.Validate("Direct Unit Cost", PriceValue);
                 end;
             AmountType::Any:
                 begin

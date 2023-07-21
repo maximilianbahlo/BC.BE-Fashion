@@ -262,7 +262,6 @@ page 5079493 "BET FN IN DESADV"
                         BETFNEDISetup: Record "BET FN EDI Setup";
                         BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                        INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
                         RecordVariant: Variant;
                         CreateConversionQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                     begin
@@ -299,7 +298,6 @@ page 5079493 "BET FN IN DESADV"
                         BETFNEDISetup: Record "BET FN EDI Setup";
                         BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                        INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
                         RecordVariant: Variant;
                         ProcesQst: Label 'Process %1 %2?', Comment = '%1 %2';
                     begin
@@ -331,7 +329,6 @@ page 5079493 "BET FN IN DESADV"
                         BETFNEDISetup: Record "BET FN EDI Setup";
                         BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                        INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
                         RecordVariant: Variant;
                         ProcesQst: Label 'Process %1 %2?', Comment = '%1 %2';
                     begin

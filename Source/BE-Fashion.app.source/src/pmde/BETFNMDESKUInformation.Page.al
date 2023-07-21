@@ -112,9 +112,8 @@ page 5407720 "BET FN MDE SKU Information"
                 trigger OnAction()
                 begin
                     Clear(MDEGeneralMgt_GC);
-                    if not MDEGeneralMgt_GC.SKUInformationShowBinsFromItemVariant(ItemVariant_GT."Item No.", ItemVariant_GT.Code) then begin
+                    if not MDEGeneralMgt_GC.SKUInformationShowBinsFromItemVariant(ItemVariant_GT."Item No.", ItemVariant_GT.Code) then
                         MDEGeneralMgt_GC.ShowErrorText(GetLastErrorText);
-                    end;
                 end;
             }
             action(Picture)
@@ -126,7 +125,6 @@ page 5407720 "BET FN MDE SKU Information"
 
                 trigger OnAction()
                 var
-                    Item_LT: Record Item;
                     MDEPicturePreview_LP: Page "BET FN MDE Picture Preview";
                 begin
                     MDEPicturePreview_LP.SetItem(Item_GT);
@@ -202,22 +200,20 @@ page 5407720 "BET FN MDE SKU Information"
                     ErrorOption_G := ErrorOption_G::"Ungültiger Wert";
                 end;
 
-                if not HasError_L then begin
+                if not HasError_L then
                     case BETFNMDEScannedValue of
                         BETFNMDEScannedValue::Location:
                             ScanLocation(Value, HasError_L);
                         BETFNMDEScannedValue::EAN:
                             ScanEAN(Value, HasError_L);
                     end;
-                end;
                 if HasError_L then begin
                     ClearPutBox();
                     PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(NoValidValueWasScannedErr, Value, MDEInformationMgt_GC.GetEANCaption()));
                 end else
                     PlaySound(Enum::"BET ADD AudioType"::Success, '');
-            end else begin
+            end else
                 PlaySound(Enum::"BET ADD AudioType"::Error, StrSubstNo(NoValidValueWasScannedErr, Value, MDEInformationMgt_GC.GetEANCaption()));
-            end;
             EAN_GT.CalcFields(Inventory);
         end;
         ClearPutBox();
@@ -282,7 +278,7 @@ page 5407720 "BET FN MDE SKU Information"
 
     local procedure ScanEAN(Value_P: Text; var HasError_P: Boolean)
     begin
-        if not HasError_P then begin
+        if not HasError_P then
             if not MDEGeneralMgt_GC.GetItemVariantFromItemReferenceBarcode(Value_P, ItemVariant_GT) then begin
                 HasError_P := true;
                 Clear(Item_GT);
@@ -294,7 +290,6 @@ page 5407720 "BET FN MDE SKU Information"
                 Item_GT.CalcFields(Inventory);
                 ScannedValue_G := Value_P;
             end;
-        end;
     end;
 
     local procedure ClearItemFields()

@@ -16,7 +16,6 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
     [Obsolete('Use InitMDEProcessFromOneItemPicking() instead.', '21.4')]
     procedure InitMDEProcessFromOneItemPicking(var MDEProcess_PT: Record "BET FN MDE Process"; var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
     var
-        TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
         MDEMultiPickWhseMgt_LC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         MDEPickWhseMgt_LC: Codeunit "BET FN MDE Pick Whse Mgt";
         WhseDocAssignedErr: Label '%1 %2 was assigned User %3.', Comment = '%1 %2 %3';
@@ -84,7 +83,6 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
 
     procedure InitMDEProcessFromOneItemPicking(var MDEProcess_PT: Record "BET FN MDE Process"; var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; var ErrorText: Text): Boolean
     var
-        TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
         MDEMultiPickWhseMgt_LC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         MDEPickWhseMgt_LC: Codeunit "BET FN MDE Pick Whse Mgt";
         WhseDocAssigned2Err: Label '%1 %2 was assigned User %3.', Comment = '%1 %2 %3';
@@ -142,9 +140,9 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
                     WarehouseActivityHeader_PT.Get(WarehouseActivityHeader_PT.Type::Pick, MDEProcess_PT."Source Document No.");
                 end;
             else begin
-                    ErrorText := StrSubstNo(PickCarrStatus2Err, PickingCarriageHeader_PT."No.", Format(PickingCarriageHeader_PT.Status));
-                    exit(false);
-                end;
+                ErrorText := StrSubstNo(PickCarrStatus2Err, PickingCarriageHeader_PT."No.", Format(PickingCarriageHeader_PT.Status));
+                exit(false);
+            end;
         end;
 
         //Zueghöriger Benutzer schreiben / aktualisieren
@@ -189,7 +187,7 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
         IsOneItemOrder_L := (NoOfLines_L <= 1) and
                           (NoOfSumQuantity_L <= 1);
 
-        if IsOneItemOrder_L then begin
+        if IsOneItemOrder_L then
             if WarehouseShipmentHeader_PT."BET FN Picking Type" <> WarehouseShipmentHeader_PT."BET FN Picking Type"::"One Item Order" then begin
                 //prüfung ob  Kom existiert, sollte nicht Fehlschlagen da ein WA nicht zurück gesetzt werden kann, wenn Komm Zeilen existieren
                 //Und bei WA erstellen existieren auch keine Komm Zeilen
@@ -197,7 +195,6 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
                 WarehouseShipmentHeader_PT.Validate("BET FN Picking Type", WarehouseShipmentHeader_PT."BET FN Picking Type"::"One Item Order");
                 WarehouseShipmentHeader_PT.Modify();
             end;
-        end;
     end;
 
     #endregion Calc One Order

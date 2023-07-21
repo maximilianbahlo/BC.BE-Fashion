@@ -94,14 +94,12 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
             TransferCustomer_P := EDIPartnerINORDERTypes_LT."Transfer Customer";
             NoSalesOrderRelease_P := EDIPartnerINORDERTypes_LT."No Sales Order Relase";
             if Format(EDIPartnerINORDERTypes_LT."Preorder Date Calculation") <> '' then begin
-                if ShipmentDate_P >= CalcDate(EDIPartnerINORDERTypes_LT."Preorder Date Calculation", OrderDate_P) then begin
+                if ShipmentDate_P >= CalcDate(EDIPartnerINORDERTypes_LT."Preorder Date Calculation", OrderDate_P) then
                     exit(EDIPartnerINORDERTypes_LT."Preorder Order Type (variable)")
-                end else begin
-                    exit(EDIPartnerINORDERTypes_LT."Order Type (variable)")
-                end;
-            end else begin
+                else
+                    exit(EDIPartnerINORDERTypes_LT."Order Type (variable)");
+            end else
                 exit(EDIPartnerINORDERTypes_LT."Order Type (variable)");
-            end;
         end;
         exit('');
     end;
@@ -139,12 +137,10 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         EDIPartnerList_LP.LookupMode(true);
         if EDIPartnerList_LP.RunModal() = Action::LookupOK then begin
             EDIPartnerList_LP.GetRecord(EDIPartner_LT);
-            if not Confirm(StrSubstNo(CopyFromEdiPartnerQst, EDIPartner_LT.Code, EDIPartner_LT.Description)) then begin
+            if not Confirm(StrSubstNo(CopyFromEdiPartnerQst, EDIPartner_LT.Code, EDIPartner_LT.Description)) then
                 Error(CancelledByUserErr);
-            end;
-        end else begin
+        end else
             Error(CancelledByUserErr);
-        end;
 
         EDIPartner_PT.TransferFields(EDIPartner_LT, false);
         EDIPartner_PT.Modify();
@@ -184,59 +180,54 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         // OUT ORDERS Auftragsarten kopieren
         EDIPartnerOUTORDERTypes_LT.Reset();
         EDIPartnerOUTORDERTypes_LT.SetRange("EDI Partner Code", EDIPartner_LT.Code);
-        if EDIPartnerOUTORDERTypes_LT.FindSet() then begin
+        if EDIPartnerOUTORDERTypes_LT.FindSet() then
             repeat
                 CopyEDIPartnerOUTORDERTypes_LT.Init();
                 CopyEDIPartnerOUTORDERTypes_LT.TransferFields(EDIPartnerOUTORDERTypes_LT);
                 CopyEDIPartnerOUTORDERTypes_LT."EDI Partner Code" := EDIPartner_PT.Code;
                 CopyEDIPartnerOUTORDERTypes_LT.Insert();
             until EDIPartnerOUTORDERTypes_LT.Next() = 0;
-        end;
 
         ////Umschlüsselungen kopieren
         //Artikelhirachie
         EDIPartnerItemHirarchyConv_LT.Reset();
         EDIPartnerItemHirarchyConv_LT.SetRange("EDI Partner Code", EDIPartner_LT.Code);
-        if EDIPartnerItemHirarchyConv_LT.FindSet() then begin
+        if EDIPartnerItemHirarchyConv_LT.FindSet() then
             repeat
                 CopyEDIPartnerItemHirarchyConv_LT.TransferFields(EDIPartnerItemHirarchyConv_LT);
                 CopyEDIPartnerItemHirarchyConv_LT."EDI Partner Code" := EDIPartner_PT.Code;
                 CopyEDIPartnerItemHirarchyConv_LT.Insert();
             until EDIPartnerItemHirarchyConv_LT.Next() = 0;
-        end;
 
         //Produktgruppe
         EDIPartnerProductGroupConv_LT.Reset();
         EDIPartnerProductGroupConv_LT.SetRange("EDI Partner Code", EDIPartner_LT.Code);
-        if EDIPartnerProductGroupConv_LT.FindSet() then begin
+        if EDIPartnerProductGroupConv_LT.FindSet() then
             repeat
                 CopyEDIPartnerProductGroupConv_LT.TransferFields(EDIPartnerProductGroupConv_LT);
                 CopyEDIPartnerProductGroupConv_LT."EDI Partner Code" := EDIPartner_PT.Code;
                 CopyEDIPartnerProductGroupConv_LT.Insert();
             until EDIPartnerProductGroupConv_LT.Next() = 0;
-        end;
 
         //Saison
         EDIPartnerSeasonConversion_LT.Reset();
         EDIPartnerSeasonConversion_LT.SetRange("EDI Partner Code", EDIPartner_LT.Code);
-        if EDIPartnerSeasonConversion_LT.FindSet() then begin
+        if EDIPartnerSeasonConversion_LT.FindSet() then
             repeat
                 CopyEDIPartnerSeasonConversion_LT.TransferFields(EDIPartnerSeasonConversion_LT);
                 CopyEDIPartnerSeasonConversion_LT."EDI Partner Code" := EDIPartner_PT.Code;
                 CopyEDIPartnerSeasonConversion_LT.Insert();
             until EDIPartnerSeasonConversion_LT.Next() = 0;
-        end;
 
         // Auftragsarten IN ORDERS
         EDIPartnerINORDERTypes_LT.Reset();
         EDIPartnerINORDERTypes_LT.SetRange("EDI Partner Code", EDIPartner_LT.Code);
-        if EDIPartnerINORDERTypes_LT.FindSet() then begin
+        if EDIPartnerINORDERTypes_LT.FindSet() then
             repeat
                 CopyEDIPartnerINORDERTypes_LT.TransferFields(EDIPartnerINORDERTypes_LT);
                 CopyEDIPartnerINORDERTypes_LT."EDI Partner Code" := EDIPartner_PT.Code;
                 CopyEDIPartnerINORDERTypes_LT.Insert();
             until EDIPartnerINORDERTypes_LT.Next() = 0;
-        end;
         // ... BEDAV BL 08.04.2016
 
         // Export Aktivitäten kopieren
@@ -256,27 +247,19 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         Clear(EdiParticipantCode_RP);
         case SourceType_P of
             0:    //Customer
-                begin
-                    if Customer_LT.Get(SourceNo_P) then begin
-                        EdiParticipantCode_RP := Customer_LT."BET FN EDI Partner Code";
-                    end;
-                end;
+                if Customer_LT.Get(SourceNo_P) then
+                    EdiParticipantCode_RP := Customer_LT."BET FN EDI Partner Code";
             1:    //Vendor
-                begin
-                    if Vendor_LT.Get(SourceNo_P) then begin
-                        EdiParticipantCode_RP := Vendor_LT."BET FN EDI Partner Code";
-                    end;
-                end;
+                if Vendor_LT.Get(SourceNo_P) then
+                    EdiParticipantCode_RP := Vendor_LT."BET FN EDI Partner Code";
             2:    //Lagerort
-                begin
-                    if Location_LT.Get(SourceNo_P) then begin
-                        Customer_LT.Reset();
-                        Customer_LT.SetCurrentKey("BET FN Transfer Cust Loc Code");
-                        Customer_LT.SetRange("BET FN Transfer Customer", true);
-                        Customer_LT.SetRange("BET FN Transfer Cust Loc Code", Location_LT.Code);
-                        if Customer_LT.FindFirst() then
-                            EdiParticipantCode_RP := Customer_LT."BET FN EDI Partner Code";
-                    end;
+                if Location_LT.Get(SourceNo_P) then begin
+                    Customer_LT.Reset();
+                    Customer_LT.SetCurrentKey("BET FN Transfer Cust Loc Code");
+                    Customer_LT.SetRange("BET FN Transfer Customer", true);
+                    Customer_LT.SetRange("BET FN Transfer Cust Loc Code", Location_LT.Code);
+                    if Customer_LT.FindFirst() then
+                        EdiParticipantCode_RP := Customer_LT."BET FN EDI Partner Code";
                 end;
         end;
     end;

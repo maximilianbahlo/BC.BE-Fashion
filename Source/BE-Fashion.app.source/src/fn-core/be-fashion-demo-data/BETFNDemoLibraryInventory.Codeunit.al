@@ -18,7 +18,6 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         ItemCategory: Record "Item Category";
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
-        FeatureKey: record "Feature Key";
     begin
         LibraryInventory.CreateItemWithoutVAT(Item);
 
@@ -71,13 +70,6 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// <param name="Item"></param>
     /// <param name="ItemVariant"></param>
     procedure CreateSingleItemFNDemo(var Item: Record Item; var ItemVariant: Record "Item Variant"; BrandCode: Code[10]; SeasonCode: Code[10]; ItemCategoryCode: Code[10]; GenProdPostGrp: Code[20]; VATProdPostGrp: Code[20]; VATBusPostGrp: Code[20]; InvtPostGrp: Code[20]; ItemDescription: Text[100]; ItemDescription2: Text[100]; UnitCost: Decimal; PriceInclVAT: Boolean; RetailSalesPrice: Decimal; WSSalesPrice: Decimal; CustomerPriceGroupRetail: Code[10]; CustomerPriceGroupWS: Code[10]; UnitOfMeasure: Code[10]; VendorNo: Code[20]; VendorItemNo: Text[50]; IsIngredient: Boolean; CountMax: Integer)
-    var
-        BETFNColour: Record "BET FN Colour";
-        BETFNColoursAssigned: Record "BET FN Colours Assigned";
-        BETFNEAN: Record "BET FN EAN";
-        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
-        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
-        Counter: Integer;
     begin
         // Item
         CreateItemFNDemo(Item, BrandCode, SeasonCode, ItemCategoryCode, GenProdPostGrp, VATProdPostGrp, VATBusPostGrp, InvtPostGrp, ItemDescription, ItemDescription2, UnitCost, PriceInclVAT, RetailSalesPrice, WSSalesPrice, CustomerPriceGroupRetail, CustomerPriceGroupWS, UnitOfMeasure, VendorNo, VendorItemNo, IsIngredient);

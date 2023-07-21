@@ -231,23 +231,21 @@ page 5079316 "BET FN Inventory Matrix"
                                 ColoursAssigned_LT.SetRange("Item No.", ItemNoFilter_G);
                                 if not (Page.RunModal(0, ColoursAssigned_LT) = Action::LookupOK) then
                                     exit(false)
-                                else begin
+                                else
                                     if Text = '' then
                                         Text := ColoursAssigned_LT."Colour Code"
                                     else
                                         Text := Text + '|' + ColoursAssigned_LT."Colour Code";
-                                end;
                             end else begin
                                 // ...BEDAV USC 30.10.13
                                 Colour_LT.Reset();
                                 if not (Page.RunModal(0, Colour_LT) = Action::LookupOK) then
                                     exit(false)
-                                else begin
+                                else
                                     if Text = '' then
                                         Text := Colour_LT.Code
                                     else
                                         Text := Text + '|' + Colour_LT.Code;
-                                end;
                             end;  // BEDAV USC 30.10.13
                             exit(true);  // BEDAV USC 30.10.13
                         end;
@@ -712,7 +710,6 @@ page 5079316 "BET FN Inventory Matrix"
                 trigger OnAction()
                 var
                     TempInventoryMatrix_LTT: Record "BET FN Inventory Matrix" temporary;
-                    TempInventoryMatrixRec_LTT: Record "BET FN Inventory Matrix" temporary;
                     BETFNCopyKeepInStckQty: Report "BET FN Copy Keep In Stck Qty";
                     CreateInventoryMatrix_LC: Codeunit "BET FN Create Inventory Matrix";
                 begin

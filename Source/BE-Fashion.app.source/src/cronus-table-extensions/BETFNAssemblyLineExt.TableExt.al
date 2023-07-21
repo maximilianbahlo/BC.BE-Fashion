@@ -107,9 +107,8 @@ tableextension 5407842 "BET FN Assembly Line Ext" extends "Assembly Line"
                 Item_LT.Reset();
                 if ("No." <> '') then
                     Item_LT.Get("No.");
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then begin
+                if Page.RunModal(0, Item_LT) = Action::LookupOK then
                     Validate("BET FN Item No 2", Item_LT."No. 2");
-                end;
             end;
 
             trigger OnValidate()
@@ -121,9 +120,9 @@ tableextension 5407842 "BET FN Assembly Line Ext" extends "Assembly Line"
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "BET FN Item No 2");
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then begin
-                        Validate("No.", Item_LT."No.");
-                    end else
+                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
+                        Validate("No.", Item_LT."No.")
+                    else
                         Error(NoIsNotUniqueErr);
                 end;
             end;

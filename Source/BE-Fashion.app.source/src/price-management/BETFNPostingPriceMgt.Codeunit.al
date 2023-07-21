@@ -38,7 +38,6 @@ codeunit 5079251 "BET FN Posting Price Mgt"
         IsHandled: Boolean;
         NextPriceMgtEntryNo_L: Integer;
         NextStockValueEntryNo_L: Integer;
-        NothingToPostMsg: Label 'Nothing to post.';
         PostingDocumentTxt: Label 'Posting Price Mangement';
         DocumentPostedMsg: Label 'Document is posted.';
     begin

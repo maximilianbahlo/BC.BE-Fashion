@@ -1136,9 +1136,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
     end;
 
     trigger OnAfterGetRecord()
-    var
-        PictureMgt_LC: Codeunit "BET FN Picture Mgt";
-        RecRef_LRR: RecordRef;
     begin
         SetFieldsEditable();
         CheckIfLineTypeBold(Rec);

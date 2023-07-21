@@ -42,7 +42,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         DialogMgt_L: Codeunit "BET FN Dialog Mgt";
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ImportFileList: List of [Text];
-        ReadText: Text;
         Line_L: Text[1024];
         RecordKey_L: Text[6];
         ConstSeparator_L: Text[1];
@@ -888,7 +887,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         ICPartner_LT: Record "IC Partner";
         ICSetup: Record "IC Setup";
         InboxTransaction_LT: Record "IC Inbox Transaction";
-        CompanyInfo_LT: Record "Company Information";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         ArchiveManagement_LT: Codeunit ArchiveManagement;
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";

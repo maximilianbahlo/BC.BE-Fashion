@@ -14,13 +14,9 @@ codeunit 5079232 "BET FN Item Search Mgt."
         Count_G: Integer;
         Total_G: Integer;
         MaxNoOfEntries_G: Integer;
-        Indentation_G: Integer;
         SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
         OnlyWithInventory_G: Boolean;
-        InclArchiv_G: Boolean;
-        CustomerLbl: Label 'Customer';
         StepLbl: Label 'Step';
-        FilteringCustomersLbl: Label 'Filtering Customers';
         ItemLbl: Label 'Item';
         FilteringItemsLbl: Label 'Filtering Items';
         GettingItemsLbl: Label 'Getting Items';

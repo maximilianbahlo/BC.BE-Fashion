@@ -622,9 +622,9 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         Clear(RecRef_L);
         RecRef_L.GetTable(AdmeasureLine_P);
         FieldRef_L := RecRef_L.Field(CurrFieldNo_P + 100);
-        if Evaluate(Value_L, Value_P) then begin
-            FieldRef_L.Value := Round(AdmeasureLine_P."Default Value" - Value_L, 0.00001);
-        end else begin
+        if Evaluate(Value_L, Value_P) then
+            FieldRef_L.Value := Round(AdmeasureLine_P."Default Value" - Value_L, 0.00001)
+        else begin
             //BEDAV LT 06.11.14...
             //FieldRef_L.Value := '';
             FieldRef_L.Value := 0;

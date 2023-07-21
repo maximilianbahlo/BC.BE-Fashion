@@ -12,17 +12,17 @@ codeunit 5079339 "BET FN Return Order Scan Mgt"
         EAN: Record "BET FN EAN";
     begin
         EAN.Get(Barcode);
-        PullBackHeader.Get(PurchaseHeader."BET FN Source No");
+        PullBackHeader.Get(PurchaseHeaderGlobal."BET FN Source No");
 
-        BETFNPullBackMgt.CheckPullBackPurchaseOrderScan(PurchaseHeader, EAN."Item No.", EAN."Variant Code");
-        BETFNBarcodeScanMgt.InsertEANFromBarcodeToPurch(Barcode, PurchaseHeader, Cancel, PullBackHeader."Return Reason Code");
-        DeleteInvoiceQtyOnPurchLines(PurchaseHeader);
+        BETFNPullBackMgt.CheckPullBackPurchaseOrderScan(PurchaseHeaderGlobal, EAN."Item No.", EAN."Variant Code");
+        BETFNBarcodeScanMgt.InsertEANFromBarcodeToPurch(Barcode, PurchaseHeaderGlobal, Cancel, PullBackHeader."Return Reason Code");
+        DeleteInvoiceQtyOnPurchLines(PurchaseHeaderGlobal);
     end;
 
     procedure SetParameters(Barcode2: Code[20]; PurchaseHeader2: Record "Purchase Header"; Cancel2: Boolean)
     begin
         Barcode := Barcode2;
-        PurchaseHeader := PurchaseHeader2;
+        PurchaseHeaderGlobal := PurchaseHeader2;
         Cancel := Cancel2;
     end;
 
@@ -40,9 +40,9 @@ codeunit 5079339 "BET FN Return Order Scan Mgt"
     end;
 
     var
+        PurchaseHeaderGlobal: Record "Purchase Header";
         Cancel: Boolean;
         Barcode: Code[20];
-        PurchaseHeader: Record "Purchase Header";
 
     procedure SetPostFlagForPurchOrdFromPullBackScanReq(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean; var Result: Boolean)
     var

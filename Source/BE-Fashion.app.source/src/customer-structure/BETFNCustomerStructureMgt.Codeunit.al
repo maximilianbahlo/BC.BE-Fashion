@@ -53,9 +53,8 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         else
             EntryNo_L := 0;
 
-        if CompanyFilter_GT.Name <> '' then begin
+        if CompanyFilter_GT.Name <> '' then
             Customer_LT.ChangeCompany(CompanyFilter_GT.Name);
-        end;
 
         Customer_LT.Reset();
         Customer_LT.SetCurrentKey("BET FN Head Establishment No", "BET FN Organization Unit No");
@@ -64,7 +63,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
             DialogMgt_LC.OpenDialog(Customer_LT.Count(), Customer_LT.TableCaption());
             repeat
                 DialogMgt_LC.UpdateDialog(0);
-                if Customer_LT."BET FN Head Establishment No" <> '' then begin
+                if Customer_LT."BET FN Head Establishment No" <> '' then
                     // Alle Head Establ. werden in einem Buffer abgelegt.
                     // Falls zug. Head Establ. noch nicht im Buffer, dieses anlegen und Struktur erstellen.
                     if not TempCustomerHeadEstablishBuffer_LTT.Get(Customer_LT."BET FN Head Establishment No") then begin
@@ -74,12 +73,10 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
                         TempCustomerHeadEstablishBuffer_LTT.Insert();
                         CreateOneHeadEstablishmentStructure(CustStructBuffer_PTT, Customer2_LT, EntryNo_L);
                     end;
-                end;
             until Customer_LT.Next() = 0;
             DialogMgt_LC.CloseDialog();
-        end else begin
+        end else
             Error(NoCustomersFoundErr);
-        end;
 
         if CustStructBuffer_PTT.FindFirst() then;
     end;
@@ -185,7 +182,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
     begin
         // Parametergaenzung fuer Filter, Aus Artikelsuche.
         //Teil des Feldinhaltes suchen,Nur ganzes Feld suchen,Am Beginn des Feldes
-        if FilterString_P <> '' then begin
+        if FilterString_P <> '' then
             case SearchOption_G of
                 1:
                     exit(ParaTallSmall_G + FilterString_P);
@@ -194,7 +191,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
                 0:
                     exit(ParaTallSmall_G + '*' + FilterString_P + '*');
             end;
-        end;
     end;
 
     procedure GetOrganizationUnits(CustomerNo_P: Code[20]; var Customer_PT: Record Customer)
@@ -225,9 +221,8 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
     begin
         GetOrganizationUnits(Customer_PT."BET FN Head Establishment No", Customer_LT);
 
-        if CompanyFilter_GT.Name <> '' then begin
+        if CompanyFilter_GT.Name <> '' then
             Customer_LT.ChangeCompany(CompanyFilter_GT.Name);
-        end;
 
         ApplyFiltersOnCustomer(Customer_LT);
 
@@ -235,12 +230,11 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         if Format(Customer_LT.GetFilter("No.")) = '' then
             Customer_LT.SetRange("No.", Customer_PT."No.");
 
-        if Customer_LT.FindSet() then begin
+        if Customer_LT.FindSet() then
             repeat
                 if Customer_LT."No." = Customer_PT."No." then
                     exit(true);
             until Customer_LT.Next() = 0;
-        end;
 
         exit(false);
     end;
@@ -262,21 +256,19 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         //
 
         // Filter Mandantensichtbarkeit
-        if CompanyFilter_GT.Name <> '' then begin
+        if CompanyFilter_GT.Name <> '' then
             Customer3_LT.ChangeCompany(CompanyFilter_GT.Name);
-        end;
 
         // Organization Units
         GetOrganizationUnits(Customer_PT."No.", Customer2_LT);
-        if Customer2_LT.FindSet() then begin
+        if Customer2_LT.FindSet() then
             repeat
                 //Customers
                 GetCustomers(Customer2_LT."No.", Customer3_LT);
-                if not ShowCompleteStructure_G then begin
-                    ApplyFiltersOnCustomer(Customer3_LT);
-                end else begin
+                if not ShowCompleteStructure_G then
+                    ApplyFiltersOnCustomer(Customer3_LT)
+                else
                     ApplyActivityFilterOnCustomer(Customer3_LT); //Nur Aktivität soll gefiltert werden
-                end;
 
                 if Customer3_LT.FindSet() then begin
                     InsertBufferLine(CustStructBuffer_PTT, EntryNo_P, 1, TempCustStructBuffer_LTT."Line Type"::"Organization Unit", Customer2_LT);
@@ -285,14 +277,12 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
                         InsertBufferLine(CustStructBuffer_PTT, EntryNo_P, 2, TempCustStructBuffer_LTT."Line Type"::Customer, Customer3_LT);
                         InsertShipToAdressBufferLines(CustStructBuffer_PTT, EntryNo_P, 3, Customer3_LT."No.");
                     until Customer3_LT.Next() = 0;
-                end else begin
+                end else
                     if (IsOrganizationUnitInFilter(Customer2_LT)) then begin
                         InsertBufferLine(CustStructBuffer_PTT, EntryNo_P, 1, TempCustStructBuffer_LTT."Line Type"::"Organization Unit", Customer2_LT);
                         InsertShipToAdressBufferLines(CustStructBuffer_PTT, EntryNo_P, 2, Customer2_LT."No.");
                     end;
-                end;
             until Customer2_LT.Next() = 0;
-        end;
     end;
 
     procedure InsertBufferLine(var CustStructBuffer_PTT: Record "BET FN Customer Structure Buf" temporary; var EntryNo_P: Integer; Indent_P: Integer; LineType_P: Option; Customer_PT: Record Customer)
@@ -358,14 +348,13 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
 
         ShipToAddress_LT.Reset();
 
-        if CompanyFilter_GT.Name <> '' then begin
+        if CompanyFilter_GT.Name <> '' then
             ShipToAddress_LT.ChangeCompany(CompanyFilter_GT.Name);
-        end;
 
         ShipToAddress_LT.SetCurrentKey("Customer No.", Code);
         ShipToAddress_LT.SetRange("Customer No.", CustomerNo_P);
 
-        if ShipToAddress_LT.FindSet() then begin
+        if ShipToAddress_LT.FindSet() then
             repeat
 
                 CustStructBuffer_PTT.Init();
@@ -396,7 +385,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
 
                 EntryNo_P := EntryNo_P + 1;
             until ShipToAddress_LT.Next() = 0;
-        end;
     end;
 
     procedure InsertNewCustomer(SourceCustomer_PT: Record Customer; LineType_P: Option "Head Establishment","Organization Unit",Customer,"Ship-to Address")
@@ -408,7 +396,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         InsertBeneathQst: Label 'Customer cannot be created beneath level ''%1''. Insert beneath %2 ''%3''?', Comment = '%1 %2 %3';
     begin
         //Pruefung Erstellungsebene
-        if LineType_P = LineType_P::Customer then begin
+        if LineType_P = LineType_P::Customer then
             if Confirm(InsertBeneathQst, false,
                         SourceCustomer_PT.FieldCaption("BET FN Is Customer"),
                         SourceCustomer_PT.FieldCaption("BET FN Organization Unit No"),
@@ -416,10 +404,8 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
                 Customer2_LT.Get(SourceCustomer_PT."BET FN Organization Unit No");
                 SourceCustomer_PT := Customer2_LT;
                 LineType_P := LineType_P::"Organization Unit";
-            end else begin
+            end else
                 exit;
-            end;
-        end;
 
         Customer_LT.Init();
         Customer_LT."No." := '';
@@ -444,7 +430,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         ShipToAddress_LT.Reset();
         ShipToAddress_LT.SetRange("Customer No.", SourceCustomer_PT."No.");
         ShipToAddress_LT.SetRange("BET FN Distribution Center", true);
-        if ShipToAddress_LT.FindSet(true) then begin
+        if ShipToAddress_LT.FindSet(true) then
             repeat
                 ShipToAddress2_LT.Init();
                 ShipToAddress2_LT := ShipToAddress_LT;
@@ -455,7 +441,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
                 OnBeforeInsertShipToAddress(ShipToAddress2_LT, ShipToAddress_LT);
                 ShipToAddress2_LT.Insert(true);
             until ShipToAddress_LT.Next() = 0;
-        end;
 
         OnBeforeModifyNewCustomer(Customer_LT);
         Customer_LT.Modify(true);
@@ -490,7 +475,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         //Nicht mehr aktuelle Lieferadressen löschen
         ShipToAddress_LT.Reset();
         ShipToAddress_LT.SetRange("Customer No.", Customer_PT."No.");
-        if ShipToAddress_LT.FindSet(true) then begin
+        if ShipToAddress_LT.FindSet(true) then
             repeat
                 if (ShipToAddress_LT."BET FN Src Shp To Addr Cust No" <> '') and
                    (ShipToAddress_LT."BET FN Source Ship To Code" <> '') and
@@ -504,7 +489,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
                     ShipToAddress_LT.Delete(true);
                 end;
             until ShipToAddress_LT.Next() = 0;
-        end;
 
         //Nichts vererben, wenn die Kundenstruktur leer
         if ((Customer_PT."BET FN Organization Unit No" = Customer_PT."No.") or
@@ -538,7 +522,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
                 ShipToAddress2_LT.SetRange("BET FN Distribution Center", true);
                 ShipToAddress2_LT.SetRange("BET FN Src Shp To Addr Cust No", '');
                 ShipToAddress2_LT.SetRange("BET FN Source Ship To Code", '');
-                if ShipToAddress2_LT.FindSet() then begin
+                if ShipToAddress2_LT.FindSet() then
                     repeat
                         if not AddressExist(Customer_PT, ShipToAddress2_LT) then begin
                             ShipToAddress_LT.Init();
@@ -551,7 +535,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
                             UpdateDCAdressData(ShipToAddress2_LT, ShipToAddress_LT);
                         end;
                     until ShipToAddress2_LT.Next() = 0;
-                end;
             end;
         end;
     end;
@@ -567,11 +550,10 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         ShipToAddressUpdate_LT.SetCurrentKey("BET FN Src Shp To Addr Cust No", "BET FN Source Ship To Code");
         ShipToAddressUpdate_LT.SetRange("BET FN Src Shp To Addr Cust No", ShipToAddress_PT."Customer No.");
         ShipToAddressUpdate_LT.SetRange("BET FN Source Ship To Code", ShipToAddress_PT.Code);
-        if ShipToAddressUpdate_LT.FindSet(true) then begin
+        if ShipToAddressUpdate_LT.FindSet(true) then
             repeat
                 UpdateDCAdressData(ShipToAddress_PT, ShipToAddressUpdate_LT);
             until ShipToAddressUpdate_LT.Next() = 0;
-        end;
     end;
 
     procedure UpdateDCAdressData(SourceShipToAddress_PT: Record "Ship-to Address"; var DestinationShipToAddress_PT: Record "Ship-to Address")
@@ -616,26 +598,21 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
             ShipToAddress_LT.Reset();
             case Index_L of
                 1:
-                    begin
-                        if Customer_PT."BET FN Head Establishment No" <> '' then
-                            ShipToAddress_LT.SetRange("Customer No.", Customer_PT."BET FN Head Establishment No")
-                        else
-                            ShipToAddress_LT.SetRange("Customer No.", Customer_PT."No.");
-                    end;
+                    if Customer_PT."BET FN Head Establishment No" <> '' then
+                        ShipToAddress_LT.SetRange("Customer No.", Customer_PT."BET FN Head Establishment No")
+                    else
+                        ShipToAddress_LT.SetRange("Customer No.", Customer_PT."No.");
                 2:
-                    begin
-                        if Customer_PT."BET FN Organization Unit No" <> '' then
-                            ShipToAddress_LT.SetRange("Customer No.", Customer_PT."BET FN Organization Unit No")
-                        else
-                            exit;
-                    end;
+                    if Customer_PT."BET FN Organization Unit No" <> '' then
+                        ShipToAddress_LT.SetRange("Customer No.", Customer_PT."BET FN Organization Unit No")
+                    else
+                        exit;
             end;
             ShipToAddress_LT.SetRange("BET FN Distribution Center", true);
-            if ShipToAddress_LT.FindSet(false) then begin
+            if ShipToAddress_LT.FindSet(false) then
                 repeat
                     UpdateDCAddress(ShipToAddress_LT);
                 until ShipToAddress_LT.Next() = 0;
-            end;
         end;
     end;
 
@@ -687,10 +664,9 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         CustomerStructureBuffer_PTT.TestField("Customer No.");
         CustomerStructureBuffer_PTT.TestField("Line Type", CustomerStructureBuffer_PTT."Line Type"::Customer);
 
-        if AskConfirm_P then begin
+        if AskConfirm_P then
             if not Confirm(CreateSalesOrderForCustomerQst, true, CustomerStructureBuffer_PTT.Name, CustomerStructureBuffer_PTT."Customer No.") then
                 Error(CancelledByUserErr);
-        end;
 
         CreateSalesInitSalesOrder(CustomerStructureBuffer_PTT, SalesHeader_LT);
 

@@ -103,7 +103,6 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
     var
         RecordRef: RecordRef;
         RecordVariantIsNotAValidRecordErr: Label 'The parameter RecordVariant does not contain a vaild Package Header Record.';
-        PackageHeaderHasIncorrectTypeErr: Label 'The %1 ''%2'' is not allowed for shipping labels.', Comment = '%1 field name, %2 current document type';
     begin
         if not RecordVariant.IsRecord() then
             Error(RecordVariantIsNotAValidRecordErr);

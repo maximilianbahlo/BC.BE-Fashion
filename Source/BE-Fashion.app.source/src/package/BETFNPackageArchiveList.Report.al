@@ -181,8 +181,6 @@ report 5079207 "BET FN Package Archive List"
                     BETFNFashionSetup: Record "BET FN Fashion Setup";
                     BETFNSizesAssigned: Record "BET FN Sizes Assigned";
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-                    PictureMgt_LC: Codeunit "BET FN Picture Mgt";
-                    BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                     BETCODFunctions: Codeunit "BET COD Functions";
                     BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                     RecRef_LTR: RecordRef;
@@ -546,7 +544,6 @@ report 5079207 "BET FN Package Archive List"
                 trigger OnAfterGetRecord()
                 var
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-                    PictureMgt_LC: Codeunit "BET FN Picture Mgt";
                     RecRef_LTR: RecordRef;
                     OutStream_L: OutStream;
                     InStream_L: InStream;
@@ -598,13 +595,10 @@ report 5079207 "BET FN Package Archive List"
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
                 FormatAddr_LC: Codeunit "Format Address";
-                BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                 FormatAddressFunctions_LC: Codeunit "BET FN Format Address Funcs";
                 Language_LC: Codeunit Language;
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
-                OutStream_L: OutStream;
-                InStream_L: InStream;
             begin
                 PostedWhseShipmentHeader_GT.Reset();
                 PostedWhseShipmentHeader_GT.SetFilter("Whse. Shipment No.", "Shipment No.");
@@ -753,7 +747,6 @@ report 5079207 "BET FN Package Archive List"
         TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
         TempBlob_GC: Codeunit "Temp Blob";
-        CreateVariants_GC: Codeunit "BET FN Create Vrnts And More";
         ShipToAddr: array[8] of Text[50];
         CompanyAddr_G: array[8] of Text[50];
         DocNoBarcode_G: Text[30];

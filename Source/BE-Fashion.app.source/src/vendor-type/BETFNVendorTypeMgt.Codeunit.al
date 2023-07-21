@@ -25,7 +25,7 @@ codeunit 5407718 "BET FN Vendor Type Mgt"
 
         if (Vendor."BET FN Vendor Type" <> xVendor."BET FN Vendor Type") and
                (xVendor."BET FN Vendor Type" <> xVendor."BET FN Vendor Type"::Vendor)
-            then begin
+        then
             case xVendor."BET FN Vendor Type" of
                 xVendor."BET FN Vendor Type"::Agency:
                     begin
@@ -42,7 +42,6 @@ codeunit 5407718 "BET FN Vendor Type Mgt"
                             Error(CannotBeChangedErr, xVendor.FieldCaption(xVendor."BET FN Vendor Type"), BETFNFactoriesAssigned.TableCaption());
                     end;
             end;
-        end;
     end;
 
     procedure GetAgencyFieldsFromVendor(var PurchaseHeader: Record "Purchase Header"; var xPurchaseHeader: Record "Purchase Header")
@@ -55,9 +54,9 @@ codeunit 5407718 "BET FN Vendor Type Mgt"
         if PurchaseHeader."BET FN Agency No" <> xPurchaseHeader."BET FN Agency No" then begin
             PurchaseHeader.TestStatusOpen();
 
-            if (PurchaseHeader."BET FN Agency No" = '') then begin
-                ClearAgencyFieldsOnPurchaseHeader(PurchaseHeader);
-            end else begin
+            if (PurchaseHeader."BET FN Agency No" = '') then
+                ClearAgencyFieldsOnPurchaseHeader(PurchaseHeader)
+            else begin
                 Vendor.Get(PurchaseHeader."BET FN Agency No");
                 Vendor.TestField("BET FN Vendor Type", Vendor."BET FN Vendor Type"::Agency);
                 FillAgencyFieldsOnPurchaseHeader(PurchaseHeader, Vendor);
@@ -75,9 +74,9 @@ codeunit 5407718 "BET FN Vendor Type Mgt"
         if PurchaseHeader."BET FN Factory No" <> xPurchaseHeader."BET FN Factory No" then begin
             PurchaseHeader.TestStatusOpen();
 
-            if (PurchaseHeader."BET FN Factory No" = '') then begin
-                ClearFactoryFieldsOnPurchaseHeader(PurchaseHeader);
-            end else begin
+            if (PurchaseHeader."BET FN Factory No" = '') then
+                ClearFactoryFieldsOnPurchaseHeader(PurchaseHeader)
+            else begin
                 Vendor.Get(PurchaseHeader."BET FN Factory No");
                 Vendor.TestField("BET FN Vendor Type", Vendor."BET FN Vendor Type"::Factory);
                 FillFactoryFieldsOnPurchaseHeader(PurchaseHeader, Vendor);

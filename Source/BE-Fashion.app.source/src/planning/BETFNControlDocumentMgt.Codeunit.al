@@ -140,7 +140,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
         //### Datumstabelle:
         DateRef_LT.Reset();
         DateRef_LT.SetRange("Planning Document No.", OldDocNo_P);
-        if DateRef_LT.FindSet() then begin
+        if DateRef_LT.FindSet() then
             repeat
                 Window_L.Update(1, Round(i_L / total_L * 9999, 1));
                 i_L += 1;
@@ -149,13 +149,12 @@ codeunit 5138635 "BET FN Control Document Mgt"
                 DateRefNew_LT."Planning Document No." := NewDocNo_P;
                 DateRefNew_LT.Insert();
             until DateRef_LT.Next() = 0;
-        end;
 
 
         //### Ebenen:
         PlanDocLevel_LT.Reset();
         PlanDocLevel_LT.SetRange("Planning Document No.", OldDocNo_P);
-        if PlanDocLevel_LT.FindSet() then begin
+        if PlanDocLevel_LT.FindSet() then
             repeat
                 Window_L.Update(1, Round(i_L / total_L * 9999, 1));
                 i_L += 1;
@@ -165,12 +164,11 @@ codeunit 5138635 "BET FN Control Document Mgt"
                 PlanDocLevelNew_LT."Timestamp Planning Values" := PlanDocNew_LT."Timestamp Planning Values";
                 PlanDocLevelNew_LT.Insert();
             until PlanDocLevel_LT.Next() = 0;
-        end;
 
         //### Puffertabelle:
         LevelBuffer_LT.Reset();
         LevelBuffer_LT.SetRange("Planning Document No.", OldDocNo_P);
-        if LevelBuffer_LT.FindSet() then begin
+        if LevelBuffer_LT.FindSet() then
             repeat
                 Window_L.Update(1, Round(i_L / total_L * 9999, 1));
                 i_L += 1;
@@ -179,14 +177,13 @@ codeunit 5138635 "BET FN Control Document Mgt"
                 LevelBufferNew_LT."Planning Document No." := NewDocNo_P;
                 LevelBufferNew_LT.Insert();
             until LevelBuffer_LT.Next() = 0;
-        end;
 
 
         //### PlanCube:
         PlanCube_LT.Reset();
         PlanCube_LT.SetCurrentKey("Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
         PlanCube_LT.SetRange("Planning Document No.", OldDocNo_P);
-        if PlanCube_LT.FindSet() then begin
+        if PlanCube_LT.FindSet() then
             repeat
                 Window_L.Update(1, Round(i_L / total_L * 9999, 1));
                 i_L += 1;
@@ -204,14 +201,13 @@ codeunit 5138635 "BET FN Control Document Mgt"
                 Clear(PlanCubeNew_LT."Entry No.");
                 PlanCubeNew_LT.Insert();
             until PlanCube_LT.Next() = 0;
-        end;
 
 
         //### RefCube:
         RefCube_LT.Reset();
         RefCube_LT.SetCurrentKey("Planning Document No.");
         RefCube_LT.SetRange("Planning Document No.", OldDocNo_P);
-        if RefCube_LT.FindSet() then begin
+        if RefCube_LT.FindSet() then
             repeat
                 Window_L.Update(1, Round(i_L / total_L * 9999, 1));
                 i_L += 1;
@@ -250,14 +246,13 @@ codeunit 5138635 "BET FN Control Document Mgt"
 
                 RefCubeNew_LT.Insert();
             until RefCube_LT.Next() = 0;
-        end;
 
 
         //### PlanView:
         PlanView_LT.Reset();
         PlanView_LT.SetCurrentKey("Planning Document No.");
         PlanView_LT.SetRange("Planning Document No.", OldDocNo_P);
-        if PlanView_LT.FindSet() then begin
+        if PlanView_LT.FindSet() then
             repeat
                 Window_L.Update(1, Round(i_L / total_L * 9999, 1));
                 i_L += 1;
@@ -284,7 +279,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
                 PlanViewNew_LT."Description 6" := PlanView_LT."Description 6";
                 PlanViewNew_LT.Insert();
             until PlanView_LT.Next() = 0;
-        end;
 
         Window_L.Close();
     end;
@@ -846,20 +840,18 @@ codeunit 5138635 "BET FN Control Document Mgt"
         TempDateRef_LTT.DeleteAll();
         DateRef_LT.Reset();
         DateRef_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
-        if DateRef_LT.FindSet() then begin
+        if DateRef_LT.FindSet() then
             repeat
                 TempDateRef_LTT.Init();
                 TempDateRef_LTT.TransferFields(DateRef_LT);
                 TempDateRef_LTT.Insert();
             until DateRef_LT.Next() = 0;
-        end;
 
         datetime1_L := CurrentDateTime();
 
         //### künftige Saisons nicht mit beachten:
-        if PlanSetup_LT."No Future Seasons" and (PlanDoc_PT."Planning Season" <> '') then begin
+        if PlanSetup_LT."No Future Seasons" and (PlanDoc_PT."Planning Season" <> '') then
             SeasonFilter_L := '..' + PlanDoc_PT."Planning Season";
-        end;
 
 
         TempDateRef_LTT.Reset();
@@ -983,10 +975,9 @@ codeunit 5138635 "BET FN Control Document Mgt"
                     Date_LT.Reset();
                     Date_LT.SetRange("Period Type", PlanDoc_PT."Date Unit");
                     Date_LT.SetRange("Period Start", TempDateRef_LTT.Date);
-                    if Date_LT.FindFirst() then begin
+                    if Date_LT.FindFirst() then
                         Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + Format(Date_LT."Period Start") + '..'
                                            + Format(NormalDate(Date_LT."Period End")) + ')';
-                    end;
                 end;
 
                 Filtertext_L := DelChr(Filtertext_L, '>', ',');
@@ -1053,15 +1044,14 @@ codeunit 5138635 "BET FN Control Document Mgt"
                 //###  - erster Monat: = Summe aus erstem Monat und den 6 vergangenen Monaten
                 //###  - andere Monate: jeweils Start bis Ende des Monats
                 if CalcDate('<-CM>', WorkDate()) <= PlanDoc_PT."Start Date" then begin
-                    if RefCube_LT."First Month" then begin
+                    if RefCube_LT."First Month" then
                         //PurchStat_LT.SetRange("Expected Receipt Date", CALCDATE('<-6M>', PlanDoc_PT."Start Date"), CALCDATE('<+CM>', PlanDoc_PT."Start Date"));
                         Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER('
                                         + Format(CalcDate('<' + Format(PlanSetup_LT."Dateformula Outst. Orders") + '>', TempDateRef_LTT.Date)) + '..'
                                         + Format(CalcDate('<+CM>', TempDateRef_LTT.Date)) + ')'
-                    end else begin
+                    else
                         //PurchStat_LT.SetRange("Expected Receipt Date", CALCDATE('<-CM>', TempDateRef_LTT.Date), CALCDATE('<+CM>', TempDateRef_LTT.Date));
                         Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + Format(TempDateRef_LTT.Date) + '..' + Format(CalcDate('<+CM>', TempDateRef_LTT.Date)) + ')';
-                    end;
 
                     //PurchStat_LT.CalcSums("Net Outstanding Amount (LCY)", "Outstanding Quantity", "Outst. Gross Sales Amt. (LCY)");
                     //RefCube_LT."Purch. Order Outst. Amt. Net." := PurchStat_LT."Net Outstanding Amount (LCY)";
@@ -1081,7 +1071,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
                     FieldRef_L := RecRef_L.Field(PlanStat_LT.FieldNo("PSE Outstanding Amount"));                //### Restbestellbetrag EK
                     FieldRef_L.CalcField();
                     RefCube_LT."Purch. Order Outst. Amt. Net." := FieldRef_L.Value();
-                end else begin
+                end else
                     //### Fall 3: Planungsperiode ist bereits weiter fortgeschritten
                     //### alle vergangenen Monate sind 0:
                     if CalcDate('<-CM>', WorkDate()) > TempDateRef_LTT.Date then begin
@@ -1090,16 +1080,15 @@ codeunit 5138635 "BET FN Control Document Mgt"
                         RefCube_LT."Purch. Order Outst. Qty." := 0;
                     end else begin
                         //### aktueller Monat:
-                        if CalcDate('<-CM>', WorkDate()) = TempDateRef_LTT.Date then begin
+                        if CalcDate('<-CM>', WorkDate()) = TempDateRef_LTT.Date then
                             //PurchStat_LT.SetRange("Expected Receipt Date", CALCDATE('<-6M>', TempDateRef_LTT.Date), CALCDATE('<+CM>', TempDateRef_LTT.Date));
                             Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER('
                                             + Format(CalcDate('<' + Format(PlanSetup_LT."Dateformula Outst. Orders") + '>', TempDateRef_LTT.Date)) + '..'
-                                            + Format(CalcDate('<+CM>', TempDateRef_LTT.Date)) + ')';
-                        end else begin
+                                            + Format(CalcDate('<+CM>', TempDateRef_LTT.Date)) + ')'
+                        else
                             //### zukünftige Monate:
                             //PurchStat_LT.SetRange("Expected Receipt Date", CALCDATE('<-CM>', TempDateRef_LTT.Date), CALCDATE('<+CM>', TempDateRef_LTT.Date));
                             Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + Format(TempDateRef_LTT.Date) + '..' + Format(CalcDate('<+CM>', TempDateRef_LTT.Date)) + ')';
-                        end;
 
                         Filtertext_L := DelChr(Filtertext_L, '>', ',');
                         RecRef_L.SetView('WHERE(' + Filtertext_L + ')');
@@ -1116,7 +1105,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
                         FieldRef_L.CalcField();
                         RefCube_LT."Purch. Order Outst. Amt. Net." := FieldRef_L.Value();
                     end;
-                end;
 
 
 
@@ -1209,7 +1197,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
         PlanCube_LT.Reset();
         PlanCube_LT.SetCurrentKey("Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
         PlanCube_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
-        if PlanCube_LT.FindSet(true) then begin
+        if PlanCube_LT.FindSet(true) then
             repeat
                 //#######################################################################################
                 //### Vergangene Monate: Hochrechnungsfelder mit Ist-Werten füllen + Zeilen fixieren
@@ -1327,7 +1315,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
 
                 PlanCube_LT.Modify();
             until PlanCube_LT.Next() = 0;
-        end;
     end;
 
     procedure UpdatePlanningViewComplete(PlanDoc_PT: Record "BET FN Planning Document")
@@ -1370,11 +1357,10 @@ codeunit 5138635 "BET FN Control Document Mgt"
                 PlanStat_LT.SetFilter("Index 6", PlanView_LT."Index 6");
 
                 //### Freies Limit:
-                if PlanView_LT.Date <> 0D then begin
-                    PlanStat_LT.SetRange(DateFilter, PlanView_LT.Date);
-                end else begin
+                if PlanView_LT.Date <> 0D then
+                    PlanStat_LT.SetRange(DateFilter, PlanView_LT.Date)
+                else
                     PlanStat_LT.SetRange(DateFilter, PlanDoc_PT."Start Date", PlanDoc_PT."End Date");
-                end;
 
                 PlanStat_LT.CalcFields("Plan EK Freies Limit");
 
@@ -1382,11 +1368,10 @@ codeunit 5138635 "BET FN Control Document Mgt"
 
 
                 //### Hochrechnung:
-                if PlanView_LT.Date <> 0D then begin
-                    PlanStat_LT.SetRange(DateFilter, PlanView_LT.Date);
-                end else begin
+                if PlanView_LT.Date <> 0D then
+                    PlanStat_LT.SetRange(DateFilter, PlanView_LT.Date)
+                else
                     PlanStat_LT.SetRange(DateFilter, CalcDate('<-CM>', PlanDoc_PT."End Date"));
-                end;
 
                 PlanStat_LT.CalcFields("Proj. Sales Closing Inv."
                                       , "Proj. Cost Closing Inv."
@@ -1408,9 +1393,8 @@ codeunit 5138635 "BET FN Control Document Mgt"
                 if PlanView_LT.Date <> 0D then begin
                     DateRef_LT.Get(PlanDoc_PT."No.", PlanView_LT.Date);
                     PlanStat_LT.SetRange(DateFilter, DateRef_LT."Reference Date");
-                end else begin
+                end else
                     PlanStat_LT.SetRange(DateFilter, PlanDoc_PT."Start Date Ref. Period", PlanDoc_PT."End Date Ref. Period");
-                end;
 
                 //### Ist-Werte:
                 PlanStat_LT.CalcFields("Actual Sales Amount"
@@ -1501,8 +1485,8 @@ codeunit 5138635 "BET FN Control Document Mgt"
         PurchLine_LT.SetFilter("No.", '<>%1', '');
         if PurchLine_LT.FindSet() then
             repeat
-                for i_L := 1 to 6 do begin
-                    if LevelCode_P[i_L] <> '' then begin
+                for i_L := 1 to 6 do
+                    if LevelCode_P[i_L] <> '' then
                         if not PlanLevel_LT.Get(LevelCode_P[i_L]) then
                             Error(LevelDoesNotExistErr)
                         else
@@ -1522,15 +1506,11 @@ codeunit 5138635 "BET FN Control Document Mgt"
                                 Database::"BET FN Main Waregroup":
                                     Filtertext_P[i_L] := PurchLine_LT."BET FN Main Waregroup";   //Hauptwarengruppe
                                 Database::"BET FN PDM Setup":
-                                    begin
-                                        if Season_LT.Get(PurchLine_LT."BET FN Season") then
-                                            Filtertext_P[i_L] := Format(Season_LT."Season Type");
-                                    end;
+                                    if Season_LT.Get(PurchLine_LT."BET FN Season") then
+                                        Filtertext_P[i_L] := Format(Season_LT."Season Type");
                                 Database::"BET FN Planning Ent Info Temp":
                                     Filtertext_P[i_L] := PurchLine_LT."BET FN Brand";   // Marke (Code 20)
                             end;
-                    end;
-                end;
                 OTBStatLine_RTT.Reset();
                 OTBStatLine_RTT.SetRange(Level1, Filtertext_P[1]);
                 OTBStatLine_RTT.SetRange(Level2, Filtertext_P[2]);
@@ -1607,7 +1587,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
                             Filtertext_P[i_L] := OTBStatLine_RTT.Level4;
                     end;
 
-                    if LevelCode_P[i_L] <> '' then begin
+                    if LevelCode_P[i_L] <> '' then
                         if not PlanLevel_LT.Get(LevelCode_P[i_L]) then
                             Error(LevelDoesNotExistErr)
                         else
@@ -1629,14 +1609,12 @@ codeunit 5138635 "BET FN Control Document Mgt"
                                 Database::"BET FN Planning Ent Info Temp":
                                     PlanStat_LT.SetRange(BrandFilter, Filtertext_P[i_L]);     //### Marke
                             end;
-                    end;
                 end;
 
 
                 //### 090713
-                if UntilReceiptDate_P then begin
+                if UntilReceiptDate_P then
                     PlanStat_LT.SetFilter(DateFilter, '<=%1', PurchHeader_PT."Expected Receipt Date");
-                end;
                 //### ...090713
 
 
@@ -1704,41 +1682,28 @@ codeunit 5138635 "BET FN Control Document Mgt"
 
         case TableNo_P of
             Database::Location:        //### Filiale
-                begin
-                    if Location_LT.Get(Code_P) then begin
-                        Page.RunModal(0, Location_LT);
-                    end;
-                end;
+                if Location_LT.Get(Code_P) then
+                    Page.RunModal(0, Location_LT);
+
             Database::Vendor:        //### Lieferant
-                begin
-                    if Vendor_LT.Get(Code_P) then begin
-                        Page.RunModal(0, Vendor_LT);
-                    end;
-                end;
+                if Vendor_LT.Get(Code_P) then
+                    Page.RunModal(0, Vendor_LT);
+
             Database::"Item Category":      //### WG
-                begin
-                    if ItemCat_LT.Get(Code_P) then begin
-                        Page.RunModal(0, ItemCat_LT);
-                    end;
-                end;
+                if ItemCat_LT.Get(Code_P) then
+                    Page.RunModal(0, ItemCat_LT);
+
             Database::"BET FN Division":   //### Abteilung
-                begin
-                    if Division_LT.Get(Code_P) then begin
-                        Page.RunModal(0, Division_LT);
-                    end;
-                end;
+                if Division_LT.Get(Code_P) then
+                    Page.RunModal(0, Division_LT);
+
             Database::"BET FN Brand":   //### Marke
-                begin
-                    if Brand_LT.Get(Code_P) then begin
-                        Page.RunModal(0, Brand_LT);
-                    end;
-                end;
+                if Brand_LT.Get(Code_P) then
+                    Page.RunModal(0, Brand_LT);
+                    
             Database::"BET FN Main Waregroup":   //### HWG
-                begin
-                    if MainWG_LT.Get(Code_P) then begin
-                        Page.RunModal(0, MainWG_LT);
-                    end;
-                end;
+                if MainWG_LT.Get(Code_P) then
+                    Page.RunModal(0, MainWG_LT);
         end;
     end;
 }

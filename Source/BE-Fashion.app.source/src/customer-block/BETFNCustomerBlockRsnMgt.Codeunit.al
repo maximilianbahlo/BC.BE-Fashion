@@ -160,7 +160,7 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         SalesHeader_LT.Reset();
         SalesHeader_LT.SetCurrentKey("Sell-to Customer No.");
         SalesHeader_LT.SetRange("Sell-to Customer No.", Customer_PT."No.");
-        if SalesHeader_LT.FindSet(true) then begin
+        if SalesHeader_LT.FindSet(true) then
             repeat
                 if not TempSalesHeaderToModify_LTT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.") then begin
                     TempSalesHeaderToModify_LTT.Init();
@@ -169,12 +169,11 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
                     TempSalesHeaderToModify_LTT.Insert();
                 end;
             until SalesHeader_LT.Next() = 0;
-        end;
 
         SalesHeader_LT.Reset();
         SalesHeader_LT.SetCurrentKey("Bill-to Customer No.");
         SalesHeader_LT.SetRange("Bill-to Customer No.", Customer_PT."No.");
-        if SalesHeader_LT.FindSet(true) then begin
+        if SalesHeader_LT.FindSet(true) then
             repeat
                 if not TempSalesHeaderToModify_LTT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.") then begin
                     TempSalesHeaderToModify_LTT.Init();
@@ -183,17 +182,15 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
                     TempSalesHeaderToModify_LTT.Insert();
                 end;
             until SalesHeader_LT.Next() = 0;
-        end;
 
         TempSalesHeaderToModify_LTT.Reset();
-        if TempSalesHeaderToModify_LTT.Find('-') then begin
+        if TempSalesHeaderToModify_LTT.Find('-') then
             repeat
                 SalesHeader_LT.LockTable();
                 SalesHeader_LT.Get(TempSalesHeaderToModify_LTT."Document Type", TempSalesHeaderToModify_LTT."No.");
                 SalesHeader_LT.Validate("BET FN Customer Block Rsn Code", Customer_PT."BET FN Customer Block Rsn Code"); //For Changelog
                 SalesHeader_LT.Modify();
             until TempSalesHeaderToModify_LTT.Next() = 0;
-        end;
     end;
 
     local procedure CheckCustomerBlockOnSalesHeader(var SalesHeader_PT: Record "Sales Header"; Event_P: Option " ",OnRelease,OnPosting)
@@ -202,7 +199,7 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         CustomerBlockedForOrderProcessErr: Label 'Customer %1 %2 blocked for order process.\Processing not possible.', Comment = '%1 %2';
         CustomerBlockedForShipmentErr: Label 'Customer %1 %2 blocked for shipment.\Processing not possible.', Comment = '%1 %2';
     begin
-        if CustBlockReason_LT.Get(SalesHeader_PT."BET FN Customer Block Rsn Code") then begin
+        if CustBlockReason_LT.Get(SalesHeader_PT."BET FN Customer Block Rsn Code") then
             case SalesHeader_PT."Document Type" of
                 SalesHeader_PT."Document Type"::Order:
                     begin
@@ -216,7 +213,6 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
                             Error(CustomerBlockedForShipmentErr, SalesHeader_PT."Sell-to Customer No.", SalesHeader_PT."Sell-to Customer Name");
                     end;
             end;
-        end;
     end;
 
     local procedure CheckCustomerBlockOnWhseShpt(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
@@ -226,11 +222,9 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
     begin
         case WhseShptHeader_PT."BET FN Source Type" of
             Database::"Sales Line":
-                begin
-                    if CustBlockReason_LT.Get(WhseShptHeader_PT."BET FN Customer Block Rsn Code") and CustBlockReason_LT."Block Shipment" then begin
-                        WhseShptHeader_PT.CalcFields("BET FN Customer Name");
-                        Error(CustomerBlockedForShipmentErr, WhseShptHeader_PT."BET FN Destination No", WhseShptHeader_PT."BET FN Customer Name");
-                    end;
+                if CustBlockReason_LT.Get(WhseShptHeader_PT."BET FN Customer Block Rsn Code") and CustBlockReason_LT."Block Shipment" then begin
+                    WhseShptHeader_PT.CalcFields("BET FN Customer Name");
+                    Error(CustomerBlockedForShipmentErr, WhseShptHeader_PT."BET FN Destination No", WhseShptHeader_PT."BET FN Customer Name");
                 end;
         end;
     end;

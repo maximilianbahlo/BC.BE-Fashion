@@ -22,8 +22,6 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
     /// <param name="PurchaseLine">current purchase line</param>
     procedure MatrixOpenPrefacing(var PurchaseLine: Record "Purchase Line")
     var
-        Item: Record Item;
-        BETFNPurchaseLineMatrixRec: Record "BET FN Purchase Line Matrix";
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
         BETFNPurchaseLineMatrixPage: Page "BET FN Purchase Line Matrix";
         IsHandled: Boolean;
@@ -59,12 +57,11 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         BETFNPurchaseLineMatrixFilter.SetRange("Assigned Order Line No.", BETFNPurchaseLineMatrix."Assigned Order Line No.");
         BETFNPurchaseLineMatrixFilter.SetRange("Line Type", BETFNPurchaseLineMatrixFilter."Line Type"::"Qty.");
         BETFNPurchaseLineMatrixFilter.SetFilter(BETFNPurchaseLineMatrixFilter."Entry No.", '<>%1', BETFNPurchaseLineMatrix."Entry No.");
-        if BETFNPurchaseLineMatrixFilter.FindSet(true) then begin
+        if BETFNPurchaseLineMatrixFilter.FindSet(true) then
             repeat
                 BETFNPurchaseLineMatrixFilter."Lot Quantity" := BETFNPurchaseLineMatrix."Lot Quantity";
                 BETFNPurchaseLineMatrixFilter.Modify();
             until BETFNPurchaseLineMatrixFilter.Next() = 0;
-        end;
     end;
 
     procedure AddColourLine(SizeLineNo: Integer; xBETFNPurchaseLineMatrix: Record "BET FN Purchase Line Matrix"; var BETFNPurchaseLineMatrix: Record "BET FN Purchase Line Matrix")
@@ -804,7 +801,6 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         MatrixLineSize_LT: Record "BET FN Purchase Line Matrix";
         MatrixLine_LT: Record "BET FN Purchase Line Matrix";
         PurchLine_LT: Record "Purchase Line";
-        PurchaseHeader_LT: Record "Purchase Header";
         TempPurchLine2_LT: Record "Purchase Line" temporary;
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
         MatrixLineRefEKPrice_LTR: RecordRef;
@@ -1207,8 +1203,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
             PurchaseLineFlags_LC.SetFashNoPriceActualizing(false);
             PurchaseLineFlags_LC.SetWhseAllowOvership(false);
             PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(false);
-
-        end else begin   // new Line
+        end else    // new Line
             if Quant_P > 0 then begin
                 if not DisbandAtCurrPos_P then
                     NewOrderLineNo_G := NewOrderLineNo_G + 10000
@@ -1264,7 +1259,6 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 
                 NewPurchLine_LT.Modify();
             end;
-        end;
     end;
 
     procedure CheckLotIncludesVariant(MatrixLine_PT: Record "BET FN Purchase Line Matrix"; ToCheckSizeCode_P: Code[10]) CheckThisSize: Boolean

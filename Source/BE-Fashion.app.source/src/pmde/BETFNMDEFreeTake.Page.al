@@ -125,9 +125,8 @@ page 5407677 "BET FN MDE Free Take"
                 var
                     BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
                 begin
-                    if not BETFNMDEGeneralMgt.SKUInformationShowBinsFromItemVariant(TempBETFNMDEProcess."Last Item No. Scanned", TempBETFNMDEProcess."Last Item Variant Scanned") then begin
+                    if not BETFNMDEGeneralMgt.SKUInformationShowBinsFromItemVariant(TempBETFNMDEProcess."Last Item No. Scanned", TempBETFNMDEProcess."Last Item Variant Scanned") then
                         BETFNMDEGeneralMgt.ShowErrorText(GetLastErrorText);
-                    end;
                 end;
             }
             action(Picture)
@@ -166,9 +165,8 @@ page 5407677 "BET FN MDE Free Take"
 
     var
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
-        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        BETFNMDEGeneralMgtGlobal: Codeunit "BET FN MDE General Mgt";
         BETFNMDEFreeMovementMgt: Codeunit "BET FN MDE Free Movement Mgt";
-        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
         DeactivateScan: Boolean;
 
     /// <summary>
@@ -187,7 +185,7 @@ page 5407677 "BET FN MDE Free Take"
     var
         WarehouseEmployee: Record "Warehouse Employee";
     begin
-        if BETFNMDEGeneralMgt.LookupWarehouseEmpoyee(WarehouseEmployee, '') then begin
+        if BETFNMDEGeneralMgtGlobal.LookupWarehouseEmpoyee(WarehouseEmployee, '') then begin
             TempBETFNMDEProcess."Location Code" := WarehouseEmployee."Location Code";
             BETFNMDEFreeMovementMgt.InitMDEProcessForFreeTake(TempBETFNMDEProcess);
         end;
@@ -200,7 +198,7 @@ page 5407677 "BET FN MDE Free Take"
     /// </summary>
     local procedure InitializeScanField()
     begin
-        CurrPage.BETFNScanField.Caption(BETFNMDEGeneralMgt.GetScanLocationLabel());
+        CurrPage.BETFNScanField.Caption(BETFNMDEGeneralMgtGlobal.GetScanLocationLabel());
         CurrPage.BETFNScanField.Focus();
         CurrPage.BETFNScanField.Create();
     end;
@@ -232,7 +230,7 @@ page 5407677 "BET FN MDE Free Take"
     /// </summary>
     local procedure InitializeToggleSwitch()
     begin
-        CurrPage.BETFNToggleSwitch.Caption(BETFNMDEGeneralMgt.GetCancelLabel());
+        CurrPage.BETFNToggleSwitch.Caption(BETFNMDEGeneralMgtGlobal.GetCancelLabel());
         CurrPage.BETFNToggleSwitch.Create();
     end;
 
@@ -262,14 +260,14 @@ page 5407677 "BET FN MDE Free Take"
     /// <param name="Message">The message to display during the sound.</param>
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message: Text)
     begin
-        if BETFNMDEGeneralMgt.PlaySound() then begin
+        if BETFNMDEGeneralMgtGlobal.PlaySound() then begin
             CurrPage.BETFNSoundHandler.Play(BETFNAudioType);
             Sleep(50); // Sound vollständig abspielen
         end;
 
         if Message <> '' then begin
             DeactivateScan := true;
-            DeactivateScan := not BETFNMDEGeneralMgt.ShowErrorText(Message);
+            DeactivateScan := not BETFNMDEGeneralMgtGlobal.ShowErrorText(Message);
         end;
         CurrPage.BETFNScanField.Focus();
     end;

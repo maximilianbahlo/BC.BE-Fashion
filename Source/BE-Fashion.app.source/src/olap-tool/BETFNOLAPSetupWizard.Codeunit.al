@@ -6,10 +6,7 @@ codeunit 5232699 "BET FN OLAP Setup Wizard"
 {
     var
         BETFNWizardNotif: Notification;
-        Info: ModuleInfo;
         SetupTxt: Label 'Set up BE-OLAP';
-        SetupInstallationQst: Label 'Do you want to set up BE-OLAP?';
-        SetupWizardCounter: Integer;
 
     /// <summary>
     /// RegistrySetupWizard.

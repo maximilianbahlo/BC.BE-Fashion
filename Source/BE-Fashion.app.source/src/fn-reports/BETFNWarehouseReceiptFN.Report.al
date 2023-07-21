@@ -111,7 +111,6 @@ report 5079232 "BET FN Warehouse Receipt FN"
                 var
                     BETFNFashionSetup: Record "BET FN Fashion Setup";
                     SizesAssigned_LT: Record "BET FN Sizes Assigned";
-                    CreateVariantsandmore_LC: Codeunit "BET FN Create Vrnts And More";
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     BETCODFunctions: Codeunit "BET COD Functions";
                     BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
@@ -494,11 +493,8 @@ report 5079232 "BET FN Warehouse Receipt FN"
             trigger OnAfterGetRecord()
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
-                BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
-                OutStream_L: OutStream;
-                InStream_L: InStream;
             begin
                 BETFNFashionSetup.Get();
                 if BETFNFashionSetup."Create Barcodes with BE-Code" then begin

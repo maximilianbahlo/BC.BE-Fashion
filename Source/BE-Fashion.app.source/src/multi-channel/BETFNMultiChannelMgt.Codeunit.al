@@ -39,10 +39,9 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
         if not PostedWhseShipmentHeader."BET FN In-house Collection" then
             exit;
 
-        if SalesHeader.Get(PostedWhseShipmentHeader."BET FN Source Subtype", PostedWhseShipmentHeader."BET FN Source No") then begin
+        if SalesHeader.Get(PostedWhseShipmentHeader."BET FN Source Subtype", PostedWhseShipmentHeader."BET FN Source No") then
             if (SalesHeader."BET FN Sales Channel Code" <> '') then
                 BETFNSalesChannel.Get(SalesHeader."BET FN Sales Channel Code");
-        end;
 
         if not (BETFNSalesChannel."Send Mails from BC" or ManualCall) then
             exit;
@@ -217,7 +216,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
         BETFNPackageScanLineArch.Reset();
         BETFNPackageScanLineArch.SetRange("Document No.", BETFNPackageScanHdrArch."No.");
         BETFNPackageScanLineArch.SetRange("Document Type", BETFNPackageScanHdrArch."Document Type");
-        if BETFNPackageScanLineArch.FindSet(false, false) then begin
+        if BETFNPackageScanLineArch.FindSet(false, false) then
             repeat
                 PostedWhseShipmentHeader.SetRange("Whse. Shipment No.", BETFNPackageScanLineArch."Shipment No.");
                 PostedWhseShipmentHeader.SetRange("BET FN In-house Collection", true);
@@ -239,7 +238,6 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
                     BETFNSalesHeaderFunctions.PostMarkedDocuments_FN(SalesInvoiceHeader, WithPrint, false);  //contains commits!
                 end;
             until BETFNPackageScanLineArch.Next() = 0;
-        end;
     end;
 
     /// <summary>
@@ -306,13 +304,12 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
                     BETFNReleaseItemRequest.SetTryFromLocation(true);
                     BETFNReleaseItemRequest.Run(BETFNItemRequestHeader);
 
-                    if (BETFNItemRequestHeader.Status = BETFNItemRequestHeader.Status::Released) then begin
+                    if (BETFNItemRequestHeader.Status = BETFNItemRequestHeader.Status::Released) then
                         //Release worked
-                        SendMailItemRequest(SalesHeader, false, false);
-                    end else begin
+                        SendMailItemRequest(SalesHeader, false, false)
+                    else
                         //Release did not work (availability)
                         SendMailItemRequest(SalesHeader, true, false);
-                    end;
                 end;
 
                 if GuiAllowed() then

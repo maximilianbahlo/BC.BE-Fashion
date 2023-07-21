@@ -43,7 +43,6 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         Window_L: Dialog;
         Selection_L: Integer;
         Print_L: Boolean;
-        Handled: Boolean;
         CreatingDocumentLbl: Label 'Creation document...';
         WhseDocumentContainsMoreThanOneDocumentErr: Label 'Whse. Document contains more than one document. Prepayment only for one document possible.';
         PrepaymentNotAllowedErr: Label 'Prepayment not allowed.';
@@ -193,7 +192,6 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         Window_L: Dialog;
         Selection_L: Integer;
         Print_L: Boolean;
-        Handled: Boolean;
         WhseDocumentContainsMoreThanOneDocumentErr: Label 'Whse. Document contains more then one document. Prepayment only for one document possible.';
         CreatingDocumentTxt: Label 'Creation document...';
         PostPostAndPrintLbl: Label '&Post,Post and &Print';

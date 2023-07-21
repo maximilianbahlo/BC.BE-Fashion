@@ -22,7 +22,7 @@ page 5079415 "BET FN Filter Loc AssistEdit"
                         OptionCaption = 'Contains,Starts With,Ends With,Exact Match';
                         ToolTip = 'Specifies the condition for the filter value. Example: To specify that the value for a Material Description attribute must start with blue, fill the fields as follows: Condition field = Starts With. Value field = blue.';
                     }
-                    field(TextValue; TextValue)
+                    field(TextValue; TextValueGlobal)
                     {
                         ApplicationArea = Basic, Suite;
                         Caption = 'Value';
@@ -87,7 +87,7 @@ page 5079415 "BET FN Filter Loc AssistEdit"
     end;
 
     var
-        TextValue: Text[240];
+        TextValueGlobal: Text[240];
         TextConditions: Option Contains,"Starts With","Ends With","Exact Match";
         NumericConditions: Option "=  - Equals","..  - Range","<  - Less","<= - Less or Equal",">  - Greater",">= - Greater or Equal";
         NumericValue: Text;
@@ -103,16 +103,16 @@ page 5079415 "BET FN Filter Loc AssistEdit"
         NumericGroupMaxValueVisible := NumericGroupVisible and (NumericConditions = NumericConditions::"..  - Range")
     end;
 
-    local procedure ValidateValueIsNumeric(TextValue: Text)
+    local procedure ValidateValueIsNumeric(TextValue_P: Text)
     var
         ValidDecimal: Decimal;
         ValidInteger: Integer;
     begin
         if Rec.Type = Rec.Type::Decimal then
-            Evaluate(ValidDecimal, TextValue);
+            Evaluate(ValidDecimal, TextValue_P);
 
         if Rec.Type = Rec.Type::Integer then
-            Evaluate(ValidInteger, TextValue);
+            Evaluate(ValidInteger, TextValue_P);
     end;
 
     procedure LookupOptionValue(PreviousValue: Text): Text
@@ -158,18 +158,18 @@ page 5079415 "BET FN Filter Loc AssistEdit"
                 end;
             Rec.Type::Text:
                 begin
-                    if TextValue = '' then
+                    if TextValueGlobal = '' then
                         exit('');
 
                     case TextConditions of
                         TextConditions::"Starts With":
-                            FilterText := StrSubstNo('@%1*', TextValue);
+                            FilterText := StrSubstNo('@%1*', TextValueGlobal);
                         TextConditions::"Ends With":
-                            FilterText := StrSubstNo('@*%1', TextValue);
+                            FilterText := StrSubstNo('@*%1', TextValueGlobal);
                         TextConditions::Contains:
-                            FilterText := StrSubstNo('@*%1*', TextValue);
+                            FilterText := StrSubstNo('@*%1*', TextValueGlobal);
                         TextConditions::"Exact Match":
-                            FilterText := StrSubstNo('''%1''', TextValue);
+                            FilterText := StrSubstNo('''%1''', TextValueGlobal);
                     end;
                 end;
         end;

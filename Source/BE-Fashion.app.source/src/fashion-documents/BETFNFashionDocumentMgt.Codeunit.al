@@ -56,11 +56,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         PictureName: Text;
         CouldNotTakePictureErr: Label 'Could not take a picture. Please check your device settings and make sure you are logged-in via a secure connection (HTTPS).';
         CamNotAvailableErr: Label 'Camera is not available. Please check your device settings and make sure you are logged-in via a secure connection (HTTPS).';
-        // Test
-        Base64Convert: Codeunit "Base64 Convert";
-        TempBlob: Codeunit "Temp Blob";
-        OutStream: OutStream;
-        Data: text;
     begin
         if not Camera.IsAvailable() then
             Error(CamNotAvailableErr);
@@ -645,19 +640,16 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     procedure DeleteMediaOnSourceTable(BETFNFashionDocument: Record "BET FN Fashion Document")
     var
         Item: Record Item;
-        BETFNColoursAssigned: Record "BET FN Colours Assigned";
     begin
         if (BETFNFashionDocument."Source Table" in [Database::Item, Database::"BET FN Colours Assigned"]) then
             case BETFNFashionDocument."Source Table" of
                 Database::Item:
-                    begin
-                        if Item.GetBySystemId(BETFNFashionDocument."Source SystemId") then
-                            if not IsNullGuid(Item.Picture.MediaId()) then begin
-                                // DeleteTenantMediaSet(Item.Picture.MediaId()); do not delete media set - image is still used in fashion document
-                                Clear(Item.Picture);
-                                Item.Modify();
-                            end;
-                    end;
+                    if Item.GetBySystemId(BETFNFashionDocument."Source SystemId") then
+                        if not IsNullGuid(Item.Picture.MediaId()) then begin
+                            // DeleteTenantMediaSet(Item.Picture.MediaId()); do not delete media set - image is still used in fashion document
+                            Clear(Item.Picture);
+                            Item.Modify();
+                        end;
                 Database::"BET FN Colours Assigned":
                     DeleteMediaOnColoursAssigned(BETFNFashionDocument);
             end;
@@ -734,8 +726,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     procedure UpdateMediaOnItem(BETFNFashionDocument: Record "BET FN Fashion Document")
     var
         Item: Record Item;
-        BETFNColoursAssigned: Record "BET FN Colours Assigned";
-        BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
     begin
         // skip historical entries with old primary key
         if IsNullGuid(BETFNFashionDocument."Source SystemId") then
@@ -775,9 +765,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <param name="BETFNFashionDocument">The source table of this fashion document will be updated.</param>
     /// <param name="BETFNFashionDocSrcTabs"></param>
     procedure UpdateMediaOnSourceTable(BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs"; BETFNFashionDocument: Record "BET FN Fashion Document")
-    var
-        Item: Record Item;
-        BETFNColoursAssigned: Record "BET FN Colours Assigned";
 
     begin
         // only item and colours assigned have a own media field
@@ -816,7 +803,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        ImportFilesTxt: Label 'Import Files: ';
     begin
         BETFNFashionDocument.Reset();
         BETFNFashionDocument.SetRange("Source Table", BETFNFashionDocSrcTabs."Source Table No.");

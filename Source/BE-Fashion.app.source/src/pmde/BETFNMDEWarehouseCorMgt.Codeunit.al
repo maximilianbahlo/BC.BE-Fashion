@@ -21,10 +21,9 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         WarehouseEmployee_LT.Reset();
         WarehouseEmployee_LT.SetRange("User ID", UserId);
         //WarehouseEmployee_LT.SetRange(Default,true);
-        if WarehouseEmployee_LT.Count = 1 then begin
+        if WarehouseEmployee_LT.Count = 1 then
             if WarehouseEmployee_LT.FindFirst() then
                 MDEProcess_PT."Location Code" := WarehouseEmployee_LT."Location Code";
-        end;
         FashionSetup_LT.Get();
         MDEProcess_PT."Reason Code" := FashionSetup_LT."Logistic Corr. Reason Code";
     end;
@@ -42,14 +41,14 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         MDEProcess_PT.TestField("Bin Code", '');
         WarehouseEmployee_LT.Reset();
         WarehouseEmployee_LT.SetRange("User ID", UserId);
-        if WarehouseEmployee_LT.FindSet() then begin
+        if WarehouseEmployee_LT.FindSet() then
             repeat
                 if LocationFilter_L = '' then
                     LocationFilter_L := WarehouseEmployee_LT."Location Code"
                 else
                     LocationFilter_L += '|' + WarehouseEmployee_LT."Location Code";
-            until WarehouseEmployee_LT.Next() = 0;
-        end else begin
+            until WarehouseEmployee_LT.Next() = 0
+        else begin
             Message(NoWhseEmplMsg, UserId);
             exit(false);
         end;
@@ -227,7 +226,6 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
     local procedure CreateMDEScanBuffer(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process"; EAN_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Quantity_P: Decimal; SerialNo_P: Code[50]; LotNo_P: Code[50]; Cancel_P: Boolean)
     var
         Bin_LT: Record Bin;
-        BinContent_LT: Record "Bin Content";
         Item_LT: Record Item;
         ItemTrackingCode_LT: Record "Item Tracking Code";
         ItemVariant_LT: Record "Item Variant";

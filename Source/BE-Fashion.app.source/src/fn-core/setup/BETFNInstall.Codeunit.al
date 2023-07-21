@@ -45,20 +45,17 @@ codeunit 5079258 "BET FN Install"
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         BETFNCommissionSetup: Record "BET FN Commission Setup";
-        BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         BETFNPDMSetup: Record "BET FN PDM Setup";
-        BETFNPrintContainerSetup: Record "BET FN Print Container Setup";
         BETFNProvidingSetup: Record "BET FN Providing Setup";
         BETFNQualityCheckSetup: Record "BET FN Quality Check Setup";
-        BETFNShippingAgtLblSetup: Record "BET FN Shipping Agt Lbl Setup";
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
         Company: Record Company;
     begin
 
         Company.Reset();
-        if Company.FindSet() then begin
+        if Company.FindSet() then
             repeat
                 // [be-warehouse]
                 if BETFNBEWarehouseSetup.ChangeCompany(Company.Name) then
@@ -117,12 +114,9 @@ codeunit 5079258 "BET FN Install"
                     end;
 
             until Company.Next() = 0;
-        end;
     end;
 
     local procedure InsertJobQueues()
-    var
-        BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
     begin
         // [item-request]
         // BETFNItemRequestMgt.CreateDeleteItemRequestsJobQueue(); #20158 hotfix

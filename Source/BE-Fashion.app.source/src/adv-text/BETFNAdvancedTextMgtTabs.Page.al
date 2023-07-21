@@ -132,9 +132,8 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
         Object_LT.Reset();
         Object_LT.SetRange("Object Type", Object_LT."Object Type"::Table);
         Object_LT.SetRange("Object ID", Rec."Table No.");
-        if Object_LT.FindFirst() then begin
+        if Object_LT.FindFirst() then
             TableCaption_G := Object_LT."Object Caption";
-        end;
     end;
 }
 

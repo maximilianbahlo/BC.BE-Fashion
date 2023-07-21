@@ -44,11 +44,6 @@ report 5232728 "BET FN Shpg Agt Lbl UPS"
     }
 
     procedure SetLabelImage(ImagePath_P: Text)
-    var
-        ImageFile_L: File;
-        InStream_L: InStream;
-        OutStream_L: OutStream;
-        UPSShipmentLabelFileNotFoundErr: Label 'UPS Shipment Label File not found.\\%1', Comment = '%1';
     begin
         // #if ONPREM
         //         if Exists(ImagePath_P) then begin

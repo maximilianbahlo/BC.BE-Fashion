@@ -116,9 +116,8 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
                 Item_LT.Reset();
                 if ("No." <> '') then
                     Item_LT.Get("No.");
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then begin
+                if Page.RunModal(0, Item_LT) = Action::LookupOK then
                     Validate("BET FN No 2", Item_LT."No. 2");
-                end;
                 // ...Fashion BEDAV USC 27.07.15
             end;
 
@@ -132,9 +131,9 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "BET FN No 2");
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then begin
+                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
                         Validate("No.", Item_LT."No.")
-                    end else
+                    else
                         Error(NoIsNotUniqueErr);
                 end;
                 // ...Fashion BEDAV USC 27.07.15
@@ -155,9 +154,8 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
                 Item_LT.Reset();
                 if ("Parent Item No." <> '') then
                     Item_LT.Get("No.");
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then begin
+                if Page.RunModal(0, Item_LT) = Action::LookupOK then
                     Validate("BET FN Parent Item No 2", Item_LT."No. 2");
-                end;
                 // ...Fashion BEDAV USC 27.07.15
             end;
 
@@ -171,9 +169,9 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "BET FN Parent Item No 2");
-                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then begin
+                    if Item_LT.Find('-') and (Item_LT.Next() = 0) then
                         Validate("Parent Item No.", Item_LT."No.")
-                    end else
+                    else
                         Error(ParentItemNoIsNotUniqueErr);
                 end;
                 // ...Fashion BEDAV USC 27.07.15

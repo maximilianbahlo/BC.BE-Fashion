@@ -32,7 +32,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
 
         CalcLineTemplate_LT.Reset();
         CalcLineTemplate_LT.SetRange(Code, CalcTempl_PT.Code);
-        if CalcLineTemplate_LT.Find('-') then begin
+        if CalcLineTemplate_LT.Find('-') then
             repeat
                 CalcLine_LT.Init();
                 CalcLine_LT."No." := CalcHead_PT."No.";
@@ -62,10 +62,9 @@ codeunit 5138651 "BET FN Calculation Mgt"
                 //...BEDAV SF 18.07.16
 
                 CalcLine_LT.Insert(true);
-            until CalcLineTemplate_LT.Next() = 0;
-        end else begin
+            until CalcLineTemplate_LT.Next() = 0
+        else
             Message(NoLinesForCalculationTemplateFoundErr, CalcTempl_PT.Code);
-        end;
 
 
         CalcHead_PT."Compare Type" := CalcTempl_PT."Compare Type";
@@ -120,7 +119,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
 
                 CalcLine_LT.Reset();
                 CalcLine_LT.SetRange("No.", CalcHeader_PT."No.");
-                if CalcLine_LT.Find('-') then begin
+                if CalcLine_LT.Find('-') then
                     repeat
                         if (CalcLine_LT."Line Type" <> CalcLine_LT."Line Type"::Text) then begin
                             // prüfen, d. Struktur gleich ist
@@ -139,13 +138,12 @@ codeunit 5138651 "BET FN Calculation Mgt"
                             TempSourceCalcLine_LTT.Insert();
                         end;
                     until CalcLine_LT.Next() = 0;
-                end;
 
                 CalculateTemplImpToCalculation(CalcHeader_PT, CalcTempl_LT);
 
                 // alte manuelle Eingaben wieder zurück holen
                 TempSourceCalcLine_LTT.Reset();
-                if TempSourceCalcLine_LTT.Find('-') then begin
+                if TempSourceCalcLine_LTT.Find('-') then
                     repeat
                         if TempSourceCalcLine_LTT."Line Type" in [TempSourceCalcLine_LTT."Line Type"::"Manueller Betrag",
                                                                 TempSourceCalcLine_LTT."Line Type"::"Manuelle %",
@@ -163,7 +161,6 @@ codeunit 5138651 "BET FN Calculation Mgt"
                             CalcLineNew_LT.Modify();
                         end;
                     until TempSourceCalcLine_LTT.Next() = 0;
-                end;
 
                 // Kalkulation neu durchrechnen
                 CalculateTopDown(CalcHeader_PT);
@@ -211,17 +208,13 @@ codeunit 5138651 "BET FN Calculation Mgt"
                     ValueBase_L := EvaluateExpression(CalcLine_LT.Totaling, CalcLine_LT, CalcColumn_L);
                     case CalcLine_LT."Line Type" of
                         CalcLine_LT."Line Type"::"Zuschlag Betrag":  // "Zuschlag Betrag"
-                            begin
-                                if (CalcLine_LT.Currency <> '') and (CalcLine_LT."Currency Factor" <> 0) then begin
-                                    LineAmount_L := CurrExchangeReate_LT.ExchangeAmtFCYToLCY(WorkDate(),
-                                                                                                CalcLine_LT.Currency,
-                                                                                                CalcLine_LT."Amount / %",
-                                                                                                CalcLine_LT."Currency Factor");
-                                end else begin
-                                    LineAmount_L := CalcLine_LT."Amount / %";
-                                end;
-                            end;
-
+                            if (CalcLine_LT.Currency <> '') and (CalcLine_LT."Currency Factor" <> 0) then
+                                LineAmount_L := CurrExchangeReate_LT.ExchangeAmtFCYToLCY(WorkDate(),
+                                                                                            CalcLine_LT.Currency,
+                                                                                            CalcLine_LT."Amount / %",
+                                                                                            CalcLine_LT."Currency Factor")
+                            else
+                                LineAmount_L := CalcLine_LT."Amount / %";
                         CalcLine_LT."Line Type"::"Zuschlag %":       // "Zuschlag %"
                             LineAmount_L := Round(ValueBase_L * CalcLine_LT."Amount / %" / 100);
                         CalcLine_LT."Line Type"::"Ergebnis Betrag":  // "Ergebnis Betrag"
@@ -236,9 +229,8 @@ codeunit 5138651 "BET FN Calculation Mgt"
                 end;
             until CalcLine_LT.Next() = 0;
             TargetComment(CalcHeader_PT);
-        end else begin
+        end else
             Message(NoLinesFoundErr);
-        end;
     end;
 
     local procedure EvaluateExpression(Expression: Text[80]; CalcLine_PT: Record "BET FN Calculation Line"; CalculationRow: Integer): Decimal
@@ -305,9 +297,9 @@ codeunit 5138651 "BET FN Calculation Mgt"
                     '*':
                         Result := LeftResult * RightResult;
                     '/':
-                        if RightResult = 0 then begin
-                            Result := LeftResult;   // damit bei Währung Spalte mit 0 gefüllt werden kann
-                        end else
+                        if RightResult = 0 then
+                            Result := LeftResult   // damit bei Währung Spalte mit 0 gefüllt werden kann
+                        else
                             Result := LeftResult / RightResult;
                     '+':
                         Result := LeftResult + RightResult;
@@ -337,7 +329,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
                         CalcLine_LT.SetFilter("Row No.", Expression);
                         CalcLine_LT.Find('-');
                         repeat
-                            if CalcLine_LT."Line Type" = CalcLine_LT."Line Type"::"Manuelle %" then begin
+                            if CalcLine_LT."Line Type" = CalcLine_LT."Line Type"::"Manuelle %" then
                                 case CalculationRow of
                                     1:
                                         Result := Result * (1 + CalcLine_LT."Calculation 1" / 100);
@@ -349,8 +341,8 @@ codeunit 5138651 "BET FN Calculation Mgt"
                                         Result := Result * (1 + CalcLine_LT."Calculation 4" / 100);
                                     5:
                                         Result := Result * (1 + CalcLine_LT."Calculation 5" / 100);
-                                end;
-                            end else begin
+                                end
+                            else
                                 case CalculationRow of
                                     1:
                                         Result := Result + CalcLine_LT."Calculation 1";
@@ -363,7 +355,6 @@ codeunit 5138651 "BET FN Calculation Mgt"
                                     5:
                                         Result := Result + CalcLine_LT."Calculation 5";
                                 end;
-                            end;
                         until CalcLine_LT.Next() = 0;
                     end;
                 end;
@@ -422,14 +413,13 @@ codeunit 5138651 "BET FN Calculation Mgt"
             if CalcHeaderCopyFromBOM_LT.Find('-') then begin
                 CalcBOM_LT.Reset();
                 CalcBOM_LT.SetRange("No.", CalcHeaderCopyFromBOM_LT."No.");
-                if CalcBOM_LT.Find('-') then begin
+                if CalcBOM_LT.Find('-') then
                     repeat
                         CalcBOMNew_LT.Init();
                         CalcBOMNew_LT.TransferFields(CalcBOM_LT);
                         CalcBOMNew_LT."No." := CalcHeader_LT."No.";
                         CalcBOMNew_LT.Insert(true);
                     until CalcBOM_LT.Next() = 0;
-                end;
             end;
 
             TransferMatCostToLine(CalcHeader_LT);
@@ -459,39 +449,29 @@ codeunit 5138651 "BET FN Calculation Mgt"
                     VendNo_L := '';
                     case i of
                         1:
-                            begin
-                                if CalculationHeader_PT."Compare Code 1" <> '' then begin
-                                    Vend_LT.Get(CalculationHeader_PT."Compare Code 1");
-                                    VendNo_L := Vend_LT."No.";
-                                end;
+                            if CalculationHeader_PT."Compare Code 1" <> '' then begin
+                                Vend_LT.Get(CalculationHeader_PT."Compare Code 1");
+                                VendNo_L := Vend_LT."No.";
                             end;
                         2:
-                            begin
-                                if CalculationHeader_PT."Compare Code 2" <> '' then begin
-                                    Vend_LT.Get(CalculationHeader_PT."Compare Code 2");
-                                    VendNo_L := Vend_LT."No.";
-                                end;
+                            if CalculationHeader_PT."Compare Code 2" <> '' then begin
+                                Vend_LT.Get(CalculationHeader_PT."Compare Code 2");
+                                VendNo_L := Vend_LT."No.";
                             end;
                         3:
-                            begin
-                                if CalculationHeader_PT."Compare Code 3" <> '' then begin
-                                    Vend_LT.Get(CalculationHeader_PT."Compare Code 3");
-                                    VendNo_L := Vend_LT."No.";
-                                end;
+                            if CalculationHeader_PT."Compare Code 3" <> '' then begin
+                                Vend_LT.Get(CalculationHeader_PT."Compare Code 3");
+                                VendNo_L := Vend_LT."No.";
                             end;
                         4:
-                            begin
-                                if CalculationHeader_PT."Compare Code 4" <> '' then begin
-                                    Vend_LT.Get(CalculationHeader_PT."Compare Code 4");
-                                    VendNo_L := Vend_LT."No.";
-                                end;
+                            if CalculationHeader_PT."Compare Code 4" <> '' then begin
+                                Vend_LT.Get(CalculationHeader_PT."Compare Code 4");
+                                VendNo_L := Vend_LT."No.";
                             end;
                         5:
-                            begin
-                                if CalculationHeader_PT."Compare Code 5" <> '' then begin
-                                    Vend_LT.Get(CalculationHeader_PT."Compare Code 5");
-                                    VendNo_L := Vend_LT."No.";
-                                end;
+                            if CalculationHeader_PT."Compare Code 5" <> '' then begin
+                                Vend_LT.Get(CalculationHeader_PT."Compare Code 5");
+                                VendNo_L := Vend_LT."No.";
                             end;
                     end;
                     Price_L := 0;
@@ -499,35 +479,25 @@ codeunit 5138651 "BET FN Calculation Mgt"
 
                     case i of
                         1:
-                            begin
-                                if CalculationLine_LT."Calculation 1" = 0 then
-                                    CalculationLine_LT."Calculation 1" := Price_L;
-                            end;
+                            if CalculationLine_LT."Calculation 1" = 0 then
+                                CalculationLine_LT."Calculation 1" := Price_L;
                         2:
-                            begin
-                                if CalculationLine_LT."Calculation 2" = 0 then
-                                    CalculationLine_LT."Calculation 2" := Price_L;
-                            end;
+                            if CalculationLine_LT."Calculation 2" = 0 then
+                                CalculationLine_LT."Calculation 2" := Price_L;
                         3:
-                            begin
-                                if CalculationLine_LT."Calculation 3" = 0 then
-                                    CalculationLine_LT."Calculation 3" := Price_L;
-                            end;
+                            if CalculationLine_LT."Calculation 3" = 0 then
+                                CalculationLine_LT."Calculation 3" := Price_L;
                         4:
-                            begin
-                                if CalculationLine_LT."Calculation 4" = 0 then
-                                    CalculationLine_LT."Calculation 4" := Price_L;
-                            end;
+                            if CalculationLine_LT."Calculation 4" = 0 then
+                                CalculationLine_LT."Calculation 4" := Price_L;
                         5:
-                            begin
-                                if CalculationLine_LT."Calculation 5" = 0 then
-                                    CalculationLine_LT."Calculation 5" := Price_L;
-                            end;
+                            if CalculationLine_LT."Calculation 5" = 0 then
+                                CalculationLine_LT."Calculation 5" := Price_L;
                     end;
                 end;
                 CalculationLine_LT.Modify();
             end;
-        end else begin
+        end else
             // Ausgangswert kommt aus Kalkulationstückliste
             if CalculationLine_LT.Find('-') then begin
                 CalculationHeader_PT.CalcFields("Total BOM Amount (LCY) 1", "Total BOM Amount (LCY) 2", "Total BOM Amount (LCY) 3",
@@ -544,7 +514,6 @@ codeunit 5138651 "BET FN Calculation Mgt"
                     CalculationLine_LT."Calculation 5" := CalculationHeader_PT."Total BOM Amount (LCY) 5";
                 CalculationLine_LT.Modify();
             end;
-        end;
     end;
 
     procedure TargetComment(CalcHeader: Record "BET FN Calculation Header")
@@ -555,9 +524,9 @@ codeunit 5138651 "BET FN Calculation Mgt"
         CalcLine_LT.Reset();
         CalcLine_LT.SetRange("No.", CalcHeader."No.");
         CalcLine_LT.SetFilter("Target Value", '<>%1', 0);
-        if CalcLine_LT.Find('-') then begin
+        if CalcLine_LT.Find('-') then
             repeat
-                if CalcLine_LT."Target Value" <> 0 then begin
+                if CalcLine_LT."Target Value" <> 0 then
                     // Spalte 1
                     if CalcLine_LT."Target Value" > CalcLine_LT."Calculation 1" then begin
                         if CalcLine_LT."Target Value Comment" = '' then
@@ -567,9 +536,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
 
                         CalcLine_LT.Modify();
                     end;
-                end;
             until CalcLine_LT.Next() = 0;
-        end;
     end;
 
     procedure FillCalculationBOMFromBOM(CalculationHeader_PT: Record "BET FN Calculation Header")
@@ -835,9 +802,6 @@ codeunit 5138651 "BET FN Calculation Mgt"
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
-        NullGuid: Guid;
-        NextLineNo: Integer;
-        Description: Text[250];
         PriceSourceType: Enum "Price Source Type";
     begin
         PriceSourceType := BETFNHelpersPriceCalc.SalesTypeToPriceSourceType(SalesPriceType);
@@ -852,9 +816,8 @@ codeunit 5138651 "BET FN Calculation Mgt"
         PriceListLine.SetRange("Currency Code", Currency);
         PriceListLine.SetRange(Status, PriceListLine.Status::Active);
         PriceListLine.LockTable();
-        if PriceListLine.FindFirst() then begin
+        if PriceListLine.FindFirst() then
             PriceListLine.Delete(true);
-        end;
 
         CreateSalesPriceListHeader(PriceListHeader);
         CreateSalesPriceListLine(PriceListHeader, ItemNo, '', '', Currency, PriceSourceType, SalesCode, StartDate, UnitPrice, UnitPrice, Enum::"BET FN Price List Source Type"::Calculation, SourceDocumentNo, SourceLineNo, SourceGuid);
@@ -895,7 +858,6 @@ codeunit 5138651 "BET FN Calculation Mgt"
         IsHandled: Boolean;
         PriceIncludesVAT: Boolean;
         NextLineNo: Integer;
-        Description: Text[250];
     begin
         IsHandled := false;
         OnBeforeCreateSalesPriceListLine(PriceListHeader, ItemNo, VariantCode, UOMCode, CurrencyCode, PriceSourceType, SourceNo, StartingDate, GrSalesPrice, SuggestedRetailPrice);

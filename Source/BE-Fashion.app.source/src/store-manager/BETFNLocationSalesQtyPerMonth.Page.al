@@ -20,7 +20,6 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
 
                 trigger DataPointClicked(point: JSONObject)
                 var
-                    LocationFilter_L: Code[250]; //TODO not used yet
                     Measures, Measure, XValueString, YValues, YValue : JsonToken;
                 begin
                     point.Get('Measures', Measures);
@@ -29,8 +28,8 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
                     Measures.AsArray().Get(0, Measure);
                     YValues.AsArray().Get(0, YValue);
 
-                    BusinessChartBuffer.SetDrillDownIndexesByCoordinate(Measure.AsValue().AsText(), XValueString.AsValue().AsText(), YValue.AsValue().AsDecimal());
-                    DrillDown(BusinessChartBuffer);
+                    BusinessChartBufferGlobal.SetDrillDownIndexesByCoordinate(Measure.AsValue().AsText(), XValueString.AsValue().AsText(), YValue.AsValue().AsDecimal());
+                    DrillDown(BusinessChartBufferGlobal);
                 end;
 
                 trigger AddInReady()
@@ -75,7 +74,7 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
     end;
 
     var
-        BusinessChartBuffer: Record "Business Chart Buffer";
+        BusinessChartBufferGlobal: Record "Business Chart Buffer";
         IsChartAddInReady: Boolean;
         LocationCode: Code[10];
 
@@ -83,8 +82,8 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
     begin
         if not IsChartAddInReady then
             exit;
-        UpdateData(BusinessChartBuffer);
-        BusinessChartBuffer.Update(CurrPage.Chart);
+        UpdateData(BusinessChartBufferGlobal);
+        BusinessChartBufferGlobal.Update(CurrPage.Chart);
     end;
 
     procedure UpdateData(var BusinessChartBuffer: Record "Business Chart Buffer")
@@ -116,7 +115,7 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
         i_L: Integer;
     begin
         MaxPeriodNo_L := ArrayLen(ToDate);
-        ToDate[MaxPeriodNo_L] := WorkDate;
+        ToDate[MaxPeriodNo_L] := WorkDate();
         if ToDate[MaxPeriodNo_L] = 0D then
             exit(false);
         for i_L := MaxPeriodNo_L downto 1 do begin
@@ -136,9 +135,8 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
         BETFNItemSaleQtyPerMth.SetRange(Posting_Date, FromDate, ToDate);
         BETFNItemSaleQtyPerMth.SetRange(Location_Code, Rec.Code);
         BETFNItemSaleQtyPerMth.Open();
-        while BETFNItemSaleQtyPerMth.Read() do begin
+        while BETFNItemSaleQtyPerMth.Read() do
             Qty := -BETFNItemSaleQtyPerMth.Sum_Item_Ledger_Entry_Quantity;
-        end;
         exit(Qty);
     end;
 

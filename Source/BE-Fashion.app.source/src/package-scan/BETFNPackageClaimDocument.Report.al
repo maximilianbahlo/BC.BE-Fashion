@@ -118,7 +118,6 @@ report 5079205 "BET FN Package Claim Document"
 
     var
         CompanyInformation: Record "Company Information";
-        BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
         Item: Record Item;
         ConsigneeAddr: array[8] of Text[50];
         CompanyAddr_G: array[8] of Text[50];

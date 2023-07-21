@@ -59,13 +59,13 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
         //Hole Daten und sortiere nach Anforderung
         ColoursAssigned_LT.SetFilter("Item No.", InventoryMatrixFilter_PT.GetFilter("Item No. Filter"));
         ColoursAssigned_LT.SetFilter("Colour Code", InventoryMatrixFilter_PT.GetFilter("Colour Filter"));
-        if ColoursAssigned_LT.FindSet(false) then begin
+        if ColoursAssigned_LT.FindSet(false) then
             repeat
                 InventoryMatrixFilter_PT."Item No." := ColoursAssigned_LT."Item No.";
                 InventoryMatrixFilter_PT.Colour := ColoursAssigned_LT."Colour Code";
                 SizeRunsAssigned_LT.SetFilter("Item No.", InventoryMatrixFilter_PT.GetFilter("Item No. Filter"));
                 SizeRunsAssigned_LT.SetFilter("Size Run", InventoryMatrixFilter_PT.GetFilter("Size Run Filter"));
-                if SizeRunsAssigned_LT.FindSet(false) then begin
+                if SizeRunsAssigned_LT.FindSet(false) then
                     repeat
                         InventoryMatrixFilter_PT."Size Run" := SizeRunsAssigned_LT."Size Run";
                         InventoryMatrixFilter_PT."Location Code" := '';
@@ -84,12 +84,11 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
                         Location_LT.SetRange("BET FN Main Warehouse", true);
                         Location_LT.SetRange("Use As In-Transit", false);
                         Location_LT.SetRange("BET FN Advice Location", false);
-                        if Location_LT.FindSet(false) then begin
+                        if Location_LT.FindSet(false) then
                             repeat
                                 InventoryMatrixFilter_PT."Location Code" := Location_LT.Code;
                                 CreateRestackingLinesForLocations(InventoryMatrixFilter_PT, TempInventoryMatrix_LTT, InventoryMatrixRestacking_PT);
                             until Location_LT.Next() = 0;
-                        end;
                         //CreateEmptyLine(InventoryMatrixFilter_PT,InventoryMatrixRestacking_PT);
 
                         //3. Shops
@@ -98,21 +97,18 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
                         Location_LT.SetRange("BET FN Active", true);
                         Location_LT.SetRange("BET FN Shop", true);
                         Location_LT.SetRange("Use As In-Transit", false);
-                        if Location_LT.FindSet(false) then begin
+                        if Location_LT.FindSet(false) then
                             repeat
                                 InventoryMatrixFilter_PT."Location Code" := Location_LT.Code;
                                 CreateRestackingLinesForLocations(InventoryMatrixFilter_PT, TempInventoryMatrix_LTT, InventoryMatrixRestacking_PT);
                             //CreateEmptyLine(InventoryMatrixFilter_PT,InventoryMatrixRestacking_PT);
                             until Location_LT.Next() = 0;
-                        end;
                     //CreateEmptyLine(InventoryMatrixFilter_PT,InventoryMatrixRestacking_PT);
                     until SizeRunsAssigned_LT.Next() = 0;
-                end;
             until ColoursAssigned_LT.Next() = 0;
-        end;
 
         //Hole Max. Anzahl Größen
-        if SizeRunsAssigned_LT.FindSet(false) then begin
+        if SizeRunsAssigned_LT.FindSet(false) then
             repeat
                 SizesAssigned_LT.Reset();
                 SizesAssigned_LT.SetRange("Size Run", SizeRunsAssigned_LT."Size Run");
@@ -120,7 +116,6 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
                 if IntegerBuffer_L > MaxSizes_L then
                     MaxSizes_L := IntegerBuffer_L;
             until SizeRunsAssigned_LT.Next() = 0;
-        end;
         exit(MaxSizes_L);
     end;
 
@@ -179,42 +174,27 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
         //Variable Felder
         case InventoryMatrix_PT."Line Type" of
             InventoryMatrix_PT."Line Type"::Available:
-                begin
-                    InventoryMatrixRestacking_PT."Line Type" := InventoryMatrixRestacking_PT."Line Type"::Available;
-                end;
+                InventoryMatrixRestacking_PT."Line Type" := InventoryMatrixRestacking_PT."Line Type"::Available;
             InventoryMatrix_PT."Line Type"::"Free Available":
-                begin
-                    InventoryMatrixRestacking_PT."Line Type" := InventoryMatrixRestacking_PT."Line Type"::"Free Available";
-                end;
+                InventoryMatrixRestacking_PT."Line Type" := InventoryMatrixRestacking_PT."Line Type"::"Free Available";
             InventoryMatrix_PT."Line Type"::Inventory:
-                begin
-                    InventoryMatrixRestacking_PT."Line Type" := InventoryMatrixRestacking_PT."Line Type"::Inventory;
-                end;
+                InventoryMatrixRestacking_PT."Line Type" := InventoryMatrixRestacking_PT."Line Type"::Inventory;
             InventoryMatrix_PT."Line Type"::"Purch. Order":
-                begin
-                    InventoryMatrixRestacking_PT."Line Type" := InventoryMatrixRestacking_PT."Line Type"::"Purch. Order";
-                end;
+                InventoryMatrixRestacking_PT."Line Type" := InventoryMatrixRestacking_PT."Line Type"::"Purch. Order";
             InventoryMatrix_PT."Line Type"::Purchase:
-                begin
-                    InventoryMatrixRestacking_PT."Line Type" := InventoryMatrixRestacking_PT."Line Type"::Purchase;
-                end;
+                InventoryMatrixRestacking_PT."Line Type" := InventoryMatrixRestacking_PT."Line Type"::Purchase;
             InventoryMatrix_PT."Line Type"::Sale:
-                begin
-                    InventoryMatrixRestacking_PT."Line Type" := InventoryMatrixRestacking_PT."Line Type"::Sale;
-                end;
+                InventoryMatrixRestacking_PT."Line Type" := InventoryMatrixRestacking_PT."Line Type"::Sale;
             InventoryMatrix_PT."Line Type"::"Sales Order":
-                begin
-                    InventoryMatrixRestacking_PT."Line Type" := InventoryMatrixRestacking_PT."Line Type"::"Sales Order";
-                end;
+                InventoryMatrixRestacking_PT."Line Type" := InventoryMatrixRestacking_PT."Line Type"::"Sales Order";
             InventoryMatrix_PT."Line Type"::Size:
                 begin
                     InventoryMatrixRestacking_PT."Line Type" := InventoryMatrixRestacking_PT."Line Type"::Size;
                     InventoryMatrixRestacking_PT.Text := InventoryMatrixFilter_PT."Size Run";
                 end;
             InventoryMatrix_PT."Line Type"::Transit:
-                begin
-                    InventoryMatrixRestacking_PT."Line Type" := InventoryMatrixRestacking_PT."Line Type"::Transit;
-                end;
+
+                InventoryMatrixRestacking_PT."Line Type" := InventoryMatrixRestacking_PT."Line Type"::Transit;
             else
                 exit;
         end;
@@ -270,7 +250,7 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
 
         SizesAssigned_LT.SetCurrentKey("Size Run", Sequence, Size);
         SizesAssigned_LT.SetRange("Size Run", InventoryMatrix_PT."Size Run");
-        if SizesAssigned_LT.FindSet() then begin
+        if SizesAssigned_LT.FindSet() then
             repeat
                 ItemVariant_LT.SetRange("BET FN Size", SizesAssigned_LT.Size);
                 if ItemVariant_LT.FindFirst() then begin
@@ -279,7 +259,6 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
                 end;
                 i_L += 1;
             until (SizesAssigned_LT.Next() = 0) or (i_L = InventoryMatrix_PT.FieldNo("Field 20"));   //beterna MTH 15.02.17  OR (i_L = 20)
-        end;
 
         while i_L <= InventoryMatrix_PT.FieldNo("Field 20") do begin
             Matrix_LFR := Matrix_LRR.Field(i_L);

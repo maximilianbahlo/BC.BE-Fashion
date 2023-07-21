@@ -10,15 +10,10 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
 
     procedure UpdateFileBrowser(var BETFNEDIFileBrowser: Record "BET FN EDI File Browser")
     var
-        BETFNEDISetup: Record "BET FN EDI Setup";
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
         TempNameValueBuffer: Record "Name/Value Buffer" temporary;
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
-        FileManagement: Codeunit "File Management";
         NextEntryNo: Integer;
         BETFNEDIStorage: Interface "BET FN EDI Storage";
-        PathNotExistingErr: Label '%1 %2 does not exist. Please change the path in EDI Setup.', Comment = '%1: FieldCaption(), %2: "EDI Test Import Path"';
-        ImportPath: Text;
     begin
         BETFNEDIMgt.GetHandler(BETFNEDIStorage);
         BETFNEDIStorage.ReadImportDirectory(TempNameValueBuffer);
@@ -28,7 +23,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
 
         NextEntryNo := 1;
         TempNameValueBuffer.Reset();
-        if TempNameValueBuffer.FindSet() then begin
+        if TempNameValueBuffer.FindSet() then
             repeat
                 BETFNEDIFileBrowser.Init();
                 NextEntryNo := NextEntryNo + 1;
@@ -36,7 +31,6 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                 GetFileInformations(TempNameValueBuffer."Value Long", BETFNEDIFileBrowser);
                 BETFNEDIFileBrowser.Insert();
             until TempNameValueBuffer.Next() = 0;
-        end;
     end;
 
     procedure InitFileImportFromBrowser(var BETFNEDIFileBrowser: Record "BET FN EDI File Browser")
@@ -62,7 +56,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                 GetFileInformations(BETFNEDIFileBrowser."Full File Name", TempBETFNEDIFileBrowser);
                 Clear(BETFNEDIMgt);
                 SetHideDialog(true);
-                if BETFNEDIFileBrowser."For Current Company" then begin
+                if BETFNEDIFileBrowser."For Current Company" then
                     case TempBETFNEDIFileBrowser."Message Name" of
                         BETFNEDISetup."ORDERS Message name":
                             ImportSingleEDIFile(BETFNEDISetup."ORDERS Message name", BETFNEDIFileBrowser."Full File Name");
@@ -84,17 +78,16 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                             BETFNEDIMgt.CreateEventJournalEntry(BETFNEDIEventJournal, true);
                             BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, BETFNEDIFileBrowser."Full File Name", true, UnknownMessageNameTxt, 0);
                         end;
-                    end;
-                end else begin
+                    end
+                else begin
 
                     // Fashion CZ 23.05.16 ...
                     ErrorText := StrSubstNo(IDReceiverDoesNotMatchCompanyGLNErr, BETFNEDIFileBrowser."Full File Name", CompanyName(), BETFNEDIFileBrowser."ID Receiver", BETFNEDIMgt.GetGLN(5, '', '', '', ErrorText));
                     if not GuiAllowed() then begin
                         BETFNEDIMgt.CreateEventJournalEntry(BETFNEDIEventJournal, true);
                         BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, BETFNEDIFileBrowser."Full File Name", true, ErrorText, 0);
-                    end else begin
+                    end else
                         Error(ErrorText);
-                    end;
                     // ... Fashion CZ 23.05.16
 
                 end;
@@ -106,7 +99,6 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
     procedure GetFileInformations(FullFileName: Text[250]; var BETFNEDIFileBrowser: Record "BET FN EDI File Browser")
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
-        FileManagement: Codeunit "File Management";
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ImportFileList: List of [Text];

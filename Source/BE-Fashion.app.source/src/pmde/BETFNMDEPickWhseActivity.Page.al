@@ -512,16 +512,12 @@ page 5407679 "BET FN MDE Pick Whse Activity"
             0:
                 Error(ErrorMsg); //nichts gewählt
             1: //Komm Beenden
-                begin
-                    BETFNMDEPickWhseMgt.ManuallyCompletePicking(TempBETFNMDEProcess);
-                end;
+                BETFNMDEPickWhseMgt.ManuallyCompletePicking(TempBETFNMDEProcess);
             2: //Pause
-                begin
-                    //Page schließen, Prozess kann normal wieder aufgenommen werden!
-                end;
+                ;
+            //Page schließen, Prozess kann normal wieder aufgenommen werden!
             3:
                 Error(ErrorMsg);//Abbruch
-
         end;
     end;
 

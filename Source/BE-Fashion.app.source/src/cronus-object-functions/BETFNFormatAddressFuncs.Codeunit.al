@@ -23,7 +23,7 @@ codeunit 5079419 "BET FN Format Address Funcs"
         WhsShipLine_LT.Reset();
         WhsShipLine_LT.SetRange("No.", WhsShipHeader_PT."No.");
         WhsShipLine_LT.SetFilter("Source No.", '<>%1', '');
-        if WhsShipLine_LT.FindFirst() then begin
+        if WhsShipLine_LT.FindFirst() then
             case WhsShipLine_LT."Source Document" of
                 WhsShipLine_LT."Source Document"::"Sales Order":
                     begin
@@ -45,7 +45,6 @@ codeunit 5079419 "BET FN Format Address Funcs"
                     end;
             //...BEDAV SF 10.09.15
             end;
-        end;
     end;
 
     procedure PackageShipToAddr_FN(var AddrArray: array[8] of Text[50]; var PackageHeader_PT: Record "BET FN Package Header")

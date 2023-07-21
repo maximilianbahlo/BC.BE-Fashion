@@ -21,21 +21,19 @@ codeunit 5079314 "BET FN Storage Type Upgrade"
     begin
         BETFNFashionDocument.Reset();
 
-        if BETFNFashionDocument.FindSet(true) then begin
+        if BETFNFashionDocument.FindSet(true) then
             repeat
                 BETFNFashionDocument."Storage Type Ex" := "BET FN FN Doc Stg Provider Ex".FromInteger(BETFNFashionDocument."Storage Type".AsInteger());
                 BETFNFashionDocument.Modify();
             until BETFNFashionDocument.Next() = 0;
-        end;
 
         BETFNFashionDocTypAssgd.Reset();
 
-        if BETFNFashionDocTypAssgd.FindSet(true) then begin
+        if BETFNFashionDocTypAssgd.FindSet(true) then
             repeat
                 BETFNFashionDocTypAssgd."Storage Type Ex" := "BET FN FN Doc Stg Provider Ex".FromInteger(BETFNFashionDocTypAssgd."Storage Type".AsInteger());
                 BETFNFashionDocTypAssgd.Modify();
             until BETFNFashionDocTypAssgd.Next() = 0;
-        end;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", "OnGetPerCompanyUpgradeTags", '', false, false)]

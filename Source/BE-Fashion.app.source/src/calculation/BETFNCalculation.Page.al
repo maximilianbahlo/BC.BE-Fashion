@@ -560,8 +560,6 @@ page 5138673 "BET FN Calculation"
     end;
 
     trigger OnAfterGetCurrRecord()
-    var
-        DimensionCorrectionMgt: Codeunit "Dimension Correction Mgt";
     begin
         UpdateUserDisplayName();
     end;

@@ -42,9 +42,8 @@ page 5079447 "BET FN Calendar"
                     trigger OnLookup(var Text: Text): Boolean
                     begin
                         SalesmanPurchaser_GT.Reset();
-                        if Page.RunModal(0, SalesmanPurchaser_GT) = Action::LookupOK then begin
+                        if Page.RunModal(0, SalesmanPurchaser_GT) = Action::LookupOK then
                             SalesmanPurchaserFilter_G := SalesmanPurchaser_GT.Code;
-                        end;
                         CurrPage.KalenderSubform.Page.FashionSetCalendarCodeFilter(Rec."Primary Key", SalesmanPurchaserFilter_G);
                     end;
 

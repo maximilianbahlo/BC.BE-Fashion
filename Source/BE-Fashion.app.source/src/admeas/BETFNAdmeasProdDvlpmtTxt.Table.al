@@ -84,13 +84,12 @@ table 5138694 "BET FN Admeas Prod Dvlpmt Txt"
 
         AdmeasurementScaleText_LT.Reset();
         AdmeasurementScaleText_LT.SetRange("Document No.", GetFilter("Document No."));
-        if AdmeasurementScaleText_LT.FindSet(false) then begin
+        if AdmeasurementScaleText_LT.FindSet(false) then
             repeat
                 TempCommentLine_LTT."Line No." := TempCommentLine_LTT."Line No." + 1;
                 TempCommentLine_LTT.Comment := CopyStr(AdmeasurementScaleText_LT.Description, 1, 80);
                 TempCommentLine_LTT.Insert();
             until AdmeasurementScaleText_LT.Next() = 0;
-        end;
 
         // TODO beterna KWE 11.07.19 - Derzeit eingeschränkter Funktionsumfang bis AL-Konvertierung
         BigTextDialog_LP.AddBigTextLines(TempCommentLine_LTT);
@@ -98,7 +97,7 @@ table 5138694 "BET FN Admeas Prod Dvlpmt Txt"
             BigTextDialog_LP.GetBigTextLines(TempCommentLine_LTT);
             if not AdmeasurementScaleText_LT.IsEmpty() then
                 AdmeasurementScaleText_LT.DeleteAll();
-            if TempCommentLine_LTT.Find('-') then begin
+            if TempCommentLine_LTT.Find('-') then
                 repeat
                     AdmeasurementScaleText_LT.Init();
                     AdmeasurementScaleText_LT."Document No." := GetFilter("Document No.");
@@ -106,7 +105,6 @@ table 5138694 "BET FN Admeas Prod Dvlpmt Txt"
                     AdmeasurementScaleText_LT.Description := TempCommentLine_LTT.Comment;
                     AdmeasurementScaleText_LT.Insert(true);
                 until TempCommentLine_LTT.Next() = 0;
-            end;
         end;
     end;
 }

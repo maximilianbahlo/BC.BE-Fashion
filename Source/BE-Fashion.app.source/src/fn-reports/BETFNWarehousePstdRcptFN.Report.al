@@ -110,7 +110,6 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
                 var
                     BETFNFashionSetup: Record "BET FN Fashion Setup";
                     SizesAssigned_LT: Record "BET FN Sizes Assigned";
-                    CreateVariantsandmore_LC: Codeunit "BET FN Create Vrnts And More";
                     BETCODFunctions: Codeunit "BET COD Functions";
                     BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                 begin
@@ -498,11 +497,8 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
             trigger OnAfterGetRecord()
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
-                BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
-                OutStream_L: OutStream;
-                InStream_L: InStream;
             begin
 
                 BETFNFashionSetup.Get();
@@ -630,7 +626,6 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
         PostedWhseReceiptLine_GT: Record "Posted Whse. Receipt Line";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
         TempBlob_GC: Codeunit "Temp Blob";
-        BarcodeTempBlob_GC: Codeunit "Temp Blob";
         DocNoAsBarcode_G: Text[25];
         [InDataSet]
         PrintMatrix_G: Boolean;

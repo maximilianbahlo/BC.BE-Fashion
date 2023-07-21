@@ -18,10 +18,7 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
     var
         PurchaseLine_LT: Record "Purchase Line";
         ItemChargeAssgntPurch_LC: Codeunit "Item Charge Assgnt. (Purch.)";
-        ItemChargeText_L: Text[150];
         NextCounter_L: Integer;
-        Sign_L: Decimal;
-        ReleasePurchHeader_L: Boolean;
     begin
         // Frachtkostenzeile Artikelzuschlag erstellen.
         // Aus Purchase Header
@@ -127,7 +124,6 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
         PurchaseHeader_LT: Record "Purchase Header";
         ItemChargeAssgntPurch: Record "Item Charge Assignment (Purch)";
         AssignItemChargePurch: Codeunit "Item Charge Assgnt. (Purch.)";
-        ItemChargeAssgnts: Page "Item Charge Assignment (Purch)";
         ItemChargeAssgntLineAmt: Decimal;
         ItemChargeAssignmentErr: Label 'You can only assign Item Charges for Line Types of Charge (Item).';
     begin

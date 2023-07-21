@@ -506,7 +506,7 @@ table 5079328 "BET FN Commission Calcu Ln"
             begin
                 CommissionHeader_LT.Get("Document No.");
                 if "Applies to Document No." <> '' then begin
-                    if CommissionHeader_LT.Status = CommissionHeader_LT.Status::"in Invoice/Credit Memo" then begin
+                    if CommissionHeader_LT.Status = CommissionHeader_LT.Status::"in Invoice/Credit Memo" then
                         case "Applies to Document Type" of
                             "Applies to Document Type"::"Sales Credit Memo":
                                 begin
@@ -523,8 +523,7 @@ table 5079328 "BET FN Commission Calcu Ln"
                                     FashionPurchaseInvoice_LP.Run();
                                 end;
                         end;
-                    end;
-                    if CommissionHeader_LT.Status > CommissionHeader_LT.Status::"in Invoice/Credit Memo" then begin
+                    if CommissionHeader_LT.Status > CommissionHeader_LT.Status::"in Invoice/Credit Memo" then
                         case "Applies to Document Type" of
                             "Applies to Document Type"::"Sales Credit Memo":
                                 begin
@@ -541,7 +540,6 @@ table 5079328 "BET FN Commission Calcu Ln"
                                     PostedPurchaseInvoice_LP.Run();
                                 end;
                         end;
-                    end;
                 end;
             end;
         }
@@ -679,39 +677,35 @@ table 5079328 "BET FN Commission Calcu Ln"
         SumComLine_LT.Get("Document No.", "Attached to Sum Line No.");
         case FieldNo_P of
             FieldNo("Commission %"):
-                begin
-                    if "Commission Allowed" then begin
-                        SumComLine_LT."Commission (Document)" := SumComLine_LT."Commission (Document)" + ("Commission (Document)" - xRec."Commission (Document)");
-                        SumComLine_LT."Commission (LCY)" := SumComLine_LT."Commission (LCY)" + ("Commission (LCY)" - xRec."Commission (LCY)");
-                        SumComLine_LT."Commission (Agent)" := SumComLine_LT."Commission (Agent)" + ("Commission (Agent)" - xRec."Commission (Agent)");
-                        ;
-                        SumComLine_LT."Base Amount" := SumComLine_LT."Base Amount" + ("Base Amount" - xRec."Base Amount");
-                        SumComLine_LT."Base Amount (LCY)" := SumComLine_LT."Base Amount (LCY)" + ("Base Amount (LCY)" - xRec."Base Amount (LCY)");
-                    end;
+                if "Commission Allowed" then begin
+                    SumComLine_LT."Commission (Document)" := SumComLine_LT."Commission (Document)" + ("Commission (Document)" - xRec."Commission (Document)");
+                    SumComLine_LT."Commission (LCY)" := SumComLine_LT."Commission (LCY)" + ("Commission (LCY)" - xRec."Commission (LCY)");
+                    SumComLine_LT."Commission (Agent)" := SumComLine_LT."Commission (Agent)" + ("Commission (Agent)" - xRec."Commission (Agent)");
+                    ;
+                    SumComLine_LT."Base Amount" := SumComLine_LT."Base Amount" + ("Base Amount" - xRec."Base Amount");
+                    SumComLine_LT."Base Amount (LCY)" := SumComLine_LT."Base Amount (LCY)" + ("Base Amount (LCY)" - xRec."Base Amount (LCY)");
                 end;
             FieldNo("Commission Allowed"):
-                begin
-                    if "Commission Allowed" then begin
-                        SumComLine_LT."Commission (Document)" := SumComLine_LT."Commission (Document)" + "Commission (Document)";
-                        SumComLine_LT."Commission (LCY)" := SumComLine_LT."Commission (LCY)" + "Commission (LCY)";
-                        SumComLine_LT."Commission (Agent)" := SumComLine_LT."Commission (Agent)" + "Commission (Agent)";
-                        SumComLine_LT."Base Amount" := SumComLine_LT."Base Amount" + "Base Amount";
-                        SumComLine_LT."Base Amount (LCY)" := SumComLine_LT."Base Amount (LCY)" + "Base Amount (LCY)";
+                if "Commission Allowed" then begin
+                    SumComLine_LT."Commission (Document)" := SumComLine_LT."Commission (Document)" + "Commission (Document)";
+                    SumComLine_LT."Commission (LCY)" := SumComLine_LT."Commission (LCY)" + "Commission (LCY)";
+                    SumComLine_LT."Commission (Agent)" := SumComLine_LT."Commission (Agent)" + "Commission (Agent)";
+                    SumComLine_LT."Base Amount" := SumComLine_LT."Base Amount" + "Base Amount";
+                    SumComLine_LT."Base Amount (LCY)" := SumComLine_LT."Base Amount (LCY)" + "Base Amount (LCY)";
 
-                        ComLine_LT.Reset();
-                        ComLine_LT.SetRange("Document No.", "Document No.");
-                        ComLine_LT.SetRange("Attached to Sum Line No.", "Attached to Sum Line No.");
-                        ComLine_LT.SetRange("Commission Allowed", false);
-                        ComLine_LT.SetFilter("Line No.", '<>%1', "Line No.");
-                        SumComLine_LT."Commission Allowed" := ComLine_LT.IsEmpty();
-                    end else begin
-                        SumComLine_LT."Commission (Document)" := SumComLine_LT."Commission (Document)" - "Commission (Document)";
-                        SumComLine_LT."Commission (LCY)" := SumComLine_LT."Commission (LCY)" - "Commission (LCY)";
-                        SumComLine_LT."Commission (Agent)" := SumComLine_LT."Commission (Agent)" - "Commission (Agent)";
-                        SumComLine_LT."Base Amount" := SumComLine_LT."Base Amount" - "Base Amount";
-                        SumComLine_LT."Base Amount (LCY)" := SumComLine_LT."Base Amount (LCY)" - "Base Amount (LCY)";
-                        SumComLine_LT."Commission Allowed" := false;
-                    end;
+                    ComLine_LT.Reset();
+                    ComLine_LT.SetRange("Document No.", "Document No.");
+                    ComLine_LT.SetRange("Attached to Sum Line No.", "Attached to Sum Line No.");
+                    ComLine_LT.SetRange("Commission Allowed", false);
+                    ComLine_LT.SetFilter("Line No.", '<>%1', "Line No.");
+                    SumComLine_LT."Commission Allowed" := ComLine_LT.IsEmpty();
+                end else begin
+                    SumComLine_LT."Commission (Document)" := SumComLine_LT."Commission (Document)" - "Commission (Document)";
+                    SumComLine_LT."Commission (LCY)" := SumComLine_LT."Commission (LCY)" - "Commission (LCY)";
+                    SumComLine_LT."Commission (Agent)" := SumComLine_LT."Commission (Agent)" - "Commission (Agent)";
+                    SumComLine_LT."Base Amount" := SumComLine_LT."Base Amount" - "Base Amount";
+                    SumComLine_LT."Base Amount (LCY)" := SumComLine_LT."Base Amount (LCY)" - "Base Amount (LCY)";
+                    SumComLine_LT."Commission Allowed" := false;
                 end;
         end;
         if SumComLine_LT."Base Amount (LCY)" <> 0 then

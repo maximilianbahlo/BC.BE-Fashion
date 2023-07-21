@@ -6,7 +6,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 {
     // TODO
     var
-        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        BETFNMDEGeneralMgtGlobal: Codeunit "BET FN MDE General Mgt";
 
     trigger OnRun()
     var
@@ -43,7 +43,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         WriteNextItemToPickOnMDEProcessContainer(BETFNMDEProcess);
         OnAfterInitMDEProcessFromPick(BETFNPackageHeader, BETFNMDEProcess, WarehouseActivityHeader, WarehouseDocumentNo);
     end;
-
 
     /// <summary>
     /// Get caption text for picking
@@ -86,35 +85,27 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         if IsHandled then
             exit(ErrorText = '');
 
-        if not BETFNMDEGeneralMgt.CheckScanValueFormat(Value, ErrorText) then
+        if not BETFNMDEGeneralMgtGlobal.CheckScanValueFormat(Value, ErrorText) then
             exit(false);
 
-        BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(Value);
+        BETFNMDEScannedValue := BETFNMDEGeneralMgtGlobal.WhatIsScanned(Value);
 
         case BETFNMDEScannedValue of
             BETFNMDEScannedValue::WAH:
-                begin
-                    if not ScanWhseDocument(TempBETFNMDEProcess, WarehouseActivityHeader, Value, WarehouseActivityLine, ErrorText) then
-                        exit(false);
-                end;
+                if not ScanWhseDocument(TempBETFNMDEProcess, WarehouseActivityHeader, Value, WarehouseActivityLine, ErrorText) then
+                    exit(false);
             BETFNMDEScannedValue::Bin, BETFNMDEScannedValue::EAN:
-                begin
-                    if not ScanEANandBIN(TempBETFNMDEProcess, Value, ErrorText) then
-                        exit(false);
-                end;
+                if not ScanEANandBIN(TempBETFNMDEProcess, Value, ErrorText) then
+                    exit(false);
             BETFNMDEScannedValue::Package:
-                begin
-                    if not ScanPackage(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, Value, ErrorText) then
-                        exit(false);
-                end;
-
-            else begin
+                if not ScanPackage(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, Value, ErrorText) then
+                    exit(false);
+            else
                 //solange WhatIsScanned nicht über reguläre Ausdrück funktioniert, "kann alles andere nur ein Paket sein"
                 if not ScanPackage(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, Value, ErrorText) then
                     exit(false);
-                // ErrorText := BETFNMDEGeneralMgt.GetScanValueNotValid(Value);
-                // exit(false);
-            end;
+        // ErrorText := BETFNMDEGeneralMgt.GetScanValueNotValid(Value);
+        // exit(false);
         end;
         OnAfterHandleScanFieldValidatePickWhseActivity(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, Value, ErrorText);
         exit(true);
@@ -134,7 +125,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                                     ; var WarehouseActivityLine: Record "Warehouse Activity Line"
                                     ; var ErrorText: Text): Boolean
     begin
-        if not BETFNMDEGeneralMgt.LookUpActivityHeader(WarehouseActivityHeader, TempBETFNMDEProcess, Value, Enum::"BET FN Picking Type"::"Single Order") then begin
+        if not BETFNMDEGeneralMgtGlobal.LookUpActivityHeader(WarehouseActivityHeader, TempBETFNMDEProcess, Value, Enum::"BET FN Picking Type"::"Single Order") then begin
             ErrorText := GetNoWhseDocumentFoundErrorText(Value);
             exit(false);
         end;
@@ -266,7 +257,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
             if not GetWarehouseActivityLine(WarehouseActivityHeader, WarehouseActivityLine, ErrorText) then
                 exit(false);
 
-            BETFNMDEGeneralMgt.LookUpActivityHeader(WarehouseActivityHeader, TempBETFNMDEProcess, WarehouseActivityHeader."No.", Enum::"BET FN Picking Type"::"Single Order");
+            BETFNMDEGeneralMgtGlobal.LookUpActivityHeader(WarehouseActivityHeader, TempBETFNMDEProcess, WarehouseActivityHeader."No.", Enum::"BET FN Picking Type"::"Single Order");
             InitMDEProcessFromPick(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine."Whse. Document No.");
         end;
 
@@ -403,19 +394,12 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     local procedure WriteBinProposalToWarehouseActivityLine(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary; Location: Record Location)
     var
         ItemVariant: Record "Item Variant";
-        TempSplitWarehouseActivityLine: Record "Warehouse Activity Line" temporary;
         WarehouseActivityLineToModify: Record "Warehouse Activity Line";
-        TempProcessWarehouseActivityLine: Record "Warehouse Activity Line" temporary;
         WarehouseActivityLine: Record "Warehouse Activity Line";
         TempBinContent: Record "Bin Content" temporary;
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
-        AvailQtyBin: Decimal;
         OutstandingQty: Decimal;
-        QtyToPick: Decimal;
         NextLineNo: Integer;
-        BinToPickBuffer: Code[20];
-        InventoryNotZero: Boolean;
-        SkipLoop: Boolean;
         IsHandled: Boolean;
     begin
         OnBeforeWriteBinProposalToWarehouseActivityLine(TempBETFNMDEProcess, TempWarehouseActivityLine, Location, IsHandled);
@@ -570,7 +554,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     procedure ClosePackage(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
     var
         BETFNPackageHeader: Record "BET FN Package Header";
-        BETFNGeneralScanMgt: Codeunit "BET FN General Scan Mgt";
     begin
         if TempBETFNMDEProcess."Curr. Package to Pick in" = '' then
             exit;
@@ -704,8 +687,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     /// <param name="CheckMDEProcess"></param>
     procedure FillQuantityToHandleOnWhseActivityDoc(WarehouseActivityHeader: Record "Warehouse Activity Header"; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; CheckMDEProcess: Boolean)
     var
-        ItemVariant: Record "Item Variant";
-        WarehouseActivityLine: Record "Warehouse Activity Line";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         WarehouseActionType: Enum "Warehouse Action Type";
     begin
@@ -808,12 +789,10 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                     BETFNPackageHeader.TestField("Warehouse Activity No.", WarehouseActivityHeader."No.");
                     case WarehouseActivityHeader."BET FN Picking Type" of
                         WarehouseActivityHeader."BET FN Picking Type"::"One Item Order":
-                            begin
-                                // Da in ein Container (=Paket) gescannt wird, muss der Wechsel stattfinden
-                                if BETFNPackageHeader."Shipment No." <> WarehouseActivityLine."Whse. Document No." then begin
-                                    BETFNPackageHeader."Shipment No." := WarehouseActivityLine."Whse. Document No.";
-                                    BETFNPackageHeader.Modify();
-                                end;
+                            // Da in ein Container (=Paket) gescannt wird, muss der Wechsel stattfinden
+                            if BETFNPackageHeader."Shipment No." <> WarehouseActivityLine."Whse. Document No." then begin
+                                BETFNPackageHeader."Shipment No." := WarehouseActivityLine."Whse. Document No.";
+                                BETFNPackageHeader.Modify();
                             end;
                         else
                             BETFNPackageHeader.TestField("Shipment No.", WarehouseActivityLine."Whse. Document No.");
@@ -859,21 +838,16 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     procedure FillNextForPickFieldsMDEProcessFromWhseActivityLine(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary)
     var
         Bin: Record Bin;
-        MLTOnBin: Record Bin;
-        EAN: Record "BET FN EAN";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
-        ServiceItemVariant: Record "Item Variant";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         Barcode: Code[20];
         OnePlaceHolderTextLbl: Label '%1', Comment = '%1';
-        TwoPlaceHolderTextLbl: Label '%1 | %2', Comment = '%1 %2';
         FourPlaceHolderTextLbl: Label '%1 | %2 | %3 | %4', Comment = '%1 %2 %3 %4';
         BarcodeType: Enum "BET FN Barcode Type";
         FillNextTextArray1: array[5] of Text;
         FillNextTextArray2: array[5] of Text;
-        FillNextTextArray3: array[5] of Text;
         NextText1: Text;
         NextText2: Text;
         NextText3: Text;
@@ -1219,12 +1193,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     procedure CompletePicking(var WarehouseActivityHeader: Record "Warehouse Activity Header")
     var
         Location: Record Location;
-        RegisteredWhseActivityHdr: Record "Registered Whse. Activity Hdr.";
-        NewWarehouseActivityHeader: Record "Warehouse Activity Header";
-        WarehouseActivityLineToReg: Record "Warehouse Activity Line";
-        TempWarehouseShipmentHeader: Record "Warehouse Shipment Header" temporary;
-        WhseActivityRegister: Codeunit "Whse.-Activity-Register";
-        BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
         PickFinishedMsg: Label 'Picking finished';
     begin
         //Folge Prozesse Starten
@@ -1405,7 +1373,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     procedure ShowWhsePickperBin(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
     var
         WarehouseActivityLine: Record "Warehouse Activity Line";
-        BETFNMDEWhsePickPerBin: Page "BET FN MDE Whse Pick per Bin";
     begin
         WarehouseActivityLine.Reset();
         WarehouseActivityLine.SetCurrentKey("Activity Type", "No.", "Sorting Sequence No.");
@@ -1566,9 +1533,9 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
             TempBETFNMDEProcess."Curr. Package to Pick in" = '':
                 exit(GetRegisterPackageLabel());
             TempBETFNMDEProcess."Bin Code" = '':
-                exit(BETFNMDEGeneralMgt.GetScanBinLabel());
+                exit(BETFNMDEGeneralMgtGlobal.GetScanBinLabel());
             else
-                exit(BETFNMDEGeneralMgt.GetScanEANLabel());
+                exit(BETFNMDEGeneralMgtGlobal.GetScanEANLabel());
         end;
     end;
 

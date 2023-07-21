@@ -11,7 +11,6 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Purchase Line"; RunTrigger: Boolean)
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
-        ProductionMgt_LC: Codeunit "BET FN Purchase Component Mgt";
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
     begin
         if not Rec.IsTemporary() then
@@ -26,8 +25,6 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", "OnAfterModifyEvent", '', false, false)]
     local procedure OnAfterModifyEvent_FN(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; RunTrigger: Boolean)
-    var
-        PurchaseComponentMgt_LC: Codeunit "BET FN Purchase Component Mgt";
     begin
         if not Rec.IsTemporary() then;
     end;

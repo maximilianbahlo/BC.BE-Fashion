@@ -20,7 +20,6 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ImportFileList: List of [Text];
-        ReadText: Text;
         ConstSeparator_L: Text[1];
         ConstKeyInformation_L: Text[6];
         ConstKeyHeader_L: Text[6];
@@ -60,7 +59,7 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
 
                 RecordKey_L := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
 
-                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then begin
+                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyHeader_L)) or
                        ((PreviousRecordKey_L = ConstKeyHeader_L) and (RecordKey_L = ConstKeyLine_L)) or
                        ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L in [ConstKeyLine_L, ConstKeySum_L, ConstKeyHeader_L])) or
@@ -70,7 +69,6 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
                         EDIMgt_LC.RollbackImport(Database::"BET FN IN REMADV Header", EDIEventJournal_LT."Event No.");
                         exit;
                     end;
-                end;
 
                 PreviousRecordKey_L := RecordKey_L;
 
@@ -142,9 +140,9 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
                             INREMADVHeader_LT.Modify();
                         end;
                     else begin
-                            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), 15);
-                            EDIMgt_LC.RollbackImport(Database::"BET FN IN REMADV Header", EDIEventJournal_LT."Event No.");
-                        end;
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), 15);
+                        EDIMgt_LC.RollbackImport(Database::"BET FN IN REMADV Header", EDIEventJournal_LT."Event No.");
+                    end;
                 end;
 
                 if GuiAllowed() then

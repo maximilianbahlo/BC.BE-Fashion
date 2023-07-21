@@ -38,7 +38,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         DialogMgt_L: Codeunit "BET FN Dialog Mgt";
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ImportFileList: List of [Text];
-        ReadText: Text;
         ConstSeparator_L: Text[1];
         ConstKeyInformation_L: Text[6];
         ConstKeyLine_L: Text[6];
@@ -81,7 +80,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
                 RecordKey_L := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
 
-                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then begin
+                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyLine_L)) or
                        ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L = ConstKeyLine_L)))
                     then begin
@@ -89,34 +88,31 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                         EDIMgt_LC.RollbackImport(Database::"BET FN IN PRICAT Header", EDIEventJournal_LT."Event No.");
                         exit;
                     end;
-                end;
                 PreviousRecordKey_L := RecordKey_L;
 
                 case RecordKey_L of
                     ConstKeyInformation_L:
-                        begin
-                            if EDISetup_LT."Check BTE Key Sequence" or not HeaderCreated_L then begin
-                                INPRICATHeader_LT.Init();
-                                INPRICATHeader_LT."Import Date" := Today();
-                                INPRICATHeader_LT."Import Time" := Time();
-                                INPRICATHeader_LT."File Name" := FileName_P;
-                                INPRICATHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
+                        if EDISetup_LT."Check BTE Key Sequence" or not HeaderCreated_L then begin
+                            INPRICATHeader_LT.Init();
+                            INPRICATHeader_LT."Import Date" := Today();
+                            INPRICATHeader_LT."Import Time" := Time();
+                            INPRICATHeader_LT."File Name" := FileName_P;
+                            INPRICATHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
 
-                                INPRICATHeader_LT."Record Key" := RecordKey_L;
-                                INPRICATHeader_LT."Message Name" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                                INPRICATHeader_LT."ID Receiver" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                                INPRICATHeader_LT."ID Sender" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                                INPRICATHeader_LT.Insert(true);
+                            INPRICATHeader_LT."Record Key" := RecordKey_L;
+                            INPRICATHeader_LT."Message Name" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATHeader_LT."ID Receiver" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATHeader_LT."ID Sender" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATHeader_LT.Insert(true);
 
-                                INPRICATLine_LT.Reset();
-                                INPRICATLine_LT.SetRange("Document No.", INPRICATHeader_LT."No.");
-                                INPRICATLine_LT.LockTable();
-                                if INPRICATLine_LT.FindLast() then
-                                    NextLineNo_L := INPRICATLine_LT."Line No." + 10000
-                                else
-                                    NextLineNo_L := 10000;
-                                HeaderCreated_L := true;
-                            end;
+                            INPRICATLine_LT.Reset();
+                            INPRICATLine_LT.SetRange("Document No.", INPRICATHeader_LT."No.");
+                            INPRICATLine_LT.LockTable();
+                            if INPRICATLine_LT.FindLast() then
+                                NextLineNo_L := INPRICATLine_LT."Line No." + 10000
+                            else
+                                NextLineNo_L := 10000;
+                            HeaderCreated_L := true;
                         end;
                     ConstKeyLine_L:
                         begin
@@ -426,13 +422,12 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         INPRICATLine_PT."EAN (internal)" := INPRICATLine_PT.EAN;
 
         //Prüfen, ob PRICAT mit EdiPartnerCode verarbeitet werden darf
-        if INPRICATLine_PT."EDI Partner Code" <> '' then begin
+        if INPRICATLine_PT."EDI Partner Code" <> '' then
             if EDIPartnerMgt_LC.CheckEdiPartnerBlocked(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."EDI Partner Code") then begin
                 INPRICATLine_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
                                                     EDIErrorCodesSetup_LT."No Process EDI Partner", '', '');
             end;
-        end;
 
         INPRICATLine_PT."Vendor Item No. (internal)" := INPRICATLine_PT."Vendor Item No.";
         INPRICATLine_PT."Vend. Text Item No. (internal)" := INPRICATLine_PT."Vendor Item No.";
@@ -501,7 +496,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
 
         //Überprüfen des Etikettenpreises
-        if INPRICATLine_PT."Label Price (LCY)" <> '' then begin
+        if INPRICATLine_PT."Label Price (LCY)" <> '' then
             if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INPRICATLine_PT."Label Price (LCY)")) and (DecimalBuffer_L >= 0) then
                 INPRICATLine_PT."Label Price (LCY) (internal)" := DecimalBuffer_L
             else begin
@@ -509,7 +504,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
                                                     EDIErrorCodesSetup_LT."IN PRICAT No Gr. Sales Price", '', INPRICATLine_PT.FieldCaption("Label Price (LCY)"));
             end;
-        end;
 
         //Befüllen der internen Währungscode-Felder EK
         GeneralLedgerSetup_LT.Get();
@@ -922,14 +916,13 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                 EDIErrorCodesSetup_LT."IN PRICAT No Item C Conversion", '', INPRICATLine_PT.FieldCaption("Item Category (internal)"));
             INPRICATLine_PT."Has Error" := true;
 
-        end else begin
+        end else
             //Fehlertext, da Konvertierung nicht vorhanden
             if EDIItemCatConversion_LT."Item Category Code" = '' then begin
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
                                                     EDIErrorCodesSetup_LT."IN PRICAT No Item C Conversion", '', INPRICATLine_PT.FieldCaption("Item Category (internal)"));
                 INPRICATLine_PT."Has Error" := true;
             end;
-        end;
 
 
         INPRICATLine_PT."Item Category (internal)" := EDIItemCatConversion_LT."Item Category Code";
@@ -956,7 +949,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                 EDIErrorCodesSetup_LT."IN PRICAT No Size Conversion", '', INPRICATLine_PT.FieldCaption("Size 1"));
             INPRICATLine_PT."Has Error" := true;
 
-        end else begin
+        end else
             //Fehlertext, da Konvertierung nicht vorhanden
             if (EDISizeConversion_LT."Size Run (internal)" = '') or
                (EDISizeConversion_LT."Size (internal)" = '')
@@ -965,7 +958,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                     EDIErrorCodesSetup_LT."IN PRICAT No Size Conversion", '', INPRICATLine_PT.FieldCaption("Size 1"));
                 INPRICATLine_PT."Has Error" := true;
             end;
-        end;
 
 
         INPRICATLine_PT."Size Run (internal)" := EDISizeConversion_LT."Size Run (internal)";
@@ -985,14 +977,13 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                 EDIErrorCodesSetup_LT."IN PRICAT No Season Conversion", '', INPRICATLine_PT.FieldCaption(Season));
             INPRICATLine_PT."Has Error" := true;
 
-        end else begin
+        end else
             //Fehlertext, da keine Konvertierung vorhanden
             if EDISeasonConversion_LT."Season (internal)" = '' then begin
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
                                                     EDIErrorCodesSetup_LT."IN PRICAT No Season Conversion", '', INPRICATLine_PT.FieldCaption(Season));
                 INPRICATLine_PT."Has Error" := true;
             end;
-        end;
 
 
         INPRICATLine_PT."Season (internal)" := EDISeasonConversion_LT."Season (internal)";
@@ -1011,14 +1002,13 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                 EDIErrorCodesSetup_LT."IN PRICAT No Brand Conversion", '', INPRICATLine_PT.FieldCaption("Brand/Division"));
             INPRICATLine_PT."Has Error" := true;
 
-        end else begin
+        end else
             //Fehlertext, da keine Konvertierung vorhanden
             if EDIBrandConversion_LT."Brand (internal)" = '' then begin
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
                                                     EDIErrorCodesSetup_LT."IN PRICAT No Brand Conversion", '', INPRICATLine_PT.FieldCaption("Brand/Division"));
                 INPRICATLine_PT."Has Error" := true;
             end;
-        end;
 
 
         INPRICATLine_PT."Brand (internal)" := EDIBrandConversion_LT."Brand (internal)";
@@ -1037,7 +1027,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         EDIErrorCodesSetup_LT.Get();
 
         //Überprüfen des Gewichts
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIWeight(INPRICATLine_PT."Gross Weight")) and (DecimalBuffer_L >= 0) then begin
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIWeight(INPRICATLine_PT."Gross Weight")) and (DecimalBuffer_L >= 0) then
             // Prüfen der Masseinheit des Gewichts ...
             // Wert muss KGM oder leer sein
             case true of
@@ -1050,8 +1040,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                     EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
                                                         EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(TextInFieldIsNotValidErr, INPRICATLine_PT.FieldCaption("Measuring Unit of Weights")), INPRICATLine_PT.FieldCaption("Measuring Unit of Weights"));
                 end;
-            end;
-        end else begin
+            end
+        else begin
             INPRICATLine_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
                                                 EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(TextInFieldIsNotValidErr, INPRICATLine_PT.FieldCaption("Gross Weight")), INPRICATLine_PT.FieldCaption("Gross Weight"));
@@ -1308,10 +1298,10 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                     INPRICATLine_PT.FieldError("Currency Code (Purch.)", IsNotValidErr);
 
                 GLSetup_LT.Get();
-                if CodeBuffer_L <> GLSetup_LT."LCY Code" then begin
+                if CodeBuffer_L <> GLSetup_LT."LCY Code" then
                     TempPurchaseLine_LTT."Unit Cost (LCY)" := CurrExchangeRate_LT.ExchangeAmtFCYToLCY(WorkDate(), CodeBuffer_L,
-                      INPRICATLine_PT."Catalog Price Purchase (int.)", CurrExchangeRate_LT.ExchangeRate(WorkDate(), CodeBuffer_L));
-                end else
+                      INPRICATLine_PT."Catalog Price Purchase (int.)", CurrExchangeRate_LT.ExchangeRate(WorkDate(), CodeBuffer_L))
+                else
                     TempPurchaseLine_LTT."Unit Cost (LCY)" := INPRICATLine_PT."Catalog Price Purchase (int.)";
 
                 TempPurchaseLine_LTT."BET FN Gross Sales Price LCY" := INPRICATLine_PT."Suggested Retail Price (int.)";
@@ -1539,9 +1529,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 end;
             end;
             // // Preisänderung Einkaufspreis
-            if EDISetup_LT."Create Master Data" then begin
+            if EDISetup_LT."Create Master Data" then
                 UpdatePurchasePriceV16(INPRICATLine_PT);
-            end;
         end else begin
             // Artikelvariante ist neu
             // Anlage von Verkaufspreis
@@ -1599,7 +1588,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             PriceListLine.SetFilter("Starting Date", '%1|<=%2', 0D, INPRICATLine_PT."Starting Date Price (int.)");
             PriceListLine.SetRange("Currency Code", INPRICATLine_PT."Currency Code (Purchase)");
             PriceListLine.LockTable();
-            if PriceListLine.FindLast() then begin
+            if PriceListLine.FindLast() then
                 // Falls EK-Preis unterschiedlich wird dieser aktualisiert...
                 if (PriceListLine."Direct Unit Cost" <> INPRICATLine_PT."Catalog Price Purchase (int.)") and
                 (INPRICATLine_PT."Catalog Price Purchase (int.)" > 0)
@@ -1607,7 +1596,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                     PriceListLine."Direct Unit Cost" := INPRICATLine_PT."Catalog Price Purchase (int.)";
                     PriceListLine.Modify();
                 end;
-            end;
         end;
     end;
 
@@ -1674,7 +1662,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     local procedure CreatePurchasePriceListHeader(var PriceListHeader: Record "Price List Header"; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
     var
-        GeneralLedgerSetup: Record "General Ledger Setup";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
         PriceListManagement: Codeunit "Price List Management";
         DefaultPriceListCode: Code[20];
@@ -1691,7 +1678,36 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                         Error(PriceListMissingErr)
                 end;
             BETFNEDISetup."Purchase Price List Type"::"New Price List":
-                begin
+                BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
+                                                            Description,
+                                                            Enum::"Price Source Group"::Vendor,
+                                                            Enum::"Price Source Type"::Vendor,
+                                                            VendorNo,
+                                                            Enum::"Price Type"::Purchase,
+                                                            CurrencyCode,
+                                                            StartingDate,
+                                                            0D,
+                                                            Enum::"Price Status"::Draft,
+                                                            Enum::"Price Amount Type"::Price,
+                                                            false,
+                                                            BETFNSourceType, // BET FN Source Type
+                                                            BETFNSourceNo, // BET FN Source No
+                                                            BETFNSourceLineNo, // BET FN Source Line No
+                                                            BETFNSourceId, // BET FN Source ID
+                                                            false);
+            BETFNEDISetup."Purchase Price List Type"::"Existing Price List":
+                if not BETFNHelpersPriceCalc.FindPriceListHeader(PriceListHeader,
+                                         Enum::"Price Source Group"::Vendor,
+                                        Enum::"Price Source Type"::Vendor,
+                                        VendorNo,
+                                        Enum::"Price Type"::Purchase,
+                                        CurrencyCode,
+                                        StartingDate,
+                                        0D,
+                                        Enum::"Price Status"::Draft,
+                                        Enum::"Price Amount Type"::Price
+                                        )
+                then
                     BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
                                                                 Description,
                                                                 Enum::"Price Source Group"::Vendor,
@@ -1709,39 +1725,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                                 BETFNSourceLineNo, // BET FN Source Line No
                                                                 BETFNSourceId, // BET FN Source ID
                                                                 false);
-                end;
-            BETFNEDISetup."Purchase Price List Type"::"Existing Price List":
-                begin
-                    if not BETFNHelpersPriceCalc.FindPriceListHeader(PriceListHeader,
-                                             Enum::"Price Source Group"::Vendor,
-                                            Enum::"Price Source Type"::Vendor,
-                                            VendorNo,
-                                            Enum::"Price Type"::Purchase,
-                                            CurrencyCode,
-                                            StartingDate,
-                                            0D,
-                                            Enum::"Price Status"::Draft,
-                                            Enum::"Price Amount Type"::Price
-                                            )
-                    then
-                        BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
-                                                                    Description,
-                                                                    Enum::"Price Source Group"::Vendor,
-                                                                    Enum::"Price Source Type"::Vendor,
-                                                                    VendorNo,
-                                                                    Enum::"Price Type"::Purchase,
-                                                                    CurrencyCode,
-                                                                    StartingDate,
-                                                                    0D,
-                                                                    Enum::"Price Status"::Draft,
-                                                                    Enum::"Price Amount Type"::Price,
-                                                                    false,
-                                                                    BETFNSourceType, // BET FN Source Type
-                                                                    BETFNSourceNo, // BET FN Source No
-                                                                    BETFNSourceLineNo, // BET FN Source Line No
-                                                                    BETFNSourceId, // BET FN Source ID
-                                                                    false);
-                end;
             else
                 OnCreatePurchasePriceListHeaderPriceListType(PriceListHeader, Description, CurrencyCode, VendorNo, StartingDate);
         end;
@@ -1776,7 +1759,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     end;
 
     local procedure CreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
-                                                                                                                                                                                       StartingDate: Date; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
+                                               StartingDate: Date; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
     var
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
         PriceListManagement: Codeunit "Price List Management";
@@ -1794,14 +1777,43 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                         Error(PriceListMissingErr)
                 end;
             BETFNEDISetup."Sales Price List Type"::"New Price List":
-                begin
+                BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
+                                                            Description,
+                                                            Enum::"Price Source Group"::Customer,
+                                                            PriceSourceType,
+                                                            SourceNo,
+                                                            Enum::"Price Type"::Sale,
+                                                            CurrencyCode,
+                                                            StartingDate,
+                                                            0D,
+                                                            Enum::"Price Status"::Draft,
+                                                            Enum::"Price Amount Type"::Price,
+                                                            false,
+                                                            BETFNSourceType, // BET FN Source Type
+                                                            BETFNSourceNo, // BET FN Source No
+                                                            BETFNSourceLineNo, // BET FN Source Line No
+                                                            BETFNSourceId, // BET FN Source ID
+                                                            false);
+            BETFNEDISetup."Sales Price List Type"::"Existing Price List":
+                if not BETFNHelpersPriceCalc.FindPriceListHeader(PriceListHeader,
+                                        Enum::"Price Source Group"::Customer,
+                                        PriceSourceType,
+                                        SourceNo,
+                                        Enum::"Price Type"::Sale,
+                                        CurrencyCode, // always LCY
+                                        StartingDate,
+                                        0D,
+                                        Enum::"Price Status"::Draft,
+                                        Enum::"Price Amount Type"::Price
+                                        )
+                then
                     BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
                                                                 Description,
                                                                 Enum::"Price Source Group"::Customer,
                                                                 PriceSourceType,
                                                                 SourceNo,
                                                                 Enum::"Price Type"::Sale,
-                                                                CurrencyCode,
+                                                                CurrencyCode, // always LCY
                                                                 StartingDate,
                                                                 0D,
                                                                 Enum::"Price Status"::Draft,
@@ -1812,39 +1824,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                                 BETFNSourceLineNo, // BET FN Source Line No
                                                                 BETFNSourceId, // BET FN Source ID
                                                                 false);
-                end;
-            BETFNEDISetup."Sales Price List Type"::"Existing Price List":
-                begin
-                    if not BETFNHelpersPriceCalc.FindPriceListHeader(PriceListHeader,
-                                            Enum::"Price Source Group"::Customer,
-                                            PriceSourceType,
-                                            SourceNo,
-                                            Enum::"Price Type"::Sale,
-                                            CurrencyCode, // always LCY
-                                            StartingDate,
-                                            0D,
-                                            Enum::"Price Status"::Draft,
-                                            Enum::"Price Amount Type"::Price
-                                            )
-                    then
-                        BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
-                                                                    Description,
-                                                                    Enum::"Price Source Group"::Customer,
-                                                                    PriceSourceType,
-                                                                    SourceNo,
-                                                                    Enum::"Price Type"::Sale,
-                                                                    CurrencyCode, // always LCY
-                                                                    StartingDate,
-                                                                    0D,
-                                                                    Enum::"Price Status"::Draft,
-                                                                    Enum::"Price Amount Type"::Price,
-                                                                    false,
-                                                                    BETFNSourceType, // BET FN Source Type
-                                                                    BETFNSourceNo, // BET FN Source No
-                                                                    BETFNSourceLineNo, // BET FN Source Line No
-                                                                    BETFNSourceId, // BET FN Source ID
-                                                                    false);
-                end;
             else
                 OnCreateSalesPriceListHeaderPriceListType(PriceListHeader, Description, BETFNEDISetup, CurrencyCode, PriceSourceType, SourceNo, StartingDate);
         end;
@@ -1853,16 +1832,13 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     end;
 
     local procedure CreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
-                                                                                                                                                                                                   StartingDate: Date;
-                                                                                                                                                                                                   GrSalesPrice: Decimal;
-                                                                                                                                                                                                   SuggestedRetailPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
+                                             StartingDate: Date; GrSalesPrice: Decimal; SuggestedRetailPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
     var
         PriceListLine: Record "Price List Line";
         CustomerPriceGroup: Record "Customer Price Group";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
         NextLineNo: Integer;
         IsHandled: Boolean;
-        Description: Text[250];
     begin
         IsHandled := false;
         OnBeforeCreateSalesPriceListLine(PriceListHeader, ItemNo, VariantCode, UOMCode, CurrencyCode, PriceSourceType, SourceNo, StartingDate, GrSalesPrice, SuggestedRetailPrice, IsHandled);
@@ -1937,8 +1913,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         //Funktion zum archivieren eines IN PRICAT Belegs...
         INPRICATHeader_LT.Reset();
         INPRICATHeader_LT.SetRange("No.", INPRICATHeader_PT."No.");
-        if INPRICATHeader_LT.FindSet(true) then begin
-            if GuiAllowed() then begin
+        if INPRICATHeader_LT.FindSet(true) then
+            if GuiAllowed() then
                 if Confirm(StrSubstNo(ArchivePricatDocumentQst, INPRICATHeader_LT."No."), false) then begin
                     //1. Setzen des Manuellen archivieren Kennzeichens auf den Zeilen..
                     INPRICATLine_LT.Reset();
@@ -1950,8 +1926,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                         INPRICATHeader_LT.FindSet(true);
 
                 end;
-            end;
-        end;
     end;
 
     procedure SetHideDialog(HideDialog_P: Boolean)

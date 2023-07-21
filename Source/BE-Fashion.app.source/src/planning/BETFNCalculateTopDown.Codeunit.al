@@ -65,10 +65,9 @@ codeunit 5138639 "BET FN Calculate Top Down"
         //### Überschreiben der bereits eingegebenen Planzahlen auf unteren Ebenen zu vermeiden:
         //### 070731
         if PlanDoc_LT.Get(PlanView_RT.GetFilter("Planning Document No.")) and
-          (PlanDoc_LT."Distribution Type" <> PlanDoc_LT."Distribution Type"::Planwerte) then begin
+          (PlanDoc_LT."Distribution Type" <> PlanDoc_LT."Distribution Type"::Planwerte) then
             if not Confirm(DistributeQst, false, PlanDoc_LT."Distribution Type") then
                 exit;
-        end;
 
         //### BEDAV LINK 120502...
         NoOfLines_G := 0;
@@ -131,12 +130,11 @@ codeunit 5138639 "BET FN Calculate Top Down"
 
         //### BEDAV ASH 160108... Umsatzanteile aller Viewzeilen  neu berechnen
         PlanView_RT.SetRange(Changed);
-        if PlanView_RT.FindSet(true) then begin
+        if PlanView_RT.FindSet(true) then
             repeat
                 CalcPlanValues_LC.CalcTotalPlanSalesAmount(PlanView_RT, true);
                 PlanView_RT.Modify();
             until PlanView_RT.Next() = 0;
-        end;
         //### ...BEDAV ASH 160108
     end;
 
@@ -237,12 +235,10 @@ codeunit 5138639 "BET FN Calculate Top Down"
 
         i_L := 1;
         //### Summen berechnen
-        if PlanCube_LT.FindFirst() then begin
+        if PlanCube_LT.FindFirst() then
             case PlanDoc_PT."Distribution Type" of
                 PlanDoc_PT."Distribution Type"::Vergleichswerte:
-                    begin
-                        CalcTotalsPreviousYear(PlanCube_LT, PlanDoc_PT, PlanView_PT, SumArray_L);
-                    end;
+                    CalcTotalsPreviousYear(PlanCube_LT, PlanDoc_PT, PlanView_PT, SumArray_L);
 
                 //### BEDAV LINK 120502_2...
                 PlanDoc_PT."Distribution Type"::Planwerte:
@@ -254,8 +250,8 @@ codeunit 5138639 "BET FN Calculate Top Down"
                         end;
                     end;
             //### ...BEDAV LINK 120502_2
-            end;
-        end else
+            end
+        else
             Error(PlanCubeNotFoundErr);
 
         //### jetzt Daten runterrechnen (Summen verteilen)
@@ -271,19 +267,14 @@ codeunit 5138639 "BET FN Calculate Top Down"
                 Window_G.Update(2, count_L * 100);
                 case PlanDoc_PT."Distribution Type" of
                     PlanDoc_PT."Distribution Type"::Vergleichswerte:
-                        begin
-                            DistributePreviousYear(PlanCube_LT, RefCube_LT, PlanView_PT, SumArray_L, lines_L, datetime_P, PlanDoc_PT."No. of Date-Records");
-                        end;
-
+                        DistributePreviousYear(PlanCube_LT, RefCube_LT, PlanView_PT, SumArray_L, lines_L, datetime_P, PlanDoc_PT."No. of Date-Records");
                     //### BEDAV LINK 120502_2...
                     PlanDoc_PT."Distribution Type"::Planwerte:
-                        begin
-                            if PlanSetup_LT."Show Fixed Column" then
-                                DistributePlanFixed(PlanCube_LT, PlanView_PT, lines_L, datetime_P,
-                                                    PlanDoc_PT."No. of Date-Records", SumArrayDelta_L, SumArrayDistr_L)
-                            else
-                                DistributePlan(PlanCube_LT, PlanView_PT, SumArray_L, lines_L, datetime_P, PlanDoc_PT."No. of Date-Records");
-                        end;
+                        if PlanSetup_LT."Show Fixed Column" then
+                            DistributePlanFixed(PlanCube_LT, PlanView_PT, lines_L, datetime_P,
+                                                PlanDoc_PT."No. of Date-Records", SumArrayDelta_L, SumArrayDistr_L)
+                        else
+                            DistributePlan(PlanCube_LT, PlanView_PT, SumArray_L, lines_L, datetime_P, PlanDoc_PT."No. of Date-Records");
                 //### ...BEDAV LINK 120502_2
                 end;
 
@@ -1130,9 +1121,8 @@ codeunit 5138639 "BET FN Calculate Top Down"
         //### der Rest, der bleibt, kann verteilt werden
 
         //### DeltaArray beinhaltet die Verteilbasis der nicht fixierten Zeilen (WIE wird verteilt):
-        for i_L := 1 to ArrayLen(SumArray_P) do begin
+        for i_L := 1 to ArrayLen(SumArray_P) do
             SumArrayDelta_R[i_L] := SumArray_P[i_L] - SumArrayFixed_P[i_L];
-        end;
 
         //### DistrArray beinhaltet die Differenz aus zuverteilendem Wert und fixiertem Wert (WAS wird verteilt):
         //### VK Anfangsbestand:
@@ -1236,7 +1226,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         PlanViewSum_LT.Init();
         PlanViewSum_LT := PlanView_PT;
 
-        if PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Planning Document" then begin
+        if PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Planning Document" then
             if PlanView_PT.Date <> 0D then begin
 
                 if PlanCube_RT.Date = 0D then begin              //### "Plan N VK Anfangsbestand"
@@ -1347,8 +1337,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                     else
                         PlanCube_RT."Plan Cost Init. Inv." := 0;
             end;
-
-        end;
 
         if Sum_Array_P[4] = 0 then                       //### "Plan VK Umsatz" :
             PlanCube_RT."Plan Sales Amount" := PlanViewSum_LT."Plan Sales Amount" / lines_P
@@ -1505,7 +1493,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         PlanViewSum_LT.Init();
         PlanViewSum_LT := PlanView_PT;
 
-        if PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Planning Document" then begin
+        if PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Planning Document" then
             if PlanView_PT.Date <> 0D then begin
 
                 if PlanCube_RT.Date = 0D then begin               //### "Plan N VK Anfangsbestand"
@@ -1600,7 +1588,6 @@ codeunit 5138639 "BET FN Calculate Top Down"
                     end else
                         PlanCube_RT."Plan Cost Init. Inv." := 0;
             end;
-        end;
 
 
         //### Umsatz VK:

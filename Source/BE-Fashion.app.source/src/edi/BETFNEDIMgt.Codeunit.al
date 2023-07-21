@@ -204,63 +204,46 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDISetup_LT.Get();
 
         case TableID_P of
-
             Database::"BET FN IN PRICAT Line":
-                begin
-                    if not EDISetup_LT."Process IN PRICAT" then begin
-                        ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN PRICAT"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN PRICAT");
-                        exit(false);
-                    end;
+                if not EDISetup_LT."Process IN PRICAT" then begin
+                    ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN PRICAT"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN PRICAT");
+                    exit(false);
                 end;
             Database::"BET FN IN ORDRSP Header":
-                begin
-                    if not EDISetup_LT."Process IN ORDRSP" then begin
-                        ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN ORDRSP"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN ORDRSP");
-                        exit(false);
-                    end;
+                if not EDISetup_LT."Process IN ORDRSP" then begin
+                    ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN ORDRSP"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN ORDRSP");
+                    exit(false);
                 end;
             Database::"BET FN IN DESADV Header":
-                begin
-                    if not EDISetup_LT."Process IN DESADV" then begin
-                        ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN DESADV"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN DESADV");
-                        exit(false);
-                    end;
+                if not EDISetup_LT."Process IN DESADV" then begin
+                    ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN DESADV"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN DESADV");
+                    exit(false);
                 end;
             Database::"BET FN IN INVOIC Header":
-                begin
-                    if not EDISetup_LT."Process IN INVOIC" then begin
-                        ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN INVOIC"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN INVOIC");
-                        exit(false);
-                    end;
+                if not EDISetup_LT."Process IN INVOIC" then begin
+                    ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN INVOIC"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN INVOIC");
+                    exit(false);
                 end;
             Database::"BET FN IN SLSRPT Header":
-                begin
-                    if not EDISetup_LT."Process IN SLSRPT" then begin
-                        ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN SLSRPT"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN SLSRPT");
-                        exit(false);
-                    end;
+                if not EDISetup_LT."Process IN SLSRPT" then begin
+                    ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN SLSRPT"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN SLSRPT");
+                    exit(false);
                 end;
             Database::"BET FN IN REMADV Header":
-                begin
-                    if not EDISetup_LT."Process IN REMADV" then begin
-                        ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN REMADV"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN REMADV");
-                        exit(false);
-                    end;
+                if not EDISetup_LT."Process IN REMADV" then begin
+                    ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN REMADV"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN REMADV");
+                    exit(false);
                 end;
             Database::"BET FN IN INVRPT Header":
-                begin
-                    if not EDISetup_LT."Process IN INVRPT" then begin
-                        ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN INVRPT"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN INVRPT");
-                        exit(false);
-                    end;
+                if not EDISetup_LT."Process IN INVRPT" then begin
+                    ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN INVRPT"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN INVRPT");
+                    exit(false);
                 end;
             // BEDAV BL 06.04.2016 ...
             Database::"BET FN IN ORDERS Header":
-                begin
-                    if not EDISetup_LT."Process IN ORDERS" then begin
-                        ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN ORDERS"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN ORDERS");
-                        exit(false);
-                    end;
+                if not EDISetup_LT."Process IN ORDERS" then begin
+                    ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN ORDERS"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN ORDERS");
+                    exit(false);
                 end;
             // BEDAV BL 06.04.2016
             else begin
@@ -574,7 +557,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         if StartFieldNo_P = 0 then
             exit(false);
 
-        for ColIndex_L := StartFieldNo_P to EndFieldNo_P do begin
+        for ColIndex_L := StartFieldNo_P to EndFieldNo_P do
             if RecRef_PTR.FieldExist(ColIndex_L) then begin
                 FieldRef_LFR := RecRef_PTR.Field(ColIndex_L);
                 if ColIndex_L < EndFieldNo_P then
@@ -582,7 +565,6 @@ codeunit 5079459 "BET FN EDI Mgt"
                 else
                     Line_P := Line_P + Format(FieldRef_LFR.Value());
             end;
-        end;
 
         if AddBOM_P then
             AddBOM(Line_P);
@@ -846,9 +828,8 @@ codeunit 5079459 "BET FN EDI Mgt"
 
         if EDIPartner_LT.Get(EdiPartnerCode_P) and
            (EDIPartner_LT."Create Documents LCY")
-        then begin
+        then
             CurrencyFactor_RP := CurrencyExchangeRate_LT.ExchangeRate(Date_P, CurrencyCode_P);
-        end;
 
         exit(CurrencyFactor_RP);
     end;
@@ -1029,12 +1010,11 @@ codeunit 5079459 "BET FN EDI Mgt"
                     exit(false);
                 end;
 
-        if (InternalParticipantNo_P = '') then begin
+        if (InternalParticipantNo_P = '') then
             if (SourceType_P <> SourceType_P::"Own ILN") then begin
                 ErrorText_P := StrSubstNo(NoInternalParticipantForGlnErr, GLN_P, SourceType_P);
                 exit(false);
             end;
-        end;
 
         exit(true);
     end;
@@ -1076,12 +1056,11 @@ codeunit 5079459 "BET FN EDI Mgt"
                     exit(false);
                 end;
 
-        if (InternalParticipantNo_P = '') then begin
+        if (InternalParticipantNo_P = '') then
             if (SourceType_P <> SourceType_P::"Own ILN") then begin
                 ErrorText_P := StrSubstNo(NoInternalParticipantForGlnErr, GLN_P, SourceType_P);
                 exit(false);
             end;
-        end;
 
         exit(true);
     end;
@@ -1196,7 +1175,6 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     procedure GetLastFieldNo(Variant_PV: Variant): Integer
     var
-        Field_LT: Record "Field";
         RecRef_LTR: RecordRef;
         LastFieldNo: Integer;
         IsHandled: Boolean;
@@ -1266,13 +1244,12 @@ codeunit 5079459 "BET FN EDI Mgt"
         if StrPos(Line_P, Separator_P) <> 0 then begin
             Token_L := CopyStr(Line_P, 1, StrPos(Line_P, Separator_P) - StrLen(Separator_P));
             Line_P := CopyStr(Line_P, StrPos(Line_P, Separator_P) + StrLen(Separator_P));
-        end else begin
+        end else
             if StrLen(Line_P) > 0 then begin
                 Token_L := Line_P;
                 Line_P := '';
             end else
                 Token_L := ''; // für fehlender Inhalt
-        end;
         exit(Ansi2Ascii(Token_L));
     end;
 
@@ -1948,9 +1925,8 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     procedure PadStringfromLeft(StringToPad_P: Text[250]; Filler_P: Text[1]; Length_P: Integer): Text[250]
     begin
-        while StrLen(StringToPad_P) < Length_P do begin
+        while StrLen(StringToPad_P) < Length_P do
             StringToPad_P := Filler_P + StringToPad_P;
-        end;
 
         exit(StringToPad_P);
     end;
@@ -2145,33 +2121,28 @@ codeunit 5079459 "BET FN EDI Mgt"
         // BEDAV CZ 10.02.16
         EDIColourConversion_LT.Reset();
         EDIColourConversion_LT.SetRange("Vendor No. internal", VendorNo_P);
-        if not EDIColourConversion_LT.IsEmpty() then begin
+        if not EDIColourConversion_LT.IsEmpty() then
             EDIColourConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
-        end;
 
         EDISizeConversion_LT.Reset();
         EDISizeConversion_LT.SetRange("Vendor No. internal", VendorNo_P);
-        if not EDISizeConversion_LT.IsEmpty() then begin
+        if not EDISizeConversion_LT.IsEmpty() then
             EDISizeConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
-        end;
 
         EDIItemCategoryConversion_LT.Reset();
         EDIItemCategoryConversion_LT.SetRange("Vendor No. internal", VendorNo_P);
-        if not EDIItemCategoryConversion_LT.IsEmpty() then begin
+        if not EDIItemCategoryConversion_LT.IsEmpty() then
             EDIItemCategoryConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
-        end;
 
         EDIBrandConversion_LT.Reset();
         EDIBrandConversion_LT.SetRange("Vendor No. internal", VendorNo_P);
-        if not EDIBrandConversion_LT.IsEmpty() then begin
+        if not EDIBrandConversion_LT.IsEmpty() then
             EDIBrandConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
-        end;
 
         EDISeasonConversion_LT.Reset();
         EDISeasonConversion_LT.SetRange("Vendor No. internal", VendorNo_P);
-        if not EDISeasonConversion_LT.IsEmpty() then begin
+        if not EDISeasonConversion_LT.IsEmpty() then
             EDISeasonConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
-        end;
     end;
 
     [IntegrationEvent(false, false)]

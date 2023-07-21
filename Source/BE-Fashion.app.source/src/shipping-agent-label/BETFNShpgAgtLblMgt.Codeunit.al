@@ -1159,13 +1159,10 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             SalBufferHeader_PTT."Interface Type"::"Swiss Post":
                 Error(ParcelTrackingNotAvailableForInterfaceErr, SalBufferHeader_PTT."Interface Type");
             SalBufferHeader_PTT."Interface Type"::FedEx:
-                begin
-                    Error(ParcelTrackingNotAvailableForInterfaceErr, SalBufferHeader_PTT."Interface Type");
-                end;
+                Error(ParcelTrackingNotAvailableForInterfaceErr, SalBufferHeader_PTT."Interface Type");
             else
                 Error(UnknownInterfaceTypeErr, SalBufferHeader_PTT."Interface Type");
         end;
-
     end;
 
     procedure TrackParcel_Package(PackageHeader_PT: Record "BET FN Package Header")
@@ -1910,9 +1907,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     procedure Base64ToFile(TempBlob: Codeunit "Temp Blob"; FilePath: Text; Rotate: Boolean): Boolean
     var
-        Image: Codeunit Image;
         InStream: InStream;
-        OutStream: OutStream;
     begin
         if TempBlob.Length() = 0 then
             exit(false);
@@ -2604,7 +2599,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         TempBlob: Codeunit "Temp Blob";
         HttpClient: HttpClient;
         HttpContent: HttpContent;
-        HttpRequestHeaders, HttpContentHeaders : HttpHeaders;
+        HttpContentHeaders: HttpHeaders;
         HttpRequestMessage_L: HttpRequestMessage;
         HttpResponseMessage_L: HttpResponseMessage;
         InStream: InStream;
@@ -2631,16 +2626,14 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
         HttpRequestMessage_L.SetRequestUri(Url);
 
-        if BasicAuth then begin
+        if BasicAuth then
             if (Username <> '') and (Password <> '') then begin
                 AuthString := StrSubstNo(Format2Lbl, Base64Convert.ToBase64(StrSubstNo(Format1Lbl, Username, Password)));
                 HttpClient.DefaultRequestHeaders().Add('Authorization', AuthString);
             end;
-        end;
 
-        if WebRequestHost <> '' then begin
+        if WebRequestHost <> '' then
             HttpClient.DefaultRequestHeaders.Add('Host', WebRequestHost);
-        end;
 
         if ContentType <> '' then
             HttpContentHeaders.Add('Content-Type', ContentType);
@@ -2701,7 +2694,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         Request: BigText;
         HttpClient: HttpClient;
         HttpContent: HttpContent;
-        HttpRequestHeaders, HttpContentHeaders : HttpHeaders;
+        HttpContentHeaders: HttpHeaders;
         HttpRequestMessage_L: HttpRequestMessage;
         HttpResponseMessage_L: HttpResponseMessage;
         InStream: InStream;
@@ -2734,16 +2727,14 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
         HttpRequestMessage_L.SetRequestUri(Url);
 
-        if BasicAuth then begin
+        if BasicAuth then
             if (Username <> '') and (Password <> '') then begin
                 AuthString := StrSubstNo(Format2Lbl, Base64Convert.ToBase64(StrSubstNo(Format1Lbl, Username, Password)));
                 HttpClient.DefaultRequestHeaders().Add('Authorization', AuthString);
             end;
-        end;
 
-        if WebRequestHost <> '' then begin
+        if WebRequestHost <> '' then
             HttpClient.DefaultRequestHeaders.Add('Host', WebRequestHost);
-        end;
 
         if ContentType <> '' then
             HttpContentHeaders.Add('Content-Type', ContentType);
@@ -2881,7 +2872,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     procedure SaveRestRequestToFile(var Parameter_P: Text; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; FileNamePart_P: Text; FileExt_P: Text; InterfaceType_P: Enum "BET FN Shipping Agent") FileName_R: Text[250]
     var
         TempBlob_LC: Codeunit "Temp Blob";
-        InStream_L: InStream;
         OutStream_L: OutStream;
     begin
         if not SalSetup_PT."Archive Request Files" then
@@ -3608,11 +3598,8 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     procedure PrintFile(SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; FilePath_P: Text; Printer_P: Text; LabelFileType_P: Enum "BET FN Shpg Agt Lbl File Type"; InterfaceType_P: Enum "BET FN Shipping Agent"; Preview_P: Boolean)
     var
-        DefaultPrinter_L: Text;
-        TestPrinter_L: Text;
         Zpl2PdfFilePath_L: Text;
         FileTypeCannotBePrintedErr: Label 'File type %1 cannot be printed.', Comment = '%1';
-        PleaseWaitQst: Label 'Please wait until %1 labels have been printed.\Once you have all labels, please confirm with "Yes".', Comment = '%1';
     begin
         case LabelFileType_P of
             LabelFileType_P::PDF:
@@ -4661,8 +4648,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         RequestText2_L: BigText;
         RequestText3_L: BigText;
         Response: BigText;
-        File_L: File;
-        InStream_L: InStream;
         HttpMethod_L: Option GET,POST;
         URL_L: Text;
         RequestWasNotPossibleErr: Label 'The request "ZPL to image" failed.\\Status %1\\%2', Comment = '%1 %2';

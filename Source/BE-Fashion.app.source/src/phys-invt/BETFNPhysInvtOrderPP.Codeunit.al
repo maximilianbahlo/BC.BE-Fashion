@@ -41,7 +41,6 @@ codeunit 5079256 "BET FN Phys Invt Order-P P"
         PhysInvtOrderHeader: Record "Phys. Invt. Order Header";
         PstdPhysInvtOrderHdr: Record "Pstd. Phys. Invt. Order Hdr";
         DocPrint: Codeunit "Document-Print";
-        PhysInvtOrderPost: Codeunit "Phys. Invt. Order-Post";
         ConfirmPostQst: Label 'Do you want to post and print the order?';
 
     [IntegrationEvent(false, false)]

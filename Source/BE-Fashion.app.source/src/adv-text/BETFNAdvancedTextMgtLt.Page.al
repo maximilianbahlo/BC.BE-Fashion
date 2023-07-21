@@ -190,9 +190,8 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
             Object_LT.Reset();
             Object_LT.SetRange("Object Type", Object_LT."Object Type"::Table);
             Object_LT.SetRange("Object ID", Rec."Source Table");
-            if Object_LT.FindFirst() then begin
+            if Object_LT.FindFirst() then
                 SourceTableCaption_G := Object_LT."Object Caption";
-            end;
         end;
     end;
 
@@ -205,7 +204,7 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
         i: Integer;
     begin
         Clear(Caption_G);
-        for i := 1 to ArrayLen(Caption_G) do begin
+        for i := 1 to ArrayLen(Caption_G) do
             case i of
                 1:
                     Caption_G[i] := Rec."Source Field 1 Caption";
@@ -218,7 +217,6 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
                 else
                     Caption_G[i] := '';
             end;
-        end;
     end;
 
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text[30]

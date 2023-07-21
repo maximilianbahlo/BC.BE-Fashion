@@ -77,7 +77,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         CustLedgerEntry_LT.SetRange("Customer No.", InvoiceListHeader_PT."Bill-to Customer No.");
         // ...beterna CLI 02.10.19
 
-        if CustLedgerEntry_LT.FindSet(true) then begin
+        if CustLedgerEntry_LT.FindSet(true) then
             repeat
                 DocExists_L := false;
                 DocType_L := 0;
@@ -133,7 +133,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
                     InvoiceListLine_LT.Insert();
                 end;
             until CustLedgerEntry_LT.Next() = 0;
-        end;
     end;
 
     procedure CheckIfDocumentIsInInvoiceList(SourceDocumentType_P: Integer; SourceDocumentNo_P: Code[20]): Boolean
@@ -160,7 +159,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
     var
         Customer_LT: Record Customer;
         DocumentMailing_LC: Codeunit "Document-Mailing";
-        FileManagement: Codeunit "File Management";
         TempBlob: Codeunit "Temp Blob";
         RecRef: RecordRef;
         AttachmentStream: InStream;
@@ -178,9 +176,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
             //    end;
             // ...beterna CLI 02.10.19
             InvoiceListHeader_PT."Bill-to Customer No." <> '':
-                begin
-                    Customer_LT.Get(InvoiceListHeader_PT."Bill-to Customer No.");
-                end;
+                Customer_LT.Get(InvoiceListHeader_PT."Bill-to Customer No.");
         end;
 
         Customer_LT.TestField("E-Mail");
@@ -266,9 +262,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
-        FileManagement_LC: Codeunit "File Management";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        FileManagement: Codeunit "File Management";
         DataCompression: Codeunit "Data Compression";
         ZipTempBlob: Codeunit "Temp Blob";
         TempBlob: Codeunit "Temp Blob";
@@ -279,7 +273,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         ZipOutStream: OutStream;
         // Path_L: Text;
         File_L: Text;
-        SaveDocumentAsTxt: Label 'Save documents as';
         CreatingPDFDocumentsTxt: Label 'Creating PDF Documents for %1s...', Comment = '%1';
         ToFile: Text;
     begin
@@ -288,7 +281,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         // Sales Invoices
         ReportSelections_LT.Reset();
         ReportSelections_LT.SetRange(Usage, ReportSelections_LT.Usage::"S.Invoice");
-        if ReportSelections_LT.FindSet() then begin
+        if ReportSelections_LT.FindSet() then
             repeat
                 if (ReportSelections_LT."Report ID" <> 0) then begin
                     InvoiceListLine_LT.Reset();
@@ -314,13 +307,12 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
                     end;
                 end;
             until ReportSelections_LT.Next() = 0;
-        end;
 
         Clear(DialogMgt_LC);
         //credit memos
         ReportSelections_LT.Reset();
         ReportSelections_LT.SetRange(Usage, ReportSelections_LT.Usage::"S.Cr.Memo");
-        if ReportSelections_LT.FindSet() then begin
+        if ReportSelections_LT.FindSet() then
             repeat
                 if (ReportSelections_LT."Report ID" <> 0) then begin
                     InvoiceListLine_LT.Reset();
@@ -346,7 +338,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
                     end;
                 end;
             until ReportSelections_LT.Next() = 0;
-        end;
 
         // download zip
         ZipTempBlob.CreateOutStream(ZipOutStream);
@@ -438,7 +429,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         InvoiceListLine_LT.Reset();
         InvoiceListLine_LT.SetRange("Document No.", InvoiceListHeader_PT."No.");
         InvoiceListLine_LT.SetRange("OUT INVOIC Created", false);
-        if InvoiceListLine_LT.FindSet(true) then begin
+        if InvoiceListLine_LT.FindSet(true) then
             repeat
                 case InvoiceListLine_LT."Source Document Type" of
                     InvoiceListLine_LT."Source Document Type"::Invoice:
@@ -455,7 +446,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
                         end;
                 end;
             until InvoiceListLine_LT.Next() = 0;
-        end;
     end;
 
     procedure CancelInvoiceList(var InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr"; Cancel_P: Boolean; AskConfirm_P: Boolean)
@@ -478,7 +468,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
 
             InvoiceListLine_LT.Reset();
             InvoiceListLine_LT.SetRange("Document No.", InvoiceListHeader_PT."No.");
-            if InvoiceListLine_LT.FindSet(true) then begin
+            if InvoiceListLine_LT.FindSet(true) then
                 repeat
                     if InvoiceListLine_LT."OUT INVOIC Created" then begin
                         EDIExportHandler_LT.Get(InvoiceListLine_LT."EDI Export Entry No.");
@@ -493,7 +483,6 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
                     InvoiceListLine_LT.Canceled := true;
                     InvoiceListLine_LT.Modify();
                 until InvoiceListLine_LT.Next() = 0;
-            end;
         end else begin
             if AskConfirm_P then
                 if not Confirm(ResetCancelCollectiveInvoiceQst, false, InvoiceListHeader_PT."No.") then

@@ -668,7 +668,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
     var
         ItemVariant_LT: Record "Item Variant";
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        PurchaseLine_LT: Record "Purchase Line";
         PurchaseHeader_LT: Record "Purchase Header";
         Vendor_LT: Record Vendor;
         Item_LT: Record Item;
@@ -1738,7 +1737,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
         IsSizeRunGroup_L: Boolean;
         NextLineNo_L: Integer;
         OneLoop_L: Boolean;
-        Text_L: array[2] of Text[250];
         LocationFilter_L: Text;
         SkipPrintReferences_L: Boolean;
     begin
@@ -1858,7 +1856,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                     TempColoursAssigned_LTT.Init();
                                     TempColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
                                     TempColoursAssigned_LTT.Insert();
-                                end else begin
+                                end else
                                     //Seasonfarben prüfen
                                     if SeasonColour_LT.Get(ColoursAssigned_LT."Item No.", ColoursAssigned_LT."Colour Code",
                                         SalesLine_PT."BET FN Order Season")
@@ -1867,7 +1865,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                         TempColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
                                         TempColoursAssigned_LTT.Insert();
                                     end;
-                                end;
                             end else begin
                                 TempColoursAssigned_LTT.Init();
                                 TempColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
@@ -3139,7 +3136,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                                         SalesHeader_LT."Customer Price Group", SalesHeader_LT."Order Date");
                                 Price_L := TempSalesLine_LTT."Unit Price";
                             end;
-                        end else begin
+                        end else
                             if MatrixBuffer_PT."Source Type" <> Database::"Warehouse Receipt Line" then begin
                                 if not GetPriceFromPurchLine(MatrixBuffer_PT, ItemVariant_LT.Code, Price_L) then begin
                                     Clear(TempPurchLine_LTT);
@@ -3149,7 +3146,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                                                             PurchHeader_LT."Currency Code", PurchHeader_LT."Order Date", '', '');
                                     Price_L := TempPurchLine_LTT."Direct Unit Cost";
                                 end;
-                            end else begin
+                            end else
                                 if not GetPriceFromRcptLine(MatrixBuffer_PT, ItemVariant_LT.Code, 1, Price_L) then begin
                                     Clear(TempPurchLine_LTT);
                                     Clear(VendorNo_L);
@@ -3179,8 +3176,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                         end;
                                     end;
                                 end;
-                            end;
-                        end;
                     end;
 
                     LineAmountTotal_L := LineAmountTotal_L + (DecimalBuffer_L * Price_L);

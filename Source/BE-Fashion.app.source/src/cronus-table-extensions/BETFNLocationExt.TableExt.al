@@ -333,7 +333,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                 if "BET FN Attached To Company" <> '' then begin
                     Company_LT.FindSet();
                     repeat
-                        if Company_LT.Name <> "BET FN Attached To Company" then begin
+                        if Company_LT.Name <> "BET FN Attached To Company" then
                             if ItemLedgerEntry_LT.ChangeCompany(Company_LT.Name) then begin
                                 ItemLedgerEntry_LT.Reset();
                                 ItemLedgerEntry_LT.SetCurrentKey("Entry Type", "Location Code");
@@ -341,7 +341,6 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                                 if not ItemLedgerEntry_LT.IsEmpty() then
                                     Error(LocationCannotBeAssignedToCompanyErr, Code, "BET FN Attached To Company", Company_LT.Name);
                             end;
-                        end;
                     until Company_LT.Next() = 0;
                 end;
                 // ... Fashion BEDAV BSF 09.07.2015

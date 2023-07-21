@@ -2279,7 +2279,6 @@ page 5138671 "BET FN Model Card"
     procedure EnablePlanningControls()
     var
         PlanningParameters: Record "Planning Parameters";
-        PlanningGetParam: Codeunit "Planning-Get Parameters";
         TimeBucketEnabled: Boolean;
         SafetyLeadTimeEnabled: Boolean;
         SafetyStockQtyEnabled: Boolean;

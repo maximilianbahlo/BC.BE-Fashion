@@ -43,7 +43,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         DialogMgt_L: Codeunit "BET FN Dialog Mgt";
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ImportFileList: List of [Text];
-        ReadText: Text;
         Line_L: Text[1024];
         RecordKey_L: Text[6];
         PreviousRecordKey_L: Text[6];
@@ -90,7 +89,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
                 RecordKey_L := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
 
-                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then begin
+                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyLine_L)) or
                        ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L = ConstKeyLine_L)))
                     then begin
@@ -98,7 +97,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                         EDIMgt_LC.RollbackImport(Database::"BET FN IN DESADV Header", EDIEventJournal_LT."Event No.");
                         exit;
                     end;
-                end;
                 PreviousRecordKey_L := RecordKey_L;
 
                 case RecordKey_L of
@@ -343,13 +341,12 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
             //Prüfen, ob DESADV mit EdiPartnerCode verarbeitet werden darf
             INDESADVHeader_PT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(INDESADVHeader_PT."Buy-from Vendor No.", 1);
 
-            if INDESADVHeader_PT."EDI Partner Code" <> '' then begin
+            if INDESADVHeader_PT."EDI Partner Code" <> '' then
                 if EDIPartnerMgt_LC.CheckEdiPartnerBlocked(Database::"BET FN IN DESADV Header", INDESADVHeader_PT."EDI Partner Code") then begin
                     INDESADVHeader_PT."Has Error" := true;
                     EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Header", INDESADVHeader_PT."No.", 0,
                                                         EDIErrorCodesSetup_LT."No Process EDI Partner", '', INDESADVHeader_PT.FieldCaption("EDI Partner Code"));
                 end;
-            end;
 
             //Prüfung Lieferscheindatum
             DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INDESADVLine_LT."Delivery Receipt Date");
@@ -457,9 +454,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
             INDESADVLine_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Line", INDESADVLine_PT."Document No.", INDESADVLine_PT."Line No.",
                                                 EDIErrorCodesSetup_LT."EAN Not Existing", '', INDESADVLine_PT.FieldCaption(EAN));
-        end else begin
+        end else
             INDESADVLine_PT."EAN (internal)" := INDESADVLine_PT.EAN;
-        end;
 
         INDESADVLine_PT."Item No. (internal)" := EAN_LT."Item No.";
         INDESADVLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
@@ -475,9 +471,9 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVLine_PT."Location Code (internal)" := InternalParticipantNo_L;
 
         //Liefermenge DESADV...
-        if (Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIQuantity(INDESADVLine_PT."Delivery Qty")) and (DecimalBuffer_L > 0)) then begin
-            INDESADVLine_PT."Delivery Qty (internal)" := DecimalBuffer_L;
-        end else begin
+        if (Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIQuantity(INDESADVLine_PT."Delivery Qty")) and (DecimalBuffer_L > 0)) then
+            INDESADVLine_PT."Delivery Qty (internal)" := DecimalBuffer_L
+        else begin
             INDESADVLine_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Line", INDESADVLine_PT."Document No.", INDESADVLine_PT."Line No.",
                                                 EDIErrorCodesSetup_LT."Order Quantity not Valid", StrSubstNo(InvalidValueInFieldErr, INDESADVLine_PT.FieldCaption("Delivery Qty")), INDESADVLine_PT.FieldCaption("Delivery Qty"));
@@ -491,9 +487,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         // nur wenn bei Überprüfung vorher kein Fehler aufgetreten ist ...
         INDESADVLine_PT."Check Purchase Order" := false;
         if not INDESADVLine_PT."Has Error" then
-            if not GetPurchaseLine(INDESADVHeader_PT, INDESADVLine_PT, true) then begin
+            if not GetPurchaseLine(INDESADVHeader_PT, INDESADVLine_PT, true) then
                 INDESADVLine_PT."Check Purchase Order" := true;
-            end;
 
         // Prüfen, ob es für die IN DESADV-Zeile eine IN ORDRSP-Zeile gibt..
         INORDRSPHeader_LT.Reset();
@@ -624,9 +619,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     begin
         //Neue Funktion zur Verarbeitung einer IN DESADV
         if not CheckINDESADV(INDESADVHeader_PT) then begin
-            if GuiAllowed() and not HideDialog_G then begin
+            if GuiAllowed() and not HideDialog_G then
                 Message(ErrorInCheckingProcessMsg);
-            end;
 
             exit(false);
         end;
@@ -635,9 +629,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         if FileImport_P and
            not EDIPartnerMgt_LC.CheckEdiPartnerAdhocImport(Database::"BET FN IN DESADV Header", INDESADVHeader_PT."EDI Partner Code")
         then begin
-            if GuiAllowed() and not HideDialog_G then begin
+            if GuiAllowed() and not HideDialog_G then
                 Message(NoProcessOnFileImportMsg);
-            end;
 
             exit(false);
         end;
@@ -678,7 +671,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVLine_LT.SetCurrentKey("Delivery Receipt No. (int.)", "Vendor Order No.", "Customer Order No.", "GLN Consignee", "Purchase Order No. (int.)", "Purchase Order Line No. (int.)", "EAN (internal)");
         INDESADVLine_LT.SetRange("Document No.", INDESADVHeader_PT."No.");
         INDESADVLine_LT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
-        if INDESADVLine_LT.FindSet() then begin
+        if INDESADVLine_LT.FindSet() then
             repeat
 
                 INDESADVLine_PTT.Reset();
@@ -705,7 +698,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                 end;
 
             until INDESADVLine_LT.Next() = 0;
-        end;
 
     end;
 
@@ -783,7 +775,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVLine_PT.SetRange("Document No.", INDESADVHeader_PT."No.");
         INDESADVLine_PT.SetRange("Check Purchase Order", true);
         INDESADVLine_PT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
-        if not INDESADVLine_PT.IsEmpty() then begin
+        if not INDESADVLine_PT.IsEmpty() then
             if not EDIPartner_LT."IN DESADV Cr. Purch. Order" and
                FromProcessInDESADV_P
             then begin
@@ -794,13 +786,11 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                 INDESADVHeader_PT.Modify();
                 if GuiAllowed() and
                    not HideDialog_G
-                then begin
+                then
                     Message(PurchaseOrdersCannotBeCreatedErr);
-                end;
 
                 exit(false);
             end;
-        end;
 
         TempPurchaseHeaderForRelease_LTT.Reset();
         TempPurchaseHeaderForRelease_LTT.DeleteAll();
@@ -808,13 +798,13 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVLine_PT.Reset();
         INDESADVLine_PT.SetRange("Document No.", INDESADVHeader_PT."No.");
         INDESADVLine_PT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
-        if INDESADVLine_PT.FindSet() then begin
+        if INDESADVLine_PT.FindSet() then
             repeat
                 //Prüfe, ob EK-Bestellzeile existiert
-                if not GetPurchaseLine(INDESADVHeader_PT, INDESADVLine_PT, true) then begin
+                if not GetPurchaseLine(INDESADVHeader_PT, INDESADVLine_PT, true) then
                     //Wenn keine EK-Bestellzeile existiert, Erstellung einer EK-Bestellzeile
                     ProcessInDESADVForPurchLine(INDESADVHeader_PT, INDESADVLine_PT, TempPurchaseHeaderForRelease_LTT)
-                end else begin
+                else
                     //EK-Köpfe in Temp. Tabelle schreiben, damit diese später freigegeben werden können
                     if not TempPurchaseHeaderForRelease_LTT.Get(TempPurchaseHeaderForRelease_LTT."Document Type"::Order, INDESADVLine_PT."Purchase Order No. (int.)") then begin
                         PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type"::Order, INDESADVLine_PT."Purchase Order No. (int.)");
@@ -822,16 +812,14 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                         TempPurchaseHeaderForRelease_LTT.TransferFields(PurchaseHeader_LT);
                         TempPurchaseHeaderForRelease_LTT.Insert();
                     end;
-                end;
 
                 INDESADVLine_PT."Check Purchase Order" := false;
                 INDESADVLine_PT.Modify();
             until INDESADVLine_PT.Next() = 0;
-        end;
 
         //EK-Köpfe freigeben notfalls
         TempPurchaseHeaderForRelease_LTT.Reset();
-        if TempPurchaseHeaderForRelease_LTT.FindSet() then begin
+        if TempPurchaseHeaderForRelease_LTT.FindSet() then
             repeat
                 PurchaseHeader_LT.Get(TempPurchaseHeaderForRelease_LTT."Document Type", TempPurchaseHeaderForRelease_LTT."No.");
                 if PurchaseHeader_LT.Status = PurchaseHeader_LT.Status::Open then begin
@@ -840,7 +828,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                     ReleasePurchaseDocument_LC.PerformManualRelease(PurchaseHeader_LT);
                 end;
             until TempPurchaseHeaderForRelease_LTT.Next() = 0;
-        end;
 
         exit(true);
     end;
@@ -865,10 +852,9 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         //0. Prüfen, ob EK-Bestellnr. + EK-Bestellzeilennr. in komprimierter IN DESADV Zeile bereits vorhanden
         if (INDESADVLine_PT."Purchase Order No. (int.)" <> '') and
            (INDESADVLine_PT."Purchase Order Line No. (int.)" <> 0)
-        then begin
+        then
             if PurchaseLine_LT.Get(PurchaseLine_LT."Document Type"::Order, INDESADVLine_PT."Purchase Order No. (int.)", INDESADVLine_PT."Purchase Order Line No. (int.)") then
                 exit(true);
-        end;
 
         //Prüfe, ob Kundenauftragsnummer als Filter zu verwenden ist...
         IntCustomerOrderNo_L := INDESADVLine_PT."Customer Order No.";
@@ -947,11 +933,10 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         //Erstellen einer EK-Bestellzeile
         //4.1. Prüfen, ob eine EK-Bestellung existiert
         //Ansonsten EK-Bestellung erstellen
-        if FindPurchHeader(INDESADVHeader_PT, INDESADVLine_PT) then begin
-            PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type"::Order, INDESADVLine_PT."Purchase Order No. (int.)");
-        end else begin
+        if FindPurchHeader(INDESADVHeader_PT, INDESADVLine_PT) then
+            PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type"::Order, INDESADVLine_PT."Purchase Order No. (int.)")
+        else
             CreatePurchHeader(INDESADVHeader_PT, INDESADVLine_PT, PurchaseHeader_LT);
-        end;
 
         ReleasePurchaseDocument_LC.Reopen(PurchaseHeader_LT);
 
@@ -1262,18 +1247,16 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
             WarehouseReceiptHeader_LT.Reset();
             WarehouseReceiptHeader_LT.SetRange("BET FN Source Type", Database::"BET FN IN DESADV Header");
             WarehouseReceiptHeader_LT.SetRange("BET FN Source No", INDESADVHeader_PT."No.");
-            if WarehouseReceiptHeader_LT.FindSet() then begin
+            if WarehouseReceiptHeader_LT.FindSet() then
                 repeat
 
                     Clear(WhsePostReceiptFN_LC);
                     WarehouseReceiptLine_LT.Reset();
                     WarehouseReceiptLine_LT.SetRange("No.", WarehouseReceiptHeader_LT."No.");
-                    if WarehouseReceiptLine_LT.FindSet() then begin
+                    if WarehouseReceiptLine_LT.FindSet() then
                         // !ToDo WhsePostReceipt_LC.IsCalledFromDESADVPosting(true);    // wenn keine Scannzeilen vorhanden sind, dann hiermit keine Rückfrage ob gebucht werden soll --> analog IC Posting
                         WhsePostReceiptFN_LC.Run(WarehouseReceiptLine_LT);
-                    end;
                 until WarehouseReceiptHeader_LT.Next() = 0;
-            end;
         end else
             OnAfterImportINDESADVWithoutWhseRecPosting(INDESADVHeader_PT);
 

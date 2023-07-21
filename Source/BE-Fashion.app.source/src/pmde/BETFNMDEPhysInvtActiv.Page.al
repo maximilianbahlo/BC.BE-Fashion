@@ -65,8 +65,6 @@ page 5407707 "BET FN MDE Phys Invt Activ"
     }
 
     trigger OnOpenPage()
-    var
-        MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
     begin
     end;
 

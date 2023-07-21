@@ -181,14 +181,10 @@ report 5079409 "BET FN Picking Document FN"
                 var
                     BETFNFashionSetup: Record "BET FN Fashion Setup";
                     SizesAssigned_LT: Record "BET FN Sizes Assigned";
-                    CreateVariantsandmore_LC: Codeunit "BET FN Create Vrnts And More";
                     FashionDocumentMgt_LT: Codeunit "BET FN Fashion Document Mgt";
-                    BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                     BETCODFunctions: Codeunit "BET COD Functions";
                     BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                     RecRef_LTR: RecordRef;
-                    OutStream_L: OutStream;
-                    InStream_L: InStream;
                 begin
                     if not UnitofMeasure_GT.Get("Unit of Measure Code") then
                         Clear(UnitofMeasure_GT);
@@ -610,12 +606,8 @@ report 5079409 "BET FN Picking Document FN"
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
                 FormatAddress_LC: Codeunit "BET FN Format Address Funcs";
-                BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
-                // CreateVariantsandmore_LC: Codeunit "Create Variants and more";
-                OutStream_L: OutStream;
-                InStream_L: InStream;
             begin
                 FormatAddress_LC.WhsShipmentAddr_FN(ShipToAddr_G, "Warehouse Shipment Header", CustAddr_G);  //BEDAV HW 12.09.16 +CustAddr_G
 
@@ -770,8 +762,6 @@ report 5079409 "BET FN Picking Document FN"
         Item_GT: Record Item;
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
         TempBlob_GC: Codeunit "Temp Blob";
-        BarcodeTempBlob_GC: Codeunit "Temp Blob";
-        EANBarcodeTempBlob_GC: Codeunit "Temp Blob";
         SizeFromComment_G: Code[10];
         ShipToAddr_G: array[8] of Text[50];
         EANBarcode_G: Text[20];

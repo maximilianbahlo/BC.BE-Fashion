@@ -107,9 +107,8 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         if ILNReceiver <> '' then begin
             GetExportStorageContainerForILN(ILNReceiver, StorageAccount, StorageContainer);
             ABSBlobClient := GetStorageContainerClient(StorageAccount, StorageContainer);
-        end else begin
+        end else
             ABSBlobClient := GetExportStorageContainerClient();
-        end;
 
         ABSOperationResponse := ABSBlobClient.GetBlobAsFile(Blob);
         // download from archive if file does not exist
@@ -191,11 +190,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     /// <param name="NameValueBuffer">all files in the storage container</param>
     procedure ReadDirectory(Path: Text[2048]; var NameValueBuffer: Record "Name/Value Buffer" temporary)
     var
-        BETFNEDISetup: Record "BET FN EDI Setup";
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         ABSBlobClient: Codeunit "ABS Blob Client";
-        Authorization: Interface "Storage Service Authorization";
         StorageContainer: Text;
         StorageAccount: Text;
         StorageBaseURL: Text;
@@ -263,7 +258,6 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     procedure ReadImportDirectory(var NameValueBuffer: Record "Name/Value Buffer" temporary)
     var
         ABSBlobClient: Codeunit "ABS Blob Client";
-        Authorization: Interface "Storage Service Authorization";
         StorageAccount: Text;
         StorageContainer: Text;
         StorageBaseURL: Text;
@@ -325,9 +319,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
                     CRLF[2] := 10;
                 end;
             BETFNEDISetup."Export File Line Break"::Unix:
-                begin
-                    CRLF[1] := 10;
-                end;
+                CRLF[1] := 10;
         end;
 
         foreach Line in FileContent do begin
@@ -350,9 +342,6 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     local procedure CheckDefaultAzContainersAccessable()
     var
         ABSBlobClient: Codeunit "ABS Blob Client";
-        Authorization: Interface "Storage Service Authorization";
-        StorageAccount: Text;
-        StorageContainer: Text;
         ImportCntLbl: Label 'Import';
         ImportArchiveCntLbl: Label 'Import Archive';
         ExportCntLbl: Label 'Export';
@@ -570,11 +559,10 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     begin
         GetFashionSetup();
         GetExportStorageContainer(StorageAccount, StorageContainer);
-        if ILNReceiver <> '' then begin
+        if ILNReceiver <> '' then
             if BETFNGLN.Get(ILNReceiver) then
                 if BETFNGLN."Alt. Export Az Strg. Container" <> '' then
                     StorageContainer := BETFNGLN."Alt. Export Az Strg. Container";
-        end;
     end;
 
     local procedure GetFashionSetup()

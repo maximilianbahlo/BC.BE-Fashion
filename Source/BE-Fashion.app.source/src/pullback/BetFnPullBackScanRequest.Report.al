@@ -297,10 +297,6 @@ report 5594102 "BET FN Pull Back Scan Request"
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
                 Location_LT: Record Location;
                 PullBackSKUPerLocation_LT: Record "BET FN Pull Back SKU per Loc.";
-                CreateBarcode_LC: Codeunit "BET FN Create Vrnts And More";
-                BarcodeManagement_LC: Codeunit "BET FN Barcode Mgt";
-                OutStream_L: OutStream;
-                InStream_L: InStream;
             begin
                 Location_LT.ChangeCompany(CompanyToUse_G);
                 Location_LT.Get("From Location Code");
@@ -479,7 +475,5 @@ report 5594102 "BET FN Pull Back Scan Request"
         ToLocCaption_Txt: Text;
         ToLocation_Txt: Text;
         ShowVendor_G: Boolean;
-        Vendor_Lbl: Label 'Vendor:';
-        FirstRcptDate_Lbl: Label 'First Receipt:';
 }
 

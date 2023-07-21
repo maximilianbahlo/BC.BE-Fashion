@@ -177,7 +177,6 @@ page 5079495 "BET FN IN DESADV List"
                     INDESADVHeader_LT: Record "BET FN IN DESADV Header";
                     BETFNEDISetup: Record "BET FN EDI Setup";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                    INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
                     RecordVariant: Variant;
                     CheckInDesadvDocQst: Label 'Check %1 IN DESADV Documents?', Comment = '%1';
                 begin
@@ -213,7 +212,6 @@ page 5079495 "BET FN IN DESADV List"
                     INDESADVHeader_LT: Record "BET FN IN DESADV Header";
                     BETFNEDISetup: Record "BET FN EDI Setup";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                    INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
                     RecordVariant: Variant;
                     ProcessInDesadvDocQst: Label 'Do you want to process %1 IN DESADV Documents?', Comment = '%1';
                 begin
@@ -244,7 +242,6 @@ page 5079495 "BET FN IN DESADV List"
                     INDESADVHeader_LT: Record "BET FN IN DESADV Header";
                     BETFNEDISetup: Record "BET FN EDI Setup";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                    INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
                     RecordVariant: Variant;
                     ProcessInDesadvDocQst: Label 'Do you want to process %1 IN DESADV Documents?', Comment = '%1';
                 begin

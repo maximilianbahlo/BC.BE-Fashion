@@ -27,7 +27,7 @@ table 5232666 "BET FN Assigned Incoterm"
 
             trigger OnValidate()
             begin
-                if Description = '' then begin
+                if Description = '' then
                     case Incoterm of
                         'CFR':
                             Description := 'Kosten und Fracht (Cost And FReight)';
@@ -58,7 +58,6 @@ table 5232666 "BET FN Assigned Incoterm"
                         'FOB':
                             Description := 'frei an Bord (Free On Board)';
                     end;
-                end;
             end;
         }
         field(30; Description; Text[100])

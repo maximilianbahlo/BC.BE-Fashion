@@ -24,33 +24,23 @@ codeunit 5407704 "BET FN EDI Import Message"
 
         case SourceType_G of
             EDISetup_LT."PRICAT Message Name":
-                begin
-                    //INPRICATMgt_LC.SetHideDialog(HideDialog_G);
-                    //INPRICATMgt_LC.ImportFromFile(FileName_G);
-                    BETFNINEDIMessageMgt.Import(EDISetup_LT."PRICAT Message Name", FileName_G, HideDialog_G);
-                end;
+                //INPRICATMgt_LC.SetHideDialog(HideDialog_G);
+                //INPRICATMgt_LC.ImportFromFile(FileName_G);
+                BETFNINEDIMessageMgt.Import(EDISetup_LT."PRICAT Message Name", FileName_G, HideDialog_G);
             EDISetup_LT."ORDRSP Message name":
-                begin
-                    //INORDRSPMgt_LC.SetHideDialog(HideDialog_G);
-                    //INORDRSPMgt_LC.ImportFromFile(FileName_G);
-                    BETFNINEDIMessageMgt.Import(EDISetup_LT."ORDRSP Message name", FileName_G, HideDialog_G);
-                end;
+                //INORDRSPMgt_LC.SetHideDialog(HideDialog_G);
+                //INORDRSPMgt_LC.ImportFromFile(FileName_G);
+                BETFNINEDIMessageMgt.Import(EDISetup_LT."ORDRSP Message name", FileName_G, HideDialog_G);
             EDISetup_LT."DESADV Message name":
-                begin
-                    //INDESADVMgt_LC.SetHideDialog(HideDialog_G);
-                    //INDESADVMgt_LC.ImportFromFile(FileName_G);
-                    BETFNINEDIMessageMgt.Import(EDISetup_LT."DESADV Message name", FileName_G, HideDialog_G);
-                end;
+                //INDESADVMgt_LC.SetHideDialog(HideDialog_G);
+                //INDESADVMgt_LC.ImportFromFile(FileName_G);
+                BETFNINEDIMessageMgt.Import(EDISetup_LT."DESADV Message name", FileName_G, HideDialog_G);
             EDISetup_LT."SLSRPT Message name":
-                begin
-                    // !! INSLSRPTMgt_LC.SetHideDialog(HideDialog_G);
-                    INSLSRPTMgt_LC.ImportFromFile(FileName_G);
-                end;
+                // !! INSLSRPTMgt_LC.SetHideDialog(HideDialog_G);
+                INSLSRPTMgt_LC.ImportFromFile(FileName_G);
             EDISetup_LT."INVRPT Message name":
-                begin
-                    // !! ININVRPTMgt_LC.SetHideDialog(HideDialog_G);
-                    ININVRPTMgt_LC.ImportFromFile(FileName_G);
-                end;
+                // !! ININVRPTMgt_LC.SetHideDialog(HideDialog_G);
+                ININVRPTMgt_LC.ImportFromFile(FileName_G);
             EDISetup_LT."ORDERS Message name":
                 begin
                     INORDERSMgt_LC.SetHideDialog(HideDialog_G);
@@ -62,10 +52,8 @@ codeunit 5407704 "BET FN EDI Import Message"
                     ININVOICMgt_LC.ImportFromFile(FileName_G);
                 end;
             EDISetup_LT."REMADV Message Name":
-                begin
-                    Error('Verboten');
-                    // INREMADVMgt_LC.ImportFromFile(FileName_G);
-                end;
+                Error('Verboten');
+        // INREMADVMgt_LC.ImportFromFile(FileName_G);
         end;
     end;
 

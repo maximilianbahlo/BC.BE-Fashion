@@ -61,9 +61,8 @@ table 5079327 "BET FN Commission Calcu Hdr"
                 if xRec."Agent No." <> "Agent No." then begin
                     CommisionLine_LT.Reset();
                     CommisionLine_LT.SetRange("Document No.", "No.");
-                    if not CommisionLine_LT.IsEmpty() then begin
+                    if not CommisionLine_LT.IsEmpty() then
                         Error(ProvisionLinesExistingErr, xRec."Agent No.");
-                    end;
                 end;
 
                 if "Agent No." <> '' then begin
@@ -119,24 +118,20 @@ table 5079327 "BET FN Commission Calcu Hdr"
 
                 case xRec.Status of
                     Status::open:
-                        begin
-                            if (Status = Status::closed) then begin
-                                CommissionLine_LT.Reset();
-                                CommissionLine_LT.SetRange("Document No.", "No.");
-                                if CommissionLine_LT.IsEmpty() then
-                                    Error(NoCommissionLinesErr);
+                        if (Status = Status::closed) then begin
+                            CommissionLine_LT.Reset();
+                            CommissionLine_LT.SetRange("Document No.", "No.");
+                            if CommissionLine_LT.IsEmpty() then
+                                Error(NoCommissionLinesErr);
 
-                                if not Confirm(CloseCommissionQst, false) then
-                                    Error('');
-                            end else
-                                if not (Status = Status::open) then
-                                    Error(CommissionCanOnlyBeClosedErr);
-                        end;
+                            if not Confirm(CloseCommissionQst, false) then
+                                Error('');
+                        end else
+                            if not (Status = Status::open) then
+                                Error(CommissionCanOnlyBeClosedErr);
                     Status::closed:
-                        begin
-                            if not (Status in [Status::open, Status::closed]) then
-                                Error(CommissionCannotBeEditedErr);
-                        end;
+                        if not (Status in [Status::open, Status::closed]) then
+                            Error(CommissionCannotBeEditedErr);
                 //else
                 //  Error(Text005_L);
                 end;
@@ -168,7 +163,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
             begin
 
                 if "Applies to Document No." <> '' then begin
-                    if Status = Status::"in Invoice/Credit Memo" then begin
+                    if Status = Status::"in Invoice/Credit Memo" then
                         case "Applies to Document Type" of
                             "Applies to Document Type"::"Sales Credit Memo":
                                 begin
@@ -185,8 +180,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
                                     FashionPurchaseInvoice_LP.Run();
                                 end;
                         end;
-                    end;
-                    if Status > Status::"in Invoice/Credit Memo" then begin
+                    if Status > Status::"in Invoice/Credit Memo" then
                         case "Applies to Document Type" of
                             "Applies to Document Type"::"Sales Credit Memo":
                                 begin
@@ -203,7 +197,6 @@ table 5079327 "BET FN Commission Calcu Hdr"
                                     PostedPurchaseInvoice_LP.Run();
                                 end;
                         end;
-                    end;
                 end;
             end;
 
@@ -263,7 +256,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
 
                 CommissionLine_LT.Reset();
                 CommissionLine_LT.SetRange("Document No.", "No.");
-                if CommissionLine_LT.FindSet() then begin
+                if CommissionLine_LT.FindSet() then
                     repeat
                         CommissionLine_LT."Currency Factor (Agent)" := CurrencyExchangeRate_LT.ExchangeRate(CommissionLine_LT."Source Doc. Posting Date", "Currency Code (Agent)");
 
@@ -281,7 +274,6 @@ table 5079327 "BET FN Commission Calcu Hdr"
 
                         CommissionLine_LT.Modify();
                     until CommissionLine_LT.Next() = 0;
-                end;
             end;
         }
         field(20; "Calculation Period"; Text[30])

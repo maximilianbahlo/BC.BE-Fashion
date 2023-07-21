@@ -96,9 +96,8 @@ table 5079418 "BET FN Advice Header"
                 if "Buy-from Vendor No." <> '' then begin
                     Vendor_LT.Get("Buy-from Vendor No.");
                     "Buy-from Vendor Name" := Vendor_LT.Name;
-                end else begin
+                end else
                     "Buy-from Vendor Name" := '';
-                end;
             end;
         }
         field(12; "Buy-from Vendor Name"; Text[100])

@@ -26,7 +26,6 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
     var
         SalesSetup_LT: Record "Sales & Receivables Setup";
         SalesPostViaJobQueue_LC: Codeunit "Sales Post via Job Queue";
-        ReleaseSalesDocumentFcts_LC: Codeunit "BET FN Release Sales Doc Funcs";
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         SalesPostICPostingFunct_LC: Codeunit "BET FN Sales Post IC Post Func";
         JobQueuePostingNotAllowedErr: Label 'Posting via job queue is not allowed for transfer customers.';

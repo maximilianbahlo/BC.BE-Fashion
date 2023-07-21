@@ -31,12 +31,12 @@ codeunit 5232557 "BET FN Item Ledger Entry Funcs"
                 ItemLedgerEntry_PT."BET FN Size", ItemLedgerEntry_PT."BET FN Colour", ItemLedgerEntry_PT."Lot No.", ItemLedgerEntry_PT."Serial No.",
                 ItemLedgerEntry_PT."Location Code", ItemLedgerEntry_PT."Remaining Quantity");
             else begin
-                    Item_LT.Get(ItemLedgerEntry_PT."Item No.");
-                    if Item_LT.PreventNegativeInventory() then
-                        Error(IsNotOnInventoryErr, ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."Variant Code", ItemLedgerEntry_PT."BET FN Size Run",
-                        ItemLedgerEntry_PT."BET FN Size", ItemLedgerEntry_PT."BET FN Colour", ItemLedgerEntry_PT."Lot No.", ItemLedgerEntry_PT."Serial No.",
-                        ItemLedgerEntry_PT."Location Code", ItemLedgerEntry_PT."Remaining Quantity");
-                end;
+                Item_LT.Get(ItemLedgerEntry_PT."Item No.");
+                if Item_LT.PreventNegativeInventory() then
+                    Error(IsNotOnInventoryErr, ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."Variant Code", ItemLedgerEntry_PT."BET FN Size Run",
+                    ItemLedgerEntry_PT."BET FN Size", ItemLedgerEntry_PT."BET FN Colour", ItemLedgerEntry_PT."Lot No.", ItemLedgerEntry_PT."Serial No.",
+                    ItemLedgerEntry_PT."Location Code", ItemLedgerEntry_PT."Remaining Quantity");
+            end;
         end;
 
     end;

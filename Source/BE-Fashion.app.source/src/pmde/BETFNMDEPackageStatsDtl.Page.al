@@ -99,7 +99,7 @@ page 5407695 "BET FN MDE Package Stats Dtl"
         //Menge pro EAN addieren
         PackageLine_LT.Reset();
         PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
-        if PackageLine_LT.Find('-') then begin
+        if PackageLine_LT.Find('-') then
             repeat
                 TempPackageLine_GTT.Reset();
                 TempPackageLine_GTT.SetRange("Document No.", PackageLine_LT."Document No.");
@@ -114,7 +114,6 @@ page 5407695 "BET FN MDE Package Stats Dtl"
                 TempPackageLine_GTT.Quantity := TempPackageLine_GTT.Quantity + PackageLine_LT.Quantity;
                 TempPackageLine_GTT.Modify();
             until PackageLine_LT.Next() = 0;
-        end;
     end;
 }
 

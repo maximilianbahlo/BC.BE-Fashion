@@ -106,7 +106,6 @@ page 5407554 "BET FN Col Assi Picture Part"
 
     var
         UserHideAttachment: Boolean;
-        HideAttachment: Boolean;
         NoOfPicturesText: Text[30];
 
     procedure SetHideAttachment(HideAttachment: Boolean)
@@ -119,7 +118,7 @@ page 5407554 "BET FN Col Assi Picture Part"
         BETFNFashionDocument: Record "BET FN Fashion Document";
         Item: Record Item;
         NoOfPicturesTextLbl: Label 'Pictures: %1', Comment = '%1';
-    begin      
+    begin
         // Get no. of pictures for current item
         Item.Get(Rec."Item No.");
         BETFNFashionDocument.Reset();
@@ -157,7 +156,6 @@ page 5407554 "BET FN Col Assi Picture Part"
         BETFNFashionDocument: Record "BET FN Fashion Document";
         Item: Record Item;
         BETFNFashionDocumentsPics: Page "BET FN Fashion Documents Pics";
-        IsHandled: Boolean;
     begin
         Item.Get(Rec."Item No.");
         Rec.FilterGroup(2);
@@ -177,18 +175,16 @@ page 5407554 "BET FN Col Assi Picture Part"
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
         BETFNFashionDocument: Record "BET FN Fashion Document";
         BETFNFashionDocumentsPics: Page "BET FN Fashion Documents Pics";
-        IsHandled: Boolean;
         FilterString: Text;
     begin
         // Show pictures for assigned colours
 
         BETFNColoursAssigned.Reset();
         BETFNColoursAssigned.SetRange("Item No.", Rec."Item No.");
-        if BETFNColoursAssigned.FindSet() then begin
+        if BETFNColoursAssigned.FindSet() then
             repeat
                 AddToFilter(FilterString, BETFNColoursAssigned.SystemId);
             until BETFNColoursAssigned.Next() = 0;
-        end;
 
         Rec.FilterGroup(2);
         BETFNFashionDocument.Reset();

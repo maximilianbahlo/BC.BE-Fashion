@@ -58,7 +58,6 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
     local procedure OnCodeOnAfterCheck_FN(PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; var LinesWereModified: Boolean)
     var
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
-        ReleasePurchDocumentFcts_LC: Codeunit "BET FN Release Purch Doc Funcs";
         PurchFreightChargeMgt_LC: Codeunit "BET FN Purch Freight Chrg Mgt";
     begin
         // [purch-freight-cost] Frachkostenzeile hinzufügen nach Betrag für EK-Rechnung.
@@ -85,10 +84,9 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
     begin
-        if not PreviewMode then begin
+        if not PreviewMode then
             // [intercompany] Einkaufsbestellung per IC senden bei Freigabe.
             ICPostingMgt_LC.SendICPurchOrder(PurchaseHeader, false);
-        end;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", "OnBeforeManualReopenPurchaseDoc", '', false, false)]

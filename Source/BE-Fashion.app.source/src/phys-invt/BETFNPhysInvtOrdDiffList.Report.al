@@ -482,7 +482,7 @@ report 5079203 "BET FN Phys Invt Ord Diff List"
                         trigger OnAfterGetRecord()
                         begin
                             LineCount := LineCount + 1;
-                            if LineCount > NoOfBufferLines then
+                            if LineCount > NoOfBufferLinesGlobal then
                                 CurrReport.Break();
 
                             if LineCount = 1 then
@@ -493,7 +493,7 @@ report 5079203 "BET FN Phys Invt Ord Diff List"
 
                         trigger OnPreDataItem()
                         begin
-                            if NoOfBufferLines = 0 then
+                            if NoOfBufferLinesGlobal = 0 then
                                 CurrReport.Break();
 
                             LineCount := 0;
@@ -585,11 +585,11 @@ report 5079203 "BET FN Phys Invt Ord Diff List"
 
                         // Tracking Information:
                         TempPhysInvtCountBuffer.DeleteAll();
-                        NoOfBufferLines := 0;
+                        NoOfBufferLinesGlobal := 0;
                         if not LineIsEmpty and "Use Item Tracking" then
-                            CreateDiffListBuffer("Phys. Invt. Order Line", NoOfBufferLines);
+                            CreateDiffListBuffer("Phys. Invt. Order Line", NoOfBufferLinesGlobal);
 
-                        PrintAnEmptyLine := NoOfBufferLines > 0;
+                        PrintAnEmptyLine := NoOfBufferLinesGlobal > 0;
                         NewAmountPos += AmountPos;
                         NewAmountNeg += AmountNeg;
                     end;
@@ -644,7 +644,7 @@ report 5079203 "BET FN Phys Invt Ord Diff List"
         DimSetEntry: Record "Dimension Set Entry";
         DimText: Text[120];
         OldDimText: Text[120];
-        NoOfBufferLines: Integer;
+        NoOfBufferLinesGlobal: Integer;
         LineCount: Integer;
         QtyPos: Decimal;
         QtyNeg: Decimal;

@@ -250,7 +250,6 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         Cancel_G: Boolean;
         DeactivateScan_G: Boolean;
         RecordingLbl: Label 'Recording';
-        NodeWasNotImplementedErr: Label 'Node id %1 not implemented.', Comment = '%1';
         InventoryOrderLbl: Label 'Phys. Inventory Order';
         newRecordingLbl: Label 'New Recording';
         ItemLbl: Label 'Item';
@@ -348,9 +347,9 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     begin
         MDEProcess_PT.TestField("Phys. Inventory Order No.");
         MDEProcess_PT.TestField("Phys. Inventory Recording No.");
-        if MDEPhysInventoryMgt_LC.ScannedItemCodeIsValid(MDEProcess_PT, TempMDEProcess_GTT, Value_P, ErrorMessage_L, Cancel_G) then begin
-            PlaySound(Enum::"BET ADD AudioType"::Success);
-        end else begin
+        if MDEPhysInventoryMgt_LC.ScannedItemCodeIsValid(MDEProcess_PT, TempMDEProcess_GTT, Value_P, ErrorMessage_L, Cancel_G) then
+            PlaySound(Enum::"BET ADD AudioType"::Success)
+        else begin
             Message(ErrorMessage_L);
             PlaySound(Enum::"BET ADD AudioType"::Error);
         end;

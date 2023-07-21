@@ -718,9 +718,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Descr_L: array[6] of Text;
         Description_Lbl: Label '%1 %2 %3', Comment = '%1 %2 %3';
         Colour_Lbl: Label 'Colour';
-        CostCenter_Lbl: Label 'Cost Center';
         VendorShptNo_Lbl: Label 'Vend. Shpt. No. %1', Comment = '%1 = Vendor Shipment No.';
-        Vendor_Lbl: Label 'Vendor';
         ReceiptDate_Lbl: Label 'Receipt Date';
     begin
         ItemNo_L := EDS_PurchOrder_PQ.ItemNo_2;
@@ -869,9 +867,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Description_Lbl: Label '%1 %2 %3', Comment = '%1 %2 %3';
         DueDate_Lbl: Label 'Due Date';
         Colour_Lbl: Label 'Colour';
-        CostCenter_Lbl: Label 'Cost Center';
         VendorShptNo_Lbl: Label 'Vend. Shpt. No. %1', Comment = '%1 = Vendor Shipment No.';
-        Vendor_Lbl: Label 'Vendor';
     begin
         ItemNo_L := EDS_PurchCrM_PQ.ItemNo_2;
         if ItemNo_L = '' then
@@ -1019,9 +1015,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Description_Lbl: Label '%1 %2 %3', Comment = '%1 %2 %3';
         DueDate_Lbl: Label 'Due Date';
         Colour_Lbl: Label 'Colour';
-        CostCenter_Lbl: Label 'Cost Center';
         VendorShptNo_Lbl: Label 'Vend. Shpt. No. %1', Comment = '%1 = Vendor Shipment No.';
-        Vendor_Lbl: Label 'Vendor';
     begin
         ItemNo_L := EDS_PurchInv_PQ.ItemNo_2;
         if ItemNo_L = '' then

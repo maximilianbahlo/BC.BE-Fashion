@@ -54,19 +54,17 @@ codeunit 5079430 "BET FN Sales Post Yes No Funcs"
         // analog CU 81 ConfirmPost().
         case SalesHeader."Document Type" of
             SalesHeader."Document Type"::Order:
-                begin
-                    if SalesHeader."BET FN Transfer Customer" then begin
-                        Selection := StrMenu(ShipTxt, 1);
-                        SalesHeader.Ship := Selection in [1];
-                        if Selection = 0 then
-                            exit(false);
-                    end else begin
-                        Selection := StrMenu(ShipInvoiceQst, 3);
-                        SalesHeader.Ship := Selection in [1, 3];
-                        SalesHeader.Invoice := Selection in [2, 3];
-                        if Selection = 0 then
-                            exit(false);
-                    end;
+                if SalesHeader."BET FN Transfer Customer" then begin
+                    Selection := StrMenu(ShipTxt, 1);
+                    SalesHeader.Ship := Selection in [1];
+                    if Selection = 0 then
+                        exit(false);
+                end else begin
+                    Selection := StrMenu(ShipInvoiceQst, 3);
+                    SalesHeader.Ship := Selection in [1, 3];
+                    SalesHeader.Invoice := Selection in [2, 3];
+                    if Selection = 0 then
+                        exit(false);
                 end;
             SalesHeader."Document Type"::"Return Order":
                 begin

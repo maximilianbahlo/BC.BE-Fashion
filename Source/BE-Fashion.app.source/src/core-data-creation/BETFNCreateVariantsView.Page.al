@@ -609,7 +609,7 @@ page 5079369 "BET FN Create Variants View"
         SizeRunsAssigned_LT.Reset();
         SizeRunsAssigned_LT.SetCurrentKey("Item No.");
         SizeRunsAssigned_LT.SetRange("Item No.", ItemNo_G);
-        if SizeRunsAssigned_LT.Find('-') then begin
+        if SizeRunsAssigned_LT.Find('-') then
             repeat
                 Clear(SizeArray_L);
                 SizesAssigned_LT.Reset();
@@ -625,7 +625,7 @@ page 5079369 "BET FN Create Variants View"
 
                 ColoursAssigned_LT.Reset();
                 ColoursAssigned_LT.SetRange("Item No.", ItemNo_G);
-                if ColoursAssigned_LT.Find('-') then begin
+                if ColoursAssigned_LT.Find('-') then
                     repeat
                         Rec.Init();
                         Rec."Item No." := ItemNo_G;
@@ -649,9 +649,7 @@ page 5079369 "BET FN Create Variants View"
                         end;
                         RecRef_LTR.Insert();
                     until ColoursAssigned_LT.Next() = 0;
-                end;
             until SizeRunsAssigned_LT.Next() = 0;
-        end;
     end;
 
     procedure DeleteTable()
@@ -682,7 +680,7 @@ page 5079369 "BET FN Create Variants View"
 
         CreateVariants_LT.Reset();
         CreateVariants_LT.SetRange("Item No.", Rec."Item No.");
-        if CreateVariants_LT.Find('-') then begin
+        if CreateVariants_LT.Find('-') then
             repeat
                 RecRef_LTR.GetTable(CreateVariants_LT);
                 //FN ROP 11.06.18...
@@ -719,7 +717,6 @@ page 5079369 "BET FN Create Variants View"
                     end;
                 end;
             until CreateVariants_LT.Next() = 0;
-        end;
 
         Commit();
         Message(VariantsCreatedDeletedMsg, CreatedVariants_L, DeletedVariants_L);
@@ -738,7 +735,7 @@ page 5079369 "BET FN Create Variants View"
         CreateVariants_LT.Reset();
         CreateVariants_LT.SetRange("Item No.", Rec."Item No.");
         CreateVariants_LT.SetRange("Size Run", Rec."Size Run");
-        if CreateVariants_LT.Find('-') then begin
+        if CreateVariants_LT.Find('-') then
             repeat
                 RecRef_LTR.GetTable(CreateVariants_LT);
                 RecRefCurrentColour_LTR.GetTable(Rec);
@@ -752,7 +749,6 @@ page 5079369 "BET FN Create Variants View"
                 end;
                 RecRef_LTR.Modify();
             until CreateVariants_LT.Next() = 0;
-        end;
     end;
 
     procedure DefItem(ItemNo_P: Code[20])
@@ -838,9 +834,8 @@ page 5079369 "BET FN Create Variants View"
     begin
         //FN ROP 03.07.18
 
-        if SizeRunsTotal_LT.Get(Rec."Size Run") then begin
+        if SizeRunsTotal_LT.Get(Rec."Size Run") then
             SizeRunsTotal_LT.CalcFields("No. of Sizes");
-        end;
 
         FieldEditable2_G := 1 < SizeRunsTotal_LT."No. of Sizes";
         FieldEditable3_G := 2 < SizeRunsTotal_LT."No. of Sizes";

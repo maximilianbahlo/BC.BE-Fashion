@@ -31,10 +31,6 @@ table 5079271 "BET FN Loc Attr Value Select"
             var
                 LocationAttributeValue: Record "BET FN Loc Attr Value";
                 LocationAttribute: Record "BET FN Location Attribute";
-                DecimalValue: Decimal;
-                IntegerValue: Integer;
-                DateValue: Date;
-                CodeValue: Code[20];
             begin
                 if Value = '' then
                     exit;
@@ -121,7 +117,6 @@ table 5079271 "BET FN Loc Attr Value Select"
         AttributeValueBlockedErr: Label 'The location attribute value ''%1'' is blocked.', Comment = '%1 - arbitrary name';
         AttributeValueDoesntExistErr: Label 'The location attribute value ''%1'' doesn''t exist.', Comment = '%1 - arbitrary name';
         AttributeValueAlreadySpecifiedErr: Label 'You have already specified a value for location attribute ''%1''.', Comment = '%1 - attribute name';
-        AttributeValueTypeMismatchErr: Label 'The value ''%1'' does not match the location attribute of type %2.', Comment = ' %1 is arbitrary string, %2 is type name';
 
     procedure PopulateLocationAttributeValueSelection(var TempLocationAttributeValue: Record "BET FN Loc Attr Value" temporary)
     begin
@@ -385,7 +380,6 @@ table 5079271 "BET FN Loc Attr Value Select"
     procedure FindAttributeValueFromRecord(var LocationAttributeValue: Record "BET FN Loc Attr Value"; LocationAttributeValueSelection: Record "BET FN Loc Attr Value Select"): Boolean
     var
         ValDecimal: Decimal;
-        ValDate: Date;
     begin
         LocationAttributeValue.Reset();
         LocationAttributeValue.SetRange("Attribute ID", LocationAttributeValueSelection."Attribute ID");

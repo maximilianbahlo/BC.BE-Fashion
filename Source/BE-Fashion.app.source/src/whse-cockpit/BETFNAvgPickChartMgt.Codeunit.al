@@ -6,6 +6,7 @@ codeunit 5594063 "BET FN Avg. Pick Chart Mgt."
 
     var
         UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";
+
     procedure OnInitPage()
     begin
         GetChartSetupForCurrentUser();

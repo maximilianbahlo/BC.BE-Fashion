@@ -902,190 +902,190 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
     }
 
-    local procedure OnAfterValidateBrand(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateBrand(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
         // [item-correction] Create item correction entry for modified brand.
-        CorrectionMgtItem_LC.CreateCorrectionEntryLineForBrand(Rec, xRec, CurrFieldNo);
+        CorrectionMgtItem_LC.CreateCorrectionEntryLineForBrand(Item, xItem, CurrentFieldNo);
     end;
 
-    local procedure OnAfterValidateSeason(var Rec: Record Item)
+    local procedure OnAfterValidateSeason(var Item: Record Item)
     var
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
         // [item-correction] Create item correction entry for modified season.
-        CorrectionMgtItem_LC.CreateCorrectionEntryLineForSeason(Rec, xRec, CurrFieldNo);
+        CorrectionMgtItem_LC.CreateCorrectionEntryLineForSeason(Item, xRec, CurrFieldNo);
     end;
 
-    local procedure OnAfterValidateReplenishmentBy(var Rec: Record Item)
+    local procedure OnAfterValidateReplenishmentBy(var Item: Record Item)
     var
         ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
     begin
         // [replenishment] 
-        ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Rec, Rec.FieldNo("BET FN Replenishment By"));
+        ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Item, Item.FieldNo("BET FN Replenishment By"));
     end;
 
-    local procedure OnAfterValidateDivision(var Rec: Record Item)
+    local procedure OnAfterValidateDivision(var Item: Record Item)
     var
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
         // [item-correction]
-        CorrectionMgtItem_LC.CreateCorrectionEntryLineForDivision(Rec, xRec, CurrFieldNo);
+        CorrectionMgtItem_LC.CreateCorrectionEntryLineForDivision(Item, xRec, CurrFieldNo);
     end;
 
-    local procedure OnAfterValidateMainWaregroup(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateMainWaregroup(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
     begin
         // [item-correction]
-        CorrectionMgtItem_LC.CreateCorrectionEntryLineForMainWaregroup(Rec, xRec, CurrFieldNo);
+        CorrectionMgtItem_LC.CreateCorrectionEntryLineForMainWaregroup(Item, xItem, CurrentFieldNo);
     end;
 
-    local procedure OnAfterValidateNOSStartingDate(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateNOSStartingDate(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
     begin
         // [replenishment]
-        ReplenishmentMgt_LC.CheckStartEndDate(Rec."BET FN NOS Starting Date", Rec."BET FN NOS Ending Date");
+        ReplenishmentMgt_LC.CheckStartEndDate(Item."BET FN NOS Starting Date", Item."BET FN NOS Ending Date");
 
         // [replenishment]
-        ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Rec, Rec.FieldNo("BET FN NOS Starting Date"));
+        ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Item, Item.FieldNo("BET FN NOS Starting Date"));
     end;
 
-    local procedure OnAfterValidateNOSEndingDate(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateNOSEndingDate(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
     begin
         // [replenishment]
-        ReplenishmentMgt_LC.CheckStartEndDate(Rec."BET FN NOS Starting Date", Rec."BET FN NOS Ending Date");
+        ReplenishmentMgt_LC.CheckStartEndDate(Item."BET FN NOS Starting Date", Item."BET FN NOS Ending Date");
 
         // [replenishment]
-        ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Rec, Rec.FieldNo("BET FN NOS Ending Date"));
+        ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Item, Item.FieldNo("BET FN NOS Ending Date"));
     end;
 
-    local procedure OnAfterValidateNOS(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateNOS(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
     begin
         // [replenishment]
-        ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Rec, Rec.FieldNo("BET FN NOS"));
+        ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Item, Item.FieldNo("BET FN NOS"));
     end;
 
-    local procedure OnAfterValidateFDim1(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateFDim1(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
         // [item-correction]
-        ItemFunctions_LC.OnAfterValidateFDim1(Rec, xRec, CurrFieldNo);
+        ItemFunctions_LC.OnAfterValidateFDim1(Item, xItem, CurrentFieldNo);
     end;
 
-    local procedure OnAfterValidateFDim2(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateFDim2(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
         // [item-correction]
-        ItemFunctions_LC.OnAfterValidateFDim2_FN(Rec, xRec, CurrFieldNo);
+        ItemFunctions_LC.OnAfterValidateFDim2_FN(Item, xItem, CurrentFieldNo);
     end;
 
-    local procedure OnAfterValidateFDim3(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateFDim3(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
         // [item-correction]
-        ItemFunctions_LC.OnAfterValidateFDim3_FN(Rec, xRec, CurrFieldNo);
+        ItemFunctions_LC.OnAfterValidateFDim3_FN(Item, xItem, CurrentFieldNo);
     end;
 
-    local procedure OnAfterValidateFDim4(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateFDim4(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
         // [item-correction]
-        ItemFunctions_LC.OnAfterValidateFDim4_FN(Rec, xRec, CurrFieldNo);
+        ItemFunctions_LC.OnAfterValidateFDim4_FN(Item, xItem, CurrentFieldNo);
     end;
 
-    local procedure OnAfterValidateFDim5(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateFDim5(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
         // [item-correction]
-        ItemFunctions_LC.OnAfterValidateFDim5_FN(Rec, xRec, CurrFieldNo);
+        ItemFunctions_LC.OnAfterValidateFDim5_FN(Item, xItem, CurrentFieldNo);
     end;
 
-    local procedure OnAfterValidateFDim6(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateFDim6(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
         // [item-correction]
-        ItemFunctions_LC.OnAfterValidateFDim6_FN(Rec, xRec, CurrFieldNo);
+        ItemFunctions_LC.OnAfterValidateFDim6_FN(Item, xItem, CurrentFieldNo);
     end;
 
-    local procedure OnAfterValidateFDim7(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateFDim7(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
         // [item-correction]
-        ItemFunctions_LC.OnAfterValidateFDim7_FN(Rec, xRec, CurrFieldNo);
+        ItemFunctions_LC.OnAfterValidateFDim7_FN(Item, xItem, CurrentFieldNo);
     end;
 
-    local procedure OnAfterValidateFDim8(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateFDim8(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
         // [item-correction]
-        ItemFunctions_LC.OnAfterValidateFDim8_FN(Rec, xRec, CurrFieldNo);
+        ItemFunctions_LC.OnAfterValidateFDim8_FN(Item, xItem, CurrentFieldNo);
     end;
 
-    local procedure OnAfterValidateFDim9(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateFDim9(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
         // [item-correction]
-        ItemFunctions_LC.OnAfterValidateFDim9_FN(Rec, xRec, CurrFieldNo);
+        ItemFunctions_LC.OnAfterValidateFDim9_FN(Item, xItem, CurrentFieldNo);
     end;
 
-    local procedure OnAfterValidateFDim10(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateFDim10(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
         // [item-correction]
-        ItemFunctions_LC.OnAfterValidateFDim10_FN(Rec, xRec, CurrFieldNo);
+        ItemFunctions_LC.OnAfterValidateFDim10_FN(Item, xItem, CurrentFieldNo);
     end;
 
-    local procedure OnAfterValidatePurchaseType(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidatePurchaseType(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
         // [cronus-object-functions] Check if change of purchase type is allowed
-        ItemFunctions_LC.CheckIfChangeOfPurchTypeIsAllowed(Rec, xRec, CurrFieldNo);
+        ItemFunctions_LC.CheckIfChangeOfPurchTypeIsAllowed(Item, xItem, CurrentFieldNo);
     end;
 
-    local procedure OnAfterValidateIngredient(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateIngredient(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
         // [cronus-object-functions]
-        ItemFunctions_LC.SetProvidingUnitOfMeasure(Rec, xRec, CurrFieldNo);
+        ItemFunctions_LC.SetProvidingUnitOfMeasure(Item, xItem, CurrentFieldNo);
     end;
 
-    local procedure OnAfterValidateDepositoryItem(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateDepositoryItem(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
-        ItemFunctions_LC.OnAfterValidateDepositoryItem_FN(Rec, xRec, CurrFieldNo);
+        ItemFunctions_LC.OnAfterValidateDepositoryItem_FN(Item, xItem, CurrentFieldNo);
     end;
 
-    local procedure OnAfterValidateNoCheckUnitCostNecessary(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateNoCheckUnitCostNecessary(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
-        ItemFunctions_LC.OnAfterValidateNoCheckUnitCostNecessary_FN(Rec, xRec, CurrFieldNo);
+        ItemFunctions_LC.OnAfterValidateNoCheckUnitCostNecessary_FN(Item, xItem, CurrentFieldNo);
     end;
 
-    local procedure OnAfterValidateRetailConsigmentType(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateRetailConsigmentType(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
     begin
-        ItemFunctions_LC.OnAfterValidateRetailConsigmentType_FN(Rec, xRec, CurrFieldNo);
+        ItemFunctions_LC.OnAfterValidateRetailConsigmentType_FN(Item, xItem, CurrentFieldNo);
     end;
 }

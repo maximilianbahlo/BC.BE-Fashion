@@ -46,7 +46,6 @@ page 5079401 "BET FN Scheduler Demo"
                 trigger OnDateClick(Value: JsonObject)
                 var
                     Text: Text;
-                    Header: JsonObject;
                 begin
                     Value.WriteTo(Text);
                     Message(Text);

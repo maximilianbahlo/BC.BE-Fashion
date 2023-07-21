@@ -124,7 +124,7 @@ table 5594101 "BET FN Pull Back Item Colour"
                     Item.Reset();
                     Item.SetCurrentKey("Vendor Item No.");
                     Item.SetRange(Item."Vendor Item No.", "Vendor Item No.");
-                    if Item.Find('-') and (Item.Next = 0) then
+                    if Item.Find('-') and (Item.Next() = 0) then
                         Validate("Item No.", Item."No.")
                     else
                         Error(VendorItemNoNotUnique_Err);
@@ -202,11 +202,10 @@ table 5594101 "BET FN Pull Back Item Colour"
 
         case PullBackHeader_PT."Document Type" of
             PullBackHeader_PT."Document Type"::"Pull back-to Location":
-                begin
-                    if (PullBackHeader_PT."Pull Back to Location" = '') and not PullBackHeader_PT."Pull Back to all. Block. Loc." then
-                        Error(InsertFields_Err, PullBackHeader_PT.FieldCaption("Pull Back to Location"),
-                                                        PullBackHeader_PT.FieldCaption("Pull Back to all. Block. Loc."));
-                end;
+
+                if (PullBackHeader_PT."Pull Back to Location" = '') and not PullBackHeader_PT."Pull Back to all. Block. Loc." then
+                    Error(InsertFields_Err, PullBackHeader_PT.FieldCaption("Pull Back to Location"),
+                                                    PullBackHeader_PT.FieldCaption("Pull Back to all. Block. Loc."));
             PullBackHeader_PT."Document Type"::"Pull back-to Vendor":
                 begin
                     PullBackHeader_PT.TestField("Pullback to Vendor No.");

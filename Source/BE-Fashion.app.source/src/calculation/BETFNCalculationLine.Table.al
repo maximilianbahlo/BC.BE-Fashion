@@ -193,9 +193,8 @@ table 5138667 "BET FN Calculation Line"
 
             trigger OnValidate()
             begin
-                if "Sales Type" <> xRec."Sales Type" then begin
+                if "Sales Type" <> xRec."Sales Type" then
                     Validate("Sales Code", '');
-                end;
             end;
         }
         field(301; "Sales Code"; Code[20])

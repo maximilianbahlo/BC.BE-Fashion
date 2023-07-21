@@ -24,7 +24,7 @@ page 5594103 "BET FN Pull Back Item Colour"
                     ToolTip = 'Specifies the Item No. 2.';
                     ApplicationArea = All;
                 }
-                field("Vendor Item No.";Rec."Vendor Item No.")
+                field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ToolTip = 'Specifies the Vendor Item No.';
                     ApplicationArea = All;
@@ -44,12 +44,12 @@ page 5594103 "BET FN Pull Back Item Colour"
                     ToolTip = 'Specifies the Colour Text.';
                     ApplicationArea = All;
                 }
-                field("Vendor No.";Rec."Vendor No.")
+                field("Vendor No."; Rec."Vendor No.")
                 {
                     ToolTip = 'Specifies the Vendor No.';
                     ApplicationArea = All;
                 }
-                field("Vendor Name";Rec."Vendor Name")
+                field("Vendor Name"; Rec."Vendor Name")
                 {
                     ToolTip = 'Specifies the Vendor No.';
                     ApplicationArea = All;

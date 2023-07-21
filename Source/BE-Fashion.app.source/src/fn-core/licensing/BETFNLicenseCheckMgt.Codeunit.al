@@ -7,7 +7,6 @@ codeunit 5079286 "BET FN License Check Mgt"
 
     var
         BeFashionPrefixTok: Label 'FN', Locked = true;
-        TrialStartErr: Label 'Trial cannot be started.', Locked = true;
 
     /// <summary>
     /// Check if a single modules is enabled. Best used for disabling actions etc.
@@ -35,12 +34,6 @@ codeunit 5079286 "BET FN License Check Mgt"
     /// Full licence check that activates trial
     /// </summary>
     procedure CheckLicense()
-    var
-        BETLIZModuleMgt: Codeunit "BET LIZ Module Mgt.";
-        BETFNBEFashionContact: Page "BET FN BE-Fashion Contact";
-        IsTrialMode: Boolean;
-        TrialIsOver: Boolean;
-        EulaAcceppted: Boolean;
     begin
         if not ShouldShowTermsAndConditions(CompanyName) then
             exit;
@@ -88,7 +81,6 @@ codeunit 5079286 "BET FN License Check Mgt"
     local procedure ShowLicenseAgreement()
     var
         LicenseAgreement: Record "License Agreement";
-        CompanyInformationMgt: Codeunit "Company Information Mgt.";
     begin
         if GuiAllowed then
             if LicenseAgreement.Get() then
@@ -112,7 +104,6 @@ codeunit 5079286 "BET FN License Check Mgt"
 
     local procedure ShowThirtyDayTrialDialog(): Boolean
     var
-        RoleCenterNotificationMgt: Codeunit "Role Center Notification Mgt.";
         BETFNThirtyDayTrialDialog: Page "BET FN Thirty Day Trial Dialog";
     begin
         BETFNThirtyDayTrialDialog.RunModal();
@@ -131,10 +122,7 @@ codeunit 5079286 "BET FN License Check Mgt"
 
     local procedure ShouldShowTermsAndConditions(NewCompanyName: Text[30]): Boolean
     var
-        TenantLicenseState: Codeunit "Tenant License State";
         EnvironmentInfo: Codeunit "Environment Information";
-        ClientTypeManagement: Codeunit "Client Type Management";
-        SuppressApprovalForTrial: Boolean;
     begin
         if Session.GetCurrentModuleExecutionContext() = ExecutionContext::Upgrade then
             exit(false);
@@ -171,7 +159,6 @@ codeunit 5079286 "BET FN License Check Mgt"
     var
         RoleCenterNotifications: Record "Role Center Notifications";
         ClientTypeManagement: Codeunit "Client Type Management";
-        EnvironmentInfo: Codeunit "Environment Information";
     begin
         // Skip notification if a fashion setup is already existing
         // if not EnvironmentInfo.IsSandbox() then // dev
@@ -367,7 +354,6 @@ codeunit 5079286 "BET FN License Check Mgt"
 
 
     var
-        CanNotOpenCompanyFromDevicelMsg: Label 'Sorry, you can''t create a %1 from this device.', Comment = '%1 = Company Name';
         // NoPermissionToEnterTrialErr: Label 'In order to open %1, your company must start a BE-Fashion trial. You must be an administrator to enter the trial period.', Comment = '%1 = Company Name';
         EvaluationNotificationMsg: Label 'Ready to try BE-Fashion for Business Central with your own company data? We’ll walk you through the setup.';
         EvaluationNotificationLinkTxt: Label 'Set up a BE-Fashion company';

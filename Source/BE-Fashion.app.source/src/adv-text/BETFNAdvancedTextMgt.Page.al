@@ -326,7 +326,7 @@ page 5232638 "BET FN Advanced Text Mgt"
         TableCaption_G := RecRef_PRR.Name();
 
         Rec.SetRange("Source Table", TableNo_G);
-        for i := 1 to ArrayLen(SourceArray_G) do begin
+        for i := 1 to ArrayLen(SourceArray_G) do
             case i of
                 1:
                     Rec.SetRange("Source Field 1", SourceArray_G[i] [3]);
@@ -337,7 +337,6 @@ page 5232638 "BET FN Advanced Text Mgt"
                 4:
                     Rec.SetRange("Source Field 4", SourceArray_G[i] [3]);
             end;
-        end;
 
         Rec.SetSource(SourceArray_G, TableNo_G);
         SetVisibility();
@@ -347,7 +346,7 @@ page 5232638 "BET FN Advanced Text Mgt"
     var
         i: Integer;
     begin
-        for i := 1 to ArrayLen(SourceArray_G) do begin
+        for i := 1 to ArrayLen(SourceArray_G) do
             case i of
                 1:
                     Source1Visible_G := Rec."Source Field 1 Caption" <> '';
@@ -358,7 +357,6 @@ page 5232638 "BET FN Advanced Text Mgt"
                 4:
                     Source4Visible_G := Rec."Source Field 4 Caption" <> '';
             end;
-        end;
     end;
 
     procedure SetParameters(DocumentColumnsVisible_P: Boolean)

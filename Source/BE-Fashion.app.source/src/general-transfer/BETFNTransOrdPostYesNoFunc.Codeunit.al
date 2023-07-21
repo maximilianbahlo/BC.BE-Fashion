@@ -18,8 +18,6 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
         TransferLine_LT: Record "Transfer Line";
         FashionSetup_LT: Record "BET FN Fashion Setup";
         BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
-        TransferPostShipment_LC: Codeunit "TransferOrder-Post Shipment";
-        TransferPostReceipt_LC: Codeunit "TransferOrder-Post Receipt";
         TransfOrderWithoutTransfer_LC: Codeunit "BET FN TransfOrd Without Trans";
         BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
         BETFNTransOrdPostRcptFct: Codeunit "BET FN Trans Ord Post Rcpt Fct";

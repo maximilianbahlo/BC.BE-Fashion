@@ -347,9 +347,8 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         CancelledByUserErr: Label 'Canceled by User.';
         NothingToReleaseErr: Label 'There is nothing to release.';
     begin
-        if FreightDocumentHeader_PT.Status = FreightDocumentHeader_PT.Status::Released then begin
+        if FreightDocumentHeader_PT.Status = FreightDocumentHeader_PT.Status::Released then
             exit;
-        end;
 
         if not ExistsFreightDocumentLines(FreightDocumentHeader_PT) then begin
             if not Confirm_P then
@@ -357,10 +356,9 @@ codeunit 5407716 "BET FN Freight Document Mgt"
             Error(NothingToReleaseErr);
         end;
 
-        if Confirm_P then begin
+        if Confirm_P then
             if not Confirm(ReleaseDocumentQst, true, FreightDocumentHeader_PT."No.") then
                 Error(CancelledByUserErr);
-        end;
 
         CheckAssignedLogisticDocumentCompletely(FreightDocumentHeader_PT);
 
@@ -374,15 +372,13 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         UnreleaseDocumentQst: Label 'Do you want to reopen the Document %1?\Continue?', Comment = '%1';
         CancelledByUserErr: Label 'Canceled by User.';
     begin
-        if FreightDocumentHeader_PT.Status = FreightDocumentHeader_PT.Status::Open then begin
+        if FreightDocumentHeader_PT.Status = FreightDocumentHeader_PT.Status::Open then
             exit;
-        end;
 
         FreightDocumentHeader_PT.TestField("Printed by user", '');
-        if Confirm_P then begin
+        if Confirm_P then
             if not Confirm(UnreleaseDocumentQst, true, FreightDocumentHeader_PT."No.") then
                 Error(CancelledByUserErr);
-        end;
 
         FreightDocumentHeader_PT.Validate(Status, FreightDocumentHeader_PT.Status::Open);
         FreightDocumentHeader_PT.Modify();

@@ -135,9 +135,8 @@ page 5407708 "BET FN MDE One Item WhseActivs"
 
                     trigger OnAction()
                     begin
-                        if not MDEGeneralMgt_GC.SKUInformationShowBinsFromItemVariant(TempMDEProcess_GTT."Next Item No For Pick", TempMDEProcess_GTT."Next Variant For Pick") then begin    // beterna DS CW  18.06.18
+                        if not MDEGeneralMgt_GC.SKUInformationShowBinsFromItemVariant(TempMDEProcess_GTT."Next Item No For Pick", TempMDEProcess_GTT."Next Variant For Pick") then     // beterna DS CW  18.06.18
                             MDEGeneralMgt_GC.ShowErrorText(GetLastErrorText);
-                        end;
                     end;
                 }
                 action(Picture)
@@ -170,9 +169,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                     ToolTip = 'Show all assigned Package (Container) there are in use.';
 
                     trigger OnAction()
-                    var
-                        PackageHeader_LT: Record "BET FN Package Header";
-                        MDEPackages_LP: Page "BET FN MDE Packages";
                     begin
                         MDEPickWhseMgt_GC.ShowPackages('', TempMDEProcess_GTT."Source Document No.");
                     end;
@@ -310,11 +306,9 @@ page 5407708 "BET FN MDE One Item WhseActivs"
         PickingCarriageHeader_GT: Record "BET FN Picking Carriage Header";
         WarehouseActivityHeader_GT: Record "Warehouse Activity Header";
         MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
-        MDEPostDocuments_GC: Codeunit "BET FN MDE Post Documents";
         MDEOneItemPickWhseMgt_GC: Codeunit "BET FN MDE One ItemPickWhseMgt";
         MDEPickWhseMgt_GC: Codeunit "BET FN MDE Pick Whse Mgt";
         MDEMultiPickWhseMgt_GC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
-        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
         ErrorText: Text;
         DeactivateScan_G: Boolean;
         StyleNextEAN_G: Text;
@@ -322,10 +316,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
         LastLine_G: Text;
         ScanQty_G: Decimal;
         TotalQty_G: Decimal;
-        ValueNotValidOnePlaceholderErr: Label 'The value %1 is not valid.', Comment = '%1';
         LastLineCapLbl: Label '%1 | %2 (%3 | %4)', Comment = '%1 %2 %3 %4';
-        ValueIsNotValidErr: Label 'Invalid value scanned.';
-        PickingCarriageLbl: Label 'Picking Carriage';
 
     local procedure InitializeButton()
     begin
@@ -356,8 +347,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
     end;
 
     local procedure ValidateScanField(Value: Text)
-    var
-        HasError_L: Boolean;
     begin
         // bei deaktiviertem Scanner kein Event
         if DeactivateScan_G then begin
@@ -466,16 +455,12 @@ page 5407708 "BET FN MDE One Item WhseActivs"
             0:
                 Error(ErrorMsg); //nichts gewählt
             1: //Komm Beenden
-                begin
-                    MDEPickWhseMgt_GC.ManuallyCompletePicking(TempMDEProcess_GTT);
-                end;
+                MDEPickWhseMgt_GC.ManuallyCompletePicking(TempMDEProcess_GTT);
             2: //Pause
-                begin
-                    //Page schließen, Prozess kann normal wieder aufgenommen werden!
-                end;
+                ;
+            //Page schließen, Prozess kann normal wieder aufgenommen werden!
             3:
                 Error(ErrorMsg);//Abbruch
-
         end;
     end;
 

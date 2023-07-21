@@ -810,11 +810,9 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
         TempBlob: Codeunit "Temp Blob";
         XmlDocument_L: XmlDocument;
         ErrorMsg_L: Text;
-        Window_L: Dialog;
         OutStream_L: OutStream;
         LabelFileName_L: Text;
         InStream_L: InStream;
-        PrintLabelLbl: Label 'Print label %1\', Comment = '%1';
     begin
         FileName_R := '';
         SalSetup_PT.TestField("UPS Archive Response");
@@ -962,10 +960,9 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
                             OutStream.WriteText(XmlNode_L.AsXmlElement().InnerText());
                             SalMgt_LC.Base64ToFile(TempBlob, TempSalLine_LTT."Label Path", SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::GIF);
 
-                            if TempSalHeader_GTT."Print Label" then begin
+                            if TempSalHeader_GTT."Print Label" then
                                 if SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::ZPL then
                                     Sleep(2000);   // der Zebradrucker kommt sonst durcheinander
-                            end;
                         end else begin
                             TempSalLine_GTT."Label Path" :=
                               LabelFileName_P + Format(TempSalLine_GTT."Line No.") + '_' + TempSalLine_LTT."Response - Tracking-ID" + '.' + Format(SalSetup_PT."UPS Label File Type");
@@ -1023,7 +1020,6 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
 
     local procedure GetRespValues_LBRecovery(var XmlDocument_P: XmlDocument; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; LabelFileName_P: Text)
     var
-        SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
         XmlNode_L: XmlNode;
         xPath_L: Text;
         NodeNotFoundErr: Label 'Node %1 not found.', Comment = '%1';
@@ -1042,7 +1038,6 @@ codeunit 5232717 "BET FN Shpg Agt Lbl UPS"
 
     local procedure GetRespValues_Track(var XmlDocument_P: XmlDocument; var ErrorMsg_P: Text): Boolean
     var
-        SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
         XmlNode_L, XmlNode2_L : XmlNode;
         XmlNodeList_L: XmlNodeList;
         Loop_L: Integer;

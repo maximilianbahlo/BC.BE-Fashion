@@ -249,7 +249,6 @@ table 5594103 "BET FN Pull Back SKU per Loc."
     procedure CheckStatus(PullBackSKUPerLocation_PT: Record "BET FN Pull Back SKU per Loc.")
     var
         PullBackHeader_LT: Record "BET FN Pull Back Header";
-        StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
     begin
         PullBackHeader_LT.Get(PullBackSKUPerLocation_PT."Document No.");
         CheckHeaderStatus(PullBackHeader_LT);
@@ -270,11 +269,9 @@ table 5594103 "BET FN Pull Back SKU per Loc."
 
         case PullBackHeader_PT."Document Type" of
             PullBackHeader_PT."Document Type"::"Pull back-to Location":
-                begin
-                    if (PullBackHeader_PT."Pull Back to Location" = '') and not PullBackHeader_PT."Pull Back to all. Block. Loc." then
-                        Error(InsertFields_Err, PullBackHeader_PT.FieldCaption("Pull Back to Location"),
-                                                PullBackHeader_PT.FieldCaption("Pull Back to all. Block. Loc."));
-                end;
+                if (PullBackHeader_PT."Pull Back to Location" = '') and not PullBackHeader_PT."Pull Back to all. Block. Loc." then
+                    Error(InsertFields_Err, PullBackHeader_PT.FieldCaption("Pull Back to Location"),
+                                            PullBackHeader_PT.FieldCaption("Pull Back to all. Block. Loc."));
             PullBackHeader_PT."Document Type"::"Pull back-to Vendor":
                 begin
                     PullBackHeader_PT.TestField("Pullback to Vendor No.");

@@ -94,9 +94,8 @@ page 5407761 "BET FN EDI PRICAT FactBox"
                                             Rec."Product Group Code Vendor",
                                             Rec."Product Group Code BTE",
                                             Rec."Product Group Code DTB")
-        then begin
+        then
             ItemCategoryCode_G := EDIItemCategoryConversion_LT."Item Category Code";
-        end;
 
         if EDISeasonConversion_LT.Get(Rec."Vendor No.",
                                       Rec.Season)
@@ -105,8 +104,7 @@ page 5407761 "BET FN EDI PRICAT FactBox"
 
         if EDIBrandConversion_LT.Get(Rec."Vendor No.",
                                      Rec."Brand/Division")
-        then begin
+        then
             Brand_G := EDIBrandConversion_LT."Brand (internal)";
-        end;
     end;
 }

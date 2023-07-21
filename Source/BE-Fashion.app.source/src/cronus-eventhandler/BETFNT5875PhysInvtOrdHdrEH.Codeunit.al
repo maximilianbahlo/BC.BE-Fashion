@@ -11,10 +11,9 @@ codeunit 5407779 "BET FN T5875PhysInvtOrdHdrEH"
     var
         PhysInventoryMgt_LC: Codeunit "BET FN Physical Inventory Mgt";
     begin
-        if RunTrigger and not Rec.IsTemporary() then begin
+        if RunTrigger and not Rec.IsTemporary() then
             // [phys-invt] 
             PhysInventoryMgt_LC.DeletePhysInvtMgtByInvtOrder(Rec);
-        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Header", "OnAfterInitRecord", '', false, false)]

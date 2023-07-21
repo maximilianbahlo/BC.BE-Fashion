@@ -98,7 +98,6 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
         PostedWhseRcptHeader: Record "Posted Whse. Receipt Header";
         AdviceMgt: Codeunit "BET FN Advice Mgt";
         ICPostingMgt: Codeunit "BET FN Intercompany Post Mgt";
-        v: Codeunit "Whse.-Post Receipt";
     begin
         // Nachgelagerte Lagerplatzpostenbuchung
         RegisterWhseJnlLines();
@@ -436,7 +435,6 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
     local procedure InsertWhseItemEntryRelation(var PostedWhseRcptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseRcptLine: Record "Posted Whse. Receipt Line"; var TempWhseSplitSpecification: Record "Tracking Specification" temporary)
     var
         WhseItemEntryRelation: Record "Whse. Item Entry Relation";
-        TempWhseItemEntryRelation: Record "Whse. Item Entry Relation" temporary;
     begin
         // beterna SKe 14.06.2019
         // Analog "Whse.-Post Receipt" InsertWhseItemEntryRelation()

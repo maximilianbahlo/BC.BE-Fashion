@@ -1019,7 +1019,7 @@ page 5232545 "BET FN Item Availability Mtx"
         DeleteTempRecord();
     end;
 
-    local procedure TotalQuantityOnFormat(Text: Text[1024])
+    local procedure TotalQuantityOnFormat(TextParam: Text[1024])
     begin
         if IsRed(Format(Rec."Total Quantity")) then
             TotalQuantityAttention_G := true
@@ -1027,10 +1027,10 @@ page 5232545 "BET FN Item Availability Mtx"
             TotalQuantityAttention_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field1_OnFormat(Text: Text[1024])
+    local procedure Field1_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 1") then
             FieldAttention1_G := true
@@ -1038,10 +1038,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention1_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field2_OnFormat(Text: Text[1024])
+    local procedure Field2_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 2") then
             FieldAttention2_G := true
@@ -1049,10 +1049,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention2_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field3_OnFormat(Text: Text[1024])
+    local procedure Field3_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 3") then
             FieldAttention3_G := true
@@ -1060,10 +1060,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention3_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field4_OnFormat(Text: Text[1024])
+    local procedure Field4_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 4") then
             FieldAttention4_G := true
@@ -1071,10 +1071,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention4_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field5_OnFormat(Text: Text[1024])
+    local procedure Field5_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 5") then
             FieldAttention5_G := true
@@ -1082,10 +1082,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention5_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field6_OnFormat(Text: Text[1024])
+    local procedure Field6_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 6") then
             FieldAttention6_G := true
@@ -1093,10 +1093,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention6_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field7_OnFormat(Text: Text[1024])
+    local procedure Field7_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 7") then
             FieldAttention7_G := true
@@ -1104,10 +1104,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention7_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field8_OnFormat(Text: Text[1024])
+    local procedure Field8_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 8") then
             FieldAttention8_G := true
@@ -1115,10 +1115,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention8_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field9_OnFormat(Text: Text[1024])
+    local procedure Field9_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 9") then
             FieldAttention9_G := true
@@ -1126,10 +1126,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention9_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field10_OnFormat(Text: Text[1024])
+    local procedure Field10_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 10") then
             FieldAttention10_G := true
@@ -1137,10 +1137,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention10_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field11_OnFormat(Text: Text[1024])
+    local procedure Field11_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 11") then
             FieldAttention11_G := true
@@ -1148,10 +1148,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention11_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field12_OnFormat(Text: Text[1024])
+    local procedure Field12_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 12") then
             FieldAttention12_G := true
@@ -1159,10 +1159,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention12_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field13_OnFormat(Text: Text[1024])
+    local procedure Field13_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 13") then
             FieldAttention13_G := true
@@ -1170,10 +1170,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention13_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field14_OnFormat(Text: Text[1024])
+    local procedure Field14_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 14") then
             FieldAttention14_G := true
@@ -1181,10 +1181,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention14_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field15_OnFormat(Text: Text[1024])
+    local procedure Field15_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 15") then
             FieldAttention15_G := true
@@ -1192,10 +1192,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention15_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field16_OnFormat(Text: Text[1024])
+    local procedure Field16_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 16") then
             FieldAttention16_G := true
@@ -1203,10 +1203,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention16_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field17_OnFormat(Text: Text[1024])
+    local procedure Field17_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 17") then
             FieldAttention17_G := true
@@ -1214,10 +1214,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention17_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field18_OnFormat(Text: Text[1024])
+    local procedure Field18_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 18") then
             FieldAttention18_G := true
@@ -1225,10 +1225,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention18_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field19_OnFormat(Text: Text[1024])
+    local procedure Field19_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 19") then
             FieldAttention19_G := true
@@ -1236,10 +1236,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention19_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field20_OnFormat(Text: Text[1024])
+    local procedure Field20_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 20") then
             FieldAttention20_G := true
@@ -1247,10 +1247,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention20_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field21_OnFormat(Text: Text[1024])
+    local procedure Field21_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 21") then
             FieldAttention21_G := true
@@ -1258,10 +1258,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention21_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field22_OnFormat(Text: Text[1024])
+    local procedure Field22_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 22") then
             FieldAttention22_G := true
@@ -1269,10 +1269,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention22_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field23_OnFormat(Text: Text[1024])
+    local procedure Field23_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 23") then
             FieldAttention23_G := true
@@ -1280,10 +1280,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention23_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field24_OnFormat(Text: Text[1024])
+    local procedure Field24_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 24") then
             FieldAttention24_G := true
@@ -1291,10 +1291,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention24_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field25_OnFormat(Text: Text[1024])
+    local procedure Field25_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 25") then
             FieldAttention25_G := true
@@ -1302,10 +1302,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention25_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field26_OnFormat(Text: Text[1024])
+    local procedure Field26_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 26") then
             FieldAttention26_G := true
@@ -1313,10 +1313,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention26_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field27_OnFormat(Text: Text[1024])
+    local procedure Field27_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 27") then
             FieldAttention27_G := true
@@ -1324,10 +1324,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention27_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field28_OnFormat(Text: Text[1024])
+    local procedure Field28_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 28") then
             FieldAttention28_G := true
@@ -1335,10 +1335,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention28_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field29_OnFormat(Text: Text[1024])
+    local procedure Field29_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 29") then
             FieldAttention29_G := true
@@ -1346,10 +1346,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention29_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field30_OnFormat(Text: Text[1024])
+    local procedure Field30_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 30") then
             FieldAttention30_G := true
@@ -1357,10 +1357,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention30_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field31_OnFormat(Text: Text[1024])
+    local procedure Field31_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 31") then
             FieldAttention31_G := true
@@ -1368,10 +1368,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention31_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field32_OnFormat(Text: Text[1024])
+    local procedure Field32_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 32") then
             FieldAttention32_G := true
@@ -1379,10 +1379,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention32_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field33_OnFormat(Text: Text[1024])
+    local procedure Field33_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 33") then
             FieldAttention33_G := true
@@ -1390,10 +1390,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention33_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field34_OnFormat(Text: Text[1024])
+    local procedure Field34_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 34") then
             FieldAttention34_G := true
@@ -1401,10 +1401,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention34_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field35_OnFormat(Text: Text[1024])
+    local procedure Field35_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 35") then
             FieldAttention35_G := true
@@ -1412,10 +1412,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention35_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field36_OnFormat(Text: Text[1024])
+    local procedure Field36_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 36") then
             FieldAttention36_G := true
@@ -1423,10 +1423,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention36_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field37_OnFormat(Text: Text[1024])
+    local procedure Field37_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 37") then
             FieldAttention37_G := true
@@ -1434,10 +1434,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention37_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field38_OnFormat(Text: Text[1024])
+    local procedure Field38_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 38") then
             FieldAttention38_G := true
@@ -1445,10 +1445,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention38_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field39_OnFormat(Text: Text[1024])
+    local procedure Field39_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 39") then
             FieldAttention39_G := true
@@ -1456,10 +1456,10 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention39_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 
-    local procedure Field40_OnFormat(Text: Text[1024])
+    local procedure Field40_OnFormat(TextParam: Text[1024])
     begin
         if IsRed(Rec."Field 40") then
             FieldAttention40_G := true
@@ -1467,7 +1467,7 @@ page 5232545 "BET FN Item Availability Mtx"
             FieldAttention40_G := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(Text);
+            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
     end;
 }
 

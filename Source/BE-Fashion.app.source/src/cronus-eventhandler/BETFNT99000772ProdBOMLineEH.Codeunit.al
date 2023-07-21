@@ -13,9 +13,8 @@ codeunit 5079219 "BET FN T99000772ProdBOMLineEH"
         ProductionBOMLineFunctions_LC: Codeunit "BET FN Production BOM Ln Funcs";
     begin
         // [cronus-object-functions]
-        if RunTrigger and not Rec.IsTemporary() then begin
+        if RunTrigger and not Rec.IsTemporary() then
             ProductionBOMLineFunctions_LC.DeleteAssignedData(Rec, RunTrigger);
-        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", "OnBeforeInsertEvent", '', false, false)]

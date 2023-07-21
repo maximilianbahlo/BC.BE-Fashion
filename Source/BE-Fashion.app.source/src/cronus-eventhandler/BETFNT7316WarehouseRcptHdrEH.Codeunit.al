@@ -21,10 +21,9 @@ codeunit 5407785 "BET FN T7316WarehouseRcptHdrEH"
     var
         INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
     begin
-        if RunTrigger and not Rec.IsTemporary() then begin
+        if RunTrigger and not Rec.IsTemporary() then
             // [edi] Clear link to whse receipt header on in desadv.
             INDESADVMgt_LC.ClearAssignedINDESADV(Rec);
-        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Header", "OnAfterValidateEvent", 'Location Code', false, false)]

@@ -52,8 +52,6 @@ page 5079270 "BET FN FNDoc DragDrop Area"
     end;
 
     local procedure GetAttachmentType()
-    var
-        myInt: Integer;
     begin
 
     end;

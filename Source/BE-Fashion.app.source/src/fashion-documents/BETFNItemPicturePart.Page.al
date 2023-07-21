@@ -105,7 +105,6 @@ page 5232583 "BET FN Item Picture Part"
 
     var
         UserHideAttachment: Boolean;
-        HideAttachment: Boolean;
         NoOfPicturesText: Text[30];
 
     procedure SetHideAttachment(HideAttachment: Boolean)
@@ -165,11 +164,10 @@ page 5232583 "BET FN Item Picture Part"
 
         BETFNColoursAssigned.Reset();
         BETFNColoursAssigned.SetRange("Item No.", Rec."No.");
-        if BETFNColoursAssigned.FindSet() then begin
+        if BETFNColoursAssigned.FindSet() then
             repeat
                 AddToFilter(FilterString, BETFNColoursAssigned.SystemId);
             until BETFNColoursAssigned.Next() = 0;
-        end;
 
         Rec.FilterGroup(2);
         BETFNFashionDocument.Reset();

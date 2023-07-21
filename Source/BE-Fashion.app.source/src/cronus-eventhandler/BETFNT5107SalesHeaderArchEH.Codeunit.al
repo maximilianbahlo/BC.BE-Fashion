@@ -12,10 +12,9 @@ codeunit 5407816 "BET FN T5107SalesHeaderArchEH"
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
-        if RunTrigger and not Rec.IsTemporary() then begin
+        if RunTrigger and not Rec.IsTemporary() then
             // [commission] Delete archived commission lines.
             CommissionMgt_LC.DeleteArchivedSalesCommissionLines(Rec);
-        end;
     end;
 }
 

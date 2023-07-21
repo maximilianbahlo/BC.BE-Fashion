@@ -63,13 +63,13 @@ codeunit 5079279 "BET FN Document Sending Mgt"
                         exit(false);
                 end;
             else begin
-                    IsHandled := false;
-                    OnElseSendEMailToCustomer(Customer, DocumentType, Result, IsHandled);
-                    if IsHandled then
-                        exit(Result)
-                    else
-                        exit(false);
-                end;
+                IsHandled := false;
+                OnElseSendEMailToCustomer(Customer, DocumentType, Result, IsHandled);
+                if IsHandled then
+                    exit(Result)
+                else
+                    exit(false);
+            end;
         end;
 
         if not TypeofSendDocument."E-Mail" then
@@ -112,11 +112,11 @@ codeunit 5079279 "BET FN Document Sending Mgt"
                         exit(false);
                 end;
             else begin
-                    IsHandled := false;
-                    OnElseCheckToPrintDocument(CustomerNo, DocumentType, Result, IsHandled);
-                    if IsHandled then
-                        exit(Result);
-                end;
+                IsHandled := false;
+                OnElseCheckToPrintDocument(CustomerNo, DocumentType, Result, IsHandled);
+                if IsHandled then
+                    exit(Result);
+            end;
         end;
 
         if not BETFNTypeofSendDocument.Letter then
@@ -159,11 +159,11 @@ codeunit 5079279 "BET FN Document Sending Mgt"
                         exit(false);
                 end;
             else begin
-                    IsHandled := false;
-                    OnElseCheckDocumentInPackage(CustomerNo, DocumentType, Result, IsHandled);
-                    if IsHandled then
-                        exit(Result);
-                end;
+                IsHandled := false;
+                OnElseCheckDocumentInPackage(CustomerNo, DocumentType, Result, IsHandled);
+                if IsHandled then
+                    exit(Result);
+            end;
         end;
 
         if not BETFNTypeofSendDocument."In Package" then
@@ -200,11 +200,11 @@ codeunit 5079279 "BET FN Document Sending Mgt"
                         exit(false);
                 end;
             else begin
-                    IsHandled := false;
-                    OnElseCheckDocumentWithEDI(CustomerNo, DocumentType, Result, IsHandled);
-                    if IsHandled then
-                        exit(Result);
-                end;
+                IsHandled := false;
+                OnElseCheckDocumentWithEDI(CustomerNo, DocumentType, Result, IsHandled);
+                if IsHandled then
+                    exit(Result);
+            end;
         end;
 
         if not BETFNTypeofSendDocument.EDI then

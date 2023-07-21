@@ -1,4 +1,4 @@
-page 5407612 "BET FN Comp.Prov.Detail.Lines"
+page 5407585 "BET FN Comp.Prov.Detail.Lines"
 {
     ApplicationArea = All;
     Caption = 'Comp.Prov.Detail.Lines';

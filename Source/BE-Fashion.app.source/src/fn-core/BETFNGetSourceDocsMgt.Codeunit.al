@@ -135,9 +135,6 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     local procedure AddWhsReceiptHeaderFieldsFromPurchaseHeader_FN(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
     var
         PurchHeader_LT: Record "Purchase Header";
-        AdviceHeader_LT: Record "BET FN Advice Header";
-        SalesHeader_LT: Record "Sales Header";
-        TransferHeader_LT: Record "Transfer Header";
     begin
         if WarehouseRequest_PT."Source Subtype" = WarehouseRequest_PT."Source Subtype"::"1" then begin  // BEDAV FD 21.03.16 "Source SubType" statt "Source Type"
             PurchHeader_LT.Get(WarehouseRequest_PT."Source Subtype",

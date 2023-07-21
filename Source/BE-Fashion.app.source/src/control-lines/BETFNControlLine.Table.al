@@ -1217,7 +1217,7 @@ table 5232609 "BET FN Control Line"
 
         ControlLineCompanySetup_LT.Reset();
         ControlLineCompanySetup_LT.SetRange("Show in IC Control Center", true);
-        if ControlLineCompanySetup_LT.Find('-') then begin
+        if ControlLineCompanySetup_LT.Find('-') then
             repeat
                 ICSetup_LT.ChangeCompany(ControlLineCompanySetup_LT."Company Name");
                 if ICSetup_LT.Get() then begin
@@ -1246,7 +1246,6 @@ table 5232609 "BET FN Control Line"
                     ControlLine_PT.Modify();
                 end;
             until ControlLineCompanySetup_LT.Next() = 0;
-        end;
 
     end;
 
@@ -1259,7 +1258,7 @@ table 5232609 "BET FN Control Line"
 
         ControlLineCompanySetup_LT.Reset();
         ControlLineCompanySetup_LT.SetRange("Show in Job Que Contol Center", true);
-        if ControlLineCompanySetup_LT.Find('-') then begin
+        if ControlLineCompanySetup_LT.Find('-') then
             repeat
                 InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
                 //Ready
@@ -1294,7 +1293,6 @@ table 5232609 "BET FN Control Line"
 
                 ControlLine_PT.Modify();
             until ControlLineCompanySetup_LT.Next() = 0;
-        end;
 
     end;
 
@@ -1313,7 +1311,7 @@ table 5232609 "BET FN Control Line"
 
         ControlLineCompanySetup_LT.Reset();
         ControlLineCompanySetup_LT.SetRange(ControlLineCompanySetup_LT."Show in EDI Control Center", true);
-        if ControlLineCompanySetup_LT.Find('-') then begin
+        if ControlLineCompanySetup_LT.Find('-') then
             repeat
                 InitLine(ControlLine_PT, ControlLineCompanySetup_LT."Company Name");
                 // IN PRICAT
@@ -1478,7 +1476,6 @@ table 5232609 "BET FN Control Line"
                 ControlLine_PT."OUT SLSRPT To Export Error" := EDIExportHandler_LT.Count();
                 ControlLine_PT.Modify();
             until ControlLineCompanySetup_LT.Next() = 0;
-        end
 
     end;
 
@@ -1862,12 +1859,12 @@ table 5232609 "BET FN Control Line"
             // ...#807 BE.Terna FN FL 20.03.17 Kontrollzeilen für FICO
 
             else begin
-                    URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P);
-                    if Company_P <> CompanyName() then
-                        RunURL(URL_L)
-                    else
-                        Page.Run(ObjectID_P);
-                end;
+                URL_L := GetUrl(ClientType::Windows, Company_P, ObjectType::Page, ObjectID_P);
+                if Company_P <> CompanyName() then
+                    RunURL(URL_L)
+                else
+                    Page.Run(ObjectID_P);
+            end;
         end;
         // ...BEDAV YB 22.02.2017
     end;

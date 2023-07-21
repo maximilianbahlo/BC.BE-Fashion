@@ -148,12 +148,11 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
                     Bin_PT.Empty := true;
                     Bin_PT.Modify();
                 end;
-            end else begin
+            end else
                 if Bin_PT.Empty then begin
                     Bin_PT.Empty := false;
                     Bin_PT.Modify();
                 end;
-            end;
         end;
 
         IsHandled_P := true;

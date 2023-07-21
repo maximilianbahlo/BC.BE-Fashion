@@ -54,37 +54,33 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
             Location_LT.Get(ItemLedgerEntry_PT."Location Code");
             if Location_LT."BET FN Shop"
                 or Location_LT."BET FN Main Warehouse"
-            then begin
+            then
                 if ItemLedgerEntry_PT.Quantity > 0 then begin
                     CreateFirstLastReceipt_L := false;
                     case ItemLedgerEntry_PT."Entry Type" of
                         ItemLedgerEntry_PT."Entry Type"::Purchase:
-                            begin
-                                CreateFirstLastReceipt_L := true;
-                            end;
+                            CreateFirstLastReceipt_L := true;
                         ItemLedgerEntry_PT."Entry Type"::Transfer:
-                            begin
-                                if Location_LT."BET FN Main Warehouse" then begin
-                                    Location2_LT.Get(ItemLedgerEntry_PT."BET FN Equation Location Code");
-                                    CreateFirstLastReceipt_L := Location2_LT."BET FN Advice Location"
-                                end else
-                                    CreateFirstLastReceipt_L := true;
-                            end;
+                            if Location_LT."BET FN Main Warehouse" then begin
+                                Location2_LT.Get(ItemLedgerEntry_PT."BET FN Equation Location Code");
+                                CreateFirstLastReceipt_L := Location2_LT."BET FN Advice Location"
+                            end else
+                                CreateFirstLastReceipt_L := true;
                         else
                             CreateFirstLastReceipt_L := false;
                     end;
 
                     if CreateFirstLastReceipt_L then begin
                         //Erstes WE-Datum
-                        FirstReceiptDate_LT.LockTable;
+                        FirstReceiptDate_LT.LockTable();
                         if not FirstReceiptDate_LT.Get(ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."BET FN Colour", ItemLedgerEntry_PT."Location Code") then begin
-                            FirstReceiptDate_LT.Init;
+                            FirstReceiptDate_LT.Init();
                             FirstReceiptDate_LT."Item No." := ItemLedgerEntry_PT."Item No.";
                             FirstReceiptDate_LT."Location Code" := ItemLedgerEntry_PT."Location Code";
                             FirstReceiptDate_LT."Colour Code" := ItemLedgerEntry_PT."BET FN Colour";
                             FirstReceiptDate_LT."First Receipt Date" := ItemLedgerEntry_PT."Posting Date";
                             FirstReceiptDate_LT."Swimming Goods Whse." := Location_LT."BET FN Advice Location";
-                            FirstReceiptDate_LT.Insert;
+                            FirstReceiptDate_LT.Insert();
                         end;
 
                         if FirstReceiptDate_LT."First Receipt Date" = ItemLedgerEntry_PT."Posting Date" then begin
@@ -93,9 +89,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                         end;
 
                         //Letztes WE-Datum
-                        LastReceiptDate_LT.LockTable;
+                        LastReceiptDate_LT.LockTable();
                         if not LastReceiptDate_LT.Get(ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."BET FN Colour", ItemLedgerEntry_PT."Location Code") then begin
-                            LastReceiptDate_LT.Init;
+                            LastReceiptDate_LT.Init();
                             LastReceiptDate_LT."Item No." := ItemLedgerEntry_PT."Item No.";
                             LastReceiptDate_LT."Location Code" := ItemLedgerEntry_PT."Location Code";
                             LastReceiptDate_LT."Colour Code" := ItemLedgerEntry_PT."BET FN Colour";
@@ -104,8 +100,8 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                             LastReceiptDate_LT."Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
                             LastReceiptDate_LT."Last Receipt Date" := ItemLedgerEntry_PT."Posting Date";
                             LastReceiptDate_LT."Last Receipt Quantity" := ItemLedgerEntry_PT.Quantity;
-                            LastReceiptDate_LT.Insert;
-                        end else begin
+                            LastReceiptDate_LT.Insert();
+                        end else
                             if LastReceiptDate_LT."Last Receipt Date" <> ItemLedgerEntry_PT."Posting Date" then begin
                                 LastReceiptDate_LT."Last Receipt Date" := ItemLedgerEntry_PT."Posting Date";
                                 LastReceiptDate_LT."Origin Purch. Order No." := ItemLedgerEntry_PT."BET FN Origin Purchase Ord No";
@@ -116,10 +112,8 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                                 LastReceiptDate_LT."Last Receipt Quantity" += ItemLedgerEntry_PT.Quantity;
                                 LastReceiptDate_LT.Modify();
                             end;
-                        end;
                     end;
                 end;
-            end;
         end;
     end;
 
@@ -155,12 +149,11 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                 Location_LT.Reset();
                 if (ItemLedgerEntry."Location Code" <> '') and
                    Location_LT.Get(ItemLedgerEntry."Location Code")
-                then begin
+                then
                     if (not Location_LT."Use As In-Transit") and
                       Location_LT."BET FN Shop"
                     then
                         IsBranch_L := true;
-                end;
 
                 InSeasonItemTracking_LT.Init();
                 InSeasonItemTracking_LT."Item No." := ItemLedgerEntry."Item No.";
@@ -177,29 +170,19 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                 InSeasonItemTracking_LT."Inventory Modification" := ItemLedgerEntry.Quantity;
                 case ItemLedgerEntry."Entry Type" of
                     ItemLedgerEntry."Entry Type"::Sale:
-                        begin
-                            if not ItemLedgerEntry."BET FN Is Intercompany Sale" then
-                                InSeasonItemTracking_LT."Sales Quantity" := -ItemLedgerEntry.Quantity
-                            else
-                                InSeasonItemTracking_LT."Sales Quantity (IC)" := -ItemLedgerEntry.Quantity;
-                        end;
+                        if not ItemLedgerEntry."BET FN Is Intercompany Sale" then
+                            InSeasonItemTracking_LT."Sales Quantity" := -ItemLedgerEntry.Quantity
+                        else
+                            InSeasonItemTracking_LT."Sales Quantity (IC)" := -ItemLedgerEntry.Quantity;
                     ItemLedgerEntry."Entry Type"::Purchase:
-                        begin
-                            InSeasonItemTracking_LT."Purchase Quantity" := ItemLedgerEntry.Quantity;
-                        end;
+                        InSeasonItemTracking_LT."Purchase Quantity" := ItemLedgerEntry.Quantity;
                     ItemLedgerEntry."Entry Type"::"Positive Adjmt.":
-                        begin
-                            InSeasonItemTracking_LT."Pos. Adjmt. Quantity" := ItemLedgerEntry.Quantity;
-                        end;
+                        InSeasonItemTracking_LT."Pos. Adjmt. Quantity" := ItemLedgerEntry.Quantity;
                     ItemLedgerEntry."Entry Type"::"Negative Adjmt.":
-                        begin
-                            InSeasonItemTracking_LT."Neg. Adjmt. Quantity" := -ItemLedgerEntry.Quantity;
-                        end;
+                        InSeasonItemTracking_LT."Neg. Adjmt. Quantity" := -ItemLedgerEntry.Quantity;
                     ItemLedgerEntry."Entry Type"::Transfer:
-                        begin
-                            if ItemLedgerEntry.Quantity > 0 then
-                                InSeasonItemTracking_LT."Transfer Receipt Qty." := ItemLedgerEntry.Quantity;
-                        end;
+                        if ItemLedgerEntry.Quantity > 0 then
+                            InSeasonItemTracking_LT."Transfer Receipt Qty." := ItemLedgerEntry.Quantity;
                 end;
                 InSeasonItemTracking_LT."Gross Sales Price (LCY)" := ItemLedgerEntry."BET FN Gross Sales Price LCY";
                 InSeasonItemTracking_LT.Insert();
@@ -330,10 +313,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                     CreateLines_L := CalcCurrInventory(Item_LT."No.", '', LocationFilter_L, CompanyFilter_L) > 0;
 
                 ControllingMatrix_PT."Compression Type" := ControllingMatrix_PT."Compression Type"::Item;
-                if CreateLines_L and (SalesRateTo_G > 0) then begin
+                if CreateLines_L and (SalesRateTo_G > 0) then
                     if SalesRateTo_G < GetCurrentTotalSalesRate(ControllingMatrix_PT, LocationFilter_L, Item_LT."No.", '') then
                         CreateLines_L := false;
-                end;
 
                 if CreateLines_L then begin
                     Clear(GetInSeasonPerItem_LQ);
@@ -479,10 +461,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                             CreateLines_L := CalcCurrInventory(Item_LT."No.", ColoursAssigned_LT."Colour Code", LocationFilter_L, CompanyFilter_L) > 0;
 
                         ControllingMatrix_PT."Compression Type" := ControllingMatrix_PT."Compression Type"::"Item Colour";
-                        if CreateLines_L and (SalesRateTo_G > 0) then begin
+                        if CreateLines_L and (SalesRateTo_G > 0) then
                             if SalesRateTo_G < GetCurrentTotalSalesRate(ControllingMatrix_PT, LocationFilter_L, Item_LT."No.", ColoursAssigned_LT."Colour Code") then
                                 CreateLines_L := false;
-                        end;
 
                         if CreateLines_L then begin
                             Clear(GetInSeasonPerItemColour_LQ);
@@ -702,10 +683,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
                 ReducedOverall_P := true;
             end;
-            if Summarized_P then begin
+            if Summarized_P then
                 if not Reduced_P then
                     Reduced_P := true;
-            end;
         end;
 
         if not Summarized_P then begin
@@ -779,58 +759,48 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         ReduceItemInColourQst: Label 'Do you really want to depreciate item %1, colour %2?', Comment = '%1 %2';
         ItemHasFollowingPropertiesQst: Label 'Item %1 has the following properties relevant for depreciation:\\%2: %3\%4: %5\\Continue anyway?', Comment = '%1 %2 %3 %4 %5';
     begin
-        if CompressionType_P in [CompressionType_P::Item, CompressionType_P::"Item Colour"] then begin
+        if CompressionType_P in [CompressionType_P::Item, CompressionType_P::"Item Colour"] then
             if ControllingMatrix_PT.NOS or (ControllingMatrix_PT."Item Status" = ControllingMatrix_PT."Item Status"::Retoure) then begin
-                if not HideValidationDialog_P then begin
+                if not HideValidationDialog_P then
                     if not Confirm(StrSubstNo(ItemHasFollowingPropertiesQst, ControllingMatrix_PT."Item No.", ControllingMatrix_PT.FieldCaption(ControllingMatrix_PT.NOS), ControllingMatrix_PT.NOS, ControllingMatrix_PT.FieldCaption(ControllingMatrix_PT."Item Status"), ControllingMatrix_PT."Item Status"), false)
                     then begin
                         Message(CancelledMsg);
                         exit(false);
                     end;
-                end;
                 IncludeNOS_L := true;
                 IncludeReturn_L := true;
             end;
-        end;
 
         case CompressionType_P of
             CompressionType_P::"Item Category":
-                begin
-                    Error(NoTranscriptPossibleErr, CompressionType_P);
-                end;
+                Error(NoTranscriptPossibleErr, CompressionType_P);
             CompressionType_P::Item:
-                begin
-                    if ControllingMatrix_PT."Item No." <> '' then begin
-                        if not HideValidationDialog_P then
-                            if not Confirm(StrSubstNo(ReduceCompleteItemQst, ControllingMatrix_PT."Item No."), false) then begin
-                                Message(CancelledMsg);
-                                exit(false);
-                            end;
-                        Item_LT.Reset();
-                        Item_LT.SetRange("No.", ControllingMatrix_PT."Item No.");
-                        if Item_LT.FindFirst() then
-                            CollectReductions(ControllingMatrix_PT, Item_LT, IncludeNOS_L, IncludeReturn_L, HideValidationDialog_P);
-                    end;
+                if ControllingMatrix_PT."Item No." <> '' then begin
+                    if not HideValidationDialog_P then
+                        if not Confirm(StrSubstNo(ReduceCompleteItemQst, ControllingMatrix_PT."Item No."), false) then begin
+                            Message(CancelledMsg);
+                            exit(false);
+                        end;
+                    Item_LT.Reset();
+                    Item_LT.SetRange("No.", ControllingMatrix_PT."Item No.");
+                    if Item_LT.FindFirst() then
+                        CollectReductions(ControllingMatrix_PT, Item_LT, IncludeNOS_L, IncludeReturn_L, HideValidationDialog_P);
                 end;
             CompressionType_P::"Item Colour":
-                begin
-                    if ControllingMatrix_PT."Item No." <> '' then begin
-                        if not HideValidationDialog_P then begin
-                            if not Confirm(StrSubstNo(ReduceItemInColourQst, ControllingMatrix_PT."Item No.", ControllingMatrix_PT."Colour Code"), false) then begin
-                                Message(CancelledMsg);
-                                exit(false);
-                            end;
+                if ControllingMatrix_PT."Item No." <> '' then begin
+                    if not HideValidationDialog_P then
+                        if not Confirm(StrSubstNo(ReduceItemInColourQst, ControllingMatrix_PT."Item No.", ControllingMatrix_PT."Colour Code"), false) then begin
+                            Message(CancelledMsg);
+                            exit(false);
                         end;
-                        Item_LT.Reset();
-                        Item_LT.SetRange("No.", ControllingMatrix_PT."Item No.");
-                        if ControllingMatrix_PT."Colour Code" <> '' then
-                            Item_LT.SetFilter("BET FN Colour Filter", ControllingMatrix_PT."Colour Code");
-                        if Item_LT.FindFirst() then
-                            CollectReductions(ControllingMatrix_PT, Item_LT, IncludeNOS_L, IncludeReturn_L, HideValidationDialog_P);
-                    end;
+                    Item_LT.Reset();
+                    Item_LT.SetRange("No.", ControllingMatrix_PT."Item No.");
+                    if ControllingMatrix_PT."Colour Code" <> '' then
+                        Item_LT.SetFilter("BET FN Colour Filter", ControllingMatrix_PT."Colour Code");
+                    if Item_LT.FindFirst() then
+                        CollectReductions(ControllingMatrix_PT, Item_LT, IncludeNOS_L, IncludeReturn_L, HideValidationDialog_P);
                 end;
         end;
-
 
         exit(true);
     end;
@@ -860,13 +830,12 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                     exit;
                 end;
             until ColoursAssigned_LT.Next() = 0
-        else begin
+        else
             if not GrossSalesPriceRedLine_LT.IsEmpty() then begin
                 if not HideValidationDialog_P then
                     Message(ItemIsAlreadyInDepreciationMsg, Item_PT."No.");
                 exit;
             end;
-        end;
 
         GrossSalesPriceReduction_LT.Reset();
         GrossSalesPriceReduction_LT.SetCurrentKey("From In-Season Controlling", Status);
@@ -925,30 +894,22 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         // beterna FD 05.09.18
         case CompressionType_P of
             CompressionType_P::"Item Category":
-                begin
-                    Error(RestackingNotPossibleErr, CompressionType_P);
-                end;
+                Error(RestackingNotPossibleErr, CompressionType_P);
             CompressionType_P::Item:
-                begin
-                    if ControllingMatrix_PT."Item No." <> '' then begin
-                        if not Confirm(StrSubstNo(RestackCompleteItemQst, ControllingMatrix_PT."Item No."), false) then begin
-                            Message(CancelledMsg);
-                            exit;
-                        end;
-
-                        CollectRestackings(ControllingMatrix_PT, false);
+                if ControllingMatrix_PT."Item No." <> '' then begin
+                    if not Confirm(StrSubstNo(RestackCompleteItemQst, ControllingMatrix_PT."Item No."), false) then begin
+                        Message(CancelledMsg);
+                        exit;
                     end;
+                    CollectRestackings(ControllingMatrix_PT, false);
                 end;
             CompressionType_P::"Item Colour":
-                begin
-                    if ControllingMatrix_PT."Item No." <> '' then begin
-                        if not Confirm(StrSubstNo(RestackItemInColourQst, ControllingMatrix_PT."Item No.", ControllingMatrix_PT."Colour Code"), false) then begin
-                            Message(CancelledMsg);
-                            exit;
-                        end;
-
-                        CollectRestackings(ControllingMatrix_PT, true);
+                if ControllingMatrix_PT."Item No." <> '' then begin
+                    if not Confirm(StrSubstNo(RestackItemInColourQst, ControllingMatrix_PT."Item No.", ControllingMatrix_PT."Colour Code"), false) then begin
+                        Message(CancelledMsg);
+                        exit;
                     end;
+                    CollectRestackings(ControllingMatrix_PT, true);
                 end;
         end;
     end;
@@ -1005,7 +966,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
           ControllingMatrix_PT.SetRange("Colour Code",ControllingMatrix_PT."Colour Code");
         ControllingMatrix_PT.ModifyAll("In Inventory Restacking",true);
         */
-
     end;
 
     procedure CalcTotalCalendarWeeks(Date_P: Date): Integer
@@ -1031,7 +991,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         ColoursAssigned_LT.SetRange("Released on Commission",true);
         exit(NOT ColoursAssigned_LT.IsEmpty());
         */
-
     end;
 
     procedure GetPurchRefPrice(Item_PT: Record Item; ColourCode_P: Code[35]; var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"): Decimal
@@ -1146,7 +1105,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
     begin
         Clear(DialogMgt_LC);
 
-        if GrossSalesPriceRedLine_PT.Get(ControllingMatrix_PTT."Gr. Sales Price Red Doc. No.", ControllingMatrix_PTT."Gr. Sales Price Red Line No.") then begin
+        if GrossSalesPriceRedLine_PT.Get(ControllingMatrix_PTT."Gr. Sales Price Red Doc. No.", ControllingMatrix_PTT."Gr. Sales Price Red Line No.") then
             if (ControllingMatrix_PTT."Item No." = GrossSalesPriceRedLine_PT."Item No.")
                and (ControllingMatrix_PTT."Colour Code" = GrossSalesPriceRedLine_PT."Colour Code")
             then begin
@@ -1177,7 +1136,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                 end;
             end else
                 Error(SelectedItemDoesNotExistErr);
-        end;
     end;
 
     procedure UpdateGrSalesPriceReductions(var ControllingMatrix_PTT: Record "BET FN In Season Ctrlg Mtx" temporary)
@@ -1190,12 +1148,11 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         ThereAreXWithValueZeroQst: Label 'There are %1 with value 0. Continue?', Comment = '%1';
         CancelledMsg: Label 'Canceled';
     begin
-        if CheckIfNewPriceIsZero(ControllingMatrix_PTT) then begin
+        if CheckIfNewPriceIsZero(ControllingMatrix_PTT) then
             if not Confirm(StrSubstNo(ThereAreXWithValueZeroQst, ControllingMatrix_PTT.FieldCaption("New Gr. Sales Price")), true) then begin
                 Message(CancelledMsg);
                 exit;
             end;
-        end;
 
 
         GrossSalesPriceRedLine_LT.Reset();
@@ -1470,11 +1427,10 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                                                                                       LastWeek_L);
             if ControllingMatrix_PT."Sales Qty. Last Calendar Week" <> 0 then
                 ControllingMatrix_PT."Current Rest Range in Weeks" := Round(ControllingMatrix_PT."Total Ending Inventory" / ControllingMatrix_PT."Sales Qty. Last Calendar Week", 1, '>');
-        end else begin
+        end else
             if (ControllingMatrix_PT."Total Sales Quantity" <> 0) and (ControllingMatrix_PT."From Date" <> 0D) then
                 ControllingMatrix_PT."Current Rest Range in Weeks" := Round(ControllingMatrix_PT."Total Ending Inventory" / (ControllingMatrix_PT."Total Sales Quantity" /
                                                                            (ControllingMatrix_PT."To Date" - ControllingMatrix_PT."From Date" + 1)) / 7, 0.1);
-        end;
 
         ControllingMatrix_PT."Reference Price" := GetPurchRefPrice(Item_LT, ColoursAssigned_LT."Colour Code", ControllingMatrix_PT);
         if ControllingMatrix_PT."Current Gr. Sales Price" <> 0 then
@@ -1546,22 +1502,19 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                     GetInSeasonPerItemCategory_LQ.SetFilter(Item_No_Filter, InSeasonControllingMatrix_PT.GetFilter("Item No. Filter"));
                     GetInSeasonPerItemCategory_LQ.SetFilter(Colour_Code_Filter, InSeasonControllingMatrix_PT.GetFilter("Colour Filter"));
                     GetInSeasonPerItemCategory_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-                    if not Summarized_P then begin
+                    if not Summarized_P then
                         if not Weekly_P then
                             GetInSeasonPerItemCategory_LQ.SetFilter(To_Date_Filter, '..%1', InSeasonControllingMatrix_PT."To Date")
                         else begin
                             GetInSeasonPerItemCategory_LQ.SetFilter(Year_Filter, Format(InSeasonControllingMatrix_PT.Year));
                             GetInSeasonPerItemCategory_LQ.SetFilter(Calendar_Week_Filter, Format(InSeasonControllingMatrix_PT."Calendar Week"));
                         end;
-                    end;
-                    if GetInSeasonPerItemCategory_LQ.Open() then begin
-                        while GetInSeasonPerItemCategory_LQ.Read() do begin
+                    if GetInSeasonPerItemCategory_LQ.Open() then
+                        while GetInSeasonPerItemCategory_LQ.Read() do
                             if not CalcIC_P then
                                 Sale_L += GetInSeasonPerItemCategory_LQ.Sum_Sales_Quantity
                             else
                                 Sale_L += GetInSeasonPerItemCategory_LQ.Sum_Sales_Quantity_IC;
-                        end;
-                    end;
                     exit(Sale_L);
                 end;
 
@@ -1573,21 +1526,19 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                     GetInSeasonPerItem_LQ.SetFilter(Item_No_Filter, InSeasonControllingMatrix_PT."Item No.");
                     GetInSeasonPerItem_LQ.SetFilter(Colour_Code_Filter, InSeasonControllingMatrix_PT.GetFilter("Colour Filter"));
                     GetInSeasonPerItem_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-                    if not Summarized_P then begin
+                    if not Summarized_P then
                         if not Weekly_P then
                             GetInSeasonPerItem_LQ.SetFilter(To_Date_Filter, '..%1', InSeasonControllingMatrix_PT."To Date")
                         else begin
                             GetInSeasonPerItem_LQ.SetFilter(Year_Filter, Format(InSeasonControllingMatrix_PT.Year));
                             GetInSeasonPerItem_LQ.SetFilter(Calendar_Week_Filter, Format(InSeasonControllingMatrix_PT."Calendar Week"));
                         end;
-                    end;
                     if GetInSeasonPerItem_LQ.Open() then begin
-                        while GetInSeasonPerItem_LQ.Read() do begin
+                        while GetInSeasonPerItem_LQ.Read() do
                             if not CalcIC_P then
                                 Sale_L += GetInSeasonPerItem_LQ.Sum_Sales_Quantity
                             else
                                 Sale_L += GetInSeasonPerItem_LQ.Sum_Sales_Quantity_IC;
-                        end;
                         exit(Sale_L);
                     end;
                 end;
@@ -1599,21 +1550,19 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                     GetInSeasonPerItemColour_LQ.SetFilter(Item_No_Filter, InSeasonControllingMatrix_PT."Item No.");
                     GetInSeasonPerItemColour_LQ.SetFilter(Colour_Code_Filter, InSeasonControllingMatrix_PT."Colour Code");
                     GetInSeasonPerItemColour_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-                    if not Summarized_P then begin
+                    if not Summarized_P then
                         if not Weekly_P then
                             GetInSeasonPerItemColour_LQ.SetFilter(To_Date_Filter, '..%1', InSeasonControllingMatrix_PT."To Date")
                         else begin
                             GetInSeasonPerItemColour_LQ.SetFilter(Year_Filter, Format(InSeasonControllingMatrix_PT.Year));
                             GetInSeasonPerItemColour_LQ.SetFilter(Calendar_Week_Filter, Format(InSeasonControllingMatrix_PT."Calendar Week"));
                         end;
-                    end;
                     if GetInSeasonPerItemColour_LQ.Open() then begin
-                        while GetInSeasonPerItemColour_LQ.Read() do begin
+                        while GetInSeasonPerItemColour_LQ.Read() do
                             if not CalcIC_P then
                                 Sale_L += GetInSeasonPerItemColour_LQ.Sum_Sales_Quantity
                             else
                                 Sale_L += GetInSeasonPerItemColour_LQ.Sum_Sales_Quantity_IC;
-                        end;
                         exit(Sale_L);
                     end;
                 end;
@@ -1658,10 +1607,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                     GetInSeasonPerItem_LQ.SetFilter(Location_Code_Filter, InSeasonControllingMatrix_PT.GetFilter("Location Filter"));
                     GetInSeasonPerItem_LQ.SetFilter(Year_Filter, Format(Year_P));
                     GetInSeasonPerItem_LQ.SetFilter(Calendar_Week_Filter, Format(Week_P));
-                    if GetInSeasonPerItem_LQ.Open() then begin
+                    if GetInSeasonPerItem_LQ.Open() then
                         while GetInSeasonPerItem_LQ.Read() do
                             WeekSale_L += GetInSeasonPerItem_LQ.Sum_Sales_Quantity;
-                    end;
                     exit(WeekSale_L);
                 end;
 
@@ -1675,10 +1623,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                     GetInSeasonPerItemColour_LQ.SetFilter(Location_Code_Filter, InSeasonControllingMatrix_PT.GetFilter("Location Filter"));
                     GetInSeasonPerItemColour_LQ.SetFilter(Year_Filter, Format(Year_P));
                     GetInSeasonPerItemColour_LQ.SetFilter(Calendar_Week_Filter, Format(Week_P));
-                    if GetInSeasonPerItemColour_LQ.Open() then begin
+                    if GetInSeasonPerItemColour_LQ.Open() then
                         while GetInSeasonPerItemColour_LQ.Read() do
                             WeekSale_L += GetInSeasonPerItemColour_LQ.Sum_Sales_Quantity;
-                    end;
                     exit(WeekSale_L);
                 end;
         end;
@@ -1796,10 +1743,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                     end;
                     if BranchesOnly_P then
                         GetInSeasonPerItemCategory_LQ.SetRange(Is_Branch_Filter, true);
-                    if GetInSeasonPerItemCategory_LQ.Open() then begin
+                    if GetInSeasonPerItemCategory_LQ.Open() then
                         while GetInSeasonPerItemCategory_LQ.Read() do
                             Receipts_L += (GetInSeasonPerItemCategory_LQ.Sum_Purchase_Quantity + GetInSeasonPerItemCategory_LQ.Sum_Pos_Adjmt_Quantity);
-                    end;
                     exit(Receipts_L);
                 end;
 
@@ -1836,10 +1782,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                     end;
                     if BranchesOnly_P then
                         GetInSeasonPerItemColour_LQ.SetRange(Is_Branch_Filter, true);
-                    if GetInSeasonPerItemColour_LQ.Open() then begin
+                    if GetInSeasonPerItemColour_LQ.Open() then
                         while GetInSeasonPerItemColour_LQ.Read() do
                             Receipts_L += (GetInSeasonPerItemColour_LQ.Sum_Purchase_Quantity + GetInSeasonPerItemColour_LQ.Sum_Pos_Adjmt_Quantity);
-                    end;
                     exit(Receipts_L);
                 end;
         end;
@@ -1876,10 +1821,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                         FashionSetup_LT.Get();
                         GetInSeasonPerItemCategory_LQ.SetFilter(Location_Code_Filter, GetLocationFilterFromMainWhse());
                     end;
-                    if GetInSeasonPerItemCategory_LQ.Open() then begin
+                    if GetInSeasonPerItemCategory_LQ.Open() then
                         while GetInSeasonPerItemCategory_LQ.Read() do
                             Transfers_L += GetInSeasonPerItemCategory_LQ.Sum_Transfer_Receipt_Qty;
-                    end;
                     exit(Transfers_L);
                 end;
 
@@ -1901,10 +1845,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                         FashionSetup_LT.Get();
                         GetInSeasonPerItem_LQ.SetFilter(Location_Code_Filter, GetLocationFilterFromMainWhse());
                     end;
-                    if GetInSeasonPerItem_LQ.Open() then begin
+                    if GetInSeasonPerItem_LQ.Open() then
                         while GetInSeasonPerItem_LQ.Read() do
                             Transfers_L += GetInSeasonPerItem_LQ.Sum_Transfer_Receipt_Qty;
-                    end;
                     exit(Transfers_L);
                 end;
 
@@ -1925,10 +1868,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                         FashionSetup_LT.Get();
                         GetInSeasonPerItemColour_LQ.SetFilter(Location_Code_Filter, GetLocationFilterFromMainWhse());
                     end;
-                    if GetInSeasonPerItemColour_LQ.Open() then begin
+                    if GetInSeasonPerItemColour_LQ.Open() then
                         while GetInSeasonPerItemColour_LQ.Read() do
                             Transfers_L += GetInSeasonPerItemColour_LQ.Sum_Transfer_Receipt_Qty;
-                    end;
                     exit(Transfers_L);
                 end;
         end;
@@ -1991,10 +1933,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                         GetInSeasonItem_Inv_LQ.SetRange(To_Date_Filter, 0D, InSeasonControllingMatrix_PT."To Date");
                         repeat
                             GetInSeasonItem_Inv_LQ.SetRange(Location_Code_Filter, Location_LT.Code);
-                            if GetInSeasonItem_Inv_LQ.Open() and GetInSeasonItem_Inv_LQ.Read() then begin
+                            if GetInSeasonItem_Inv_LQ.Open() and GetInSeasonItem_Inv_LQ.Read() then
                                 if GetInSeasonItem_Inv_LQ.Sum_Inventory_Modification > 0 then
                                     Counter_L += 1;
-                            end;
                         until Location_LT.Next() = 0;
                     end;
                     exit(Counter_L);
@@ -2017,10 +1958,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                         GetInSeasonItemCol_Inv_LQ.SetRange(To_Date_Filter, 0D, InSeasonControllingMatrix_PT."To Date");
                         repeat
                             GetInSeasonItemCol_Inv_LQ.SetRange(Location_Code_Filter, Location_LT.Code);
-                            if GetInSeasonItemCol_Inv_LQ.Open() and GetInSeasonItemCol_Inv_LQ.Read() then begin
+                            if GetInSeasonItemCol_Inv_LQ.Open() and GetInSeasonItemCol_Inv_LQ.Read() then
                                 if GetInSeasonItemCol_Inv_LQ.Sum_Inventory_Modification > 0 then
                                     Counter_L += 1;
-                            end;
                         until Location_LT.Next() = 0;
                     end;
                     exit(Counter_L);
@@ -2443,10 +2383,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
             if Season_LT.FindFirst() then begin
                 StartSeason_P := Season_LT."Starting Date";
                 EndSeason_P := Season_LT."End Date";
-                if Season_LT.Count() > 1 then begin
+                if Season_LT.Count() > 1 then
                     if Season_LT.FindLast() then
                         EndSeason_P := Season_LT."End Date";
-                end;
             end;
         end;
     end;
@@ -2686,7 +2625,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                     else
                         LocationFilter_P := StrSubstNo('<>%1', Location_LT.Code);
                 until Location_LT.Next() = 0;
-        end else begin
+        end else
             if LocationFilter_P <> '' then begin
                 Location_LT.Reset();
                 Location_LT.SetRange("BET FN Advice Location", true);
@@ -2695,7 +2634,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                         LocationFilter_P += StrSubstNo('|%1', Location_LT.Code);
                     until Location_LT.Next() = 0;
             end;
-        end;
     end;
 
     procedure GetCurrentTotalSalesRate(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; LocationFilter_P: Text; ItemNo_P: Code[20]; ColourCode_P: Code[35]): Decimal

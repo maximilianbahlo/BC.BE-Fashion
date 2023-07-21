@@ -30,7 +30,7 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
 
         ExportSchedule_PT.SetRange("Use for INVRPT Full Export", false);
 
-        if ExportSchedule_PT.FindSet(true) then begin
+        if ExportSchedule_PT.FindSet(true) then
             repeat
                 if ExportSchedule_PT."Use for OUT SLSRPT" then
                     ProcessOutSlsrpt(ExportSchedule_PT);
@@ -38,7 +38,6 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
                     ProcessOutInvrpt(ExportSchedule_PT.Code, ExportSchedule_PT."Earliest Export Date");
                 ExportSchedule_PT.CalculateNextExport(ExportSchedule_PT);
             until ExportSchedule_PT.Next() = 0;
-        end;
     end;
 
     local procedure ProcessOutSlsrpt(var ExportSchedule_PT: Record "BET FN Export Schedule")
@@ -100,7 +99,7 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
         end;
 
         TempEDIExportHeader_LTT.Reset();
-        if TempEDIExportHeader_LTT.FindSet() then begin
+        if TempEDIExportHeader_LTT.FindSet() then
             repeat
                 EDIExportHeader_LT.Get(TempEDIExportHeader_LTT."No.");
 
@@ -110,7 +109,6 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
                 // 3. Export Entry schreiben
                 CreateExportHandlerEntry(EDIExportHeader_LT);
             until TempEDIExportHeader_LTT.Next() = 0;
-        end;
     end;
 
     procedure CalcAndCreateSlsrptEntriesForExport(EDIExportHeader_PT: Record "BET FN EDI Export Header")
@@ -202,7 +200,7 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
         CalcEDIExportEntryList_LQ.SetRange(EDIExportEntryType_Filter, EDIExportEntry_LT."EDI Export Entry Type"::"OUT INVRPT");
         CalcEDIExportEntryList_LQ.Open();
 
-        while CalcEDIExportEntryList_LQ.Read() do begin
+        while CalcEDIExportEntryList_LQ.Read() do
             // it is sufficient to set one of the check marks, the out invrpt entries are created based on these check marks
             if CalcEDIExportEntryList_LQ.CreateOUTINVRPTAdjustment or CalcEDIExportEntryList_LQ.CreateOUTINVRPTInventory or CalcEDIExportEntryList_LQ.CreateOUTINVRPTTransfer then begin
                 if not EDIPartner_LT.Get(CalcEDIExportEntryList_LQ.EdiPartnerCode) then
@@ -219,18 +217,14 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
                 //beterna TSC 22.08.2017...
                 case CalcEDIExportEntryList_LQ.OUTINVRPTType of
                     EDIExportEntry_LT."OUT INVRPT Type"::Inventory:
-                        begin
-                            TempEDIExportHeader_LTT.SetRange("Location Code", CalcEDIExportEntryList_LQ.LocationCode);
-                        end;
+                        TempEDIExportHeader_LTT.SetRange("Location Code", CalcEDIExportEntryList_LQ.LocationCode);
                     EDIExportEntry_LT."OUT INVRPT Type"::Transfer:
                         begin
                             TempEDIExportHeader_LTT.SetRange("Transfer from Location Code", CalcEDIExportEntryList_LQ.TransferfromCode);
                             TempEDIExportHeader_LTT.SetRange("Transfer To Location Code", CalcEDIExportEntryList_LQ.TransfertoCode);
                         end;
                     EDIExportEntry_LT."OUT INVRPT Type"::Adjustment:
-                        begin
-                            TempEDIExportHeader_LTT.SetRange("Location Code", CalcEDIExportEntryList_LQ.LocationCode);
-                        end;
+                        TempEDIExportHeader_LTT.SetRange("Location Code", CalcEDIExportEntryList_LQ.LocationCode);
                 end;
 
                 /*statt:
@@ -265,18 +259,14 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
                     //beterna TSC 22.08.2017...
                     case CalcEDIExportEntryList_LQ.OUTINVRPTType of
                         EDIExportEntry_LT."OUT INVRPT Type"::Inventory:
-                            begin
-                                EDIExportHeader_LT."Location Code" := CalcEDIExportEntryList_LQ.LocationCode;
-                            end;
+                            EDIExportHeader_LT."Location Code" := CalcEDIExportEntryList_LQ.LocationCode;
                         EDIExportEntry_LT."OUT INVRPT Type"::Transfer:
                             begin
                                 EDIExportHeader_LT."Transfer from Location Code" := CalcEDIExportEntryList_LQ.TransferfromCode;
                                 EDIExportHeader_LT."Transfer To Location Code" := CalcEDIExportEntryList_LQ.TransfertoCode;
                             end;
                         EDIExportEntry_LT."OUT INVRPT Type"::Adjustment:
-                            begin
-                                EDIExportHeader_LT."Location Code" := CalcEDIExportEntryList_LQ.LocationCode;
-                            end;
+                            EDIExportHeader_LT."Location Code" := CalcEDIExportEntryList_LQ.LocationCode;
                     end;
 
                     /*statt:
@@ -296,10 +286,9 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
                     TempEDIExportHeader_LTT.Insert();
                 end;
             end;
-        end;
 
         TempEDIExportHeader_LTT.Reset();
-        if TempEDIExportHeader_LTT.FindSet() then begin
+        if TempEDIExportHeader_LTT.FindSet() then
             repeat
                 EDIExportHeader_LT.Get(TempEDIExportHeader_LTT."No.");
 
@@ -309,7 +298,6 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
                 // 3. Export Entry schreiben
                 CreateExportHandlerEntry(EDIExportHeader_LT);
             until TempEDIExportHeader_LTT.Next() = 0;
-        end;
 
     end;
 
@@ -329,18 +317,14 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
         //beterna TSC 22.08.2017...
         case EDIExportHeader_PT."OUT INVRPT Type" of
             EDIExportHeader_PT."OUT INVRPT Type"::Inventory:
-                begin
-                    CalcSLSRPTEntriyList_LQ.SetRange(LocationCode_Filter, EDIExportHeader_PT."Location Code");
-                end;
+                CalcSLSRPTEntriyList_LQ.SetRange(LocationCode_Filter, EDIExportHeader_PT."Location Code");
             EDIExportHeader_PT."OUT INVRPT Type"::Transfer:
                 begin
                     CalcSLSRPTEntriyList_LQ.SetRange(TransferfromCode_Filter, EDIExportHeader_PT."Transfer from Location Code");
                     CalcSLSRPTEntriyList_LQ.SetRange(TransfertoCode_Filter, EDIExportHeader_PT."Transfer To Location Code");
                 end;
             EDIExportHeader_PT."OUT INVRPT Type"::Adjustment:
-                begin
-                    CalcSLSRPTEntriyList_LQ.SetRange(LocationCode_Filter, EDIExportHeader_PT."Location Code");
-                end;
+                CalcSLSRPTEntriyList_LQ.SetRange(LocationCode_Filter, EDIExportHeader_PT."Location Code");
         end;
 
         /*statt

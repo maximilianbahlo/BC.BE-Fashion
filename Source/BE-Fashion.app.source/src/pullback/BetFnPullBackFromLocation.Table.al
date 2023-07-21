@@ -103,11 +103,10 @@ table 5594102 "BET FN Pull Back From Location"
 
         case PullBackHeader_LT."Document Type" of
             PullBackHeader_LT."Document Type"::"Pull back-to Location":
-                begin
-                    if (PullBackHeader_LT."Pull Back to Location" = '') and not PullBackHeader_LT."Pull Back to all. Block. Loc." then
-                        Error(InsertFields_Err, PullBackHeader_LT.FieldCaption("Pull Back to Location"),
-                                                        PullBackHeader_LT.FieldCaption("Pull Back to all. Block. Loc."));
-                end;
+
+                if (PullBackHeader_LT."Pull Back to Location" = '') and not PullBackHeader_LT."Pull Back to all. Block. Loc." then
+                    Error(InsertFields_Err, PullBackHeader_LT.FieldCaption("Pull Back to Location"),
+                                                    PullBackHeader_LT.FieldCaption("Pull Back to all. Block. Loc."));
             PullBackHeader_LT."Document Type"::"Pull back-to Vendor":
                 begin
                     PullBackHeader_LT.TestField("Pullback to Vendor No.");

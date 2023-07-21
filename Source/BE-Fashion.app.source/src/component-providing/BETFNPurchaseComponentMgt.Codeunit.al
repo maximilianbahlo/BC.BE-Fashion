@@ -745,10 +745,9 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
         PurchaseHeader.TestField("Document Type", PurchaseHeader."Document Type"::Order);
         PurchaseHeader.TestField(Status, PurchaseHeader.Status::Open);
-        if AskConfirm then begin
+        if AskConfirm then
             if not Confirm(ConfirmUpdatePurchCompQST, true) then
                 Error(CanceledbyUserErr);
-        end;
 
         PurchaseLine.Reset();
         PurchaseLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
@@ -799,7 +798,6 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         BETFNPurchCompDialog: Page "BET FN Purch.Comp.Dialog";
         TotalOriginalComponentQty: Decimal;
         MyDecimal: Decimal;
-        GetNewQtyQst: Label 'Please enter a new quantity (in %4) for item variant: \%1 - %2 - %3:\Old quantity is %5 %6  #1######';
         AllocateQtyOnPurchCompQst: Label 'Do you want to distribute the new quantity %1 in %2 now?\Continue?', Comment = '%1: New Quantity, %2: Unit of Measure Code';
         WrongInputErr: Label 'The input was incorrect. Please enter a decimal value.';
         CanceledByUserErr: Label 'Canceled by User.';

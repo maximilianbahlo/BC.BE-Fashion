@@ -1251,7 +1251,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         CurrExchRate: Record "Currency Exchange Rate";
         GeneralLedgerSetup: Record "General Ledger Setup";
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
-        UnitCost, UnitPrice : Decimal;
+        UnitCost: Decimal;
     begin
         // [consignment]
         if (PurchaseLine.Type <> PurchaseLine.Type::Item) then

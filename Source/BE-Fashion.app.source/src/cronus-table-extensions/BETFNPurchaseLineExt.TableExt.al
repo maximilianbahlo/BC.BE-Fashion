@@ -188,7 +188,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             trigger OnValidate()
             var
-                Vendor_LT: Record Vendor;
                 PurchaseHeader_LT: Record "Purchase Header";
                 PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
                 xVarCode_L: Code[10];
@@ -1056,10 +1055,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 //BEDAV DAN 21.10.16 Vermeidung Rekursion
                 FNValidate_L := true;
 
-                if ("BET FN Vendor Item No." <> '') and ("No." <> '') and ("BET FN Vendor Item No." = "Vendor Item No.") then begin
+                if ("BET FN Vendor Item No." <> '') and ("No." <> '') and ("BET FN Vendor Item No." = "Vendor Item No.") then
                     if Item_LT.Get("No.") and (Item_LT."Vendor Item No." = "BET FN Vendor Item No.") then
                         FNValidate_L := false;
-                end;
                 if FNValidate_L then begin
                     // ..BEDAV DAN 21.10.16
 

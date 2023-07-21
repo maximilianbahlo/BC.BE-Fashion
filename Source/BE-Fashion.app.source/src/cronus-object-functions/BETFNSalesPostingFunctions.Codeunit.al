@@ -545,10 +545,10 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         if SalesInvHdrNo = '' then
             exit;
 
-        if (SalesShptHdrNo <> '') and (SalesInvHdrNo <> '') then begin
+        if (SalesShptHdrNo <> '') and (SalesInvHdrNo <> '') then
             // Direkte Buchung eines VK-Auftrags mit Liefern & Fakturieren
-            SetShippedNotInvoicedOnSalesShpmtHeader(SalesShptHdrNo, false);
-        end else begin
+            SetShippedNotInvoicedOnSalesShpmtHeader(SalesShptHdrNo, false)
+        else begin
             // Buchung VK-Rechnung mit "Lieferzeilen holen" -> Shipment No ist in VK-Rechnungszeilen gefüllt
             SalesInvoiceLine.Reset();
             SalesInvoiceLine.SetRange("Document No.", SalesInvHdrNo);
@@ -569,7 +569,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     local procedure ModifySalesShpmtHeaders_FN(var TempSalesShipmentHeader: Record "Sales Shipment Header" temporary)
     var
         SalesShptLine: Record "Sales Shipment Line";
-        SalesShptHeader: Record "Sales Shipment Header";
     begin
         // beterna SKe 07.05.2019
         // "Shipped Not Invoiced" auf Verkaufslieferungen setzen
@@ -579,9 +578,8 @@ codeunit 5079437 "BET FN Sales Posting Functions"
                 SalesShptLine.Reset();
                 SalesShptLine.SetRange("Document No.", TempSalesShipmentHeader."No.");
                 SalesShptLine.SetFilter("Qty. Shipped Not Invoiced", '<>%1', 0);
-                if SalesShptLine.IsEmpty() then begin
-                    SetShippedNotInvoicedOnSalesShpmtHeader(TempSalesShipmentHeader."No.", false)
-                end;
+                if SalesShptLine.IsEmpty() then
+                    SetShippedNotInvoicedOnSalesShpmtHeader(TempSalesShipmentHeader."No.", false);
             until TempSalesShipmentHeader.Next() = 0;
     end;
 
@@ -608,8 +606,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SalesCrMemoLine: Record "Sales Cr.Memo Line";
         TempReturnReceiptHeader: Record "Return Receipt Header" temporary;
         ReturnReceiptHeader: Record "Return Receipt Header";
-        ReturnReceiptLine: Record "Return Receipt Line";
-        ReturnedNotCredited: Boolean;
         IsFromCreditMemo: Boolean;
     begin
         // Verwendung Event Subscriber für OnAfterPostSalesDoc CU 80
@@ -617,10 +613,10 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         if SalesCreditMemoHeaderNo = '' then
             exit;
 
-        if (SalesCreditMemoHeaderNo <> '') and (ReturnReceiptHeaderNo <> '') then begin
+        if (SalesCreditMemoHeaderNo <> '') and (ReturnReceiptHeaderNo <> '') then
             // Direkte Buchung aus Reklamation
-            SetReturnedNotCredited(ReturnReceiptHeaderNo, false);
-        end else begin
+            SetReturnedNotCredited(ReturnReceiptHeaderNo, false)
+        else begin
             SalesCrMemoLine.reset();
             SalesCrMemoLine.SetCurrentKey("Document No.", "Line No.");
             SalesCrMemoLine.SetRange("Document No.", SalesCreditMemoHeaderNo);
@@ -645,14 +641,13 @@ codeunit 5079437 "BET FN Sales Posting Functions"
                         ReturnReceiptHeader.SetRange("No.", SalesCrMemoLine."Return Receipt No.")
                     else
                         ReturnReceiptHeader.SetRange("Return Order No.", SalesCrMemoLine."Order No.");
-                    if ReturnReceiptHeader.FindFirst() then begin
+                    if ReturnReceiptHeader.FindFirst() then
                         if not TempReturnReceiptHeader.Get(SalesCrMemoLine."Return Receipt No.") then begin
                             TempReturnReceiptHeader.Init();
                             ;
                             TempReturnReceiptHeader."No." := ReturnReceiptHeader."No.";
                             TempReturnReceiptHeader.Insert();
                         end;
-                    end;
                 until SalesCrMemoLine.Next() = 0;
                 SetReturnedNotCreditedOnReturnReceiptHeaders(TempReturnReceiptHeader, IsFromCreditMemo);
             end;
@@ -666,12 +661,12 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         ReturnedNotCredited: Boolean;
     begin
         TempReturnReceiptHeader.reset();
-        if TempReturnReceiptHeader.FindSet() then begin
+        if TempReturnReceiptHeader.FindSet() then
             repeat
                 ReturnReceiptLine.reset();
                 ReturnReceiptLine.SetCurrentKey("Document No.", "Line No.");
                 ReturnReceiptLine.SetRange("Document No.", TempReturnReceiptHeader."No.");
-                if ReturnReceiptLine.FindSet() then begin
+                if ReturnReceiptLine.FindSet() then
                     repeat
                         ReturnedNotCredited := true;
                         SalesCrMemoLine.reset();
@@ -689,22 +684,19 @@ codeunit 5079437 "BET FN Sales Posting Functions"
                         if not SalesCrMemoLine.IsEmpty then
                             ReturnedNotCredited := false;
                     until (ReturnReceiptLine.Next() = 0) OR (ReturnedNotCredited = true);
-                end;
                 SetReturnedNotCredited(TempReturnReceiptHeader."No.", ReturnedNotCredited);
             until TempReturnReceiptHeader.Next() = 0;
-        end;
     end;
 
     procedure SetReturnedNotCredited(ReturnReceiptHeaderNo: Code[20]; ReturnedNotCredited: Boolean);
     var
         ReturnReceiptHeader: Record "Return Receipt Header";
     begin
-        if ReturnReceiptHeader.Get(ReturnReceiptHeaderNo) then begin
+        if ReturnReceiptHeader.Get(ReturnReceiptHeaderNo) then
             if ReturnReceiptHeader."BET FN Returned Not Credited" <> ReturnedNotCredited then begin
                 ReturnReceiptHeader."BET FN Returned Not Credited" := ReturnedNotCredited;
                 ReturnReceiptHeader.Modify();
             end;
-        end;
     end;
 
 

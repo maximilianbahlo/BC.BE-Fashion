@@ -81,7 +81,7 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
                     DstRecRef_PRR.SetTable(SalesLine_LT);
                     case FieldNo_P of
                         SalesLine_LT.FieldNo("No."):      //No.
-                            if SalesLine_LT."No." <> '' then begin
+                            if SalesLine_LT."No." <> '' then
                                 case SalesLine_LT.Type of
                                     SalesLine_LT.Type::Item:
                                         begin
@@ -91,8 +91,8 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
                                         end;
                                     else
                                         exit;
-                                end;
-                            end else
+                                end
+                            else
                                 exit;
                         SalesLine_LT.FieldNo("Sell-to Customer No."):
                             if SalesLine_LT."Sell-to Customer No." <> '' then begin
@@ -111,7 +111,7 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
                     DstRecRef_PRR.SetTable(PurchaseLine_LT);
                     case FieldNo_P of
                         PurchaseLine_LT.FieldNo("No."):      //No.
-                            if PurchaseLine_LT."No." <> '' then begin
+                            if PurchaseLine_LT."No." <> '' then
                                 case PurchaseLine_LT.Type of
                                     PurchaseLine_LT.Type::Item:
                                         begin
@@ -122,7 +122,6 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
                                     else
                                         exit;
                                 end;
-                            end;
                         PurchaseLine_LT.FieldNo("Buy-from Vendor No."):
                             if PurchaseLine_LT."Buy-from Vendor No." <> '' then begin
                                 if not Vendor_LT.Get(PurchaseLine_LT."Buy-from Vendor No.") then

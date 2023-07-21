@@ -8,15 +8,15 @@ codeunit 5079296 "BET FN Release Item Request"
     TableNo = "BET FN Item Request Header";
 
     var
-        BETFNItemRequestHeader: Record "BET FN Item Request Header";
+        BETFNItemRequestHeaderGlobal: Record "BET FN Item Request Header";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         TryFromLocation: Boolean;
 
     trigger OnRun()
     begin
-        BETFNItemRequestHeader.Copy(Rec);
+        BETFNItemRequestHeaderGlobal.Copy(Rec);
         Code();
-        Rec := BETFNItemRequestHeader;
+        Rec := BETFNItemRequestHeaderGlobal;
     end;
 
     procedure PerformManualCheckAndRelease(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
@@ -30,34 +30,31 @@ codeunit 5079296 "BET FN Release Item Request"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeCode(BETFNItemRequestHeader, IsHandled);
+        OnBeforeCode(BETFNItemRequestHeaderGlobal, IsHandled);
         if IsHandled then
             exit;
 
-        BETFNItemRequestHeader.TestField(Status, BETFNItemRequestHeader.Status::Open);
+        BETFNItemRequestHeaderGlobal.TestField(Status, BETFNItemRequestHeaderGlobal.Status::Open);
 
         BETFNItemRequestLine.Reset();
-        BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
+        BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeaderGlobal."No.");
         BETFNItemRequestLine.SetFilter("Transfer-from Code", '=%1', '');
         if not BETFNItemRequestLine.IsEmpty then begin
             // calculate transfer-from location
-            if not CheckItemRequestFields(BETFNItemRequestHeader, true) then
+            if not CheckItemRequestFields(BETFNItemRequestHeaderGlobal, true) then
                 exit;
-        end else begin
+        end else
             // use existing transfer-from location
-            if not CheckItemRequestFields(BETFNItemRequestHeader, false) then
+            if not CheckItemRequestFields(BETFNItemRequestHeaderGlobal, false) then
                 exit;
-        end;
 
-        BETFNItemRequestHeader.Status := BETFNItemRequestHeader.Status::Released;
-        BETFNItemRequestHeader.Modify();
+        BETFNItemRequestHeaderGlobal.Status := BETFNItemRequestHeaderGlobal.Status::Released;
+        BETFNItemRequestHeaderGlobal.Modify();
     end;
 
     procedure Reopen(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
     var
         TransferHeader: Record "Transfer Header";
-        BETFNItemRequestLine: Record "BET FN Item Request Line";
-        ReleaseTransferDocument: Codeunit "Release Transfer Document";
         ReOpenQst: Label 'Do you really want to reopen the item request?';
     begin
         BETFNItemRequestHeader.TestField(Status, BETFNItemRequestHeader.Status::Released);
@@ -140,21 +137,19 @@ codeunit 5079296 "BET FN Release Item Request"
     begin
         BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
-        if BETFNItemRequestLine.FindSet(true) then begin
+        if BETFNItemRequestLine.FindSet(true) then
             repeat
                 LocationCode := CalcTransferFromLocation(BETFNItemRequestLine);
                 BETFNItemRequestLine.Validate("Transfer-from Code", LocationCode);
                 BETFNItemRequestLine.Modify();
 
-                if (BETFNItemRequestLine."Transfer-from Code" = '') then begin
+                if (BETFNItemRequestLine."Transfer-from Code" = '') then
                     if WithError then
                         Error(NoAvailabilityErr, BETFNItemRequestLine."Item No.", BETFNItemRequestLine.Colour, BETFNItemRequestLine."Size Run", BETFNItemRequestLine.Size)
                     else
                         HasError := true;
-                end;
 
             until BETFNItemRequestLine.Next() = 0;
-        end;
 
         exit(not HasError);
     end;
@@ -172,9 +167,8 @@ codeunit 5079296 "BET FN Release Item Request"
                 BETFNDialogMgt.UpdateDialogMultiLine(2, 0);
                 CheckLine(BETFNItemRequestLine);
             until BETFNItemRequestLine.Next() = 0;
-        end else begin
+        end else
             Error(NoLinesErr, BETFNItemRequestHeader."No.");
-        end;
     end;
 
     local procedure CheckLine(BETFNItemRequestLine: Record "BET FN Item Request Line")

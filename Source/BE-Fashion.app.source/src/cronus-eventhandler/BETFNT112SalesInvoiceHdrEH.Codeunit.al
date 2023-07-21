@@ -10,12 +10,10 @@ codeunit 5079277 "BET FN T112SalesInvoiceHdrEH"
     var
         BETFNDocumentDeliveryMgt: Codeunit "BET FN Document Sending Mgt";
     begin
-        if not Rec.IsTemporary() then begin
-            if RunTrigger then begin
+        if not Rec.IsTemporary() then
+            if RunTrigger then
                 // [email]
                 BETFNDocumentDeliveryMgt.SetToPrintOnSalesInvoiceHeader(Rec);
-            end;
-        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Invoice Header", "OnAfterInsertEvent", '', false, false)]
@@ -23,11 +21,9 @@ codeunit 5079277 "BET FN T112SalesInvoiceHdrEH"
     var
         BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
     begin
-        if not Rec.IsTemporary() then begin
-            if RunTrigger then begin
+        if not Rec.IsTemporary() then
+            if RunTrigger then
                 // [email]
                 BETFNEmailDocumentMgt.CreateEmailDocumentEntry(Database::"Sales Invoice Header", Rec.SystemId, false, "BET FN Email Doc. Entry Type"::Default);
-            end;
-        end;
     end;
 }

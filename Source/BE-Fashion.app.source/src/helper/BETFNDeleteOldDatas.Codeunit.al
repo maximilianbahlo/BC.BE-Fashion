@@ -39,7 +39,6 @@ codeunit 5407528 "BET FN Delete Old Datas"
     var
         JobQueueEntry: Record "Job Queue Entry";
         JobQueueLogEntry: Record "Job Queue Log Entry";
-        BETFNEDIEventJournal: Record "BET FN EDI Event Journal";
         EmptyDateFormula: DateFormula;
         DeleteDateTime: DateTime;
         ZeroDateTime: DateTime;
@@ -48,7 +47,7 @@ codeunit 5407528 "BET FN Delete Old Datas"
         Clear(EmptyDateFormula);
         JobQueueEntry.Reset();
         JobQueueEntry.SetFilter("BET FN Del Date Form Job Q L", '<>%1', EmptyDateFormula);
-        if JobQueueEntry.FindSet(false) then begin
+        if JobQueueEntry.FindSet(false) then
             repeat
                 DeleteDate := CalcDate(JobQueueEntry."BET FN Del Date Form Job Q L", Today());
 
@@ -65,7 +64,6 @@ codeunit 5407528 "BET FN Delete Old Datas"
                     JobQueueLogEntry.DeleteAll(false);
 
             until JobQueueEntry.Next() = 0;
-        end;
     end;
 
     procedure ClearPickingProposals()

@@ -484,9 +484,7 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
             SalesSetup."Logo Position on Documents"::"No Logo":
                 ;
             SalesSetup."Logo Position on Documents"::Left:
-                begin
-                    CompanyInfo.CalcFields(Picture);
-                end;
+                CompanyInfo.CalcFields(Picture);
             SalesSetup."Logo Position on Documents"::Center:
                 begin
                     CompanyInfo1.Get();

@@ -30,7 +30,6 @@ page 5407543 "BET FN Mob Transf Order Card"
                     trigger OnValidate(Value: Text)
                     var
                         BETFNTrOrderScanMgt: Codeunit "BET FN Tr. Order Scan Mgt.";
-                        InvalidSourceDocumentNoErr: Label 'The source document no. %1 is invalid.';
                     begin
                         if DeactivateScan then
                             PlaySound(Enum::"BET ADD AudioType"::Error, '')
@@ -193,9 +192,6 @@ page 5407543 "BET FN Mob Transf Order Card"
         Cancel: Boolean;
 
     trigger OnOpenPage()
-    var
-        BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
-        TransferOrder: Page "Transfer Order";
     begin
         // BETFNMobStoremanagerSetup.Get();
         //AllowPrintShippingLabel := BETFNMobStoremanagerSetup."Allow Pr. Ship. Lbl Pb./Rest.";

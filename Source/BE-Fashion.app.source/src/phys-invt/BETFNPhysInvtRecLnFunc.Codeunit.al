@@ -31,7 +31,7 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
                 if (PhysInvRecLine_PT."BET FN Colour" = '') or (PhysInvRecLine_PT."BET FN Size Run" = '') or (PhysInvRecLine_PT."BET FN Size" = '') then begin
                     if PhysInvRecLine_PT."Variant Code" <> '' then
                         PhysInvRecLine_PT."Variant Code" := ''
-                end else begin
+                end else
                     if PhysInvRecLine_PT."Variant Code" <> '' then begin
                         ItemVariant_LT.Get(PhysInvRecLine_PT."Item No.", PhysInvRecLine_PT."Variant Code");
                         PhysInvRecLine_PT.TestField("BET FN Colour", ItemVariant_LT."BET FN Colour");
@@ -45,7 +45,6 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
                         ItemVariant_LT.FindFirst();
                         PhysInvRecLine_PT."Variant Code" := ItemVariant_LT.Code;
                     end;
-                end;
         GetEAN_FN(PhysInvRecLine_PT);
         ;
     end;

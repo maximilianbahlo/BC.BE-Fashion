@@ -63,9 +63,9 @@ codeunit 5407727 "BET FN Fashion Layout Mgt"
 
     procedure SetPurchaser(var SalespersonPurchaser: Record "Salesperson/Purchaser"; "Code": Code[20]; var PurchaserText: Text[50])
     begin
-        if (Code <> '') and SalespersonPurchaser.Get(Code) then begin
-            PurchaserText := PurchaserTxt;
-        end else begin
+        if (Code <> '') and SalespersonPurchaser.Get(Code) then
+            PurchaserText := PurchaserTxt
+        else begin
             SalespersonPurchaser.Init();
             PurchaserText := '';
         end;
@@ -73,9 +73,9 @@ codeunit 5407727 "BET FN Fashion Layout Mgt"
 
     procedure SetSalesPerson(var SalespersonPurchaser: Record "Salesperson/Purchaser"; "Code": Code[20]; var SalesPersonText: Text[50])
     begin
-        if (Code <> '') and SalespersonPurchaser.Get(Code) then begin
-            SalesPersonText := SalespersonTxt;
-        end else begin
+        if (Code <> '') and SalespersonPurchaser.Get(Code) then
+            SalesPersonText := SalespersonTxt
+        else begin
             SalespersonPurchaser.Init();
             SalesPersonText := '';
         end;
@@ -165,15 +165,11 @@ codeunit 5407727 "BET FN Fashion Layout Mgt"
 
         case PostedWhseShipmentHeader_PT."BET FN Destination Type" of
             PostedWhseShipmentHeader_PT."BET FN Destination Type"::Customer:
-                begin
-                    if Customer_LT.Get(PostedWhseShipmentHeader_PT."BET FN Destination No") then
-                        LanguageCode_L := Customer_LT."Language Code";
-                end;
+                if Customer_LT.Get(PostedWhseShipmentHeader_PT."BET FN Destination No") then
+                    LanguageCode_L := Customer_LT."Language Code";
             PostedWhseShipmentHeader_PT."BET FN Destination Type"::Vendor:
-                begin
-                    if Vendor_LT.Get(PostedWhseShipmentHeader_PT."BET FN Destination No") then
-                        LanguageCode_L := Vendor_LT."Language Code";
-                end;
+                if Vendor_LT.Get(PostedWhseShipmentHeader_PT."BET FN Destination No") then
+                    LanguageCode_L := Vendor_LT."Language Code";
         end;
 
         GetDocumentFooter(ReportID_P, LanguageCode_L, PostedWhseShipmentHeader_PT."BET FN Ship To Cntry Rgn Code", TextArray_P);

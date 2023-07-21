@@ -40,14 +40,12 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
         case PlanDoc_GT."Document Type" of
             PlanDoc_GT."Document Type"::"Planning Document":
-                begin
-                    StartCalculation(PlanView_RT, FieldNo_P, CurrFieldNo_P, PlanView_xRec_VP);
-                end;
+
+                StartCalculation(PlanView_RT, FieldNo_P, CurrFieldNo_P, PlanView_xRec_VP);
             PlanDoc_GT."Document Type"::"Control Document":
-                begin
-                    //StartCalculationControlDoc(PlanView_RT, FieldNoLoc_P, CurrFieldNoLoc_P, PlanView_xRec_VP);
-                    StartCalculation(PlanView_RT, FieldNo_P, CurrFieldNo_P, PlanView_xRec_VP);
-                end;
+
+                //StartCalculationControlDoc(PlanView_RT, FieldNoLoc_P, CurrFieldNoLoc_P, PlanView_xRec_VP);
+                StartCalculation(PlanView_RT, FieldNo_P, CurrFieldNo_P, PlanView_xRec_VP);
         end;
     end;
 
@@ -82,10 +80,10 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
                             begin
                                 //### berechne EK, VK PÄ aus Kalk und PÄ:
                                 //### EK:
-                                if PlanView_RT."Plan Sales Amount" <> 0 then begin
-                                    BerechneEKausVKundSP(PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Sales Amount", PlanView_RT."Plan Calc. Sales %");
-                                    //### BEDAV LINK 120326
-                                end else
+                                if PlanView_RT."Plan Sales Amount" <> 0 then
+                                    BerechneEKausVKundSP(PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Sales Amount", PlanView_RT."Plan Calc. Sales %")
+                                //### BEDAV LINK 120326
+                                else
                                     ;
                                 //if "Plan Cost of Sales" <> 0 then
                                 //  Error(Text008);
@@ -110,12 +108,12 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
             2011:
                 //### Plan VK Umsatz Teuerung/Korrektur %
-                begin
-                    if PlanView_RT."Ref. Sales Amount" <> 0 then begin
-                        PlanView_RT."Plan Sales Amount" := (PlanView_RT."Plan Sal. Am. Difference %" + 100) * PlanView_RT."Ref. Sales Amount" / 100;
+                //### Plan VK Umsatz Teuerung/Korrektur %
 
-                        StartCalculation(PlanView_RT, 2010, 2010, PlanView_xRec_VP);
-                    end;
+                if PlanView_RT."Ref. Sales Amount" <> 0 then begin
+                    PlanView_RT."Plan Sales Amount" := (PlanView_RT."Plan Sal. Am. Difference %" + 100) * PlanView_RT."Ref. Sales Amount" / 100;
+
+                    StartCalculation(PlanView_RT, 2010, 2010, PlanView_xRec_VP);
                 end;
 
             2012:
@@ -149,17 +147,17 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
             2021:
                 //### Plan VK Umsatz PÄ %
-                begin
-                    if PlanView_RT."Plan Sales Discount %" >= 100 then
-                        Error(PriceChangeMustNotBeZeroErr, '%')
-                    else begin
-                        Berechne_PÄ_int(PlanView_RT, 2021);
-                        PlanView_RT."Plan Sales Discount" := PlanView_RT."Plan Sal. Am. incl. Discount" - PlanView_RT."Plan Sales Amount";
-                        if BoolVar_G then
-                            VKBerechneAusUmsatz(PlanView_RT);
-                        //### bei PÄ nicht mehr EK berechnen, sondern _immer_ Kalkulation:
-                        Berechne_WE_Kalk(PlanView_RT);
-                    end;
+                //### Plan VK Umsatz PÄ %
+
+                if PlanView_RT."Plan Sales Discount %" >= 100 then
+                    Error(PriceChangeMustNotBeZeroErr, '%')
+                else begin
+                    Berechne_PÄ_int(PlanView_RT, 2021);
+                    PlanView_RT."Plan Sales Discount" := PlanView_RT."Plan Sal. Am. incl. Discount" - PlanView_RT."Plan Sales Amount";
+                    if BoolVar_G then
+                        VKBerechneAusUmsatz(PlanView_RT);
+                    //### bei PÄ nicht mehr EK berechnen, sondern _immer_ Kalkulation:
+                    Berechne_WE_Kalk(PlanView_RT);
                 end;
 
             2030:
@@ -193,9 +191,9 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
             2040:
                 //### Plan BPA VK
-                begin
-                    Berechne_VK_int(PlanView_RT);
-                end;
+                //### Plan BPA VK
+
+                Berechne_VK_int(PlanView_RT);
 
             2041:
                 //### Plan BPA VK %
@@ -206,50 +204,48 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
             2050:
                 //### Plan WE (Limit) VK
-                begin
-                    if FieldNo_P = CurrFieldNo_P then begin
-                        //### 070806 : Berechnung ohne Bestände
-                        //### wenn Kalkulation fix ist, dann PÄ aus Kalk. neu berechnen!
-                        if PlanDoc_GT."Fixed Value" = PlanDoc_GT."Fixed Value"::Bestand then begin
-                            case DepMatrix_GT."Sales Value (Margin)" of
-                                DepMatrix_GT."Sales Value (Margin)"::"Cost Value":
-                                    //### EK Umsatz berechnen:
-                                    begin
-                                        //### berechne EK Limit, EK Umsatz, VK Umsatz, VK Umsatz mit PÄ, PÄ:
-                                        //### EK Limit:
-                                        if PlanView_RT."Plan Sales Am. Purchase" <> 0 then begin
-                                            //### BEDAV LINK 120326:
-                                            BerechneEKausVKundSP(PlanView_RT."Plan Cost Am. Purchase", PlanView_RT."Plan Sales Am. Purchase", PlanView_RT."Plan Calc. Purchase %");
-                                        end else
-                                            if PlanView_RT."Plan Cost Am. Purchase" <> 0 then
-                                                Error(FixValueMustNotBeZeroErr);
-                                        //### EK Umsatz:
-                                        PlanView_RT."Plan Cost of Sales" := PlanView_RT."Plan Cost Am. Purchase";
-                                        //### VK Umsatz:
-                                        if PlanView_RT."Plan Cost of Sales" <> 0 then begin
-                                            //### BEDAV LINK 120326:
-                                            BerechneVKausEKundSP(PlanView_RT."Plan Sales Amount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales %");
-                                        end else
-                                            if PlanView_RT."Plan Sales Amount" <> 0 then
-                                                Error(FixValueMustNotBeZeroErr);
-                                        //### VK PÄ aus Kalk:
-                                        //### BEDAV LINK 120326:
-                                        BerechneVKausEKundSP(PlanView_RT."Plan Sal. Am. incl. Discount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales incl. Disc. %");
-                                        PlanView_RT."Plan Sales Discount" := PlanView_RT."Plan Sal. Am. incl. Discount" - PlanView_RT."Plan Sales Amount";
-                                    end;
-                                DepMatrix_GT."Sales Value (Margin)"::Margin:
-                                    begin
-                                        VKBerechneAusWE(PlanView_RT);
-                                        Berechne_VK_int(PlanView_RT);
-                                    end;
-                            end;
+                //### Plan WE (Limit) VK
 
-                        end else begin
-                            VKBerechneAusWE(PlanView_RT);
-                            Berechne_VK_int(PlanView_RT);
-                        end;
+                if FieldNo_P = CurrFieldNo_P then
+                    //### 070806 : Berechnung ohne Bestände
+                    //### wenn Kalkulation fix ist, dann PÄ aus Kalk. neu berechnen!
+                    if PlanDoc_GT."Fixed Value" = PlanDoc_GT."Fixed Value"::Bestand then
+                        case DepMatrix_GT."Sales Value (Margin)" of
+                            DepMatrix_GT."Sales Value (Margin)"::"Cost Value":
+                                //### EK Umsatz berechnen:
+                                begin
+                                    //### berechne EK Limit, EK Umsatz, VK Umsatz, VK Umsatz mit PÄ, PÄ:
+                                    //### EK Limit:
+                                    if PlanView_RT."Plan Sales Am. Purchase" <> 0 then
+                                        //### BEDAV LINK 120326:
+                                        BerechneEKausVKundSP(PlanView_RT."Plan Cost Am. Purchase", PlanView_RT."Plan Sales Am. Purchase", PlanView_RT."Plan Calc. Purchase %")
+                                    else
+                                        if PlanView_RT."Plan Cost Am. Purchase" <> 0 then
+                                            Error(FixValueMustNotBeZeroErr);
+                                    //### EK Umsatz:
+                                    PlanView_RT."Plan Cost of Sales" := PlanView_RT."Plan Cost Am. Purchase";
+                                    //### VK Umsatz:
+                                    if PlanView_RT."Plan Cost of Sales" <> 0 then
+                                        //### BEDAV LINK 120326:
+                                        BerechneVKausEKundSP(PlanView_RT."Plan Sales Amount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales %")
+                                    else
+                                        if PlanView_RT."Plan Sales Amount" <> 0 then
+                                            Error(FixValueMustNotBeZeroErr);
+                                    //### VK PÄ aus Kalk:
+                                    //### BEDAV LINK 120326:
+                                    BerechneVKausEKundSP(PlanView_RT."Plan Sal. Am. incl. Discount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales incl. Disc. %");
+                                    PlanView_RT."Plan Sales Discount" := PlanView_RT."Plan Sal. Am. incl. Discount" - PlanView_RT."Plan Sales Amount";
+                                end;
+                            DepMatrix_GT."Sales Value (Margin)"::Margin:
+                                begin
+                                    VKBerechneAusWE(PlanView_RT);
+                                    Berechne_VK_int(PlanView_RT);
+                                end;
+                        end
+                    else begin
+                        VKBerechneAusWE(PlanView_RT);
+                        Berechne_VK_int(PlanView_RT);
                     end;
-                end;
 
 
             //##############
@@ -261,14 +257,14 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
             2111:
                 //### Plan Menge Umsatz Entw. %
-                begin
-                    if PlanView_RT."Ref. Qty. Sale" <> 0 then begin
-                        //### nur wenn Vergleichsdaten vorhanden
-                        PlanView_RT."Plan Qty. Sale" := PlanView_RT."Ref. Qty. Sale" + (PlanView_RT."Ref. Qty. Sale" * PlanView_RT."Plan Qty. Sale Diff. %" / 100);
-                        Berechne_Mengen_int(PlanView_RT, PlanView_xRec_VP, CurrFieldNo_P);
-                    end else
-                        PlanView_RT."Plan Qty. Sale Diff. %" := 0;
-                end;
+                //### Plan Menge Umsatz Entw. %
+
+                if PlanView_RT."Ref. Qty. Sale" <> 0 then begin
+                    //### nur wenn Vergleichsdaten vorhanden
+                    PlanView_RT."Plan Qty. Sale" := PlanView_RT."Ref. Qty. Sale" + (PlanView_RT."Ref. Qty. Sale" * PlanView_RT."Plan Qty. Sale Diff. %" / 100);
+                    Berechne_Mengen_int(PlanView_RT, PlanView_xRec_VP, CurrFieldNo_P);
+                end else
+                    PlanView_RT."Plan Qty. Sale Diff. %" := 0;
 
             2130:
                 //### Plan Anfangsbestand Menge
@@ -307,11 +303,11 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
             2150:
                 //### Plan Menge WE (Limit)
-                begin
-                    if BoolVar_G then begin
-                        MengeBerechneAusWE(PlanView_RT);
-                        Berechne_Mengen_int(PlanView_RT, PlanView_xRec_VP, CurrFieldNo_P);
-                    end;
+                //### Plan Menge WE (Limit)
+
+                if BoolVar_G then begin
+                    MengeBerechneAusWE(PlanView_RT);
+                    Berechne_Mengen_int(PlanView_RT, PlanView_xRec_VP, CurrFieldNo_P);
                 end;
 
 
@@ -321,36 +317,35 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
             2210:
                 //### Plan Umsatz EK
-                begin
-                    //### wenn Kalkulation fix ist, dann PÄ aus Kalk. neu berechnen!
-                    case DepMatrix_GT."Cost Value (Margin)" of
-                        DepMatrix_GT."Cost Value (Margin)"::"Sales Value":
-                            //### VK Umsatz berechnen:
-                            begin
-                                //### berechne VK, VK PÄ aus Kalk und PÄ:
-                                //### VK:
-                                if PlanView_RT."Plan Cost of Sales" <> 0 then begin
-                                    //### BEDAV LINK 120326:
-                                    BerechneVKausEKundSP(PlanView_RT."Plan Sales Amount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales %");
-                                end else
-                                    ;
-                                //if "Plan Sales Amount" <> 0 then
-                                //  Error(Text008);
-                                //### VK PÄ aus Kalk:
+                //### Plan Umsatz EK
+
+                //### wenn Kalkulation fix ist, dann PÄ aus Kalk. neu berechnen!
+                case DepMatrix_GT."Cost Value (Margin)" of
+                    DepMatrix_GT."Cost Value (Margin)"::"Sales Value":
+                        //### VK Umsatz berechnen:
+                        begin
+                            //### berechne VK, VK PÄ aus Kalk und PÄ:
+                            //### VK:
+                            if PlanView_RT."Plan Cost of Sales" <> 0 then
                                 //### BEDAV LINK 120326:
-                                BerechneVKausEKundSP(PlanView_RT."Plan Sal. Am. incl. Discount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales incl. Disc. %");
-                                PlanView_RT."Plan Sales Discount" := PlanView_RT."Plan Sal. Am. incl. Discount" - PlanView_RT."Plan Sales Amount";
-                                Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
-                            end;
+                                BerechneVKausEKundSP(PlanView_RT."Plan Sales Amount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales %")
+                            else
+                                ;
+                            //if "Plan Sales Amount" <> 0 then
+                            //  Error(Text008);
+                            //### VK PÄ aus Kalk:
+                            //### BEDAV LINK 120326:
+                            BerechneVKausEKundSP(PlanView_RT."Plan Sal. Am. incl. Discount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales incl. Disc. %");
+                            PlanView_RT."Plan Sales Discount" := PlanView_RT."Plan Sal. Am. incl. Discount" - PlanView_RT."Plan Sales Amount";
+                            Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                        end;
 
-                        DepMatrix_GT."Cost Value (Margin)"::Margin:
-                            begin
-                                CheckValidityEK(PlanView_RT, PlanView_xRec_VP);
-                                // ....
-                                Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
-                            end;
-                    end;
-
+                    DepMatrix_GT."Cost Value (Margin)"::Margin:
+                        begin
+                            CheckValidityEK(PlanView_RT, PlanView_xRec_VP);
+                            // ....
+                            Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                        end;
                 end;
 
             2230:
@@ -389,42 +384,41 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
             2250:
                 //### Plan WE (Limit) EK
-                begin
-                    if FieldNo_P = CurrFieldNo_P then begin
-                        //### 070806 : Berechnung ohne Bestände
-                        //### wenn Kalkulation fix ist, dann PÄ aus Kalk. neu berechnen!
-                        if PlanDoc_GT."Fixed Value" = PlanDoc_GT."Fixed Value"::Bestand then begin
-                            case DepMatrix_GT."Cost Value (Margin)" of
-                                DepMatrix_GT."Cost Value (Margin)"::"Sales Value":
-                                    //### EK Umsatz berechnen:
-                                    begin
-                                        //### berechne EK Umsatz, VK Limit, VK Umsatz, VK Umsatz mit PÄ, PÄ:
-                                        //### EK Umsatz:
-                                        PlanView_RT."Plan Cost of Sales" := PlanView_RT."Plan Cost Am. Purchase";
-                                        //### VK Umsatz:
-                                        if PlanView_RT."Plan Cost of Sales" <> 0 then begin
-                                            //### BEDAV LINK 120326:
-                                            BerechneVKausEKundSP(PlanView_RT."Plan Sales Amount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales %");
-                                        end else
-                                            if PlanView_RT."Plan Sales Amount" <> 0 then
-                                                Error(FixValueMustNotBeZeroErr);
-                                        //### VK PÄ aus Kalk:
+                //### Plan WE (Limit) EK
+
+                if FieldNo_P = CurrFieldNo_P then
+                    //### 070806 : Berechnung ohne Bestände
+                    //### wenn Kalkulation fix ist, dann PÄ aus Kalk. neu berechnen!
+                    if PlanDoc_GT."Fixed Value" = PlanDoc_GT."Fixed Value"::Bestand then
+                        case DepMatrix_GT."Cost Value (Margin)" of
+                            DepMatrix_GT."Cost Value (Margin)"::"Sales Value":
+                                //### EK Umsatz berechnen:
+                                begin
+                                    //### berechne EK Umsatz, VK Limit, VK Umsatz, VK Umsatz mit PÄ, PÄ:
+                                    //### EK Umsatz:
+                                    PlanView_RT."Plan Cost of Sales" := PlanView_RT."Plan Cost Am. Purchase";
+                                    //### VK Umsatz:
+                                    if PlanView_RT."Plan Cost of Sales" <> 0 then
                                         //### BEDAV LINK 120326:
-                                        BerechneVKausEKundSP(PlanView_RT."Plan Sal. Am. incl. Discount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales incl. Disc. %");
-                                        PlanView_RT."Plan Sales Discount" := PlanView_RT."Plan Sal. Am. incl. Discount" - PlanView_RT."Plan Sales Amount";
-                                    end;
-                                DepMatrix_GT."Sales Value (Margin)"::Margin:
-                                    begin
-                                        EKBerechneAusWE(PlanView_RT);
-                                        Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
-                                    end;
-                            end;
-                        end else begin
-                            EKBerechneAusWE(PlanView_RT);
-                            Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
-                        end;
+                                        BerechneVKausEKundSP(PlanView_RT."Plan Sales Amount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales %")
+                                    else
+                                        if PlanView_RT."Plan Sales Amount" <> 0 then
+                                            Error(FixValueMustNotBeZeroErr);
+                                    //### VK PÄ aus Kalk:
+                                    //### BEDAV LINK 120326:
+                                    BerechneVKausEKundSP(PlanView_RT."Plan Sal. Am. incl. Discount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales incl. Disc. %");
+                                    PlanView_RT."Plan Sales Discount" := PlanView_RT."Plan Sal. Am. incl. Discount" - PlanView_RT."Plan Sales Amount";
+                                end;
+                            DepMatrix_GT."Sales Value (Margin)"::Margin:
+                                begin
+                                    EKBerechneAusWE(PlanView_RT);
+                                    Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                                end;
+                        end
+                    else begin
+                        EKBerechneAusWE(PlanView_RT);
+                        Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
                     end;
-                end;
 
 
             //##############
@@ -670,97 +664,97 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
             2520:
                 //### Plan Umsatz-Spanne
-                begin
-                    case DepMatrix_GT.Margin of
-                        DepMatrix_GT.Margin::"Sales Value":
-                            //### VK Umsatz berechnen:
-                            begin
-                                if PlanView_RT."Plan Cost of Sales" <> 0 then
-                                    //### BEDAV LINK 120326:
-                                    //"Plan VK Umsatz" := ("Plan Sp% Umsatz" * "Plan EK Umsatz") / 100 + "Plan EK Umsatz"
-                                    BerechneVKausEKundSP(PlanView_RT."Plan Sales Amount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales %")
-                                else
-                                    if PlanView_RT."Plan Sales Amount" <> 0 then
-                                        Error(FixValueMustNotBeZeroErr);
-                                if BoolVar_G then
-                                    VKBerechneAusUmsatz(PlanView_RT);
-                                Berechne_VK_int(PlanView_RT);
-                            end;
-                        DepMatrix_GT.Margin::"Cost Value":
-                            //### EK Umsatz berechnen:
-                            begin
+                //### Plan Umsatz-Spanne
+
+                case DepMatrix_GT.Margin of
+                    DepMatrix_GT.Margin::"Sales Value":
+                        //### VK Umsatz berechnen:
+                        begin
+                            if PlanView_RT."Plan Cost of Sales" <> 0 then
+                                //### BEDAV LINK 120326:
+                                //"Plan VK Umsatz" := ("Plan Sp% Umsatz" * "Plan EK Umsatz") / 100 + "Plan EK Umsatz"
+                                BerechneVKausEKundSP(PlanView_RT."Plan Sales Amount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales %")
+                            else
                                 if PlanView_RT."Plan Sales Amount" <> 0 then
-                                    //### BEDAV LINK 120326:
-                                    //"Plan EK Umsatz" := 100 * "Plan VK Umsatz" / ("Plan Sp% Umsatz" + 100)
-                                    BerechneEKausVKundSP(PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Sales Amount", PlanView_RT."Plan Calc. Sales %")
-                                else
-                                    if PlanView_RT."Plan Cost of Sales" <> 0 then
-                                        Error(FixValueMustNotBeZeroErr);
-                                Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
-                            end;
-                    end;
+                                    Error(FixValueMustNotBeZeroErr);
+                            if BoolVar_G then
+                                VKBerechneAusUmsatz(PlanView_RT);
+                            Berechne_VK_int(PlanView_RT);
+                        end;
+                    DepMatrix_GT.Margin::"Cost Value":
+                        //### EK Umsatz berechnen:
+                        begin
+                            if PlanView_RT."Plan Sales Amount" <> 0 then
+                                //### BEDAV LINK 120326:
+                                //"Plan EK Umsatz" := 100 * "Plan VK Umsatz" / ("Plan Sp% Umsatz" + 100)
+                                BerechneEKausVKundSP(PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Sales Amount", PlanView_RT."Plan Calc. Sales %")
+                            else
+                                if PlanView_RT."Plan Cost of Sales" <> 0 then
+                                    Error(FixValueMustNotBeZeroErr);
+                            Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                        end;
                 end;
 
             2530:
                 //### Plan Umsatz-Spanne mit PÄ
-                begin
-                    case DepMatrix_GT.Margin of
-                        DepMatrix_GT.Margin::"Sales Value":
-                            begin
+                //### Plan Umsatz-Spanne mit PÄ
+
+                case DepMatrix_GT.Margin of
+                    DepMatrix_GT.Margin::"Sales Value":
+                        begin
+                            //### BEDAV LINK 120326:
+                            //"Plan VK Umsatz mit PÄ" := ("Plan Sp% Umsatz mit PÄ" + 100) * "Plan EK Umsatz" / 100;
+                            BerechneVKausEKundSP(PlanView_RT."Plan Sal. Am. incl. Discount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales incl. Disc. %");
+
+                            Berechne_PÄ_int(PlanView_RT, 2012);
+                            if BoolVar_G then
+                                VKBerechneAusUmsatz(PlanView_RT);
+                            Berechne_VK_int(PlanView_RT);
+                        end;
+                    DepMatrix_GT.Margin::"Cost Value":
+                        begin
+                            if (PlanView_RT."Plan Calc. Sales incl. Disc. %" + 100) <> 0 then
                                 //### BEDAV LINK 120326:
-                                //"Plan VK Umsatz mit PÄ" := ("Plan Sp% Umsatz mit PÄ" + 100) * "Plan EK Umsatz" / 100;
-                                BerechneVKausEKundSP(PlanView_RT."Plan Sal. Am. incl. Discount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales incl. Disc. %");
+                                //"Plan EK Umsatz" := "Plan VK Umsatz mit PÄ" /  ("Plan Sp% Umsatz mit PÄ" + 100) * 100;
+                                BerechneEKausVKundSP(PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Sal. Am. incl. Discount", PlanView_RT."Plan Calc. Sales incl. Disc. %");
 
-                                Berechne_PÄ_int(PlanView_RT, 2012);
-                                if BoolVar_G then
-                                    VKBerechneAusUmsatz(PlanView_RT);
-                                Berechne_VK_int(PlanView_RT);
-                            end;
-                        DepMatrix_GT.Margin::"Cost Value":
-                            begin
-                                if (PlanView_RT."Plan Calc. Sales incl. Disc. %" + 100) <> 0 then
-                                    //### BEDAV LINK 120326:
-                                    //"Plan EK Umsatz" := "Plan VK Umsatz mit PÄ" /  ("Plan Sp% Umsatz mit PÄ" + 100) * 100;
-                                    BerechneEKausVKundSP(PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Sal. Am. incl. Discount", PlanView_RT."Plan Calc. Sales incl. Disc. %");
-
-                                Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
-                            end;
-                    end;
+                            Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                        end;
                 end;
 
             2540:
                 //### Plan WE-Spanne
-                begin
-                    case DepMatrix_GT.Margin of
-                        DepMatrix_GT.Margin::"Sales Value":
-                            begin
-                                if PlanView_RT."Plan Cost Am. Purchase" <> 0 then
-                                    //### BEDAV LINK 120326:
-                                    //"Plan VK WE (Limit)" := ("Plan Sp% WE (Limit)" + 100) * "Plan EK WE (Limit)" / 100
-                                    BerechneVKausEKundSP(PlanView_RT."Plan Sales Am. Purchase", PlanView_RT."Plan Cost Am. Purchase", PlanView_RT."Plan Calc. Purchase %")
-                                else
-                                    if PlanView_RT."Plan Sales Am. Purchase" <> 0 then
-                                        Error(FixValueMustNotBeZeroErr);
-                                if BoolVar_G then
-                                    VKBerechneAusWE(PlanView_RT);
-                                Berechne_VK_int(PlanView_RT);
-                            end;
-                        DepMatrix_GT.Margin::"Cost Value":
-                            begin
-                                if (PlanView_RT."Plan Sales Am. Purchase" <> 0) and
-                                    ((PlanView_RT."Plan Calc. Purchase %" + 100) <> 0) then
-                                    //### BEDAV LINK 120326:
-                                    //"Plan EK WE (Limit)" := "Plan VK WE (Limit)" /  ("Plan Sp% WE (Limit)" + 100) * 100
-                                    BerechneEKausVKundSP(PlanView_RT."Plan Cost Am. Purchase", PlanView_RT."Plan Sales Am. Purchase", PlanView_RT."Plan Calc. Purchase %")
-                                else
-                                    if PlanView_RT."Plan Cost Am. Purchase" <> 0 then
-                                        Error(FixValueMustNotBeZeroErr);
+                //### Plan WE-Spanne
 
-                                if BoolVar_G then
-                                    EKBerechneAusWE(PlanView_RT);
-                                Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
-                            end;
-                    end;
+                case DepMatrix_GT.Margin of
+                    DepMatrix_GT.Margin::"Sales Value":
+                        begin
+                            if PlanView_RT."Plan Cost Am. Purchase" <> 0 then
+                                //### BEDAV LINK 120326:
+                                //"Plan VK WE (Limit)" := ("Plan Sp% WE (Limit)" + 100) * "Plan EK WE (Limit)" / 100
+                                BerechneVKausEKundSP(PlanView_RT."Plan Sales Am. Purchase", PlanView_RT."Plan Cost Am. Purchase", PlanView_RT."Plan Calc. Purchase %")
+                            else
+                                if PlanView_RT."Plan Sales Am. Purchase" <> 0 then
+                                    Error(FixValueMustNotBeZeroErr);
+                            if BoolVar_G then
+                                VKBerechneAusWE(PlanView_RT);
+                            Berechne_VK_int(PlanView_RT);
+                        end;
+                    DepMatrix_GT.Margin::"Cost Value":
+                        begin
+                            if (PlanView_RT."Plan Sales Am. Purchase" <> 0) and
+                                ((PlanView_RT."Plan Calc. Purchase %" + 100) <> 0) then
+                                //### BEDAV LINK 120326:
+                                //"Plan EK WE (Limit)" := "Plan VK WE (Limit)" /  ("Plan Sp% WE (Limit)" + 100) * 100
+                                BerechneEKausVKundSP(PlanView_RT."Plan Cost Am. Purchase", PlanView_RT."Plan Sales Am. Purchase", PlanView_RT."Plan Calc. Purchase %")
+                            else
+                                if PlanView_RT."Plan Cost Am. Purchase" <> 0 then
+                                    Error(FixValueMustNotBeZeroErr);
+
+                            if BoolVar_G then
+                                EKBerechneAusWE(PlanView_RT);
+                            Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                        end;
                 end;
 
             2550:
@@ -800,42 +794,42 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
             2560:
                 //### Plan Endbestand-Spanne
-                begin
-                    case DepMatrix_GT.Margin of
-                        DepMatrix_GT.Margin::"Sales Value":
-                            //### VK berechnen
-                            begin
-                                if PlanView_RT."Plan Cost Closing Inv." <> 0 then begin
-                                    EB_old_L := PlanView_RT."Plan Sales Closing Inv.";
-                                    //### BEDAV LINK 120326:
-                                    //EB_new := ("Plan Sp% Endbestand" + 100) * "Plan EK Endbestand" / 100;
-                                    BerechneVKausEKundSP(EB_new_L, PlanView_RT."Plan Cost Closing Inv.", PlanView_RT."Plan Calc. Closing Inv. %");
+                //### Plan Endbestand-Spanne
 
-                                    PlanView_RT."Plan Sales Am. Purchase" := PlanView_RT."Plan Sales Am. Purchase" - EB_old_L + EB_new_L;
-                                end else
-                                    if PlanView_RT."Plan Sales Closing Inv." <> 0 then
-                                        Error(FixValueMustNotBeZeroErr);
-                                Berechne_VK_int(PlanView_RT);
-                            end;
+                case DepMatrix_GT.Margin of
+                    DepMatrix_GT.Margin::"Sales Value":
+                        //### VK berechnen
+                        begin
+                            if PlanView_RT."Plan Cost Closing Inv." <> 0 then begin
+                                EB_old_L := PlanView_RT."Plan Sales Closing Inv.";
+                                //### BEDAV LINK 120326:
+                                //EB_new := ("Plan Sp% Endbestand" + 100) * "Plan EK Endbestand" / 100;
+                                BerechneVKausEKundSP(EB_new_L, PlanView_RT."Plan Cost Closing Inv.", PlanView_RT."Plan Calc. Closing Inv. %");
 
-                        DepMatrix_GT.Margin::"Cost Value":
-                            //### EK berechnen
-                            begin
-                                if (PlanView_RT."Plan Sales Closing Inv." <> 0) and
-                                    ((PlanView_RT."Plan Calc. Closing Inv. %" + 100) <> 0) then begin
-                                    EB_old_L := PlanView_RT."Plan Cost Closing Inv.";
-                                    //### BEDAV LINK 120326:
-                                    //EB_new := "Plan VK Endbestand" / ("Plan Sp% Endbestand" + 100) * 100;
-                                    BerechneEKausVKundSP(EB_new_L, PlanView_RT."Plan Sales Closing Inv.", PlanView_RT."Plan Calc. Closing Inv. %");
+                                PlanView_RT."Plan Sales Am. Purchase" := PlanView_RT."Plan Sales Am. Purchase" - EB_old_L + EB_new_L;
+                            end else
+                                if PlanView_RT."Plan Sales Closing Inv." <> 0 then
+                                    Error(FixValueMustNotBeZeroErr);
+                            Berechne_VK_int(PlanView_RT);
+                        end;
 
-                                    PlanView_RT."Plan Cost Am. Purchase" := PlanView_RT."Plan Cost Am. Purchase" - EB_old_L + EB_new_L;
-                                end else
-                                    if PlanView_RT."Plan Cost Closing Inv." <> 0 then
-                                        Error(FixValueMustNotBeZeroErr);
+                    DepMatrix_GT.Margin::"Cost Value":
+                        //### EK berechnen
+                        begin
+                            if (PlanView_RT."Plan Sales Closing Inv." <> 0) and
+                                ((PlanView_RT."Plan Calc. Closing Inv. %" + 100) <> 0) then begin
+                                EB_old_L := PlanView_RT."Plan Cost Closing Inv.";
+                                //### BEDAV LINK 120326:
+                                //EB_new := "Plan VK Endbestand" / ("Plan Sp% Endbestand" + 100) * 100;
+                                BerechneEKausVKundSP(EB_new_L, PlanView_RT."Plan Sales Closing Inv.", PlanView_RT."Plan Calc. Closing Inv. %");
 
-                                Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
-                            end;
-                    end;
+                                PlanView_RT."Plan Cost Am. Purchase" := PlanView_RT."Plan Cost Am. Purchase" - EB_old_L + EB_new_L;
+                            end else
+                                if PlanView_RT."Plan Cost Closing Inv." <> 0 then
+                                    Error(FixValueMustNotBeZeroErr);
+
+                            Berechne_EK_int(PlanView_RT, PlanView_xRec_VP);
+                        end;
                 end;
             // 4070:  //### Vorgabe Spanne
             //     begin
@@ -1114,34 +1108,29 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
                             "PlanPÄ%"(PlanView_RT);
                         end;
                     DepMatrix_GT."CiP Sales Value incl. CiP"::"Sales Value":
-                        begin
-                            // "Plan VK Umsatz"
-                            PlanView_RT."Plan Sales Amount" := PlanView_RT."Plan Sal. Am. incl. Discount" - PlanView_RT."Plan Sales Discount";
-                        end;
+
+                        // "Plan VK Umsatz"
+                        PlanView_RT."Plan Sales Amount" := PlanView_RT."Plan Sal. Am. incl. Discount" - PlanView_RT."Plan Sales Discount";
                 end;
             2020:
                 //--- PÄ
                 case DepMatrix_GT."CiP Change in Prices" of
                     DepMatrix_GT."CiP Change in Prices"::"Sales Value":
-                        begin
-                            PlanView_RT."Plan Sales Amount" := PlanView_RT."Plan Sal. Am. incl. Discount" - PlanView_RT."Plan Sales Discount";
-                        end;
+
+                        PlanView_RT."Plan Sales Amount" := PlanView_RT."Plan Sal. Am. incl. Discount" - PlanView_RT."Plan Sales Discount";
                     DepMatrix_GT."CiP Change in Prices"::"Sales Value incl. CiP":
-                        begin
-                            PlanView_RT."Plan Sal. Am. incl. Discount" := PlanView_RT."Plan Sales Amount" + PlanView_RT."Plan Sales Discount";
-                        end;
+
+                        PlanView_RT."Plan Sal. Am. incl. Discount" := PlanView_RT."Plan Sales Amount" + PlanView_RT."Plan Sales Discount";
                 end;
             2021:
                 //--- PÄ %
                 case DepMatrix_GT."CiP Change in Prices" of
                     DepMatrix_GT."CiP Change in Prices"::"Sales Value":
-                        begin
-                            PlanView_RT."Plan Sales Amount" := PlanView_RT."Plan Sal. Am. incl. Discount" - (PlanView_RT."Plan Sales Discount %" * PlanView_RT."Plan Sal. Am. incl. Discount" / 100);
-                        end;
+
+                        PlanView_RT."Plan Sales Amount" := PlanView_RT."Plan Sal. Am. incl. Discount" - (PlanView_RT."Plan Sales Discount %" * PlanView_RT."Plan Sal. Am. incl. Discount" / 100);
                     DepMatrix_GT."CiP Change in Prices"::"Sales Value incl. CiP":
-                        begin
-                            PlanView_RT."Plan Sal. Am. incl. Discount" := (100 * PlanView_RT."Plan Sales Amount") / (100 - PlanView_RT."Plan Sales Discount %");
-                        end;
+
+                        PlanView_RT."Plan Sal. Am. incl. Discount" := (100 * PlanView_RT."Plan Sales Amount") / (100 - PlanView_RT."Plan Sales Discount %");
                 end;
         end; // case
     end;
@@ -1174,9 +1163,8 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
                         PlanView_RT."Plan Cost Am. Purchase" := 0;
                 end;
             DepMatrix_GT."Sales Value (Margin)"::Margin:
-                begin
-                    BerechneSpannen(PlanView_RT);
-                end;
+
+                BerechneSpannen(PlanView_RT);
         //### Spannen berechnen
         end;
         //### jetzt je nach Abhängigkeit Preise oder Mengen berechnen
@@ -1365,7 +1353,7 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     procedure VKBerechneAusUmsatz(var PlanView_RT: Record "BET FN Planning View")
     begin
-        if PlanDoc_GT."Correct Inventory" then begin
+        if PlanDoc_GT."Correct Inventory" then
             //###  WE oder Bestand neu berechnen?
             case PlanDoc_GT."Fixed Value" of
                 PlanDoc_GT."Fixed Value"::WE:
@@ -1380,7 +1368,6 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
                     PlanView_RT."Plan Sales Am. Purchase" := PlanView_RT."Plan Sales Closing Inv." - PlanView_RT."Plan Sales Init. Inv." + PlanView_RT."Plan Sales Amount" +
                                             PlanView_RT."Plan Gross Sales Pr. Reduction" + PlanView_RT."Plan Sales Discount";
             end;
-        end;
     end;
 
     procedure VKBerechneAusWE(var PlanView_RT: Record "BET FN Planning View")
@@ -1441,12 +1428,11 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
                 PlanView_RT."Plan Qty. Sale Diff. %" := (PlanView_RT."Plan Qty. Sale" - PlanView_RT."Ref. Qty. Sale") / PlanView_RT."Ref. Qty. Sale" * 100
             else
                 PlanView_RT."Plan Qty. Sale Diff. %" := 0;
-        end else begin
+        end else
             if Round(PlanView_RT."Plan Qty. Sale", 0.01) <> 0 then
                 PlanView_RT."Plan Qty. Sale Diff. %" := (PlanView_RT."Ref. Qty. Sale" - PlanView_RT."Plan Qty. Sale") / PlanView_RT."Plan Qty. Sale" * 100
             else
                 PlanView_RT."Plan Qty. Sale Diff. %" := 0;
-        end;
     end;
 
     procedure "PlanPÄVKausWert"(var PlanView_RT: Record "BET FN Planning View")
@@ -1703,14 +1689,13 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     procedure CheckValidityEK(var PlanView_PT: Record "BET FN Planning View"; PlanView_xRec_PT: Record "BET FN Planning View")
     begin
-        if DepMatrix_GT."Cost Value (Margin)" = DepMatrix_GT."Cost Value (Margin)"::Margin then begin
+        if DepMatrix_GT."Cost Value (Margin)" = DepMatrix_GT."Cost Value (Margin)"::Margin then
             //### wenn VK-Umsatz=0 und Kalk.>0 dann Fehlermeldung:
             if (PlanView_PT."Plan Sales Amount" = 0) and (PlanView_PT."Plan Calc. Sales %" > 0) then begin
                 //Error(Text008);
                 Message(FixValueMustNotBeZeroErr);
                 RecReset(PlanView_PT, PlanView_xRec_PT);
             end;
-        end;
         //...
     end;
 
@@ -1722,9 +1707,8 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
                 EK_R := 100 * VK_P / (SP_P + 100)   //### Aufschlag
             else
                 EK_R := 0;
-        end else begin
+        end else
             EK_R := VK_P * (100 - SP_P) / 100;  //### Abschlag/Spanne
-        end;
         //### ...BEDAV LINK 120326
     end;
 
@@ -1733,12 +1717,11 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         //### BEDAV LINK 120326...
         if PlanDoc_GT."Calculation Type" = PlanDoc_GT."Calculation Type"::Calculation then
             VK_R := (SP_P + 100) * EK_P / 100
-        else begin
+        else
             if (100 - SP_P) <> 0 then
                 VK_R := EK_P / (100 - SP_P) * 100
             else
                 VK_R := 0;
-        end;
         //### ...BEDAV LINK 120326
     end;
 
@@ -1750,12 +1733,11 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
                 SP_R := (VK_P - EK_P) / EK_P * 100
             else
                 SP_R := 0
-        end else begin
+        end else
             if VK_P <> 0 then
                 SP_R := (VK_P - EK_P) / VK_P * 100
             else
                 SP_R := 0;
-        end;
         //### ...BEDAV LINK 120326
     end;
 
@@ -1798,12 +1780,11 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         PlanCube_LT.CalcSums("Plan Sales Amount");
 
         //### optional gleich ins Rec zurückschreiben:
-        if UpdatePercentage_P then begin
+        if UpdatePercentage_P then
             if PlanCube_LT."Plan Sales Amount" <> 0 then
                 PlanView_RT."Plan Sales Percentage" := PlanView_RT."Plan Sales Amount" / PlanCube_LT."Plan Sales Amount" * 100
             else
                 PlanView_RT."Plan Sales Percentage" := 0;
-        end;
 
         exit(PlanCube_LT."Plan Sales Amount");
         //### ...BEDAV ASH 160107

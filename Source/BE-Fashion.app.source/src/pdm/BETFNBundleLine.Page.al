@@ -717,142 +717,122 @@ page 5079218 "BET FN Bundle Line"
 
     local procedure Field1OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 1Emphasize" := true;
-        end;
     end;
 
     local procedure Field2OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 2Emphasize" := true;
-        end;
     end;
 
     local procedure Field3OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 3Emphasize" := true;
-        end;
     end;
 
     local procedure Field4OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 4Emphasize" := true;
-        end;
     end;
 
     local procedure Field5OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 5Emphasize" := true;
-        end;
     end;
 
     local procedure Field6OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 6Emphasize" := true;
-        end;
     end;
 
     local procedure Field7OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 7Emphasize" := true;
-        end;
     end;
 
     local procedure Field8OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 8Emphasize" := true;
-        end;
     end;
 
     local procedure Field9OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 9Emphasize" := true;
-        end;
     end;
 
     local procedure Field10OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 10Emphasize" := true;
-        end;
     end;
 
     local procedure Field11OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 11Emphasize" := true;
-        end;
     end;
 
     local procedure Field12OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 12Emphasize" := true;
-        end;
     end;
 
     local procedure Field13OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 13Emphasize" := true;
-        end;
     end;
 
     local procedure Field14OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 14Emphasize" := true;
-        end;
     end;
 
     local procedure Field15OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 15Emphasize" := true;
-        end;
     end;
 
     local procedure Field16OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 16Emphasize" := true;
-        end;
     end;
 
     local procedure Field17OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 17Emphasize" := true;
-        end;
     end;
 
     local procedure Field18OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 18Emphasize" := true;
-        end;
     end;
 
     local procedure Field19OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 19Emphasize" := true;
-        end;
     end;
 
     local procedure Field20OnFormat()
     begin
-        if Rec."Line Type" = Rec."Line Type"::Size then begin
+        if Rec."Line Type" = Rec."Line Type"::Size then
             "Field 20Emphasize" := true;
-        end;
     end;
 }
 

@@ -43,10 +43,9 @@ codeunit 5407824 "BET FN T5401ItemVariantEH"
     var
         KeepInStockMgt_LC: Codeunit "BET FN Keep In Stock Mgt";
     begin
-        if RunTrigger and not Rec.IsTemporary() then begin
+        if RunTrigger and not Rec.IsTemporary() then
             // [nos] Delete keep in stock quantities for item variant
             KeepInStockMgt_LC.DeleteKeepInStockQuantities(Rec);
-        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Variant", "OnBeforeRenameEvent", '', false, false)]

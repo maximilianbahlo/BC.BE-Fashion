@@ -110,9 +110,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
             if SalesLine_LT.FindFirst() and PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order,
                 SalesLine_LT."Purchase Order No.")
-            then begin
+            then
                 PurchHeader_LT.Delete(true);
-            end;
 
             SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, ICInboxTransaction_PT."BET FN Delete Sales Order No");
             SalesHeaderFunctions_LC.UpdatePmtDiscDate_FN(SalesHeader_LT);
@@ -162,12 +161,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     SalesHeader_LT.Validate("Currency Code", SourceGLSetup_LT."LCY Code")
                 else
                     SalesHeader_LT.Validate("Currency Code", '');
-            end else begin
+            end else
                 if SourcePurchHeader_LT."Currency Code" <> GLSetup_LT."LCY Code" then
                     SalesHeader_LT.Validate("Currency Code", SourcePurchHeader_LT."Currency Code")
                 else
                     SalesHeader_LT.Validate("Currency Code", '');
-            end;
 
             SalesHeader_LT.Validate("Shipment Date", SourcePurchHeader_LT."Expected Receipt Date");
 
@@ -196,7 +194,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
         SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        if SalesLine_LT.FindSet(true) then begin
+        if SalesLine_LT.FindSet(true) then
             repeat
                 SourcePurchLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
                 if not SourcePurchLine_LT.Get(Enum::"Purchase Document Type".FromInteger(SalesLine_LT."BET FN Intercompany Src Subt"), SalesLine_LT."BET FN Intercompany Source No", SalesLine_LT."BET FN Intercompany Src Ln No") then begin
@@ -204,14 +202,13 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     SalesLineForDelete_LT.Delete(true);
                 end;
             until SalesLine_LT.Next() = 0;
-        end;
 
         SourcePurchLine_LT.Reset();
         SourcePurchLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
         SourcePurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
         SourcePurchLine_LT.SetRange("Document Type", SourcePurchHeader_LT."Document Type");
         SourcePurchLine_LT.SetRange("Document No.", SourcePurchHeader_LT."No.");
-        if SourcePurchLine_LT.FindSet(true) then begin
+        if SourcePurchLine_LT.FindSet(true) then
             repeat
                 if SourcePurchLine_LT."BET FN Intercompany Dest Co" <> '' then begin
                     SalesLine_LT.Get(SourcePurchLine_LT."BET FN Intercompany Dest Subt", SourcePurchLine_LT."BET FN Intercompany Dest No", SourcePurchLine_LT."BET FN Intercompany Dest Ln No");
@@ -270,12 +267,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 // BEDAV USC 17.10.14...
                 // SalesLine_LT.TestField("VAT %",SourcePurchLine_LT."VAT %");
                 SalesLine_LT.TestField("VAT Calculation Type", SourcePurchLine_LT."VAT Calculation Type");
-                if SalesLine_LT."VAT Calculation Type" <> SalesLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then begin
+                if SalesLine_LT."VAT Calculation Type" <> SalesLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
                     SalesLine_LT.TestField("VAT %", SourcePurchLine_LT."VAT %");
-                end;
             // ..BEDAV USC 17.10.14
             until SourcePurchLine_LT.Next() = 0;
-        end;
 
         ReleaseSalesDocument_LC.Run(SalesHeader_LT);
     end;
@@ -476,48 +471,39 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
             case ChangedFieldNo_P of
                 NewPurchLine_PT.FieldNo(Quantity):
-                    begin
-                        if (NewPurchLine_PT.Quantity * (PurchLine_LT."Quantity Received" + PurchLine_LT."BET FN Advertised Quantity") < 0) or
-                            (Abs(NewPurchLine_PT.Quantity) < Abs(PurchLine_LT."Quantity Received" + PurchLine_LT."BET FN Advertised Quantity"))
-                        then
-                            NewPurchLine_PT.FieldError(NewPurchLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, NewPurchLine_PT.FieldCaption("Quantity Received"),
-                                NewPurchLine_PT.FieldCaption("BET FN Advertised Quantity"), NewPurchLine_PT."BET FN Intercompany Dest Co"));
-                    end;
+                    if (NewPurchLine_PT.Quantity * (PurchLine_LT."Quantity Received" + PurchLine_LT."BET FN Advertised Quantity") < 0) or
+                        (Abs(NewPurchLine_PT.Quantity) < Abs(PurchLine_LT."Quantity Received" + PurchLine_LT."BET FN Advertised Quantity"))
+                    then
+                        NewPurchLine_PT.FieldError(NewPurchLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, NewPurchLine_PT.FieldCaption("Quantity Received"),
+                            NewPurchLine_PT.FieldCaption("BET FN Advertised Quantity"), NewPurchLine_PT."BET FN Intercompany Dest Co"));
                 0: // delete
-                    begin
-                        if (PurchLine_LT."Quantity Received" <> 0) or (PurchLine_LT."BET FN Advertised Quantity" <> 0) then
-                            Error(CannotDeleteWasAlreadyAdvisedOrPostedErr, NewPurchLine_PT.TableCaption(), NewPurchLine_PT."BET FN Intercompany Dest Co");
-                    end;
-                else begin
+                    if (PurchLine_LT."Quantity Received" <> 0) or (PurchLine_LT."BET FN Advertised Quantity" <> 0) then
+                        Error(CannotDeleteWasAlreadyAdvisedOrPostedErr, NewPurchLine_PT.TableCaption(), NewPurchLine_PT."BET FN Intercompany Dest Co");
+                else
                     if (PurchLine_LT."Quantity Received" <> 0) or (PurchLine_LT."BET FN Advertised Quantity" <> 0) then begin
                         Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);
                         Error(CannotChangeWasAlreadyAdvisedOrPostedErr, Field_LT."Field Caption", NewPurchLine_PT.TableCaption(), NewPurchLine_PT."BET FN Intercompany Dest Co");
                     end;
-                end;
             end;
         end else begin
             SalesLine_LT.CalcFields("Whse. Outstanding Qty.");
 
             case ChangedFieldNo_P of
                 NewPurchLine_PT.FieldNo(Quantity):
-                    begin
-                        if (NewPurchLine_PT.Quantity * (SalesLine_LT."Quantity Shipped" + SalesLine_LT."Whse. Outstanding Qty.") < 0) or
-                            (Abs(NewPurchLine_PT.Quantity) < Abs(SalesLine_LT."Quantity Shipped" + SalesLine_LT."Whse. Outstanding Qty."))
-                        then
-                            NewPurchLine_PT.FieldError(NewPurchLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, SalesLine_LT.FieldCaption("Quantity Shipped"),
-                                SalesLine_LT.FieldCaption("Whse. Outstanding Qty."), NewPurchLine_PT."BET FN Intercompany Dest Co"));
-                    end;
+                    if (NewPurchLine_PT.Quantity * (SalesLine_LT."Quantity Shipped" + SalesLine_LT."Whse. Outstanding Qty.") < 0) or
+                        (Abs(NewPurchLine_PT.Quantity) < Abs(SalesLine_LT."Quantity Shipped" + SalesLine_LT."Whse. Outstanding Qty."))
+                    then
+                        NewPurchLine_PT.FieldError(NewPurchLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, SalesLine_LT.FieldCaption("Quantity Shipped"),
+                            SalesLine_LT.FieldCaption("Whse. Outstanding Qty."), NewPurchLine_PT."BET FN Intercompany Dest Co"));
                 0: // delete
-                    begin
-                        // BEDAV USC 06.07.15...
-                        // statt: if (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then
-                        if (SalesLine_LT."Quantity Shipped" <> SalesLine_LT."Quantity Invoiced") or
-                            (SalesLine_LT."Whse. Outstanding Qty." <> 0)
-                        then
-                            // ...BEDAV USC 06.07.15
-                            Error(CannotDeleteWasAlreadyAllocatedOrPostedErr, NewPurchLine_PT.TableCaption(), NewPurchLine_PT."BET FN Intercompany Dest Co");
-                    end;
-                else begin
+                    // BEDAV USC 06.07.15...
+                    // statt: if (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then
+                    if (SalesLine_LT."Quantity Shipped" <> SalesLine_LT."Quantity Invoiced") or
+                        (SalesLine_LT."Whse. Outstanding Qty." <> 0)
+                    then
+                        // ...BEDAV USC 06.07.15
+                        Error(CannotDeleteWasAlreadyAllocatedOrPostedErr, NewPurchLine_PT.TableCaption(), NewPurchLine_PT."BET FN Intercompany Dest Co");
+                else
                     // BEDAV USC 06.07.15...
                     // statt: if (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then
                     if (SalesLine_LT."Quantity Shipped" <> SalesLine_LT."Quantity Invoiced") or
@@ -527,7 +513,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                         Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);
                         Error(CannotChangeWasAlreadyAllocatedOrPostedErr, Field_LT."Field Caption", NewPurchLine_PT.TableCaption(), NewPurchLine_PT."BET FN Intercompany Dest Co");
                     end;
-                end;
             end;
         end;
     end;
@@ -700,9 +685,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     begin
         if not PurchHeaderWasReopened_P then begin
             PurchHeader_PT.Get(PurchHeader_PT."Document Type"::Order, PurchOrderNo_P);
-            if PurchHeader_PT.Status = PurchHeader_PT.Status::Released then begin
+            if PurchHeader_PT.Status = PurchHeader_PT.Status::Released then
                 ReleasePurchaseDocument_LC.Reopen(PurchHeader_PT);
-            end;
             PurchHeaderWasReopened_P := true;
         end else
             PurchHeader_PT.TestField("No.", PurchOrderNo_P);
@@ -814,7 +798,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         GLEntry_LT: Record "G/L Entry";
         TempSalesInvoiceLine_LTT: Record "Sales Invoice Line" temporary;
         PurchGetReceipt_LC: Codeunit "Purch.-Get Receipt";
-        PurchPost_LC: Codeunit "Purch.-Post";
         ICInboxOutboxMgt_LC: Codeunit ICInboxOutboxMgt;
         BETFNFunctions: Codeunit "BET FN Functions";
         AtLeastOneLineCreated_L: Boolean;
@@ -851,12 +834,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     PurchHeader_LT.Validate("Currency Code", DestGLSetup_LT."LCY Code")
                 else
                     PurchHeader_LT.Validate("Currency Code", '');
-            end else begin
+            end else
                 if SalesInvoiceHeader_LT."Currency Code" <> GLSetup_LT."LCY Code" then
                     PurchHeader_LT.Validate("Currency Code", SalesInvoiceHeader_LT."Currency Code")
                 else
                     PurchHeader_LT.Validate("Currency Code", '');
-            end;
 
             PurchHeader_LT."BET FN Order Season" := SalesInvoiceHeader_LT."BET FN Order Season";
 
@@ -924,9 +906,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     // BEDAV USC 17.10.14...
                     // PurchLine_LT.TestField("VAT %",SalesInvoiceLine_LT."VAT %");
                     PurchLine_LT.TestField("VAT Calculation Type", SalesInvoiceLine_LT."VAT Calculation Type");
-                    if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then begin
+                    if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
                         PurchLine_LT.TestField("VAT %", SalesInvoiceLine_LT."VAT %");
-                    end;
                     // ...BEDAV USC 17.10.14
                 end else begin
                     TempSalesInvoiceLine_LTT.Init();
@@ -944,13 +925,12 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         //SalesInvoiceLine_LT.SetFilter(Type,'%1|%2',SalesInvoiceLine_LT.Type::"G/L Account",SalesInvoiceLine_LT.Type::Item);
         // ...BEDAV THK 28.02.17
         SalesInvoiceLine_LT.SetFilter("No.", '<>%1', '');
-        if SalesInvoiceLine_LT.Find('-') then begin
+        if SalesInvoiceLine_LT.Find('-') then
             repeat
                 TempSalesInvoiceLine_LTT.Init();
                 TempSalesInvoiceLine_LTT.TransferFields(SalesInvoiceLine_LT);
                 TempSalesInvoiceLine_LTT.Insert();
             until SalesInvoiceLine_LT.Next() = 0;
-        end;
 
         TempSalesInvoiceLine_LTT.Reset();
         if TempSalesInvoiceLine_LTT.Find('-') then begin
@@ -1010,9 +990,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 // BEDAV USC 17.10.14...
                 // PurchLine_LT.TestField("VAT %",TempSalesInvoiceLine_LTT."VAT %");
                 PurchLine_LT.TestField("VAT Calculation Type", TempSalesInvoiceLine_LTT."VAT Calculation Type");
-                if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then begin
+                if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
                     PurchLine_LT.TestField("VAT %", TempSalesInvoiceLine_LTT."VAT %");
-                end;
             // ...BEDAV USC 17.10.14
             until TempSalesInvoiceLine_LTT.Next() = 0;
         end;
@@ -1050,11 +1029,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         PurchLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
         PurchLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
         PurchLine_LT.SetRange(Type, PurchLine_LT.Type::"Charge (Item)");
-        if PurchLine_LT.FindSet() then begin
+        if PurchLine_LT.FindSet() then
             repeat
                 CreateItemChargeAssPurch(ICInboxTransaction_PT, PurchLine_LT);
             until PurchLine_LT.Next() = 0;
-        end;
         // ...BEDAV THK 28.02.17
 
         if AtLeastOneLineCreated_L then begin
@@ -1166,12 +1144,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     SalesHeader_LT.Validate("Currency Code", SourceGLSetup_LT."LCY Code")
                 else
                     SalesHeader_LT.Validate("Currency Code", '');
-            end else begin
+            end else
                 if ReturnShpmtHeader_LT."Currency Code" <> GLSetup_LT."LCY Code" then
                     SalesHeader_LT.Validate("Currency Code", ReturnShpmtHeader_LT."Currency Code")
                 else
                     SalesHeader_LT.Validate("Currency Code", '');
-            end;
 
             SalesHeader_LT."BET FN Intercompany Source Co" := ICPartner_LT."Inbox Details";
             SalesHeader_LT."BET FN Intercompany Src Subt" := 0;
@@ -1320,7 +1297,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         PurchLine_LT: Record "Purchase Line";
         GLSetup_LT: Record "General Ledger Setup";
         PurchGetReturnShipments_LC: Codeunit "Purch.-Get Return Shipments";
-        PurchPost_LC: Codeunit "Purch.-Post";
         ICInboxOutboxMgt_LC: Codeunit ICInboxOutboxMgt;
         BETFNFunctions: Codeunit "BET FN Functions";
         AtLeastOneLineCreated_L: Boolean;
@@ -1357,12 +1333,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     PurchHeader_LT.Validate("Currency Code", DestGLSetup_LT."LCY Code")
                 else
                     PurchHeader_LT.Validate("Currency Code", '');
-            end else begin
+            end else
                 if SalesCrMemoHeader_LT."Currency Code" <> GLSetup_LT."LCY Code" then
                     PurchHeader_LT.Validate("Currency Code", SalesCrMemoHeader_LT."Currency Code")
                 else
                     PurchHeader_LT.Validate("Currency Code", '');
-            end;
 
             PurchHeader_LT."BET FN Order Season" := SalesCrMemoHeader_LT."BET FN Order Season";
 
@@ -1429,9 +1404,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     // BEDAV USC 17.10.14...
                     // PurchLine_LT.TestField("VAT %",SalesCrMemoLine_LT."VAT %");
                     PurchLine_LT.TestField("VAT Calculation Type", SalesCrMemoLine_LT."VAT Calculation Type");
-                    if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then begin
+                    if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
                         PurchLine_LT.TestField("VAT %", SalesCrMemoLine_LT."VAT %");
-                    end;
                     // ...BEDAV USC 17.10.14
                 end else begin
                     TempSalesCrMemoLine_LTT.Init();
@@ -1450,13 +1424,12 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         // ...BEDAV THK 28.02.17
         SalesCrMemoLine_LT.SetFilter("No.", '<>%1', '');
 
-        if SalesCrMemoLine_LT.Find('-') then begin
+        if SalesCrMemoLine_LT.Find('-') then
             repeat
                 TempSalesCrMemoLine_LTT.Init();
                 TempSalesCrMemoLine_LTT.TransferFields(SalesCrMemoLine_LT);
                 TempSalesCrMemoLine_LTT.Insert();
             until SalesCrMemoLine_LT.Next() = 0;
-        end;
 
         TempSalesCrMemoLine_LTT.Reset();
         if TempSalesCrMemoLine_LTT.Find('-') then begin
@@ -1520,9 +1493,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 // BEDAV USC 17.10.14...
                 // PurchLine_LT.TestField("VAT %",SalesCrMemoLine_LTT."VAT %");
                 PurchLine_LT.TestField("VAT Calculation Type", TempSalesCrMemoLine_LTT."VAT Calculation Type");
-                if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then begin
+                if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
                     PurchLine_LT.TestField("VAT %", TempSalesCrMemoLine_LTT."VAT %");
-                end;
             // ...BEDAV USC 17.10.14
             until TempSalesCrMemoLine_LTT.Next() = 0;
         end;
@@ -1560,11 +1532,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         PurchLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
         PurchLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
         PurchLine_LT.SetRange(Type, PurchLine_LT.Type::"Charge (Item)");
-        if PurchLine_LT.FindSet() then begin
+        if PurchLine_LT.FindSet() then
             repeat
                 CreateItemChargeAssPurch(ICInboxTransaction_PT, PurchLine_LT);
             until PurchLine_LT.Next() = 0;
-        end;
 
         if AtLeastOneLineCreated_L then begin
             ICSetup_LT.Get();
@@ -1592,7 +1563,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         if IsCalledByReceipt_P then begin
             PostedWhseReceiptLine_LT.Reset();
             PostedWhseReceiptLine_LT.SetRange("No.", PostedWhseDocNo_P);
-            if PostedWhseReceiptLine_LT.Find('-') then begin
+            if PostedWhseReceiptLine_LT.Find('-') then
                 repeat
                     if not TempPurchRcptHeader_LTT.Get(PostedWhseReceiptLine_LT."Posted Source No.") then begin
                         PurchRcptLine_LT.Reset();
@@ -1609,7 +1580,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                         TempPurchRcptHeader_LTT.Insert();
                     end;
                 until PostedWhseReceiptLine_LT.Next() = 0;
-            end;
         end else begin
             PostedWhseShipmentLine_LT.Reset();
 
@@ -1617,7 +1587,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
             PostedWhseShipmentLine_LT.SetRange("No.", PostedWhseDocNo_P);
             PostedWhseShipmentLine_LT.SetFilter("Posted Source No.", '<>%1', '');
-            if PostedWhseShipmentLine_LT.Find('-') then begin
+            if PostedWhseShipmentLine_LT.Find('-') then
                 repeat
                     if not TempSalesShpmtHeader_LTT.Get(PostedWhseShipmentLine_LT."Posted Source No.") then begin
                         TempSalesShpmtHeader_LTT.Init();
@@ -1625,16 +1595,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                         TempSalesShpmtHeader_LTT.Insert();
                     end;
                 until PostedWhseShipmentLine_LT.Next() = 0;
-            end;
         end;
 
         TempSalesShpmtHeader_LTT.Reset();
-        if TempSalesShpmtHeader_LTT.Find('-') then begin
+        if TempSalesShpmtHeader_LTT.Find('-') then
             repeat
                 SalesShpmtHeader_LT.Get(TempSalesShpmtHeader_LTT."No.");
                 CreateSalesShpmtTrans(SalesShpmtHeader_LT);
             until TempSalesShpmtHeader_LTT.Next() = 0;
-        end;
     end;
 
     procedure CheckIfAllICShpmtsPosted(SalesInvoiceHeader_PT: Record "Sales Invoice Header"; CompanyName_P: Text[30]; CurrentWhseRcptNo_P: Code[20]): Boolean
@@ -1656,7 +1624,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         SalesInvoiceLine_LT.SetRange("Document No.", SalesInvoiceHeader_PT."No.");
         SalesInvoiceLine_LT.SetFilter("Shipment No.", '<>%1', '');
         SalesInvoiceLine_LT.LockTable();
-        if SalesInvoiceLine_LT.Find('-') then begin
+        if SalesInvoiceLine_LT.Find('-') then
             repeat
                 if not TempSalesShipmentHeader_LTT.Get(SalesInvoiceLine_LT."Shipment No.") then begin
 
@@ -1671,7 +1639,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     end;
                 end;
             until SalesInvoiceLine_LT.Next() = 0;
-        end;
 
         if CompanyName_P = '' then begin
             Customer_LT.Get(SalesInvoiceHeader_PT."Sell-to Customer No.");
@@ -1684,7 +1651,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICSetup.Get();
 
         TempSalesShipmentHeader_LTT.Reset();
-        if TempSalesShipmentHeader_LTT.Find('-') then begin
+        if TempSalesShipmentHeader_LTT.Find('-') then
             repeat
                 WhseRcptHeader_LT.Reset();
 
@@ -1716,7 +1683,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     exit(false);
 
             until TempSalesShipmentHeader_LTT.Next() = 0;
-        end;
         exit(true);
     end;
 
@@ -1752,7 +1718,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         SalesInvoiceLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
         SalesInvoiceLine_LT.SetCurrentKey("Shipment No.", "Shipment Line No.");
         SalesInvoiceLine_LT.SetRange("Shipment No.", PostedWhseRcptHeader_PT."BET FN Shipment No");
-        if SalesInvoiceLine_LT.Find('-') then begin
+        if SalesInvoiceLine_LT.Find('-') then
             repeat
                 if not TempSalesInvoiceHeader_LTT.Get(SalesInvoiceLine_LT."Document No.") then begin
                     SalesInvoiceHeader_LT.ChangeCompany(ICPartner_LT."Inbox Details");
@@ -1763,10 +1729,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     TempSalesInvoiceHeader_LTT.Insert();
                 end;
             until SalesInvoiceLine_LT.Next() = 0;
-        end;
 
         TempSalesInvoiceHeader_LTT.Reset();
-        if TempSalesInvoiceHeader_LTT.Find('-') then begin
+        if TempSalesInvoiceHeader_LTT.Find('-') then
             repeat
                 if CheckIfAllICShpmtsPosted(TempSalesInvoiceHeader_LTT, ICPartner_LT."Inbox Details",
                    PostedWhseRcptHeader_PT."Whse. Receipt No.")
@@ -1791,7 +1756,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                         until ICInboxTransaction_LT.Next() = 0;
                 end;
             until TempSalesInvoiceHeader_LTT.Next() = 0;
-        end;
     end;
 
     procedure SendICSalesOrder(SalesHeader_PT: Record "Sales Header"; IsDelete_P: Boolean)
@@ -2010,12 +1974,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     PurchHeader_LT.Validate("Currency Code", DestGLSetup_LT."LCY Code")
                 else
                     PurchHeader_LT.Validate("Currency Code", '');
-            end else begin
+            end else
                 if DestSalesHeader_LT."Currency Code" <> GLSetup_LT."LCY Code" then
                     PurchHeader_LT.Validate("Currency Code", DestSalesHeader_LT."Currency Code")
                 else
                     PurchHeader_LT.Validate("Currency Code", '');
-            end;
 
             PurchHeader_LT.Validate("Expected Receipt Date", DestSalesHeader_LT."Shipment Date");
 
@@ -2049,7 +2012,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
         PurchLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
         PurchLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
-        if PurchLine_LT.FindSet(true) then begin
+        if PurchLine_LT.FindSet(true) then
             repeat
                 DestSalesLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
                 if not DestSalesLine_LT.Get(PurchLine_LT."BET FN Intercompany Dest Subt", PurchLine_LT."BET FN Intercompany Dest No", PurchLine_LT."BET FN Intercompany Dest Ln No") then begin
@@ -2057,14 +2020,13 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     PurchLineForDelete_LT.Delete(true);
                 end;
             until PurchLine_LT.Next() = 0;
-        end;
 
         DestSalesLine_LT.Reset();
         DestSalesLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
         DestSalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
         DestSalesLine_LT.SetRange("Document Type", DestSalesHeader_LT."Document Type");
         DestSalesLine_LT.SetRange("Document No.", DestSalesHeader_LT."No.");
-        if DestSalesLine_LT.FindSet(true) then begin
+        if DestSalesLine_LT.FindSet(true) then
             repeat
                 if DestSalesLine_LT."BET FN Intercompany Source Co" <> '' then begin
                     PurchLine_LT.Get(Enum::"Purchase Document Type".FromInteger(DestSalesLine_LT."BET FN Intercompany Src Subt"), DestSalesLine_LT."BET FN Intercompany Source No",
@@ -2124,12 +2086,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 // BEDAV USC 17.10.14...
                 // PurchLine_LT.TestField("VAT %",DestSalesLine_LT."VAT %");
                 PurchLine_LT.TestField("VAT Calculation Type", DestSalesLine_LT."VAT Calculation Type");
-                if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then begin
+                if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
                     PurchLine_LT.TestField("VAT %", DestSalesLine_LT."VAT %");
-                end;
             // ...BEDAV USC 17.10.14
             until DestSalesLine_LT.Next() = 0;
-        end;
 
         // BEDAV THK 28.02.17...
         PurchLine_LT.Reset();
@@ -2286,7 +2246,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
         PurchLine_LT.SetRange("Document Type", PurchHeader_PT."Document Type");
         PurchLine_LT.SetRange("Document No.", PurchHeader_PT."No.");
-        if PurchLine_LT.FindSet(true) then begin
+        if PurchLine_LT.FindSet(true) then
             repeat
                 PurchLineCheckChange(PurchLine_LT, 0);
 
@@ -2296,7 +2256,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 PurchLine_LT."BET FN Intercompany Dest Ln No" := 0;
                 PurchLine_LT.Modify();
             until PurchLine_LT.Next() = 0;
-        end;
 
         SendICPurchOrder(PurchHeader_PT, true);
 
@@ -2400,47 +2359,37 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
             case ChangedFieldNo_P of
                 NewSalesLine_PT.FieldNo(Quantity):
-                    begin
-                        if (NewSalesLine_PT.Quantity * (PurchLine_LT."Quantity Received" + PurchLine_LT."BET FN Advertised Quantity") < 0) or
-                            (Abs(NewSalesLine_PT.Quantity) < Abs(PurchLine_LT."Quantity Received" + PurchLine_LT."BET FN Advertised Quantity"))
-                        then
-                            NewSalesLine_PT.FieldError(NewSalesLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, PurchLine_LT.FieldCaption("Quantity Received"),
-                                PurchLine_LT.FieldCaption("BET FN Advertised Quantity"), CompanyName()));
-                    end;
+                    if (NewSalesLine_PT.Quantity * (PurchLine_LT."Quantity Received" + PurchLine_LT."BET FN Advertised Quantity") < 0) or
+                        (Abs(NewSalesLine_PT.Quantity) < Abs(PurchLine_LT."Quantity Received" + PurchLine_LT."BET FN Advertised Quantity"))
+                    then
+                        NewSalesLine_PT.FieldError(NewSalesLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, PurchLine_LT.FieldCaption("Quantity Received"),
+                            PurchLine_LT.FieldCaption("BET FN Advertised Quantity"), CompanyName()));
                 0: // delete
-                    begin
-                        if (PurchLine_LT."Quantity Received" <> 0) or (PurchLine_LT."BET FN Advertised Quantity" <> 0) then
-                            Error(YouCannotDeleteAlreadyAdvisedOrPostedErr, NewSalesLine_PT.TableCaption(), CompanyName());
-
-                    end;
-                else begin
+                    if (PurchLine_LT."Quantity Received" <> 0) or (PurchLine_LT."BET FN Advertised Quantity" <> 0) then
+                        Error(YouCannotDeleteAlreadyAdvisedOrPostedErr, NewSalesLine_PT.TableCaption(), CompanyName());
+                else
                     if (PurchLine_LT."Quantity Received" <> 0) or (PurchLine_LT."BET FN Advertised Quantity" <> 0) then begin
                         Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);
                         Error(YouCannotChangeAlreadyAdvisedOrPostedErr, Field_LT."Field Caption", NewSalesLine_PT.TableCaption(), CompanyName());
                     end;
-                end;
             end;
         end else begin
             SalesLine_LT.CalcFields("Whse. Outstanding Qty.");
 
             case ChangedFieldNo_P of
                 NewSalesLine_PT.FieldNo(Quantity):
-                    begin
-                        if (NewSalesLine_PT.Quantity * (SalesLine_LT."Quantity Shipped" + SalesLine_LT."Whse. Outstanding Qty.") < 0) or
-                            (Abs(NewSalesLine_PT.Quantity) < Abs(SalesLine_LT."Quantity Shipped" + SalesLine_LT."Whse. Outstanding Qty."))
-                        then
-                            NewSalesLine_PT.FieldError(NewSalesLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, SalesLine_LT.FieldCaption("Quantity Shipped"),
-                                SalesLine_LT.FieldCaption("Whse. Outstanding Qty."), CompanyName()));
-                    end;
+                    if (NewSalesLine_PT.Quantity * (SalesLine_LT."Quantity Shipped" + SalesLine_LT."Whse. Outstanding Qty.") < 0) or
+                        (Abs(NewSalesLine_PT.Quantity) < Abs(SalesLine_LT."Quantity Shipped" + SalesLine_LT."Whse. Outstanding Qty."))
+                    then
+                        NewSalesLine_PT.FieldError(NewSalesLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, SalesLine_LT.FieldCaption("Quantity Shipped"),
+                            SalesLine_LT.FieldCaption("Whse. Outstanding Qty."), CompanyName()));
                 0:// delete
-                    begin
-                        // beterna IC TB 04.09.17 ...
-                        //if (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then
-                        if (SalesLine_LT."Qty. Shipped Not Invoiced" <> 0) or (SalesLine_LT."Whse. Outstanding Qty." <> 0) then
-                            // ... beterna IC TB 04.09.17
-                            Error(YouCannotDeleteAlreadyAllocatedOrPostedErr, NewSalesLine_PT.TableCaption(), CompanyName());
-                    end;
-                else begin
+                    // beterna IC TB 04.09.17 ...
+                    //if (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then
+                    if (SalesLine_LT."Qty. Shipped Not Invoiced" <> 0) or (SalesLine_LT."Whse. Outstanding Qty." <> 0) then
+                        // ... beterna IC TB 04.09.17
+                        Error(YouCannotDeleteAlreadyAllocatedOrPostedErr, NewSalesLine_PT.TableCaption(), CompanyName());
+                else
                     // beterna IC TB 04.09.17 ...
                     //if (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then begin
                     if (SalesLine_LT."Qty. Shipped Not Invoiced" <> 0) or (SalesLine_LT."Whse. Outstanding Qty." <> 0) then begin
@@ -2448,7 +2397,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                         Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);
                         Error(YouCannotChangeAlreadyAllocatedOrPostedErr, Field_LT."Field Caption", NewSalesLine_PT.TableCaption(), CompanyName());
                     end;
-                end;
             end;
         end;
     end;
@@ -2528,11 +2476,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                                 PurchaseLine_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
                                 PurchaseLine_LT.SetRange("BET FN Posted Sales Doc No", DestSalesInvoiceLine_LT."Document No.");
                                 PurchaseLine_LT.SetRange("BET FN Posted Sales Doc Ln No", DestSalesInvoiceLine_LT."Line No.");
-                                if PurchaseLine_LT.FindSet() then begin
+                                if PurchaseLine_LT.FindSet() then
                                     repeat
                                         CreateAssignmentPurch(PurchaseLine_PT, ItemChargeAssignmentPurch2_LT."Applies-to Doc. Type"::Invoice, PurchaseLine_LT."Document No.", PurchaseLine_LT."Line No.", ICInboxItemChargeAs2_LT."Qty. to Assign");
                                     until PurchaseLine_LT.Next() = 0;
-                                end;
                             end;
                         end;
 
@@ -2552,11 +2499,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                                 PurchaseLine_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
                                 PurchaseLine_LT.SetRange("BET FN Posted Sales Doc No", DestSalesCrMemoLine_LT."Document No.");
                                 PurchaseLine_LT.SetRange("BET FN Posted Sales Doc Ln No", DestSalesCrMemoLine_LT."Line No.");
-                                if PurchaseLine_LT.FindSet() then begin
+                                if PurchaseLine_LT.FindSet() then
                                     repeat
                                         CreateAssignmentPurch(PurchaseLine_PT, ItemChargeAssignmentPurch2_LT."Applies-to Doc. Type"::"Credit Memo", PurchaseLine_LT."Document No.", PurchaseLine_LT."Line No.", ICInboxItemChargeAs2_LT."Qty. to Assign");
                                     until PurchaseLine_LT.Next() = 0;
-                                end;
                             end;
                         end;
                 end;
@@ -2611,7 +2557,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     ItemChargeAssignmentSales_LT.SetRange("Document No.", DocNo_P);
                     ItemChargeAssignmentSales_LT.SetFilter("Qty. to Assign", '<>%1', 0);
                     ItemChargeAssignmentSales_LT.SetFilter("Amount to Assign", '<>%1', 0);
-                    if ItemChargeAssignmentSales_LT.FindSet() then begin
+                    if ItemChargeAssignmentSales_LT.FindSet() then
                         repeat
                             ICOutboxItemChargeAs_LT.Init();
                             ICOutboxItemChargeAs_LT.TransferFields(ItemChargeAssignmentSales_LT);
@@ -2619,23 +2565,18 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                             case ItemChargeAssignmentSales_LT."Applies-to Doc. Type" of
                                 ItemChargeAssignmentSales_LT."Applies-to Doc. Type"::Invoice,
                                 ItemChargeAssignmentSales_LT."Applies-to Doc. Type"::"Credit Memo":
-                                    begin
-                                        if SalesLine_LT.Get(ItemChargeAssignmentSales_LT."Applies-to Doc. Type",
-                                            ItemChargeAssignmentSales_LT."Applies-to Doc. No.",
-                                            ItemChargeAssignmentSales_LT."Applies-to Doc. Line No."
-                                        ) then
-                                            ICOutboxItemChargeAs_LT."Variant Code" := SalesLine_LT."Variant Code";
-                                    end;
+                                    if SalesLine_LT.Get(ItemChargeAssignmentSales_LT."Applies-to Doc. Type",
+                                        ItemChargeAssignmentSales_LT."Applies-to Doc. No.",
+                                        ItemChargeAssignmentSales_LT."Applies-to Doc. Line No."
+                                    ) then
+                                        ICOutboxItemChargeAs_LT."Variant Code" := SalesLine_LT."Variant Code";
                                 ItemChargeAssignmentSales_LT."Applies-to Doc. Type"::Shipment:
-                                    begin
-                                        if SalesShipmentLine_LT.Get(ItemChargeAssignmentSales_LT."Applies-to Doc. No.", ItemChargeAssignmentSales_LT."Applies-to Doc. Line No.") then
-                                            ICOutboxItemChargeAs_LT."Variant Code" := SalesShipmentLine_LT."Variant Code";
-                                    end;
+                                    if SalesShipmentLine_LT.Get(ItemChargeAssignmentSales_LT."Applies-to Doc. No.", ItemChargeAssignmentSales_LT."Applies-to Doc. Line No.") then
+                                        ICOutboxItemChargeAs_LT."Variant Code" := SalesShipmentLine_LT."Variant Code";
                             end;
 
                             CreateICItemChargeAssignment(ICOutboxItemChargeAs_LT, ICTransactionNo_P, Type_P);
                         until ItemChargeAssignmentSales_LT.Next() = 0;
-                    end;
                 end;
         end;
     end;
@@ -2688,23 +2629,17 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             0:
                 ;
             1:
-                begin
-                    case AppliesToDocType_P of
-                        2, 3:
-                            begin
-                                if SalesLine_LT.Get(AppliesToDocType_P, AppliesToDocNo_P, AppliesToDocLineNo_P) then begin
-                                    Customer_LT.Get(SalesLine_LT."Sell-to Customer No.");
-                                    exit(Customer_LT."IC Partner Code" <> '');
-                                end;
-                            end;
-                        6:
-                            begin
-                                if SalesShipmentHeader_LT.Get(AppliesToDocNo_P) then
-                                    exit(SalesShipmentHeader_LT."BET FN Intercompany Source No" <> '');
-                            end;
-                        else
-                            exit(false);
-                    end;
+                case AppliesToDocType_P of
+                    2, 3:
+                        if SalesLine_LT.Get(AppliesToDocType_P, AppliesToDocNo_P, AppliesToDocLineNo_P) then begin
+                            Customer_LT.Get(SalesLine_LT."Sell-to Customer No.");
+                            exit(Customer_LT."IC Partner Code" <> '');
+                        end;
+                    6:
+                        if SalesShipmentHeader_LT.Get(AppliesToDocNo_P) then
+                            exit(SalesShipmentHeader_LT."BET FN Intercompany Source No" <> '');
+                    else
+                        exit(false);
                 end;
         end;
     end;

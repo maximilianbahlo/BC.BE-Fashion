@@ -69,7 +69,7 @@ table 5079329 "BET FN Colour Entry Buffer"
                         "Vendor Colour Description" := VendorColoursAssigned_LT."Vendor Colour Description";
                     end;
                     // ..beterna DAN 20.11.17
-                end else begin
+                end else
                     // beterna DAN 20.11.17 Kreditorfarben
                     if Vendor_LT.Get(Item_LT."Vendor No.") and Vendor_LT."BET FN Use Vendor Colours" and FashionSetup_LT."Use Vendor Colour as Internal" then begin
                         VendorColours_LT.Get(Item_LT."Vendor No.", "Colour Code");
@@ -102,7 +102,6 @@ table 5079329 "BET FN Colour Entry Buffer"
                         "RGB Value (Blue)" := Colour_LT."RGB Value (Blue)";
                         "RGB Value" := Colour_LT."RGB Value";
                     end;     // beterna DAN 20.11.17
-                end;
             end;
         }
         field(4; "Colour Description"; Text[50])

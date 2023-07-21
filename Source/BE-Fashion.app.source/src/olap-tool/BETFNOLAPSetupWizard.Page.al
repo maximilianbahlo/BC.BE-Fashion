@@ -178,12 +178,8 @@ page 5407802 "BET FN OLAP Setup Wizard"
         MediaRepositoryStandard: Record "Media Repository";
         MediaResourcesDone: Record "Media Resources";
         MediaResourcesStandard: Record "Media Resources";
-        BETFNOLAPSetupWizardCodeunit: Codeunit "BET FN OLAP Setup Wizard";
         BackActionEnabled: Boolean;
-        CreateOrderTypePurchaseBooleanSettings: Boolean;
-        CreateOrderTypeSaleBooleanSettings: Boolean;
         FinishActionEnabled: Boolean;
-        CreateLogisticsDefaultSettings: Boolean;
         SetDataSettings: Boolean;
         NextActionEnabled: Boolean;
         ListID: Text[30];

@@ -916,7 +916,6 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PurchaseLine: Record "Purchase Line";
         BETFNPullBackHeader: Record "BET FN Pull Back Header";
         BETFNPullBackSKUperLoc: Record "BET FN Pull Back SKU per Loc.";
-        ItemVariant: Record "Item Variant";
         LineNo: Integer;
     begin
         // 0. Test mandatory fields
@@ -1071,7 +1070,6 @@ codeunit 5594100 "BET FN Pull Back Mgt."
     procedure CheckIfPurchReturnOrderIsExisting(var TargetDocument_PT: Record "Purchase Header"; SourceDocumentType_P: Option " ","Pull Back Document","Restacking Document","Price Labeling"; SourceDocumentNo_P: Code[20]; FromLocationCode_P: Code[10]; ToLocationCode_P: Code[10]): Boolean
     var
         PurchaseHeader: Record "Purchase Header";
-        ReturnShipmentHeader: Record "Return Shipment Header";
         ReleasePurchaseDocument: Codeunit "Release Purchase Document";
         SourceType: Integer;
     begin

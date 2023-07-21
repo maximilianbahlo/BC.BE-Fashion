@@ -57,8 +57,6 @@ codeunit 5079291 "BET FN Checklist Mgt"
         IntercompanySetupTitleTxt: Label 'Intercompany Setup';
         IntercompanySetupDescriptionTxt: Label 'Make general intercompany settings.';
         IntercompanySetupKeywordsTxt: Label 'Intercompany';
-
-        NotificationUseSetupShortTitleTxt: Label 'Notification Usage';
         NotificationUseSetupTitleTxt: Label 'Notification Usage Setup';
         NotificationUseSetupDescriptionTxt: Label 'Make general notification settings.';
         NotificationUseSetupKeywordsTxt: Label 'Notification Usage';
@@ -90,7 +88,6 @@ codeunit 5079291 "BET FN Checklist Mgt"
 
         #region [store-manager]
         StoremanagerSetupShortTitleTxt: Label 'Mobile Storemanager';
-        StoremanagerSetupTitleTxt: Label 'Mobile Storemanager Setup';
         StoremanagerSetupDescriptionTxt: Label 'Make general mobile storemanager settings.';
         StoremanagerSetupKeywordsTxt: Label 'Mobile Storemanager';
     #endregion [store-manager]

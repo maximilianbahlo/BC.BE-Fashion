@@ -59,7 +59,6 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
         OptionalParameters: Codeunit "ABS Optional Parameters";
         ABSOperationResponse: Codeunit "ABS Operation Response";
         SourceStream: InStream;
-        FriendlyName: Text;
         FullBlobName: Text;
         FileName: Text;
         SelectPictureTxt: Label 'Select a file to upload';
@@ -88,7 +87,6 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
         TempBlob: Codeunit "Temp Blob";
         FileInStream: InStream;
         FileOutStream: OutStream;
-        FriendlyName: Text;
         FullBlobName: Text;
     begin
         ThrowErrorIfStoragePointerNotEmpty(BETFNFashionDocument);
@@ -115,7 +113,6 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
         ABSBlobClient: Codeunit "ABS Blob Client";
         ABSOperationResponse: Codeunit "ABS Operation Response";
         MyNotification: Notification;
-        CannotDeleteErr: Label 'The file %1 cannot be deleted.', Comment = '%1 = storage pointer';
     begin
         BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
         if not BETFNFashionDocTypAssgd."Delete Storage File" then
@@ -123,7 +120,7 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
 
         InitializeABSClient(BETFNFashionDocTypAssgd, ABSBlobClient);
         ABSOperationResponse := ABSBlobClient.DeleteBlob(BETFNFashionDocument."File Name");
-        if not ABSOperationResponse.IsSuccessful() then begin
+        if not ABSOperationResponse.IsSuccessful() then
             if ThrowError then
                 Error(ABSOperationResponse.GetError())
             else begin
@@ -131,7 +128,6 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
                 MyNotification.Scope := NotificationScope::LocalScope;
                 MyNotification.Send();
             end;
-        end;
     end;
 
     procedure CheckConnection(BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd")
@@ -159,9 +155,9 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
         if (BETFNFashionDocTypAssgd."Az Shared Access Signature" <> '') and (BETFNFashionDocTypAssgd."Az Shared Key" <> '') then
             Error(DoubleKeysErr);
 
-        if BETFNFashionDocTypAssgd."Az Shared Access Signature" = '' then begin
-            Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNFashionDocTypAssgd."Az Shared Key");
-        end else
+        if BETFNFashionDocTypAssgd."Az Shared Access Signature" = '' then
+            Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNFashionDocTypAssgd."Az Shared Key")
+        else
             Authorization := CreateAccountSAS(BETFNFashionDocTypAssgd."Az Shared Access Signature");
 
         ABSBlobClient.Initialize(BETFNFashionDocTypAssgd."Az Storage Account", BETFNFashionDocTypAssgd."Az Storage Container", Authorization);

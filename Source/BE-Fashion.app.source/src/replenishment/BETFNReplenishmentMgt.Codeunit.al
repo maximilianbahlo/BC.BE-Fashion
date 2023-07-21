@@ -332,7 +332,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
                         OnBeforeHandleColoursAssigned_CalcReplenishmentBuffer(ReplenishmentHeader_PT, ColoursAssigned_PT, ReplenishmentLocations_LT, ReplenishmentLineBuffer_PT, NextLineNo_L, IsHandled);
 
-                        if not IsHandled then begin
+                        if not IsHandled then
                             case ColoursAssigned_PT."Restocking by" of
 
                                 //Sollmengen
@@ -397,7 +397,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                         end;
                                     end;
                             end;
-                        end;
                     until ReplenishmentLocations_LT.Next() = 0;
             until ColoursAssigned_PT.Next() = 0;
             DialogMgt_LC.CloseDialog();
@@ -744,7 +743,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             DialogMgt_LC.OpenDialog(ReplenishmentLine_LT.Count(), CreateDocumentsLbl);
             repeat
                 DialogMgt_LC.UpdateDialog(20);
-                if ReplenishmentLine_LT.Quantity > 0 then begin
+                if ReplenishmentLine_LT.Quantity > 0 then
                     case ReplenishmentHeader_PT."Type of Replenishment" of
                         ReplenishmentHeader_PT."Type of Replenishment"::"Create Purchase Order":
                             begin
@@ -759,7 +758,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                                 PurchHeader_LT,
                                                 LocationIsDirectShipment_L);
 
-
                                 if not TempPurchHeaderToRelease_LTT.Get(PurchHeader_LT."Document Type", PurchHeader_LT."No.") then begin
                                     TempPurchHeaderToRelease_LTT.Init();
                                     TempPurchHeaderToRelease_LTT."Document Type" := PurchHeader_LT."Document Type";
@@ -767,38 +765,34 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                     TempPurchHeaderToRelease_LTT.Insert();
                                 end;
                                 CreatePurchLine(PurchHeader_LT, ReplenishmentLine_LT);
-
                             end;
                         ReplenishmentHeader_PT."Type of Replenishment"::"From Location":
-                            begin
-                                case StrMenuResult of
-                                    1:
-                                        begin
-                                            //Umlagerungsaufträge
-                                            CreateTransferHeader(ReplenishmentLine_LT, ReplenishmentHeader_PT, TransferHeader_LT);
-                                            if not TempTransferHeaderToRelease_LTT.Get(TransferHeader_LT."No.") then begin
-                                                TempTransferHeaderToRelease_LTT.Init();
-                                                TempTransferHeaderToRelease_LTT."No." := TransferHeader_LT."No.";
-                                                TempTransferHeaderToRelease_LTT.Insert();
-                                            end;
-                                            CreateTransferLine(TransferHeader_LT, ReplenishmentLine_LT);
+                            case StrMenuResult of
+                                1:
+                                    begin
+                                        //Umlagerungsaufträge
+                                        CreateTransferHeader(ReplenishmentLine_LT, ReplenishmentHeader_PT, TransferHeader_LT);
+                                        if not TempTransferHeaderToRelease_LTT.Get(TransferHeader_LT."No.") then begin
+                                            TempTransferHeaderToRelease_LTT.Init();
+                                            TempTransferHeaderToRelease_LTT."No." := TransferHeader_LT."No.";
+                                            TempTransferHeaderToRelease_LTT.Insert();
                                         end;
-                                    2:
-                                        begin
-                                            //Aufträge mit Umlagerungsdebitor
-                                            CreateSalesHeaderTransferCustomer(ReplenishmentLine_LT, ReplenishmentHeader_PT, SalesHeader);
-                                            if not TempSalesHeaderToRelease.Get(SalesHeader."Document Type", SalesHeader."No.") then begin
-                                                TempSalesHeaderToRelease.Init();
-                                                TempSalesHeaderToRelease."Document Type" := SalesHeader."Document Type";
-                                                TempSalesHeaderToRelease."No." := SalesHeader."No.";
-                                                TempSalesHeaderToRelease.Insert();
-                                            end;
-                                            CreateSalesLine(SalesHeader, ReplenishmentLine_LT);
+                                        CreateTransferLine(TransferHeader_LT, ReplenishmentLine_LT);
+                                    end;
+                                2:
+                                    begin
+                                        //Aufträge mit Umlagerungsdebitor
+                                        CreateSalesHeaderTransferCustomer(ReplenishmentLine_LT, ReplenishmentHeader_PT, SalesHeader);
+                                        if not TempSalesHeaderToRelease.Get(SalesHeader."Document Type", SalesHeader."No.") then begin
+                                            TempSalesHeaderToRelease.Init();
+                                            TempSalesHeaderToRelease."Document Type" := SalesHeader."Document Type";
+                                            TempSalesHeaderToRelease."No." := SalesHeader."No.";
+                                            TempSalesHeaderToRelease.Insert();
                                         end;
-                                end;
+                                        CreateSalesLine(SalesHeader, ReplenishmentLine_LT);
+                                    end;
                             end;
                     end;
-                end;
 
                 ReplenishmentLine_LT."Document Created" := true;
                 OnBeforeModifyReplenishmentLine(ReplenishmentLine_LT, SalesHeader, TransferHeader_LT);
@@ -817,7 +811,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             repeat
                 InsertSalesQtyToReplenish(false, ItemLedgerEntryDummy_LT, ReplenishmentLine_LT);
             until ReplenishmentLine_LT.Next() = 0;
-
 
         //Bestellungen freigeben
         IsHandled := false;

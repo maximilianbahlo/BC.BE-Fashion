@@ -26,9 +26,9 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
                         ToolTip = '"Copy all items to Locations: Will copy ALL keep in stock qty of all items found in the From-Location to the specified To-Locations. Copy one item to Locations: Will copy the keep in stock qty of the From-Item in any specified To-Locations.';
                         trigger OnValidate()
                         begin
-                            CopyFromLocation := '';
-                            CopyToLocations := '';
-                            CopyFromItem := '';
+                            CopyFromLocationGlobal := '';
+                            CopyToLocationsGlobal := '';
+                            CopyFromItemGlobal := '';
 
                             if BETFNCopyKeepInStQtyTyp = BETFNCopyKeepInStQtyTyp::"Copy all items to Locations" then
                                 IsCopyAllItems := true
@@ -36,7 +36,7 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
                                 IsCopyAllItems := false;
                         end;
                     }
-                    field("DeleteExistingKeepInStockQty"; DeleteExistingKeepInStockQty)
+                    field("DeleteExistingKeepInStockQty"; DeleteExistingKeepInStockQty_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Delete exisiting keep in stock qty.';
@@ -47,7 +47,7 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
                 {
                     Caption = 'Copy-From Data';
 
-                    field(CopyFromLocation; CopyFromLocation)
+                    field(CopyFromLocation; CopyFromLocationGlobal)
                     {
                         ApplicationArea = All;
                         Caption = 'Copy From Location';
@@ -57,9 +57,8 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
                         begin
                             Location.Reset();
                             Location.SetFilter(Code, GetLocationsFromMatrix());
-                            if Page.RunModal(0, Location) = Action::LookupOK then begin
-                                CopyFromLocation := Location.Code;
-                            end;
+                            if Page.RunModal(0, Location) = Action::LookupOK then
+                                CopyFromLocationGlobal := Location.Code;
                         end;
                     }
                     group(CopyFromItemGroup)
@@ -67,7 +66,7 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
                         ShowCaption = false;
                         Visible = not IsCopyAllItems;
 
-                        field(CopyFromItem; CopyFromItem)
+                        field(CopyFromItem; CopyFromItemGlobal)
                         {
                             ApplicationArea = All;
                             Caption = 'Copy From Item';
@@ -77,13 +76,12 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
                             begin
                                 Item.Reset();
                                 Item.SetFilter("No.", GetItemsFromMatrix());
-                                if Page.RunModal(0, Item) = Action::LookupOK then begin
-                                    CopyFromItem := Item."No.";
-                                end;
+                                if Page.RunModal(0, Item) = Action::LookupOK then
+                                    CopyFromItemGlobal := Item."No.";
                             end;
                         }
 
-                        field(CopyFromStartingDate; CopyFromStartingDate)
+                        field(CopyFromStartingDate; CopyFromStartingDateGlobal)
                         {
                             ApplicationArea = All;
                             Caption = 'Copy From Starting Date';
@@ -95,7 +93,7 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
                 group("Copy-To Data")
                 {
                     Caption = 'Copy-To Data';
-                    field(CopyToLocations; CopyToLocations)
+                    field(CopyToLocations; CopyToLocationsGlobal)
                     {
                         ApplicationArea = All;
                         Caption = 'Copy to Locations (Selection)';
@@ -134,26 +132,24 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
         TempInventoryMatrixLines: Record "BET FN Inventory Matrix" temporary;
         Item: Record Item;
         Location: Record Location;
-        DeleteExistingKeepInStockQty: Boolean;
-        IgnoreColours_P: Boolean;
+        DeleteExistingKeepInStockQty_G: Boolean;
         BETFNCopyKeepInStQtyTyp: Enum "BET FN Copy Keep In St Qty Typ";
         [InDataSet]
         IsCopyAllItems: Boolean;
-        CopyFromLocation: Code[10];
-        CopyFromItem: Code[20];
-        CopyFromStartingDate: Date;
-        CopyToLocations: Text;
+        CopyFromLocationGlobal: Code[10];
+        CopyFromItemGlobal: Code[20];
+        CopyFromStartingDateGlobal: Date;
+        CopyToLocationsGlobal: Text;
 
     procedure SetMatrix(var InventoryMatrixHeader_P: Record "BET FN Inventory Matrix"; var InventoryMatrixLines_PT: Record "BET FN Inventory Matrix")
     begin
         InventoryMatrixLines_PT.Reset();
-        if InventoryMatrixLines_PT.FindSet() then begin
+        if InventoryMatrixLines_PT.FindSet() then
             repeat
                 TempInventoryMatrixLines.Init();
                 TempInventoryMatrixLines.TransferFields(InventoryMatrixLines_PT);
                 TempInventoryMatrixLines.Insert();
             until InventoryMatrixLines_PT.Next() = 0;
-        end;
     end;
 
     local procedure GetLocationsFromMatrix() LocationFilter: Text
@@ -203,21 +199,20 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
         TotalLabel: Label 'Total        @4@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
         CopyKeepInStockQuantitiesQstForOneItem: Label 'Would you like to copy the keep in stock quantities from location %1 to location selection %2 for item %3?', Comment = '%1 %2 %3';
         CopyKeepInStockQuantitiesQstForAllItems: Label 'Would you like to copy the keep in stock quantities from location %1 to location selection %2 for all items?', Comment = '%1 %2';
-        KeepInStockQuantitiesCopiedMsg: Label 'Keep in Stock Quantities copied successfully!', Comment = '%1';
     begin
         if IsCopyAllItems then begin
-            if not Confirm(StrSubstNo(CopyKeepInStockQuantitiesQstForAllItems, CopyFromLocation, CopyToLocations)) then
+            if not Confirm(StrSubstNo(CopyKeepInStockQuantitiesQstForAllItems, CopyFromLocationGlobal, CopyToLocationsGlobal)) then
                 exit
         end else
-            if not Confirm(StrSubstNo(CopyKeepInStockQuantitiesQstForOneItem, CopyFromLocation, CopyToLocations, CopyFromItem)) then
+            if not Confirm(StrSubstNo(CopyKeepInStockQuantitiesQstForOneItem, CopyFromLocationGlobal, CopyToLocationsGlobal, CopyFromItemGlobal)) then
                 exit;
 
         // Delete the keep in Stock qty if desired
-        if DeleteExistingKeepInStockQty then begin
+        if DeleteExistingKeepInStockQty_G then begin
             BETFNKeepInStockQtiesCopyTo.Reset();
-            BETFNKeepInStockQtiesCopyTo.SetRange("Location Code", CopyToLocations);
+            BETFNKeepInStockQtiesCopyTo.SetRange("Location Code", CopyToLocationsGlobal);
             if not IsCopyAllItems then
-                BETFNKeepInStockQtiesCopyTo.SetRange("Item No.", CopyFromItem);
+                BETFNKeepInStockQtiesCopyTo.SetRange("Item No.", CopyFromItemGlobal);
 
             if not BETFNKeepInStockQtiesCopyTo.IsEmpty() then
                 BETFNKeepInStockQtiesCopyTo.DeleteAll();
@@ -225,11 +220,11 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
 
         // Get all keep in stock qty records to copy from 
         BETFNKeepInStockQtiesCopyFrom.Reset();
-        BETFNKeepInStockQtiesCopyFrom.SetRange("Location Code", CopyFromLocation);
+        BETFNKeepInStockQtiesCopyFrom.SetRange("Location Code", CopyFromLocationGlobal);
         if not IsCopyAllItems then
-            BETFNKeepInStockQtiesCopyFrom.SetRange("Item No.", CopyFromItem);
-        if CopyFromStartingDate <> 0D then
-            BETFNKeepInStockQtiesCopyFrom.SetRange("Starting Date", CopyFromStartingDate);
+            BETFNKeepInStockQtiesCopyFrom.SetRange("Item No.", CopyFromItemGlobal);
+        if CopyFromStartingDateGlobal <> 0D then
+            BETFNKeepInStockQtiesCopyFrom.SetRange("Starting Date", CopyFromStartingDateGlobal);
 
 
 
@@ -237,15 +232,15 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
             Dialog.Open(CopyFromLocationLabel + CopyToLocationLabel + CopyFromItemLabel + TotalLabel);
             CountTotal := BETFNKeepInStockQtiesCopyFrom.Count();
 
-            Dialog.Update(1, CopyFromLocation);
-            Dialog.Update(2, CopyFromItem);
+            Dialog.Update(1, CopyFromLocationGlobal);
+            Dialog.Update(2, CopyFromItemGlobal);
             repeat
                 Counter := Counter + 1;
                 Dialog.Update(4, Round(Counter / CountTotal * 10000, 1));
 
                 // // find all Locations to Copy From
                 Clear(Location);
-                Location.SetFilter(Code, CopyToLocations);
+                Location.SetFilter(Code, CopyToLocationsGlobal);
 
                 if Location.FindSet() then
                     repeat
@@ -264,15 +259,15 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
         NotAllowedForDefaultItemsErr: Label 'Not allowed for Default Items.';
     begin
 
-        if (CopyFromLocation = '') or (CopyToLocations = '') then
+        if (CopyFromLocationGlobal = '') or (CopyToLocationsGlobal = '') then
             Error(LocationFieldsNotSpecifiedError);
 
         if not IsCopyAllItems then begin
-            Item.Get(CopyFromItem);
+            Item.Get(CopyFromItemGlobal);
             if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then
                 Error(NotAllowedForDefaultItemsErr);
 
-            if CopyFromItem = '' then
+            if CopyFromItemGlobal = '' then
                 Error(ItemFieldsNotSpecifiedError)
         end;
     end;

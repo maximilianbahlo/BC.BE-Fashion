@@ -168,7 +168,6 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     local procedure OnBeforeSalesShptLineInsert_FN(var SalesShptLine: Record "Sales Shipment Line"; SalesShptHeader: Record "Sales Shipment Header"; SalesLine: Record "Sales Line"; CommitIsSuppressed: Boolean; PostedWhseShipmentLine: Record "Posted Whse. Shipment Line")
     var
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
-        BETFNSalesShipmentLnFuncs: Codeunit "BET FN Sales Shipment Ln Funcs";
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
         // [cronus-object-functions] FN-Felder füllen auf Sales Shipment Line.
@@ -219,10 +218,9 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNSalesPostICPostingFunct: Codeunit "BET FN Sales Post IC Post Func";
     begin
-        if not PreviewMode then begin
+        if not PreviewMode then
             // [intercompany] IC Outbox Transactions erstellen.
             BETFNSalesPostICPostingFunct.CreateICOutboxTransaction(SalesHeader, SalesShipmentHeader, SalesInvoiceHeader, SalesCrMemoHeader, WhseShip);
-        end;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", "OnAfterCheckAndUpdate", '', false, false)]
@@ -230,10 +228,9 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNSalesPostICPostingFunct: Codeunit "BET FN Sales Post IC Post Func";
     begin
-        if not PreviewMode then begin
+        if not PreviewMode then
             // [intercompany] IC: Prüfung auf "IC Source No."/Verarbeitung der IC Inbox.
             BETFNSalesPostICPostingFunct.CheckICSourceNo(SalesHeader);
-        end;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", "OnBeforeSendICDocument", '', false, false)]
