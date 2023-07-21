@@ -21,5 +21,17 @@ codeunit 5407737 "BET FN C21ItemJnlCheckLineEH"
         // [cronus-object-functions] Check dimensions for item journal line
         ItemJnlCheckLineFunctions_LC.CheckDimensions_FN(ItemJournalLine, CalledFromAdjustment, IsHandled);
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Check Line", "OnBeforeCheckPhysInventory", '', false, false)]
+    local procedure OnBeforeCheckPhysInventory(ItemJnlLine: Record "Item Journal Line"; var IsHandled: Boolean)
+    var
+        BETFNConsPhysInvMgt: Codeunit "BET FN Cons. Phys. Inv. Mgt.";
+    begin
+        // [consignment] phys. inventory with purchase receipt
+        if IsHandled then
+            exit;
+
+        IsHandled := BETFNConsPhysInvMgt.CheckPhysInventory(ItemJnlLine);
+    end;
 }
 

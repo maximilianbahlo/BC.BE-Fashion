@@ -1242,6 +1242,36 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Source Entry No.';
         }
+        field(5407706; "BET FN Phys. Inventory"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Phys. Inventory';
+            Description = 'FN KONSI CZ 12.02.16';
+            Editable = false;
+        }
+        field(5407707; "BET FN Phys. Inv. Doc. No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Phys. Inventory Doc. No.';
+            Description = 'FN KONSI CZ 12.02.16';
+            Editable = false;
+        }
+        field(5407708; "BET FN Phys. Qty. (Calculated)"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Qty. (Calculated)';
+            DecimalPlaces = 0 : 5;
+            Description = 'FN KONSI CZ 12.02.16';
+            Editable = false;
+        }
+        field(5407709; "BET FN Phys. Qty. (Phys. Inv.)"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Qty. (Phys. Inventory)';
+            DecimalPlaces = 0 : 5;
+            Description = 'FN KONSI CZ 12.02.16';
+            Editable = false;
+        }
         field(5407710; "BET FN Freight Charge Line"; Boolean)
         {
             DataClassification = CustomerContent;
@@ -1309,6 +1339,13 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 UpdateAmounts();
                 UpdateUnitCost();
             end;
+        }
+        field(5407717; "BET FN Last Item Ledg. E. No."; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Last Item Ledger Entry No.';
+            TableRelation = "Item Ledger Entry"."Entry No.";
+            Editable = false;
         }
         #endregion [consignment]
         #region FN KBS

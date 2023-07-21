@@ -10,12 +10,16 @@ codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
     local procedure OnAfterOnRun_FN(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header"; var PstdPhysInvtOrderHdr: Record "Pstd. Phys. Invt. Order Hdr")
     var
         PhysInvtOrderPostFunct_LC: Codeunit "BET FN Phys Invt Ord Post Func";
+        BETFNConsPhysInvMgt: Codeunit "BET FN Cons. Phys. Inv. Mgt.";
     begin
         // [cronus-object-functions] Inventurterminverwaltung aktualisieren.
         PhysInvtOrderPostFunct_LC.CalcDifferenceValue(PhysInvtOrderHeader, PstdPhysInvtOrderHdr);
 
         // [cronus-object-functions] Differenzbetrag berechnen.
         PhysInvtOrderPostFunct_LC.UpdatePhysInventoryManagement(PhysInvtOrderHeader, PstdPhysInvtOrderHdr);
+
+        // [consignment] post pos. adjustments as purchase receipt
+        BETFNConsPhysInvMgt.PostBuffer(PstdPhysInvtOrderHdr);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Post", "OnBeforeItemJnlPostLine", '', false, false)]
@@ -60,9 +64,25 @@ codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
     local procedure OnBeforeCode_FN(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header"; var HideProgressWindow: Boolean; var SuppressCommit: Boolean)
     var
         PhysInvtOrderPostFunct_LC: Codeunit "BET FN Phys Invt Ord Post Func";
+        BETFNConsPhysInvMgt: Codeunit "BET FN Cons. Phys. Inv. Mgt.";
     begin
         // [fn-core] Show error if cronus posting codeunit is used without commit.
         PhysInvtOrderPostFunct_LC.ShowNoSuppressCommitError(SuppressCommit);
+
+        // [consignment] post pos. adjustments as purchase receipt
+        BETFNConsPhysInvMgt.ClearBuffer();
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Post", "OnPostPhysInventoryOrderLineOnAfterInsertPostedLine", '', false, false)]
+    local procedure OnPostPhysInventoryOrderLineOnAfterInsertPostedLine(PhysInvtOrderLine: Record "Phys. Invt. Order Line"; var IsHandled: Boolean)
+    var
+        BETFNConsPhysInvMgt: Codeunit "BET FN Cons. Phys. Inv. Mgt.";
+    begin
+        // [consignment] post pos. adjustments as purchase receipt
+        if IsHandled then
+            exit;
+
+        IsHandled := BETFNConsPhysInvMgt.AddLineToBuffer(PhysInvtOrderLine);
     end;
 }
 

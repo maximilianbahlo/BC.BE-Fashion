@@ -155,9 +155,16 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN FDim9" := PurchLine_PT."BET FN FDim9";
         ItemJournalLine_PT."BET FN FDim10" := PurchLine_PT."BET FN FDim10";
         ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr" := PurchLine_PT."VAT Bus. Posting Group";
-        ItemJournalLine_PT."BET FN Retail Consignment Type" := PurchLine_PT."BET FN Retail Consignment Type";
-        // BEDAV CZ 12.02.16
+        ItemJournalLine_PT."BET FN Retail Consignment Type" := PurchLine_PT."BET FN Retail Consignment Type";   // BEDAV CZ 12.02.16
         ItemJournalLine_PT."BET FN Is Innercompany Posting" := PurchLine_PT."BET FN Is Innercompany Posting"; //Fashion BEDAV TJ 08.02.17
+
+        if (PurchLine_PT."Document Type" = PurchLine_PT."Document Type"::Order) AND PurchLine_PT."BET FN Phys. Inventory" then begin
+            ItemJournalLine_PT."Phys. Inventory" := PurchLine_PT."BET FN Phys. Inventory";
+            ItemJournalLine_PT."BET FN Physical Invt Doc No" := PurchLine_PT."BET FN Phys. Inv. Doc. No.";
+            ItemJournalLine_PT."Qty. (Calculated)" := PurchLine_PT."BET FN Phys. Qty. (Calculated)";
+            ItemJournalLine_PT."Qty. (Phys. Inventory)" := PurchLine_PT."BET FN Phys. Qty. (Phys. Inv.)";
+            ItemJournalLine_PT."Last Item Ledger Entry No." := PurchLine_PT."BET FN Last Item Ledg. E. No.";
+        end;
     end;
 
     procedure CopyFromOrigValueEntryToItemJnlLine_FN(var ItemJnlLine_PT: Record "Item Journal Line"; ValueEntry_PT: Record "Value Entry")

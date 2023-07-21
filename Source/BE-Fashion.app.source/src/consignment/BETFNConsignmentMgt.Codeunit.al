@@ -1693,6 +1693,165 @@ codeunit 5407705 "BET FN Consignment Mgt"
                 end;
     end;
 
+    procedure CreateTempPurchLine(PhysInvtOrderLine: Record "Phys. Invt. Order Line"; var TempPurchaseLine: Record "Purchase Line" temporary)
+    var
+        Item: Record Item;
+        LineNo: Integer;
+    begin
+        // Erstellt eine Temp. EK-Bestellzeile für eine positive Inventurdifferenz von Konsignationsartikeln
+        Item.Get(PhysInvtOrderLine."Item No."); // must exist
+
+        TempPurchaseLine.Reset();
+
+        if TempPurchaseLine.FindLast() then
+            LineNo := TempPurchaseLine."Line No." + 100
+        else
+            LineNo := 100;
+
+        Clear(TempPurchaseLine);
+        TempPurchaseLine."Document Type" := TempPurchaseLine."Document Type"::Order;
+        TempPurchaseLine."Document No." := '';
+        TempPurchaseLine."Line No." := LineNo;
+        TempPurchaseLine.Type := TempPurchaseLine.Type::Item;
+
+        TempPurchaseLine."BET FN Source Type" := DATABASE::"Phys. Invt. Order Line";
+        TempPurchaseLine."BET FN Source Subtype" := 0;
+        TempPurchaseLine."BET FN Source No" := PhysInvtOrderLine."Document No.";
+        TempPurchaseLine."BET FN Source Line No" := PhysInvtOrderLine."Line No.";
+
+        TempPurchaseLine."No." := PhysInvtOrderLine."Item No.";
+        TempPurchaseLine."Variant Code" := PhysInvtOrderLine."Variant Code";
+        TempPurchaseLine."Buy-from Vendor No." := Item."Vendor No.";
+        TempPurchaseLine."BET FN Brand" := Item."BET FN Brand";
+
+        TempPurchaseLine."Location Code" := PhysInvtOrderLine."Location Code";
+
+        TempPurchaseLine."BET FN Phys. Inventory" := true;
+        TempPurchaseLine."BET FN Phys. Inv. Doc. No." := PhysInvtOrderLine."Document No.";
+        TempPurchaseLine."BET FN Phys. Qty. (Calculated)" := PhysInvtOrderLine."Qty. Expected (Base)";
+
+        TempPurchaseLine.Quantity := PhysInvtOrderLine."Pos. Qty. (Base)";
+        TempPurchaseLine."BET FN Phys. Qty. (Phys. Inv.)" := TempPurchaseLine."BET FN Phys. Qty. (Calculated)" + TempPurchaseLine.Quantity;
+        TempPurchaseLine."BET FN Last Item Ledg. E. No." := PhysInvtOrderLine."Last Item Ledger Entry No.";
+
+        TempPurchaseLine."Bin Code" := PhysInvtOrderLine."Bin Code";
+        TempPurchaseLine.Insert();
+    end;
+
+    procedure CreatePurchRcptFromPhysInventory(PstdPhysInvtOrderHdr: Record "Pstd. Phys. Invt. Order Hdr"; var TempPurchaseLine: Record "Purchase Line" temporary)
+    var
+        PurchaseHeader: Record "Purchase Header";
+        TempPurchaseHeader: Record "Purchase Header" temporary;
+        PurchaseLine: Record "Purchase Line";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        ReleasePurchaseDocument: Codeunit "Release Purchase Document";
+        BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
+        LineNo: Integer;
+    begin
+        // Erstellt nach verbuchen des Inventurauftrages eine EK-Bestellung und verbucht diese ...
+        TempPurchaseLine.Reset();
+
+        if TempPurchaseLine.IsEmpty() then
+            exit;
+
+        BETFNEDISetup.GET;
+        BETFNEDISetup.TestField("Def. Order Type Purch. Diff");
+
+        if not TempPurchaseLine.Find('-') then
+            exit;
+
+        Clear(LineNo);
+
+        TempPurchaseHeader.Reset();
+        TempPurchaseHeader.DeleteAll();
+
+        repeat
+            TempPurchaseHeader.Reset();
+            TempPurchaseHeader.SetRange("BET FN Source Type", Database::"Pstd. Phys. Invt. Order Hdr");
+            TempPurchaseHeader.SetRange("BET FN Source No", PstdPhysInvtOrderHdr."No.");
+            TempPurchaseHeader.SetRange("Buy-from Vendor No.", TempPurchaseLine."Buy-from Vendor No.");
+            TempPurchaseHeader.SetRange("Location Code", TempPurchaseLine."Location Code");
+
+            if TempPurchaseHeader.Find('-') then
+                PurchaseHeader := TempPurchaseHeader
+            else begin
+                Clear(PurchaseHeader);
+                PurchaseHeader.SetHideValidationDialog(true);
+                PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::Order;
+                PurchaseHeader.Insert(true);
+
+                PurchaseHeader.Validate("Buy-from Vendor No.", TempPurchaseLine."Buy-from Vendor No.");
+                PurchaseHeader.Validate("Posting Date", PstdPhysInvtOrderHdr."Posting Date");
+                PurchaseHeader.Validate("BET FN Shipment Date Ex Work", PstdPhysInvtOrderHdr."Posting Date");
+                PurchaseHeader.Validate("Expected Receipt Date", PstdPhysInvtOrderHdr."Posting Date");
+                PurchaseHeader.Validate("Location Code", TempPurchaseLine."Location Code");
+                PurchaseHeader."BET FN Source Type" := Database::"Pstd. Phys. Invt. Order Hdr";
+                PurchaseHeader."BET FN Source No" := PstdPhysInvtOrderHdr."No.";
+                PurchaseHeader.Validate("BET FN Order Type Variable", BETFNEDISetup."Def. Order Type Purch. Diff");
+                PurchaseHeader."BET FN Send As EDI" := false;
+                PurchaseHeader.Modify();
+
+                TempPurchaseHeader := PurchaseHeader;
+                TempPurchaseHeader.Insert();
+            end;
+
+            PurchaseLine.Reset();
+            PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+            PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+            PurchaseLine.LockTable();
+
+            if PurchaseLine.FindLast() then
+                LineNo := PurchaseLine."Line No." + 10000
+            else
+                LineNo := 10000;
+
+            Clear(PurchaseLine);
+            PurchaseLine."Document Type" := PurchaseHeader."Document Type";
+            PurchaseLine."Document No." := PurchaseHeader."No.";
+            PurchaseLine."Line No." := LineNo;
+            PurchaseLine.Insert();
+
+            PurchaseLine.Validate(Type, PurchaseLine.Type::Item);
+            PurchaseLine.Validate("No.", TempPurchaseLine."No.");
+            PurchaseLine.Validate("Variant Code", TempPurchaseLine."Variant Code");
+            PurchaseLine.Validate(Quantity, TempPurchaseLine.Quantity);
+
+            PurchaseLine."BET FN Phys. Inventory" := TempPurchaseLine."BET FN Phys. Inventory";
+            PurchaseLine."BET FN Phys. Inv. Doc. No." := PstdPhysInvtOrderHdr."No.";
+            PurchaseLine."BET FN Phys. Qty. (Calculated)" := TempPurchaseLine."BET FN Phys. Qty. (Calculated)";
+            PurchaseLine."BET FN Phys. Qty. (Phys. Inv.)" := TempPurchaseLine."BET FN Phys. Qty. (Phys. Inv.)";
+            PurchaseLine."BET FN Last Item Ledg. E. No." := TempPurchaseLine."BET FN Last Item Ledg. E. No.";
+            PurchaseLine."BET FN Source Type" := Database::"Pstd. Phys. Invt. Order Line";
+            PurchaseLine."BET FN Source No" := PstdPhysInvtOrderHdr."No.";
+            PurchaseLine."BET FN Source Line No" := TempPurchaseLine."BET FN Source Line No";   // die Zeilennr. ist im Imventurauftrag und geb. Inventurauftrag identisch
+
+            if TempPurchaseLine."Bin Code" <> '' then
+                PurchaseLine.Validate("Bin Code", TempPurchaseLine."Bin Code");
+
+            PurchaseLine.Validate("Qty. to Receive", PurchaseLine."Outstanding Quantity");
+            PurchaseLine.Modify();
+        until TempPurchaseLine.Next() = 0;
+
+        TempPurchaseHeader.Reset();
+
+        if not TempPurchaseHeader.Find('-') then
+            exit;
+
+        repeat
+            PurchaseHeader.Get(TempPurchaseHeader."Document Type", TempPurchaseHeader."No.");   // must exist
+
+            Clear(ReleasePurchaseDocument);
+            ReleasePurchaseDocument.Run(PurchaseHeader);
+
+            PurchaseHeader.Ship := false;
+            PurchaseHeader.Receive := true;
+            PurchaseHeader.Invoice := false;
+
+            CLEAR(BETFNPurchasePostingFuncs);
+            BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader);
+        until TempPurchaseHeader.Next() = 0;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckPurchLineConsignementDiffPostingGroups(PurchaseHeader: Record "Purchase Header"; ShowError: Boolean; var Result: Boolean; var IsHandled: Boolean)
     begin
