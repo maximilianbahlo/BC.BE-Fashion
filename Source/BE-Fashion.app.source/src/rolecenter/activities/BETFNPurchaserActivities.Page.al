@@ -66,7 +66,7 @@ page 5232609 "BET FN Purchaser Activities"
                 field("Warehouse Receipts - All"; Rec."BET FN Warehouse Receipts All")
                 {
                     ApplicationArea = All;
-                    DrillDownPageID = "Purchase Invoices";
+                    DrillDownPageID = "Warehouse Receipts";
                     ToolTip = 'Specifies the value of the Warehouse Receipts - All field.';
                 }
             }
