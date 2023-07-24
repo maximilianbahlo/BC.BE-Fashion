@@ -1,4 +1,4 @@
-page 5407587 "BET FN Purch.Comp.Dialog"
+page 5407613 "BET FN Purch.Comp.Dialog"
 {
     ApplicationArea = All;
     Caption = 'Purch.Comp.Dialog';

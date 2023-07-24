@@ -2,7 +2,7 @@
 /// [cronus-object-functions]
 /// Modules: 
 /// </summary>
-codeunit 5079357 "BET FN Production BOM Hd Funcs"
+codeunit 5079474 "BET FN Production BOM Hd Funcs"
 {
     trigger OnRun()
     begin

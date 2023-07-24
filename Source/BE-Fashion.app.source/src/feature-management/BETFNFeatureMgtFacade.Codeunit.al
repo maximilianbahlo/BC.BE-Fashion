@@ -1,7 +1,7 @@
 /// <summary>
 /// [feature-management]
 /// </summary>
-codeunit 5079358 "BET FN Feature Mgt Facade"
+codeunit 5407578 "BET FN Feature Mgt Facade"
 {
     var
         BETFNFeatureMgtImpl: Codeunit "BET FN Feature Mgt Impl.";
