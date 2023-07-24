@@ -310,7 +310,7 @@ page 5079493 "BET FN IN DESADV"
                             BETFNINDESADVHeader.SetRecFilter();
 
                             RecordVariant := BETFNINDESADVHeader;
-                            BETFNINEDIMessageMgt.Check(BETFNEDISetup."DESADV Message name", RecordVariant, false);
+                            BETFNINEDIMessageMgt.Process(BETFNEDISetup."DESADV Message name", RecordVariant, true, false, false);
 
                             if Rec.Find('=') then;
                         end;
@@ -341,7 +341,7 @@ page 5079493 "BET FN IN DESADV"
                             BETFNINDESADVHeader.SetRecFilter();
 
                             RecordVariant := BETFNINDESADVHeader;
-                            BETFNINEDIMessageMgt.Check(BETFNEDISetup."DESADV Message name", RecordVariant, false);
+                            BETFNINEDIMessageMgt.Process(BETFNEDISetup."DESADV Message name", RecordVariant, true, false, false);
 
                             if Rec.Find('=') then;
                         end;
