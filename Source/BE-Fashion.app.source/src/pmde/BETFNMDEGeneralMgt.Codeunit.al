@@ -591,9 +591,11 @@ codeunit 5407666 "BET FN MDE General Mgt"
             TempWarehouseActivityHeader.SetCurrentKey("BET FN MDE Sorting Sequence");
             //1. mir zugwiesen
             WarehouseActivityHeader.SetRange("Assigned User ID", UserId());
+            OnLookUpActivityHeaderBeforeCollectWhseActivHdr(WarehouseActivityHeader, BETFNPickingType);
             CollectWhseActivityHeaders(TempWarehouseActivityHeader, WarehouseActivityHeader, DocsCounter, EnoughDocs, NoOfDocumentsAllowed);
             //2. Leer
             WarehouseActivityHeader.SetRange("Assigned User ID", '');
+
             CollectWhseActivityHeaders(TempWarehouseActivityHeader, WarehouseActivityHeader, DocsCounter, EnoughDocs, NoOfDocumentsAllowed);
 
             if not (Page.RunModal(Page::"BET FN MDE Warehouse Activ Lt", TempWarehouseActivityHeader) = Action::LookupOK) then begin
@@ -660,6 +662,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         Clear(EnoughDocs);
 
         WarehouseActivityHeader.SetRange("Assigned User ID", UserId);
+        OnDrillDownActivityHeaderBeforeCollectWhseActHdr(WarehouseActivityHeader, DocsCounter, EnoughDocs, NoOfDocumentsAllowed, BETFNPickingType);
         CollectWhseActivityHeaders(TempWarehouseActivityHeader, WarehouseActivityHeader, DocsCounter, EnoughDocs, NoOfDocumentsAllowed);
 
         exit(true);
@@ -1201,6 +1204,17 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeShowErrorText(Message: Text; var ReturnValue: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnDrillDownActivityHeaderBeforeCollectWhseActHdr(var WarehouseActivityHeader: Record "Warehouse Activity Header"; var DocsCounter: Integer
+    ; var EnoughDocs: Boolean; var NoOfDocumentsAllowed: Integer; BETFNPickingType: Enum "BET FN Picking Type");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnLookUpActivityHeaderBeforeCollectWhseActivHdr(var WarehouseActivityHeader: Record "Warehouse Activity Header"; BETFNPickingType: Enum "BET FN Picking Type");
     begin
     end;
 
