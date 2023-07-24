@@ -65,11 +65,56 @@ page 5407542 "BET FN Mob Storemanager Setup"
                     ToolTip = 'Specifies the Rejected Items Date Formula to control the visibility of the records inside the cue in the store manager role center.';
                 }
             }
+            group("Job Queues Group")
+            {
+                Caption = 'Job Queues';
 
+                field("Delete Old Docs"; Rec."Delete Old and Empty Docs")
+                {
+                    ToolTip = 'Specifies if you want to activate the job queue to delete old documents with empty lines.';
+                    trigger OnValidate()
+                    var
+                        JobQueueEntry: Record "Job Queue Entry";
+                        JobQueueNotFounMsg: Label 'Job Queue Not Found!';
+                    begin
+                        if (Rec."Delete Old and Empty Docs") and (Rec."Go To Job Queue" <> '') then
+                            if JobQueueEntry.FindJobQueueEntry(JobQueueEntry."Object Type to Run"::Codeunit, Codeunit::"BET FN Del Old Docs With No Ln") then
+                                Rec."Go To Job Queue" := CopyStr(JobQueueEntry.Description, 1, 250)
+                            else
+                                Rec."Go To Job Queue" := JobQueueNotFounMsg;
+                    end;
+                }
+                group("Delete Old Docs Group")
+                {
+                    ShowCaption = false;
+                    Visible = Rec."Delete Old and Empty Docs";
+                    field("Go To Job Queue"; Rec."Go To Job Queue")
+                    {
+                        Caption = 'Go To Job Queue: ';
+                        ToolTip = 'This field is a drilldown to find your way to the job queue to specify it further.';
+                        Editable = false;
+                        DrillDown = true;
+
+                        trigger OnDrillDown()
+                        var
+                            JobQueueEntry: Record "Job Queue Entry";
+                            JobQueueEntryCard: Page "Job Queue Entry Card";
+                        begin
+                            if JobQueueEntry.FindJobQueueEntry(JobQueueEntry."Object Type to Run"::Codeunit, Codeunit::"BET FN Del Old Docs With No Ln") then begin
+                                JobQueueEntryCard.SetTableView(JobQueueEntry);
+                                JobQueueEntryCard.RunModal()
+                            end;
+                        end;
+                    }
+                    field("Delete Old Docs Date Formula"; Rec."Delete Old Docs Date Formula")
+                    {
+                        ToolTip = 'Specifies a date formula that calculates from when old documents without lines should be deleted. This is only used to clean up unused documents.';
+                    }
+                }
+            }
             group("Cue Visibilities")
             {
                 Caption = 'Cue Visibilities';
-
                 field("Show Warehouse Receipt tiles"; Rec."Show Warehouse Receipt tiles")
                 {
                     ToolTip = 'Specifies if Warehouse Receipt tiles will be shown in the Role Center.';

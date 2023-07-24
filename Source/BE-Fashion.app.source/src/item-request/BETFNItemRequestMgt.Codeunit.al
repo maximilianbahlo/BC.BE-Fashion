@@ -364,6 +364,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
         exit(1);
     end;
 
+    [Obsolete('#26686 Pending removal - procedure will be removed in future releases', '22.2')]
     procedure CreateDeleteItemRequestsJobQueue()
     var
         JobQueueEntry: Record "Job Queue Entry";

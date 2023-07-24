@@ -2,7 +2,7 @@
 /// [fn-core] [install]
 /// This codeunit initializes BE-Fashion when the extensions is installed. 
 /// Modules: [be-code] [be-warehouse] [commission] [component-providing] [file-transfer] [fn-core] 
-///          [helper] [pdm] [quality-check] [shipping-agent-label] [storemanager]
+///          [helper] [pdm] [quality-check] [shipping-agent-label] [storemanager] [item-request]
 /// </summary>
 codeunit 5079258 "BET FN Install"
 {
@@ -27,13 +27,13 @@ codeunit 5079258 "BET FN Install"
     begin
         InsertCueSetup();
         SetupReports();
+        InsertJobQueues();
     end;
 
     local procedure HandleFreshInstall();
     begin
         // Do work needed the first time this extension is ever installed for this tenant.
         InsertSetups();
-        InsertJobQueues();
     end;
 
     local procedure HandleReinstall();
@@ -116,10 +116,32 @@ codeunit 5079258 "BET FN Install"
             until Company.Next() = 0;
     end;
 
+
     local procedure InsertJobQueues()
+    var
+        Company: Record Company;
+        JobQueueEntry: Record "Job Queue Entry";
     begin
-        // [item-request]
-        // BETFNItemRequestMgt.CreateDeleteItemRequestsJobQueue(); #20158 hotfix
+        Company.Reset();
+        if Company.FindSet() then
+            repeat
+                if JobQueueEntry.ChangeCompany(Company.Name) then begin
+                    // [item-request]
+                    if not JobQueueEntry.FindJobQueueEntry(JobQueueEntry."Object Type to Run"::Codeunit, Codeunit::"BET FN Del Rec Item Requests") then begin
+                        JobQueueEntry.Init();
+                        JobQueueEntry.Validate("Object Type to Run", JobQueueEntry."Object Type to Run"::Codeunit);
+                        JobQueueEntry.Validate("Object ID to Run", Codeunit::"BET FN Del Rec Item Requests");
+                        JobQueueEntry.Insert(true);
+                    end;
+                    // [store-manager]
+                    if not JobQueueEntry.FindJobQueueEntry(JobQueueEntry."Object Type to Run"::Codeunit, Codeunit::"BET FN Del Old Docs With No Ln") then begin
+                        JobQueueEntry.Init();
+                        JobQueueEntry.Validate("Object Type to Run", JobQueueEntry."Object Type to Run"::Codeunit);
+                        JobQueueEntry.Validate("Object ID to Run", Codeunit::"BET FN Del Old Docs With No Ln");
+                        JobQueueEntry.Insert(true);
+                    end;
+                end;
+            until Company.Next() = 0;
     end;
 
     local procedure InsertCueSetup()

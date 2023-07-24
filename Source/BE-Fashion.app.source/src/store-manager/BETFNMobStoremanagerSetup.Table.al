@@ -149,6 +149,26 @@ table 5079317 "BET FN Mob Storemanager Setup"
             InitValue = true;
         }
         #endregion RC Visiblities
+
+        #region Job Queues
+        field(29; "Delete Old and Empty Docs"; Boolean)
+        {
+            Caption = 'Delete Old and Empty Docs';
+            DataClassification = CustomerContent;
+            InitValue = false;
+        }
+        field(30; "Delete Old Docs Date Formula"; DateFormula)
+        {
+            Caption = 'Delete Old Docs Date Formula';
+            DataClassification = CustomerContent;
+            InitValue = '-30D';
+        }
+        field(31; "Go To Job Queue"; Text[250])
+        {
+            Caption = 'Go To Job Queue';
+            DataClassification = CustomerContent;
+        }
+        #endregion Job Queues
     }
 
     keys
