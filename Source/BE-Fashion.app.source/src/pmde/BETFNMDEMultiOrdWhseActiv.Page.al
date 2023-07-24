@@ -390,6 +390,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
             CurrPage.BETFNScanField.Caption(RecordBinLbl)
         else
             CurrPage.BETFNScanField.Caption(ScanRecordPickingCarriageLbl);
+
         CurrPage.BETFNScanField.Focus();
         CurrPage.BETFNScanField.Create();
     end;

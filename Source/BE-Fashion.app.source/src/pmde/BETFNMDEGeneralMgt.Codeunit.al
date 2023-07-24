@@ -522,6 +522,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
                         Message(CurrentLocMsg, WarehouseShipmentHeader."No.", WarehouseShipmentHeader."Location Code", BETFNMDEProcess."Location Code");
                         exit(false);
                     end;
+
                 Clear(WarehouseActivityLine);
                 WarehouseActivityLine.SetCurrentKey("Whse. Document No.", "Whse. Document Type", "Activity Type", "Whse. Document Line No.", "Action Type", "Unit of Measure Code", "Original Breakbulk", "Breakbulk No.", "Lot No.", "Serial No.", "Assemble to Order");
                 WarehouseActivityLine.SetRange("Whse. Document Type", WarehouseActivityLine."Whse. Document Type"::Shipment);
@@ -765,6 +766,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         end else
             if not (Page.RunModal(0, BETFNPackageHeader) = Action::LookupOK) then
                 exit(false);
+
         exit(true);
     end;
 
@@ -887,12 +889,12 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
     procedure BinInformationShowSkusFromBin(Location: Code[10]; Bin: Code[20])
     var
-        BETFNMDEBinContents: Page "BET FN MDE Bin Content Info";
+        BETFNMDEBinContentInfo: Page "BET FN MDE Bin Content Info";
     begin
-        Clear(BETFNMDEBinContents);
-        BETFNMDEBinContents.SetFilterLocation(Location);
-        BETFNMDEBinContents.SetFilterBin(Bin);
-        BETFNMDEBinContents.RunModal();
+        Clear(BETFNMDEBinContentInfo);
+        BETFNMDEBinContentInfo.SetFilterLocation(Location);
+        BETFNMDEBinContentInfo.SetFilterBin(Bin);
+        BETFNMDEBinContentInfo.RunModal();
     end;
 
     /// <summary>

@@ -147,7 +147,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         Bin_LT: Record Bin;
         BinContent_LT: Record "Bin Content";
         TempInventoryBuffer_LTT: Record "Inventory Buffer" temporary;
-        GetBinContentsForPhysInventory_LQ: Query "BET FN GetBinCtntForPhysInvt";
+        BETFNGetBinContentsForPhysInventory_LQ: Query "BET FN GetBinCtntForPhysInvt";
         ItemMissed_L: Boolean;
         Quantity_L: Decimal;
         UnscannedItemsQst: Label 'There are expected items on bin %1 that are not scanned. These items will be registered as negative adjustment. Do you want to continue?', Comment = '%1';
@@ -178,27 +178,28 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
             until MDEProcess2_PT.Next() = 0;
 
         // Fehlende, erwartete Artikel mit Menge 0 merken
-        Clear(GetBinContentsForPhysInventory_LQ);
-        GetBinContentsForPhysInventory_LQ.SetRange(Location_Code, MDEProcess_PT."Location Code");
-        GetBinContentsForPhysInventory_LQ.SetRange(Bin_Code, MDEProcess_PT."Bin Code");
-        GetBinContentsForPhysInventory_LQ.SetRange(Open_Filter, true);
-        GetBinContentsForPhysInventory_LQ.Open();
-        while GetBinContentsForPhysInventory_LQ.Read() do
-            if not TempInventoryBuffer_LTT.Get(GetBinContentsForPhysInventory_LQ.Item_No, GetBinContentsForPhysInventory_LQ.Variant_Code, 0, GetBinContentsForPhysInventory_LQ.Location_Code, GetBinContentsForPhysInventory_LQ.Bin_Code,
-                                           GetBinContentsForPhysInventory_LQ.Lot_No, GetBinContentsForPhysInventory_LQ.Serial_No)
+        Clear(BETFNGetBinContentsForPhysInventory_LQ);
+        BETFNGetBinContentsForPhysInventory_LQ.SetRange(Location_Code, MDEProcess_PT."Location Code");
+        BETFNGetBinContentsForPhysInventory_LQ.SetRange(Bin_Code, MDEProcess_PT."Bin Code");
+        BETFNGetBinContentsForPhysInventory_LQ.SetRange(Open_Filter, true);
+        BETFNGetBinContentsForPhysInventory_LQ.Open();
+        while BETFNGetBinContentsForPhysInventory_LQ.Read() do
+            if not TempInventoryBuffer_LTT.Get(BETFNGetBinContentsForPhysInventory_LQ.Item_No, BETFNGetBinContentsForPhysInventory_LQ.Variant_Code, 0, BETFNGetBinContentsForPhysInventory_LQ.Location_Code, BETFNGetBinContentsForPhysInventory_LQ.Bin_Code,
+                                           BETFNGetBinContentsForPhysInventory_LQ.Lot_No, BETFNGetBinContentsForPhysInventory_LQ.Serial_No)
             then begin
                 TempInventoryBuffer_LTT.Init();
-                TempInventoryBuffer_LTT."Item No." := GetBinContentsForPhysInventory_LQ.Item_No;
-                TempInventoryBuffer_LTT."Variant Code" := GetBinContentsForPhysInventory_LQ.Variant_Code;
-                TempInventoryBuffer_LTT."Location Code" := GetBinContentsForPhysInventory_LQ.Location_Code;
-                TempInventoryBuffer_LTT."Bin Code" := GetBinContentsForPhysInventory_LQ.Bin_Code;
-                TempInventoryBuffer_LTT."Lot No." := GetBinContentsForPhysInventory_LQ.Lot_No;
-                TempInventoryBuffer_LTT."Serial No." := GetBinContentsForPhysInventory_LQ.Serial_No;
+                TempInventoryBuffer_LTT."Item No." := BETFNGetBinContentsForPhysInventory_LQ.Item_No;
+                TempInventoryBuffer_LTT."Variant Code" := BETFNGetBinContentsForPhysInventory_LQ.Variant_Code;
+                TempInventoryBuffer_LTT."Location Code" := BETFNGetBinContentsForPhysInventory_LQ.Location_Code;
+                TempInventoryBuffer_LTT."Bin Code" := BETFNGetBinContentsForPhysInventory_LQ.Bin_Code;
+                TempInventoryBuffer_LTT."Lot No." := BETFNGetBinContentsForPhysInventory_LQ.Lot_No;
+                TempInventoryBuffer_LTT."Serial No." := BETFNGetBinContentsForPhysInventory_LQ.Serial_No;
                 TempInventoryBuffer_LTT.Quantity := 0;
                 TempInventoryBuffer_LTT.Insert();
                 ItemMissed_L := true;
             end;
-        GetBinContentsForPhysInventory_LQ.Close();
+
+        BETFNGetBinContentsForPhysInventory_LQ.Close();
 
         // Wenn keine einzige Variante eines erwarteten Artikels gescannt wurde, dann nachfragen
         if ItemMissed_L then
@@ -218,7 +219,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         Bin_LT.Get(MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code");
         Bin_LT."BET FN Last Physical Invt Date" := WorkDate();
         Bin_LT."BET FN Last Physical Invt Time" := Time;
-        Bin_LT."BET FN Last Physical Invt User" := UserId;
+        Bin_LT."BET FN Last Physical Invt User" := UserId();
         Bin_LT.Modify();
 
         BinContent_LT.Reset();
@@ -275,7 +276,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         Location_LT.SetFilter(Code, LocationFilter_L);
         Location_LT.SetRange("Bin Mandatory", BinMandatory_P);
         if Location_LT.IsEmpty() then begin
-            Message(NoLocationFoundMsg, UserId);
+            Message(NoLocationFoundMsg, UserId());
             exit;
         end;
         if Page.RunModal(Page::"Location List", Location_LT) = Action::LookupOK then begin
@@ -381,7 +382,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         PhysInvtRecordHeader_LT.Init();
         PhysInvtRecordHeader_LT."Order No." := MDEProcess_PT."Phys. Inventory Order No.";
         PhysInvtRecordHeader_LT."Recording No." := 0;
-        PhysInvtRecordHeader_LT."BET FN User Recorded" := UserId;
+        PhysInvtRecordHeader_LT."BET FN User Recorded" := UserId();
         PhysInvtRecordHeader_LT."Date Recorded" := WorkDate();
         PhysInvtRecordHeader_LT."Time Recorded" := Time;
         PhysInvtRecordHeader_LT."Allow Recording Without Order" := true;
@@ -389,10 +390,6 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         MDEProcess_PT."Phys. Inventory Recording No." := PhysInvtRecordHeader_LT."Recording No.";
         ResetMDEProcess(MDEProcess_PT);
         MDEProcess_PT.Modify();
-    end;
-
-    local procedure "#####Locals#####"()
-    begin
     end;
 
     local procedure CreateMDEScanBuffer(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process"; EAN_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Quantity_P: Decimal; SerialNo_P: Code[50]; LotNo_P: Code[50]; Cancel_P: Boolean)

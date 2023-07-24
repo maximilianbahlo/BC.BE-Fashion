@@ -140,10 +140,11 @@ page 5407678 "BET FN MDE Free Put Away"
 
                 trigger OnAction()
                 var
-                    BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+                    BETFNMDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
                 begin
-                    if not BETFNMDEGeneralMgt.SKUInformationShowBinsFromItemVariant(TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code") then
-                        BETFNMDEGeneralMgt.ShowErrorText(GetLastErrorText);
+
+                    if not BETFNMDEGeneralMgt_LC.SKUInformationShowBinsFromItemVariant(TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code") then
+                        BETFNMDEGeneralMgt_LC.ShowErrorText(GetLastErrorText);
                 end;
             }
             action(Picture)
@@ -277,16 +278,16 @@ page 5407678 "BET FN MDE Free Put Away"
     /// <param name="Message_P">The message to display.</param>
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
     var
-        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        BETFNMDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
     begin
-        if BETFNMDEGeneralMgt.PlaySound() then begin
+        if BETFNMDEGeneralMgt_LC.PlaySound() then begin
             CurrPage.BETFNSoundHandler.Play(BETFNAudioType);
             Sleep(50); // Sound vollständig abspielen
         end;
 
         if Message_P <> '' then begin
             DeactivateScan := true;
-            DeactivateScan := not BETFNMDEGeneralMgt.ShowErrorText(Message_P);
+            DeactivateScan := not BETFNMDEGeneralMgt_LC.ShowErrorText(Message_P);
         end;
 
         CurrPage.BETFNScanField.Focus();
@@ -307,15 +308,12 @@ page 5407678 "BET FN MDE Free Put Away"
     /// </summary>
     local procedure SetScanFactor()
     var
-        BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        BETFNMDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
     begin
         DeactivateScan := true;
-        TempBETFNMDEProcess.Quantity := BETFNMDEGeneralMgt.LookupNumpad(TempBETFNMDEProcess.Quantity);
+        TempBETFNMDEProcess.Quantity := BETFNMDEGeneralMgt_LC.LookupNumpad(TempBETFNMDEProcess.Quantity);
         DeactivateScan := false;
         UpdateXpansionControls();
     end;
-
-
-
 }
 

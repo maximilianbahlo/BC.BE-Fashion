@@ -10,6 +10,7 @@ page 5407675 "BET FN MDE Numpad"
     SourceTableTemporary = true;
     UsageCategory = None;
     Editable = false;
+    DataCaptionExpression = '';
 
     layout
     {
@@ -40,11 +41,12 @@ page 5407675 "BET FN MDE Numpad"
 
     local procedure InitializeNumpad()
     begin
-        CurrPage.BETADDNumpad.Value(Value);
+        // Business Central default: use region setting
+        CurrPage.BETADDNumpad.Value(Value, GetCultureInfoName(WindowsLanguage()));
 
         //Ein Datensatz wg. Lookup
         Rec.Init();
-        Rec.Number := Value;
+        Rec.Number := Round(Value, 1);
         Rec.Insert();
     end;
 
@@ -72,6 +74,19 @@ page 5407675 "BET FN MDE Numpad"
     procedure GetValue(): Decimal
     begin
         exit(Value);
+    end;
+
+    /// <summary>
+    /// Gets the culture information name.
+    /// </summary>
+    /// <param name="LanguageId">The current language id.</param>
+    /// <returns>The name of the culture information.</returns>
+    local procedure GetCultureInfoName(LanguageId: Integer): Text;
+    var
+        DotNetCultureInfo: Codeunit DotNet_CultureInfo;
+    begin
+        DotNetCultureInfo.GetCultureInfoById(LanguageId);
+        exit(DotNetCultureInfo.Name());
     end;
 }
 

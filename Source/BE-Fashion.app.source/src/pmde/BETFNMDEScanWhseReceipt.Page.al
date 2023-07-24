@@ -299,6 +299,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                                 PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ScanValueNotImplementedErr, Value));
                             end;
                     end;
+
                 if HasError_L then begin
                     ClearPutBox();
                     PlaySound(Enum::"BET ADD AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, Value, MDEWhseReceiptProcessMgt_GC.GetWhseReceiptCaption()));
