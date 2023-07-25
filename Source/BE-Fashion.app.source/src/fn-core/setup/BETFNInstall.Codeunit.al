@@ -27,7 +27,7 @@ codeunit 5079258 "BET FN Install"
     begin
         InsertCueSetup();
         SetupReports();
-        InsertJobQueues();
+        // InsertJobQueues();  //hotfix 26759
     end;
 
     local procedure HandleFreshInstall();
