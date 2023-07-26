@@ -1211,8 +1211,13 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     procedure ManuallyCompletePicking(var BETFNMDEProcess: Record "BET FN MDE Process")
     var
         WarehouseActivityHeader: Record "Warehouse Activity Header";
+        IsHandled: Boolean;
         OpenPosExistingQst: Label 'Open positions exist. Do you really want to close picking?';
     begin
+        OnBeforeManuallyCompletePicking(BETFNMDEProcess, IsHandled);
+        if IsHandled then
+            exit;
+
         // Wenn diese Funktion aufgerufen wird müssen noch offene Positionen existieren, sonst wäre der Abschluss automatisch geschehen.
         if not (BETFNMDEProcess.Type in [BETFNMDEProcess.Type::"Multi Picking", BETFNMDEProcess.Type::"One Item Picking"]) then
             exit;
@@ -1698,6 +1703,11 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCompletePicking(Location: Record Location; var WarehouseActivityHeader: Record "Warehouse Activity Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeManuallyCompletePicking(var BETFNMDEProcess: Record "BET FN MDE Process"; var IsHandled: Boolean)
     begin
     end;
 
