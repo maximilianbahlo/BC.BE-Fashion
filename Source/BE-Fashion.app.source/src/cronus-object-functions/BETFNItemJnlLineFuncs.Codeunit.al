@@ -556,8 +556,11 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     procedure CalcUnitCostConsignment(var ItemJnlLine: Record "Item Journal Line"): Boolean
     var
         Item: Record Item;
+        VATPostingSetup: Record "VAT Posting Setup";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
-        UnitCost: Decimal;
+        UnitCost, RealizedItemJnlLineAmount : Decimal;
     begin
         // [consignment]
         if (ItemJnlLine."Entry Type" <> ItemJnlLine."Entry Type"::Sale) then
@@ -568,7 +571,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
         Item.Get(ItemJnlLine."Item No.");
 
-        CalcGrossSalesPrices_FN(ItemJnlLine);
+        // CalcGrossSalesPrices_FN(ItemJnlLine);
+        BETFNConsgtCalcMgtDef.CalcVendorConsignmentCondition(Item."Vendor No.", Item."No.", ItemJnlLine."Posting Date", BETFNVendorConsgtCondition);
+        if BETFNVendorConsgtCondition."Margin  %" = 0 then
+            exit(false);
 
         UnitCost := BETFNConsgtCalcMgtDef.CalcPurchasePriceFromSalesPriceInclVAT(Item."Vendor No.", '', ItemJnlLine."Posting Date", ItemJnlLine."BET FN VAT Bus Posting Gr Pr", ItemJnlLine."BET FN VAT Prod Posting Group", ItemJnlLine."BET FN Gross Sales Price LCY", ItemJnlLine."BET FN Real Gs Sales Pr LCY");
 
