@@ -903,6 +903,16 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             Caption = 'Source Line No.';
             DataClassification = CustomerContent;
         }
+        field(5407705; "BET FN Source Table No."; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source Table No.';
+        }
+        field(5407706; "BET FN Source Record ID"; RecordId)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source Record ID';
+        }
         #region [return-registration]
         field(5407710; "BET FN Registered Quantity"; Decimal)
         {
