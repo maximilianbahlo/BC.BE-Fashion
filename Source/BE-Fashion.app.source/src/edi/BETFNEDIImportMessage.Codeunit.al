@@ -53,7 +53,10 @@ codeunit 5407704 "BET FN EDI Import Message"
                 end;
             EDISetup_LT."REMADV Message Name":
                 Error('Verboten');
-        // INREMADVMgt_LC.ImportFromFile(FileName_G);
+            // INREMADVMgt_LC.ImportFromFile(FileName_G);
+
+            else
+                OnEDIImportMessageOnRunElseCase(SourceType_G, FileName_G, HideDialog_G);
         end;
     end;
 
@@ -75,5 +78,10 @@ codeunit 5407704 "BET FN EDI Import Message"
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnEDIImportMessageOnRunElseCase(SourceType: Text; FileName: Text; HideDialog: Boolean)
+    begin
     end;
 }

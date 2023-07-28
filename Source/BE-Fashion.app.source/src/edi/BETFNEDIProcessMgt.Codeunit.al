@@ -242,6 +242,7 @@ codeunit 5407700 "BET FN EDI Process Mgt"
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNEDIFileBrowserMgt: Codeunit "BET FN EDI File Browser Mgt";
+        IsHandled: Boolean;
     begin
         BETFNEDISetup.Get();
 
@@ -259,10 +260,16 @@ codeunit 5407700 "BET FN EDI Process Mgt"
             BETFNEDISetup."INVOIC Message name":
                 BETFNEDIFileBrowserMgt.StartImportEdiFiles(BETFNEDISetup."INVOIC Message name");
             BETFNEDISetup."ORDERS Message name":
-                BETFNEDIFileBrowserMgt.StartImportEdiFiles(BETFNEDISetup."ORDERS Message name"); //BEDAV BL 07.04.2016
-                                                                                                 // !! EDISetup_LT."REMADV Message Name": EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."REMADV Message Name");
-            else
-                BETFNEDIFileBrowserMgt.StartImportEdiFiles('');
+                BETFNEDIFileBrowserMgt.StartImportEdiFiles(BETFNEDISetup."ORDERS Message name");
+            //BEDAV BL 07.04.2016
+            // !! EDISetup_LT."REMADV Message Name": EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."REMADV Message Name");
+            else begin
+                IsHandled := false;
+                OnProcessImportMessageTypeElseCase(MessageType, IsHandled);
+
+                if not IsHandled then
+                    BETFNEDIFileBrowserMgt.StartImportEdiFiles('');
+            end;
         end;
     end;
 
@@ -273,5 +280,10 @@ codeunit 5407700 "BET FN EDI Process Mgt"
         FromImport_G := FromImport_P;
         HideDialog_G := HideDialog_P;
         SourceLineEntryNo_G := SourceLineEntryNo_P;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessImportMessageTypeElseCase(MessageType: Text[6]; var IsHandled: Boolean)
+    begin
     end;
 }

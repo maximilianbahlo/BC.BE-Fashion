@@ -41,6 +41,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         ErrorText: Text;
+        IsHandled: Boolean;
         UnknownMessageNameTxt: Label 'Unknown Message Name';
         ImportFilesTxt: Label 'Import Files: ';
         IDReceiverDoesNotMatchCompanyGLNErr: Label 'File %1 can not be imported for Company %2. ID Receiver %3 does not match to Company GLN %4.', Comment = '%1 %2 %3 %4';
@@ -75,8 +76,13 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                         BETFNEDISetup."REMADV Message Name":
                             ImportSingleEDIFile(BETFNEDISetup."REMADV Message Name", BETFNEDIFileBrowser."Full File Name");
                         else begin
-                            BETFNEDIMgt.CreateEventJournalEntry(BETFNEDIEventJournal, true);
-                            BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, BETFNEDIFileBrowser."Full File Name", true, UnknownMessageNameTxt, 0);
+                            IsHandled := false;
+                            OnInitFileImportFromBrowserElseCase(TempBETFNEDIFileBrowser."Message Name", BETFNEDIFileBrowser."Full File Name", IsHandled);
+
+                            if not IsHandled then begin
+                                BETFNEDIMgt.CreateEventJournalEntry(BETFNEDIEventJournal, true);
+                                BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, BETFNEDIFileBrowser."Full File Name", true, UnknownMessageNameTxt, 0);
+                            end;
                         end;
                     end
                 else begin
@@ -212,6 +218,11 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnGetFileInformationOnAfterReadFileImpList(var ImportFileList: List of [Text])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInitFileImportFromBrowserElseCase(MessageName: Text; FileName: Text; var IsHandled: Boolean)
     begin
     end;
 }

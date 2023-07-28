@@ -1578,7 +1578,10 @@ codeunit 5079459 "BET FN EDI Mgt"
                             INORDERSHeader_LT.Modify();
                             INORDERSHeader_LT.Delete(true);
                         end;
-                // ... BEDAV BL 06.05.2016
+                    // ... BEDAV BL 06.05.2016
+
+                    else
+                        OnMoveEDIRecordManualToArchiveElseCase(RecRefToMove_PTR);
                 end;
                 DialogMgt_LC.UpdateDialog(0);
             until RecRefToMove_PTR.Next() = 0;
@@ -1919,7 +1922,10 @@ codeunit 5079459 "BET FN EDI Mgt"
 
                     EDIErrorCodesAssArchive_LT.Insert();
                 end;
-        // ...BEDAV FL 09.02.17
+            // ...BEDAV FL 09.02.17
+
+            else
+                OnMoveEDIRecordToArchiveElseCase(RecRefToMove_PTR);
         end;
     end;
 
@@ -2152,6 +2158,16 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateLine(var RecRef_PTR: RecordRef; var Line_P: Text; StartFieldNo_P: Integer; EndFieldNo_P: Integer; ConstSeparator_P: Code[10]; AddBOM_P: Boolean; ConvertCharacters_P: Boolean; var EventPubReturn: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnMoveEDIRecordToArchiveElseCase(RecRefToMove: RecordRef)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnMoveEDIRecordManualToArchiveElseCase(RecRefToMove: RecordRef)
     begin
     end;
 }
