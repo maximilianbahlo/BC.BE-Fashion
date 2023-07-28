@@ -900,6 +900,11 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             FieldClass = FlowField;
         }
         #endregion [customer-block]
+        field(5407707; "BET FN Source System ID"; Guid)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source System ID';
+        }
         field(5407708; "BET FN Source Table No."; Integer)
         {
             DataClassification = CustomerContent;
@@ -909,6 +914,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Record ID';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Pending removal';
+            ObsoleteTag = '22.3';
         }
         #region [return-registration]
         field(5407710; "BET FN Return Type"; Option)

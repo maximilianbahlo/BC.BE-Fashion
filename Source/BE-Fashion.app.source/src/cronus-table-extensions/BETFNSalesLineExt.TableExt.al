@@ -912,6 +912,14 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Record ID';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Pending removal';
+            ObsoleteTag = '22.3';
+        }
+        field(5407707; "BET FN Source System ID"; Guid)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source System ID';
         }
         #region [return-registration]
         field(5407710; "BET FN Registered Quantity"; Decimal)
