@@ -24,7 +24,6 @@ report 5079284 "BET FN NOS Proposal Fillment"
                     SizeRunsAssi_LT: Record "BET FN Size Runs Assigned";
                     ColoAssi_LT: Record "BET FN Colours Assigned";
                 begin
-
                     NOPropLine_LT.Reset();
                     NOPropLine_LT.SetRange("Document No.", "NOS Proposal Header"."No.");
                     NOPropLine_LT.SetRange("Item No.", Item."No.");
@@ -35,6 +34,8 @@ report 5079284 "BET FN NOS Proposal Fillment"
                             repeat
                                 ColoAssi_LT.SetRange("Item No.", Item."No.");
                                 ColoAssi_LT.SetRange(ColoAssi_LT.NOS, true);
+                                ColoAssi_LT.SetFilter("Restocking by", '%1|%2', ColoAssi_LT."Restocking by"::"Keep in Stock Quantities", ColoAssi_LT."Restocking by"::"Keep on Stock Quantities");
+
                                 if ColoAssi_LT.Find('-') then begin
                                     repeat
                                         if (SizeRunsAssi_LT."Size Run" <> NOPropLine_LT."Size Run") then begin
@@ -108,7 +109,8 @@ report 5079284 "BET FN NOS Proposal Fillment"
 
                     SetRange("BET FN NOS", true);
                     //SetRange("BET FN Replenishment By", "BET FN Replenishment By"::"Keep in Stock Quantities");
-                    SetFilter("BET FN Replenishment By", '%1|%2', "BET FN Replenishment By"::"Keep in Stock Quantities", "BET FN Replenishment By"::"Keep on Stock Quantities");
+                    // filter is useless since the field Replenishment by can be different on colour level
+                    //SetFilter("BET FN Replenishment By", '%1|%2', "BET FN Replenishment By"::"Keep in Stock Quantities", "BET FN Replenishment By"::"Keep on Stock Quantities");
                     DialogMgt_GC.OpenDialog(Count(), GetNosItemLbl);
                 end;
             }
