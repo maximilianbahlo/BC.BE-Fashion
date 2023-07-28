@@ -3,7 +3,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
     var
         HideDialog: Boolean;
 
-    local procedure SetHideDialog(HideDialogParam: Boolean)
+    procedure SetHideDialog(HideDialogParam: Boolean)
     begin
         HideDialog := HideDialogParam;
     end;
