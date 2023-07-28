@@ -78,6 +78,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                         else begin
                             IsHandled := false;
                             OnInitFileImportFromBrowserElseCase(TempBETFNEDIFileBrowser."Message Name", BETFNEDIFileBrowser."Full File Name", IsHandled);
+                            OnInitFileImportFromBrowserElseCaseEx(TempBETFNEDIFileBrowser."Message Name", BETFNEDIFileBrowser."Full File Name", HideDialog, IsHandled);
 
                             if not IsHandled then begin
                                 BETFNEDIMgt.CreateEventJournalEntry(BETFNEDIEventJournal, true);
@@ -184,7 +185,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
         InitFileImportFromBrowser(TempBETFNEDIFileBrowser);
     end;
 
-    local procedure ImportSingleEDIFile(MessageType: Text; FullFileName: Text)
+    procedure ImportSingleEDIFile(MessageType: Text; FullFileName: Text)
     var
         BETFNEDIEventJournal: Record "BET FN EDI Event Journal";
         BETFNEDIEventJournal2: Record "BET FN EDI Event Journal";
@@ -221,8 +222,14 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
     begin
     end;
 
+    [Obsolete('replaced by OnInitFileImportFromBrowserElseCaseEx', '22.2')]
     [IntegrationEvent(false, false)]
     local procedure OnInitFileImportFromBrowserElseCase(MessageName: Text; FileName: Text; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInitFileImportFromBrowserElseCaseEx(MessageName: Text; FileName: Text; HideDialog: Boolean; var IsHandled: Boolean)
     begin
     end;
 }
