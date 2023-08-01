@@ -1796,7 +1796,11 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     local procedure BETFNCreateAndPostSalesInvoice(ShippingNo_P: Code[20])
     var
         PostedWhseShpmtHeader_LT: Record "Posted Whse. Shipment Header";
+        IsHandled: Boolean;
     begin
+        OnBeforeBETFNCreateAndPostSalesInvoice(ShippingNo_P, TempPostWhsShipHeader_GTT, CreateInvoice_G, SalesHeader, IsHandled);
+        if IsHandled then
+            exit;
         // [transfer-customer] Für Umlagerungsdebitoren wird nie eine Rechnung aus WA erstellt.
         if CreateInvoice_G and (not SalesHeader."BET FN Transfer Customer") then begin
             PostedWhseShpmtHeader_LT.Get(ShippingNo_P);
@@ -1846,6 +1850,12 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         BETFNWhsePostShptFuncs.BETFNShowErrorForWhseSetup();
     end;
 
+
     #endregion BE-Fashion
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeBETFNCreateAndPostSalesInvoice(ShippingNo: Code[20]; var TempPostedWhseShipmentHeader: Record "Posted Whse. Shipment Header" temporary; CreateInvoice: Boolean; SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
 }
 
