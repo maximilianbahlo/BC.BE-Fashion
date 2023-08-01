@@ -860,49 +860,52 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         IntCustomerOrderNo_L := INDESADVLine_PT."Customer Order No.";
 
         //1. Suchen mit Vendor Order No. + Customer Order No.
-        if EDIMgt_LC.FindPurchaseOrderByQuery(INDESADVLine_PT."Purchase Order No. (int.)",          //EK-Bestellnr.
-                                                INDESADVLine_PT."Purchase Order Line No. (int.)",     //EK-Bestellzeilennr.
-                                                1,                                                    //EK-Belegartfilter
-                                                IntCustomerOrderNo_L,                                 //Belegnummernfilter (aus IN DESADV-Zeile)
-                                                INDESADVLine_PT."Vendor Order No. (int.)",            //Kreditorenauftragsnummernfilter
-                                                INDESADVLine_PT."Vendor No. (int.)",                  //Kreditorennummernfilter
-                                                INDESADVLine_PT."Item No. (internal)",                //Artikelnummernfilter
-                                                INDESADVLine_PT."Variant Code (internal)",            //Variantencodefilter
-                                                INDESADVLine_PT."Location Code (internal)",                      //Lagerortfilter
-                                                HasRemainingQty_P,                                    //Hat Restbestellungsmenge
-                                                '')                                                   //OrderDateFilter
-        then
-            exit(true);
+        IF (IntCustomerOrderNo_L <> '') AND (INDESADVLine_PT."Vendor Order No. (int.)" <> '') THEN
+            if EDIMgt_LC.FindPurchaseOrderByQuery(INDESADVLine_PT."Purchase Order No. (int.)",          //EK-Bestellnr.
+                                                    INDESADVLine_PT."Purchase Order Line No. (int.)",     //EK-Bestellzeilennr.
+                                                    1,                                                    //EK-Belegartfilter
+                                                    IntCustomerOrderNo_L,                                 //Belegnummernfilter (aus IN DESADV-Zeile)
+                                                    INDESADVLine_PT."Vendor Order No. (int.)",            //Kreditorenauftragsnummernfilter
+                                                    INDESADVLine_PT."Vendor No. (int.)",                  //Kreditorennummernfilter
+                                                    INDESADVLine_PT."Item No. (internal)",                //Artikelnummernfilter
+                                                    INDESADVLine_PT."Variant Code (internal)",            //Variantencodefilter
+                                                    INDESADVLine_PT."Location Code (internal)",                      //Lagerortfilter
+                                                    HasRemainingQty_P,                                    //Hat Restbestellungsmenge
+                                                    '')                                                   //OrderDateFilter
+            then
+                exit(true);
 
         //2. Suchen mit Vendor Order No.
-        if EDIMgt_LC.FindPurchaseOrderByQuery(INDESADVLine_PT."Purchase Order No. (int.)",          //EK-Bestellnr.
-                                                INDESADVLine_PT."Purchase Order Line No. (int.)",     //EK-Bestellzeilennr.
-                                                1,                                                    //EK-Belegartfilter
-                                                '',                                                   //Belegnummernfilter (aus IN DESADV-Zeile)
-                                                INDESADVLine_PT."Vendor Order No. (int.)",            //Kreditorenauftragsnummernfilter
-                                                INDESADVLine_PT."Vendor No. (int.)",                  //Kreditorennummernfilter
-                                                INDESADVLine_PT."Item No. (internal)",                //Artikelnummernfilter
-                                                INDESADVLine_PT."Variant Code (internal)",            //Variantencodefilter
-                                                INDESADVLine_PT."Location Code (internal)",                      //Lagerortfilter
-                                                HasRemainingQty_P,                                    //Hat Restbestellungsmenge
-                                                '')                                                   //OrderDateFilter
-        then
-            exit(true);
+        IF (INDESADVLine_PT."Vendor Order No. (int.)" <> '') THEN
+            if EDIMgt_LC.FindPurchaseOrderByQuery(INDESADVLine_PT."Purchase Order No. (int.)",          //EK-Bestellnr.
+                                                    INDESADVLine_PT."Purchase Order Line No. (int.)",     //EK-Bestellzeilennr.
+                                                    1,                                                    //EK-Belegartfilter
+                                                    '',                                                   //Belegnummernfilter (aus IN DESADV-Zeile)
+                                                    INDESADVLine_PT."Vendor Order No. (int.)",            //Kreditorenauftragsnummernfilter
+                                                    INDESADVLine_PT."Vendor No. (int.)",                  //Kreditorennummernfilter
+                                                    INDESADVLine_PT."Item No. (internal)",                //Artikelnummernfilter
+                                                    INDESADVLine_PT."Variant Code (internal)",            //Variantencodefilter
+                                                    INDESADVLine_PT."Location Code (internal)",                      //Lagerortfilter
+                                                    HasRemainingQty_P,                                    //Hat Restbestellungsmenge
+                                                    '')                                                   //OrderDateFilter
+            then
+                exit(true);
 
         //3. Suchen mit Customer Order No.
-        if EDIMgt_LC.FindPurchaseOrderByQuery(INDESADVLine_PT."Purchase Order No. (int.)",          //EK-Bestellnr.
-                                                INDESADVLine_PT."Purchase Order Line No. (int.)",     //EK-Bestellzeilennr.
-                                                1,                                                    //EK-Belegartfilter
-                                                IntCustomerOrderNo_L,                                 //Belegnummernfilter (aus IN DESADV-Zeile)
-                                                '',                                                   //Kreditorenauftragsnummernfilter
-                                                INDESADVLine_PT."Vendor No. (int.)",                  //Kreditorennummernfilter
-                                                INDESADVLine_PT."Item No. (internal)",                //Artikelnummernfilter
-                                                INDESADVLine_PT."Variant Code (internal)",            //Variantencodefilter
-                                                INDESADVLine_PT."Location Code (internal)",                      //Lagerortfilter
-                                                HasRemainingQty_P,                                    //Hat Restbestellungsmenge
-                                                '')                                                   //OrderDateFilter
-        then
-            exit(true);
+        IF (IntCustomerOrderNo_L <> '') THEN
+            if EDIMgt_LC.FindPurchaseOrderByQuery(INDESADVLine_PT."Purchase Order No. (int.)",          //EK-Bestellnr.
+                                                    INDESADVLine_PT."Purchase Order Line No. (int.)",     //EK-Bestellzeilennr.
+                                                    1,                                                    //EK-Belegartfilter
+                                                    IntCustomerOrderNo_L,                                 //Belegnummernfilter (aus IN DESADV-Zeile)
+                                                    '',                                                   //Kreditorenauftragsnummernfilter
+                                                    INDESADVLine_PT."Vendor No. (int.)",                  //Kreditorennummernfilter
+                                                    INDESADVLine_PT."Item No. (internal)",                //Artikelnummernfilter
+                                                    INDESADVLine_PT."Variant Code (internal)",            //Variantencodefilter
+                                                    INDESADVLine_PT."Location Code (internal)",                      //Lagerortfilter
+                                                    HasRemainingQty_P,                                    //Hat Restbestellungsmenge
+                                                    '')                                                   //OrderDateFilter
+            then
+                exit(true);
 
         // Nicht weiter nach noch offener EK-Bestellzeile suchen....
         exit(false);
