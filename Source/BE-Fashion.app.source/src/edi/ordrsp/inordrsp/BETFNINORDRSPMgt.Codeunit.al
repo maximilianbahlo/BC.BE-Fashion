@@ -87,7 +87,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyLine_L)) or
                        ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L = ConstKeyLine_L)))
                     then begin
-                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnexpectedRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN ORDRSP");
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnexpectedRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN ORDRSP".AsInteger());
                         EDIMgt_LC.RollbackImport(Database::"BET FN IN ORDRSP Header", EDIEventJournal_LT."Event No.");
                         exit;
                     end;
@@ -189,7 +189,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                             INORDRSPLine_LT.Insert();
                         end;
                     else begin
-                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN ORDRSP");
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN ORDRSP".AsInteger());
                         EDIMgt_LC.RollbackImport(Database::"BET FN IN ORDRSP Header", EDIEventJournal_LT."Event No.");
                     end;
                 end;
@@ -200,14 +200,14 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
             // ... Fashion BEDAV YB 30.11.16
             until ImportFileList.Count() = LineIndex_L;
 
-            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', EDIEventJournal_LT."Document Type"::"IN ORDRSP");
+            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', EDIEventJournal_LT."Document Type"::"IN ORDRSP".AsInteger());
 
             // Fashion BEDAV YB 30.11.16 ...
             if not HideDialog_G then
                 DialogMgt_L.CloseDialog();
             // ... Fashion BEDAV YB 30.11.16
         end else
-            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN ORDRSP");
+            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN ORDRSP".AsInteger());
 
         EDIMgt_LC.ArchiveFile(FileName_P);
 

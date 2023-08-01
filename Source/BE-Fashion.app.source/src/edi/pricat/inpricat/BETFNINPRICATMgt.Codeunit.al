@@ -84,7 +84,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyLine_L)) or
                        ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L = ConstKeyLine_L)))
                     then begin
-                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnexpectedRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN PRICAT");
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnexpectedRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN PRICAT".AsInteger());
                         EDIMgt_LC.RollbackImport(Database::"BET FN IN PRICAT Header", EDIEventJournal_LT."Event No.");
                         exit;
                     end;
@@ -221,7 +221,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                             INPRICATLine_LT.Insert();
                         end;
                     else begin
-                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN PRICAT");
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN PRICAT".AsInteger());
                         EDIMgt_LC.RollbackImport(Database::"BET FN IN PRICAT Header", EDIEventJournal_LT."Event No.");
                     end;
                 end;
@@ -232,14 +232,14 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             // ... Fashion BEDAV YB 30.11.16
             until ImportFileList.Count() = LineIndex_L;
 
-            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', EDIEventJournal_LT."Document Type"::"IN PRICAT");
+            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', EDIEventJournal_LT."Document Type"::"IN PRICAT".AsInteger());
 
             // Fashion BEDAV YB 30.11.16 ...
             if not HideDialog_G then
                 DialogMgt_L.CloseDialog();
             // ... Fashion BEDAV YB 30.11.16
         end else begin
-            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN PRICAT");
+            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN PRICAT".AsInteger());
             Commit();
             exit;
         end;

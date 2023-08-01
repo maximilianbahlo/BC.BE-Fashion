@@ -536,7 +536,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIEventJournal."End Time" := Time();
 
         // Setzt die Belegart auf den EDI Eventjournalposten
-        EDIEventJournal."Document Type" := DocumentType;     // BEDAV CZ 14.03.16
+        EDIEventJournal."Document Type" := Enum::"BET FN EDI Ev. Jnl. Doc. Type".FromInteger(DocumentType);
 
         EDIEventJournal.Modify();
     end;
@@ -786,7 +786,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIEventJournal_PT."End Time" := Time();
 
         // Setzt die Belegart auf den EDI Eventjournalposten
-        EDIEventJournal_PT."Document Type" := DocumentType_P;     // BEDAV CZ 14.03.16
+        EDIEventJournal_PT."Document Type" := Enum::"BET FN EDI Ev. Jnl. Doc. Type".FromInteger(DocumentType_P);
 
         EDIEventJournal_PT.Modify();
     end;
@@ -866,26 +866,34 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
         EDISetup_LT: Record "BET FN EDI Setup";
+        IsHandled: Boolean;
     begin
         // Gibt die Nachrichtenart zurück..
         EDISetup_LT.Get();
         case MessageType_P of
             EDISetup_LT."PRICAT Message Name":
-                exit(EDIEventJournal_LT."Document Type"::"IN PRICAT");
+                exit(EDIEventJournal_LT."Document Type"::"IN PRICAT".AsInteger());
             EDISetup_LT."ORDRSP Message name":
-                exit(EDIEventJournal_LT."Document Type"::"IN ORDRSP");
+                exit(EDIEventJournal_LT."Document Type"::"IN ORDRSP".AsInteger());
             EDISetup_LT."DESADV Message name":
-                exit(EDIEventJournal_LT."Document Type"::"IN DESADV");
+                exit(EDIEventJournal_LT."Document Type"::"IN DESADV".AsInteger());
             EDISetup_LT."SLSRPT Message name":
-                exit(EDIEventJournal_LT."Document Type"::"IN SLSRPT");
+                exit(EDIEventJournal_LT."Document Type"::"IN SLSRPT".AsInteger());
             EDISetup_LT."INVRPT Message name":
-                exit(EDIEventJournal_LT."Document Type"::"IN INVRPT");
+                exit(EDIEventJournal_LT."Document Type"::"IN INVRPT".AsInteger());
             EDISetup_LT."ORDERS Message name":
-                exit(EDIEventJournal_LT."Document Type"::"IN ORDERS");
+                exit(EDIEventJournal_LT."Document Type"::"IN ORDERS".AsInteger());
             EDISetup_LT."INVOIC Message name":
-                exit(EDIEventJournal_LT."Document Type"::"IN INVOIC");
-            else
-                exit(0)
+                exit(EDIEventJournal_LT."Document Type"::"IN INVOIC".AsInteger());
+            else begin
+                IsHandled := false;
+                OnGetEdiMessageTypeElseCase(MessageType_P, EDISetup_LT, EDIEventJournal_LT."Document Type", IsHandled);
+
+                if IsHandled then
+                    exit(EDIEventJournal_LT."Document Type".AsInteger());
+
+                exit(0);
+            end;
         end;
     end;
 
@@ -2168,6 +2176,11 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnMoveEDIRecordManualToArchiveElseCase(RecRefToMove: RecordRef)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetEdiMessageTypeElseCase(MessageType: Text; BETFNEDISetup: Record "BET FN EDI Setup"; var Result: Enum "BET FN EDI Ev. Jnl. Doc. Type"; var IsHandled: Boolean)
     begin
     end;
 }

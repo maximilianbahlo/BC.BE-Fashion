@@ -320,6 +320,8 @@ page 5079499 "BET FN EDI Event Journal"
                     OUTINVOICHeader_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, OUTINVOICHeader_LT);
                 end;
+            else
+                OnOpenDocumentsElseCase(Rec);
         end;
     end;
 
@@ -378,7 +380,19 @@ page 5079499 "BET FN EDI Event Journal"
                     ININVOICHeaderArchive_LT.SetRange("Event No.", Rec."Event No.");
                     Page.RunModal(0, ININVOICHeaderArchive_LT);
                 end;
-        end;
 
+            else
+                OnOpenArchivedDocumentsElseCase(Rec);
+        end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnOpenDocumentsElseCase(BETFNEDIEventJournal: Record "BET FN EDI Event Journal")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnOpenArchivedDocumentsElseCase(BETFNEDIEventJournal: Record "BET FN EDI Event Journal")
+    begin
     end;
 }

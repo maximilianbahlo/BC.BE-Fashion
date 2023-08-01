@@ -69,7 +69,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
                                 FileName_L := EDIMgt_LC.GetFileName(TempOUTSLSRPTHeaderTemp_LTT."Message Name", TempOUTSLSRPTHeaderTemp_LTT."No.");
                                 BETFNEDIStorage := EDISetup_LT."Storage Provider";
                                 WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTSLSRPTHeaderTemp_LTT."ID Receiver", ErrorResponse, FullFileName);
-                                EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT SLSRPT", StartTime);
+                                EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT SLSRPT".AsInteger(), StartTime);
                                 repeat
                                     OUTSLSRPTHeader_LT.LockTable();
                                     OUTSLSRPTHeader_LT.Get(TempOUTSLSRPTHeaderTemp_LTT."No.");
@@ -139,7 +139,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
                         FileName_L := EDIMgt_LC.GetFileName(TempOUTSLSRPTHeader_GTT."Message Name", TempOUTSLSRPTHeader_GTT."No.");
                         BETFNEDIStorage := EDISetup_LT."Storage Provider";
                         WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTSLSRPTHeader_GTT."ID Receiver", ErrorResponse, FullFileName);
-                        EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT SLSRPT", StartTime);
+                        EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT SLSRPT".AsInteger(), StartTime);
 
                         OUTSLSRPTHeader_LT.LockTable();
                         OUTSLSRPTHeader_LT.Get(TempOUTSLSRPTHeader_GTT."No.");
@@ -175,7 +175,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
                     FileName_L := EDIMgt_LC.GetFileName(TempOUTSLSRPTHeaderTemp_LTT."Message Name", TempOUTSLSRPTHeaderTemp_LTT."No.");
                     BETFNEDIStorage := EDISetup_LT."Storage Provider";
                     WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTSLSRPTHeaderTemp_LTT."ID Receiver", ErrorResponse, FullFileName);
-                    EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT SLSRPT", StartTime);
+                    EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT SLSRPT".AsInteger(), StartTime);
                     repeat
                         OUTSLSRPTHeader_LT.LockTable();
                         OUTSLSRPTHeader_LT.Get(TempOUTSLSRPTHeaderTemp_LTT."No.");

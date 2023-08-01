@@ -69,13 +69,10 @@ table 5079487 "BET FN EDI Event Journal"
             Caption = 'Error Text';
             Description = '50 --> 250 BEDAV CZ 11.03.16';
         }
-        field(5407700; "Document Type"; Option)
+        field(5407700; "Document Type"; Enum "BET FN EDI Ev. Jnl. Doc. Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Document Type';
-            Description = 'BEDAV CZ 10.02.16';
-            OptionCaption = ' ,IN PRICAT,IN ORDERS,IN ORDRSP,IN DESADV,IN SLSRPT,IN INVRPT,OUT PRICAT,OUT ORDERS,OUT ORDRSP,OUT DESADV,OUT SLSRPT,OUT INVRPT,IN INVOIC,OUT INVOIC,IN REM ADV,OUT REC ADV';
-            OptionMembers = " ","IN PRICAT","IN ORDERS","IN ORDRSP","IN DESADV","IN SLSRPT","IN INVRPT","OUT PRICAT","OUT ORDERS","OUT ORDRSP","OUT DESADV","OUT SLSRPT","OUT INVRPT","IN INVOIC","OUT INVOIC","IN REM ADV","OUT REC ADV";
         }
         field(5407701; Finished; Boolean)
         {
