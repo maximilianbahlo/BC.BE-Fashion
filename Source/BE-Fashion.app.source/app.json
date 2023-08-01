@@ -69,7 +69,10 @@
     "target": "Cloud",
     "contextSensitiveHelpUrl": "https://www.be-terna.com/en/services/support/",
     "supportedLocales": [
-        "de-DE"
+        "de-DE",
+        "de-AT",
+        "de-CH",
+        "en-US"
     ],
     "resourceExposurePolicy": {
         "allowDebugging": true,
