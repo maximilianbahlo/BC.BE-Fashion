@@ -139,6 +139,11 @@ table 5407680 "BET FN Scan Check Source Table"
             Description = 'Feld erfasste Menge editierbar';
             DataClassification = CustomerContent;
         }
+        field(24; "Allow Overship"; Boolean)
+        {
+            Caption = 'Allow Overship';
+            DataClassification = CustomerContent;
+        }
         field(30; "Info Field No. 1"; Integer)
         {
             Caption = 'Infofeldnr. 1';

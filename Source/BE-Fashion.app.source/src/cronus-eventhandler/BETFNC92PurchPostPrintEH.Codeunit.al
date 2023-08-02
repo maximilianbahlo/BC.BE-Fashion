@@ -11,7 +11,6 @@ codeunit 5407765 "BET FN C92PurchPostPrintEH"
         BETFNPurchasePostPrtFuncs: Codeunit "BET FN Purchase Post Prt Funcs";
         BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
     begin
-
         // [scancheck] Check if scan header exists
         BETFNScanCheckMgt.ExistsScanDocumentPostAbout(PurchaseHeader."No.", true);
 

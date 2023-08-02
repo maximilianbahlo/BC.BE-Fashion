@@ -510,6 +510,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             PullBackSKUperLocation_LT.Reset();
             PullBackSKUperLocation_LT.SetRange("Document No.", PullBackFromLocation_LT."Document No.");
             PullBackSKUperLocation_LT.SetRange("From Location Code", PullBackFromLocation_LT."From Location Code");
+            PullBackSKUperLocation_LT.SetRange("Ignore Size", false);
             if not PullBackSKUperLocation_LT.IsEmpty then begin
                 Clear(PullBackScanRequest_LT);
                 PullBackScanRequest_LT.Init();

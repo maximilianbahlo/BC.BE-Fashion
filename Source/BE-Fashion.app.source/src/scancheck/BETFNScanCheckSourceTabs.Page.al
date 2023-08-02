@@ -86,6 +86,16 @@ page 5407684 "BET FN Scan Check Source Tabs"
                     Tooltip = 'Specifies the value of the Allow manual quantity input field.';
                     ApplicationArea = All;
                 }
+                field("Allow Overship"; Rec."Allow Overship")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies if overshipping should be allowed.';
+
+                    trigger OnValidate()
+                    begin
+                        CheckOvership()
+                    end;
+                }
                 field("Info Field No. 1"; Rec."Info Field No. 1")
                 {
                     Caption = 'Info Field No. 1';
@@ -155,6 +165,10 @@ page 5407684 "BET FN Scan Check Source Tabs"
         SetGlobals();
     end;
 
+    trigger OnOpenPage()
+    begin
+    end;
+
     var
         SourceTable_G: Text;
 
@@ -163,6 +177,19 @@ page 5407684 "BET FN Scan Check Source Tabs"
         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
     begin
         SourceTable_G := ScanCheckMgt_LC.GetTableCaption(Rec."Source Table No.");
+    end;
+
+    local procedure CheckOvership()
+    var
+        OvershipNotAllowedErr: Label 'For the Source Table %1 is no Overshippment possible!', Comment = '%1=';
+    begin
+        if Rec."Allow Overship" then
+            case Rec."Source Table No." of
+                Database::"Purchase Header":
+                    ;
+                else
+                    Error(OvershipNotAllowedErr, SourceTable_G)
+            end;
     end;
 }
 
