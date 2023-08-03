@@ -430,7 +430,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             end;
 
         INPRICATLine_PT."Vendor Item No. (internal)" := INPRICATLine_PT."Vendor Item No.";
-        INPRICATLine_PT."Vend. Text Item No. (internal)" := INPRICATLine_PT."Vendor Item No.";
+        // INPRICATLine_PT."Vend. Text Item No. (internal)" := INPRICATLine_PT."Vendor Item No.";
         INPRICATLine_PT."New Vendor Item No." := false;
         INPRICATLine_PT."EAN existing" := false;
 
@@ -438,7 +438,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         if EAN_LT.Get(INPRICATLine_PT."EAN (internal)") then begin
             INPRICATLine_PT."EAN existing" := true;
             Item_LT.Get(EAN_LT."Item No.");
-            if Item_LT."Vendor Item No." <> INPRICATLine_PT."Vend. Text Item No. (internal)" then begin
+            if Item_LT."Vendor Item No." <> INPRICATLine_PT."Vendor Item No. (internal)" then begin
                 INPRICATLine_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
                                                     EDIErrorCodesSetup_LT."IN PRICAT EAN Diff. V. Item No", '', INPRICATLine_PT.FieldCaption("Vendor Item No."));
