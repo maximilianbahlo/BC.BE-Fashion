@@ -4,6 +4,7 @@
 enum 5079222 "BET FN DragDrop Area" implements "BET ADD DragDrop"
 {
     Extensible = true;
+    DefaultImplementation = "BET ADD DragDrop" = "BET FN EDI DragDrop Management";
 
     /// <summary>
     /// Use the DragDrop area in EDI file browser.
