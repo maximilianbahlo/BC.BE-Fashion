@@ -4,7 +4,6 @@
 /// </summary>
 codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
 {
-
     trigger OnRun()
     begin
     end;
@@ -59,18 +58,24 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
         // [intercompany]
         WhsePostReceiptFN_LC.SetCreateInvoice_FN(CreateInvoice_L);
 
-        WhsePostReceiptFN_LC.Run(WhseReceiptLine_PT);
+        WarehouseReceiptHeader_LT.Get(WhseReceiptLine_PT."No.");    // must exist
+        OnWhsePostRcptYesNoBeforeCallWhsePostReceipt(WarehouseReceiptHeader_LT, WhsePostReceiptFN_LC);
 
+        WhsePostReceiptFN_LC.Run(WhseReceiptLine_PT);
 
         if not IsAutomaticPosting_G then // [intercompany]            
             WhsePostReceiptFN_LC.GetResultMessage();
-
     end;
 
     procedure SetIsAutomaticPosting_FN(IsAutomaticPosting_P: Boolean)
     begin
         // [intercompany]
         IsAutomaticPosting_G := IsAutomaticPosting_P;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnWhsePostRcptYesNoBeforeCallWhsePostReceipt(WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex")
+    begin
     end;
 }
 

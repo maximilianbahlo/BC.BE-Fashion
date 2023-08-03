@@ -4,7 +4,6 @@
 /// </summary>
 codeunit 5138665 "BET FN Whse Post Rec Prt Func"
 {
-
     trigger OnRun()
     begin
     end;
@@ -54,6 +53,10 @@ codeunit 5138665 "BET FN Whse Post Rec Prt Func"
 
         // [intercompany]
         WhsePostReceiptFN_LC.SetCreateInvoice_FN(CreateInvoice_L);
+
+        WarehouseReceiptHeader_LT.Get(WhseReceiptLine_PT."No.");    // must exist
+        OnWhsePostRecPrtBeforeCallWhsePostReceipt(WarehouseReceiptHeader_LT, WhsePostReceiptFN_LC);
+
         WhsePostReceiptFN_LC.Run(WhseReceiptLine_PT);
         WhsePostReceiptFN_LC.GetResultMessage();
 
@@ -68,7 +71,11 @@ codeunit 5138665 "BET FN Whse Post Rec Prt Func"
             Message(NumberOfPutawayActivitiesPrintedLbl, PrintedDocuments_L);
         end;
         Clear(WhsePostReceiptFN_LC);
+    end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnWhsePostRecPrtBeforeCallWhsePostReceipt(WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex")
+    begin
     end;
 }
 
