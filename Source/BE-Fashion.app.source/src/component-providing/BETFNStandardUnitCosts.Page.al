@@ -1,4 +1,4 @@
-page 5407592 "BET FN Standard Unit Costs"
+page 5407611 "BET FN Standard Unit Costs"
 {
     ApplicationArea = All;
     Caption = 'Standard Unit Costs';

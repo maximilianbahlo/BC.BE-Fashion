@@ -1,4 +1,4 @@
-page 5407586 "BET FN Post Consumptions"
+page 5407610 "BET FN Post Consumptions"
 {
     ApplicationArea = All;
     Caption = 'Post Component Consumptions';
