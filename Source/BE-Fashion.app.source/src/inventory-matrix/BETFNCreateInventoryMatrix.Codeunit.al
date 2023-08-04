@@ -1074,7 +1074,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                     KeepInStockQty_LT.SetRange("Variant Code", ItemVariant_LT.Code);
                     KeepInStockQty_LT.SetRange("Location Code", Location_P);
                     KeepInStockQty_LT.SetFilter("Keep in Stock Quantity", '>%1', 0);
-                    //KeepInStockQty_LT.SetFilter("Starting Date", '..%1|%2', InventoryMatrixFilter_PT."Start Date Keep in Stock Qty.", 0D);
+                    KeepInStockQty_LT.SetFilter("Starting Date", '..%1', WorkDate());
                     KeepInStockQty_LT.SetFilter("Ending Date", '%1..|%2', WorkDate(), 0D);
                     if KeepInStockQty_LT.FindLast() then begin
                         FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo("Field 1") + i_L - 1);
@@ -1328,6 +1328,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                 if InventoryMatrixFilter_PT."Ending Date Keep in Stock Qty." <> 0D then
                                     KeepinStockQuantities_LT."Ending Date" := InventoryMatrixFilter_PT."Ending Date Keep in Stock Qty.";
                                 KeepinStockQuantities_LT.Insert(true);
+
+                                SetEndingDateOnExistingKeepInStockQtyLines(KeepinStockQuantities_LT);
                             end;
                             if KeepinStockQuantities_LT."Keep in Stock Quantity" <> DecimalBuffer_L then begin
                                 KeepinStockQuantities_LT."Keep in Stock Quantity" := DecimalBuffer_L;
@@ -1374,6 +1376,25 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             until InventoryMatrix_PT.Next() = 0;
             Window_L.Close();
         end;
+    end;
+
+    local procedure SetEndingDateOnExistingKeepInStockQtyLines(BETFNKeepInStockQties: Record "BET FN Keep In Stock Qties")
+    var
+        BETFNKeepInStockQties2: Record "BET FN Keep In Stock Qties";
+    begin
+        BETFNKeepInStockQties2.Reset();
+        BETFNKeepInStockQties2.SetRange("Item No.", BETFNKeepInStockQties."Item No.");
+        BETFNKeepInStockQties2.SetRange("Variant Code", BETFNKeepInStockQties."Variant Code");
+        BETFNKeepInStockQties2.SetRange("Location Code", BETFNKeepInStockQties."Location Code");
+        BETFNKeepInStockQties2.SetFilter("Ending Date", '%1|>=%2', 0D, BETFNKeepInStockQties."Starting Date");
+        BETFNKeepInStockQties2.SetFilter("Starting Date", '<%1', BETFNKeepInStockQties."Starting Date");
+
+        if not BETFNKeepInStockQties2.FindSet(true) then
+            exit;
+        repeat
+            BETFNKeepInStockQties2.Validate("Ending Date", CalcDate('<-1D>', BETFNKeepInStockQties."Starting Date"));
+            BETFNKeepInStockQties2.Modify(true);
+        until BETFNKeepInStockQties2.Next() = 0;
     end;
 
     procedure GetSizes(var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; SizeRun_P: Code[10]; var Sizes_P: array[40] of Code[10])

@@ -635,6 +635,7 @@ page 5079316 "BET FN Inventory Matrix"
                 ApplicationArea = All;
                 Provider = SubForm;
                 SubPageLink = "Item No." = FIELD("Item No."), "Location Code" = field("Location Code"), Colour = field(Colour), "Size Run" = field("Size Run");
+                SubPageView = sorting("Item No.", Colour, "Size Run", Size, "Starting Date");
                 Visible = ShowKeepInStockQty_G;
             }
             systempart(Control1900383207; Links)
@@ -713,11 +714,11 @@ page 5079316 "BET FN Inventory Matrix"
                     BETFNCopyKeepInStckQty: Report "BET FN Copy Keep In Stck Qty";
                     CreateInventoryMatrix_LC: Codeunit "BET FN Create Inventory Matrix";
                 begin
+
                     Clear(CreateInventoryMatrix_LC);
                     CurrPage.SubForm.Page.GetTmpRec(TempInventoryMatrix_LTT);
 
-                    if TempInventoryMatrix_LTT.IsEmpty() then
-                        Error('Please Create a Matrix with Keep in Stock Quantity lines first!');
+                    OnBeforeCopyKeepInStockQty(TempInventoryMatrix_LTT, Rec);
 
                     BETFNCopyKeepInStckQty.SetMatrix(Rec, TempInventoryMatrix_LTT);
                     BETFNCopyKeepInStckQty.RunModal();
@@ -1102,6 +1103,11 @@ page 5079316 "BET FN Inventory Matrix"
     procedure SetShowKeepInStockQty(ShowKeepInStockQty_P: Boolean)
     begin
         ShowKeepInStockQty_G := ShowKeepInStockQty_P;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCopyKeepInStockQty(var BETFNInventoryMatrixTemp: Record "BET FN Inventory Matrix" temporary; var BETFNInventoryMatrix: Record "BET FN Inventory Matrix")
+    begin
     end;
 }
 
