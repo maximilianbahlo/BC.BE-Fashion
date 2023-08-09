@@ -1619,7 +1619,11 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     local procedure BETFNCreatePostedWhseAdditionalCosts(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
         WhseFreightCostMgt_LC: Codeunit "BET FN Warehouse Frt Cst Mgt";
+        IsHandled: Boolean;
     begin
+        OnBeforeBETFNCreatePostedWhseAdditionalCosts(WarehouseShipmentHeader, IsHandled);
+        If IsHandled then
+            exit;
         // [freight-costs] Geb. WA Nebenkosten.
         WhseFreightCostMgt_LC.CreatePostedWhseAdditionalCosts(WarehouseShipmentHeader."No.", WarehouseShipmentHeader."Shipping No."); // BEDAV SF 26.02.16
     end;
@@ -1856,6 +1860,11 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     [IntegrationEvent(false, false)]
     local procedure OnBeforeBETFNCreateAndPostSalesInvoice(ShippingNo: Code[20]; var TempPostedWhseShipmentHeader: Record "Posted Whse. Shipment Header" temporary; CreateInvoice: Boolean; SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     begin
+    end;
+
+    local procedure OnBeforeBETFNCreatePostedWhseAdditionalCosts(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandled: boolean)
+    begin
+
     end;
 }
 

@@ -176,9 +176,14 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         MustBeNegativeErr: Label 'must be negative';
         MustBePositiveErr: Label 'must be positive';
         YouCannotChargeMoreThanErr: Label 'You cannot charge more than %1 units.', Comment = '%1';
+        IsHandled: Boolean;
     begin
         //Aufruf T37
         //Prüfung Frachtkostenmenge (Menge in Rechnung ändern)
+        OnBeforeUpdateQtyInInvInPostedWhseAdditionalCostsChange(SalesLine_PT, IsHandled);
+        If IsHandled then
+            exit;
+
         if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Invoice) and (SalesLine_PT."BET FN Posted Whse Shpt No2" <> '') and (SalesLine_PT."BET FN Post Whse Shpt FrtCstLn" <> 0) and
           PostedWhseAdditionalCosts_LT.Get(SalesLine_PT."BET FN Posted Whse Shpt No2", SalesLine_PT."BET FN Post Whse Shpt FrtCstLn") then begin
             if PostedWhseAdditionalCosts_LT.Quantity < 0 then begin
@@ -768,6 +773,11 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeToCalculateFreightCosts(Type_P: Integer; WhseDocument_P: Code[20]; var CalculateFreightCosts: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateQtyInInvInPostedWhseAdditionalCostsChange(var SalesLine: Record "Sales Line"; var IsHandled: boolean)
     begin
     end;
 
