@@ -37,12 +37,20 @@ table 5138648 "BET FN Planning Type"
             DataClassification = CustomerContent;
             Caption = 'Company Plan';
             Description = 'Kennzeichen für Umsatzplanung';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(8; "Purchase Plan"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Purchase Plan';
             Description = 'Kennzeichen für Einkaufsplanung';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(10; Level1; Code[20])
         {
@@ -163,6 +171,24 @@ table 5138648 "BET FN Planning Type"
             DataClassification = CustomerContent;
             Caption = 'Auto Filter On Level Changing';
             Description = 'automatisches Filtern beim Wechsel in untere Ebene/Datumsebene';
+        }
+        field(122; "Dim. Assign. per Purchaser"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Dim. Assign. per Purchaser';
+            Description = 'dimension assignment per purchaser';
+        }
+        field(123; "Check Dim. Assign. Table"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Check Dim. Assign. Table';
+            Description = 'use complex assignment with assignment table';
+        }
+        field(124; "Calculation Type"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Calculation Type';
+            Description = 'which calculation model is used';
         }
     }
 

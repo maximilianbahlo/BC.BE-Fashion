@@ -171,6 +171,36 @@ table 5138641 "BET FN Planning Level"
             OptionCaption = 'Code,Description,Both';
             OptionMembers = "Code",Description,Both;
         }
+        field(42; "Check Dim. Assign. Table"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Check Dim. Assign. Table';
+            Description = 'use complex assignment with assignment table';
+        }
+        field(43; "Dim. Assign. Field No."; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Dim. Assign. Field No.';
+            Description = 'field no. in assignment table';
+        }
+        field(44; "Use Dummy"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Use Dummy';
+            Description = 'use additional dummy element in buffer and levels';
+        }
+        field(45; "Filter Field"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Filter Field';
+            Description = 'fix filter field for this level';
+        }
+        field(46; "Filter Value"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Filter Value';
+            Description = 'fix filter value for this level';
+        }
     }
 
     keys

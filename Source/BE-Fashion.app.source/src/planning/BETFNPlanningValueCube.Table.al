@@ -124,6 +124,31 @@ table 5138650 "BET FN Planning Value Cube"
             DataClassification = CustomerContent;
             Caption = 'Plan Sales Am. Purchase';
         }
+        field(2051; "Plan Sales Am. Purch. 1"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Sales Am. Purchase 1';
+        }
+        field(2052; "Plan Sales Am. Purch. 2"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Sales Am. Purchase 2';
+        }
+        field(2053; "Plan Sales Am. Purch. 3"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Sales Am. Purchase 3';
+        }
+        field(2054; "Plan Sales Am. Purch. 4"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Sales Am. Purchase 4';
+        }
+        field(2055; "Plan Sales Am. Purch. 5"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Sales Am. Purchase 5';
+        }
         field(2110; "Plan Qty. Sale"; Decimal)
         {
             DataClassification = CustomerContent;
@@ -163,6 +188,31 @@ table 5138650 "BET FN Planning Value Cube"
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Cost Val. Purchase';
+        }
+        field(2251; "Plan Cost Am. Purch. 1"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Cost Amount Purchase 1';
+        }
+        field(2252; "Plan Cost Am. Purch. 2"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Cost Amount Purchase 2';
+        }
+        field(2253; "Plan Cost Am. Purch. 3"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Cost Amount Purchase 3';
+        }
+        field(2254; "Plan Cost Am. Purch. 4"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Cost Amount Purchase 4';
+        }
+        field(2255; "Plan Cost Am. Purch. 5"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Cost Amount Purchase 5';
         }
         field(2514; "Plan Purch. Limit 1"; Decimal)
         {

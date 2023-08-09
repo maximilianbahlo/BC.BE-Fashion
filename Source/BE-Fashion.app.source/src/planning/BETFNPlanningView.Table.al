@@ -93,6 +93,10 @@ table 5138649 "BET FN Planning View"
             DataClassification = CustomerContent;
             Caption = 'Timestamp Reference Values';
             Description = 'OBSOLET??';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(325; "To Update (Plan)"; Boolean)
         {
@@ -103,6 +107,10 @@ table 5138649 "BET FN Planning View"
         {
             DataClassification = CustomerContent;
             Caption = 'To Update (Ref)';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(501; "Description 1"; Text[50])
         {
@@ -139,6 +147,11 @@ table 5138649 "BET FN Planning View"
             DataClassification = CustomerContent;
             Caption = 'Description 6';
             NotBlank = false;
+        }
+        field(600; "Comment"; Text[100])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Comment';
         }
         field(2010; "Plan Sales Amount"; Decimal)
         {
@@ -292,11 +305,121 @@ table 5138649 "BET FN Planning View"
                 CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Sales Am. Purchase"), FieldNo("Plan Sales Am. Purchase"), xRec);
             end;
         }
+        field(2051; "Plan Sales Am. Purch. 1"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Sales Am. Purch. 1';
+            Description = 'Plan';
+
+            trigger OnValidate()
+            begin
+                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Sales Am. Purch. 1"), FieldNo("Plan Sales Am. Purch. 1"), xRec);
+            end;
+        }
+        field(2052; "Plan Sales Am. Purch. 2"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Sales Am. Purch. 2';
+            Description = 'Plan';
+
+            trigger OnValidate()
+            begin
+                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Sales Am. Purch. 2"), FieldNo("Plan Sales Am. Purch. 2"), xRec);
+            end;
+        }
+        field(2053; "Plan Sales Am. Purch. 3"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Sales Am. Purch. 3';
+            Description = 'Plan';
+
+            trigger OnValidate()
+            begin
+                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Sales Am. Purch. 3"), FieldNo("Plan Sales Am. Purch. 3"), xRec);
+            end;
+        }
+        field(2054; "Plan Sales Am. Purch. 4"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Sales Am. Purch. 4';
+            Description = 'Plan';
+
+            trigger OnValidate()
+            begin
+                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Sales Am. Purch. 4"), FieldNo("Plan Sales Am. Purch. 4"), xRec);
+            end;
+        }
+        field(2055; "Plan Sales Am. Purch. 5"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Sales Am. Purch. 5';
+            Description = 'Plan';
+
+            trigger OnValidate()
+            begin
+                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Sales Am. Purch. 5"), FieldNo("Plan Sales Am. Purch. 5"), xRec);
+            end;
+        }
         field(2060; "Plan Sales Avg. Inv."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Sales Avg. Inv.';
             Description = 'Plan';
+        }
+        field(2061; "Plan Limit 1 %"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Limit 1 %';
+            Description = 'Plan, für Aufteilung Limit (VK oder EK)';
+
+            trigger OnValidate()
+            begin
+                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Limit 1 %"), FieldNo("Plan Limit 1 %"), xRec);
+            end;
+        }
+        field(2062; "Plan Limit 2 %"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Limit 2 %';
+            Description = 'Plan, für Aufteilung Limit (VK oder EK)';
+
+            trigger OnValidate()
+            begin
+                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Limit 2 %"), FieldNo("Plan Limit 2 %"), xRec);
+            end;
+        }
+        field(2063; "Plan Limit 3 %"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Limit 3 %';
+            Description = 'Plan, für Aufteilung Limit (VK oder EK)';
+
+            trigger OnValidate()
+            begin
+                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Limit 3 %"), FieldNo("Plan Limit 3 %"), xRec);
+            end;
+        }
+        field(2064; "Plan Limit 4 %"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Limit 4 %';
+            Description = 'Plan, für Aufteilung Limit (VK oder EK)';
+
+            trigger OnValidate()
+            begin
+                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Limit 4 %"), FieldNo("Plan Limit 4 %"), xRec);
+            end;
+        }
+        field(2065; "Plan Limit 5 %"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Limit 5 %';
+            Description = 'Plan, für Aufteilung Limit (VK oder EK)';
+
+            trigger OnValidate()
+            begin
+                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Limit 5 %"), FieldNo("Plan Limit 5 %"), xRec);
+            end;
         }
         field(2110; "Plan Qty. Sale"; Decimal)
         {
@@ -439,12 +562,67 @@ table 5138649 "BET FN Planning View"
         field(2250; "Plan Cost Am. Purchase"; Decimal)
         {
             DataClassification = CustomerContent;
-            Caption = 'Plan Cost Val. Purchase';
+            Caption = 'Plan Cost Amount Purchase';
             Description = 'Plan';
 
             trigger OnValidate()
             begin
                 CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Cost Am. Purchase"), FieldNo("Plan Cost Am. Purchase"), xRec);
+            end;
+        }
+        field(2251; "Plan Cost Am. Purch. 1"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Cost Amount Purchase 1';
+            Description = 'Plan';
+
+            trigger OnValidate()
+            begin
+                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Cost Am. Purch. 1"), FieldNo("Plan Cost Am. Purch. 1"), xRec);
+            end;
+        }
+        field(2252; "Plan Cost Am. Purch. 2"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Cost Amount Purchase 2';
+            Description = 'Plan';
+
+            trigger OnValidate()
+            begin
+                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Cost Am. Purch. 2"), FieldNo("Plan Cost Am. Purch. 2"), xRec);
+            end;
+        }
+        field(2253; "Plan Cost Am. Purch. 3"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Cost Amount Purchase 3';
+            Description = 'Plan';
+
+            trigger OnValidate()
+            begin
+                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Cost Am. Purch. 3"), FieldNo("Plan Cost Am. Purch. 3"), xRec);
+            end;
+        }
+        field(2254; "Plan Cost Am. Purch. 4"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Cost Amount Purchase 4';
+            Description = 'Plan';
+
+            trigger OnValidate()
+            begin
+                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Cost Am. Purch. 4"), FieldNo("Plan Cost Am. Purch. 4"), xRec);
+            end;
+        }
+        field(2255; "Plan Cost Am. Purch. 5"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Cost Amount Purchase 5';
+            Description = 'Plan';
+
+            trigger OnValidate()
+            begin
+                CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Cost Am. Purch. 5"), FieldNo("Plan Cost Am. Purch. 5"), xRec);
             end;
         }
         field(2260; "Plan Cost Avg. Inv."; Decimal)
@@ -1213,20 +1391,15 @@ table 5138649 "BET FN Planning View"
             if Fixed then begin
                 Message(AlterationOfFixedLinesNotAllowedErr);
                 Rec := xRec;
-            end else begin
+            end else
                 Changed := true;
 
-                //### Lagerberechnung nicht, wenn Bestand fixiert ist
-                if PlanDoc_LT.Get("Planning Document No.") and (PlanDoc_LT."Fixed Value" <> PlanDoc_LT."Fixed Value"::Bestand) then
-                    CalcInventoryFollowingMonths(Rec);   //### Lagerberechnung auf Datumsebene
-
-                //PlanFunctions_LC.PlanView_HandleVersions(Rec, xRec);   //### Versionsmanagement
-            end;
     end;
 
     var
         CalcPlanValues_GC: Codeunit "BET FN Calculate Planning Vals";
 
+    [Obsolete('Pending removal', '22.3')]
     procedure CalcInventoryFollowingMonths(PlanView_PT: Record "BET FN Planning View")
     var
         PlanView_LT: Record "BET FN Planning View";

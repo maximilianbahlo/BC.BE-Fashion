@@ -51,6 +51,12 @@ page 5138646 "BET FN Planning Doc Lvl Buf"
                     Tooltip = 'Specifies the Active.';
                     Editable = false;
                 }
+                field(Dummy; Rec.Dummy)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Dummy.';
+                    Editable = false;
+                }
             }
         }
     }

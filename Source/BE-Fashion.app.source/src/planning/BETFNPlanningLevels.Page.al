@@ -79,6 +79,31 @@ page 5138658 "BET FN Planning Levels"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Export Field No.';
                 }
+                field("Check Dim. Assign. Table"; Rec."Check Dim. Assign. Table")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'use complex assignment with assignment table';
+                }
+                field("Dim. Assign. Field No."; Rec."Dim. Assign. Field No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'field no. in assignment table';
+                }
+                field("Use Dummy"; Rec."Use Dummy")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'use additional dummy element in buffer and levels';
+                }
+                field("Filter Field"; Rec."Filter Field")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'fix filter field for this level';
+                }
+                field("Filter Value"; Rec."Filter Value")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'fix filter value for this level';
+                }
             }
         }
     }

@@ -50,11 +50,17 @@ table 5138642 "BET FN Planning Document"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(6; "Planning Version"; Option)
+        {
+            DataClassification = CustomerContent;
+            OptionMembers = Origin,Forecast;
+            OptionCaption = 'Origin,Forecast';
+        }
         field(10; "Financial Year"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Financial Year';
-            Description = 'BEDAV ASH 130122';
+            Caption = 'Planning Period';
+            Description = '';
             TableRelation = "BET FN Financial Year";
 
             trigger OnValidate()
@@ -73,7 +79,7 @@ table 5138642 "BET FN Planning Document"
         {
             DataClassification = CustomerContent;
             Caption = 'Planning Type';
-            Description = 'BEDAV ASH 130122';
+            Description = '';
             TableRelation = "BET FN Planning Type";
 
             trigger OnValidate()
@@ -166,13 +172,11 @@ table 5138642 "BET FN Planning Document"
         {
             DataClassification = CustomerContent;
             Caption = 'Changed From User';
-            //TableRelation = Table2000000002;
         }
         field(22; "Owner ID"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Created From User';
-            //TableRelation = Table2000000002;
 
             trigger OnValidate()
             begin
@@ -236,10 +240,7 @@ table 5138642 "BET FN Planning Document"
                     "No. of Date-Records" := CountDateRecords("Start Date", "End Date");
                 end;
 
-                if "Document Type" = "Document Type"::"Control Document" then
-                    "Start Date Ref. Period" := "Start Date"
-                else
-                    Validate("Planning Type", "Planning Type");
+                Validate("Planning Type", "Planning Type");
             end;
         }
         field(102; "End Date"; Date)
@@ -259,10 +260,7 @@ table 5138642 "BET FN Planning Document"
                     "No. of Date-Records" := CountDateRecords("Start Date", "End Date");
                 end;
 
-                if "Document Type" = "Document Type"::"Control Document" then
-                    "End Date Ref. Period" := "End Date"
-                else
-                    Validate("Planning Type", "Planning Type");
+                Validate("Planning Type", "Planning Type");
             end;
         }
         field(103; "No. of Date-Records"; Integer)
@@ -326,6 +324,10 @@ table 5138642 "BET FN Planning Document"
             DataClassification = CustomerContent;
             Caption = 'Last Update Control Doc.';
             Description = 'Zeitstempel Aktualisierung Kontrollbeleg';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(120; "Auto Filter On Level Changing"; Boolean)
         {
@@ -346,6 +348,10 @@ table 5138642 "BET FN Planning Document"
             Description = 'BEDAV LINK 120326: Umschaltung zwischen Aufschlags- und Abschlagskalkulation';
             OptionCaption = 'Calculation,Margin';
             OptionMembers = Calculation,Margin;
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(122; "Show Date Description"; Boolean)
         {
@@ -377,6 +383,10 @@ table 5138642 "BET FN Planning Document"
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Sales,Purchase,Inventory';
             OptionMembers = Umsatz,WE,Bestand;
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(321; "Timestamp Planning Values"; DateTime)
         {
@@ -434,6 +444,10 @@ table 5138642 "BET FN Planning Document"
             OptionCaption = 'Planning Document,Control Document';
             OptionMembers = "Planning Document","Control Document";
 
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+
             trigger OnValidate()
             var
                 Season_LT: Record "BET FN Season";
@@ -456,13 +470,13 @@ table 5138642 "BET FN Planning Document"
         {
             DataClassification = CustomerContent;
             Caption = 'Distribution Type';
-            OptionCaption = 'Reference Values,Planning Values';
-            OptionMembers = Vergleichswerte,Planwerte;
+            OptionCaption = 'Reference Values,Planning Values,Distribution Template';
+            OptionMembers = Vergleichswerte,Planwerte,DistributionTemplate;
         }
         field(504; "Comparing Season"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Comparing Season';
+            Caption = 'Reference Season';
 
             trigger OnLookup()
             var
@@ -509,6 +523,10 @@ table 5138642 "BET FN Planning Document"
             Caption = 'Default Dependency Template';
             Description = 'OBSOLET in PL6';
             TableRelation = "BET FN Dependency Matrix Tmplt";
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
 
             trigger OnValidate()
             var
@@ -562,6 +580,10 @@ table 5138642 "BET FN Planning Document"
             DataClassification = CustomerContent;
             Caption = 'Correct Inventory';
             Description = 'OBSOLET in PL6 (belegabh. Neuberechnung d. Limits bei neg. Beständen)';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1000; "Sales Value"; Option)
         {
@@ -570,6 +592,10 @@ table 5138642 "BET FN Planning Document"
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Quantity,Sales Price';
             OptionMembers = Quantity,"Sales Price";
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1001; "Cost Value"; Option)
         {
@@ -578,6 +604,10 @@ table 5138642 "BET FN Planning Document"
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Quantity,Unit Price';
             OptionMembers = Quantity,"Unit Price";
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1002; Quantity; Option)
         {
@@ -586,6 +616,10 @@ table 5138642 "BET FN Planning Document"
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Prices,Values';
             OptionMembers = Prices,Values;
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1003; "Sales Price"; Option)
         {
@@ -594,6 +628,10 @@ table 5138642 "BET FN Planning Document"
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Sales Value,Quantity';
             OptionMembers = "Sales Value",Quantity;
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1004; "Unit Price"; Option)
         {
@@ -602,6 +640,10 @@ table 5138642 "BET FN Planning Document"
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Cost Value,Quantity';
             OptionMembers = "Cost Value",Quantity;
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1005; Margin; Option)
         {
@@ -610,6 +652,10 @@ table 5138642 "BET FN Planning Document"
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Sales Value,Cost Value';
             OptionMembers = "Sales Value","Cost Value";
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1006; "CiP Sales Value"; Option)
         {
@@ -618,6 +664,10 @@ table 5138642 "BET FN Planning Document"
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Change in Prices,Sales Value incl. CiP';
             OptionMembers = "Change in Prices","Sales Value incl. CiP";
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1007; "CiP Change in Prices"; Option)
         {
@@ -626,6 +676,10 @@ table 5138642 "BET FN Planning Document"
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Sales Value,Sales Value incl. CiP';
             OptionMembers = "Sales Value","Sales Value incl. CiP";
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1008; "CiP Sales Value incl. CiP"; Option)
         {
@@ -634,6 +688,10 @@ table 5138642 "BET FN Planning Document"
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Sales Value,Change in Prices';
             OptionMembers = "Sales Value","Change in Prices";
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1009; "Sales Value (Margin)"; Option)
         {
@@ -642,6 +700,10 @@ table 5138642 "BET FN Planning Document"
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Cost Value,Margin';
             OptionMembers = "Cost Value",Margin;
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1010; "Cost Value (Margin)"; Option)
         {
@@ -650,689 +712,1053 @@ table 5138642 "BET FN Planning Document"
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Sales Value,Margin';
             OptionMembers = "Sales Value",Margin;
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12010; "Plan Sales Amount"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Sales Amount';
             Description = 'Planwerte Layout';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12011; "Plan Sal. Am. Difference %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Sal. Am. Difference %';
             Description = 'Planwerte Layout';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12012; "Plan Sal. Am. incl. Discount"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Sal. Am. incl. Discount';
             Description = 'Planwerte Layout';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12013; "Plan Sales Percentage"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Sales Percentage';
             Description = 'Planwerte, BEDAV ASH 160107';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12020; "Plan Sales Discount"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Sales Discount';
             Description = 'Planwerte Layout';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12021; "Plan Sales Discount %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Sales Discount %';
             Description = 'Planwerte Layout';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12030; "Plan Sales Init. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Sales Init. Inv.';
             Description = 'Planwerte Layout';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12031; "Plan Sales Closing Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Sales Closing Inv.';
             Description = 'Planwerte Layout';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12032; "Plan Sales Inv. Change"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Sales Inv. Change';
             Description = 'Planwerte Layout';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12040; "Plan Gross Sales Pr. Reduction"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Gross Sales Pr. Reduction';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12041; "Plan Gross Sales Pr. Red. %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Gross Sales Pr. Red. %';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12050; "Plan Sales Am. Purchase"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Sales Am. Purchase';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12060; "Plan Sales Avg. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Sales Avg. Inv.';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12110; "Plan Qty. Sale"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Qty. Sale';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12111; "Plan Qty. Sale Diff. %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Qty. Sale Diff. %';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12130; "Plan Qty. Init. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Qty. Init. Inv.';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12131; "Plan Qty. Closing Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Qty. Closing Inv.';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12132; "Plan Qty. Inv. Change"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Qty. Inv. Change';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12133; "Plan Qty. Closing Inv. %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Qty. Closing Inv. %';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12150; "Plan Qty. Purchase"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Qty. Purchase';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12160; "Plan Qty. Avg. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Qty. Avg. Inv.';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12210; "Plan Cost of Sales"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Cost of Sales';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12211; "Plan Cost of Sales %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Cost of Sales %';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12230; "Plan Cost Init. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Cost Init. Inv.';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12231; "Plan Cost Closing Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Cost Closing Inv.';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12232; "Plan Cost Inv. Change"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Cost Inv. Change';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12250; "Plan Cost Am. Purchase"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Cost Val. Purchase';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12251; "Plan Cost Am. Purch. 1-5"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Cost Am. Purch. 1-5';
             Description = 'Planwerte Layout - 5 separate Spalten für Limitaufteilung';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12260; "Plan Cost Avg. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Cost Avg. Inv.';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12310; "Plan S.Price Sales"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan S.Price Sales';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12320; "Plan S.Price incl. Discount"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan S.Price incl. Discount';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12330; "Plan S.Price Purchase"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan S.Price Purchase';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12340; "Plan S.Price Init. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan S.Price Init. Inv.';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12350; "Plan S.Price Closing Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan S.Price Closing Inv.';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12410; "Plan P.Price Sales"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan P.Price Sales';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12430; "Plan P.Price Purchase"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan P.Price Purchase';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12440; "Plan P.Price Init. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan P.Price Init. Inv.';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12450; "Plan P.Price Closing Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan P.Price Closing Inv.';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12510; "Plan Inv. Turnover"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Inv. Turnover';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12520; "Plan Calc. Sales %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Calc. Sales %';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12530; "Plan Calc. Sales incl. Disc. %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Calc. Sales incl. Disc. %';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12540; "Plan Calc. Purchase %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Calc. Purchase %';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12550; "Plan Calc. Init. Inv. %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Calc. Init. Inv. %';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(12560; "Plan Calc. Closing Inv. %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Calc. Closing Inv. %';
             Description = 'Planwerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13010; "Ref. Sales Amount"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Sales Amount';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13012; "Ref. Sal. Am. incl. Discount"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Sal. Am. incl. Discount';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13013; "Ref. Sales Percentage"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Sales Percentage';
             Description = 'Vergleichswerte, BEDAV ASH 160107';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13020; "Ref. Sal. Am. Discount"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Sal. Am. Discount';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13021; "Ref. Sal. Am. Discount %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Sal. Am. Discount %';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13030; "Ref. Sales Init. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Sales Init. Inv.';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13031; "Ref. Sales Closing Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Sales Closing Inv.';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13032; "Ref. Sales Inv. Change"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Sales Inv. Change';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13040; "Ref. Gross Sales Pr. Reduction"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Gross Sales Pr. Reduction';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13041; "Ref. Gross Sales Pr. Red. %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Gross Sales Pr. Red. %';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13050; "Ref. Sales Am. Purchase"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Sales Am. Purchase';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13060; "Ref. Sales Avg. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Sales Avg. Inv.';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13110; "Ref. Qty. Sale"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Qty. Sale';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13130; "Ref. Qty. Init. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Qty. Init. Inv.';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13131; "Ref. Qty. Closing Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Qty. Closing Inv.';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13132; "Ref. Qty. Inv. Change"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Qty. Inv. Change';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13133; "Ref. Qty. Closing Inv. %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Qty. Closing Inv. %';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13150; "Ref. Qty. Purchase"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Qty. Purchase';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13160; "Ref. Qty. Avg. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Qty. Avg. Inv.';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13210; "Ref. Cost of Sales"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Cost of Sales';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13230; "Ref. Cost Init. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Cost Init. Inv.';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13231; "Ref. Cost Closing Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Cost Closing Inv.';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13232; "Ref. Cost Inv. Change"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Cost Inv. Change';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13250; "Ref. Cost Am. Purchase"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Cost Val. Purchase';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13260; "Ref. Cost Avg. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Cost Avg. Inv.';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13310; "Ref. S.Price Sales"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. S.Price Sales';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13320; "Ref. S.Price incl. Discount"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. S.Price incl. Discount';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13330; "Ref. S.Price Purchase"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. S.Price Purchase';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13340; "Ref. S.Price Init. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. S.Price Init. Inv.';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13350; "Ref. S.Price Closing Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. S.Price Closing Inv.';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13410; "Ref. P.Price Sales"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. P.Price Sales';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13430; "Ref. P.Price Purchase"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. P.Price Purchase';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13440; "Ref. P.Price Init. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. P.Price Init. Inv.';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13450; "Ref. P.Price Closing Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. P.Price Closing Inv.';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13510; "Ref. Inv. Turnover"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Inv. Turnover';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13520; "Ref. Calc. Sales %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Calc. Sales %';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13530; "Ref. Calc. Sales incl. Disc. %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Calc. Sales incl. Disc. %';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13540; "Ref. Calc. Purchase %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Calc. Purchase %';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13550; "Ref. Calc. Init. Inv. %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Calc. Init. Inv. %';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13560; "Ref. Calc. Closing Inv. %"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Calc. Closing Inv. %';
             Description = 'Vergleichswerte Layout';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13900; "Actual Sales Amount"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Sales Amount';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13901; "Actual Sal. Am. Discount"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Sal. Am. Discount';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13902; "Actual Sales Init. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Sales Init. Inv.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13903; "Actual Sales Closing Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Sales Closing Inv.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13904; "Actual Gross Sales Pr. Red."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Gross Sales Pr. Red.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13905; "Actual Sales Am. Purchase"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Sales Am. Purchase';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13906; "Actual Qty. Sale"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Qty. Sale';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13907; "Actual Qty. Init. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Qty. Init. Inv.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13908; "Actual Qty. Closing Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Qty. Closing Inv.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13909; "Actual Qty. Purchase"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Qty. Purchase';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13910; "Actual Cost of Sales"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Cost of Sales';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13911; "Actual Cost Init. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Cost Init. Inv.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13912; "Actual Cost Closing Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Cost Closing Inv.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13913; "Actual Cost Am. Purchase"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Cost Am. Purchase';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(13914; "Actual Sales Amount Net."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Sales Amount';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14000; "Free Purchase Limit"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Free Purchase Limit';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14001; "Purch. Order Outst. Qty."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Purch. Order Outst. Qty.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14002; "Purch. Order Outst. Amt."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Purch. Order Outst. Amt.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14003; "Purch. Order Outst. Amt. Net."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Purch. Order Outst. Amt. Net.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14200; "Plan Target Sales Amount"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Sales Amount';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14201; "Plan Target Discount"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Discount';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14202; "Plan Target Sales Init. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Sales Init. Inv.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14203; "Plan Target Sales Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Sales Inv.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14204; "Plan Target G.S.P. Reduction"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target G.S.P. Reduction';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14205; "Plan Target Sal. Am. Purch."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Sal. Am. Purch.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14210; "Plan Target Qty. Sale"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Qty. Turnover';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14211; "Plan Target Qty. Init. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Qty. Init. Inv.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14212; "Plan Target Qty. Closing Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Qty. Closing Inv.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14213; "Plan Target Qty. Purchase"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Qty. Purchase';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14220; "Plan Target Cost of Sales"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Cost of Sales';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14221; "Plan Target Cost Init. Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Cost Init. Inv.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14222; "Plan Target Cost Inv."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Cost Inv.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(14223; "Plan Target Cost Am. Purch."; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Cost Val. Purch.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
     }
 
@@ -1424,13 +1850,8 @@ table 5138642 "BET FN Planning Document"
         PlanSetup_LT.TestField("No. Series");
         "No." := NoSeriesMgt_LC.GetNextNo(PlanSetup_LT."No. Series", 0D, true);
         "Use Global Layout" := true;
-        Validate("Default Dependency Template", PlanSetup_LT."Default Dependency Template");
         "Layout Template" := PlanSetup_LT."Default Layout Template";
-        "Correct Inventory" := true;   //### neg. Bestände autom. auf 0 setzen
         "Owner ID" := UserId();
-        "Fixed Value" := "Fixed Value"::Umsatz;
-        "Correct Inventory" := true;
-        "Calculation Type" := PlanSetup_LT."Default Calculation Type";    //###  Umschalten zw. Kalk./Spanne
 
         //### Gesamtebene einfügen
         PlanDocLevel_LT.Init();
@@ -1519,51 +1940,61 @@ table 5138642 "BET FN Planning Document"
         end;
     end;
 
+    [Obsolete('Pending removal', '22.3')]
     procedure QuantityAndSalesValueFixed(): Boolean
     begin
-        exit((Margin = Margin::"Cost Value") and
-              ("Cost Value" = "Cost Value"::"Unit Price") and
-              ("Unit Price" = "Unit Price"::"Cost Value") and
-              ("Cost Value (Margin)" = "Cost Value (Margin)"::Margin)
-            );
+        // exit((Margin = Margin::"Cost Value") and
+        //       ("Cost Value" = "Cost Value"::"Unit Price") and
+        //       ("Unit Price" = "Unit Price"::"Cost Value") and
+        //       ("Cost Value (Margin)" = "Cost Value (Margin)"::Margin)
+        //     );
+        exit(false);
     end;
 
+    [Obsolete('Pending removal', '22.3')]
     procedure QuantityAndSalesValueCostFixed(): Boolean
     begin
-        exit((Margin = Margin::"Sales Value") and
-              ("Sales Value" = "Sales Value"::"Sales Price") and
-              ("Sales Price" = "Sales Price"::"Sales Value") and
-              ("Sales Value (Margin)" = "Sales Value (Margin)"::Margin)
-            );
+        // exit((Margin = Margin::"Sales Value") and
+        //       ("Sales Value" = "Sales Value"::"Sales Price") and
+        //       ("Sales Price" = "Sales Price"::"Sales Value") and
+        //       ("Sales Value (Margin)" = "Sales Value (Margin)"::Margin)
+        //     );
+        exit(false);
     end;
 
+    [Obsolete('Pending removal', '22.3')]
     procedure QuantityAndMarginFixed(): Boolean
     begin
-        exit(("Sales Value" = "Sales Value"::"Sales Price") and
-              ("Cost Value" = "Cost Value"::"Unit Price") and
-              ("Unit Price" = "Unit Price"::"Cost Value") and
-              ("Sales Price" = "Sales Price"::"Sales Value") and
-              ("Cost Value (Margin)" = "Cost Value (Margin)"::"Sales Value") and
-              ("Sales Value (Margin)" = "Sales Value (Margin)"::"Cost Value")
-            );
+        // exit(("Sales Value" = "Sales Value"::"Sales Price") and
+        //       ("Cost Value" = "Cost Value"::"Unit Price") and
+        //       ("Unit Price" = "Unit Price"::"Cost Value") and
+        //       ("Sales Price" = "Sales Price"::"Sales Value") and
+        //       ("Cost Value (Margin)" = "Cost Value (Margin)"::"Sales Value") and
+        //       ("Sales Value (Margin)" = "Sales Value (Margin)"::"Cost Value")
+        //     );
+        exit(false);
     end;
 
+    [Obsolete('Pending removal', '22.3')]
     procedure PricesFixed(): Boolean
     begin
-        exit(("Sales Value (Margin)" = "Sales Value (Margin)"::"Cost Value") and
-              ("Cost Value (Margin)" = "Cost Value (Margin)"::"Sales Value") and
-              (Quantity = Quantity::Values) and
-              ("Cost Value" = "Cost Value"::Quantity) and
-              ("Sales Value" = "Sales Value"::Quantity)
-            );
+        // exit(("Sales Value (Margin)" = "Sales Value (Margin)"::"Cost Value") and
+        //       ("Cost Value (Margin)" = "Cost Value (Margin)"::"Sales Value") and
+        //       (Quantity = Quantity::Values) and
+        //       ("Cost Value" = "Cost Value"::Quantity) and
+        //       ("Sales Value" = "Sales Value"::Quantity)
+        //     );
+        exit(false);
     end;
 
+    [Obsolete('Pending removal', '22.3')]
     procedure ValuesFixed(): Boolean
     begin
-        exit((Quantity = Quantity::Prices) and
-              ("Sales Price" = "Sales Price"::Quantity) and
-              ("Unit Price" = "Unit Price"::Quantity)
-            );
+        // exit((Quantity = Quantity::Prices) and
+        //       ("Sales Price" = "Sales Price"::Quantity) and
+        //       ("Unit Price" = "Unit Price"::Quantity)
+        //     );
+        exit(false);
     end;
 
     procedure SetChanged()
@@ -1572,6 +2003,7 @@ table 5138642 "BET FN Planning Document"
         "Last Alteration" := CurrentDateTime();
     end;
 
+    [Obsolete('Pending removal', '22.3')]
     procedure CopyLayoutFromTemplate(var PlanDocLevel_RT: Record "BET FN Planning Document Level"; Layout_P: Code[20])
     var
         LayoutTemplate_LT: Record "BET FN Planning Layout Tmplt";
@@ -1581,19 +2013,19 @@ table 5138642 "BET FN Planning Document"
         FRLevel_L: FieldRef;
         i_L: Integer;
     begin
-        if LayoutTemplate_LT.Get(Layout_P) then begin
-            RRLayout_L.GetTable(LayoutTemplate_LT);
-            RRLevel_L.GetTable(PlanDocLevel_RT);
+        // if LayoutTemplate_LT.Get(Layout_P) then begin
+        //     RRLayout_L.GetTable(LayoutTemplate_LT);
+        //     RRLevel_L.GetTable(PlanDocLevel_RT);
 
-            for i_L := 12000 to 15000 do
-                if RRLayout_L.FieldExist(i_L) and
-                   RRLevel_L.FieldExist(i_L) then begin
-                    FRLayout_L := RRLayout_L.Field(i_L);
-                    FRLevel_L := RRLevel_L.Field(i_L);
-                    FRLevel_L.Value(FRLayout_L.Value());
-                end;
-            RRLevel_L.Modify();
-        end;
+        //     for i_L := 12000 to 15000 do
+        //         if RRLayout_L.FieldExist(i_L) and
+        //            RRLevel_L.FieldExist(i_L) then begin
+        //             FRLayout_L := RRLayout_L.Field(i_L);
+        //             FRLevel_L := RRLevel_L.Field(i_L);
+        //             FRLevel_L.Value(FRLayout_L.Value());
+        //         end;
+        //     RRLevel_L.Modify();
+        // end;
     end;
 
     procedure CheckStartEndDate(StartDate_P: Date; EndDate_P: Date)

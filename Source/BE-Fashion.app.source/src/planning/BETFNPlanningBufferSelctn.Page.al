@@ -47,6 +47,11 @@ page 5138651 "BET FN Planning Buffer Selctn"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Active.';
                 }
+                field(Dummy; Rec.Dummy)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Dummy.';
+                }
             }
         }
     }

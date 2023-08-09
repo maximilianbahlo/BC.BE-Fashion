@@ -10,6 +10,10 @@ table 5138655 "BET FN Dependency Matrix Tmplt"
     PasteIsValid = true;
     DataClassification = CustomerContent;
 
+    ObsoleteState = Pending;
+    ObsoleteTag = '22.3';
+    ObsoleteReason = '#19247 Pending removal - table will be removed in future updates';
+
     fields
     {
         field(1; "Code"; Code[20])

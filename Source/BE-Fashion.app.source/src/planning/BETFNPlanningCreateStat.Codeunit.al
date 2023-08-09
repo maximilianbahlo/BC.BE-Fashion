@@ -1,0 +1,71 @@
+codeunit 5079352 "BET FN Planning Create Stat."
+{
+    trigger OnRun()
+    begin
+        CreateStatistics(false);
+    end;
+
+
+    procedure CreateStatistics(ShowDialog: Boolean)
+    var
+        BETFNPlanningSetup: Record "BET FN Planning Setup";
+        IsHandled: Boolean;
+        ConfirmLbl: Label 'Update planning statistic?';
+    begin
+        IsHandled := false;
+        OnBeforeCreateStatistics(IsHandled);
+        if not IsHandled then begin
+
+            if ShowDialog then
+                if not Confirm(ConfirmLbl, false) then
+                    exit;
+
+            BETFNPlanningSetup.Reset();
+            BETFNPlanningSetup.FindSet(true);
+
+            if BETFNPlanningSetup."Create Statistic Entries" then
+                CreateStatisticEntries();
+
+            if BETFNPlanningSetup."Create Purchase Statistic" then
+                CreatePurchaseStatistic();
+
+            BETFNPlanningSetup."Last Update FSE" := Today();
+            BETFNPlanningSetup.Modify();
+        end;
+    end;
+
+    local procedure CreateStatisticEntries()
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCreateStatisticEntries(IsHandled);
+        if IsHandled then
+            exit;
+    end;
+
+    local procedure CreatePurchaseStatistic()
+    var
+        IsHandled: Boolean;
+    begin
+        OnBeforeCreatePurchaseStatistic(IsHandled);
+        if IsHandled then
+            exit;
+    end;
+
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateStatistics(var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateStatisticEntries(var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreatePurchaseStatistic(var IsHandled: Boolean)
+    begin
+    end;
+}

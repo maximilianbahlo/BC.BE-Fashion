@@ -31,6 +31,8 @@ page 5138643 "BET FN Planning Documents"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Type.';
+                    Visible = false;
+                    Editable = false;
                 }
                 field(Description; Rec.Description)
                 {

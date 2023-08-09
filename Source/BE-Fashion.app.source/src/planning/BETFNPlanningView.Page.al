@@ -12,7 +12,6 @@ page 5138653 "BET FN Planning View"
     ApplicationArea = All;
     UsageCategory = Administration;
     Caption = 'Planning View';
-    CardPageID = "BET FN Planning View Card";
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Worksheet;
@@ -52,6 +51,11 @@ page 5138653 "BET FN Planning View"
                     Tooltip = 'Specifies the Fixed Block.';
                     Caption = 'Calculate';
 
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '22.3';
+                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+
                     trigger OnValidate()
                     begin
                         SetFixed();
@@ -61,7 +65,7 @@ page 5138653 "BET FN Planning View"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Distribution Type.';
-                    Caption = 'Verteilung nach';
+                    Caption = 'Distribution Type';
                     OptionCaption = 'Reference Values,Planning Values,Equal,Percent';
 
                     trigger OnValidate()
@@ -1013,6 +1017,11 @@ page 5138653 "BET FN Planning View"
                     Image = EditLines;
                     ShortCutKey = 'Shift+F7';
 
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '22.3';
+                    ObsoleteReason = '#19247 Pending removal - action will be removed in future updates';
+
                     trigger OnAction()
                     begin
                         Page.Run(Page::"BET FN Planning View Card", Rec);
@@ -1143,21 +1152,7 @@ page 5138653 "BET FN Planning View"
                         ChangeLayout();
                     end;
                 }
-                // action(Print)
-                // {
-                //    ApplicationArea = All;
-                //     Caption = 'Print Planning Data';
-                // Tooltip = 'Print Planning Data';
-                //     Enabled = false;
-                //     Image = PrintDocument;
 
-                //     trigger OnAction()
-                //     begin
-                //         //Umsatzplanung_LR.SetDocNo("Planning Document No.");
-                //         //Umsatzplanung_LR.RunModal();
-                //         //Clear(Umsatzplanung_LR);
-                //     end;
-                // }
                 action(CalcReferenceValues)
                 {
                     ApplicationArea = All;

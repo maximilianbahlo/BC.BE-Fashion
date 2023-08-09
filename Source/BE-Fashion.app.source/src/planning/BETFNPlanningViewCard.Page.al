@@ -13,6 +13,10 @@ page 5138652 "BET FN Planning View Card"
     PageType = Card;
     SourceTable = "BET FN Planning View";
 
+    ObsoleteState = Pending;
+    ObsoleteTag = '22.3';
+    ObsoleteReason = '#19247 Pending removal - page will be removed in future updates';
+
     layout
     {
         area(content)

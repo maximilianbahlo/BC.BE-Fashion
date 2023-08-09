@@ -11,6 +11,7 @@ page 5138638 "BET FN Planning Setup"
     PageType = Card;
     SourceTable = "BET FN Planning Setup";
     UsageCategory = Administration;
+    DataCaptionExpression = '';
 
     layout
     {
@@ -34,6 +35,11 @@ page 5138638 "BET FN Planning Setup"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Assume Reference Values.';
+                    Visible = false;
+
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '22.3';
+                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
                 }
                 field("Default Layout Template"; Rec."Default Layout Template")
                 {
@@ -49,6 +55,11 @@ page 5138638 "BET FN Planning Setup"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Default Calculation Type.';
+                    Visible = false;
+
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '22.3';
+                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
                 }
                 field("Show Fixed Column"; Rec."Show Fixed Column")
                 {
@@ -59,11 +70,21 @@ page 5138638 "BET FN Planning Setup"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculation RIT.';
+                    Visible = false;
+
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '22.3';
+                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
                 }
                 field("No Future Seasons"; Rec."No Future Seasons")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No Future Seasons.';
+                    Visible = false;
+
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '22.3';
+                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
                 }
                 field("Dateformula Outst. Orders"; Rec."Dateformula Outst. Orders")
                 {
@@ -111,7 +132,7 @@ page 5138638 "BET FN Planning Setup"
                 }
                 group("OTB Levels:")
                 {
-                    Caption = 'OTB Levels:';
+                    Caption = 'OTB Levels';
                     field("OTB Level 1"; Rec."OTB Level 1")
                     {
                         ApplicationArea = All;
@@ -133,15 +154,45 @@ page 5138638 "BET FN Planning Setup"
                         Tooltip = 'Specifies the OTB Level 4.';
                     }
                 }
+                group("Dimension Assignments")
+                {
+                    Caption = 'Dimension Assignments';
+                    field("Dimension Assignment 1"; Rec."Dimension Assignment 1")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Dimension Assignment 1.';
+                    }
+                    field("Dimension Assignment 2"; Rec."Dimension Assignment 2")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Dimension Assignment 2.';
+                    }
+                    field("Dimension Assignment 3"; Rec."Dimension Assignment 3")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Dimension Assignment 3.';
+                    }
+                    field("Dimension Assignment 4"; Rec."Dimension Assignment 4")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Dimension Assignment 4.';
+                    }
+                }
             }
             group(Update)
             {
                 Caption = 'Update';
+                Visible = false;
                 field("Next Update Fash. Stat. Entr."; Rec."Next Update Fash. Stat. Entr.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Next Update Fash. Stat. Entr.';
                     Caption = 'Statistic Entry';
+                    Visible = false;
+
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '22.3';
+                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
                 }
             }
         }
@@ -149,6 +200,37 @@ page 5138638 "BET FN Planning Setup"
 
     actions
     {
+        area(processing)
+        {
+            action(UpdateStatistic)
+            {
+                ApplicationArea = All;
+                Caption = 'Update Statistic Table';
+                Tooltip = 'Update Statistic Table';
+                Image = CalculateLines;
+
+                trigger OnAction()
+                var
+                    BETFNPlanningCreateStat: Codeunit "BET FN Planning Create Stat.";
+                begin
+                    BETFNPlanningCreateStat.CreateStatistics(true);
+                end;
+            }
+            action(InitPlanningSetup)
+            {
+                ApplicationArea = All;
+                Caption = 'Init Planning Setup';
+                Tooltip = 'Init Planning Setup';
+                Image = Setup;
+
+                trigger OnAction()
+                var
+                    BETFNInitPlanningSetup: Codeunit "BET FN Init Planning Setup";
+                begin
+                    BETFNInitPlanningSetup.Run();
+                end;
+            }
+        }
     }
 }
 

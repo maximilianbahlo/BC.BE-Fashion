@@ -36,6 +36,10 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
         {
             DataClassification = CustomerContent;
             Caption = 'Percentage';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1007; Active; Boolean)
         {
@@ -47,10 +51,19 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
             DataClassification = CustomerContent;
             Caption = 'Weight';
 
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+
             trigger OnValidate()
             begin
                 CheckPercentage(true);
             end;
+        }
+        field(1009; Dummy; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Dummy';
         }
     }
 
@@ -72,7 +85,8 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
     begin
         TestField("Index Code");
     end;
-
+    
+    [Obsolete('Pending removal', '22.3')]
     procedure CheckPercentage(UseRecWeight_P: Boolean)
     var
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";

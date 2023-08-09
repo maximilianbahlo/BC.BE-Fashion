@@ -43,7 +43,8 @@ page 5138640 "BET FN Planning Document"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document Type.';
-                    Editable = DocNotCreated_G;
+                    Visible = false;
+                    Editable = false;
                 }
                 field("Planning Type"; Rec."Planning Type")
                 {
@@ -227,6 +228,7 @@ page 5138640 "BET FN Planning Document"
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Last Update Control Doc.';
                         Editable = false;
+                        Visible = false;
                     }
                 }
             }
@@ -274,7 +276,8 @@ page 5138640 "BET FN Planning Document"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculation Type.';
-                    Editable = DocNotCreated_G;
+                    Visible = false;
+                    Editable = false;
                 }
                 field("Distribution Type"; Rec."Distribution Type")
                 {
@@ -415,6 +418,11 @@ page 5138640 "BET FN Planning Document"
                     Image = CalculatePlanChange;
                     ShortCutKey = 'Ctrl+K';
 
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '22.3';
+                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+
                     trigger OnAction()
                     begin
                         CreateControlDocument();
@@ -438,6 +446,7 @@ page 5138640 "BET FN Planning Document"
                     Caption = 'Beleg Drucken';
                     Tooltip = 'Beleg Drucken';
                     Image = PrintDocument;
+                    Visible = false;
 
                     trigger OnAction()
                     begin
@@ -478,7 +487,7 @@ page 5138640 "BET FN Planning Document"
                     Caption = 'Import Planning Data...';
                     Tooltip = 'Import Planning Data...';
                     Image = ImportLog;
-                    Visible = ControlDocVisible_G;
+                    Visible = false;
 
                     trigger OnAction()
                     begin
@@ -544,6 +553,9 @@ page 5138640 "BET FN Planning Document"
                 }
                 actionref(CreateControlDoc_Promoted; CreateControlDoc)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '22.3';
+                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
                 }
                 actionref(UpdateDescriptionsAction_Promoted; UpdateDescriptionsAction)
                 {
@@ -577,33 +589,24 @@ page 5138640 "BET FN Planning Document"
             NoOfMonthStyle_G := 'Attention';
 
         DocNotCreated_G := (Rec."Planning Document Created" = 0DT);   //### Editierbarkeit der Felder bei offenem/erstelltem Beleg
-
-        ControlDocVisible_G := (Rec."Document Type" = Rec."Document Type"::"Control Document");
     end;
 
     trigger OnOpenPage()
     begin
-        COLOR1_G := 255;
-        COLOR2_G := 0;
+
     end;
 
     var
         DocNotCreated_G: Boolean;
-        ControlDocVisible_G: Boolean;
-        COLOR1_G: Integer;
-        COLOR2_G: Integer;
         NoOfMonthStyle_G: Text;
         DocumentNotCreatedErr: Label 'Document not yet created.';
         PlanningDocumentMsg: Label 'Planning Document';
-        ControlDocumentMsg: Label 'Control Document';
+
 
     procedure ShowPlanningLevels()
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
     begin
-        //if "Planning Document Created" = 0DT then
-        //  Error(Text007_G);
-
         PlanDocLevel_LT.Reset();
         PlanDocLevel_LT.FilterGroup(2);
         PlanDocLevel_LT.SetRange("Planning Document No.", Rec."No.");
@@ -630,12 +633,7 @@ page 5138640 "BET FN Planning Document"
         if PlanDocLevel_LT.FindFirst() then
             PlanView_LT.SetRange("Planning Document Level", PlanDocLevel_LT."Planning Document Level Index");
 
-        case Rec."Document Type" of
-            Rec."Document Type"::"Planning Document":
-                Page.Run(Page::"BET FN Planning View", PlanView_LT);
-            Rec."Document Type"::"Control Document":
-                Page.Run(Page::"BET FN Planning View OTB", PlanView_LT);
-        end;
+        Page.Run(Page::"BET FN Planning View", PlanView_LT);
     end;
 
     procedure CopyPlanningDocument()
@@ -645,6 +643,7 @@ page 5138640 "BET FN Planning Document"
         PlanDocMgmt_LC.CopyPlanningDocument(Rec, true);
     end;
 
+    [Obsolete('Pending removal', '22.3')]
     procedure CreateControlDocument()
     var
         ControlDocMgmt_LC: Codeunit "BET FN Control Document Mgt";
@@ -661,51 +660,32 @@ page 5138640 "BET FN Planning Document"
     procedure CreatePlanningDocument()
     var
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
-        msg_L: Text[30];
         CreateLevelsForPlanDocQst: Label 'Create Levels for Planning Document ?';
     begin
         Rec.TestField("Planning Document Created", 0DT);
         Rec.TestField("Financial Year");
-        if Rec."Document Type" = Rec."Document Type"::"Planning Document" then
-            msg_L := PlanningDocumentMsg
-        else
-            if Rec."Document Type" = Rec."Document Type"::"Control Document" then
-                msg_L := ControlDocumentMsg;
 
-        if Confirm(CreateLevelsForPlanDocQst, true, msg_L) then
+        if Confirm(CreateLevelsForPlanDocQst, true, PlanningDocumentMsg) then
             PlanDocMgmt_LC.CreatePlanningDocumentLevels(Rec);
     end;
 
     procedure GetReferenceValues()
     var
         CalcRefValue_LC: Codeunit "BET FN Reference Value Mgt";
-        Window_L: Dialog;
-        CalcActValuesLbl: Label 'Calc. actual values\@1@@@@@@@@@@@@@@@@@@@@@@';
         CalcRefValuesQst: Label 'Calculate Reference Values?';
     begin
         if Rec."Planning Document Created" = 0DT then
             Error(DocumentNotCreatedErr);
-        if Confirm(CalcRefValuesQst, false) then begin
-            //### für freie Kontrollbelege
-            if (Rec."Document Type" = Rec."Document Type"::"Control Document") and
-               (Rec."Related Planning Document No." = '') then
-                Window_L.Open(CalcActValuesLbl);
+        if Confirm(CalcRefValuesQst, false) then
             CalcRefValue_LC.CalcReferenceValueCube(Rec);
-        end;
     end;
 
     procedure ResetPlanningDocument()
     var
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
-        msg_L: Text[30];
         DeleteLevelsForPlanDocQst: Label 'Delete Levels for Planning Document ?';
     begin
-        if Rec."Document Type" = Rec."Document Type"::"Planning Document" then
-            msg_L := PlanningDocumentMsg
-        else
-            if Rec."Document Type" = Rec."Document Type"::"Control Document" then
-                msg_L := ControlDocumentMsg;
-        if Confirm(DeleteLevelsForPlanDocQst, false, msg_L) then
+        if Confirm(DeleteLevelsForPlanDocQst, false, PlanningDocumentMsg) then
             PlanDocMgmt_LC.ResetPlanningDocument(Rec);
     end;
 
@@ -754,11 +734,7 @@ page 5138640 "BET FN Planning Document"
     var
         ControlDocMgmt_LC: Codeunit "BET FN Control Document Mgt";
         DocumentExportedQst: Label 'Document already exported.\%1', Comment = '%1';
-        ProcedureNotAvailableErr: Label 'Procedure only available for control document.';
     begin
-        if Rec."Document Type" <> Rec."Document Type"::"Control Document" then
-            Error(ProcedureNotAvailableErr);
-
         if Rec."Planning Document Created" = 0DT then
             Error(DocumentNotCreatedErr);
 

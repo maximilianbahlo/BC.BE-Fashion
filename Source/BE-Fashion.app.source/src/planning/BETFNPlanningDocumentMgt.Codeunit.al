@@ -405,7 +405,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             Error(ChangingLevelsNotAllowedErr);
     end;
 
-    procedure CreateLevel(DateTime_P: DateTime; IndexCode_P: Code[10]; IndexTableNo_P: Integer; IndexDescription_P: Text[30]; DocNo_P: Code[20]; LevelVert_P: Integer)
+    procedure CreateLevel(DateTime_P: DateTime; IndexCode_P: Code[20]; IndexTableNo_P: Integer; IndexDescription_P: Text[30]; DocNo_P: Code[20]; LevelVert_P: Integer)
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -706,7 +706,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                     if TotalLevels_L = 1 then begin
                                         InsertIntoPlanningValueCube(PlanView_LT, PlanDocLevelBuffer_LT, Date_LT."Period Start", firstmonth_L, LastDatePlan_L, PlanCubeEntryNo_L);
                                         PlanDocDateRef_LT.Get(PlanDoc_PT."No.", Date_LT."Period Start");
-                                        PlanView_LT."Timestamp Reference Values" := PlanDoc_PT."Timestamp Reference Values";
                                         InsertIntoReferenceValueCube(PlanView_LT, PlanDocLevelBuffer_LT, PlanDocDateRef_LT."Reference Date",
                                                                      firstmonth_L, false, LastDateRef_L, PlanCubeEntryNo_L);
 
@@ -743,11 +742,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
         //### 070814 : korrekte Anzahl Zeilen/Datumszeilen für jede Ebene berechnen:
         CountLinesPerLevel(PlanDoc_PT);
-
-
-        //### Anfangsbestand berechnen:
-        if PlanSetup_LT."Calc. Start Inventory" then    //### BEDAV LINK 110111
-            CalcRefValue_LC.GetStartInventory(PlanDoc_PT);
 
         PlanDoc_PT.Modify();
     end;
@@ -877,7 +871,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             until PlanDocLevel_LT.Next() = 0;
 
         Window_L.Close();
-        //### ...070814
     end;
 
     procedure CountLinesPerLevel(PlanDoc_PT: Record "BET FN Planning Document")
@@ -1175,18 +1168,9 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         //### Vergleich mit Planwert-Cube
         PlanView1_LT.SetRange("To Update (Plan)", false);
         PlanView1_LT.SetFilter("Timestamp Planning Values", '<%1', PlanDoc_LT."Timestamp Planning Values");
-        //PlanView1_LT.SetRange(Fixed, false);
 
         if not PlanView1_LT.IsEmpty() then begin   //### veraltete Viewdaten gefunden (Gesamtbeleg)
             PlanView1_LT.FindFirst();
-
-            //### BEDASV ASH 141111 : deaktiviert
-            //### bei Einkaufsplanung die Ist-Zeilen auf Datumsebene nicht aktualisieren!!
-            //if (PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Control Document") AND
-            //   PlanFunctions_LC.CheckActualLine(PlanDoc_LT, PlanView1_LT.Date) AND
-            //   (PlanView1_LT.Date <> 0D) then
-            //  exit;
-
             PlanDocLevel_LT.Reset();
             //### befinden sich veraltete Daten in unserer Ebene? (Views mit Datum älter als Ebenendatum)
             if PlanDocLevel_LT.Get(PlanView1_LT."Planning Document No.", PlanView1_LT."Planning Document Level") then begin
@@ -1229,9 +1213,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                 mcounter1_L := 0;
                                 mcounter2_L := 0;
                                 repeat
-                                    //if i_L MOD (10 * counter_L) = 0 then   // bei jeweils 10%
-                                    //  Window_L.Update(1, i_L DIV counter_L * 100);
-
                                     Window_L.Update(1, Round(i_L / counter_L * 9999, 1));
 
                                     //### zugehörigen Cube-Datensatz holen
@@ -1480,10 +1461,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
         //### alle Elemente der aktuellen Ebene filtern, welche aktualisiert werden sollen
         if PlanView1_LT.FindSet() then begin
-
             Window_L.Open(UpdateValuesLbl);
-            i_L := 1;
-            Total_L := PlanView1_LT.Count();
 
             PlanDocLevel_LT.Reset();
             PlanDocLevel_LT.SetRange("Planning Document No.", PlanView1_LT."Planning Document No.");
@@ -1937,9 +1915,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanDoc_PT."Timestamp Planning Values" := 0DT;
         PlanDoc_PT."Planning Values Exported" := 0DT;
         PlanDoc_PT."Last Alteration" := 0DT;
-        PlanDoc_PT."Last Update Control Doc." := 0DT;
-        if PlanDoc_PT."Document Type" = PlanDoc_PT."Document Type"::"Planning Document" then
-            PlanDoc_PT."Distribution Type" := PlanDoc_PT."Distribution Type"::Vergleichswerte;
+        PlanDoc_PT."Distribution Type" := PlanDoc_PT."Distribution Type"::Vergleichswerte;
         PlanDoc_PT.Status := PlanDoc_PT.Status::Open;
         PlanDoc_PT.Modify();
         Window_L.Close();
@@ -1961,7 +1937,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
         //### dann Beleg zum Kopieren aussuchen und Ebenen kopieren:
         PlanDoc_LT.Reset();
-        PlanDoc_LT.SetRange("Document Type", PlanDoc_PT."Document Type");
         PlanDoc_LT.SetFilter("No.", '<>%1', PlanDoc_PT."No.");
         if Page.RunModal(Page::"BET FN Planning Documents", PlanDoc_LT) = Action::LookupOK then begin
 
@@ -1988,7 +1963,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                     PlanDocLevelNew_LT.Init();
                     PlanDocLevelNew_LT.TransferFields(PlanDocLevel_LT);
                     PlanDocLevelNew_LT."Planning Document No." := PlanDoc_PT."No.";
-                    PlanDocLevelNew_LT."Document Level Buffer Created" := false;
                     PlanDocLevelNew_LT.Insert();
                     PlanDocLevelNew_LT.CheckPathEnd(PlanDocLevelNew_LT);
                     PlanDocLevelNew_LT.Modify();
@@ -2118,12 +2092,8 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanDocDest_LT.Description := '';  // 'Kopie von Beleg ' + PlanDocSrc_PT."No.";
         PlanDocDest_LT."Is Copy" := true;
         PlanDocDest_LT."Copy From Document No." := PlanDocSrc_PT."No.";
-        PlanDocDest_LT."Fixed Value" := PlanDocDest_LT."Fixed Value"::Umsatz;
-
-        //### BEDAV LINK 111114...
         PlanDocDest_LT.Status := PlanDocDest_LT.Status::Open;
         PlanDocDest_LT."Planning Values Exported" := 0DT;
-        //### ...BEDAV LINK 111114
 
         PlanDocDest_LT.Insert();
 

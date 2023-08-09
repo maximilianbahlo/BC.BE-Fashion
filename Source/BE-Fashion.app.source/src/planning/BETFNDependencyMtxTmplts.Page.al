@@ -15,6 +15,10 @@ page 5138662 "BET FN Dependency Mtx Tmplts"
     PageType = List;
     SourceTable = "BET FN Dependency Matrix Tmplt";
 
+    ObsoleteState = Pending;
+    ObsoleteTag = '22.3';
+    ObsoleteReason = '#19247 Pending removal - page will be removed in future updates';
+
     layout
     {
         area(content)

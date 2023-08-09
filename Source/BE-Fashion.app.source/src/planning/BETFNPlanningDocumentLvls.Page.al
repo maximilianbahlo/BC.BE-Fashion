@@ -259,7 +259,7 @@ page 5138644 "BET FN Planning Document Lvls"
         Rec.FilterGroup(0);
 
         FunctionEnable_G := PlanDoc_GT."Planning Document Created" = 0DT;
-        CurrPage.Caption(Format(PlanDoc_GT."Document Type") + LevelLbl);
+        CurrPage.Caption(PlanDoc_GT.TableCaption() + LevelLbl);
 
         PlanDocLevel_LT.Reset();
 
@@ -364,20 +364,12 @@ page 5138644 "BET FN Planning Document Lvls"
     procedure OpenPlanningView(PlanDocLevel_PT: Record "BET FN Planning Document Level")
     var
         PlanView_LT: Record "BET FN Planning View";
-        PlanDoc_LT: Record "BET FN Planning Document";
     begin
         PlanView_LT.Reset();
         PlanView_LT.SetCurrentKey("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
         PlanView_LT.SetRange("Planning Document No.", PlanDocLevel_PT."Planning Document No.");
         PlanView_LT.SetRange("Planning Document Level", PlanDocLevel_PT."Planning Document Level Index");
-
-        if PlanDoc_LT.Get(PlanDocLevel_PT."Planning Document No.") then
-            case PlanDoc_LT."Document Type" of
-                PlanDoc_LT."Document Type"::"Planning Document":
-                    Page.Run(Page::"BET FN Planning View", PlanView_LT);
-                PlanDoc_LT."Document Type"::"Control Document":
-                    Page.Run(Page::"BET FN Planning View OTB", PlanView_LT);
-            end;
+        Page.Run(Page::"BET FN Planning View", PlanView_LT);
     end;
 }
 

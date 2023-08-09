@@ -36,6 +36,11 @@ page 5138648 "BET FN Financial Year"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the End Date.';
                 }
+                field("Reference Period"; Rec."Reference Period")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reference Period.';
+                }
             }
         }
     }

@@ -14,6 +14,9 @@ codeunit 5138635 "BET FN Control Document Mgt"
     // 
     // BEDAV ASH 141103 : Erstellen Kontrollbeleg - RefCube-Zeilen: gleiche Zeilennummer wie PlanCube verwenden
 
+    ObsoleteState = Pending;
+    ObsoleteTag = '22.3';
+    ObsoleteReason = '#19247 Pending removal - codeunit will be removed in future updates';
 
     trigger OnRun()
     begin
@@ -29,7 +32,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
         PlanView_LT: Record "BET FN Planning View";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
         RefValueMgmt_LC: Codeunit "BET FN Reference Value Mgt";
-        NewDocNo_L: Code[10];
+        NewDocNo_L: Code[20];
         ShowNewDocumentQst: Label 'Show new document %1 ?', Comment = '%1';
         CreateControlDocumentQst: Label 'Create control document?';
     begin
@@ -820,13 +823,9 @@ codeunit 5138635 "BET FN Control Document Mgt"
         StartDate_L: Date;
         EndDate_L: Date;
         SeasonFilter_L: Text[250];
-        StartInvQty_L: Decimal;
-        StartInvSales_L: Decimal;
-        StartInvCost_L: Decimal;
-        datetime1_L: DateTime;
         IndexFilterCode_L: Code[20];
         Filtertext_L: Text[1024];
-        FilterWithoutDate_L: Text;
+        FilterWithoutDate_L: Text[1024];
         CalculateActualValuesTxt: Label 'Calculate actual values...\@1@@@@@@@@@@@@@@@@@@@@@@@@@';
     begin
         //### Berechnung der IST-Werte
@@ -847,7 +846,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
                 TempDateRef_LTT.Insert();
             until DateRef_LT.Next() = 0;
 
-        datetime1_L := CurrentDateTime();
+
 
         //### künftige Saisons nicht mit beachten:
         if PlanSetup_LT."No Future Seasons" and (PlanDoc_PT."Planning Season" <> '') then
@@ -1136,12 +1135,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
                 FieldRef_L := RecRef_L.Field(PlanStat_LT.FieldNo("FSE Inventory Value (Cost)"));  //### EK Bestand
                 FieldRef_L.CalcField();
                 RefCube_LT."Actual Cost Init. Inv." := FieldRef_L.Value();
-                //end else begin
-                //### AB = EB Vormonat
-                //  RefCube_LT."Actual Qty. Init. Inv." := StartInvQty_L;
-                //  RefCube_LT."Actual Sales Init. Inv." := StartInvSales_L;
-                //  RefCube_LT."Actual Cost Init. Inv." := StartInvCost_L;
-                //end;
 
 
                 //### EB berechnen:
@@ -1154,17 +1147,14 @@ codeunit 5138635 "BET FN Control Document Mgt"
                 FieldRef_L := RecRef_L.Field(PlanStat_LT.FieldNo("FSE Inventory Quantity"));      //### Menge Bestand
                 FieldRef_L.CalcField();
                 RefCube_LT."Actual Qty. Closing Inv." := FieldRef_L.Value();
-                StartInvQty_L := RefCube_LT."Actual Qty. Closing Inv.";
 
                 FieldRef_L := RecRef_L.Field(PlanStat_LT.FieldNo("FSE Inventory Value"));         //### VK Bestand
                 FieldRef_L.CalcField();
                 RefCube_LT."Actual Sales Closing Inv." := FieldRef_L.Value();
-                StartInvSales_L := RefCube_LT."Actual Sales Closing Inv.";
 
                 FieldRef_L := RecRef_L.Field(PlanStat_LT.FieldNo("FSE Inventory Value (Cost)"));  //### EK Bestand
                 FieldRef_L.CalcField();
                 RefCube_LT."Actual Cost Closing Inv." := FieldRef_L.Value();
-                StartInvCost_L := RefCube_LT."Actual Cost Closing Inv.";
 
                 //### AB+EB ab Folgemonat des akt. Monats auf 0 setzen:
                 if TempDateRef_LTT.Date > CalcDate('<-CM>', WorkDate()) then begin
@@ -1700,7 +1690,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
             Database::"BET FN Brand":   //### Marke
                 if Brand_LT.Get(Code_P) then
                     Page.RunModal(0, Brand_LT);
-                    
+
             Database::"BET FN Main Waregroup":   //### HWG
                 if MainWG_LT.Get(Code_P) then
                     Page.RunModal(0, MainWG_LT);

@@ -40,11 +40,15 @@ page 5138649 "BET FN Planning Type"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Company Plan.';
+                    Visible = false;
+                    Editable = false;
                 }
                 field("Purchase Plan"; Rec."Purchase Plan")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Purchase Plan.';
+                    Visible = false;
+                    Editable = false;
                 }
                 field(Level1; Rec.Level1)
                 {
@@ -90,6 +94,21 @@ page 5138649 "BET FN Planning Type"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Auto Filter On Level Changing.';
+                }
+                field("Dim. Assign. per Purchaser"; Rec."Dim. Assign. per Purchaser")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Dim. Assign. per Purchaser.';
+                }
+                field("Check Dim. Assign. Table"; Rec."Check Dim. Assign. Table")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies whether to check then Dim. Assign. Table.';
+                }
+                field("Calculation Type"; Rec."Calculation Type")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculation Type.';
                 }
             }
         }

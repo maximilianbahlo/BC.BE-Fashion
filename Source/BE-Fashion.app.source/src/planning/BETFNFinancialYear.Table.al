@@ -33,6 +33,12 @@ table 5138636 "BET FN Financial Year"
             DataClassification = CustomerContent;
             Caption = 'End Date';
         }
+        field(12; "Reference Period"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Reference Period';
+            TableRelation = "BET FN Financial Year";
+        }
     }
 
     keys

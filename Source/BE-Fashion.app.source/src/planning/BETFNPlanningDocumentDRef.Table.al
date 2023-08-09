@@ -32,11 +32,19 @@ table 5138647 "BET FN Planning Document D Ref"
         {
             DataClassification = CustomerContent;
             Caption = 'Percentage';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(1005; Weight; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Weight';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.3';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
 
             trigger OnValidate()
             begin
@@ -57,6 +65,7 @@ table 5138647 "BET FN Planning Document D Ref"
     {
     }
 
+    [Obsolete('Pending removal', '22.3')]
     procedure CheckPercentage()
     var
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
