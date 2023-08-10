@@ -188,6 +188,18 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
             Caption = 'Ship-to Code';
             TableRelation = "Ship-to Address".Code where("Customer No." = field("Source No."));
         }
+        field(5079200; "BET FN Item No. 2"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Item No. 2';
+            TableRelation = Item."No. 2" where("No." = field("Item No."));
+        }
+        field(5079201; "BET FN Vendor Item No."; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Vendor Item No.';
+            TableRelation = Item."Vendor Item No." where("No." = field("Item No."));
+        }
         #region [intercompany]
         field(5232661; "BET FN Is Intercompany Sale"; Boolean)
         {

@@ -38,6 +38,11 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                 ApplicationArea = All;
                 Tooltip = 'Specifies the EAN Code.';
             }
+            field("BET FN Item No. 2"; Rec."BET FN Item No 2")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Item No. 2';
+            }
         }
 
         addafter("Reason Code")
