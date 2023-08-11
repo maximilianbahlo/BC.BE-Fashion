@@ -244,6 +244,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         // ..beterna DAN 27.09.17
 
         Barcode_P := '';
+        OnAfterInsertEANFromBarcodeToTransLine(TransferHeader_PT, TransferLine_LT, IsCancel_P);
     end;
 
     procedure InsertTransLineFromScanfield(var Barcode_P: Code[20]; TransferHeader_PT: Record "Transfer Header"; IsCancel_P: Boolean)
@@ -669,6 +670,11 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         if BETFNWhseReceiptPHeader.Get(Barcode_P) then
             exit(Database::"BET FN Whse. Receipt P. Header");
         exit(0);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertEANFromBarcodeToTransLine(TransferHeader: Record "Transfer Header"; var TransferLine: Record "Transfer Line"; IsCancel: Boolean)
+    begin
     end;
 
 }
