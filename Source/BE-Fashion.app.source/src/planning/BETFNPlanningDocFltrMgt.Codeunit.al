@@ -15,6 +15,7 @@ codeunit 5138634 "BET FN Planning Doc Fltr Mgt"
         DateFilterActivated_G: Boolean;
         DateFilter_G: Text[1024];
         QuickAccess_G: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6;
+        ViewEntryNoStack_G: array[10] of Integer;
 
     procedure SetFilterValues(IndexFilterArray_P: array[10] of Text; DateFilterActivated_P: Boolean; DateFilter_P: Text[1024]; QuickAccess_P: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6)
     var
@@ -39,5 +40,45 @@ codeunit 5138634 "BET FN Planning Doc Fltr Mgt"
         DateFilter_R := DateFilter_G;
         QuickAccess_R := QuickAccess_G;
     end;
+
+    procedure SetViewEntryNoToStack(ViewEntryNo_P: Integer)
+    var
+        Continue: Boolean;
+        i: Integer;
+    begin
+        Continue := true;
+        i := 0;
+        while Continue do begin
+            i += 1;
+            if i > ArrayLen(ViewEntryNoStack_G) then      // Abbruch, wenn Arrayende erreicht
+                exit;
+
+            if ViewEntryNoStack_G[i] = 0 then begin
+                ViewEntryNoStack_G[i] := ViewEntryNo_P;
+                Continue := false;
+            end;
+        end;
+    end;
+
+    procedure GetViewEntryNoFromStack(): Integer
+    var
+        Continue: Boolean;
+        i, ViewEntryNo : Integer;
+    begin
+        Continue := true;
+        i := ArrayLen(ViewEntryNoStack_G);
+        repeat
+            if ViewEntryNoStack_G[i] <> 0 then begin
+                ViewEntryNo := ViewEntryNoStack_G[i];
+                ViewEntryNoStack_G[i] := 0;             // Zeilennr. wieder aus Stapel löschen
+                exit(ViewEntryNo);
+            end;
+            i -= 1;
+            // Sonderfall beim ersten Planbeleg mit Zeilennummer 0:
+            if i = 0 then
+                exit(0);
+        until Continue = false;
+    end;
+
 }
 

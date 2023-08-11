@@ -191,25 +191,25 @@ table 5138649 "BET FN Planning View"
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Sales Amount Net';
-            Description = 'Plan, BEDAV ASH 150727';
+            Description = 'Plan';
         }
         field(2014; "Plan Gross Profit"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Gross Profit';
-            Description = 'Plan, BEDAV ASH 150727';
+            Description = 'Plan';
         }
         field(2015; "Plan Gross Profit Rate %"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Gross Profit Rate %';
-            Description = 'Plan, BEDAV ASH 150727';
+            Description = 'Plan';
         }
         field(2016; "Plan Sales Percentage"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Sales Percentage';
-            Description = 'Plan, BEDAV ASH 160107';
+            Description = 'Plan';
 
             trigger OnValidate()
             begin
@@ -670,6 +670,10 @@ table 5138649 "BET FN Planning View"
             Caption = 'Plan S.Price Init. Inv.';
             Description = 'Plan';
 
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.4';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+
             trigger OnValidate()
             begin
                 CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan S.Price Init. Inv."), FieldNo("Plan S.Price Init. Inv."), xRec);
@@ -680,6 +684,10 @@ table 5138649 "BET FN Planning View"
             DataClassification = CustomerContent;
             Caption = 'Plan S.Price Closing Inv.';
             Description = 'Plan';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.4';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(2410; "Plan P.Price Sales"; Decimal)
         {
@@ -709,6 +717,10 @@ table 5138649 "BET FN Planning View"
             Caption = 'Plan P.Price Init. Inv.';
             Description = 'Plan';
 
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.4';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+
             trigger OnValidate()
             begin
                 CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan P.Price Init. Inv."), FieldNo("Plan P.Price Init. Inv."), xRec);
@@ -719,6 +731,10 @@ table 5138649 "BET FN Planning View"
             DataClassification = CustomerContent;
             Caption = 'Plan P.Price Closing Inv.';
             Description = 'Plan';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.4';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(2510; "Plan Inv. Turnover"; Decimal)
         {
@@ -820,6 +836,10 @@ table 5138649 "BET FN Planning View"
             Caption = 'Plan Calc. Init. Inv. %';
             Description = 'Plan';
 
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.4';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+
             trigger OnValidate()
             begin
                 CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Calc. Init. Inv. %"), FieldNo("Plan Calc. Init. Inv. %"), xRec);
@@ -831,10 +851,26 @@ table 5138649 "BET FN Planning View"
             Caption = 'Plan Calc. Closing Inv. %';
             Description = 'Plan';
 
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.4';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+
             trigger OnValidate()
             begin
                 CalcPlanValues_GC.EnterFromViewTable(Rec, FieldNo("Plan Calc. Closing Inv. %"), FieldNo("Plan Calc. Closing Inv. %"), xRec);
             end;
+        }
+        field(2660; "Plan Sales Order Amount"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Sales Order Amount';
+            Description = 'Plan - Auftragseingang';
+        }
+        field(2661; "Plan Sales Order Qty."; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Sales Order Qty.';
+            Description = 'Plan - Auftragseingang';
         }
         field(3010; "Ref. Sales Amount"; Decimal)
         {
@@ -1029,12 +1065,20 @@ table 5138649 "BET FN Planning View"
             DataClassification = CustomerContent;
             Caption = 'Ref. S.Price Init. Inv.';
             Description = 'Vorjahr';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.4';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(3350; "Ref. S.Price Closing Inv."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. S.Price Closing Inv.';
             Description = 'Vorjahr';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.4';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(3410; "Ref. P.Price Sales"; Decimal)
         {
@@ -1053,12 +1097,20 @@ table 5138649 "BET FN Planning View"
             DataClassification = CustomerContent;
             Caption = 'Ref. P.Price Init. Inv.';
             Description = 'Vorjahr';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.4';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(3450; "Ref. P.Price Closing Inv."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. P.Price Closing Inv.';
             Description = 'Vorjahr';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.4';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(3510; "Ref. Inv. Turnover"; Decimal)
         {
@@ -1089,12 +1141,32 @@ table 5138649 "BET FN Planning View"
             DataClassification = CustomerContent;
             Caption = 'Ref. Calc. Init. Inv. %';
             Description = 'Vorjahr';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.4';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(3560; "Ref. Calc. Closing Inv. %"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Ref. Calc. Closing Inv. %';
             Description = 'Vorjahr';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.4';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+        }
+        field(3570; "Ref. Sales Order Amount"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ref. Sales Order Amount';
+            Description = 'Vorjahr - Auftragseingang';
+        }
+        field(3571; "Ref. Sales Order Qty."; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ref. Sales Order Qty.';
+            Description = 'Vorjahr - Auftragseingang';
         }
         field(3700; "Purch. Order Outst. Qty."; Decimal)
         {
@@ -1118,217 +1190,221 @@ table 5138649 "BET FN Planning View"
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Sales Amount';
-            Description = 'Kontrollbeleg - Ist';
+            Description = 'Ist';
         }
         field(4001; "Actual Sal. Am. Discount"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Sal. Am. Discount';
-            Description = 'Kontrollbeleg - Ist';
+            Description = 'Ist';
         }
         field(4002; "Actual Gross Sales Pr. Red."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Gross Sales Pr. Red.';
-            Description = 'Kontrollbeleg - Ist';
+            Description = 'Ist';
         }
         field(4003; "Actual Sales Am. Purchase"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Sal. Am. Purch.';
-            Description = 'Kontrollbeleg - Ist';
+            Description = 'Ist';
         }
         field(4004; "Actual Sales Init. Inv."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Sales Init. Inv.';
-            Description = 'Kontrollbeleg - Ist';
+            Description = 'Ist';
         }
         field(4005; "Actual Sales Closing Inv."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Sales Closing Inv.';
-            Description = 'Kontrollbeleg - Ist';
+            Description = 'Ist';
         }
         field(4006; "Actual Sales Amount Net"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Sales Amount Net';
-            Description = 'Kontrollbeleg - Ist';
+            Description = 'Ist';
         }
         field(4010; "Actual Cost of Sales"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Cost of Sales';
-            Description = 'Kontrollbeleg - Ist';
+            Description = 'Ist';
         }
         field(4011; "Actual Cost Am. Purchase"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Cost Am. Purchase';
-            Description = 'Kontrollbeleg - Ist';
+            Description = 'Ist';
         }
         field(4012; "Actual Cost Init. Inv."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Cost Init. Inv.';
-            Description = 'Kontrollbeleg - Ist';
+            Description = 'Ist';
         }
         field(4013; "Actual Cost Closing Inv."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Cost Inv.';
-            Description = 'Kontrollbeleg - Ist';
+            Description = 'Ist';
         }
         field(4020; "Actual Qty. Sale"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Qty. Turnover';
-            Description = 'Kontrollbeleg - Ist';
+            Description = 'Ist';
         }
         field(4021; "Actual Qty. Purchase"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Qty. Purchase';
-            Description = 'Kontrollbeleg - Ist';
+            Description = 'Ist';
         }
         field(4022; "Actual Qty. Init. Inv."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Qty. Init. Inv.';
-            Description = 'Kontrollbeleg - Ist';
+            Description = 'Ist';
         }
         field(4023; "Actual Qty. Closing Inv."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Actual Qty. Closing Inv.';
-            Description = 'Kontrollbeleg - Ist';
+            Description = 'Ist';
         }
         field(5000; "Free Purchase Limit"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Free Purchase Limit';
             Description = 'Kontrollbeleg - freies Limit';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.4';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
         }
         field(6000; "Plan Target Sales Amount"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Sales Amount';
-            Description = 'Kontrollbeleg - Vorgabe';
+            Description = 'Vorgabe';
         }
         field(6001; "Plan Target Sales Am. Net"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Sales Am. Net';
-            Description = 'Kontrollbeleg - Vorgabe';
+            Description = 'Vorgabe';
         }
         field(6002; "Plan Target Discount"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Discount';
-            Description = 'Kontrollbeleg - Vorgabe';
+            Description = 'Vorgabe';
         }
         field(6003; "Plan Target Discount Net"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Discount Net';
-            Description = 'Kontrollbeleg - Vorgabe';
+            Description = 'Vorgabe';
         }
         field(6004; "Plan Target Sales Init. Inv."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Sales Init. Inv.';
-            Description = 'Kontrollbeleg - Vorgabe';
+            Description = 'Vorgabe';
         }
         field(6005; "Plan Target Sales Closing Inv."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Sales Inv.';
-            Description = 'Kontrollbeleg - Vorgabe';
+            Description = 'Vorgabe';
         }
         field(6006; "Plan Target G.S.P. Reduction"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target G.S.P. Reduction';
-            Description = 'Kontrollbeleg - Vorgabe';
+            Description = 'Vorgabe';
         }
         field(6007; "Plan Target Sal. Am. Purch."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Sal. Am. Purch.';
-            Description = 'Kontrollbeleg - Vorgabe';
+            Description = 'Vorgabe';
         }
         field(6010; "Plan Target Qty. Sale"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Qty. Turnover';
-            Description = 'Kontrollbeleg - Vorgabe';
+            Description = 'Vorgabe';
         }
         field(6011; "Plan Target Qty. Init. Inv."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Qty. Init. Inv.';
-            Description = 'Kontrollbeleg - Vorgabe';
+            Description = 'Vorgabe';
         }
         field(6012; "Plan Target Qty. Closing Inv."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Qty. Closing Inv.';
-            Description = 'Kontrollbeleg - Vorgabe';
+            Description = 'Vorgabe';
         }
         field(6013; "Plan Target Qty. Purchase"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Qty. Purchase';
-            Description = 'Kontrollbeleg - Vorgabe';
+            Description = 'Vorgabe';
         }
         field(6020; "Plan Target Cost of Sales"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Cost of Sales';
-            Description = 'Kontrollbeleg - Vorgabe';
+            Description = 'Vorgabe';
         }
         field(6021; "Plan Target Cost Init. Inv."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Cost Init. Inv.';
-            Description = 'Kontrollbeleg - Vorgabe';
+            Description = 'Vorgabe';
         }
         field(6022; "Plan Target Cost Closing Inv."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Cost Inv.';
-            Description = 'Kontrollbeleg - Vorgabe';
+            Description = 'Vorgabe';
         }
         field(6023; "Plan Target Cost Am. Purch."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Plan Target Cost Val. Purch.';
-            Description = 'Kontrollbeleg - Vorgabe';
+            Description = 'Vorgabe';
         }
         field(10000; "Proj. Sales Closing Inv."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Proj. Sales Closing Inv.';
-            Description = 'Kontrollbeleg: Hochrechnung';
+            Description = 'Hochrechnung';
         }
         field(10001; "Proj. Cost Closing Inv."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Proj. Cost Closing Inv.';
-            Description = 'Kontrollbeleg: Hochrechnung';
+            Description = 'Hochrechnung';
         }
         field(10002; "Proj. Qty. Closing Inv."; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Proj. Qty. Closing Inv.';
-            Description = 'Kontrollbeleg: Hochrechnung';
+            Description = 'Hochrechnung';
         }
         field(10003; "Proj. Sales Amount"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Proj. Sales Amount';
-            Description = 'Kontrollbeleg: Hochrechnung';
+            Description = 'Hochrechnung';
         }
     }
 
@@ -1378,8 +1454,13 @@ table 5138649 "BET FN Planning View"
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
         AlterationOfFixedLinesNotAllowedErr: Label 'Alteration of fixed lines not allowed.';
+        IsHandled: Boolean;
     begin
-        //### Ändern von Ist-Zeilen unterbinden
+        OnBeforeModify(Rec, xRec, IsHandled);
+        if IsHandled then
+            exit;
+
+        // Ändern von Ist-Zeilen unterbinden
         PlanDoc_LT.Get("Planning Document No.");
 
         if PlanFunctions_LC.CheckActualLine(PlanDoc_LT, Date) then begin
@@ -1407,6 +1488,8 @@ table 5138649 "BET FN Planning View"
         Plan_Menge_AB_L: Decimal;
         Plan_EK_AB_L: Decimal;
     begin
+        exit;
+
         //### wenn Datumsebene, dann Lager berechnen
         if Date <> 0D then begin
             PlanView_LT.Reset();
@@ -1443,6 +1526,13 @@ table 5138649 "BET FN Planning View"
                 until PlanView_LT.Next() = 0;
             end;
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModify(var BETFNPlanningView: Record "BET FN Planning View"; xBETFNPlanningView: Record "BET FN Planning View"; var IsHandled: Boolean)
+    var
+    begin
+
     end;
 }
 

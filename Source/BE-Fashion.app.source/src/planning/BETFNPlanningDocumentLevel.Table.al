@@ -41,6 +41,16 @@ table 5138643 "BET FN Planning Document Level"
             DataClassification = CustomerContent;
             Caption = 'Layout Template Code';
             TableRelation = "BET FN Planning Layout Tmplt";
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.4';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+        }
+        field(6; "Layout Template"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Layout Template';
+            TableRelation = "BET FN Planning Layout Tmplt";
         }
         field(321; "Timestamp Planning Values"; DateTime)
         {

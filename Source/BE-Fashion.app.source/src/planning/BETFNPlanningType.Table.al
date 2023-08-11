@@ -189,6 +189,18 @@ table 5138648 "BET FN Planning Type"
             DataClassification = CustomerContent;
             Caption = 'Calculation Type';
             Description = 'which calculation model is used';
+
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.4';
+            ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+        }
+        field(125; "Type of Calculation"; Option)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Type of Calculation';
+            Description = 'which calculation model is used';
+            OptionMembers = " ",SalesPlan,PurchasePlan,SalesOrderPlan,Quantity;
+            OptionCaption = ' ,SalesPlan,PurchasePlan,SalesOrderPlan,Quantity';
         }
     }
 

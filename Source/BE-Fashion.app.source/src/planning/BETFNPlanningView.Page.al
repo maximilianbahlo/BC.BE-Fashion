@@ -5,10 +5,6 @@
 /// </summary>
 page 5138653 "BET FN Planning View"
 {
-    // BEDAV ASH 141103 : nach Top-Down Verteilungsart aktualisieren (VJ --> Plan)
-    // BEDAV ASH 160107 : Umsatzanteile % (Plan/VJ)
-    // BEDAV ASH 160122 : Zeileninfofeld
-
     ApplicationArea = All;
     UsageCategory = Administration;
     Caption = 'Planning View';
@@ -25,8 +21,6 @@ page 5138653 "BET FN Planning View"
         {
             group(Control5079203)
             {
-                //The GridLayout property is only supported on controls of type Grid
-                //GridLayout = Rows;
                 ShowCaption = false;
                 field("Level Text"; LevelText_G)
                 {
@@ -34,7 +28,6 @@ page 5138653 "BET FN Planning View"
                     Tooltip = 'Specifies the Level Text.';
                     Caption = 'Level:';
                     Editable = false;
-                    Width = 1200;
                 }
                 field("Filter Text"; FilterText_G)
                 {
@@ -43,7 +36,6 @@ page 5138653 "BET FN Planning View"
                     AssistEdit = false;
                     Caption = 'Filters:';
                     Editable = false;
-                    Width = 5000;
                 }
                 field("Fixed Block"; FixedBlock_G)
                 {
@@ -66,7 +58,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Distribution Type.';
                     Caption = 'Distribution Type';
-                    OptionCaption = 'Reference Values,Planning Values,Equal,Percent';
+                    OptionCaption = 'Reference Values,Planning Values,Distribution Template';
 
                     trigger OnValidate()
                     begin
@@ -86,7 +78,7 @@ page 5138653 "BET FN Planning View"
                     Tooltip = 'Specifies the LineInformation.';
                     Caption = 'Line information';
                     Editable = false;
-                    Visible = false;
+                    Visible = LineInfoVisible_G;
                 }
             }
             repeater(Control1117300000)
@@ -96,6 +88,7 @@ page 5138653 "BET FN Planning View"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Fixed.';
+                    Visible = ShowFixed_G;
 
                     trigger OnValidate()
                     begin
@@ -1241,7 +1234,7 @@ page 5138653 "BET FN Planning View"
 
         PlanFunctions_LC.GetDescriptionArray(Rec, PlanDoc_GT, DescrArray_G, DescrOptions_G, LineInformation_G);
 
-        SetRefCaptions();   //### Vgl.-Captions anpassen
+        SetRefCaptions();   // Vgl.-Captions anpassen
         ShowDim();
         CalculateSummary(Rec);
 
@@ -1252,15 +1245,13 @@ page 5138653 "BET FN Planning View"
     var
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
     begin
-        //### BEDAV ASH 160122...
         PlanFunctions_LC.GetDescriptionArray(Rec, PlanDoc_GT, DescrArray_G, DescrOptions_G, LineInformation_G);
         if LineInfoVisible_G and (LineInformation_G <> '') then
             CurrPage.Caption(BaseCaption_G + ' +++ ' + LineInformation_G)
         else
             CurrPage.Caption(BaseCaption_G);
-        //### ...BEDAV ASH 160122
 
-        //### Datumsbeschreibung:
+        // Datumsbeschreibung:
         if PlanDoc_GT."Show Date Description" then
             if TempDate_GTT.Get(PlanDoc_GT."Date Unit", Rec.Date) then
                 DateDescription_G := TempDate_GTT."Period Name"
@@ -1268,13 +1259,22 @@ page 5138653 "BET FN Planning View"
                 DateDescription_G := '';
 
         UpdateLineColour();
+
+        if PlanDoc_GT."Auto Filter On Level Changing" then begin
+            PlanViewFilter_GT.FilterGroup(2);
+            IF PlanViewFilter_GT.GetFilters <> '' then begin
+                Rec.FilterGroup(2);
+                Rec.CopyFilters(PlanViewFilter_GT);
+                Rec.FilterGroup(0);
+            end;
+            PlanViewFilter_GT.FilterGroup(0);
+        end;
     end;
 
     trigger OnModifyRecord(): Boolean
     begin
-        UndoEnable_G := true;
-        RedoEnable_G := false;
-        Rec.Changed := true;
+        if (Rec.Fixed = xRec.Fixed) then
+            Rec.Changed := true;
     end;
 
     trigger OnOpenPage()
@@ -1287,64 +1287,63 @@ page 5138653 "BET FN Planning View"
         PlanSetup_LT.Get();
 
         PlanFunctions_LC.InitPlanningStatistic();
-        LockFilters();  //### die übergebenen Filter auf Filterebene 2 heben
+        LockFilters();  // die übergebenen Filter auf Filterebene 2 heben
 
-        //### bei Belegart Kontrolle das Umschalten der Vgl.-Zeile ausschalten
         Rec.FilterGroup(2);
         PlanDoc_LT.Get(Rec.GetFilter("Planning Document No."));
         DistributionType_G := PlanDoc_LT."Distribution Type";
         Rec.FilterGroup(0);
         PlanDoc_GT := PlanDoc_LT;
 
-        //### temp. Datumstabelle aufbauen mit Datum und Monatsbeschreibungen (für optionale Angabe der Monatsnamen):
+        // temp. Datumstabelle aufbauen mit Datum und Monatsbeschreibungen (für optionale Angabe der Monatsnamen):
         PlanFunctions_LC.CreateDateDescriptions(TempDate_GTT, PlanDoc_LT);
 
-        //### Caption anpassen:
-        CurrPage.Caption(PlanDoc_LT."No." + ' - ' + Format(PlanDoc_LT."Document Type"));
+        // Caption anpassen:
+        CurrPage.Caption(PlanDoc_LT."No.");
 
-        //### Caption des Fensters um Belegbeschreibung erweitern
+        // Caption des Fensters um Belegbeschreibung erweitern
         if PlanDoc_LT.Description <> '' then
             CurrPage.Caption(CurrPage.Caption() + ' - ' + PlanDoc_LT.Description);
 
-        //### Geschäftsjahr:
+        // Geschäftsjahr:
         if PlanDoc_LT."Financial Year" <> '' then
             CurrPage.Caption(CurrPage.Caption() + ' - ' + PlanDoc_LT."Financial Year");
 
-        //### Caption des Fensters um Einkäufer erweitern
+        // Caption des Fensters um Einkäufer erweitern
         if PlanDoc_LT."Purchaser Code" <> '' then begin
             PlanDoc_LT.CalcFields("Purchaser Name");
             CurrPage.Caption(CurrPage.Caption() + ' - ' + PlanDoc_LT."Purchaser Name");
         end;
 
-        ChangeLevel(0);
+        if PlanDoc_LT."Planning Season" <> '' then
+            CurrPage.Caption(CurrPage.Caption() + ' - ' + PlanDoc_LT."Planning Season");
 
-        //### Einstellungen der Matrix prüfen und entsprechende Spalten fixieren
-        GetFixed();
+        ChangeLevel(0);
+        UpdateLines();
 
         PlanFunctions_LC.InitDescriptionOptions(PlanDoc_LT, DescrOptions_G);
 
-        //### bei automatischer Filterung die Standardfiterung und Schnellzugriff deaktivieren:
+        // bei automatischer Filterung die Standardfiterung und Schnellzugriff deaktivieren:
         PrevNextEnabled_G := (not PlanDoc_LT."Auto Filter On Level Changing");
 
-        //### Datumsfunktionen deaktivieren, wenn kein Datum verwendet wird:
+        // Datumsfunktionen deaktivieren, wenn kein Datum verwendet wird:
         PlanDocLevel_LT.Reset();
         PlanDocLevel_LT.SetRange("Planning Document No.", PlanDoc_LT."No.");
         PlanDocLevel_LT.SetRange("Activate Date Level", true);
         DocHasDateLevel_G := not PlanDocLevel_LT.IsEmpty();
 
-        //### BEDAV ASH 160122...
         LineInfoVisible_G := PlanSetup_LT."Show Line Information";
+        ShowFixed_G := PlanSetup_LT."Show Fixed Column";
         BaseCaption_G := CurrPage.Caption();
-        //### ...BEDAV ASH 160122
     end;
 
     var
         PlanDoc_GT: Record "BET FN Planning Document";
+        PlanViewFilter_GT: Record "BET FN Planning View";
         TempDate_GTT: Record Date temporary;
-        PlanDocFilterMgmt_GC: Codeunit "BET FN Planning Doc Fltr Mgt";
+        PlanDocFilterMgt_GC: Codeunit "BET FN Planning Doc Fltr Mgt";
         IndexCaption_G: array[6] of Text[50];
         CaptionArray_G: array[50] of Text[50];
-        IndexLevel_G: Integer;
         FilterText_G: Text;
         LevelText_G: Text;
         IndexTextArray_G: array[10] of Text;
@@ -1361,12 +1360,8 @@ page 5138653 "BET FN Planning View"
         ShowDateDescription_G: Boolean;
         DateDescription_G: Text;
         LineChangedStyle_G: Text;
-        DistributionType_G: Option RefValues,PlanValues;
+        DistributionType_G: Option RefValues,PlanValues,DistributionTemplate;
         FixedEditable_G: Boolean;
-        [InDataSet]
-        UndoEnable_G: Boolean;
-        [InDataSet]
-        RedoEnable_G: Boolean;
         [InDataSet]
         LevelUpEnable_G: Boolean;
         [InDataSet]
@@ -1631,197 +1626,134 @@ page 5138653 "BET FN Planning View"
         LineInformation_G: Text;
         LineInfoVisible_G: Boolean;
         BaseCaption_G: Text;
+        ShowFixed_G: Boolean;
+
 
     procedure UpdateLayout(PlanDocLevel_PT: Record "BET FN Planning Document Level")
     var
         PlanDoc_LT: Record "BET FN Planning Document";
+        LayoutTemplate_LT: Record "BET FN Planning Layout Tmplt";
+        LevelIndex_L: Integer;
+        LayoutTemplateCode_L: Code[20];
+        MsgText_L: Text;
     begin
         Rec.FilterGroup(2);
         PlanDoc_LT.Get(Rec.GetFilter("Planning Document No."));
+        Evaluate(LevelIndex_L, Rec.Getfilter("Planning Document Level"));
         Rec.FilterGroup(0);
 
-        I1Visible_G := PlanDocLevel_PT."Index Code 1" <> '';
-        I2Visible_G := PlanDocLevel_PT."Index Code 2" <> '';
-        I3Visible_G := PlanDocLevel_PT."Index Code 3" <> '';
-        I4Visible_G := PlanDocLevel_PT."Index Code 4" <> '';
-        I5Visible_G := PlanDocLevel_PT."Index Code 5" <> '';
-        I6Visible_G := PlanDocLevel_PT."Index Code 6" <> '';
+        // wenn automatische Filterung aktiviert ist, immer nur aktive Ebene anzeigen 
+        if PlanDoc_LT."Auto Filter On Level Changing" then begin
+            I1Visible_G := (LevelIndex_L = 1);
+            I2Visible_G := (LevelIndex_L = 2);
+            I3Visible_G := (LevelIndex_L = 3);
+            I4Visible_G := (LevelIndex_L = 4);
+            I5Visible_G := (LevelIndex_L = 5);
+            I6Visible_G := (LevelIndex_L = 6);
+        end else begin
+            I1Visible_G := PlanDocLevel_PT."Index Code 1" <> '';
+            I2Visible_G := PlanDocLevel_PT."Index Code 2" <> '';
+            I3Visible_G := PlanDocLevel_PT."Index Code 3" <> '';
+            I4Visible_G := PlanDocLevel_PT."Index Code 4" <> '';
+            I5Visible_G := PlanDocLevel_PT."Index Code 5" <> '';
+            I6Visible_G := PlanDocLevel_PT."Index Code 6" <> '';
+        end;
 
         Visible001_G := false;    //"Vgl. VK Umsatz Entw. %Visible" := false;
         Visible002_G := false;
 
-        if not PlanDoc_LT."Use Global Layout" then begin
-            Visible003_G := PlanDocLevel_PT."Plan Sales Amount";
-            Visible004_G := PlanDocLevel_PT."Plan Sal. Am. incl. Discount";
-            Visible005_G := PlanDocLevel_PT."Plan Sales Discount";
-            Visible006_G := PlanDocLevel_PT."Plan Sales Discount %";
-            Visible007_G := PlanDocLevel_PT."Plan Sales Init. Inv.";
-            Visible008_G := PlanDocLevel_PT."Plan Sales Closing Inv.";
-            Visible009_G := PlanDocLevel_PT."Plan Sales Inv. Change";
-            Visible010_G := PlanDocLevel_PT."Plan Gross Sales Pr. Reduction";
-            Visible011_G := PlanDocLevel_PT."Plan Sales Am. Purchase";
-            Visible012_G := PlanDocLevel_PT."Plan Sales Avg. Inv.";
-            Visible013_G := PlanDocLevel_PT."Plan Qty. Sale";
-            Visible014_G := PlanDocLevel_PT."Plan Qty. Sale Diff. %";
-            Visible015_G := PlanDocLevel_PT."Plan Qty. Init. Inv.";
-            Visible016_G := PlanDocLevel_PT."Plan Qty. Closing Inv.";
-            Visible017_G := PlanDocLevel_PT."Plan Qty. Inv. Change";
-            Visible018_G := PlanDocLevel_PT."Plan Qty. Closing Inv. %";
-            Visible019_G := PlanDocLevel_PT."Plan Qty. Purchase";
-            Visible020_G := PlanDocLevel_PT."Plan Qty. Avg. Inv.";
-            Visible021_G := PlanDocLevel_PT."Plan Cost of Sales";
-            Visible022_G := PlanDocLevel_PT."Plan Cost Init. Inv.";
-            Visible023_G := PlanDocLevel_PT."Plan Cost Closing Inv.";
-            Visible024_G := PlanDocLevel_PT."Plan Cost Inv. Change";
-            Visible025_G := PlanDocLevel_PT."Plan Cost Am. Purchase";
-            Visible026_G := PlanDocLevel_PT."Plan Cost Avg. Inv.";
-            Visible027_G := PlanDocLevel_PT."Plan S.Price Sales";
-            Visible028_G := PlanDocLevel_PT."Plan S.Price incl. Discount";
-            Visible029_G := PlanDocLevel_PT."Plan S.Price Purchase";
-            Visible030_G := PlanDocLevel_PT."Plan S.Price Init. Inv.";
-            Visible031_G := PlanDocLevel_PT."Plan S.Price Closing Inv.";
-            Visible032_G := PlanDocLevel_PT."Plan P.Price Sales";
-            Visible033_G := PlanDocLevel_PT."Plan P.Price Purchase";
-            Visible034_G := PlanDocLevel_PT."Plan P.Price Init. Inv.";
-            Visible035_G := PlanDocLevel_PT."Plan P.Price Closing Inv.";
-            Visible036_G := PlanDocLevel_PT."Plan Inv. Turnover";
-            Visible037_G := PlanDocLevel_PT."Plan Calc. Sales %";
-            Visible038_G := PlanDocLevel_PT."Plan Calc. Sales incl. Disc. %";
-            Visible039_G := PlanDocLevel_PT."Plan Calc. Purchase %";
-            Visible040_G := PlanDocLevel_PT."Plan Calc. Init. Inv. %";
-            Visible041_G := PlanDocLevel_PT."Plan Calc. Closing Inv. %";
-            Visible042_G := PlanDocLevel_PT."Ref. Sales Amount";
-            Visible043_G := PlanDocLevel_PT."Ref. Sal. Am. incl. Discount";
-            Visible044_G := PlanDocLevel_PT."Ref. Sales Discount";
-            Visible045_G := PlanDocLevel_PT."Ref. Sales Discount %";
-            Visible046_G := PlanDocLevel_PT."Ref. Sales Init. Inv.";
-            Visible047_G := PlanDocLevel_PT."Ref. Sales Closing Inv.";
-            Visible048_G := PlanDocLevel_PT."Ref. Sales Inv. Change";
-            Visible049_G := PlanDocLevel_PT."Ref. Gross Sales Pr. Reduction";
-            Visible050_G := PlanDocLevel_PT."Ref. Sales Am. Purchase";
-            Visible051_G := PlanDocLevel_PT."Ref. Sales Avg. Inv.";
-            Visible052_G := PlanDocLevel_PT."Ref. Qty. Sale";
-            Visible053_G := PlanDocLevel_PT."Ref. Qty. Init. Inv.";
-            Visible054_G := PlanDocLevel_PT."Ref. Qty. Closing Inv.";
-            Visible055_G := PlanDocLevel_PT."Ref. Qty. Inv. Change";
-            Visible056_G := PlanDocLevel_PT."Ref. Qty. Closing Inv. %";
-            Visible057_G := PlanDocLevel_PT."Ref. Qty. Purchase";
-            Visible058_G := PlanDocLevel_PT."Ref. Qty. Avg. Inv.";
-            Visible059_G := PlanDocLevel_PT."Ref. Cost of Sales";
-            Visible060_G := PlanDocLevel_PT."Ref. Cost Init. Inv.";
-            Visible061_G := PlanDocLevel_PT."Ref. Cost Closing Inv.";
-            Visible062_G := PlanDocLevel_PT."Ref. Cost Inv. Change";
-            Visible063_G := PlanDocLevel_PT."Ref. Cost Val. Purchase";
-            Visible064_G := PlanDocLevel_PT."Ref. Cost Avg. Inv.";
-            Visible065_G := PlanDocLevel_PT."Ref. S.Price Sales";
-            Visible066_G := PlanDocLevel_PT."Ref. S.Price incl. Discount";
-            Visible067_G := PlanDocLevel_PT."Ref. S.Price Purchase";
-            Visible068_G := PlanDocLevel_PT."Ref. S.Price Init. Inv.";
-            Visible069_G := PlanDocLevel_PT."Ref. S.Price Closing Inv.";
-            Visible070_G := PlanDocLevel_PT."Ref. P.Price Sales";
-            Visible071_G := PlanDocLevel_PT."Ref. P.Price Purchase";
-            Visible072_G := PlanDocLevel_PT."Ref. P.Price Init. Inv.";
-            Visible073_G := PlanDocLevel_PT."Ref. P.Price Closing Inv.";
-            Visible074_G := PlanDocLevel_PT."Ref. Inv. Turnover";
-            Visible075_G := PlanDocLevel_PT."Ref. Calc. Sales %";
-            Visible076_G := PlanDocLevel_PT."Ref. Calc. Sales incl. Disc. %";
-            Visible077_G := PlanDocLevel_PT."Ref. Calc. Purchase %";
-            Visible078_G := PlanDocLevel_PT."Ref. Calc. Init. Inv. %";
-            Visible079_G := PlanDocLevel_PT."Ref. Calc. Closing Inv. %";
-            //Visible080_G := PlanDocLevel_PT."Plan Calc. Sales Target %";
-            //Visible081_G := PlanDocLevel_PT."Plan Calc. Sales Diff. %";
-            Visible082_G := PlanDocLevel_PT."Plan Sal. Am. Difference %";
-
-            //### BEDAV ASH 160107...
-            Visible083_G := PlanDocLevel_PT."Ref. Sales Percentage" and PlanDoc_LT."Auto Filter On Level Changing";
-            Visible084_G := PlanDocLevel_PT."Plan Sales Percentage" and PlanDoc_LT."Auto Filter On Level Changing";
-            //### ...BEDAV ASH 160107
+        if PlanDoc_LT."Use Global Layout" then begin
+            LayoutTemplateCode_L := PlanDoc_LT."Layout Template";
+            MsgText_L := PlanDoc_LT.TableCaption();
         end else begin
-            Visible003_G := PlanDoc_LT."Plan Sales Amount";
-            Visible004_G := PlanDoc_LT."Plan Sal. Am. incl. Discount";
-            Visible005_G := PlanDoc_LT."Plan Sales Discount";
-            Visible006_G := PlanDoc_LT."Plan Sales Discount %";
-            Visible007_G := PlanDoc_LT."Plan Sales Init. Inv.";
-            Visible008_G := PlanDoc_LT."Plan Sales Closing Inv.";
-            Visible009_G := PlanDoc_LT."Plan Sales Inv. Change";
-            Visible010_G := PlanDoc_LT."Plan Gross Sales Pr. Reduction";
-            Visible011_G := PlanDoc_LT."Plan Sales Am. Purchase";
-            Visible012_G := PlanDoc_LT."Plan Sales Avg. Inv.";
-            Visible013_G := PlanDoc_LT."Plan Qty. Sale";
-            Visible014_G := PlanDoc_LT."Plan Qty. Sale Diff. %";
-            Visible015_G := PlanDoc_LT."Plan Qty. Init. Inv.";
-            Visible016_G := PlanDoc_LT."Plan Qty. Closing Inv.";
-            Visible017_G := PlanDoc_LT."Plan Qty. Inv. Change";
-            Visible018_G := PlanDoc_LT."Plan Qty. Closing Inv. %";
-            Visible019_G := PlanDoc_LT."Plan Qty. Purchase";
-            Visible020_G := PlanDoc_LT."Plan Qty. Avg. Inv.";
-            Visible021_G := PlanDoc_LT."Plan Cost of Sales";
-            Visible022_G := PlanDoc_LT."Plan Cost Init. Inv.";
-            Visible023_G := PlanDoc_LT."Plan Cost Closing Inv.";
-            Visible024_G := PlanDoc_LT."Plan Cost Inv. Change";
-            Visible025_G := PlanDoc_LT."Plan Cost Am. Purchase";
-            Visible026_G := PlanDoc_LT."Plan Cost Avg. Inv.";
-            Visible027_G := PlanDoc_LT."Plan S.Price Sales";
-            Visible028_G := PlanDoc_LT."Plan S.Price incl. Discount";
-            Visible029_G := PlanDoc_LT."Plan S.Price Purchase";
-            Visible030_G := PlanDoc_LT."Plan S.Price Init. Inv.";
-            Visible031_G := PlanDoc_LT."Plan S.Price Closing Inv.";
-            Visible032_G := PlanDoc_LT."Plan P.Price Sales";
-            Visible033_G := PlanDoc_LT."Plan P.Price Purchase";
-            Visible034_G := PlanDoc_LT."Plan P.Price Init. Inv.";
-            Visible035_G := PlanDoc_LT."Plan P.Price Closing Inv.";
-            Visible036_G := PlanDoc_LT."Plan Inv. Turnover";
-            Visible037_G := PlanDoc_LT."Plan Calc. Sales %";
-            Visible038_G := PlanDoc_LT."Plan Calc. Sales incl. Disc. %";
-            Visible039_G := PlanDoc_LT."Plan Calc. Purchase %";
-            Visible040_G := PlanDoc_LT."Plan Calc. Init. Inv. %";
-            Visible041_G := PlanDoc_LT."Plan Calc. Closing Inv. %";
-            Visible042_G := PlanDoc_LT."Ref. Sales Amount";
-            Visible043_G := PlanDoc_LT."Ref. Sal. Am. incl. Discount";
-            Visible044_G := PlanDoc_LT."Ref. Sal. Am. Discount";
-            Visible045_G := PlanDoc_LT."Ref. Sal. Am. Discount %";
-            Visible046_G := PlanDoc_LT."Ref. Sales Init. Inv.";
-            Visible047_G := PlanDoc_LT."Ref. Sales Closing Inv.";
-            Visible048_G := PlanDoc_LT."Ref. Sales Inv. Change";
-            Visible049_G := PlanDoc_LT."Ref. Gross Sales Pr. Reduction";
-            Visible050_G := PlanDoc_LT."Ref. Sales Am. Purchase";
-            Visible051_G := PlanDoc_LT."Ref. Sales Avg. Inv.";
-            Visible052_G := PlanDoc_LT."Ref. Qty. Sale";
-            Visible053_G := PlanDoc_LT."Ref. Qty. Init. Inv.";
-            Visible054_G := PlanDoc_LT."Ref. Qty. Closing Inv.";
-            Visible055_G := PlanDoc_LT."Ref. Qty. Inv. Change";
-            Visible056_G := PlanDoc_LT."Ref. Qty. Closing Inv. %";
-            Visible057_G := PlanDoc_LT."Ref. Qty. Purchase";
-            Visible058_G := PlanDoc_LT."Ref. Qty. Avg. Inv.";
-            Visible059_G := PlanDoc_LT."Ref. Cost of Sales";
-            Visible060_G := PlanDoc_LT."Ref. Cost Init. Inv.";
-            Visible061_G := PlanDoc_LT."Ref. Cost Closing Inv.";
-            Visible062_G := PlanDoc_LT."Ref. Cost Inv. Change";
-            Visible063_G := PlanDoc_LT."Ref. Cost Am. Purchase";
-            Visible064_G := PlanDoc_LT."Ref. Cost Avg. Inv.";
-            Visible065_G := PlanDoc_LT."Ref. S.Price Sales";
-            Visible066_G := PlanDoc_LT."Ref. S.Price incl. Discount";
-            Visible067_G := PlanDoc_LT."Ref. S.Price Purchase";
-            Visible068_G := PlanDoc_LT."Ref. S.Price Init. Inv.";
-            Visible069_G := PlanDoc_LT."Ref. S.Price Closing Inv.";
-            Visible070_G := PlanDoc_LT."Ref. P.Price Sales";
-            Visible071_G := PlanDoc_LT."Ref. P.Price Purchase";
-            Visible072_G := PlanDoc_LT."Ref. P.Price Init. Inv.";
-            Visible073_G := PlanDoc_LT."Ref. P.Price Closing Inv.";
-            Visible074_G := PlanDoc_LT."Ref. Inv. Turnover";
-            Visible075_G := PlanDoc_LT."Ref. Calc. Sales %";
-            Visible076_G := PlanDoc_LT."Ref. Calc. Sales incl. Disc. %";
-            Visible077_G := PlanDoc_LT."Ref. Calc. Purchase %";
-            Visible078_G := PlanDoc_LT."Ref. Calc. Init. Inv. %";
-            Visible079_G := PlanDoc_LT."Ref. Calc. Closing Inv. %";
-            //Visible080_G := PlanDoc_LT."Plan Calc. Sales Target %";
-            //Visible081_G := PlanDoc_LT."Plan Calc. Sales Diff. %";
-            Visible082_G := PlanDoc_LT."Plan Sal. Am. Difference %";
+            LayoutTemplateCode_L := PlanDocLevel_PT."Layout Template";
+            MsgText_L := PlanDocLevel_PT.TableCaption();
+        end;
 
-            //### BEDAV ASH 160107...
-            Visible083_G := PlanDoc_LT."Ref. Sales Percentage" and PlanDoc_LT."Auto Filter On Level Changing";
-            Visible084_G := PlanDoc_LT."Plan Sales Percentage" and PlanDoc_LT."Auto Filter On Level Changing";
-            //### ...BEDAV ASH 160107
+
+        if LayoutTemplate_LT.Get(LayoutTemplateCode_L) then begin
+            Visible003_G := LayoutTemplate_LT."Plan Sales Amount";
+            Visible004_G := LayoutTemplate_LT."Plan Sal. Am. incl. Discount";
+            Visible005_G := LayoutTemplate_LT."Plan Sales Discount";
+            Visible006_G := LayoutTemplate_LT."Plan Sales Discount %";
+            Visible007_G := LayoutTemplate_LT."Plan Sales Init. Inv.";
+            Visible008_G := LayoutTemplate_LT."Plan Sales Closing Inv.";
+            Visible009_G := LayoutTemplate_LT."Plan Sales Inv. Change";
+            Visible010_G := LayoutTemplate_LT."Plan Gross Sales Pr. Reduction";
+            Visible011_G := LayoutTemplate_LT."Plan Sales Am. Purchase";
+            Visible012_G := LayoutTemplate_LT."Plan Sales Avg. Inv.";
+            Visible013_G := LayoutTemplate_LT."Plan Qty. Sale";
+            Visible014_G := LayoutTemplate_LT."Plan Qty. Sale Diff. %";
+            Visible015_G := LayoutTemplate_LT."Plan Qty. Init. Inv.";
+            Visible016_G := LayoutTemplate_LT."Plan Qty. Closing Inv.";
+            Visible017_G := LayoutTemplate_LT."Plan Qty. Inv. Change";
+            Visible018_G := LayoutTemplate_LT."Plan Qty. Closing Inv. %";
+            Visible019_G := LayoutTemplate_LT."Plan Qty. Purchase";
+            Visible020_G := LayoutTemplate_LT."Plan Qty. Avg. Inv.";
+            Visible021_G := LayoutTemplate_LT."Plan Cost of Sales";
+            Visible022_G := LayoutTemplate_LT."Plan Cost Init. Inv.";
+            Visible023_G := LayoutTemplate_LT."Plan Cost Closing Inv.";
+            Visible024_G := LayoutTemplate_LT."Plan Cost Inv. Change";
+            Visible025_G := LayoutTemplate_LT."Plan Cost Am. Purchase";
+            Visible026_G := LayoutTemplate_LT."Plan Cost Avg. Inv.";
+            Visible027_G := LayoutTemplate_LT."Plan S.Price Sales";
+            Visible028_G := LayoutTemplate_LT."Plan S.Price incl. Discount";
+            Visible029_G := LayoutTemplate_LT."Plan S.Price Purchase";
+            Visible030_G := LayoutTemplate_LT."Plan S.Price Init. Inv.";
+            Visible031_G := LayoutTemplate_LT."Plan S.Price Closing Inv.";
+            Visible032_G := LayoutTemplate_LT."Plan P.Price Sales";
+            Visible033_G := LayoutTemplate_LT."Plan P.Price Purchase";
+            Visible034_G := LayoutTemplate_LT."Plan P.Price Init. Inv.";
+            Visible035_G := LayoutTemplate_LT."Plan P.Price Closing Inv.";
+            Visible036_G := LayoutTemplate_LT."Plan Inv. Turnover";
+            Visible037_G := LayoutTemplate_LT."Plan Calc. Sales %";
+            Visible038_G := LayoutTemplate_LT."Plan Calc. Sales incl. Disc. %";
+            Visible039_G := LayoutTemplate_LT."Plan Calc. Purchase %";
+            Visible040_G := LayoutTemplate_LT."Plan Calc. Init. Inv. %";
+            Visible041_G := LayoutTemplate_LT."Plan Calc. Closing Inv. %";
+            Visible042_G := LayoutTemplate_LT."Ref. Sales Amount";
+            Visible043_G := LayoutTemplate_LT."Ref. Sal. Am. incl. Discount";
+            Visible044_G := LayoutTemplate_LT."Ref. Sales Discount";
+            Visible045_G := LayoutTemplate_LT."Ref. Sales Discount %";
+            Visible046_G := LayoutTemplate_LT."Ref. Sales Init. Inv.";
+            Visible047_G := LayoutTemplate_LT."Ref. Sales Closing Inv.";
+            Visible048_G := LayoutTemplate_LT."Ref. Sales Inv. Change";
+            Visible049_G := LayoutTemplate_LT."Ref. Gross Sales Pr. Reduction";
+            Visible050_G := LayoutTemplate_LT."Ref. Sales Am. Purchase";
+            Visible051_G := LayoutTemplate_LT."Ref. Sales Avg. Inv.";
+            Visible052_G := LayoutTemplate_LT."Ref. Qty. Sale";
+            Visible053_G := LayoutTemplate_LT."Ref. Qty. Init. Inv.";
+            Visible054_G := LayoutTemplate_LT."Ref. Qty. Closing Inv.";
+            Visible055_G := LayoutTemplate_LT."Ref. Qty. Inv. Change";
+            Visible056_G := LayoutTemplate_LT."Ref. Qty. Closing Inv. %";
+            Visible057_G := LayoutTemplate_LT."Ref. Qty. Purchase";
+            Visible058_G := LayoutTemplate_LT."Ref. Qty. Avg. Inv.";
+            Visible059_G := LayoutTemplate_LT."Ref. Cost of Sales";
+            Visible060_G := LayoutTemplate_LT."Ref. Cost Init. Inv.";
+            Visible061_G := LayoutTemplate_LT."Ref. Cost Closing Inv.";
+            Visible062_G := LayoutTemplate_LT."Ref. Cost Inv. Change";
+            Visible063_G := LayoutTemplate_LT."Ref. Cost Val. Purchase";
+            Visible064_G := LayoutTemplate_LT."Ref. Cost Avg. Inv.";
+            Visible065_G := LayoutTemplate_LT."Ref. S.Price Sales";
+            Visible066_G := LayoutTemplate_LT."Ref. S.Price incl. Discount";
+            Visible067_G := LayoutTemplate_LT."Ref. S.Price Purchase";
+            Visible068_G := LayoutTemplate_LT."Ref. S.Price Init. Inv.";
+            Visible069_G := LayoutTemplate_LT."Ref. S.Price Closing Inv.";
+            Visible070_G := LayoutTemplate_LT."Ref. P.Price Sales";
+            Visible071_G := LayoutTemplate_LT."Ref. P.Price Purchase";
+            Visible072_G := LayoutTemplate_LT."Ref. P.Price Init. Inv.";
+            Visible073_G := LayoutTemplate_LT."Ref. P.Price Closing Inv.";
+            Visible074_G := LayoutTemplate_LT."Ref. Inv. Turnover";
+            Visible075_G := LayoutTemplate_LT."Ref. Calc. Sales %";
+            Visible076_G := LayoutTemplate_LT."Ref. Calc. Sales incl. Disc. %";
+            Visible077_G := LayoutTemplate_LT."Ref. Calc. Purchase %";
+            Visible078_G := LayoutTemplate_LT."Ref. Calc. Init. Inv. %";
+            Visible079_G := LayoutTemplate_LT."Ref. Calc. Closing Inv. %";
+            //Visible080_G := LayoutTemplate_LT."Plan Calc. Sales Target %";
+            //Visible081_G := LayoutTemplate_LT."Plan Calc. Sales Diff. %";
+            Visible082_G := LayoutTemplate_LT."Plan Sal. Am. Difference %";
+            Visible083_G := LayoutTemplate_LT."Ref. Sales Percentage" and PlanDoc_LT."Auto Filter On Level Changing";
+            Visible084_G := LayoutTemplate_LT."Plan Sales Percentage" and PlanDoc_LT."Auto Filter On Level Changing";
         end;
 
         //### Layout auf Summen-Subpage übertragen:
@@ -1865,7 +1797,6 @@ page 5138653 "BET FN Planning View"
         IndexTextArray_G[4] := PlanDocLevel_LT."Index Code 4";
         IndexTextArray_G[5] := PlanDocLevel_LT."Index Code 5";
         IndexTextArray_G[6] := PlanDocLevel_LT."Index Code 6";
-        IndexLevel_G := PlanDocLevel_LT."Planning Document Level Index";
     end;
 
     procedure ChangeLevel(Direction_P: Integer)
@@ -1890,6 +1821,18 @@ page 5138653 "BET FN Planning View"
 
             //### autom. Aktualisieren der veralteten Datensätze
             UpdateLines();
+
+            case Direction_P of
+                -1:
+                    PlanDocFilterMgt_GC.SetViewEntryNoToStack(Rec."View Entry No.");    // urspr. Zeile merken...     
+                1:
+                    Rec.Get(PlanDocFilterMgt_GC.GetViewEntryNoFromStack());             // ... und beim Wechsel nach oben wieder dahin zurück springen
+            end;
+
+            PlanViewFilter_GT.Reset();
+            Rec.FilterGroup(2);
+            PlanViewFilter_GT.CopyFilters(Rec);
+            Rec.FilterGroup(0);
         end;
     end;
 
@@ -1920,7 +1863,7 @@ page 5138653 "BET FN Planning View"
 
     procedure SetfilterValues()
     begin
-        PlanDocFilterMgmt_GC.SetFilterValues(IndexFilterArray_G,
+        PlanDocFilterMgt_GC.SetFilterValues(IndexFilterArray_G,
                                              DateFilterActivated_G,
                                              DateFilter_G,
                                              QuickAccess_G);
@@ -1931,7 +1874,7 @@ page 5138653 "BET FN Planning View"
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
     begin
         //### globale Filter ermitteln und anwenden:
-        PlanDocFilterMgmt_GC.GetFilterValues(IndexFilterArray_G,
+        PlanDocFilterMgt_GC.GetFilterValues(IndexFilterArray_G,
                                              DateFilterActivated_G,
                                              DateFilter_G,
                                              QuickAccess_G);
@@ -2033,24 +1976,14 @@ page 5138653 "BET FN Planning View"
         DateStatusOK_L: Boolean;
     begin
         //### Ebenen-Buttons aktualisieren
-        /*
-        if not CheckLevelExist(-1) then     //### gibt es eine Ebene weiter unten
-          LevelDownEnable_G := FALSE
-        else
-          LevelDownEnable_G := true;
-        
-        if not CheckLevelExist(1) then      //### gibt es eine Ebene weiter oben
-          LevelUpEnable_G := FALSE
-        else
-          LevelUpEnable_G := true;
-        */
 
         //### wenn Datumsebene angezeigt wird, dann nur Button anzeigen, wenn keine automatische Filterung an ist:
         DateStatusOK_L := true;
         if PlanDoc_GT."Auto Filter On Level Changing" and DateFilterActivated_G then
             DateStatusOK_L := false;
 
-        if not CheckLevelExist(-1) then     //### gibt es eine Ebene weiter unten
+        //### gibt es eine Ebene weiter unten
+        if not CheckLevelExist(-1) then
             LevelDownEnable_G := false
         else
             if DateStatusOK_L then
@@ -2062,8 +1995,10 @@ page 5138653 "BET FN Planning View"
         if not CheckLevelExist(1) then
             LevelUpEnable_G := false
         else
-            LevelUpEnable_G := true;
-
+            if DateStatusOK_L then
+                LevelUpEnable_G := true
+            else
+                LevelUpEnable_G := false;
     end;
 
     procedure GetReferenceValues()
@@ -2081,10 +2016,13 @@ page 5138653 "BET FN Planning View"
                     CalcRefValue_LC.CalcReferenceValueCube(PlanDoc_LT);
     end;
 
+    [Obsolete('Pending removal', '22.4')]
     procedure SetFixed()
     var
         PlanDoc_LT: Record "BET FN Planning Document";
     begin
+        exit;
+
         //### Controls:
         SetQuantityEditable(true);
         SetUnitPriceEditable(true);
@@ -2160,10 +2098,12 @@ page 5138653 "BET FN Planning View"
         PlanDoc_LT.Modify();
     end;
 
+    [Obsolete('Pending removal', '22.4')]
     procedure GetFixed()
     var
         PlanDoc_LT: Record "BET FN Planning Document";
     begin
+        exit;
 
         SetSalesValueEditable(true);
         SetSalesPriceEditable(true);
@@ -2216,6 +2156,7 @@ page 5138653 "BET FN Planning View"
         end;
     end;
 
+    [Obsolete('Pending removal', '22.4')]
     procedure SetQuantityEditable(Editable_P: Boolean)
     begin
         Editable001_G := Editable_P;    //"PlanMengeUmsatzEntw%
@@ -2228,6 +2169,7 @@ page 5138653 "BET FN Planning View"
         Editable008_G := Editable_P;    //"Plan Menge DS-Bestand
     end;
 
+    [Obsolete('Pending removal', '22.4')]
     procedure SetSalesPriceEditable(Editable_P: Boolean)
     begin
         Editable009_G := Editable_P;    //"Plan d.VKP Umsatz
@@ -2237,6 +2179,7 @@ page 5138653 "BET FN Planning View"
         Editable013_G := Editable_P;    //"Plan d.VKP Endbestand
     end;
 
+    [Obsolete('Pending removal', '22.4')]
     procedure SetUnitPriceEditable(Editable_P: Boolean)
     begin
         Editable014_G := Editable_P;    //PlandEKPAnfangsbestand
@@ -2245,6 +2188,7 @@ page 5138653 "BET FN Planning View"
         Editable017_G := Editable_P;    //"Plan d.EKP Umsatz
     end;
 
+    [Obsolete('Pending removal', '22.4')]
     procedure SetSalesValueEditable(Editable_P: Boolean)
     begin
         Editable018_G := Editable_P;    //"Plan VK Lageränderung
@@ -2260,6 +2204,7 @@ page 5138653 "BET FN Planning View"
         Editable028_G := Editable_P;    //"Plan VK DS-Bestand
     end;
 
+    [Obsolete('Pending removal', '22.4')]
     procedure SetCostValueEditable(Editable_P: Boolean)
     begin
         Editable029_G := Editable_P;    //"Plan EK Anfangsbestand
@@ -2271,6 +2216,7 @@ page 5138653 "BET FN Planning View"
         Editable035_G := Editable_P;    //"Plan EK DS-Bestand
     end;
 
+    [Obsolete('Pending removal', '22.4')]
     procedure SetMarginEditable(Editable_P: Boolean)
     begin
         Editable036_G := Editable_P;    //"Plan Sp% Umsatz mit PÄ
@@ -2322,7 +2268,7 @@ page 5138653 "BET FN Planning View"
         ShowDateColumns();
 
         //### beim runternavigieren filtern auf den akt. Index
-        if PlanDoc_GT."Auto Filter On Level Changing" then
+        if PlanDoc_GT."Auto Filter On Level Changing" then begin
             if DateFilterActivated_G then begin
                 IndexFilterArray_G[1] := Rec."Index 1";
                 IndexFilterArray_G[2] := Rec."Index 2";
@@ -2345,6 +2291,13 @@ page 5138653 "BET FN Planning View"
                     6:
                         Clear(IndexFilterArray_G[6]);
                 end;
+        end else
+            //### bei normaler Navigation mit filtern --> Datumsfilter und Schnellzugriff auf Datum wieder aufheben
+            if not DateFilterActivated_G then begin
+                DateFilter_G := '';
+                if QuickAccess_G = QuickAccess_G::Date then
+                    QuickAccess_G := QuickAccess_G::" ";
+            end;
 
         FixedEditable_G := (not DateFilterActivated_G);
 
@@ -2357,7 +2310,21 @@ page 5138653 "BET FN Planning View"
 
         SetLevelButtons();    //### BEDAV ASH 160229
 
+        case DateFilterActivated_G of
+            true:
+                PlanDocFilterMgt_GC.SetViewEntryNoToStack(Rec."View Entry No.");    //### urspr. Zeile merken...     
+            false:
+                Rec.Get(PlanDocFilterMgt_GC.GetViewEntryNoFromStack());             //### ... und beim Wechsel nach oben wieder dahin zurück springen
+        end;
+
         CurrPage.Update(false);
+
+        if PlanDoc_GT."Auto Filter On Level Changing" then begin
+            PlanViewFilter_GT.Reset();
+            Rec.FilterGroup(2);
+            PlanViewFilter_GT.COPYFILTERS(Rec);
+            Rec.FilterGroup(0);
+        end;
     end;
 
     procedure ChangeLayout()
@@ -2463,22 +2430,18 @@ page 5138653 "BET FN Planning View"
     var
         PlanDoc_LT: Record "BET FN Planning Document";
     begin
-        //### BEDAV ASH 141103...
         Rec.FilterGroup(2);
         PlanDoc_LT.Get(Rec.GetFilter("Planning Document No."));
         DistributionType_G := PlanDoc_LT."Distribution Type";
         Rec.FilterGroup(0);
         PlanDoc_GT := PlanDoc_LT;
-        //### ...BEDAV ASH 141103
     end;
 
     procedure SetDefaultSorting()
     begin
-        //### BEDAV ASH 151230...
         Rec.SetCurrentKey("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
         Rec.Ascending(true);
         CurrPage.Update(false);
-        //### ...BEDAV ASH 151230
     end;
 }
 
