@@ -457,24 +457,29 @@ table 5079252 "BET FN Price Mgt Line"
             Caption = 'Item No. 2';
             Description = 'BEDAV FD 31.01.17';
 
-            trigger OnLookup()
-            var
-                Item_LT: Record Item;
-            begin
-                // BEDAV FD 31.01.17...
-                Item_LT.Reset();
-                if "Item No." <> '' then
-                    Item_LT.Get("Item No.");
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then
-                    Validate("Item No.", Item_LT."No.");
-                // ...BEDAV FD 31.01.17
-            end;
+            // trigger OnLookup()
+            // var
+            //     Item_LT: Record Item;
+            // begin
+            //     // BEDAV FD 31.01.17...
+            //     Item_LT.Reset();
+            //     if "Item No." <> '' then
+            //         Item_LT.Get("Item No.");
+            //     if Page.RunModal(0, Item_LT) = Action::LookupOK then
+            //         Validate("Item No.", Item_LT."No.");
+            //     // ...BEDAV FD 31.01.17
+            // end;
 
             trigger OnValidate()
             var
                 Item_LT: Record Item;
                 NoIsNotUniqueErr: Label 'No. 2 is not unique.';
             begin
+                GetFashionSetup();
+                Prepared := true;
+                "Preparing Date" := WorkDate();
+
+                InitHeaderDefaults();
                 // BEDAV FD 31.01.17...
                 if "Item No. 2" <> '' then begin
                     Item_LT.Reset();

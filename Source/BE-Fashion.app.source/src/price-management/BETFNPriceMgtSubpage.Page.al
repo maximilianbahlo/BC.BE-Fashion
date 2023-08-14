@@ -48,6 +48,24 @@ page 5079253 "BET FN Price Mgt Subpage"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. 2.';
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                    end;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Item_LT: Record Item;
+                    begin
+                        Item_LT.Reset();
+                        if Rec."Item No." <> '' then
+                            Item_LT.Get(Rec."Item No.");
+                        if Page.RunModal(0, Item_LT) = Action::LookupOK then begin
+                            Rec.Validate("Item No.", Item_LT."No.");
+                            CurrPage.Update();
+                        end;
+                    end;
                 }
                 field(Description; Rec.Description)
                 {
