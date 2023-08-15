@@ -234,7 +234,10 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         if PackageHeader_LT.FindSet() then
             repeat
                 Clear(PackageHeaderArchiv_LT);
-                PackageHeader_LT."Posted Ship. No." := WarehouseShipmentHeader_PT."Shipping No.";  // BEDAV LT 30.10.14
+                If WarehouseShipmentHeader_PT."Last Shipping No." <> '' then
+                    PackageHeader_LT."Posted Ship. No." := WarehouseShipmentHeader_PT."Last Shipping No."
+                else
+                    PackageHeader_LT."Posted Ship. No." := WarehouseShipmentHeader_PT."Shipping No.";  // BEDAV LT 30.10.14
                 PackageHeaderArchiv_LT.ArchivePackage(PackageHeader_LT);
             until PackageHeader_LT.Next() = 0;
     end;
