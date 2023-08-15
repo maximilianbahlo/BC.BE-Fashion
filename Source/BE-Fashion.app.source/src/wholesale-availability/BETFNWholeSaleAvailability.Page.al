@@ -445,6 +445,8 @@ page 5079307 "BET FN Whole Sale Availability"
         ItemColour_G: Code[35];
 
     procedure Calculate()
+    var
+        IsHandled: Boolean;
     begin
         if (ItemColour_G = '') or (ItemNoFilter = '') then
             exit;
@@ -491,7 +493,11 @@ page 5079307 "BET FN Whole Sale Availability"
                     NurNegativeWaehlenEnable := false;
                     MitPlanAnzeigeEnable := false;
                     PurchOrders();
-                    CurrPage.Subform.Page.ShowColumn(4);
+                    OnBeforeShowColumnOrder(IsHandled);
+                    if IsHandled then
+                        CurrPage.Subform.Page.ShowColumn(3)
+                    else
+                        CurrPage.Subform.Page.ShowColumn(4);
                     //CurrPage.Update();
                 end;
         end;
@@ -732,6 +738,8 @@ page 5079307 "BET FN Whole Sale Availability"
         PlTxt: Label 'PL';
         LatestAvailabilityTxt: Label 'Latest Availability';
         IsHandled: Boolean;
+        IsHandledSetLocFilter: Boolean;
+        IsHandledOnBeforeCalcOutDatedPurchOrders: Boolean;
     begin
         Clear(F_G);
         Clear(B_G);
@@ -746,6 +754,9 @@ page 5079307 "BET FN Whole Sale Availability"
         InventoryLocationFilter_L := CheckLocationCode_G;
         SalesLocationFilter_L := CheckLocationCode_G;
         PurchaseLocationFilter_L := CheckLocationCode_G;
+
+        IsHandledSetLocFilter := false;
+        OnAfterGetPurchaseLocationFilterCalculateInventory(PurchaseLocationFilter_L, CheckLocationCode_G, IsHandledSetLocFilter);
 
         if CompName_G <> '' then begin
             ValueEntry_LT.ChangeCompany(CompName_G);
@@ -778,18 +789,22 @@ page 5079307 "BET FN Whole Sale Availability"
             BG_G := BG_G + B_G[i_L];
 
             // 2. Verfallenen Orders in nächste Woche einordnen
-            PurchaseLine_LT.Reset();
-            PurchaseLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
-            PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-            PurchaseLine_LT.SetRange("No.", Item2_Gt."No.");
-            PurchaseLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
-            PurchaseLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
-            PurchaseLine_LT.SetRange("BET FN Size", G_G[i_L]);
-            PurchaseLine_LT.SetFilter("Expected Receipt Date", '<=%1', ToDate_G);
-            PurchaseLine_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
-            PurchaseLine_LT.CalcSums("Outstanding Qty. (Base)");
-            aO_G[i_L] := PurchaseLine_LT."Outstanding Qty. (Base)";
-            aOG_G := aOG_G + aO_G[i_L];
+            IsHandledOnBeforeCalcOutDatedPurchOrders := false;
+            OnBeforeCalcOutDatedPurchOrdes(IsHandledOnBeforeCalcOutDatedPurchOrders);
+            if not IsHandledOnBeforeCalcOutDatedPurchOrders then begin
+                PurchaseLine_LT.Reset();
+                PurchaseLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
+                PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+                PurchaseLine_LT.SetRange("No.", Item2_Gt."No.");
+                PurchaseLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
+                PurchaseLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
+                PurchaseLine_LT.SetRange("BET FN Size", G_G[i_L]);
+                PurchaseLine_LT.SetFilter("Expected Receipt Date", '<=%1', ToDate_G);
+                PurchaseLine_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
+                PurchaseLine_LT.CalcSums("Outstanding Qty. (Base)");
+                aO_G[i_L] := PurchaseLine_LT."Outstanding Qty. (Base)";
+                aOG_G := aOG_G + aO_G[i_L];
+            end;
         end;
 
         if not TempAvailDateBuffer_GT.Find('-') then begin
@@ -1263,6 +1278,8 @@ page 5079307 "BET FN Whole Sale Availability"
         i_L: Integer;
         TheoInventoryTxt: Label 'Theo. Inventory';
         IsHandled: Boolean;
+        OnBeforeCalcPurchLineIsHandled: Boolean;
+        PurchaseOrderDateFilter: Text;
     begin
         if CompName_G <> '' then begin
             ValueEntry_LT.ChangeCompany(CompName_G);
@@ -1291,6 +1308,7 @@ page 5079307 "BET FN Whole Sale Availability"
                     SalesLine_LT.SetFilter("Location Code", CheckLocationCode_G);
                     SalesLine_LT.CalcSums("Outstanding Qty. (Base)");
 
+                    OnBeforeCalcPurchLineIsHandled := false;
                     PurchaseLine_LT.Reset();
                     PurchaseLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Order);
                     PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
@@ -1298,7 +1316,11 @@ page 5079307 "BET FN Whole Sale Availability"
                     PurchaseLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
                     PurchaseLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
                     PurchaseLine_LT.SetRange("BET FN Size", G_G[i_L]);
-                    PurchaseLine_LT.SetRange("Expected Receipt Date", 0D, TempAvailDateBuffer_GT."Last of week");
+                    OnbeforeSetPurchaseFilter(PurchaseOrderDateFilter, TempAvailDateBuffer_GT."Last of week", OnBeforeCalcPurchLineIsHandled);
+                    if OnBeforeCalcPurchLineIsHandled then
+                        PurchaseLine_LT.SetFilter("Expected Receipt Date", PurchaseOrderDateFilter)
+                    else
+                        PurchaseLine_LT.SetRange("Expected Receipt Date", 0D, TempAvailDateBuffer_GT."Last of week");
                     PurchaseLine_LT.SetRange("Location Code", CheckLocationCode_G);
                     PurchaseLine_LT.CalcSums("Outstanding Qty. (Base)");
 
@@ -1371,6 +1393,7 @@ page 5079307 "BET FN Whole Sale Availability"
         PackedTxt: Label '...Packed';
         NotAllocatedInventoryTxt: Label 'Not allocated Inventory';
         IsHandled: Boolean;
+        CheckLocation_L: Text;
     begin
         if CompName_G <> '' then begin
             ValueEntry_LT.ChangeCompany(CompName_G);
@@ -1407,6 +1430,9 @@ page 5079307 "BET FN Whole Sale Availability"
                 FStr_G[i_L] := Format(B_G[i_L]);
         end;
         CreateQtyLine(2, WorkDate(), FStr_G, 0D, 0D, InventoryTxt);         // Bestand
+
+        IsHandled := false;
+        OnBeforeCalculateOrdersCalculateChanges(CheckLocation_L, CheckLocationCode_G, IsHandled);
         Clear(FStr_G);
         for i_L := 1 to NosOfSizes_G do begin
             PurchaseLine_LT.Reset();
@@ -1415,7 +1441,10 @@ page 5079307 "BET FN Whole Sale Availability"
             PurchaseLine_LT.SetRange("No.", Rec."Item No.");
             PurchaseLine_LT.SetRange("BET FN Size Run", SizeRunsAssi_GT."Size Run");
             PurchaseLine_LT.SetRange("BET FN Colour", Rec."Colour Code");
-            PurchaseLine_LT.SetRange("Location Code", CheckLocationCode_G);
+            if IsHandled then
+                PurchaseLine_LT.SetFilter("Location Code", CheckLocation_L)
+            else
+                PurchaseLine_LT.SetRange("Location Code", CheckLocationCode_G);
             PurchaseLine_LT.SetRange("BET FN Size", G_G[i_L]);
             PurchaseLine_LT.CalcSums("Outstanding Qty. (Base)");
 
@@ -1467,6 +1496,10 @@ page 5079307 "BET FN Whole Sale Availability"
             WarehouseShipmentLine_LT.SetRange("BET FN Size", G_G[i_L]);
             WarehouseShipmentLine_LT.SetRange("BET FN Header Status", WarehouseShipmentLine_LT."BET FN Header Status"::Released);
             WarehouseShipmentLine_LT.CalcSums("Qty. Outstanding");
+            IsHandled := false;
+            OnAfterWHSECalcSums(IsHandled);
+            if IsHandled then
+                L2_G[i_L] := WarehouseShipmentLine_LT."Qty. Outstanding";
             if L2_G[i_L] <> 0 then
                 FStr_G[i_L] := Format(L2_G[i_L]);
         end;
@@ -1722,8 +1755,12 @@ page 5079307 "BET FN Whole Sale Availability"
         QtyLine2_LT: Record "BET FN Whole Sale Availability";
         i_L: Integer;
         PurchaseLocationFilter_L: Text[250];
+        IsHandled: Boolean;
     begin
         PurchaseLocationFilter_L := LocationFilter_G;
+
+        IsHandled := false;
+        OnAfterGetPurchaseLocationFilterGetPurchOrders(PurchaseLocationFilter_L, LocationFilter_G, IsHandled);
 
         if CompName_G <> '' then begin
             PurchLine_LT.ChangeCompany(CompName_G);
@@ -2055,5 +2092,39 @@ page 5079307 "BET FN Whole Sale Availability"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalculateOrdersCalculateChanges(var PurchaseLocationFilter: Text; LocationFilter: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetPurchaseLocationFilterGetPurchOrders(var PurchaseLocationFilter: Text; LocationFilter: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetPurchaseLocationFilterCalculateInventory(var PurchaseLocationFilter: Text; LocationFilter: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcOutDatedPurchOrdes(var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnbeforeSetPurchaseFilter(var PurchaseLineDateFT: Text; EndDate: Date; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeShowColumnOrder(var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterWHSECalcSums(var IsHandled: Boolean)
+    begin
+    end;
 }
 
