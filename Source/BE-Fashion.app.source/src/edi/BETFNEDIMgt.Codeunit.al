@@ -423,9 +423,9 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         DecLength_L: Integer;
         Multiplicator_L: Integer;
-        Filler_L: Text[2];
+        Filler_L: Text[3];
     begin
-        DecLength_L := StrLen(Format(InternalWeight_P)) - StrLen(Format(Round(InternalWeight_P, 1))) - 1;
+        DecLength_L := StrLen(Format(InternalWeight_P)) - StrLen(Format(Round(InternalWeight_P, 1, '<'))) - 1;
         case DecLength_L of
             0:
                 begin
