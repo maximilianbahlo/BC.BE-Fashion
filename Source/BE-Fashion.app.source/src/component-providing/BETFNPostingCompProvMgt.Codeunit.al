@@ -34,6 +34,8 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         if not ProvidingSetup_LT."Component Providing active" then
             exit;
 
+        IF PurchInvHdrNo_P <> '' then
+            exit;
         ProvidingSetup_LT.Get();
         if ProvidingSetup_LT."Post Consumption with NAS" then
             CreatePostConsumptionEntry(PurchRcpHdrNo_P, PurchaseHeader_PT."No.")
