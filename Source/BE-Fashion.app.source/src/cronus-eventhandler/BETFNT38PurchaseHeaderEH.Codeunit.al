@@ -33,6 +33,7 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         ININVOICMgt_LC: Codeunit "BET FN IN INVOIC Mgt";
+        BETFNINDESADVMgt: Codeunit "BET FN IN DESADV Mgt";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
             // [commission] 
@@ -43,6 +44,9 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
 
             // [edi] Verknüpfung zu IN INVOIC (Ursprungsbeleg) aufheben.
             ININVOICMgt_LC.UpdateINVOICOnPurchHeaderDelete(Rec);
+
+            // [edi] Remove references on IN DESADV (Source Document)
+            BETFNINDESADVMgt.UpdateINDESADVOnPurchaseDelete(Rec);
         end;
     end;
 

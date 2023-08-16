@@ -1343,6 +1343,25 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     end;
 
     /// <summary>
+    ///  Remove references from Purchase Order.
+    /// </summary>
+    /// <param name="PurchaseHeader"></param>
+    procedure UpdateINDESADVOnPurchaseDelete(PurchaseHeader: Record "Purchase Header")
+    var
+        BETFNINDESADVLine: Record "BET FN IN DESADV Line";
+    begin
+        if not (PurchaseHeader."Document Type" = PurchaseHeader."Document Type"::Order) then
+            exit;
+
+        BETFNINDESADVLine.Reset();
+        BETFNINDESADVLine.SetRange("Purchase Order No. (int.)", PurchaseHeader."No.");
+
+        BETFNINDESADVLine.ModifyAll("Purchase Order No. (int.)", '');
+        BETFNINDESADVLine.ModifyAll("Purchase Order Line No. (int.)", 0);
+    end;
+
+
+    /// <summary>
     /// Skip warehouse line creation in report 5753 if called from in desadv processing
     /// </summary>
     /// <param name="IsHandled"></param>
