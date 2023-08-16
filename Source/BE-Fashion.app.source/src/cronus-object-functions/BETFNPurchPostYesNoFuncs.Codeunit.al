@@ -113,5 +113,21 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
             end;
         exit(true);
     end;
+
+    procedure OnRunPreview(RecVariant: Variant; var Result: Boolean; var IsHandled: Boolean)
+    var
+        PurchaseHeader: Record "Purchase Header";
+        PurchPost: Codeunit "Purch.-Post";
+    begin
+        PurchaseHeader.Copy(RecVariant);
+        PurchaseHeader.Ship := PurchaseHeader."Document Type" = PurchaseHeader."Document Type"::"Return Order";
+        PurchaseHeader.Receive := PurchaseHeader."Document Type" = PurchaseHeader."Document Type"::Order;
+        PurchaseHeader.Invoice := true;
+
+        PurchPost.SetPreviewMode(true);
+        PurchPost.SetSuppressCommit(true);
+        Result := PurchPost.Run(PurchaseHeader);
+        IsHandled := true;
+    end;
 }
 
