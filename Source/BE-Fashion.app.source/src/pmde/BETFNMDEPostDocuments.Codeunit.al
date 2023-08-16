@@ -1008,6 +1008,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         InventoryBuffer: Decimal;
         MissingInvErr: Label 'Insufficient inventory on bin "%1", location code "%2" for item no. "%3", variant code "%4"', Comment = '%1: bin, %2: location code, %3: item no., %4: variant code';
         InternalErr: Label 'Internal error';
+        IsHandled: boolean;
     begin
         BETFNMDEGeneralMgt.CheckMDEProcessContainer(BETFNMDEProcess);
 
@@ -1074,6 +1075,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
             Error(MissingInvErr, FromBin.Code, Location.Code, BETFNMDEProcess."Item No.", BETFNMDEProcess."Variant Code");
 
         InventoryBuffer := BETFNMDEGeneralMgt.GetAvailabilityBinContent(BinContent);
+
+        OnRegisterBinMovementAfterGetAvailBinContent(InventoryBuffer, BETFNMDEProcess, BinContent, IsHandled);
+        if IsHandled then
+            exit;
 
         if InventoryBuffer < BETFNMDEProcess.Quantity then
             Error(MissingInvErr, FromBin.Code, Location.Code, BETFNMDEProcess."Item No.", BETFNMDEProcess."Variant Code");
@@ -1922,6 +1927,11 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeBinContentFindOnSetFirstCurBin(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var BinContent: Record "Bin Content")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnRegisterBinMovementAfterGetAvailBinContent(InventoryBuffer: Decimal; MDEProcess: Record "BET FN MDE Process"; BinContent: Record "Bin Content"; var IsHandled: Boolean)
     begin
     end;
     #endregion Events
