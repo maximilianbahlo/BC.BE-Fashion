@@ -245,6 +245,8 @@ table 5232610 "BET FN Notification Tmplt Hdr"
                             EmailBody := EmailBody + CommentLine_LT.Comment;
                         until CommentLine_LT.Next() = 0;
 
+                    OnBeforeAddAdditionalInformations(RecRef_P, AdditionalText_PTT, NotificationUseSetup_PT."Notification Template Code");
+
                     AdditionalText_PTT.Reset();
                     if AdditionalText_PTT.FindSet() then begin
                         EmailBody := EmailBody + '<br>';
@@ -309,6 +311,11 @@ table 5232610 "BET FN Notification Tmplt Hdr"
 
         s := NotificationText_P;
         RecordLinkManagement.WriteNote(RecordLink, s);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeAddAdditionalInformations(RecordRef: RecordRef; var TempCommentLine: Record "Comment Line" temporary; NotificationTemplateCode: Code[10])
+    begin
     end;
 }
 
