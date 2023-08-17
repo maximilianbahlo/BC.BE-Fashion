@@ -1,5 +1,9 @@
 codeunit 5079288 "BET FN Demo Library Inventory"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#26997 - Replaced by Fashion Demo Data app.';
+    ObsoleteTag = '22.4';
+
     var
         LibraryUtility: Codeunit "BET FN Lib. Utility";
         LibraryRandom: Codeunit "BET FN Lib. Random";
