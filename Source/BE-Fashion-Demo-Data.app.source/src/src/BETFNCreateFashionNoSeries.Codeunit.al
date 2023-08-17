@@ -55,7 +55,7 @@ codeunit 50518 "BET FN Create Fashion NoSeries"
         BETFNFashionSetup."Single Ident Nos." := NoSeries.Code;
 
         Clear(NoSeries);
-        CreateNoSeriesCode(NoSeries, 'EAN', 'Nummernserie EAN-Codes', true, false, '200000000000', '');
+        CreateNoSeriesCode(NoSeries, 'EAN', 'Nummernserie EAN-Codes', true, false, '0000000000', '9999999999');
         BETFNFashionSetup."EAN Codes" := NoSeries.Code;
 
         Clear(NoSeries);
