@@ -67,38 +67,44 @@ codeunit 92033 "BET FN Library - Item Request"
         Salesperson: Record "Salesperson/Purchaser";
         LibrarySales: Codeunit "Library - Sales";
         LibraryMarketing: Codeunit "Library - Marketing";
+        IsHandled: Boolean;
     begin
-        // mandatory fields
-        Clear(BETFNItemRequestHeader);
-        BETFNItemRequestHeader.Init();
-        BETFNItemRequestHeader."No." := '';
-        BETFNItemRequestHeader.Insert(true);
+        IsHandled := false;
+        OnBeforeValidateItemRequestHeaders(BETFNItemRequestHeader, IsHandled);
+        if not IsHandled then begin
 
-        LibrarySales.CreateSalesperson(Salesperson);
-        BETFNItemRequestHeader."Salesperson Code" := Salesperson.Code;
+            // mandatory fields
+            Clear(BETFNItemRequestHeader);
+            BETFNItemRequestHeader.Init();
+            BETFNItemRequestHeader."No." := '';
+            BETFNItemRequestHeader.Insert(true);
 
-        // Contact fields
-        if ContactNo = '' then
-            ContactNo := LibraryMarketing.CreatePersonContactNo();
+            LibrarySales.CreateSalesperson(Salesperson);
+            BETFNItemRequestHeader."Salesperson Code" := Salesperson.Code;
 
-        Contact.Get(ContactNo);
-        BETFNItemRequestHeader.LockTable();
-        if IsNewContact then begin
-            BETFNItemRequestHeader."Is New Contact" := true;
-            BETFNItemRequestHeader.Validate("First Name", Contact."First Name");
-            BETFNItemRequestHeader.Validate(Surname, Contact.Surname);
-            BETFNItemRequestHeader."Address" := 'Contact Address';
-            BETFNItemRequestHeader.Validate("Post Code", 'Post Code');
-            BETFNItemRequestHeader.Validate(City, 'City Name');
-            BETFNItemRequestHeader."County" := 'County';
-            BETFNItemRequestHeader."Country/Region Code" := 'DE';
-            BETFNItemRequestHeader."E-Mail" := 'E-Mail@mail.de';
-            BETFNItemRequestHeader."Phone No." := '0123409889';
-        end else begin
-            BETFNItemRequestHeader."Is New Contact" := false;
-            BETFNItemRequestHeader.Validate("Contact No.", Contact."No.");
+            // Contact fields
+            if ContactNo = '' then
+                ContactNo := LibraryMarketing.CreatePersonContactNo();
+
+            Contact.Get(ContactNo);
+            BETFNItemRequestHeader.LockTable();
+            if IsNewContact then begin
+                BETFNItemRequestHeader."Is New Contact" := true;
+                BETFNItemRequestHeader.Validate("First Name", Contact."First Name");
+                BETFNItemRequestHeader.Validate(Surname, Contact.Surname);
+                BETFNItemRequestHeader."Address" := 'Contact Address';
+                BETFNItemRequestHeader.Validate("Post Code", 'Post Code');
+                BETFNItemRequestHeader.Validate(City, 'City Name');
+                BETFNItemRequestHeader."County" := 'County';
+                BETFNItemRequestHeader."Country/Region Code" := 'DE';
+                BETFNItemRequestHeader."E-Mail" := 'E-Mail@mail.de';
+                BETFNItemRequestHeader."Phone No." := '0123409889';
+            end else begin
+                BETFNItemRequestHeader."Is New Contact" := false;
+                BETFNItemRequestHeader.Validate("Contact No.", Contact."No.");
+            end;
+            BETFNItemRequestHeader.Modify();
         end;
-        BETFNItemRequestHeader.Modify();
     end;
 
     local procedure CreateItemRequestLines(var BETFNItemRequestLine: Record "BET FN Item Request Line"; DocumentNo: Code[20]; LinesAmount: Integer)
@@ -637,5 +643,10 @@ codeunit 92033 "BET FN Library - Item Request"
             exit;
         BETFNFashionSetup.Get();
         FashionSetupRead := true;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateItemRequestHeaders(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; var IsHandled: Boolean)
+    begin
     end;
 }

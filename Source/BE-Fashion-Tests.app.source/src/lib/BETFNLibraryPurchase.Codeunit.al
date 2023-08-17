@@ -305,17 +305,23 @@ codeunit 92006 "BET FN Library - Purchase"
     procedure CreateWarehouseReceiptFromPurchOrder(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var PurchaseHeader: Record "Purchase Header");
     var
         WwarehouseReceiptLine: Record "Warehouse Receipt Line";
+        IsHandled: Boolean;
     begin
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
-        WwarehouseReceiptLine.SetRange("Source Document", WwarehouseReceiptLine."Source Document"::"Purchase Order");
-        WwarehouseReceiptLine.SetRange("Source No.", PurchaseHeader."No.");
-        WwarehouseReceiptLine.FindFirst();
+        IsHandled := false;
+        OnBeforeValidateWarehouseReceiptHeaders(WarehouseReceiptHeader, IsHandled);
+        if not IsHandled then begin
 
-        WarehouseReceiptHeader.Get(WwarehouseReceiptLine."No.");
-        WarehouseReceiptHeader."Vendor Shipment No." := 'BETFN';
-        WarehouseReceiptHeader.Modify();
+            WwarehouseReceiptLine.SetRange("Source Document", WwarehouseReceiptLine."Source Document"::"Purchase Order");
+            WwarehouseReceiptLine.SetRange("Source No.", PurchaseHeader."No.");
+            WwarehouseReceiptLine.FindFirst();
+
+            WarehouseReceiptHeader.Get(WwarehouseReceiptLine."No.");
+            WarehouseReceiptHeader."Vendor Shipment No." := 'BETFN';
+            WarehouseReceiptHeader.Modify();
+        end;
     end;
 
     /// <summary>
@@ -476,4 +482,8 @@ codeunit 92006 "BET FN Library - Purchase"
         exit(LibraryPurchase.CreateVendorWithVATBusPostingGroup('NATIONAL'));
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateWarehouseReceiptHeaders(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var IsHandled: Boolean)
+    begin
+    end;
 }

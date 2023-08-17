@@ -72,15 +72,25 @@ codeunit 92027 "BET FN Library - Freight Costs"
     procedure CreateNewShippingAgentWithResourceNo(var ShippingAgent: Record "Shipping Agent")
     var
         Resource: Record Resource;
+        IsHandled: Boolean;
     begin
         LibraryInventory.CreateShippingAgent(ShippingAgent);
         ShippingAgent."BET FN Resource No" := LibraryResource.CreateResourceNo();
         ShippingAgent.Modify();
 
-        Resource.Get(ShippingAgent."BET FN Resource No");
-        Resource.Validate("Gen. Prod. Posting Group", 'BET FN HANDEL');
-        Resource.Validate("VAT Prod. Posting Group", 'VAT19');
-        Resource.Modify(true);
+        IsHandled := false;
+        OnBeforeValidateResources(Resource, IsHandled);
+        if not IsHandled then begin
+            Resource.Get(ShippingAgent."BET FN Resource No");
+            Resource.Validate("Gen. Prod. Posting Group", 'BET FN HANDEL');
+            Resource.Validate("VAT Prod. Posting Group", 'VAT19');
+            Resource.Modify(true);
+        end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateResources(var Resource: Record Resource; var IsHandled: Boolean)
+    begin
     end;
 }
 

@@ -23,61 +23,71 @@ codeunit 92001 "BET FN Library - Inventory"
         PriceListLine: Record "Price List Line";
         RandomRetailSalesPrice: Decimal;
         RandomWSSalesPrice: Decimal;
+        IsHandled: Boolean;
     begin
         LibraryInventory.CreateItemWithoutVAT(Item);
 
-        Item.Description := copystr(LibraryRandom.RandText(MAXSTRLEN(Item.Description)), 1, MaxStrLen(Item.Description));
-        Item."Description 2" := copystr(LibraryRandom.RandText(MAXSTRLEN(Item."Description 2")), 1, MaxStrLen(Item."Description 2"));
+        IsHandled := false;
+        OnBeforeValidateFashionProperties(Item, IsHandled);
+        if not IsHandled then begin
+            Item.Description := copystr(LibraryRandom.RandText(MAXSTRLEN(Item.Description)), 1, MaxStrLen(Item.Description));
+            Item."Description 2" := copystr(LibraryRandom.RandText(MAXSTRLEN(Item."Description 2")), 1, MaxStrLen(Item."Description 2"));
 
-        // Fashion AG Buchungsgruppen
-        Item.Validate("Gen. Prod. Posting Group", 'BET FN HANDEL');
-        Item.Validate("VAT Prod. Posting Group", 'VAT19');
-        Item.Validate("VAT Bus. Posting Gr. (Price)", 'NATIONAL');
-        Item.Validate("Inventory Posting Group", '1');
+            // Fashion AG Buchungsgruppen
+            Item.Validate("Gen. Prod. Posting Group", 'BET FN HANDEL');
+            Item.Validate("VAT Prod. Posting Group", 'VAT19');
+            Item.Validate("VAT Bus. Posting Gr. (Price)", 'NATIONAL');
+            Item.Validate("Inventory Posting Group", '1');
 
-        // LibraryERM.CreateVATPostingSetupWithAccounts(VATPostingSetup, VATPostingSetup."VAT Calculation Type"::"Normal VAT", 19);
-        // LibraryERM.FindGeneralPostingSetup(GeneralPostingSetup);
+            // LibraryERM.CreateVATPostingSetupWithAccounts(VATPostingSetup, VATPostingSetup."VAT Calculation Type"::"Normal VAT", 19);
+            // LibraryERM.FindGeneralPostingSetup(GeneralPostingSetup);
 
-        // Item.Validate("Gen. Prod. Posting Group", GeneralPostingSetup."Gen. Prod. Posting Group");
-        // Item.Validate("VAT Prod. Posting Group", VATPostingSetup."VAT Prod. Posting Group");
-        // Item.Validate("VAT Bus. Posting Gr. (Price)", 'NATIONAL');
-        //Item.Validate("Inventory Posting Group", '1');
+            // Item.Validate("Gen. Prod. Posting Group", GeneralPostingSetup."Gen. Prod. Posting Group");
+            // Item.Validate("VAT Prod. Posting Group", VATPostingSetup."VAT Prod. Posting Group");
+            // Item.Validate("VAT Bus. Posting Gr. (Price)", 'NATIONAL');
+            //Item.Validate("Inventory Posting Group", '1');
 
-        // LibraryERM.CreateGeneralPostingSetupInvt(GeneralPostingSetup);
-        // LibraryERM.SetGeneralPostingSetupPurchAccounts(GeneralPostingSetup);
-        // LibraryERM.SetGeneralPostingSetupSalesAccounts(GeneralPostingSetup);
-        // LibraryERM.SetGeneralPostingSetupMfgAccounts(GeneralPostingSetup);
-        // GeneralPostingSetup.Modify(true);
+            // LibraryERM.CreateGeneralPostingSetupInvt(GeneralPostingSetup);
+            // LibraryERM.SetGeneralPostingSetupPurchAccounts(GeneralPostingSetup);
+            // LibraryERM.SetGeneralPostingSetupSalesAccounts(GeneralPostingSetup);
+            // LibraryERM.SetGeneralPostingSetupMfgAccounts(GeneralPostingSetup);
+            // GeneralPostingSetup.Modify(true);
 
-        CreateBrand(BETFNBrand);
-        Item.Validate("BET FN Brand", BETFNBrand.Code);
+            CreateBrand(BETFNBrand);
+            Item.Validate("BET FN Brand", BETFNBrand.Code);
 
-        CreateSeason(BETFNSeason);
-        Item.Validate("BET FN Season", BETFNSeason.Code);
+            CreateSeason(BETFNSeason);
+            Item.Validate("BET FN Season", BETFNSeason.Code);
 
-        CreateFullItemCategoryForItem(ItemCategory, Item);
-        Item.Validate("BET FN Division", ItemCategory."BET FN Division");
-        Item.Validate("BET FN Main Waregroup", ItemCategory."BET FN Main Waregroup");
-        Item.Validate("Item Category Code", ItemCategory.Code);
+            CreateFullItemCategoryForItem(ItemCategory, Item);
+            Item.Validate("BET FN Division", ItemCategory."BET FN Division");
+            Item.Validate("BET FN Main Waregroup", ItemCategory."BET FN Main Waregroup");
+            Item.Validate("Item Category Code", ItemCategory.Code);
 
-        // Purchase Price
-        Item.Validate("Unit Cost", LibraryRandom.RandDecInRange(1, 50, 2));
-        Item."Last Direct Cost" := Item."Unit Cost";
-        // Item.Validate("Price Includes VAT", true);
-        Item."Price Includes VAT" := true;
-        Item.Modify(true);
+            // Purchase Price
+            Item.Validate("Unit Cost", LibraryRandom.RandDecInRange(1, 50, 2));
+            Item."Last Direct Cost" := Item."Unit Cost";
+            // Item.Validate("Price Includes VAT", true);
+            Item."Price Includes VAT" := true;
+            Item.Modify(true);
+        end;
 
         // Sales Price
         RandomRetailSalesPrice := LibraryRandom.RandDecInRange(71, 100, 2);
         RandomWSSalesPrice := LibraryRandom.RandDecInRange(51, 70, 2);
-        CustomerPriceGroup.Get('RETAIL');
-        CustomerPriceGroup.Get('WS');
 
-        // Sales Price - V16
-        CustomerPriceGroup.Get('RETAIL');
-        CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", 'RETAIL', Item."No.", RandomRetailSalesPrice, RandomRetailSalesPrice);
-        CustomerPriceGroup.Get('WS');
-        CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", 'WS', Item."No.", RandomWSSalesPrice, RandomWSSalesPrice);
+        IsHandled := false;
+        OnBeforeValidateCustomerPriceGroups(CustomerPriceGroup, IsHandled);
+        if not IsHandled then begin
+            CustomerPriceGroup.Get('RETAIL');
+            CustomerPriceGroup.Get('WS');
+
+            // Sales Price - V16
+            CustomerPriceGroup.Get('RETAIL');
+            CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", 'RETAIL', Item."No.", RandomRetailSalesPrice, RandomRetailSalesPrice);
+            CustomerPriceGroup.Get('WS');
+            CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", 'WS', Item."No.", RandomWSSalesPrice, RandomWSSalesPrice);
+        end;
     end;
 
     /// <summary>
@@ -308,12 +318,18 @@ codeunit 92001 "BET FN Library - Inventory"
     /// Create full item category setup with assigned main waregroup and division 
     /// </summary>
     procedure CreateFullItemCategory(var ItemCategory: Record "Item Category")
+    var
+        IsHandled: Boolean;
     begin
         CreateItemCategory(ItemCategory);
-        ItemCategory.Validate("BET FN Def Gen Prod Post Gr", 'BET FN HANDEL');
-        ItemCategory.Validate("BET FN Def Inventory Post Gr", '1');
-        ItemCategory.Validate("BET FN Def VAT Bus Post Gr Pr", 'NATIONAL');
-        ItemCategory.Modify(true);
+        IsHandled := false;
+        OnBeforeValidateItemCategories(ItemCategory, IsHandled);
+        if not IsHandled then begin
+            ItemCategory.Validate("BET FN Def Gen Prod Post Gr", 'BET FN HANDEL');
+            ItemCategory.Validate("BET FN Def Inventory Post Gr", '1');
+            ItemCategory.Validate("BET FN Def VAT Bus Post Gr Pr", 'NATIONAL');
+            ItemCategory.Modify(true);
+        end;
     end;
 
     /// <summary>
@@ -376,36 +392,42 @@ codeunit 92001 "BET FN Library - Inventory"
     /// <param name="BETFNAdvancedTextMgtHdr"></param>
     /// <param name="AdvancedTextMgtLine"></param>
     procedure CreateAdvTextMgtForItem(var Item: Record Item; var BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr"; var BETFNAdvancedTextMgtLn: Record "BET FN Advanced Text Mgt Ln")
+    var
+        IsHandled: Boolean;
     begin
         Item."Automatic Ext. Texts" := true;
         Item.Modify();
 
-        BETFNAdvancedTextMgtHdr.Init();
-        BETFNAdvancedTextMgtHdr."Entry No." := 0;
-        BETFNAdvancedTextMgtHdr.Insert(true);
-        BETFNAdvancedTextMgtHdr."Manually Text" := true;
-        BETFNAdvancedTextMgtHdr."Originally Table No." := Database::Item;
-        BETFNAdvancedTextMgtHdr."Source Table" := Database::Item;
-        BETFNAdvancedTextMgtHdr."Source Field 1" := Item."No.";
-        BETFNAdvancedTextMgtHdr."Text Category Code" := 'FNTEST';
-        BETFNAdvancedTextMgtHdr.Validate("All Language Codes", true);
-        BETFNAdvancedTextMgtHdr."Sales Quote" := true;
-        BETFNAdvancedTextMgtHdr."Sales Invoice" := true;
-        BETFNAdvancedTextMgtHdr."Sales Order" := true;
-        BETFNAdvancedTextMgtHdr."Sales Credit Memo" := true;
-        BETFNAdvancedTextMgtHdr."Sales Blanket Order" := true;
-        BETFNAdvancedTextMgtHdr."Sales Return Order" := true;
-        BETFNAdvancedTextMgtHdr."Prepmt. Sales Invoice" := true;
-        BETFNAdvancedTextMgtHdr."Prepmt. Sales Credit Memo" := true;
-        BETFNAdvancedTextMgtHdr."Purchase Quote" := true;
-        BETFNAdvancedTextMgtHdr."Purchase Invoice" := true;
-        BETFNAdvancedTextMgtHdr."Purchase Order" := true;
-        BETFNAdvancedTextMgtHdr."Purchase Credit Memo" := true;
-        BETFNAdvancedTextMgtHdr."Purchase Blanket Order" := true;
-        BETFNAdvancedTextMgtHdr."Purchase Return Order" := true;
-        BETFNAdvancedTextMgtHdr."Prepmt. Purchase Invoice" := true;
-        BETFNAdvancedTextMgtHdr."Prepmt. Purchase Credit Memo" := true;
-        BETFNAdvancedTextMgtHdr.Modify();
+        IsHandled := false;
+        OnBeforeValidateAdvancedTextMgtHdrs(BETFNAdvancedTextMgtHdr, IsHandled);
+        if not IsHandled then begin
+            BETFNAdvancedTextMgtHdr.Init();
+            BETFNAdvancedTextMgtHdr."Entry No." := 0;
+            BETFNAdvancedTextMgtHdr.Insert(true);
+            BETFNAdvancedTextMgtHdr."Manually Text" := true;
+            BETFNAdvancedTextMgtHdr."Originally Table No." := Database::Item;
+            BETFNAdvancedTextMgtHdr."Source Table" := Database::Item;
+            BETFNAdvancedTextMgtHdr."Source Field 1" := Item."No.";
+            BETFNAdvancedTextMgtHdr."Text Category Code" := 'FNTEST';
+            BETFNAdvancedTextMgtHdr.Validate("All Language Codes", true);
+            BETFNAdvancedTextMgtHdr."Sales Quote" := true;
+            BETFNAdvancedTextMgtHdr."Sales Invoice" := true;
+            BETFNAdvancedTextMgtHdr."Sales Order" := true;
+            BETFNAdvancedTextMgtHdr."Sales Credit Memo" := true;
+            BETFNAdvancedTextMgtHdr."Sales Blanket Order" := true;
+            BETFNAdvancedTextMgtHdr."Sales Return Order" := true;
+            BETFNAdvancedTextMgtHdr."Prepmt. Sales Invoice" := true;
+            BETFNAdvancedTextMgtHdr."Prepmt. Sales Credit Memo" := true;
+            BETFNAdvancedTextMgtHdr."Purchase Quote" := true;
+            BETFNAdvancedTextMgtHdr."Purchase Invoice" := true;
+            BETFNAdvancedTextMgtHdr."Purchase Order" := true;
+            BETFNAdvancedTextMgtHdr."Purchase Credit Memo" := true;
+            BETFNAdvancedTextMgtHdr."Purchase Blanket Order" := true;
+            BETFNAdvancedTextMgtHdr."Purchase Return Order" := true;
+            BETFNAdvancedTextMgtHdr."Prepmt. Purchase Invoice" := true;
+            BETFNAdvancedTextMgtHdr."Prepmt. Purchase Credit Memo" := true;
+            BETFNAdvancedTextMgtHdr.Modify();
+        end;
 
         BETFNAdvancedTextMgtLn.Init();
         BETFNAdvancedTextMgtLn."Advanced Text Mgt. No." := BETFNAdvancedTextMgtHdr."Entry No.";
@@ -900,5 +922,26 @@ codeunit 92001 "BET FN Library - Inventory"
         BETFNBrandsAssigned.Validate("Brand Code", BrandCode);
         BETFNBrandsAssigned.Insert(true);
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateFashionProperties(var Item: Record Item; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateCustomerPriceGroups(var CustomerPriceGroup: Record "Customer Price Group"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateItemCategories(var ItemCategory: Record "Item Category"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateAdvancedTextMgtHdrs(var BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr"; var IsHandled: Boolean)
+    begin
+    end;
+
 }
 
