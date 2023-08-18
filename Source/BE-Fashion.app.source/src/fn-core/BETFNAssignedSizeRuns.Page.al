@@ -106,5 +106,14 @@ page 5079206 "BET FN Assigned Size Runs"
     var
         SizesAssigned_GT: Record "BET FN Sizes Assigned";
         AllSizesText_G: Text[200];
+
+    procedure GetSelectionFilter(): Text
+    var
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+    begin
+        CurrPage.SetSelectionFilter(BETFNSizeRunsAssigned);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForSizeRunsAssigned_FN(BETFNSizeRunsAssigned));
+    end;
 }
 

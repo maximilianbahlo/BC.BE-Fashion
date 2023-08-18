@@ -497,13 +497,11 @@ page 5079205 "BET FN Size Run List"
 
     procedure GetSelectionFilter(): Text
     var
-        SizeRunsTotal_LT: Record "BET FN Size Runs Total";
-        SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+        SizeRunsTotal: Record "BET FN Size Runs Total";
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        // BEDAV USC 23.07.14..
-        CurrPage.SetSelectionFilter(SizeRunsTotal_LT);
-        exit(SelectionFilterManagement_LC.GetSelectionFilterForSizeRun_FN(SizeRunsTotal_LT));
-        // ..BEDAV USC 23.07.14
+        CurrPage.SetSelectionFilter(SizeRunsTotal);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForSizeRun_FN(SizeRunsTotal));
     end;
 
     procedure SetSelection(var SizeRunsTotal_PT: Record "BET FN Size Runs Total")

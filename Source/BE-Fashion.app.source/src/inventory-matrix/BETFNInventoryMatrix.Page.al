@@ -66,14 +66,20 @@ page 5079316 "BET FN Inventory Matrix"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
+                            Item: Record Item;
+                            SelectionFilterManagement: Codeunit SelectionFilterManagement;
                             ItemLookup: Page "Item Lookup";
                         begin
                             ItemLookup.LookupMode(true);
                             if not (ItemLookup.RunModal() = Action::LookupOK) then
                                 exit(false)
-                            else
+                            else begin
                                 Text := ItemLookup.BETFN_GetSelectionFilterItemNo2();
-                            exit(true);
+                                Item.Reset();
+                                Item.SetFilter("No. 2", Text);
+                                ItemNoFilter_G := CopyStr(SelectionFilterManagement.GetSelectionFilterForItem(Item), 1, 250);
+                                exit(true);
+                            end;
                         end;
 
                         trigger OnValidate()
@@ -222,32 +228,30 @@ page 5079316 "BET FN Inventory Matrix"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            Colour_LT: Record "BET FN Colour";
-                            ColoursAssigned_LT: Record "BET FN Colours Assigned";
+                            BETFNColoursAssigned: Record "BET FN Colours Assigned";
+                            BETFNModelAssignedColours: Page "BET FN Model Assigned Colours";
+                            BETFNColours: Page "BET FN Colours";
                         begin
-                            // BEDAV USC 30.10.13...
                             if ItemNoFilter_G <> '' then begin
-                                ColoursAssigned_LT.Reset();
-                                ColoursAssigned_LT.SetRange("Item No.", ItemNoFilter_G);
-                                if not (Page.RunModal(0, ColoursAssigned_LT) = Action::LookupOK) then
-                                    exit(false)
-                                else
-                                    if Text = '' then
-                                        Text := ColoursAssigned_LT."Colour Code"
-                                    else
-                                        Text := Text + '|' + ColoursAssigned_LT."Colour Code";
+                                BETFNColoursAssigned.Reset();
+                                BETFNColoursAssigned.SetRange("Item No.", ItemNoFilter_G);
+
+                                BETFNModelAssignedColours.SetTableView(BETFNColoursAssigned);
+                                BETFNModelAssignedColours.LookupMode(true);
+                                if not (BETFNModelAssignedColours.RunModal() = Action::LookupOK) then
+                                    exit(false);
+
+                                Text := BETFNModelAssignedColours.GetSelectionFilter();
+                                exit(true);
                             end else begin
-                                // ...BEDAV USC 30.10.13
-                                Colour_LT.Reset();
-                                if not (Page.RunModal(0, Colour_LT) = Action::LookupOK) then
-                                    exit(false)
-                                else
-                                    if Text = '' then
-                                        Text := Colour_LT.Code
-                                    else
-                                        Text := Text + '|' + Colour_LT.Code;
-                            end;  // BEDAV USC 30.10.13
-                            exit(true);  // BEDAV USC 30.10.13
+                                BETFNColours.SetRecord(BETFNColoursAssigned);
+                                BETFNColours.LookupMode(true);
+                                if not (BETFNColours.RunModal() = Action::LookupOK) then
+                                    exit(false);
+
+                                Text := BETFNColours.GetSelectionFilter();
+                                exit(true);
+                            end;
                         end;
 
                         trigger OnValidate()
@@ -264,16 +268,29 @@ page 5079316 "BET FN Inventory Matrix"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            SizeRun_LT: Record "BET FN Size Runs Total";
+                            BETFNSizeRunAssigend: Record "BET FN Size Runs Assigned";
+                            BETFNAssigendSizeRuns: Page "BET FN Assigned Size Runs";
+                            BETFNSizeRunList: Page "BET FN Size Run List";
                         begin
-                            SizeRun_LT.Reset();
-                            if Page.RunModal(0, SizeRun_LT) = Action::LookupOK then
-                                if SizeRunFilter_G = '' then
-                                    SizeRunFilter_G := SizeRun_LT.Code
-                                else
-                                    SizeRunFilter_G := SizeRunFilter_G + '|' + SizeRun_LT.Code;
+                            if ItemNoFilter_G <> '' then begin
+                                BETFNSizeRunAssigend.Reset();
+                                BETFNSizeRunAssigend.SetRange("Item No.", ItemNoFilter_G);
 
-                            SizeRunFilterGOnAfterValidate(); //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                                BETFNAssigendSizeRuns.SetTableView(BETFNSizeRunAssigend);
+                                BETFNAssigendSizeRuns.LookupMode(true);
+                                if not (BETFNAssigendSizeRuns.RunModal() = Action::LookupOK) then
+                                    exit(false);
+
+                                Text := BETFNAssigendSizeRuns.GetSelectionFilter();
+                                exit(true);
+                            end else begin
+                                BETFNSizeRunList.LookupMode(true);
+                                if not (BETFNSizeRunList.RunModal() = Action::LookupOK) then
+                                    exit(false);
+
+                                Text := BETFNSizeRunList.GetSelectionFilter();
+                                exit(true);
+                            end;
                         end;
 
                         trigger OnValidate()
@@ -294,9 +311,9 @@ page 5079316 "BET FN Inventory Matrix"
                         begin
                             LocationList_LP.LookupMode(true);
                             if not (LocationList_LP.RunModal() = Action::LookupOK) then
-                                exit(false)
-                            else
-                                Text := LocationList_LP.GetSelectionFilter();
+                                exit(false);
+
+                            Text := LocationList_LP.GetSelectionFilter();
                             exit(true);
                         end;
 

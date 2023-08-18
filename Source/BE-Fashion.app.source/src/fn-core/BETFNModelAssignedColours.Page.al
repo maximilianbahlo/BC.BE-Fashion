@@ -260,5 +260,14 @@ page 5232578 "BET FN Model Assigned Colours"
             }
         }
     }
+
+    procedure GetSelectionFilter(): Text
+    var
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+    begin
+        CurrPage.SetSelectionFilter(BETFNColoursAssigned);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForColoursAssigned_FN(BETFNColoursAssigned));
+    end;
 }
 

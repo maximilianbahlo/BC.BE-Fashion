@@ -51,24 +51,41 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, Division_PT.FieldNo(Code)));
     end;
 
-    procedure GetSelectionFilterForColour_FN(var Colour_PT: Record "BET FN Colour"): Text
+    procedure GetSelectionFilterForColour_FN(var BETFNColour: Record "BET FN Colour"): Text
     var
-        SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
-        RecRef: RecordRef;
+        SelectionFilterManagement: Codeunit SelectionFilterManagement;
+        RecordRef: RecordRef;
     begin
-        // BEDAV USC 22.07.14..
-        RecRef.GetTable(Colour_PT);
-        exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, Colour_PT.FieldNo(Code)));
+        RecordRef.GetTable(BETFNColour);
+        exit(SelectionFilterManagement.GetSelectionFilter(RecordRef, BETFNColour.FieldNo(Code)));
     end;
 
-    procedure GetSelectionFilterForSizeRun_FN(var SizeRunsTotal_PT: Record "BET FN Size Runs Total"): Text
+    procedure GetSelectionFilterForColoursAssigned_FN(var BETFNColoursAssigned: Record "BET FN Colours Assigned"): Text
     var
-        SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
-        RecRef: RecordRef;
+        SelectionFilterManagement: Codeunit SelectionFilterManagement;
+        RecordRef: RecordRef;
+    begin
+        RecordRef.GetTable(BETFNColoursAssigned);
+        exit(SelectionFilterManagement.GetSelectionFilter(RecordRef, BETFNColoursAssigned.FieldNo("Colour Code")));
+    end;
+
+    procedure GetSelectionFilterForSizeRun_FN(var SizeRunsTotal: Record "BET FN Size Runs Total"): Text
+    var
+        SelectionFilterManagement: Codeunit SelectionFilterManagement;
+        RecordRef: RecordRef;
     begin
         // BEDAV USC 22.07.14..
-        RecRef.GetTable(SizeRunsTotal_PT);
-        exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, SizeRunsTotal_PT.FieldNo(Code)));
+        RecordRef.GetTable(SizeRunsTotal);
+        exit(SelectionFilterManagement.GetSelectionFilter(RecordRef, SizeRunsTotal.FieldNo(Code)));
+    end;
+
+    procedure GetSelectionFilterForSizeRunsAssigned_FN(var BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned"): Text
+    var
+        SelectionFilterManagement: Codeunit SelectionFilterManagement;
+        RecordRef: RecordRef;
+    begin
+        RecordRef.GetTable(BETFNSizeRunsAssigned);
+        exit(SelectionFilterManagement.GetSelectionFilter(RecordRef, BETFNSizeRunsAssigned.FieldNo("Size Run")));
     end;
 
     procedure GetSelectionFilterForSize_FN(var SizesTotal_PT: Record "BET FN Sizes Total"): Text
