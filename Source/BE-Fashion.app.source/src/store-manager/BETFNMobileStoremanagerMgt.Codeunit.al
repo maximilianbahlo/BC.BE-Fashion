@@ -6,9 +6,9 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
     #region general storemanager logic
     procedure GetStore(ShowError: Boolean): Code[10]
     var
-        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
     begin
-        exit(BETFNPackageScanMgt.GetDefaultLocation(CopyStr(UserId(), 1, 50), ShowError));
+        exit(BETFNHelpersGeneral.GetDefaultLocation(CopyStr(UserId(), 1, 50), ShowError));
     end;
 
     procedure CheckTabletClient() IsTabletClient: Boolean

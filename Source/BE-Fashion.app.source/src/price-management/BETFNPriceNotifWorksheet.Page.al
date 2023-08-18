@@ -334,7 +334,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
         ItemVariab: Record Item;
         Location: Record Location;
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         xLocationCode: Code[10];
         xDocumentNo: Code[20];
         EntryNo: Integer;
@@ -347,7 +347,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
 
         // Use default location if location filter is not set from e.g. tiles
         if LocationFilter = '' then
-            LocationFilter := BETFNPackageScanMgt.GetDefaultLocation(CopyStr(UserId(), 1, 50), true);
+            LocationFilter := BETFNHelpersGeneral.GetDefaultLocation(CopyStr(UserId(), 1, 50), true);
 
         BETFNPriceNotifEntry.Reset();
         BETFNPriceNotifEntry.SetCurrentKey("Location Code", "Document No.", "Item No.", "Colour Code");

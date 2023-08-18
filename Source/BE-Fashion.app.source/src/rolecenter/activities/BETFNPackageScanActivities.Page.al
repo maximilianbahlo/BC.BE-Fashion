@@ -93,12 +93,12 @@ page 5232686 "BET FN Package Scan Activities"
     procedure GetFilterValues()
     var
         BETFNWMSMgtFunctions: Codeunit "BET FN WMS Mgt Functions";
-        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         LocationFilter: Text;
     begin
-        LocationFilter := BETFNPackageScanMgt.GetDefaultLocation(UserId(), false);
+        LocationFilter := BETFNHelpersGeneral.GetDefaultLocation(CopyStr(UserId(), 1, 50), false);
         if LocationFilter = '' then
-            LocationFilter := BETFNWMSMgtFunctions.GetLocationFilterFromWhseEmployee_FN(UserId());
+            LocationFilter := BETFNWMSMgtFunctions.GetLocationFilterFromWhseEmployee_FN(CopyStr(UserId(), 1, 50));
 
         Rec.SetFilter("Location Filter", LocationFilter);
     end;

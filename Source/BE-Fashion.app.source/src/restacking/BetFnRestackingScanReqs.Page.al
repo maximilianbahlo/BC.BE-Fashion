@@ -292,14 +292,14 @@ page 5594122 "BET FN Restacking Scan Reqs."
 
     trigger OnOpenPage()
     var
-        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         IsHandled: Boolean;
     begin
         IsHandled := false;
         OnBeforeOnOpenPage(Rec, IsHandled);
         if IsHandled then
             exit;
-        Rec.SetFilter("From Location Code", BETFNPackageScanMgt.GetDefaultLocation(CopyStr(UserId(), 1, 50), false));
+        Rec.SetFilter("From Location Code", BETFNHelpersGeneral.GetDefaultLocation(CopyStr(UserId(), 1, 50), false));
     end;
 
     [IntegrationEvent(false, false)]

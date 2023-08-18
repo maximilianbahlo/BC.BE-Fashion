@@ -11,12 +11,13 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     procedure OpenNewScanPage(DocumentType: Enum "BET FN Package Scan Type")
     var
         BETFNPackageScanHeader: Record "BET FN Package Scan Header";
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         BETFNPackageScan: Page "BET FN Package Scan";
     begin
         BETFNPackageScanHeader.Init();
         BETFNPackageScanHeader."No." := '';
         BETFNPackageScanHeader."Document Type" := DocumentType;
-        BETFNPackageScanHeader."Location Code" := GetDefaultLocation(UserId(), true);
+        BETFNPackageScanHeader."Location Code" := BETFNHelpersGeneral.GetDefaultLocation(CopyStr(UserId(), 1, 50), true);
         BETFNPackageScanHeader.Insert(true);
 
         Commit();
@@ -33,6 +34,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     /// <param name="UserId">User ID referenced in the Warehouse Employee table.</param>
     /// <param name="ThrowErrors">If true, throws errors if no definite location code is found. If false, the procedure returns an empty code instead.</param>
     /// <returns>Location code.</returns>
+    [Obsolete('Pending removal - moved to Codeunit BET FN Helpers General', '22.4')]
     procedure GetDefaultLocation(UserId: Code[50]; ThrowErrors: Boolean): Code[10]
     var
         WarehouseEmployee: Record "Warehouse Employee";
