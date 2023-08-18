@@ -66767,7 +66767,7 @@
         </trans-unit>
         <trans-unit id="Table 1629058733 - Field 2790486453 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Comment</source>
-          <target state="needs-translation"/>
+          <target state="translated">Bemerkung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning View - Field Comment - Property Caption</note>
         </trans-unit>
@@ -106121,7 +106121,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2790400843 - Method 2028545660 - NamedType 425468480" size-unit="char" translate="yes" xml:space="preserve">
           <source>This BOM exists in purchase lines as purchase component line.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Diese Stückliste existiert bereits in einer Bestellzeile als Bestellkomponentenzeile. </target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Production BOM Hd Funcs - Method OnAfterValidateStatus_FN - NamedType LinesExistsMsg</note>
         </trans-unit>
@@ -128753,7 +128753,7 @@
         </trans-unit>
         <trans-unit id="Page 3203770437 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Comp.Prov.Detail.Lines</source>
-          <target state="needs-translation"/>
+          <target state="translated">Komp.Bereit.Detailzeilen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Comp.Prov.Detail.Lines - Property Caption</note>
         </trans-unit>
@@ -128777,7 +128777,7 @@
         </trans-unit>
         <trans-unit id="Page 3203770437 - Control 1285116901 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Purch. Comp. Document Line No. field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Wert des Felds „Bestellkomponentenbelegzeilennr.“ an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Comp.Prov.Detail.Lines - Control Purch. Comp. Document Line No. - Property ToolTip</note>
         </trans-unit>
@@ -188754,7 +188754,6 @@
         <trans-unit id="Page 1902272877 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fashion Job Queue Entries</source>
           <target state="translated">Fashion Aufgabenwarteschlangenposten</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Job Queue Entrs Chg Co  - Property Caption</note>
         </trans-unit>
@@ -245640,7 +245639,7 @@
         </trans-unit>
         <trans-unit id="Page 1010966690 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purch.Comp.Dialog</source>
-          <target state="needs-translation"/>
+          <target state="translated">Best.Beistell.Dialog</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purch.Comp.Dialog - Property Caption</note>
         </trans-unit>
@@ -246114,7 +246113,7 @@
         </trans-unit>
         <trans-unit id="Page 3808110861 - Action 1792105084 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allocate new Quantity on the same purchase component variants</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verteile neue Menge auf die gleiche Bestellkomponentenvariante.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchase Component Subp - Action AllocatNewQty - Property ToolTip</note>
         </trans-unit>
@@ -307500,13 +307499,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 1131956313 - Action 3671664844 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Update the purchase components. \Existing purchase components are deleted.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Aktualisiere die Bestellkomponentenzeilen. \Bestehende Einkaufskomponentenzeilen werden gelöscht.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Update Bom List - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 1131956313 - Action 3671664844 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Update the purchase components.</source>
-          <target state="needs-l10n">Anz. Unteranlagen</target>
+          <target state="translated">Aktualisiere die Bestellkomponentenzeilen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Update Bom List - Property Caption</note>
         </trans-unit>
