@@ -90,6 +90,11 @@ codeunit 5079265 "BET FN EDI Unknown Storage" implements "BET FN EDI Storage"
         ShowMessage();
     end;
 
+    procedure ArchiveFile(FullFileName: Text[2048]; var ArchivedFileName: Text; var ImportedFileName: Text)
+    begin
+        ShowMessage();
+    end;
+
     #endregion functional 
 
     local procedure ShowMessage()

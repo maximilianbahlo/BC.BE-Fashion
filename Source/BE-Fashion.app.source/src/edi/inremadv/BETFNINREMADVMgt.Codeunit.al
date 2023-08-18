@@ -31,6 +31,8 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
         RecordKey_L: Text[6];
         NextLineNo_L: Integer;
         PreviousRecordKey_L: Text[6];
+        ImportedFileName: Text;
+        ArchivedFileName: Text;
         CouldNotBeOpenedErr: Label 'Could not be opened.';
         UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
         ImportFromFileTxt: Label 'Import from file';
@@ -48,6 +50,9 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
 
         BETFNEDIStorage := EDISetup_LT."Storage Provider";
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
+
+        EDIMgt_LC.ArchiveFile(FileName_P, ArchivedFileName, ImportedFileName);
+        FileName_P := FileName_P.Replace(ImportedFileName, ArchivedFileName);
 
         if ImportFileList.Count() > 0 then begin
             if GuiAllowed() then
@@ -152,8 +157,6 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', 15);
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, 15);
-
-        EDIMgt_LC.ArchiveFile(FileName_P);
 
         Commit();
 

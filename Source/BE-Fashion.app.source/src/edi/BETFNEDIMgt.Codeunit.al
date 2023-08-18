@@ -73,6 +73,20 @@ codeunit 5079459 "BET FN EDI Mgt"
         BETFNEDIStorage.ArchiveFile(FullFileName);
     end;
 
+    /// <summary>
+    /// Moves a processed file to the archive directory.
+    /// </summary>
+    /// <param name="FullFileName">Full path of the file to be archived.</param>
+    /// <param name="ArchivedFileName">Name of the arcived file.</param>
+    /// <param name="ImportedFileName">Name of the file to be archived.</param>
+    procedure ArchiveFile(FullFileName: Text[2048]; var ArchivedFileName: Text; var ImportedFileName: Text)
+    var
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+    begin
+        GetHandler(BETFNEDIStorage);
+        BETFNEDIStorage.ArchiveFile(FullFileName, ArchivedFileName, ImportedFileName);
+    end;
+
     procedure CalcCurrencyFactorPrice(EdiPartnerCode_P: Code[10]; CurrencyCode_P: Code[10]; Date_P: Date; CurrencyFactor_P: Decimal; DirectUnitCost_P: Decimal) DirectUnitCost_RP: Decimal
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
