@@ -701,6 +701,8 @@ page 5079315 "BET FN Inventory Matrix Subp"
         CreateInventoryMatrix_LC.SetStoremanagerLocationSorting(BETFNTypeofSortingGlobal);
         CreateInventoryMatrix_LC.StartCreateMatrix(InventoryMatrix_PT, Rec, ShowInventory_P, ShowSale_P, ShowPurchase_P,
                                                    ShowSalesOrder_P, ShowPurchaseOrder_P, ShowKeepInStockQty_P, ShowWhsShipment_P); //BEDAV SF 22.02.16 ShowWhsShipment_P
+
+        OnAfterCallInventoryMatrixCreation(InventoryMatrix_PT, Rec, ShowInventory_P, ShowSale_P, ShowPurchase_P, ShowSalesOrder_P, ShowPurchaseOrder_P, ShowKeepInStockQty_P, ShowWhsShipment_P);
     end;
 
     procedure ShowSize(InvMatrix: Record "BET FN Inventory Matrix")
@@ -922,6 +924,11 @@ page 5079315 "BET FN Inventory Matrix Subp"
     begin
         if Rec.FindFirst() then
             CurrPage.Activate();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCallInventoryMatrixCreation(var BETFNInventoryMatrixFilter: Record "BET FN Inventory Matrix"; var BETFNInventoryMatrix: Record "BET FN Inventory Matrix" temporary; ShowInventory: Boolean; ShowSale: Boolean; ShowPurchase: Boolean; ShowSalesOrder: Boolean; ShowPurchaseOrder: Boolean; ShowKeepInStockQty: Boolean; ShowWhsShipment: Boolean)
+    begin
     end;
 }
 

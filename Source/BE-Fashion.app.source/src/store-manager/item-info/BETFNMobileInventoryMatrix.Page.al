@@ -153,7 +153,6 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                         trigger OnValidate()
                         begin
                             ShowOnPush();
-                            StartCalcualtion();
                         end;
                     }
                     field("Show Sale"; ShowSale_G)
@@ -166,7 +165,6 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                         trigger OnValidate()
                         begin
                             ShowOnPush();
-                            StartCalcualtion();
                         end;
                     }
                 }
