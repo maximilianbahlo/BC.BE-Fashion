@@ -81,6 +81,8 @@ codeunit 5079410 "BET FN Item Functions"
                 if Item."Tax Group Code" = '' then
                     Item.Validate("Tax Group Code", ItemCategory."BET FN Def Tax Group Code");
                 Item.Validate("Costing Method", ItemCategory."BET FN Def Costing Method");
+                if Item."VAT Prod. Posting Group" = '' then
+                    Item.Validate("VAT Prod. Posting Group", ItemCategory."BET FN Def VAT Prod Post Gr");
             end;
 
         OnAfterCopyDefaultValuesFromItemCategory(ItemCategory, Item, xItem);
@@ -751,6 +753,7 @@ codeunit 5079410 "BET FN Item Functions"
         if (Item."Item Category Code" <> xItem."Item Category Code")
             or (xItem."Item Category Code" = '') then
             if ItemCategory.Get(Item."Item Category Code") then begin
+                
                 CopyDefaultValuesFromItemCategory(Item, xItem);
 
                 // [consignment] BEDAV CZ 12.02.16 ...
