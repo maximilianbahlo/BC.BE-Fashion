@@ -59,7 +59,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 {
                     ApplicationArea = all;
                     ToolTip = 'Specifies the Expected Receipt Date.';
-                    ShowMandatory = true;
+                    ShowMandatory = ShowExpRecDateMandatory;
                 }
 
                 field("BET FN Lead Time Calculation"; Rec."Lead Time Calculation")
@@ -934,6 +934,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
     trigger OnOpenPage()
     var
         ProvidingSetup_LT: Record "BET FN Providing Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         ShowAllColours_G := true;
 
@@ -943,12 +944,18 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
         ProductionSubVisibile_G := ProvidingSetup_LT."Component Providing active";
         // ...beterna MTH 25.07.18
+
+        if BETFNFashionSetup.Get() then
+            ShowExpRecDateMandatory := BETFNFashionSetup."Check PO Exp. Rec. Date"
+        else
+            ShowExpRecDateMandatory := true;
     end;
 
     var
         IsCompleteDocument_G: Boolean;
         ProductionSubVisibile_G: Boolean;
         ShowAllColours_G: Boolean;
+        ShowExpRecDateMandatory: Boolean;
 
     procedure BETFNGetQuoteLines(PurchaseHeader_PT: Record "Purchase Header")
     var
