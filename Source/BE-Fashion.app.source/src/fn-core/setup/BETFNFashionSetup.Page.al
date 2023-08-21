@@ -241,7 +241,7 @@ page 5079200 "BET FN Fashion Setup"
                 field("Negativ Inventory allowed"; Rec."Negativ Inventory allowed")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if negative inventory is allowed.';
+                    Tooltip = 'Specifies whether negative inventory is allowed for an item with item tracking (e.g. serial no. / lot no.).';
                 }
                 group(Transfer)
                 {
