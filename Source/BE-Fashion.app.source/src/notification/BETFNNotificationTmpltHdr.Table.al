@@ -256,6 +256,8 @@ table 5232610 "BET FN Notification Tmplt Hdr"
                         until AdditionalText_PTT.Next() = 0;
                     end;
 
+                    OnAfterAddAdditionalInformations(RecRef_P, EmailBody, NotificationUseSetup_PT."Notification Template Code");
+
                     Link_L := GetThisUrl(RecRef_P, NotificationUseSetup_PT."Page No. to Show Rec in NAV");
                     EmailBody := EmailBody + '<br><br><a href="' + Link_L + '">' + LinkToTxt + ' ' + RecRef_P.Caption() + '</a>';
                     EmailBody := EmailBody + '<br>' + Link_L;
@@ -315,6 +317,11 @@ table 5232610 "BET FN Notification Tmplt Hdr"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeAddAdditionalInformations(RecordRef: RecordRef; var TempCommentLine: Record "Comment Line" temporary; NotificationTemplateCode: Code[10])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterAddAdditionalInformations(RecordRef: RecordRef; var EmailBody: Text; NotificationTemplateCode: Code[10])
     begin
     end;
 }
