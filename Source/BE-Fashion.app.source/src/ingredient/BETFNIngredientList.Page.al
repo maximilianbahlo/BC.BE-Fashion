@@ -442,7 +442,7 @@ page 5232585 "BET FN Ingredient List"
                             InventoryMatrix_LP: Page "BET FN Inventory Matrix";
                         begin
                             Clear(InventoryMatrix_LP);
-                            InventoryMatrix_LP.SetItemNoFilter(Rec."No.");
+                            InventoryMatrix_LP.SetItemFilter(Rec."No.");
                             InventoryMatrix_LP.RunModal();
                         end;
                     }

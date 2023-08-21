@@ -1023,7 +1023,7 @@ page 5138671 "BET FN Model Card"
                         var
                             BETFNInventoryMatrix: Page "BET FN Inventory Matrix";
                         begin
-                            BETFNInventoryMatrix.SetItemNoFilter(rec."No.");
+                            BETFNInventoryMatrix.SetItemFilter(rec."No.");
                             BETFNInventoryMatrix.SetOnlyItemWithInv(true);
                             BETFNInventoryMatrix.Run();
                         end;

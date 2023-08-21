@@ -551,7 +551,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                     InventoryMatrix_LP: Page "BET FN Inventory Matrix";
                 begin
                     Clear(InventoryMatrix_LP);
-                    InventoryMatrix_LP.SetItemNoFilter(Rec."No.");
+                    InventoryMatrix_LP.SetItemFilter(Rec."No.");
                     InventoryMatrix_LP.RunModal();
                 end;
             }

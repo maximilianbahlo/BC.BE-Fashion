@@ -88,11 +88,12 @@ page 5232708 "BET FN Mobile Inventory Matrix"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
+                            Item: Record Item;
                             BETFNColoursAssigned: Record "BET FN Colours Assigned";
                             BETFNModelAssignedColours: Page "BET FN Model Assigned Colours";
                             BETFNColours: Page "BET FN Colours";
                         begin
-                            if ItemNoFilter_G <> '' then begin
+                            if Item.Get(ItemNoFilter_G) then begin // only if one item is specified
                                 BETFNColoursAssigned.Reset();
                                 BETFNColoursAssigned.SetRange("Item No.", ItemNoFilter_G);
 
@@ -128,11 +129,12 @@ page 5232708 "BET FN Mobile Inventory Matrix"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
+                            Item: Record Item;
                             BETFNSizeRunAssigend: Record "BET FN Size Runs Assigned";
                             BETFNAssigendSizeRuns: Page "BET FN Assigned Size Runs";
                             BETFNSizeRunList: Page "BET FN Size Run List";
                         begin
-                            if ItemNoFilter_G <> '' then begin
+                            if Item.Get(ItemNoFilter_G) then begin // only if one item is specified
                                 BETFNSizeRunAssigend.Reset();
                                 BETFNSizeRunAssigend.SetRange("Item No.", ItemNoFilter_G);
 

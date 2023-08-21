@@ -476,7 +476,7 @@ page 5407520 "BET FN Item Search"
                     InventoryMatrix_LP: Page "BET FN Inventory Matrix";
                 begin
                     Clear(InventoryMatrix_LP);
-                    InventoryMatrix_LP.SetItemNoFilter(Rec."Item No.");
+                    InventoryMatrix_LP.SetItemFilter(Rec."Item No.");
                     InventoryMatrix_LP.SetSkipSales(true);
                     InventoryMatrix_LP.SetSkipPurchases(true);
                     InventoryMatrix_LP.SetOnlyItemWithInv(true);

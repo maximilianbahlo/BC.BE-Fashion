@@ -500,7 +500,7 @@ page 5079318 "BET FN Bundle List"
                             InventoryMatrix_LP: Page "BET FN Inventory Matrix";
                         begin
                             Clear(InventoryMatrix_LP);
-                            InventoryMatrix_LP.SetItemNoFilter(Rec."No.");
+                            InventoryMatrix_LP.SetItemFilter(Rec."No.");
                             InventoryMatrix_LP.RunModal();
                         end;
                     }

@@ -228,11 +228,12 @@ page 5079316 "BET FN Inventory Matrix"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
+                            Item: Record Item;
                             BETFNColoursAssigned: Record "BET FN Colours Assigned";
                             BETFNModelAssignedColours: Page "BET FN Model Assigned Colours";
                             BETFNColours: Page "BET FN Colours";
                         begin
-                            if ItemNoFilter_G <> '' then begin
+                            if Item.Get(ItemNoFilter_G) then begin // only if one item is specified
                                 BETFNColoursAssigned.Reset();
                                 BETFNColoursAssigned.SetRange("Item No.", ItemNoFilter_G);
 
@@ -268,11 +269,12 @@ page 5079316 "BET FN Inventory Matrix"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
+                            Item: Record Item;
                             BETFNSizeRunAssigend: Record "BET FN Size Runs Assigned";
                             BETFNAssigendSizeRuns: Page "BET FN Assigned Size Runs";
                             BETFNSizeRunList: Page "BET FN Size Run List";
                         begin
-                            if ItemNoFilter_G <> '' then begin
+                            if Item.Get(ItemNoFilter_G) then begin // only if one item is specified
                                 BETFNSizeRunAssigend.Reset();
                                 BETFNSizeRunAssigend.SetRange("Item No.", ItemNoFilter_G);
 
@@ -819,7 +821,7 @@ page 5079316 "BET FN Inventory Matrix"
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Inventory Matrix");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Inventory Matrix");
 
-        SetItemNoFilter(Rec.GetFilter("Item No. Filter"));
+        SetItemFilter(Rec.GetFilter("Item No. Filter"));
 
         if Rec.GetFilter("Colour Filter") <> '' then
             SetColourFilter(Rec.GetFilter("Colour Filter"));
@@ -923,6 +925,15 @@ page 5079316 "BET FN Inventory Matrix"
         exit(CurrPage.SubForm.Page);
     end;
 
+    procedure SetItemFilter(ItemNo_P: Code[250])
+    begin
+        if ItemNo_P <> '' then begin
+            ItemNoFilter_G := ItemNo_P;
+            SetFilter_G := true;
+        end;
+    end;
+
+    [Obsolete('#27083 replaced by SetItemFilter', '22.4.')]
     procedure SetItemNoFilter(ItemNo_P: Code[20])
     begin
         if ItemNo_P <> '' then begin
@@ -974,10 +985,20 @@ page 5079316 "BET FN Inventory Matrix"
     end;
 
     local procedure ItemNo2FilterGOnAfterValidate()
+    var
+        Item: Record Item;
+        SelectionFilterManagement: Codeunit SelectionFilterManagement;
     begin
         ShowOnPush();
         Rec.SetFilter("Item No. 2 Filter", ItemNo2Filter_G);
         ItemNo2Filter_G := Rec.GetFilter("Item No. 2 Filter");
+
+        if ItemNo2Filter_G <> '' then begin
+            ItemNo2Filter_G := CopyStr(Rec.GetFilter("Item No. 2 Filter"), 1, 250);
+            Item.Reset();
+            Item.SetFilter("No. 2", ItemNo2Filter_G);
+            SetItemFilter(CopyStr(SelectionFilterManagement.GetSelectionFilterForItem(Item), 1, 250));
+        end;
     end;
 
     local procedure DivisionFilterGOnAfterValidate()

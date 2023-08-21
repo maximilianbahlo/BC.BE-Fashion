@@ -860,7 +860,7 @@ page 5079217 "BET FN Bundle Card"
                             InventoryMatrix_LP: Page "BET FN Inventory Matrix";
                         begin
                             Clear(InventoryMatrix_LP);
-                            InventoryMatrix_LP.SetItemNoFilter(Rec."No.");
+                            InventoryMatrix_LP.SetItemFilter(Rec."No.");
                             InventoryMatrix_LP.RunModal();
                         end;
                     }

@@ -207,7 +207,7 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
                         InventoryMatrix_LP: Page "BET FN Inventory Matrix";
                     begin
                         Clear(InventoryMatrix_LP);
-                        InventoryMatrix_LP.SetItemNoFilter(Rec."Item No.");
+                        InventoryMatrix_LP.SetItemFilter(Rec."Item No.");
                         InventoryMatrix_LP.SetColourFilter(Rec.Colour);
                         InventoryMatrix_LP.SetSizeRunFilter(Rec."Size Run");
                         InventoryMatrix_LP.RunModal();
