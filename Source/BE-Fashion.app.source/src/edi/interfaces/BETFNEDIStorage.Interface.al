@@ -90,14 +90,6 @@ interface "BET FN EDI Storage"
     procedure ArchiveFile(var FullFileName: Text[2048])
 
     /// <summary>
-    /// Moves a processed file to the archive directory.
-    /// </summary>
-    /// <param name="FullFileName">Full path of the file to be archived.</param>
-    /// <param name="ArchivedFileName">Name of the archived file.</param>
-    /// <param name="ImportedFileName">Name of the file to be archived.</param>
-    procedure ArchiveFile(FullFileName: Text[2048]; var ArchivedFileName: Text; var ImportedFileName: Text)
-
-    /// <summary>
     /// Reads the import directory.
     /// </summary>
     /// <param name="NameValueBuffer">all files in the directory</param>

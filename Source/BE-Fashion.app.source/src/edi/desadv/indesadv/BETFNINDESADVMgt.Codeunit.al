@@ -46,8 +46,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         Line_L: Text[1024];
         RecordKey_L: Text[6];
         PreviousRecordKey_L: Text[6];
-        ImportedFileName: Text;
-        ArchivedFileName: Text;
         ConstSeparator_L: Text[1];
         ConstKeyInformation_L: Text[6];
         ConstKeyLine_L: Text[6];
@@ -73,9 +71,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
         BETFNEDIStorage := EDISetup_LT."Storage Provider";
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
-
-        EDIMgt_LC.ArchiveFile(FileName_P, ArchivedFileName, ImportedFileName);
-        FileName_P := FileName_P.Replace(ImportedFileName, ArchivedFileName);
 
         if ImportFileList.Count() > 0 then begin
             // Fashion BEDAV YB 30.11.16 ...
@@ -243,6 +238,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
             // ... Fashion BEDAV YB 30.11.16
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN DESADV");
+
+        EDIMgt_LC.ArchiveFile(FileName_P);
 
         Commit();
 

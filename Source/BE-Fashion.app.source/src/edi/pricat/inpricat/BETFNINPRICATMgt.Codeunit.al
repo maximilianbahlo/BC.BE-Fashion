@@ -44,8 +44,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         Line_L: Text[1024];
         RecordKey_L: Text[6];
         PreviousRecordKey_L: Text[6];
-        ImportedFileName: Text;
-        ArchivedFileName: Text;
         LineIndex_L: Integer;
         NextLineNo_L: Integer;
         HeaderCreated_L: Boolean;
@@ -64,9 +62,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         BETFNEDIStorage := EDISetup_LT."Storage Provider";
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
-
-        EDIMgt_LC.ArchiveFile(FileName_P, ArchivedFileName, ImportedFileName);
-        FileName_P := FileName_P.Replace(ImportedFileName, ArchivedFileName);
 
         if ImportFileList.Count() > 0 then begin
             // Fashion BEDAV YB 30.11.16 ...
@@ -248,6 +243,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             Commit();
             exit;
         end;
+
+
+        EDIMgt_LC.ArchiveFile(FileName_P);
 
         Commit();
 

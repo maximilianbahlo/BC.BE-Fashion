@@ -43,8 +43,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         RecordKey_L: Text[6];
         NextLineNo_L: Integer;
         PreviousRecordKey_L: Text[6];
-        ImportedFileName: Text;
-        ArchivedFileName: Text;
         ConstSeparator_L: Text[1];
         ConstKeyInformation_L: Text[6];
         ConstKeyHeader_L: Text[6];
@@ -66,9 +64,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         BETFNEDIStorage := EDISetup_LT."Storage Provider";
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
-
-        EDIMgt_LC.ArchiveFile(FileName_P, ArchivedFileName, ImportedFileName);
-        FileName_P := FileName_P.Replace(ImportedFileName, ArchivedFileName);
 
         if ImportFileList.Count() > 0 then begin
             // Fashion BEDAV YB 30.11.16 ...
@@ -190,6 +185,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             // ... Fashion BEDAV YB 30.11.16
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN SLSRPT".AsInteger());
+
+        EDIMgt_LC.ArchiveFile(FileName_P);     // BEDAV CZ 14.03.16
 
         Commit();
 
