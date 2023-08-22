@@ -8,6 +8,7 @@
         <ConnectString />
       </ConnectionProperties>
       <rd:SecurityType>None</rd:SecurityType>
+      <rd:DataSourceID>5f05b385-bac0-4f2c-b3ae-9a8b17866baf</rd:DataSourceID>
     </DataSource>
   </DataSources>
   <ReportSections>
@@ -27,7 +28,7 @@
                   <Width>1.75cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.2cm</Width>
+                  <Width>1.8cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>1.7cm</Width>
@@ -66,7 +67,7 @@
                   <Width>1.8cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.3cm</Width>
+                  <Width>0.7cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -3099,6 +3100,7 @@ End Function
   <Language>=User!Language</Language>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
+  <rd:ReportID>53f366b8-0a9d-4006-bd0b-45692909330e</rd:ReportID>
   <DataSets>
     <DataSet Name="DataSet_Result">
       <Fields>
