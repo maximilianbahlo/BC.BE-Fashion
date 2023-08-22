@@ -1397,7 +1397,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         Item: Record Item;
     begin
         Item.Get(ItemVariant."Item No.");
-        BETFNMDEProcess."Item Description" := Item.Description;
+        BETFNMDEProcess."Item Descr." := Item.Description;
         BETFNMDEProcess.Colour := ItemVariant."BET FN Colour";
         ItemVariant.CalcFields("BET FN Colour Description");
         BETFNMDEProcess."Colour Description" := ItemVariant."BET FN Colour Description";
@@ -1706,7 +1706,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
     begin
         BETFNMDEProcess."Item No." := '';
         BETFNMDEProcess."Variant Code" := '';
-        BETFNMDEProcess."Item Description" := '';
+        BETFNMDEProcess."Item Descr." := '';
         BETFNMDEProcess.Colour := '';
         BETFNMDEProcess."Colour Description" := '';
         BETFNMDEProcess."Size Run" := '';

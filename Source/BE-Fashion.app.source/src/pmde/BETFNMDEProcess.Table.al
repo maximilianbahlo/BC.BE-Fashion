@@ -92,6 +92,9 @@ table 5407677 "BET FN MDE Process"
         {
             Caption = 'Item Description';
             DataClassification = CustomerContent;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Pending Removal Fieldlenght';
+            ObsoleteTag = '22.4';
         }
         field(107; Colour; Code[35])
         {
@@ -158,6 +161,12 @@ table 5407677 "BET FN MDE Process"
             DataClassification = CustomerContent;
             TableRelation = "Warehouse Shipment Header"."No.";
         }
+        field(119; "Item Descr."; Text[100])
+        {
+            Caption = 'Item Description';
+            DataClassification = CustomerContent;
+        }
+
         field(130; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';

@@ -76,7 +76,7 @@ page 5407676 "BET FN MDE Put Away"
                 Editable = false;
                 ToolTip = 'Specifies the current Barcode.';
             }
-            field(ItemDescription; TempBETFNMDEProcess."Item Description" + ' ' + TempBETFNMDEProcess."Colour Description" + ' ' + TempBETFNMDEProcess.Size)
+            field(ItemDescription; TempBETFNMDEProcess."Item Descr." + ' ' + TempBETFNMDEProcess."Colour Description" + ' ' + TempBETFNMDEProcess.Size)
             {
                 ApplicationArea = All;
                 Caption = 'Item Desc.';
