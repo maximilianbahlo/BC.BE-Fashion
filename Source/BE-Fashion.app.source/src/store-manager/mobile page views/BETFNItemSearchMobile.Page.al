@@ -644,7 +644,7 @@ page 5407555 "BET FN Item Search Mobile"
                     BETFNMobileInventoryMatrix: Page "BET FN Mobile Inventory Matrix";
                 begin
                     Clear(BETFNMobileInventoryMatrix);
-                    BETFNMobileInventoryMatrix.SetItemNoFilter(ItemSearch_GT."Item No.");
+                    BETFNMobileInventoryMatrix.SetItemFilter(ItemSearch_GT."Item No.");
                     BETFNMobileInventoryMatrix.SetOnlyItemWithInv(true);
                     BETFNMobileInventoryMatrix.SetSkipSales(true);
                     BETFNMobileInventoryMatrix.SetSkipPurchases(true);

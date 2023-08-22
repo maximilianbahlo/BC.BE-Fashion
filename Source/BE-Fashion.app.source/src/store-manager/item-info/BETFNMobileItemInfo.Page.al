@@ -361,7 +361,7 @@ page 5232693 "BET FN Mobile Item Info"
                     BETFNMobileInventoryMatrix: Page "BET FN Mobile Inventory Matrix";
                 begin
                     Clear(BETFNMobileInventoryMatrix);
-                    BETFNMobileInventoryMatrix.SetItemNoFilter(Rec."Item No.");
+                    BETFNMobileInventoryMatrix.SetItemFilter(Rec."Item No.");
                     BETFNMobileInventoryMatrix.SetColourFilter(Rec."Colour Code");
                     BETFNMobileInventoryMatrix.SetSizeRunFilter(Rec."Size Run Code");
                     BETFNMobileInventoryMatrix.SetLocationFilter(Rec."Location Code");

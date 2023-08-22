@@ -201,7 +201,7 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         BETFNMobileInventoryMatrix: Page "BET FN Mobile Inventory Matrix";
     begin
         Clear(BETFNMobileInventoryMatrix);
-        BETFNMobileInventoryMatrix.SetItemNoFilter(Item."No.");
+        BETFNMobileInventoryMatrix.SetItemFilter(Item."No.");
         if Item.GetFilter("BET FN Colour Filter") <> '' then
             BETFNMobileInventoryMatrix.SetColourFilter(CopyStr(Item.GetFilter("BET FN Colour Filter"), 1, 250));
 

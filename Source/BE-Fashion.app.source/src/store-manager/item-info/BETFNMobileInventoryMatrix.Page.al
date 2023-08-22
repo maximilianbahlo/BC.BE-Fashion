@@ -396,7 +396,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Inventory Matrix"); // TODO Not used yet
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Inventory Matrix"); // TODO not used yet
 
-        SetItemNoFilter(CopyStr(Rec.GetFilter("Item No. Filter"), 1, 20));
+        SetItemFilter(CopyStr(Rec.GetFilter("Item No. Filter"), 1, 20));
 
         if Rec.GetFilter("Colour Filter") <> '' then
             SetColourFilter(CopyStr(Rec.GetFilter("Colour Filter"), 1, 250));
@@ -503,6 +503,15 @@ page 5232708 "BET FN Mobile Inventory Matrix"
         exit(CurrPage.SubForm.Page);
     end;
 
+    procedure SetItemFilter(ItemNo_P: Code[250])
+    begin
+        if ItemNo_P <> '' then begin
+            ItemNoFilter_G := ItemNo_P;
+            SetFilter_G := true;
+        end;
+    end;
+
+    [Obsolete('#27083 replaced by SetItemFilter', '22.4.')]
     procedure SetItemNoFilter(ItemNo_P: Code[20])
     begin
         if ItemNo_P <> '' then begin
@@ -554,10 +563,20 @@ page 5232708 "BET FN Mobile Inventory Matrix"
     end;
 
     local procedure ItemNo2FilterGOnAfterValidate()
+    var
+        Item: Record Item;
+        SelectionFilterManagement: Codeunit SelectionFilterManagement;
     begin
         ShowOnPush();
         Rec.SetFilter("Item No. 2 Filter", ItemNo2Filter_G);
-        ItemNo2Filter_G := Rec.GetFilter("Item No. 2 Filter");
+        ItemNo2Filter_G := CopyStr(Rec.GetFilter("Item No. 2 Filter"), 1, 250);
+
+        if ItemNo2Filter_G <> '' then begin
+            ItemNo2Filter_G := CopyStr(Rec.GetFilter("Item No. 2 Filter"), 1, 250);
+            Item.Reset();
+            Item.SetFilter("No. 2", ItemNo2Filter_G);
+            SetItemFilter(CopyStr(SelectionFilterManagement.GetSelectionFilterForItem(Item), 1, 250));
+        end;
     end;
 
     // local procedure DivisionFilterGOnAfterValidate()
