@@ -28,6 +28,8 @@ table 5079318 "BET FN Vendor Consgt Condition"
             begin
                 if ("Starting Date" <> 0D) and ("Ending Date" <> 0D) and ("Ending Date" < "Starting Date") then
                     Error(InvalidEndingDateErr);
+
+                CheckStatus();
             end;
         }
         field(4; "Ending Date"; Date)
@@ -38,15 +40,11 @@ table 5079318 "BET FN Vendor Consgt Condition"
             trigger OnValidate()
             var
                 InvalidEndingDateErr: Label 'Ending Date must be after (or equal) Starting Date.';
-                EndingDateErr: Label 'The field ending date for currently valid records can be changed only to an ending date in the future.';
-
             begin
                 if ("Starting Date" <> 0D) and ("Ending Date" <> 0D) and ("Ending Date" < "Starting Date") then
                     Error(InvalidEndingDateErr);
 
-                if (xRec."Starting Date" <= WorkDate()) and (WorkDate() <= xRec."Ending Date") then
-                    if (Rec."Ending Date" < WorkDate()) then
-                        Error(EndingDateErr);
+                CheckStatus();
             end;
         }
         field(5; "Margin  %"; Decimal)
@@ -56,21 +54,41 @@ table 5079318 "BET FN Vendor Consgt Condition"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             MaxValue = 100;
+
+            trigger OnValidate()
+            begin
+                CheckStatus();
+            end;
         }
         field(6; "Margin incl. VAT"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Margin including VAT';
+
+            trigger OnValidate()
+            begin
+                CheckStatus();
+            end;
         }
         field(7; "Exclude Discounts"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Exclude Discounts';
+
+            trigger OnValidate()
+            begin
+                CheckStatus();
+            end;
         }
         field(8; "Process End Cust. Returns as"; Enum "BET FN Procs End Cust Rets as")
         {
             DataClassification = CustomerContent;
             Caption = 'Process End Customer Returns as';
+
+            trigger OnValidate()
+            begin
+                CheckStatus();
+            end;
         }
     }
 
@@ -115,4 +133,38 @@ table 5079318 "BET FN Vendor Consgt Condition"
         Error(RenameNotAllowedErr);
     end;
 
+    local procedure ActiveCondition(): Boolean
+    begin
+        if (((xRec."Starting Date" = 0D) or (xRec."Starting Date" <= WorkDate())) and ((xRec."Ending Date" = 0D) or (xRec."Ending Date" >= WorkDate()))) then
+            exit(true)
+        else
+            exit(false);
+    end;
+
+    local procedure PastCondition(): Boolean
+    begin
+        if (((xRec."Starting Date" = 0D) or (xRec."Starting Date" < WorkDate())) and ((xRec."Ending Date" <> 0D) and (xRec."Ending Date" < WorkDate()))) then
+            exit(true)
+        else
+            exit(false);
+    end;
+
+    local procedure CheckStatus()
+    var
+        BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
+        ActiveConditionErr: Label 'Field cannot be modified because condition is active.';
+        PastConditionErr: Label 'Field cannot be modified because condition is in the past.';
+        EndingDateErr: Label 'The field ending date for currently valid records can be changed only to an ending date in the future or it can be cleared.';
+    begin
+        if PastCondition() then
+            Error(PastConditionErr);
+
+        if (BETFNVendorConsgtCondition.Get(Rec."Vendor No.", Rec."Line No.")) then
+            if ActiveCondition() then
+                if CurrFieldNo <> FieldNo("Ending Date") then
+                    Error(ActiveConditionErr)
+                else
+                    if ((Rec."Ending Date" <> 0D) and (Rec."Ending Date" < WorkDate())) then
+                        Error(EndingDateErr);
+    end;
 }
