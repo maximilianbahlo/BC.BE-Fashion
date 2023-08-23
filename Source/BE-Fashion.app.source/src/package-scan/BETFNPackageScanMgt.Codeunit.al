@@ -420,6 +420,9 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     procedure SendMailReceiveForPackageArchive(BETFNPackageHeaderArchive: Record "BET FN Package Header Archive"; ManualCall: Boolean)
     var
         BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
+        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
+        SalesHeader: Record "Sales Header";
+        BETFNSalesChannel: Record "BET FN Sales Channel";
         BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
         PackageNotReceivedErr: Label 'Package %1 has not been received yet.', Comment = '%1: Package ID';
         PackageClaimedErr: Label 'Package %1 was claimed already.', Comment = '%1: Package ID';
@@ -435,6 +438,16 @@ codeunit 5079316 "BET FN Package Scan Mgt."
                 Error(PackageClaimedErr, BETFNPackageHeaderArchive."No.");
 
             if not Confirm(SendMailQst, false) then
+                exit;
+        end else begin
+            if not PostedWhseShipmentHeader.Get(BETFNPackageHeaderArchive."Posted Ship. No.") then
+                exit;
+
+            if SalesHeader.Get(PostedWhseShipmentHeader."BET FN Source Subtype", PostedWhseShipmentHeader."BET FN Source No") then
+                if (SalesHeader."BET FN Sales Channel Code" <> '') then
+                    BETFNSalesChannel.Get(SalesHeader."BET FN Sales Channel Code");
+
+            if not BETFNSalesChannel."Send Mails from BC" then
                 exit;
         end;
 
