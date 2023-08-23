@@ -17,10 +17,13 @@ report 5138645 "BET FN Admeasurement Scale"
         {
             DataItemTableView = SORTING("Item No.", "Size Run");
             RequestFilterFields = "Item No.";
-            column(Item_Description; Item_GT.Description)
+            column(Item_Description; "Admeasurement Scale".Description)
             {
             }
-            column(Item__No__; Item_GT."No. 2")
+            column(Item__No__; "Admeasurement Scale"."Item No.")
+            {
+            }
+            column(Admeasurement__No__; "Admeasurement Scale"."No.")
             {
             }
             column(WORKDATE; WorkDate())
@@ -30,6 +33,12 @@ report 5138645 "BET FN Admeasurement Scale"
             {
             }
             column(Admeasurement_Scale___ItemCaption; Admeasurement_Scale___ItemCaptionLbl)
+            {
+            }
+            column(Admeasurement_Scale_Caption; AdmeasurementScaleCaptionLbl)
+            {
+            }
+            column(ItemCaption; ItemCaptionLbl)
             {
             }
             column(DateCaption; DateCaptionLbl)
@@ -318,6 +327,8 @@ report 5138645 "BET FN Admeasurement Scale"
         v: Code[20];
         PageCaptionLbl: Label 'Page';
         Admeasurement_Scale___ItemCaptionLbl: Label 'Admeasurement Scale / Item';
+        AdmeasurementScaleCaptionLbl: Label 'Admeasurement Scale';
+        ItemCaptionLbl: Label 'Item';
         DateCaptionLbl: Label 'Date';
         ToleranceCaptionLbl: Label 'Tolerance';
         EmptyStringCaptionLbl: Label '------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------';

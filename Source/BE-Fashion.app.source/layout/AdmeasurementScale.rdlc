@@ -8,6 +8,7 @@
         <ConnectString />
       </ConnectionProperties>
       <rd:SecurityType>None</rd:SecurityType>
+      <rd:DataSourceID>ca9a9d20-45a3-47b7-ac9b-04f3770210c0</rd:DataSourceID>
     </DataSource>
   </DataSources>
   <ReportSections>
@@ -96,7 +97,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!Admeasurement_Scale___ItemCaption.Value</Value>
+                                  <Value>=Fields!Admeasurement_Scale_Caption.Value+" "+Fields!Admeasurement__No__.Value+" / "</Value>
                                   <Style>
                                     <FontStyle>Italic</FontStyle>
                                     <FontWeight>Bold</FontWeight>
@@ -119,14 +120,14 @@
                     <TablixCell />
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox12">
+                        <Textbox Name="ItemCaption">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value />
+                                  <Value>=Fields!ItemCaption.Value</Value>
                                   <Style>
                                     <FontStyle>Italic</FontStyle>
                                     <FontWeight>Bold</FontWeight>
@@ -136,7 +137,7 @@
                               <Style />
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>Textbox12</rd:DefaultName>
+                          <rd:DefaultName>ItemCaption</rd:DefaultName>
                           <Style>
                             <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
@@ -169,6 +170,7 @@
                           </Style>
                         </Textbox>
                         <ColSpan>14</ColSpan>
+                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                     <TablixCell />
@@ -3167,6 +3169,7 @@ End Function
   <Language>=User!Language</Language>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
+  <rd:ReportID>9e4126cb-c91e-4760-999d-df8b2e56c66e</rd:ReportID>
   <DataSets>
     <DataSet Name="DataSet_Result">
       <Fields>
@@ -3176,6 +3179,9 @@ End Function
         <Field Name="Item__No__">
           <DataField>Item__No__</DataField>
         </Field>
+        <Field Name="Admeasurement__No__">
+          <DataField>Admeasurement__No__</DataField>
+        </Field>
         <Field Name="WORKDATE">
           <DataField>WORKDATE</DataField>
         </Field>
@@ -3184,6 +3190,12 @@ End Function
         </Field>
         <Field Name="Admeasurement_Scale___ItemCaption">
           <DataField>Admeasurement_Scale___ItemCaption</DataField>
+        </Field>
+        <Field Name="Admeasurement_Scale_Caption">
+          <DataField>Admeasurement_Scale_Caption</DataField>
+        </Field>
+        <Field Name="ItemCaption">
+          <DataField>ItemCaption</DataField>
         </Field>
         <Field Name="DateCaption">
           <DataField>DateCaption</DataField>
