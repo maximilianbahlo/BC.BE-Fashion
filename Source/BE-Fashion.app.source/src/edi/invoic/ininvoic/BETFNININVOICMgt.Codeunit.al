@@ -43,6 +43,8 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         RecordKey_L: Text[6];
         NextLineNo_L: Integer;
         PreviousRecordKey_L: Text[6];
+        ImportedFileName: Text;
+        ArchivedFileName: Text;
         ConstKeyHeaderExtension_L: Text[6];
         CouldNotBeOpenedErr: Label 'Could not be opened.';
         ImportFromFileLbl: Label 'Import from file';
@@ -62,6 +64,9 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
         BETFNEDIStorage := EDISetup_LT."Storage Provider";
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
+
+        EDIMgt_LC.ArchiveFile(FileName_P, ArchivedFileName, ImportedFileName);
+        FileName_P := FileName_P.Replace(ImportedFileName, ArchivedFileName);
 
         if ImportFileList.Count() > 0 then begin
             // Fashion BEDAV YB 30.11.16 ...
@@ -379,8 +384,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
             // ... Fashion BEDAV YB 30.11.16
         end else
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN INVOIC".AsInteger());
-
-        EDIMgt_LC.ArchiveFile(FileName_P);
 
         Commit();
 
