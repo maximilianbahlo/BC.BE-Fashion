@@ -17,7 +17,10 @@ codeunit 5232553 "BET FN Job Queue Entry Funcs"
         // Übernommen aus TAB472 InsertLogEntry().
         // beterna USC 10.11.17 #1025...
         JobQueueLogEntry_PT."BET FN Success Notification" := JobQueueEntry_PT."BET FN Success Notification";
-        JobQueueLogEntry_PT."BET FN Error Notification" := JobQueueEntry_PT."BET FN Error Notification";
+        if (JobQueueEntry_PT."Maximum No. of Attempts to Run" <= JobQueueEntry_PT."No. of Attempts to Run") then
+            JobQueueLogEntry_PT."BET FN Error Notification" := JobQueueEntry_PT."BET FN Error Notification"
+        else
+            JobQueueLogEntry_PT."BET FN Error Notification" := '';
     end;
 }
 
