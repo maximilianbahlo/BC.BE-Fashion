@@ -1215,7 +1215,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         BETFNConsgtInvMgtDef.FindPurchRcptLinesFromEDIExportEntry(PurchaseHeader, EDIExportEntry, TempPurchRcptLine, TempReturnShipmentLine);
         TempReturnShipmentLine.FindSet(true);
         repeat
-            ReturnShipmentLine.Get(TempPurchRcptLine."Document No.", TempPurchRcptLine."Line No.");
+            ReturnShipmentLine.Get(TempReturnShipmentLine."Document No.", TempReturnShipmentLine."Line No.");
             CreatePurchCrMemoLine(PurchaseHeader, ReturnShipmentLine, TempReturnShipmentLine.Quantity, EDIExportEntry."Exp. Direct Unit Cost", NextLineNo, EDIExportEntry, true, false);
         until TempReturnShipmentLine.Next() = 0;
     end;
