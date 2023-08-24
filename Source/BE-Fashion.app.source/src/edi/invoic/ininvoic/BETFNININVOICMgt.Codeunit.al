@@ -13,8 +13,15 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
     trigger OnRun()
     var
         ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        RecordVariant: Variant;
+        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
     begin
-        BatchProcessInINVOIC(ININVOICHeader_LT, true);
+        //BatchProcessInINVOIC(ININVOICHeader_LT, true);
+        BETFNEDISetup.Get();
+        BETFNEDISetup.TestField("INVOIC Message name");
+        RecordVariant := ININVOICHeader_LT;
+        BETFNINEDIMessageMgt.Process(BETFNEDISetup."INVOIC Message name", RecordVariant, true, true, HideDialog_G);
     end;
 
     var

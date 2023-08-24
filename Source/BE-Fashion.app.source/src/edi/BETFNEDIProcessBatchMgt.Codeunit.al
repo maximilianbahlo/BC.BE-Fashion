@@ -52,8 +52,12 @@ codeunit 5407701 "BET FN EDI Process Batch Mgt"
             EDISetup_LT."INVOIC Message name":
                 begin
                     ININVOICHeader_LT.SetRange("Document created", false);
+                    /*
                     ININVOICMgt_LC.SetHideDialog(HideDialog_G);
                     ININVOICMgt_LC.BatchProcessInINVOIC(ININVOICHeader_LT, FromImport_G);
+                    */
+                    RecordVariant := ININVOICHeader_LT;
+                    BETFNINEDIMessageMgt.Process(EDISetup_LT."INVOIC Message name", RecordVariant, true, FromImport_G, HideDialog_G);
                 end;
             EDISetup_LT."ORDERS Message name":
                 begin

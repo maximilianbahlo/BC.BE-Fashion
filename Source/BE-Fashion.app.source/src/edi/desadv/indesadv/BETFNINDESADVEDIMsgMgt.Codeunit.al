@@ -67,7 +67,7 @@ codeunit 5079349 "BET FN IN DESADV EDI Msg. Mgt." implements "BET FN IN EDI Mess
 
         RecordRef.GetTable(RecordVariant);
 
-        if RecordRef.Number <> Database::"BET FN IN ORDRSP Header" then
+        if RecordRef.Number <> Database::"BET FN IN DESADV Header" then
             Error(RecordVariantIsNotDESADVHeaderErr);
 
         RecordRef.SetTable(BETFNINDESADVHeader);

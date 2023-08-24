@@ -447,12 +447,23 @@ page 5079491 "BET FN IN INVOIC List"
                 trigger OnAction()
                 var
                     ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
+                    BETFNEDISetup: Record "BET FN EDI Setup";
+                    BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                    RecordVariant: Variant;
                     CheckInInvoiceDocQst: Label 'Check %1 IN INVOIC Documents?', Comment = '%1';
                 begin
                     ININVOICHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(ININVOICHeader_LT);
-                    if Confirm(StrSubstNo(CheckInInvoiceDocQst, ININVOICHeader_LT.Count()), false) then
-                        ININVOICMgt_GC.BatchCheckININVOIC(ININVOICHeader_LT);
+                    if Confirm(StrSubstNo(CheckInInvoiceDocQst, ININVOICHeader_LT.Count()), false) then begin
+                        //ININVOICMgt_GC.BatchCheckININVOIC(ININVOICHeader_LT);
+                        BETFNEDISetup.Get();
+                        BETFNEDISetup.TestField("INVOIC Message name");
+
+                        RecordVariant := ININVOICHeader_LT;
+                        BETFNINEDIMessageMgt.Check(BETFNEDISetup."INVOIC Message name", RecordVariant, false);
+
+                        if Rec.Find('=') then;
+                    end;
                 end;
             }
             action("2 - &Verarbeite IN INVOIC (Selection)")
@@ -471,12 +482,20 @@ page 5079491 "BET FN IN INVOIC List"
                 trigger OnAction()
                 var
                     ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
+                    BETFNEDISetup: Record "BET FN EDI Setup";
+                    BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                    RecordVariant: Variant;
                     ProcesInInvoicDocQst: Label 'Do you want to process %1 IN INVOIC Documents?', Comment = '%1';
                 begin
                     ININVOICHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(ININVOICHeader_LT);
-                    if Confirm(StrSubstNo(ProcesInInvoicDocQst, ININVOICHeader_LT.Count()), false) then
-                        ININVOICMgt_GC.BatchProcessInINVOIC(ININVOICHeader_LT, false);
+                    if Confirm(StrSubstNo(ProcesInInvoicDocQst, ININVOICHeader_LT.Count()), false) then begin
+                        //ININVOICMgt_GC.BatchProcessInINVOIC(ININVOICHeader_LT, false);
+                        BETFNEDISetup.Get();
+                        BETFNEDISetup.TestField("INVOIC Message name");
+                        RecordVariant := ININVOICHeader_LT;
+                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."INVOIC Message name", RecordVariant, true, false, false);
+                    end;
                 end;
             }
             action("2 - &Process IN INVOIC (Selection)")
@@ -490,12 +509,20 @@ page 5079491 "BET FN IN INVOIC List"
                 trigger OnAction()
                 var
                     ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
+                    BETFNEDISetup: Record "BET FN EDI Setup";
+                    BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                    RecordVariant: Variant;
                     ProcesInInvoicDocQst: Label 'Do you want to process %1 IN INVOIC Documents?', Comment = '%1';
                 begin
                     ININVOICHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(ININVOICHeader_LT);
-                    if Confirm(StrSubstNo(ProcesInInvoicDocQst, ININVOICHeader_LT.Count()), false) then
-                        ININVOICMgt_GC.BatchProcessInINVOIC(ININVOICHeader_LT, false);
+                    if Confirm(StrSubstNo(ProcesInInvoicDocQst, ININVOICHeader_LT.Count()), false) then begin
+                        //ININVOICMgt_GC.BatchProcessInINVOIC(ININVOICHeader_LT, false);
+                        BETFNEDISetup.Get();
+                        BETFNEDISetup.TestField("INVOIC Message name");
+                        RecordVariant := ININVOICHeader_LT;
+                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."INVOIC Message name", RecordVariant, true, false, false);
+                    end;
                 end;
             }
             action("Archive Document manually")

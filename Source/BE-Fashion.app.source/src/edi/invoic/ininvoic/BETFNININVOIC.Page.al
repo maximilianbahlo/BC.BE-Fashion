@@ -550,7 +550,7 @@ page 5079489 "BET FN IN INVOIC"
                     Visible = false;
                 }
             }
-            group("Sum")
+            group(Sum)
             {
                 Caption = 'Sum';
                 field("Record Key 3"; Rec."Record Key 3")
@@ -740,11 +740,26 @@ page 5079489 "BET FN IN INVOIC"
 
                     trigger OnAction()
                     var
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNININVOICHeader: Record "BET FN IN INVOIC Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                        RecordVariant: Variant;
                         CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                     begin
                         Clear(ININVOICMgt_GC);
-                        if Confirm(CreateConversionsQst, false, Rec.TableCaption(), Rec."No.") then
-                            ININVOICMgt_GC.CheckININVOIC(Rec);
+                        if Confirm(CreateConversionsQst, false, Rec.TableCaption(), Rec."No.") then begin
+                            //ININVOICMgt_GC.CheckININVOIC(Rec);
+                            BETFNEDISetup.Get();
+                            BETFNEDISetup.TestField("INVOIC Message name");
+
+                            BETFNININVOICHeader := Rec;
+                            BETFNININVOICHeader.SetRecFilter();
+
+                            RecordVariant := BETFNININVOICHeader;
+                            BETFNINEDIMessageMgt.Check(BETFNEDISetup."INVOIC Message name", RecordVariant, false);
+
+                            if Rec.Find('=') then;
+                        end;
                     end;
                 }
                 action("&Process IN INVOIC")
@@ -756,9 +771,24 @@ page 5079489 "BET FN IN INVOIC"
                     ShortCutKey = 'Ctrl+1';
 
                     trigger OnAction()
+                    var
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNININVOICHeader: Record "BET FN IN INVOIC Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                        RecordVariant: Variant;
                     begin
-                        Clear(ININVOICMgt_GC);
-                        ININVOICMgt_GC.ProcessInINVOIC(Rec, false);
+                        //Clear(ININVOICMgt_GC);
+                        //ININVOICMgt_GC.ProcessInINVOIC(Rec, false);
+                        BETFNEDISetup.Get();
+                        BETFNEDISetup.TestField("INVOIC Message name");
+
+                        BETFNININVOICHeader := Rec;
+                        BETFNININVOICHeader.SetRecFilter();
+
+                        RecordVariant := BETFNININVOICHeader;
+                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."INVOIC Message name", RecordVariant, true, false, false);
+
+                        if Rec.Find('=') then;
                     end;
                 }
                 action("Archive Document manually")

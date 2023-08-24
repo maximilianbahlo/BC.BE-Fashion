@@ -14,7 +14,7 @@ codeunit 5407704 "BET FN EDI Import Message"
         //INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
         //INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
         //INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
-        ININVOICMgt_LC: Codeunit "BET FN IN INVOIC Mgt";
+        //ININVOICMgt_LC: Codeunit "BET FN IN INVOIC Mgt";
         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
     begin
         if FileName_G = '' then
@@ -48,8 +48,9 @@ codeunit 5407704 "BET FN EDI Import Message"
                 end;
             EDISetup_LT."INVOIC Message name":
                 begin
-                    ININVOICMgt_LC.SetHideDialog(HideDialog_G);
-                    ININVOICMgt_LC.ImportFromFile(FileName_G);
+                    //ININVOICMgt_LC.SetHideDialog(HideDialog_G);
+                    //ININVOICMgt_LC.ImportFromFile(FileName_G);
+                    BETFNINEDIMessageMgt.Import(EDISetup_LT."INVOIC Message name", FileName_G, HideDialog_G);
                 end;
             EDISetup_LT."REMADV Message Name":
                 Error('Verboten');
