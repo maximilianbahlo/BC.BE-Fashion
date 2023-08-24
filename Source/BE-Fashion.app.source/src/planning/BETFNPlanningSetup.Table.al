@@ -94,6 +94,12 @@ table 5138637 "BET FN Planning Setup"
             Description = 'Nummernserie';
             TableRelation = "No. Series";
         }
+        field(104; "Check For Unsaved Lines"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Check For Unsaved Lines';
+            Description = 'Prüfung auf ungespeicherte Werte bei Belegfreigabe';
+        }
         field(105; "No Future Seasons"; Boolean)
         {
             DataClassification = CustomerContent;

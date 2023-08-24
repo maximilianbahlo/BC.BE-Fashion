@@ -94,6 +94,11 @@ page 5138639 "BET FN Planning Layout Tmplt"
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Sales Avg. Inv.';
                     }
+                    field("Plan Sales Order Amount"; Rec."Plan Sales Order Amount")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Plan Sales Order Amount';
+                    }
                 }
                 group("Plan Purchase Values")
                 {
@@ -181,6 +186,11 @@ page 5138639 "BET FN Planning Layout Tmplt"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Plan Qty. Avg. Inv.';
+                    }
+                    field("Plan Sales Order Qty."; Rec."Plan Sales Order Qty.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Plan Sales Order Qty.';
                     }
                 }
                 group("Plan Avg. Prices")
@@ -328,6 +338,11 @@ page 5138639 "BET FN Planning Layout Tmplt"
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Sales Avg. Inv.';
                     }
+                    field("Ref. Sales Order Amount"; Rec."Ref. Sales Order Amount")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Ref. Sales Order Amount';
+                    }
                 }
                 group("Reference Purchase Values")
                 {
@@ -400,6 +415,11 @@ page 5138639 "BET FN Planning Layout Tmplt"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Ref. Qty. Avg. Inv.';
+                    }
+                    field("Ref. Sales Order Qty."; Rec."Ref. Sales Order Qty.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Ref. Sales Order Qty.';
                     }
                 }
                 group("Reference Avg. Prices")

@@ -72,6 +72,9 @@ table 5138642 "BET FN Planning Document"
                         Validate("Start Date", FinancialYear_LT."Start Date");
                     if "End Date" = 0D then
                         Validate("End Date", FinancialYear_LT."End Date");
+
+                    if FinancialYear_LT."Reference Period" <> '' then
+                        Validate("Financial Year Ref. Period", FinancialYear_LT."Reference Period");
                 end;
             end;
         }
@@ -111,6 +114,8 @@ table 5138642 "BET FN Planning Document"
                         PlanDocLevel_LT."Path End" := true;
                         PlanDocLevel_LT.Modify();
                     end;
+
+                    "Auto Filter On Level Changing" := PlanType_LT."Auto Filter On Level Changing";
 
                     BETFNPlanningDocumentMgt.CreateStructureTemplate(Rec, "Planning Type", true);   //### Ebenen laut Vorlage neu erstellen
 
@@ -1944,57 +1949,30 @@ table 5138642 "BET FN Planning Document"
     [Obsolete('Pending removal', '22.3')]
     procedure QuantityAndSalesValueFixed(): Boolean
     begin
-        // exit((Margin = Margin::"Cost Value") and
-        //       ("Cost Value" = "Cost Value"::"Unit Price") and
-        //       ("Unit Price" = "Unit Price"::"Cost Value") and
-        //       ("Cost Value (Margin)" = "Cost Value (Margin)"::Margin)
-        //     );
         exit(false);
     end;
 
     [Obsolete('Pending removal', '22.3')]
     procedure QuantityAndSalesValueCostFixed(): Boolean
     begin
-        // exit((Margin = Margin::"Sales Value") and
-        //       ("Sales Value" = "Sales Value"::"Sales Price") and
-        //       ("Sales Price" = "Sales Price"::"Sales Value") and
-        //       ("Sales Value (Margin)" = "Sales Value (Margin)"::Margin)
-        //     );
         exit(false);
     end;
 
     [Obsolete('Pending removal', '22.3')]
     procedure QuantityAndMarginFixed(): Boolean
     begin
-        // exit(("Sales Value" = "Sales Value"::"Sales Price") and
-        //       ("Cost Value" = "Cost Value"::"Unit Price") and
-        //       ("Unit Price" = "Unit Price"::"Cost Value") and
-        //       ("Sales Price" = "Sales Price"::"Sales Value") and
-        //       ("Cost Value (Margin)" = "Cost Value (Margin)"::"Sales Value") and
-        //       ("Sales Value (Margin)" = "Sales Value (Margin)"::"Cost Value")
-        //     );
         exit(false);
     end;
 
     [Obsolete('Pending removal', '22.3')]
     procedure PricesFixed(): Boolean
     begin
-        // exit(("Sales Value (Margin)" = "Sales Value (Margin)"::"Cost Value") and
-        //       ("Cost Value (Margin)" = "Cost Value (Margin)"::"Sales Value") and
-        //       (Quantity = Quantity::Values) and
-        //       ("Cost Value" = "Cost Value"::Quantity) and
-        //       ("Sales Value" = "Sales Value"::Quantity)
-        //     );
         exit(false);
     end;
 
     [Obsolete('Pending removal', '22.3')]
     procedure ValuesFixed(): Boolean
     begin
-        // exit((Quantity = Quantity::Prices) and
-        //       ("Sales Price" = "Sales Price"::Quantity) and
-        //       ("Unit Price" = "Unit Price"::Quantity)
-        //     );
         exit(false);
     end;
 
@@ -2007,26 +1985,7 @@ table 5138642 "BET FN Planning Document"
     [Obsolete('Pending removal', '22.3')]
     procedure CopyLayoutFromTemplate(var PlanDocLevel_RT: Record "BET FN Planning Document Level"; Layout_P: Code[20])
     var
-        LayoutTemplate_LT: Record "BET FN Planning Layout Tmplt";
-        RRLayout_L: RecordRef;
-        RRLevel_L: RecordRef;
-        FRLayout_L: FieldRef;
-        FRLevel_L: FieldRef;
-        i_L: Integer;
     begin
-        // if LayoutTemplate_LT.Get(Layout_P) then begin
-        //     RRLayout_L.GetTable(LayoutTemplate_LT);
-        //     RRLevel_L.GetTable(PlanDocLevel_RT);
-
-        //     for i_L := 12000 to 15000 do
-        //         if RRLayout_L.FieldExist(i_L) and
-        //            RRLevel_L.FieldExist(i_L) then begin
-        //             FRLayout_L := RRLayout_L.Field(i_L);
-        //             FRLevel_L := RRLevel_L.Field(i_L);
-        //             FRLevel_L.Value(FRLayout_L.Value());
-        //         end;
-        //     RRLevel_L.Modify();
-        // end;
     end;
 
     procedure CheckStartEndDate(StartDate_P: Date; EndDate_P: Date)
@@ -2037,4 +1996,3 @@ table 5138642 "BET FN Planning Document"
             Error(EndDateMustBeLaterThanStartDateErr);
     end;
 }
-

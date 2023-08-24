@@ -64245,6 +64245,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning Layout Tmplt - Field Plan Sales Inv. Change - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4258375207 - Field 1134924451 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Plan Sales Order Amount</source>
+          <target state="translated">Plan VK Auftragseingang</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning Layout Tmplt - Field Plan Sales Order Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4258375207 - Field 4208349321 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Plan Sales Order Qty.</source>
+          <target state="translated">Plan Menge Auftragseingang</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning Layout Tmplt - Field Plan Sales Order Qty. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4258375207 - Field 1945272709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Plan Sales Percentage</source>
           <target state="translated">%-Anteil Plan</target>
@@ -64593,6 +64605,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning Layout Tmplt - Field Ref. Sales Inv. Change - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 4258375207 - Field 3335529919 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ref. Sales Order Amount</source>
+          <target state="translated">Vgl. VK Auftragseingang</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning Layout Tmplt - Field Ref. Sales Order Amount - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 4258375207 - Field 2726699501 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ref. Sales Order Qty.</source>
+          <target state="translated">Vgl. Menge Auftragseingang</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning Layout Tmplt - Field Ref. Sales Order Qty. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4258375207 - Field 4089119393 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ref. Sales Percentage</source>
           <target state="translated">%-Anteil Vorjahr</target>
@@ -64772,6 +64796,12 @@
           <target state="translated">VK,EK,Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning Setup - Field Calculation RIT - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Table 922639619 - Field 2120849922 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check For Unsaved Lines</source>
+          <target state="translated">Suche nach ungespeicherten Zeilen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Planning Setup - Field Check For Unsaved Lines - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 922639619 - Field 420032211 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Purchase Statistic</source>
@@ -97625,7 +97655,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 136069998 - Method 2203071235 - NamedType 3941846598" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total percentage must be less or equal 100 percent</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gesamtsumme darf nicht größer als 100 Prozent sein.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Calculate Planning Vals - Method CheckTotalLimitPercentage - NamedType ErrorLbl</note>
         </trans-unit>
@@ -105513,6 +105543,24 @@
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Picking Proposal Mgt - Method StartCreateWhsShpWithPresel - NamedType CreateWhseShipmentsWithPartialQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1082217313 - Method 1430421020 - NamedType 3764383116" size-unit="char" translate="yes" xml:space="preserve">
+          <source>ATTENTION: All planning dimension assignments will be deleted! Recreate assignments?</source>
+          <target state="translated">ACHTUNG: Alle Planungsdimensionszuordnungen werden gelöscht! Zuordnungen neu erstellen?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Plan. Dim. Assign. Mgt. - Method InitFromItemLedgerEntry - NamedType ConfirmLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1082217313 - Method 1430421020 - NamedType 2104998914" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Analyze Data...</source>
+          <target state="translated">Analysiere Daten...</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Plan. Dim. Assign. Mgt. - Method InitFromItemLedgerEntry - NamedType AnalyzeLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1082217313 - Method 1430421020 - NamedType 1178781371" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Get valid assignments</source>
+          <target state="translated">Ermittle gültige Zuordnungen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Plan. Dim. Assign. Mgt. - Method InitFromItemLedgerEntry - NamedType ProcessLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3141397590 - Method 407374809 - NamedType 309314094" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total</source>
           <target state="translated">Gesamtbetrag</target>
@@ -105530,6 +105578,12 @@
           <target state="translated">Statistiktabelle aktualisieren?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Create Stat. - Method CreateStatistics - NamedType ConfirmLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1873966145 - Method 3353899919 - NamedType 3899649065" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document not yet created.</source>
+          <target state="translated">Beleg wurde noch nicht erstellt.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method CheckPlanDocCreated - NamedType DocumentNotCreatedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1873966145 - Method 45967835 - NamedType 3106971210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Check actuality\@1@@@@@@@@@@@@@@</source>
@@ -105560,6 +105614,24 @@
           <target state="translated">Fortschritt:   \@1@@@@@@@@@@@@@@@@@@@@@@@</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method CopyPlanningDocument - NamedType ProgressLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1873966145 - Method 3094387241 - NamedType 1593270515" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create copy of this planning document?</source>
+          <target state="translated">Kopie des Planungsbeleges erstellen?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method CopyPlanningDocument - NamedType ConfirmCreateCopyLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1873966145 - Method 3094387241 - NamedType 3759115491" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Count lines to copy...</source>
+          <target state="translated">Ermittle Anzahl der zu kopierenden Datensätze...</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method CopyPlanningDocument - NamedType CountCopyLinesLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1873966145 - Method 3094387241 - NamedType 2190773582" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copy planning document</source>
+          <target state="translated">Kopiere Planungsbeleg</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method CopyPlanningDocument - NamedType ProgressCopyLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1873966145 - Method 2728588856 - NamedType 3610307560" size-unit="char" translate="yes" xml:space="preserve">
           <source>Check item hierarchy...</source>
@@ -105615,11 +105687,53 @@
           <note from="Developer" annotates="general" priority="2">%1 %2 %3 %4</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method CreatePlanningDocumentLevels - NamedType ProgressTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1873966145 - Method 1821041285 - NamedType 703235449" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create Levels for Planning Document ?</source>
+          <target state="translated">Ebenen für Planungsbeleg errichten ?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method CreatePlanningDocumentLevels - NamedType CreateLevelsForPlanDocQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1873966145 - Method 1821041285 - NamedType 2013278316" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Creating planning document</source>
+          <target state="translated">Beleg wird aufgebaut</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method CreatePlanningDocumentLevels - NamedType CreatingPlanDocLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1873966145 - Method 1821041285 - NamedType 821153771" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Level</source>
+          <target state="translated">Ebene</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method CreatePlanningDocumentLevels - NamedType LevelTextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1873966145 - Method 1821041285 - NamedType 4083458379" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lines</source>
+          <target state="translated">Zeilen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method CreatePlanningDocumentLevels - NamedType LineTextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1873966145 - Method 1821041285 - NamedType 3709444070" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Level %1 has no active elements.</source>
+          <target state="translated">Ebene %1 hat keine aktiven Elemente!</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method CreatePlanningDocumentLevels - NamedType LevelHasNoActiveElementErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1873966145 - Method 1116060746 - NamedType 1255703220" size-unit="char" translate="yes" xml:space="preserve">
           <source>No of date lines in planning period and reference period must be equal.</source>
           <target state="translated">Anzahl Datumszeilen von Plan- und Vergleichszeitraum müssen gleich sein.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method CreateRefDateTab - NamedType NoOfDateLinesMustBeEqualErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1873966145 - Method 4187397443 - NamedType 1680019793" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Document levels could not be created.</source>
+          <target state="translated">Belegebenen konnten nicht angelegt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method CreateStructureTemplate - NamedType CouldNotCreateReceiptLevelErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1873966145 - Method 4187397443 - NamedType 3943563486" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create level #1#######</source>
+          <target state="translated">Erstelle Ebene #1#######</target>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method CreateStructureTemplate - NamedType CreateLevelTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1873966145 - Method 1739388510 - NamedType 140217937" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete invalid lines\@1@@@@@@@@@@@@@@@@\@2@@@@@@@@@@@@@@@@</source>
@@ -105650,6 +105764,24 @@
           <target state="translated">Planungsbeleg wurde bereits angelegt.\Änderung der Ebenen nicht erlaubt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method DeleteLevelLine - NamedType LevelChangeNotAllowedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1873966145 - Method 234342563 - NamedType 4141848816" size-unit="char" translate="yes" xml:space="preserve">
+          <source>DUMMY</source>
+          <target state="translated">DUMMY</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method InsertDummyElement - NamedType DummyIndexLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1873966145 - Method 234342563 - NamedType 2178964704" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Dummy - </source>
+          <target state="translated">Dummy - </target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method InsertDummyElement - NamedType DummyDescriptionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1873966145 - Method 1097049486 - NamedType 4273453289" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Release document and export planning values?</source>
+          <target state="translated">Planungsbeleg freigeben und Planwerte exportieren?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Planning Document Mgt - Method ReleasePlanDoc - NamedType ExportPlanningDataQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 1873966145 - Method 2913830313 - NamedType 3943957291" size-unit="char" translate="yes" xml:space="preserve">
           <source>Deleting Planning Document Levels</source>
@@ -200457,6 +200589,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Inventory Matrix - Control Item No. Filter - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1049525742 - Control 3942416332 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Item No. 2 Filter.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Inventory Matrix - Control Item No.2 Filter - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1049525742 - Control 3942416332 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No. 2 Filter</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Inventory Matrix - Control Item No.2 Filter - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1049525742 - Control 1238727174 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if only items with inventory will be shown.</source>
           <target state="translated">Gibt an, ob nur Artikel mit Lagerbestand angezeigt werden.</target>
@@ -227865,47 +228009,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Document - NamedType PlanningDocumentMsg</note>
         </trans-unit>
-        <trans-unit id="Page 2370878531 - Method 2964243920 - NamedType 3370426741" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Function only available for planning documents.</source>
-          <target state="translated">Funktion nur für Planungsbelege verfügbar.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Document - Method CreateControlDocument - NamedType FunctionNotAvailableErr</note>
-        </trans-unit>
-        <trans-unit id="Page 2370878531 - Method 1539036730 - NamedType 703235449" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create Levels for Planning Document ?</source>
-          <target state="translated">Ebenen für %1 errichten ?</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Document - Method CreatePlanningDocument - NamedType CreateLevelsForPlanDocQst</note>
-        </trans-unit>
         <trans-unit id="Page 2370878531 - Method 3678981943 - NamedType 3056005310" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate Reference Values?</source>
           <target state="translated">Vergleichswerte ermitteln?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Document - Method GetReferenceValues - NamedType CalcRefValuesQst</note>
-        </trans-unit>
-        <trans-unit id="Page 2370878531 - Method 2406883801 - NamedType 269881624" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Document already exported.\%1</source>
-          <target state="translated">Beleg bereits exportiert.\%1</target>
-          <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Document - Method GetValuesFromPlanningEntries - NamedType DocumentExportedQst</note>
-        </trans-unit>
-        <trans-unit id="Page 2370878531 - Method 1861400242 - NamedType 4273453289" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Export Planning Data?</source>
-          <target state="translated">Planwerte Exportieren?</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Document - Method ReleaseDocument - NamedType ExportPlanningDataQst</note>
-        </trans-unit>
-        <trans-unit id="Page 2370878531 - Method 2753887060 - NamedType 302575246" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Document has not yet been released.</source>
-          <target state="translated">Beleg wurde noch nicht feigegeben.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Document - Method ReopenPlanDoc - NamedType DocumentNotReleasedErr</note>
-        </trans-unit>
-        <trans-unit id="Page 2370878531 - Method 2753887060 - NamedType 3193074692" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Document has already been closed.</source>
-          <target state="translated">Beleg wurde bereits abgeschlossen.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Document - Method ReopenPlanDoc - NamedType DocumentClosedErr</note>
         </trans-unit>
         <trans-unit id="Page 2370878531 - Method 2913830313 - NamedType 2759172534" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Levels for Planning Document ?</source>
@@ -229875,6 +229983,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Layout Tmplt - Control Plan Qty. Sale Diff. % - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 4258375207 - Control 4208349321 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Plan Sales Order Qty.</source>
+          <target state="translated">Gibt die geplante Auftragseingangsmenge an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Layout Tmplt - Control Plan Sales Order Qty. - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 4258375207 - Control 2615451709 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Plan Sales Values</source>
           <target state="translated">Plan VK-Werte</target>
@@ -229946,6 +230060,12 @@
           <target state="translated">Gibt 'Plan VK Lageränderung' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Layout Tmplt - Control Plan Sales Inv. Change - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4258375207 - Control 1134924451 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Plan Sales Order Amount</source>
+          <target state="translated">Gibt den geplanten Auftragseingangswert VK an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Layout Tmplt - Control Plan Sales Order Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4258375207 - Control 1945272709 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Plan Sales Percentage.</source>
@@ -230151,6 +230271,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Layout Tmplt - Control Ref. Qty. Sale - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 4258375207 - Control 2726699501 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Ref. Sales Order Qty.</source>
+          <target state="translated">Gibt die geplante Auftragseingangsmenge des Vergleichszeitraumes an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Layout Tmplt - Control Ref. Sales Order Qty. - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 4258375207 - Control 2241345685 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reference Sales Values</source>
           <target state="translated">Vorjahr VK-Werte</target>
@@ -230216,6 +230342,12 @@
           <target state="translated">Gibt 'Vgl. VK Lageränderung' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Layout Tmplt - Control Ref. Sales Inv. Change - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4258375207 - Control 3335529919 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Ref. Sales Order Amount</source>
+          <target state="translated">Gibt den geplanten Auftragseingangswert VK des Vergleichszeitraumes an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Layout Tmplt - Control Ref. Sales Order Amount - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4258375207 - Control 4089119393 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Ref. Sales Percentage.</source>
@@ -230871,18 +231003,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 922639619 - Control 36190024 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Export</source>
-          <target state="translated">Export</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Control Export - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 922639619 - Control 778225069 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Date Field in Export Table.</source>
-          <target state="translated">Gibt 'Datumsfeld in Exporttabelle' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Control Date Field in Export Table - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 922639619 - Control 4000940772 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Dimension Assignments</source>
           <target state="translated">Dimensionszuordnungen</target>
@@ -230913,6 +231033,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Control Dimension Assignment 4 - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 922639619 - Control 36190024 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export</source>
+          <target state="translated">Export</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Control Export - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 922639619 - Control 2120849922 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check for unsaved lines at document release</source>
+          <target state="translated">Suche nach ungespeicherten Zeilen bei Belegfreigabe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Control Check For Unsaved Lines - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 922639619 - Control 778225069 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Date Field in Export Table.</source>
+          <target state="translated">Gibt 'Datumsfeld in Exporttabelle' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Control Date Field in Export Table - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 922639619 - Control 1462817386 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Doc. No. Field in Export Table.</source>
           <target state="translated">Gibt die Belegnummer an. Feld in Export Tabelle.</target>
@@ -230930,36 +231068,6 @@
           <target state="translated">Gibt 'Export Tabellennr.' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Control Export Table No. - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 922639619 - Control 2950155410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>OTB Levels</source>
-          <target state="translated">OTB Ebenen:</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Control OTB Levels: - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 922639619 - Control 3687496578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the OTB Level 1.</source>
-          <target state="translated">Gibt 'OTB Ebene 1' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Control OTB Level 1 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 922639619 - Control 1774406727 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the OTB Level 2.</source>
-          <target state="translated">Gibt 'OTB Ebene 2' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Control OTB Level 2 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 922639619 - Control 2412103344 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the OTB Level 3.</source>
-          <target state="translated">Gibt 'OTB Ebene 3' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Control OTB Level 3 - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 922639619 - Control 1305619133 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the OTB Level 4.</source>
-          <target state="translated">Gibt 'OTB Ebene 4' an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Control OTB Level 4 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 922639619 - Control 2765265352 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the PK Field in Export Table.</source>
@@ -231044,6 +231152,36 @@
           <target state="translated">Gibt 'Zeileninformation anzeigen' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Control Show Line Information - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 922639619 - Control 2950155410 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OTB Levels</source>
+          <target state="translated">OTB Ebenen:</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Control OTB Levels: - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 922639619 - Control 3687496578 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the OTB Level 1.</source>
+          <target state="translated">Gibt 'OTB Ebene 1' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Control OTB Level 1 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 922639619 - Control 1774406727 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the OTB Level 2.</source>
+          <target state="translated">Gibt 'OTB Ebene 2' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Control OTB Level 2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 922639619 - Control 2412103344 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the OTB Level 3.</source>
+          <target state="translated">Gibt 'OTB Ebene 3' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Control OTB Level 3 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 922639619 - Control 1305619133 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the OTB Level 4.</source>
+          <target state="translated">Gibt 'OTB Ebene 4' an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Planning Setup - Control OTB Level 4 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 922639619 - Control 642782499 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update</source>
@@ -298952,6 +299090,12 @@
           <target state="translated">Kommissioniervorschlag Auftragszusammenfassung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Query BET FN Picking Prpsl Ord Agg - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Query 698360009 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Planning Dimension Assignment</source>
+          <target state="translated">Planung Dimensionszuordnung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Query BET FN Plan. Dim. Assign. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Query 2337071383 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>PostedAdv. Per PostedWhsRecNo</source>

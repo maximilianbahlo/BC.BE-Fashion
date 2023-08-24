@@ -285,6 +285,18 @@ table 5138639 "BET FN Planning Layout Tmplt"
             Caption = 'Plan Calc. Closing Inv. %';
             Description = 'Planwerte';
         }
+        field(12570; "Plan Sales Order Amount"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Sales Order Amount';
+            Description = 'Auftragseingang';
+        }
+        field(12571; "Plan Sales Order Qty."; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Sales Order Qty.';
+            Description = 'Auftragseingang';
+        }
         field(13010; "Ref. Sales Amount"; Boolean)
         {
             DataClassification = CustomerContent;
@@ -524,6 +536,18 @@ table 5138639 "BET FN Planning Layout Tmplt"
             DataClassification = CustomerContent;
             Caption = 'Ref. Calc. Closing Inv. %';
             Description = 'Vergleichswerte';
+        }
+        field(13570; "Ref. Sales Order Amount"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ref. Sales Order Amount';
+            Description = 'Auftragseingang Vorjahr';
+        }
+        field(13571; "Ref. Sales Order Qty."; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ref. Sales Order Qty.';
+            Description = 'Auftragseingang Vorjahr';
         }
         field(13900; "Actual Sales Amount"; Boolean)
         {

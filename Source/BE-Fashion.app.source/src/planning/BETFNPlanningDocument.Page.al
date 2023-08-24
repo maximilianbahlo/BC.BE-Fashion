@@ -602,38 +602,18 @@ page 5138640 "BET FN Planning Document"
         DocumentNotCreatedErr: Label 'Document not yet created.';
         PlanningDocumentMsg: Label 'Planning Document';
 
-
     procedure ShowPlanningLevels()
     var
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanDocMgt_LC: Codeunit "BET FN Planning Document Mgt";
     begin
-        PlanDocLevel_LT.Reset();
-        PlanDocLevel_LT.FilterGroup(2);
-        PlanDocLevel_LT.SetRange("Planning Document No.", Rec."No.");
-        PlanDocLevel_LT.FilterGroup(0);
-        Page.RunModal(Page::"BET FN Planning Document Lvls", PlanDocLevel_LT);
+        PlanDocMgt_LC.ShowPlanDocLevels(Rec);
     end;
 
     procedure OpenPlanningView()
     var
-        PlanView_LT: Record "BET FN Planning View";
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanDocMgt_LC: Codeunit "BET FN Planning Document Mgt";
     begin
-        if Rec."Planning Document Created" = 0DT then
-            Error(DocumentNotCreatedErr);
-
-        PlanView_LT.Reset();
-        PlanView_LT.SetCurrentKey("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
-        PlanView_LT.SetRange("Planning Document No.", Rec."No.");
-        PlanView_LT.SetRange("Planning Document Level", 0);
-
-        PlanDocLevel_LT.Reset();
-        PlanDocLevel_LT.SetRange("Planning Document No.", Rec."No.");
-        PlanDocLevel_LT.SetRange("Index Code", Rec."Starting Level");
-        if PlanDocLevel_LT.FindFirst() then
-            PlanView_LT.SetRange("Planning Document Level", PlanDocLevel_LT."Planning Document Level Index");
-
-        Page.Run(Page::"BET FN Planning View", PlanView_LT);
+        PlanDocMgt_LC.OpenPlanningView(Rec);
     end;
 
     procedure CopyPlanningDocument()
@@ -646,27 +626,14 @@ page 5138640 "BET FN Planning Document"
     [Obsolete('Pending removal', '22.3')]
     procedure CreateControlDocument()
     var
-        ControlDocMgmt_LC: Codeunit "BET FN Control Document Mgt";
-        FunctionNotAvailableErr: Label 'Function only available for planning documents.';
     begin
-        if Rec."Planning Document Created" = 0DT then
-            Error(DocumentNotCreatedErr);
-        if Rec."Document Type" = Rec."Document Type"::"Planning Document" then
-            ControlDocMgmt_LC.CreateControlDocumentManual(Rec."No.")
-        else
-            Error(FunctionNotAvailableErr);
     end;
 
     procedure CreatePlanningDocument()
     var
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
-        CreateLevelsForPlanDocQst: Label 'Create Levels for Planning Document ?';
     begin
-        Rec.TestField("Planning Document Created", 0DT);
-        Rec.TestField("Financial Year");
-
-        if Confirm(CreateLevelsForPlanDocQst, true, PlanningDocumentMsg) then
-            PlanDocMgmt_LC.CreatePlanningDocumentLevels(Rec);
+        PlanDocMgmt_LC.CreatePlanningDocumentLevels(Rec, true);
     end;
 
     procedure GetReferenceValues()
@@ -691,57 +658,23 @@ page 5138640 "BET FN Planning Document"
 
     procedure ReleaseDocument()
     var
-        PlanType_LT: Record "BET FN Planning Type";
-        ExportPlanResult_LC: Codeunit "BET FN Export Planning Result";
-        ExportPlanningDataQst: Label 'Export Planning Data?';
+        PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
     begin
-        if Rec."Planning Document Created" = 0DT then
-            Error(DocumentNotCreatedErr);
-        if not Confirm(ExportPlanningDataQst, true) then
-            exit;
-
-        if not (PlanType_LT.Get(Rec."Planning Type") and (not PlanType_LT."Write Planning Entries")) then
-            ExportPlanResult_LC.ExportDocument(Rec);
-
-        Rec."Planning Values Exported" := CreateDateTime(WorkDate(), Time());
-        Rec.Status := Rec.Status::Released;
-        CurrPage.Update();
+        PlanDocMgmt_LC.ReleasePlanDoc(Rec, true);
     end;
 
     procedure ReopenPlanDoc()
     var
-        PlanFunctions_LC: Codeunit "BET FN Planning Functions";
-        DocumentNotReleasedErr: Label 'Document has not yet been released.';
-        DocumentClosedErr: Label 'Document has already been closed.';
+        PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
     begin
-        if Rec.Status = Rec.Status::Open then
-            Error(DocumentNotReleasedErr);
-
-        if Rec.Status = Rec.Status::Finished then
-            Error(DocumentClosedErr);
-
-        if Rec.Status = Rec.Status::Released then begin
-            Rec.Status := Rec.Status::Open;
-            Rec."Planning Values Exported" := 0DT;
-            CurrPage.Update();
-
-            //### noch zugehörige Planungsposten löschen:
-            PlanFunctions_LC.DeletePlanningEntries(Rec."No.");
-        end;
+        PlanDocMgmt_LC.ReopenPlanDoc(Rec, TRUE);
     end;
 
     procedure GetValuesFromPlanningEntries()
     var
-        ControlDocMgmt_LC: Codeunit "BET FN Control Document Mgt";
-        DocumentExportedQst: Label 'Document already exported.\%1', Comment = '%1';
+        PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
     begin
-        if Rec."Planning Document Created" = 0DT then
-            Error(DocumentNotCreatedErr);
-
-        if not Confirm(DocumentExportedQst) then
-            exit;
-
-        ControlDocMgmt_LC.ImportFromPlanningEntries(Rec, false);
+        PlanDocMgmt_LC.ImportPlanningValues(Rec);
     end;
 
     procedure UpdateDescriptions()
@@ -749,12 +682,10 @@ page 5138640 "BET FN Planning Document"
         PlanDocMgt_LC: Codeunit "BET FN Planning Document Mgt";
         UpdateDescriptionsQst: Label 'Update descriptions in this document?';
     begin
-        //### BEDAV ASH 141104...
         if not Confirm(UpdateDescriptionsQst, false) then
             exit;
 
         PlanDocMgt_LC.UpdateDescriptions(Rec."No.");
-        //### ...BEDAV ASH 141104
     end;
 
     procedure PrintDoc()

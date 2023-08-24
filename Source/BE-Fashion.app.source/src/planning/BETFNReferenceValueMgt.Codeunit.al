@@ -47,7 +47,11 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         DecVar_L: Decimal;
         CalcInitialTopDown_L: Boolean;
         CalculateReferenceValuesLbl: Label 'Calculate reference values\@1@@@@@@@@@@@@@@@@@@@@@@@';
+        IsHandled: Boolean;
     begin
+        OnBeforeCalcReferenceValueCube(PlanDoc_RT, IsHandled);
+        if IsHandled then
+            exit;
 
         //### Daten nicht aus Cache verwenden, sondern neu vom Server holen:
         FashionStatEntry_LT.LockTable();
@@ -1576,6 +1580,12 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 
         exit(RefCube_LT."Ref. Sales Amount");
         //### ...BEDAV ASH 160107
+    end;
+
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcReferenceValueCube(BETFNPlanningDocument: Record "BET FN Planning Document"; var IsHandled: Boolean);
+    begin
     end;
 }
 

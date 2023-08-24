@@ -100,6 +100,11 @@ page 5138638 "BET FN Planning Setup"
             group(Export)
             {
                 Caption = 'Export';
+                field("Check For Unsaved Lines"; Rec."Check For Unsaved Lines")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Check for unsaved lines at document release';
+                }
                 field("Export Table No."; Rec."Export Table No.")
                 {
                     ApplicationArea = All;
@@ -130,53 +135,53 @@ page 5138638 "BET FN Planning Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season Field in Export Table.';
                 }
-                group("OTB Levels:")
+            }
+            group("Dimension Assignments")
+            {
+                Caption = 'Dimension Assignments';
+                field("Dimension Assignment 1"; Rec."Dimension Assignment 1")
                 {
-                    Caption = 'OTB Levels';
-                    field("OTB Level 1"; Rec."OTB Level 1")
-                    {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the OTB Level 1.';
-                    }
-                    field("OTB Level 2"; Rec."OTB Level 2")
-                    {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the OTB Level 2.';
-                    }
-                    field("OTB Level 3"; Rec."OTB Level 3")
-                    {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the OTB Level 3.';
-                    }
-                    field("OTB Level 4"; Rec."OTB Level 4")
-                    {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the OTB Level 4.';
-                    }
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Dimension Assignment 1.';
                 }
-                group("Dimension Assignments")
+                field("Dimension Assignment 2"; Rec."Dimension Assignment 2")
                 {
-                    Caption = 'Dimension Assignments';
-                    field("Dimension Assignment 1"; Rec."Dimension Assignment 1")
-                    {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Dimension Assignment 1.';
-                    }
-                    field("Dimension Assignment 2"; Rec."Dimension Assignment 2")
-                    {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Dimension Assignment 2.';
-                    }
-                    field("Dimension Assignment 3"; Rec."Dimension Assignment 3")
-                    {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Dimension Assignment 3.';
-                    }
-                    field("Dimension Assignment 4"; Rec."Dimension Assignment 4")
-                    {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Dimension Assignment 4.';
-                    }
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Dimension Assignment 2.';
+                }
+                field("Dimension Assignment 3"; Rec."Dimension Assignment 3")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Dimension Assignment 3.';
+                }
+                field("Dimension Assignment 4"; Rec."Dimension Assignment 4")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Dimension Assignment 4.';
+                }
+            }
+            group("OTB Levels:")
+            {
+                Caption = 'OTB Levels';
+                field("OTB Level 1"; Rec."OTB Level 1")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the OTB Level 1.';
+                }
+                field("OTB Level 2"; Rec."OTB Level 2")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the OTB Level 2.';
+                }
+                field("OTB Level 3"; Rec."OTB Level 3")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the OTB Level 3.';
+                }
+                field("OTB Level 4"; Rec."OTB Level 4")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the OTB Level 4.';
                 }
             }
             group(Update)
@@ -233,4 +238,3 @@ page 5138638 "BET FN Planning Setup"
         }
     }
 }
-
