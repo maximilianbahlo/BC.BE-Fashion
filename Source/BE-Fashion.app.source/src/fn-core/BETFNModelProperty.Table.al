@@ -393,7 +393,7 @@ table 5138680 "BET FN Model Property"
                 ModelProp_PT.Type::Text:
                     begin
                         if PropTextHead_LT.Get(ModelProp_PT.Value) then
-                            ModelProp_PT.Description := PropTextHead_LT.Description;
+                            ModelProp_PT.Description := PropTextHead_LT.Description2;
                         MatDescr_LT.Reset();
                         PropTextLine_LT.SetRange("Text Code", Value);
                         if PropTextLine_LT.Find('-') then begin
@@ -411,7 +411,7 @@ table 5138680 "BET FN Model Property"
                                 LineNo_L := LineNo_L + StepWide_L;
                                 ModelProp_LT."Line No." := LineNo_L;
                                 ModelProp_LT.Headline := false;
-                                ModelProp_LT.Description := PropTextLine_LT.Text;
+                                ModelProp_LT.Description := PropTextLine_LT.Text2;
                                 ModelProp_LT."Description 2" := '';
                                 ModelProp_LT.Property := '';
                                 ModelProp_LT.Value := '';

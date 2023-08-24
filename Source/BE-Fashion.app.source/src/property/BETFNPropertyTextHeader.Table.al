@@ -20,12 +20,20 @@ table 5138684 "BET FN Property Text Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Description';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.4';
+            ObsoleteReason = '#17645 Pending removal - field will be replaced with field Description 2';
         }
         field(3; Textclass; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Textclass';
             TableRelation = "BET FN Property Text Class";
+        }
+        field(4; Description2; Text[80])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Description';
         }
     }
 

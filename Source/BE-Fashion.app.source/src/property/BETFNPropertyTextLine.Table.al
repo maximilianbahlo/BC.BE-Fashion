@@ -27,6 +27,14 @@ table 5138685 "BET FN Property Text Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Text';
+            ObsoleteState = Pending;
+            ObsoleteTag = '22.4';
+            ObsoleteReason = '#17645 Pending removal - field will be replaced with field Text 2';
+        }
+        field(4; Text2; Text[80])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Text';
         }
     }
 

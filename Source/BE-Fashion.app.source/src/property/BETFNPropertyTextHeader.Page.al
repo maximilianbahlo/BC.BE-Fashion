@@ -27,6 +27,15 @@ page 5138706 "BET FN Property Text Header"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '22.4';
+                    ObsoleteReason = '#17645 Pending removal - field will be replaced with field Description 2';
+                }
+                field(Description2; Rec.Description2)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Textclass; Rec.Textclass)
                 {

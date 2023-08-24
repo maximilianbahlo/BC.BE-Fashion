@@ -84,6 +84,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpdateVendorColourDescription();
             UpgradeTagMgt.SetUpgradeTag(GetUpdateVendorColourDescriptionTag());
         end;
+
+        // Copy Property Text Description
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdatePropertyTextDescriptionTag()) then begin
+            UpdatePropertyTextDescription();
+            UpgradeTagMgt.SetUpgradeTag(GetUpdatePropertyTextDescriptionTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -515,6 +521,37 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion
 
+    #region Property Text Description
+    procedure UpdatePropertyTextDescription()
+    var
+        BETFNPropertyTextHeader: Record "BET FN Property Text Header";
+        BETFNPropertyTextLine: Record "BET FN Property Text Line";
+    begin
+        BETFNPropertyTextHeader.Reset();
+        if BETFNPropertyTextHeader.FindSet(true) then
+            repeat
+                BETFNPropertyTextHeader.Description2 := BETFNPropertyTextHeader.Description;
+                BETFNPropertyTextHeader.Description := '';
+                BETFNPropertyTextHeader.Modify();
+            until BETFNPropertyTextHeader.Next() = 0;
+
+        BETFNPropertyTextLine.Reset();
+        if BETFNPropertyTextLine.FindSet(true) then
+            repeat
+                BETFNPropertyTextLine.Text2 := BETFNPropertyTextLine.Text;
+                BETFNPropertyTextLine.Text := '';
+                BETFNPropertyTextLine.Modify();
+            until BETFNPropertyTextLine.Next() = 0;
+    end;
+
+    local procedure GetUpdatePropertyTextDescriptionTag(): Code[250]
+    begin
+        // #17645
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-17645-UpdatePropertyTextDescription-20230823');
+    end;
+    #endregion
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", "OnGetPerCompanyUpgradeTags", '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
@@ -532,6 +569,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetInsertEDIINInterfaceImplematationsTag());
         PerCompanyUpgradeTags.Add(GetMoveAzBlobStorageKeysToIsolatedStorageTag());
         PerCompanyUpgradeTags.Add(GetUpdateVendorColourDescriptionTag());
+        PerCompanyUpgradeTags.Add(GetUpdatePropertyTextDescriptionTag());
     end;
 
 }
