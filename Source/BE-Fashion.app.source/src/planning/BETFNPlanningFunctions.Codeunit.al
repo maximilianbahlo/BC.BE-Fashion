@@ -763,6 +763,7 @@ codeunit 5138647 "BET FN Planning Functions"
               (Date_P < CalcDate('<CM +1D>', WorkDate())));
     end;
 
+    [Obsolete('Pending removal', '22.4')]
     procedure CreateStructureTemplate(var PlanDoc_RT: Record "BET FN Planning Document"; PlanType_P: Code[20]; ShowDialog_P: Boolean)
     var
         PlanType_LT: Record "BET FN Planning Type";
@@ -876,6 +877,7 @@ codeunit 5138647 "BET FN Planning Functions"
             Error(CouldNotCreateReceiptLevelErr);
     end;
 
+    [Obsolete('Pending removal', '22.4')]
     procedure CreateLevelFromTemplate(DateTime_P: DateTime; IndexCode_P: Code[20]; IndexTableNo_P: Integer; IndexDescription_P: Text[100]; DocNo_P: Code[20]; LevelVert_P: Integer; UseDateLevel_P: Boolean)
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";

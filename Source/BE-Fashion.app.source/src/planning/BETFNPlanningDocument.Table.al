@@ -88,6 +88,7 @@ table 5138642 "BET FN Planning Document"
                 PlanType_LT: Record "BET FN Planning Type";
                 PlanBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
                 PLFunctions_LC: Codeunit "BET FN Planning Functions";
+                BETFNPlanningDocumentMgt: Codeunit "BET FN Planning Document Mgt";
             // InsertPlanningPeriodFirstErr: Label 'Please insert planning period first.';
             begin
                 if "Planning Document Created" <> 0DT then
@@ -111,7 +112,7 @@ table 5138642 "BET FN Planning Document"
                         PlanDocLevel_LT.Modify();
                     end;
 
-                    PLFunctions_LC.CreateStructureTemplate(Rec, "Planning Type", true);   //### Ebenen laut Vorlage neu erstellen
+                    BETFNPlanningDocumentMgt.CreateStructureTemplate(Rec, "Planning Type", true);   //### Ebenen laut Vorlage neu erstellen
 
                     //### Startebene übernehmen:
                     if "Starting Level" = '' then

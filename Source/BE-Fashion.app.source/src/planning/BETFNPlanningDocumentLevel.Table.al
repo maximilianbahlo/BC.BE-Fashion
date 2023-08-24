@@ -1355,30 +1355,35 @@ table 5138643 "BET FN Planning Document Level"
     trigger OnDelete()
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        BETFNPlanningDocumentMgt: Codeunit "BET FN Planning Document Mgt";
     begin
         if PlanDocLevel_LT.Get("Planning Document No.", "Planning Document Level Index" + 1) then
-            CheckPathEnd(PlanDocLevel_LT);
+            BETFNPlanningDocumentMgt.CheckPathEnd(PlanDocLevel_LT);
     end;
 
     trigger OnInsert()
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        BETFNPlanningDocumentMgt: Codeunit "BET FN Planning Document Mgt";
     begin
-        CheckPathEnd(Rec);
+        BETFNPlanningDocumentMgt.CheckPathEnd(Rec);
         if Get("Planning Document No.", "Planning Document Level Index") then
-            CheckPathEnd(PlanDocLevel_LT);
+            BETFNPlanningDocumentMgt.CheckPathEnd(PlanDocLevel_LT);
     end;
 
     trigger OnModify()
+    var
+        BETFNPlanningDocumentMgt: Codeunit "BET FN Planning Document Mgt";
     begin
-        CheckPathEnd(Rec);
+        BETFNPlanningDocumentMgt.CheckPathEnd(Rec);
     end;
 
     trigger OnRename()
     begin
-        CheckPathEnd(Rec);
+
     end;
 
+    [Obsolete('Pending removal', '22.4')]
     procedure CheckPathEnd(var PlanDocLevel_RT: Record "BET FN Planning Document Level")
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
