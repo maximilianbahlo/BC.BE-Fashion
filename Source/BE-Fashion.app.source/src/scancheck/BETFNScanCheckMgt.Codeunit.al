@@ -9,7 +9,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckProcessType: Enum "BET FN Scan Check Process Type";
 
     #region Erstellen
-
     procedure CreateScanDocument(Variant: Variant; OpenPage: Boolean): Code[20]
     var
         LabelPrintJobHeader: Record "BET FN Label Print Job Header";
@@ -288,7 +287,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     end;
             until WarehouseReceiptLine.Next() = 0;
         exit(ScanCheckHeader."Document No.");
-
     end;
 
     local procedure CreateDocumentFromPrintjob(BETFNLabelPrintjobHeader: Record "BET FN Label Print Job Header"): Code[20]
@@ -653,8 +651,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             else
                 Error(NotValidTypeErr, BETFNScanCheckProcessType, TransferLine."Document No.");
         end;
-
-
     end;
 
     local procedure AddFieldsFromTransReceiptLine(var ScanCheckLine: Record "BET FN Scan Check Line"; TransferReceiptLine: Record "Transfer Receipt Line")
@@ -698,7 +694,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             else
                 Error(NotValidTypeErr, BETFNScanCheckProcessType, PurchaseLine."Document No.");
         end;
-
     end;
 
     local procedure AddFNFields(var ScanCheckLine: Record "BET FN Scan Check Line")
@@ -726,11 +721,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckLine."Item Colour Line No." := SumLineColour;
         ScanCheckLine."Item Variant Line No." := SumLineVariant;
     end;
-
     #endregion Erstellen
 
     #region Scannen und Komplettbest.
-
     procedure ControlScan(Barcode: Code[20]; Cancel: Boolean; Qty: Decimal; ScanCheckHeader: Record "BET FN Scan Check Header"): Integer
     var
         IdentCard: Record "BET FN Identification Card";
@@ -935,7 +928,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckLine.Modify();
     end;
 
-
     procedure StartCompleteConfirmation(ScanCheckHeader: Record "BET FN Scan Check Header"; WithConfirm: Boolean)
     var
         ScanCheckLine: Record "BET FN Scan Check Line";
@@ -954,11 +946,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 ScanCheckLine.Modify();
             until ScanCheckLine.Next() = 0;
     end;
-
     #endregion Scannen und Komplettbest.
 
     #region Abschließen
-
     procedure FinishScanCheck(var ScanCheckHeader: Record "BET FN Scan Check Header"; ShowDialog: Boolean)
     var
         FinishQst: Label 'Do You really want to finish %1 "%2"?', Comment = '%1 %2';
@@ -997,6 +987,34 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             PostScanCheck(ScanCheckHeader, false);
     end;
 
+    procedure ReOpenScanCheck(var ScanCheckHeader: Record "BET FN Scan Check Header"; ShowDialog: Boolean)
+    var
+        NotFinishedErr: Label 'The scan page cannot be reopened because the scan page is not finished!';
+        AlreadyPostedErr: Label 'The scan page cannot be reopened because the document to scan for is already posted!';
+        ReopenQst: Label 'Do You really want to reopen %1 "%2"?', Comment = '%1 %2';
+    begin
+        if ShowDialog then
+            if not ScanCheckHeader."Scan Finished" then
+                Error(NotFinishedErr);
+
+        if ShowDialog then
+            if ScanCheckHeader."Document Posted" then
+                Error(AlreadyPostedErr);
+
+        if ShowDialog then
+            if not Confirm(ReopenQst, false, ScanCheckHeader.TableCaption, ScanCheckHeader."Document No.") then
+                exit;
+
+        ScanCheckHeader.Validate("Scan Finished", false);
+        if ScanCheckHeader."Approval needed" then
+            ScanCheckHeader.Validate("Approval needed", false);
+        if ScanCheckHeader."Document is approved" then
+            ScanCheckHeader.Validate("Document is approved", false);
+        if ScanCheckHeader."Approval Reason" <> '' then
+            ScanCheckHeader.Validate("Approval Reason", '');
+        ScanCheckHeader.Modify();
+    end;
+
     local procedure CheckApprovalTransferHeader(var ScanCheckHeader: Record "BET FN Scan Check Header")
     var
         ScanCheckLine: Record "BET FN Scan Check Line";
@@ -1007,7 +1025,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         if not ScanCheckLine.IsEmpty() then
             SetApprovalReason(ScanCheckHeader, UnknownSKUTxt);
     end;
-
 
     local procedure CheckApprovalTransferReceipt(var ScanCheckHeader: Record "BET FN Scan Check Header")
     var
@@ -1093,7 +1110,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             ScanCheckHeader."Approval Reason" := CopyStr(ScanCheckHeader."Approval Reason" + ' ; ' + Reason, 1, MaxStrLen(ScanCheckHeader."Approval Reason"));
     end;
 
-
     procedure ApproveScanCheck(var ScanCheckHeader: Record "BET FN Scan Check Header"; ShowDialog: Boolean)
     var
         ConfResultQst: Label 'Confirm scan result?';
@@ -1112,7 +1128,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             else
                 exit;
 
-
         if ShowDialog then
             if not Confirm(ConfResultQst, false) then
                 exit;
@@ -1122,7 +1137,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader."Approval User" := CopyStr(UserId(), 1, 50);
         ScanCheckHeader.Modify();
     end;
-
 
     procedure PostScanCheck(var ScanCheckHeader: Record "BET FN Scan Check Header"; ShowDialog: Boolean)
     var
@@ -1188,7 +1202,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ProcessLineTxt: Label 'Processing lines';
         NotScannedErr: Label 'Please Scan Items first!';
     begin
-
         ResetQtyOnLines(ScanCheckHeader);
 
         // Get and go through all needed scan lines  
@@ -1670,11 +1683,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         end;
         DialogMgt.CloseDialog();
     end;
-
     #endregion Abschließen
 
     #region Beleg öffnen
-
     local procedure OpenScanCheck(DocumentNo: Code[20])
     var
         ScanCheckHeader: Record "BET FN Scan Check Header";
@@ -1685,7 +1696,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             ScanCheckBrick.Run();
         end
     end;
-
 
     procedure OpenScanCheckList(SourceTable: Integer; SourceSubType: Option)
     var
@@ -1698,11 +1708,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         Page.Run(0, ScanCheckHeader);
     end;
-
     #endregion Beleg öffnen
 
     #region Kopiert aus CU 6503
-
     procedure RetrieveEntriesFromShptRcpt(var TempItemLedgerEntry: Record "Item Ledger Entry"; Type: Integer; Subtype: Integer; ID: Code[20]; BatchName: Code[10]; ProdOrderLine: Integer; RefNo: Integer)
     var
         ItemEntryRelation: Record "Item Entry Relation";
@@ -1730,11 +1738,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 TempItemLedgerEntry.Insert();
             until ItemEntryRelation.Next() = 0;
     end;
-
     #endregion Kopiert aus CU 6503
 
     #region Hilfsfunktionen
-
     procedure GetTableCaption(TableNo: Integer): Text
     var
         RecordRef: RecordRef;
@@ -2058,11 +2064,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 exit(5);
         end;
     end;
-
     #endregion Hilfsfunktionen
 
     #region Events
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSelectTransferHeaderOption(var IsHandled: Boolean; DefaultValue: Integer; HideDialog: Boolean; Result: Boolean)
     begin
@@ -2077,6 +2081,5 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     local procedure OnAfterControlScan(var ScanCheckLine_LT: Record "BET FN Scan Check Line"; Barcode_P: Code[20])
     begin
     end;
-
     #endregion Events
 }

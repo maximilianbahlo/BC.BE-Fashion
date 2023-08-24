@@ -354,6 +354,23 @@ page 5407682 "BET FN Scan Check"
                     CurrPage.Close();
                 end;
             }
+            action("Reopen Scan")
+            {
+                ApplicationArea = All;
+                Caption = 'Reopen Scan';
+                Tooltip = 'Will reopen the Scanpage to continue the process or cancel some scans.';
+                Visible = ShowReopen;
+                Image = ReOpen;
+
+                trigger OnAction()
+                var
+                    ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
+                begin
+                    Clear(ScanCheckMgt);
+                    ScanCheckMgt.ReOpenScanCheck(Rec, true);
+                    CurrPage.Update();
+                end;
+            }
             action(ApproveDoc)
             {
                 ApplicationArea = All;
@@ -407,6 +424,10 @@ page 5407682 "BET FN Scan Check"
                 actionref(FinishScan_Promoted; FinishScan)
                 {
                 }
+                actionref("Reopen Scan_Promoted"; "Reopen Scan")
+                {
+
+                }
                 actionref(ApproveDoc_Promoted; ApproveDoc)
                 {
                 }
@@ -433,14 +454,14 @@ page 5407682 "BET FN Scan Check"
 
     trigger OnOpenPage()
     var
-        BETFNMobileStoremanager: Codeunit "BET FN Mobile Storemanager Mgt";
+        BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
     begin
         Qty_G := 1;
         if Rec."Document No." <> '' then
             SetGlobals(Rec);
 
         // [store-manager]
-        IsTabletClient := BETFNMobileStoremanager.CheckTabletClient();
+        IsTabletClient := BETFNMobileStoremanagerMgt.CheckTabletClient();
     end;
 
     var
@@ -460,6 +481,7 @@ page 5407682 "BET FN Scan Check"
         InfoField3Vis_G: Boolean;
         InfoField4Vis_G: Boolean;
         ShowFinishAndPost: Boolean;
+        ShowReopen: Boolean;
         ShowApprove_G: Boolean;
         ShowPost_G: Boolean;
         NeedFurtherInput: Boolean;
@@ -480,6 +502,7 @@ page 5407682 "BET FN Scan Check"
     begin
         ShowCompleteConfirmation_G := true;
         ShowFinishAndPost := true;
+        ShowReopen := false;
         AddNewLineVis_G := true;
         Clear(InfoCaption_G);
         Clear(InfoField_G);
@@ -566,6 +589,7 @@ page 5407682 "BET FN Scan Check"
         ShowPost_G := Rec."Scan Finished" and not Rec."Document Posted";
         ShowFinishAndPost := not Rec."Scan Finished";
         ShowApprove_G := Rec."Approval needed";
+        ShowReopen := Rec."Scan Finished" and not Rec."Document Posted";
     end;
 }
 

@@ -611,6 +611,23 @@ page 5407685 "BET FN Scan Check Brick"
                     CurrPage.Close();
                 end;
             }
+            action("Reopen Scan")
+            {
+                ApplicationArea = All;
+                Caption = 'Reopen Scan';
+                Tooltip = 'Will reopen the Scanpage to continue the process or cancel some scans.';
+                Visible = ShowReopen;
+                Image = ReOpen;
+
+                trigger OnAction()
+                var
+                    ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
+                begin
+                    Clear(ScanCheckMgt);
+                    ScanCheckMgt.ReOpenScanCheck(ScanCheckHeader_GT, true);
+                    CurrPage.Update();
+                end;
+            }
             action(ApproveDoc)
             {
                 ApplicationArea = All;
@@ -625,7 +642,6 @@ page 5407685 "BET FN Scan Check Brick"
                 begin
                     Clear(ScanCheckMgt_LC);
                     ScanCheckMgt_LC.ApproveScanCheck(ScanCheckHeader_GT, true);
-                    CurrPage.Close();
                 end;
             }
             action(PostDoc)
@@ -692,6 +708,10 @@ page 5407685 "BET FN Scan Check Brick"
                 actionref(FinishScan_Promoted; FinishScan)
                 {
                 }
+                actionref("Reopen Scan_Promoted"; "Reopen Scan")
+                {
+
+                }
                 actionref(ApproveDoc_Promoted; ApproveDoc)
                 {
                 }
@@ -757,6 +777,7 @@ page 5407685 "BET FN Scan Check Brick"
         InfoField4Vis_G: Boolean;
         ShowApprove_G: Boolean;
         ShowFinishAndPost: Boolean;
+        ShowReopen: Boolean;
         ShowPost_G: Boolean;
         OnlyRecQty_G: Boolean;
         SelectVariantAllowed_G: Boolean;
@@ -896,6 +917,7 @@ page 5407685 "BET FN Scan Check Brick"
         // Set Default appearance
         ShowCompleteConfirmation_G := true;
         ShowFinishAndPost := true;
+        ShowReopen := false;
         AddNewLineVis_G := true;
         OnlyRecQty_G := ScanCheckHeader_PT."Only Qty. Recorded avail.";
         ShowExp_G := not OnlyRecQty_G;
@@ -995,5 +1017,6 @@ page 5407685 "BET FN Scan Check Brick"
         ShowPost_G := ScanCheckHeader_GT."Scan Finished" and not ScanCheckHeader_GT."Document Posted";
         ShowFinishAndPost := not ScanCheckHeader_GT."Scan Finished";
         ShowApprove_G := ScanCheckHeader_GT."Approval needed";
+        ShowReopen := ScanCheckHeader_GT."Scan Finished" and not ScanCheckHeader_GT."Document Posted";
     end;
 }
