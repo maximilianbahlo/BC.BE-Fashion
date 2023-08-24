@@ -125,8 +125,6 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 
         PhysInvtLedgEntry_PT."BET FN Journal Template Name" := ItemJournalLine_PT."Journal Template Name";
         PhysInvtLedgEntry_PT."BET FN Journal Line No" := ItemJournalLine_PT."Line No.";
-        PhysInvtLedgEntry_PT."BET FN Workdate" := WorkDate();
-        PhysInvtLedgEntry_PT."BET FN Worktime" := Time();
         PhysInvtLedgEntry_PT."User ID" := UserId();
 
     end;

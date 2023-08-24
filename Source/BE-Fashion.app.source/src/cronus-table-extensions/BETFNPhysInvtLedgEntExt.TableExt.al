@@ -178,11 +178,17 @@ tableextension 5407868 "BET FN Phys Invt Ledg Ent Ext" extends "Phys. Inventory 
         {
             DataClassification = CustomerContent;
             Caption = 'Workdate';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#14984 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '22.4';
         }
         field(5079362; "BET FN Worktime"; Time)
         {
             DataClassification = CustomerContent;
             Caption = 'Worktime';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#14984 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '22.4';
         }
         field(5079364; "BET FN Journal Template Name"; Code[10])
         {
