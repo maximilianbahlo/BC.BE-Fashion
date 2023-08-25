@@ -1493,10 +1493,7 @@ page 5079307 "BET FN Whole Sale Availability"
             WarehouseShipmentLine_LT.SetRange("BET FN Size", G_G[i_L]);
             WarehouseShipmentLine_LT.SetRange("BET FN Header Status", WarehouseShipmentLine_LT."BET FN Header Status"::Released);
             WarehouseShipmentLine_LT.CalcSums("Qty. Outstanding");
-            IsHandled := false;
-            OnAfterWHSECalcSums(IsHandled);
-            if IsHandled then
-                L2_G[i_L] := WarehouseShipmentLine_LT."Qty. Outstanding";
+            L2_G[i_L] := WarehouseShipmentLine_LT."Qty. Outstanding";
             if L2_G[i_L] <> 0 then
                 FStr_G[i_L] := Format(L2_G[i_L]);
         end;
@@ -2119,6 +2116,7 @@ page 5079307 "BET FN Whole Sale Availability"
     begin
     end;
 
+    [Obsolete('#27009 Pending removal - event will be replaced in future updates', '22.4')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterWHSECalcSums(var IsHandled: Boolean)
     begin
