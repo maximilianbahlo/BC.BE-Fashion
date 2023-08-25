@@ -217,18 +217,27 @@ tableextension 5232697 "BET FN Return Receipt Hdr Ext" extends "Return Receipt H
             DataClassification = CustomerContent;
             Caption = 'Last Modification User ID';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '22.4';
         }
         field(5079450; "BET FN Last Modification Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Last Modification Date';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '22.4';
         }
         field(5079451; "BET FN Last Modification Time"; Time)
         {
             DataClassification = CustomerContent;
             Caption = 'Last Modification Time';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '22.4';
         }
         field(5079452; "BET FN Create OUT DESADV"; Boolean)
         {

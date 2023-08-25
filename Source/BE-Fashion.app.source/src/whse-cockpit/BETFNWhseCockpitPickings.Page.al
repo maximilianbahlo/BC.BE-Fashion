@@ -161,14 +161,38 @@ page 5594066 "BET FN Whse. Cockpit Pickings"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Created Date.';
                     StyleExpr = LineStyle_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '22.4';
                 }
                 field(CreatedTime; Rec."BET FN Created Time")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Created Time.';
                     StyleExpr = LineStyle_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '22.4';
                 }
                 field(CreatedByUser; Rec."BET FN Created by user")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Created by user.';
+                    StyleExpr = LineStyle_G;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '22.4';
+                }
+                field(SystemCreatedAt; Rec.SystemCreatedAt)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Created at date and time.';
+                    StyleExpr = LineStyle_G;
+                }
+                field(SystemCreatedByUser; Rec.SystemCreatedBy)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Created by user.';

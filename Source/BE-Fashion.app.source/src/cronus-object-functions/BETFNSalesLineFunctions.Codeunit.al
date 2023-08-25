@@ -583,6 +583,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
+    [Obsolete('#15009 Pending removal - fields will be replaced with System fields', '22.4')]
     procedure SetModificationFieldsOnSalesLine_FN(var SalesLine_PT: Record "Sales Line")
     begin
         // beterna SKe 06.09.2019

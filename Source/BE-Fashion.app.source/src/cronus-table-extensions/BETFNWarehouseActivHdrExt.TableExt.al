@@ -53,18 +53,27 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             DataClassification = CustomerContent;
             Caption = 'Created Date';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '22.4';
         }
         field(5232652; "BET FN Created Time"; Time)
         {
             DataClassification = CustomerContent;
             Caption = 'Created Time';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '22.4';
         }
         field(5232653; "BET FN Created By User"; Code[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Created by user';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '22.4';
         }
         field(5232654; "BET FN Transport Medium"; Code[20])
         {

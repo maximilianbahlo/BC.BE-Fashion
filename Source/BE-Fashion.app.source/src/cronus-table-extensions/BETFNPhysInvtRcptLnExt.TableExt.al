@@ -149,6 +149,9 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'Created from User';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '22.4';
         }
         field(5079222; "BET FN Has Error"; Boolean)
         {

@@ -10,13 +10,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnBeforeModifyEvent", '', false, false)]
     local procedure OnBeforeModifyEvent_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; RunTrigger: Boolean)
-    var
-        SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
     begin
-        if not Rec.IsTemporary() then
-            if RunTrigger then
-                // [cronus-object-functions] Set last modification fields.
-                SalesLineFunctions_LC.SetModificationFieldsOnSalesLine_FN(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterInsertEvent", '', false, false)]

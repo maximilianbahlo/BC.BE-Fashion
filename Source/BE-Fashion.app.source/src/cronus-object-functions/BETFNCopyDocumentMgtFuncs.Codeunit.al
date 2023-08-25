@@ -250,9 +250,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         SalesHeader_PT."BET FN Block Order" := false;
         SalesHeader_PT."BET FN Attached To Blk Ord No" := '';
         SalesHeader_PT."BET FN From Return Order No" := '';
-        SalesHeader_PT."BET FN Last Modn User ID" := '';
-        SalesHeader_PT."BET FN Last Modification Date" := 0D;
-        SalesHeader_PT."BET FN Last Modification Time" := 0T;
         SalesHeader_PT."BET FN Deleted Manually" := false;
 
 
@@ -295,9 +292,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         SalesLine_PT."BET FN Substitute Order Ln No" := 0;
         SalesLine_PT."BET FN From Return Order No" := '';
         SalesLine_PT."BET FN From Return Order Ln No" := 0;
-        SalesLine_PT."BET FN Last Modn User ID" := '';
-        SalesLine_PT."BET FN Last Modification Date" := 0D;
-        SalesLine_PT."BET FN Last Modification Time" := 0T;
         SalesLine_PT."BET FN Price From Sales Inv No" := '';
         SalesLine_PT."BET FN Pr Frm Sales Inv Ln No" := 0;
         SalesLine_PT."BET FN Net Outstanding Amount" := 0;

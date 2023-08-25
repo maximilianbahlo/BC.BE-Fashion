@@ -57,6 +57,7 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
         MDEMultiPickWhseMgt_LC.DeletePickingCarriage(WarehouseActivityHeader_PT); // beterna SFI 24.04.20
     end;
 
+    [Obsolete('#15009 Pending removal - fields will be replaced with System fields', '22.4')]
     procedure FillCreatedFields(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
     begin
         // beterna KWE 20.08.2019

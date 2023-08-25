@@ -76,12 +76,8 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnBeforeModifyEvent", '', false, false)]
     local procedure OnBeforeModifyEvent_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; RunTrigger: Boolean)
-    var
-        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
     begin
-        // [cronus-object-functions] Set modification fields.
-        if RunTrigger then
-            SalesHeaderFunctions_LC.SetModificationFieldsOnSalesHeader_FN(Rec);
+
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Promised Delivery Date', false, false)]

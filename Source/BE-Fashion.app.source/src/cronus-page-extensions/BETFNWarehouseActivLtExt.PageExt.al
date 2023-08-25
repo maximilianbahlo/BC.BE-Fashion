@@ -18,17 +18,40 @@ pageextension 5079226 "BET FN Warehouse Activ Lt Ext" extends "Warehouse Activit
                 ApplicationArea = All;
                 Tooltip = 'Specifies the creation date.';
                 Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+                ObsoleteTag = '22.4';
             }
             field("BET FN Created Time"; Rec."BET FN Created Time")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Creation Time.';
                 Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+                ObsoleteTag = '22.4';
             }
             field("BET FN Created By User"; Rec."BET FN Created By User")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the creating user.';
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+                ObsoleteTag = '22.4';
+            }
+            field("BET FN System Created At"; Rec.SystemCreatedAt)
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the Created at date and time.';
+                Importance = Additional;
+                Visible = false;
+            }
+            field("BET FN System Created By User"; Rec.SystemCreatedBy)
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the Created by user.';
+                Importance = Additional;
                 Visible = false;
             }
             field("BET FN Transport Medium"; Rec."BET FN Transport Medium")

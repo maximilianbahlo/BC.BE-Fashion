@@ -44,6 +44,16 @@ page 5407690 "BET FN MDE Warehouse Picks"
                     ApplicationArea = All;
                     StyleExpr = StyleMeAssigned_G;
                     ToolTip = 'Specifies the create Date of the Whse. Activitiy.';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '22.4';
+                }
+                field("System Created At"; Rec.SystemCreatedAt)
+                {
+                    ApplicationArea = All;
+                    StyleExpr = StyleMeAssigned_G;
+                    ToolTip = 'Specifies the create Date of the Whse. Activitiy.';
                 }
             }
         }

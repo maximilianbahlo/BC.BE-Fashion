@@ -98,7 +98,6 @@ codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
     procedure FillFNFielsOnPhysInvtRecordLine(var PhysInvtRecordLine_PT: Record "Phys. Invt. Record Line")
     begin
         // beterna CLI 23.08.19 aus TAB5878 "Phys. Invt. Record Line" OnInsert
-        PhysInvtRecordLine_PT."BET FN Created From User" := UserId();
         PhysInvtRecordLine_PT."Date Recorded" := WorkDate();
         PhysInvtRecordLine_PT."Time Recorded" := Time();
     end;

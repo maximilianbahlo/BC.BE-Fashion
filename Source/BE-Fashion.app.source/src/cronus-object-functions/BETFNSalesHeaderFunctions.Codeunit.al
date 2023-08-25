@@ -36,6 +36,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
         OnAfterInitSalesHeader(SalesHeader_PT);
     end;
 
+    [Obsolete('#15009 Pending removal - fields will be replaced with System fields', '22.4')]
     procedure SetModificationFieldsOnSalesHeader_FN(var SalesHeader_PT: Record "Sales Header")
     begin
         // beterna USC 01.02.2018

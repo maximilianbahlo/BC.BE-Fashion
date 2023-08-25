@@ -32,12 +32,7 @@ codeunit 5407789 "BET FN T5766WhseActivHdrEH"
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Activity Header", "OnBeforeInsertEvent", '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record "Warehouse Activity Header"; RunTrigger: Boolean)
-    var
-        WMSManagementFunctions_LC: Codeunit "BET FN WMS Mgt Functions";
     begin
-        if RunTrigger then
-            // [cronus-object-functions] Fill creation fields.
-            WMSManagementFunctions_LC.FillCreatedFields(Rec);
     end;
 }
 
