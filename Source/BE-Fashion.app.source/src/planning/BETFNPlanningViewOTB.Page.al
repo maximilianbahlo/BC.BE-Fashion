@@ -6,7 +6,7 @@
 page 5138669 "BET FN Planning View OTB"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
     Caption = 'Planning View OTB';
     CardPageID = "BET FN Planning View Card";
     DeleteAllowed = false;
