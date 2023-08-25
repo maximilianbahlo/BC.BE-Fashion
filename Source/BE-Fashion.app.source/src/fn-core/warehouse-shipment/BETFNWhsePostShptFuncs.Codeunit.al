@@ -202,9 +202,12 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         // FN-Funktionalität nach WA-Buchung
 
         // [intercompany]
-        if WarehouseShipmentHeader_PT."BET FN Source Type" = Database::"Sales Line" then  // BEDAV CLI 05.10.15 Ticket #544
-            ICPostingMgt_LC.CallCreateSalesShpmtTrans(WarehouseShipmentHeader_PT."Shipping No.", false);
-
+        if WarehouseShipmentHeader_PT."BET FN Source Type" = Database::"Sales Line" then begin // BEDAV CLI 05.10.15 Ticket #544
+            if WarehouseShipmentHeader_PT."Shipping No." <> '' then
+                ICPostingMgt_LC.CallCreateSalesShpmtTrans(WarehouseShipmentHeader_PT."Shipping No.", false)
+            else
+                ICPostingMgt_LC.CallCreateSalesShpmtTrans(WarehouseShipmentHeader_PT."Last Shipping No.", false);
+        end;
         if WarehouseShipmentHeader_PT."Last Shipping No." <> '' then
             PostedWhseShpmtHeader_LT.Get(WarehouseShipmentHeader_PT."Last Shipping No.")
         else
