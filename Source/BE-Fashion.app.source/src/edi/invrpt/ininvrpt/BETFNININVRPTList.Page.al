@@ -256,13 +256,25 @@ page 5079474 "BET FN IN INVRPT List"
                 trigger OnAction()
                 var
                     ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
+                    BETFNEDISetup: Record "BET FN EDI Setup";
+                    BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                     ININVRPTMgt_LC: Codeunit "BET FN IN INVRPT Mgt";
+                    RecordVariant: Variant;
                     CheckInInvrptDocQst: Label 'Check %1 IN INVRPT Documents?', Comment = '%1';
                 begin
                     ININVRPTHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(ININVRPTHeader_LT);
-                    if Confirm(CheckInInvrptDocQst, false, ININVRPTHeader_LT.Count(), Rec."No.") then
-                        ININVRPTMgt_LC.BatchCheckInInvrpt(ININVRPTHeader_LT);
+
+                    if Confirm(CheckInInvrptDocQst, false, ININVRPTHeader_LT.Count(), Rec."No.") then begin
+                        //ININVRPTMgt_LC.BatchCheckInInvrpt(ININVRPTHeader_LT);
+                        BETFNEDISetup.Get();
+                        BETFNEDISetup.TestField("INVRPT Message name");
+
+                        RecordVariant := ININVRPTHeader_LT;
+                        BETFNINEDIMessageMgt.Check(BETFNEDISetup."INVRPT Message name", RecordVariant, false);
+
+                        if Rec.Find('=') then;
+                    end;
                 end;
             }
             action("2 - &Verarbeite IN INVRPT (Selection)")
@@ -281,13 +293,24 @@ page 5079474 "BET FN IN INVRPT List"
                 trigger OnAction()
                 var
                     ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
+                    BETFNEDISetup: Record "BET FN EDI Setup";
+                    BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                     ININVRPTMgt_LC: Codeunit "BET FN IN INVRPT Mgt";
+                    RecordVariant: Variant;
                     ProcessInInvrptDocQst: Label 'Do you want to process %1 IN INVRPT Documents?', Comment = '%1';
                 begin
                     ININVRPTHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(ININVRPTHeader_LT);
-                    if Confirm(ProcessInInvrptDocQst, false, ININVRPTHeader_LT.Count(), Rec."No.") then
-                        ININVRPTMgt_LC.BatchProcessInInvrpt(ININVRPTHeader_LT, false);
+
+                    if Confirm(ProcessInInvrptDocQst, false, ININVRPTHeader_LT.Count(), Rec."No.") then begin
+                        //ININVRPTMgt_LC.BatchProcessInInvrpt(ININVRPTHeader_LT, false);
+                        BETFNEDISetup.Get();
+                        BETFNEDISetup.TestField("INVRPT Message name");
+                        RecordVariant := ININVRPTHeader_LT;
+                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."INVRPT Message name", RecordVariant, true, false, false);
+
+                        if Rec.Find('=') then;
+                    end;
                 end;
             }
             action("2 - &Process IN INVRPT (Selection)")
@@ -301,13 +324,24 @@ page 5079474 "BET FN IN INVRPT List"
                 trigger OnAction()
                 var
                     ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
+                    BETFNEDISetup: Record "BET FN EDI Setup";
+                    BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                     ININVRPTMgt_LC: Codeunit "BET FN IN INVRPT Mgt";
+                    RecordVariant: Variant;
                     ProcessInInvrptDocQst: Label 'Do you want to process %1 IN INVRPT Documents?', Comment = '%1';
                 begin
                     ININVRPTHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(ININVRPTHeader_LT);
-                    if Confirm(ProcessInInvrptDocQst, false, ININVRPTHeader_LT.Count(), Rec."No.") then
-                        ININVRPTMgt_LC.BatchProcessInInvrpt(ININVRPTHeader_LT, false);
+
+                    if Confirm(ProcessInInvrptDocQst, false, ININVRPTHeader_LT.Count(), Rec."No.") then begin
+                        //ININVRPTMgt_LC.BatchProcessInInvrpt(ININVRPTHeader_LT, false);
+                        BETFNEDISetup.Get();
+                        BETFNEDISetup.TestField("INVRPT Message name");
+                        RecordVariant := ININVRPTHeader_LT;
+                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."INVRPT Message name", RecordVariant, true, false, false);
+
+                        if Rec.Find('=') then;
+                    end;
                 end;
             }
             action("Archive Documents manually (Selection)")

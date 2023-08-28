@@ -3,6 +3,7 @@ enum 5079244 "BET FN IN EDI Message" implements "BET FN IN EDI Message"
     Extensible = true;
     Caption = 'IN EDI Message';
     DefaultImplementation = "BET FN IN EDI Message" = "BET FN IN EDI Msg. Def. Impl.";
+    UnknownValueImplementation = "BET FN IN EDI Message" = "BET FN IN EDI Msg. Def. Impl.";
 
     value(0; Default)
     {
@@ -31,5 +32,11 @@ enum 5079244 "BET FN IN EDI Message" implements "BET FN IN EDI Message"
     {
         Caption = 'IN INVOIC';
         Implementation = "BET FN IN EDI Message" = "BET FN IN INVOIC EDI Msg. Mgt.";
+    }
+
+    value(5; "IN INVRPT")
+    {
+        Caption = 'IN INVRPT';
+        Implementation = "BET FN IN EDI Message" = "BET FN IN INVRPT EDI Msg. Mgt.";
     }
 }

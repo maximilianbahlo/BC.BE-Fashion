@@ -489,11 +489,26 @@ page 5079472 "BET FN IN INVRPT"
 
                     trigger OnAction()
                     var
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNININVRPTHeader: Record "BET FN IN INVRPT Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                         ININVRPTMgt_LC: Codeunit "BET FN IN INVRPT Mgt";
+                        RecordVariant: Variant;
                         CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                     begin
-                        if Confirm(CreateConversionsQst, false, Rec.TableCaption(), Rec."No.") then
-                            ININVRPTMgt_LC.CheckININVRPT(Rec);
+                        if Confirm(CreateConversionsQst, false, Rec.TableCaption(), Rec."No.") then begin
+                            //ININVRPTMgt_LC.CheckININVRPT(Rec);
+                            BETFNEDISetup.Get();
+                            BETFNEDISetup.TestField("INVRPT Message name");
+
+                            BETFNININVRPTHeader := Rec;
+                            BETFNININVRPTHeader.SetRecFilter();
+
+                            RecordVariant := BETFNININVRPTHeader;
+                            BETFNINEDIMessageMgt.Check(BETFNEDISetup."INVRPT Message name", RecordVariant, false);
+
+                            if Rec.Find('=') then;
+                        end;
                     end;
                 }
                 action("Process IN INVRPT")
@@ -506,9 +521,23 @@ page 5079472 "BET FN IN INVRPT"
 
                     trigger OnAction()
                     var
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNININVRPTHeader: Record "BET FN IN INVRPT Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                         ININVRPTMgt_LC: Codeunit "BET FN IN INVRPT Mgt";
+                        RecordVariant: Variant;
                     begin
-                        ININVRPTMgt_LC.StartProcessInInvrpt(Rec, false);
+                        //ININVRPTMgt_LC.StartProcessInInvrpt(Rec, false);
+                        BETFNEDISetup.Get();
+                        BETFNEDISetup.TestField("INVRPT Message name");
+
+                        BETFNININVRPTHeader := Rec;
+                        BETFNININVRPTHeader.SetRecFilter();
+
+                        RecordVariant := BETFNININVRPTHeader;
+                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."INVRPT Message name", RecordVariant, true, false, false);
+
+                        if Rec.Find('=') then;
                     end;
                 }
                 action("Archive Document manually")
