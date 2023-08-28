@@ -2280,6 +2280,8 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         NegAdjTransferLine_LT.SetRange("Variant Code", VariantCode_P);
         PosAdjTransferLine_LT.SetRange("Variant Code", VariantCode_P);
         //...BEDAV SF 14.06.16
+
+        OnAfterSetVariantFilter(ValueEntry_PT, PurchLine_PT, SalesLine_PT, VariantCode_P, AdviceLine_PT, AssemblyHeader_PT, AssemblyLine_PT, ProdOrderLine_PT, ProdOrderComponent_PT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
     end;
 
     procedure SetLocationFilter(var ValueEntry_PT: Record "Value Entry"; var PurchLine_PT: Record "Purchase Line"; var SalesLine_PT: Record "Sales Line"; LocationFilter_P: Text[250]; var AdviceLine_PT: Record "BET FN Advice Line"; var AssemblyHeader_PT: Record "Assembly Header"; var AssemblyLine_PT: Record "Assembly Line"; var ProdOrderLine_PT: Record "Prod. Order Line"; var ProdOrderComponent_PT: Record "Prod. Order Component"; var NegAdjTransferLine_LT: Record "Transfer Line"; var PosAdjTransferLine_LT: Record "Transfer Line")
@@ -2847,6 +2849,11 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCalculateValuesOnAfterInventoryCalc(ItemNo: Code[20]; VariantCode: Code[10]; InventoryQuantity: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetVariantFilter(var ValueEntry_PT: Record "Value Entry"; var PurchLine_PT: Record "Purchase Line"; var SalesLine_PT: Record "Sales Line"; var VariantCode_P: Code[10]; var AdviceLine_PT: Record "BET FN Advice Line"; var AssemblyHeader_PT: Record "Assembly Header"; var AssemblyLine_PT: Record "Assembly Line"; var ProdOrderLine_PT: Record "Prod. Order Line"; var ProdOrderComponent_PT: Record "Prod. Order Component"; var NegAdjTransferLine_LT: Record "Transfer Line"; var PosAdjTransferLine_LT: Record "Transfer Line")
     begin
     end;
     #endregion    
