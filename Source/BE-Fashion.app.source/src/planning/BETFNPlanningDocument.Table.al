@@ -159,7 +159,7 @@ table 5138642 "BET FN Planning Document"
         {
             DataClassification = CustomerContent;
             Caption = 'Financial Year';
-            Description = 'BEDAV ASH 130723';
+            Description = '';
             TableRelation = "BET FN Financial Year";
 
             trigger OnValidate()
@@ -386,7 +386,7 @@ table 5138642 "BET FN Planning Document"
         {
             DataClassification = CustomerContent;
             Caption = 'Fixed Value';
-            Description = 'OBSOLET in PL6';
+            Description = '';
             OptionCaption = 'Sales,Purchase,Inventory';
             OptionMembers = Umsatz,WE,Bestand;
 
@@ -527,7 +527,7 @@ table 5138642 "BET FN Planning Document"
         {
             DataClassification = CustomerContent;
             Caption = 'Default Dependency Template';
-            Description = 'OBSOLET in PL6';
+            Description = '';
             TableRelation = "BET FN Dependency Matrix Tmplt";
 
             ObsoleteState = Pending;

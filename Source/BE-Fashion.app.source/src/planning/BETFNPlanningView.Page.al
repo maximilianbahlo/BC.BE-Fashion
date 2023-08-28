@@ -199,7 +199,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Amount.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable027_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible003_G;
 
@@ -215,7 +215,7 @@ page 5138653 "BET FN Planning View"
                     Tooltip = 'Specifies the Plan Sales Percentage.';
                     Caption = 'Plan Sales Percentage';
                     DecimalPlaces = 1 : 1;
-                    Editable = Editable027_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible084_G;
 
@@ -231,7 +231,7 @@ page 5138653 "BET FN Planning View"
                     Tooltip = 'Specifies the Plan Calc. Sales %.';
                     Caption = 'Calc. Plan %';
                     DecimalPlaces = 1 : 1;
-                    Editable = Editable037_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible037_G;
                 }
@@ -240,7 +240,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Cost of Sales.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable033_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible021_G;
 
@@ -255,7 +255,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sal. Am. Difference %.';
                     DecimalPlaces = 1 : 1;
-                    Editable = Editable025_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible082_G;
 
@@ -279,7 +279,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sal. Am. incl. Discount.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable026_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible004_G;
                 }
@@ -297,7 +297,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Discount.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable023_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible005_G;
                 }
@@ -315,7 +315,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Discount %.';
                     DecimalPlaces = 1 : 1;
-                    Editable = Editable024_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible006_G;
 
@@ -339,7 +339,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Init. Inv.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable020_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible007_G;
 
@@ -363,7 +363,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Closing Inv.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable019_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible008_G;
 
@@ -387,7 +387,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Inv. Change.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable018_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible009_G;
                 }
@@ -405,7 +405,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Gross Sales Pr. Reduction.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable021_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible010_G;
 
@@ -429,7 +429,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Am. Purchase.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable022_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible011_G;
 
@@ -453,7 +453,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Sales Avg. Inv.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable028_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible012_G;
                 }
@@ -471,7 +471,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Qty. Sale.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable002_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible013_G;
 
@@ -486,7 +486,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Qty. Sale Diff. %.';
                     DecimalPlaces = 1 : 1;
-                    Editable = Editable001_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible014_G;
 
@@ -510,7 +510,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Qty. Init. Inv.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable004_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible015_G;
 
@@ -534,7 +534,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Qty. Closing Inv.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable005_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible016_G;
 
@@ -558,7 +558,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Qty. Inv. Change.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable006_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible017_G;
                 }
@@ -576,7 +576,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Qty. Closing Inv. %.';
                     DecimalPlaces = 1 : 1;
-                    Editable = Editable007_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible018_G;
 
@@ -600,7 +600,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Qty. Purchase.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable003_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible019_G;
                 }
@@ -618,7 +618,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Qty. Avg. Inv.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable008_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible020_G;
                 }
@@ -627,7 +627,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Cost of Sales %.';
                     DecimalPlaces = 1 : 1;
-                    Editable = Editable034_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible002_G;
                 }
@@ -645,7 +645,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Cost Init. Inv.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable029_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible022_G;
 
@@ -669,7 +669,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Cost Closing Inv.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable030_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible023_G;
 
@@ -693,7 +693,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Cost Inv. Change.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable031_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible024_G;
                 }
@@ -711,7 +711,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Cost Am. Purchase.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable032_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible025_G;
 
@@ -735,7 +735,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Cost Avg. Inv.';
                     DecimalPlaces = 0 : 0;
-                    Editable = Editable035_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible026_G;
                 }
@@ -752,7 +752,7 @@ page 5138653 "BET FN Planning View"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan S.Price Sales.';
-                    Editable = Editable009_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible027_G;
                 }
@@ -768,7 +768,7 @@ page 5138653 "BET FN Planning View"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan S.Price incl. Discount.';
-                    Editable = Editable010_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible028_G;
                 }
@@ -784,7 +784,7 @@ page 5138653 "BET FN Planning View"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan S.Price Purchase.';
-                    Editable = Editable011_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible029_G;
                 }
@@ -800,7 +800,7 @@ page 5138653 "BET FN Planning View"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan S.Price Init. Inv.';
-                    Editable = Editable012_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible030_G;
                 }
@@ -816,7 +816,7 @@ page 5138653 "BET FN Planning View"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan S.Price Closing Inv.';
-                    Editable = Editable013_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible031_G;
                 }
@@ -832,7 +832,7 @@ page 5138653 "BET FN Planning View"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan P.Price Sales.';
-                    Editable = Editable017_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible032_G;
                 }
@@ -848,7 +848,7 @@ page 5138653 "BET FN Planning View"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan P.Price Purchase.';
-                    Editable = Editable016_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible033_G;
                 }
@@ -864,7 +864,7 @@ page 5138653 "BET FN Planning View"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan P.Price Init. Inv.';
-                    Editable = Editable014_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible034_G;
                 }
@@ -880,7 +880,7 @@ page 5138653 "BET FN Planning View"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan P.Price Closing Inv.';
-                    Editable = Editable015_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible035_G;
                 }
@@ -912,7 +912,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Calc. Sales incl. Disc. %.';
                     DecimalPlaces = 0 : 2;
-                    Editable = Editable036_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible038_G;
                 }
@@ -930,7 +930,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Calc. Purchase %.';
                     DecimalPlaces = 0 : 2;
-                    Editable = Editable039_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible039_G;
                 }
@@ -948,7 +948,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Calc. Init. Inv. %.';
                     DecimalPlaces = 0 : 2;
-                    Editable = Editable038_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible040_G;
                 }
@@ -966,7 +966,7 @@ page 5138653 "BET FN Planning View"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Plan Calc. Closing Inv. %.';
                     DecimalPlaces = 0 : 2;
-                    Editable = Editable040_G;
+                    Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible041_G;
                 }
@@ -1335,6 +1335,8 @@ page 5138653 "BET FN Planning View"
         LineInfoVisible_G := PlanSetup_LT."Show Line Information";
         ShowFixed_G := PlanSetup_LT."Show Fixed Column";
         BaseCaption_G := CurrPage.Caption();
+
+        Editable_G := (PlanDoc_LT.Status = PlanDoc_LT.Status::Open);
     end;
 
     var
@@ -1540,94 +1542,11 @@ page 5138653 "BET FN Planning View"
         [InDataSet]
         I6Visible_G: Boolean;
         [InDataSet]
-        Editable001_G: Boolean;
-        [InDataSet]
-        Editable002_G: Boolean;
-        [InDataSet]
-        Editable003_G: Boolean;
-        [InDataSet]
-        Editable004_G: Boolean;
-        [InDataSet]
-        Editable005_G: Boolean;
-        [InDataSet]
-        Editable006_G: Boolean;
-        [InDataSet]
-        Editable007_G: Boolean;
-        [InDataSet]
-        Editable008_G: Boolean;
-        [InDataSet]
-        Editable009_G: Boolean;
-        [InDataSet]
-        Editable010_G: Boolean;
-        [InDataSet]
-        Editable011_G: Boolean;
-        [InDataSet]
-        Editable012_G: Boolean;
-        [InDataSet]
-        Editable013_G: Boolean;
-        [InDataSet]
-        Editable014_G: Boolean;
-        [InDataSet]
-        Editable015_G: Boolean;
-        [InDataSet]
-        Editable016_G: Boolean;
-        [InDataSet]
-        Editable017_G: Boolean;
-        [InDataSet]
-        Editable018_G: Boolean;
-        [InDataSet]
-        Editable019_G: Boolean;
-        [InDataSet]
-        Editable020_G: Boolean;
-        [InDataSet]
-        Editable021_G: Boolean;
-        [InDataSet]
-        Editable022_G: Boolean;
-        [InDataSet]
-        Editable023_G: Boolean;
-        [InDataSet]
-        Editable024_G: Boolean;
-        [InDataSet]
-        Editable025_G: Boolean;
-        [InDataSet]
-        Editable026_G: Boolean;
-        [InDataSet]
-        Editable027_G: Boolean;
-        [InDataSet]
-        Editable028_G: Boolean;
-        [InDataSet]
-        Editable029_G: Boolean;
-        [InDataSet]
-        Editable030_G: Boolean;
-        [InDataSet]
-        Editable031_G: Boolean;
-        [InDataSet]
-        Editable032_G: Boolean;
-        [InDataSet]
-        Editable033_G: Boolean;
-        [InDataSet]
-        Editable034_G: Boolean;
-        [InDataSet]
-        Editable035_G: Boolean;
-        [InDataSet]
-        Editable036_G: Boolean;
-        [InDataSet]
-        Editable037_G: Boolean;
-        [InDataSet]
-        Editable038_G: Boolean;
-        [InDataSet]
-        Editable039_G: Boolean;
-        [InDataSet]
-        Editable040_G: Boolean;
-        [InDataSet]
-        Editable041_G: Boolean;
-        [InDataSet]
-        Editable042_G: Boolean;
         LineInformation_G: Text;
         LineInfoVisible_G: Boolean;
         BaseCaption_G: Text;
         ShowFixed_G: Boolean;
-
+        Editable_G: Boolean;
 
     procedure UpdateLayout(PlanDocLevel_PT: Record "BET FN Planning Document Level")
     var
@@ -2019,213 +1938,43 @@ page 5138653 "BET FN Planning View"
     [Obsolete('Pending removal', '22.4')]
     procedure SetFixed()
     var
-        PlanDoc_LT: Record "BET FN Planning Document";
     begin
-        exit;
-
-        //### Controls:
-        SetQuantityEditable(true);
-        SetUnitPriceEditable(true);
-        SetSalesPriceEditable(true);
-        SetSalesValueEditable(true);
-        SetCostValueEditable(true);
-        SetMarginEditable(true);
-
-        Rec.FilterGroup(2);
-        //Evaluate(DocNo_L, GetFilter("Planning Document No."));
-        PlanDoc_LT.Get(Rec.GetFilter("Planning Document No."));
-        Rec.FilterGroup(0);
-        //PlanDoc_LT.Get(DocNo_L);
-
-        case FixedBlock_G of
-            0: //FixedBlock::"Menge und VK" :
-                begin
-                    SetQuantityEditable(false);
-                    SetSalesValueEditable(false);
-                    SetSalesPriceEditable(false);
-                    SetUnitPriceEditable(false);
-                    PlanDoc_LT.Margin := PlanDoc_LT.Margin::"Cost Value";
-                    PlanDoc_LT."Cost Value" := PlanDoc_LT."Cost Value"::"Unit Price";
-                    PlanDoc_LT."Unit Price" := PlanDoc_LT."Unit Price"::"Cost Value";
-                    PlanDoc_LT."Cost Value (Margin)" := PlanDoc_LT."Cost Value (Margin)"::Margin;
-                end;
-            1: // FixedBlock::"Menge und EK" :
-                begin
-                    SetQuantityEditable(false);
-                    SetCostValueEditable(false);
-                    SetUnitPriceEditable(false);
-                    SetSalesPriceEditable(false);
-                    PlanDoc_LT.Margin := PlanDoc_LT.Margin::"Sales Value";
-                    PlanDoc_LT."Sales Value" := PlanDoc_LT."Sales Value"::"Sales Price";
-                    PlanDoc_LT."Sales Price" := PlanDoc_LT."Sales Price"::"Sales Value";
-                    PlanDoc_LT."Sales Value (Margin)" := PlanDoc_LT."Sales Value (Margin)"::Margin;
-                end;
-            2: // FixedBlock::"Menge und Spanne" :
-                begin
-                    SetQuantityEditable(false);
-                    SetMarginEditable(false);
-                    SetUnitPriceEditable(false);
-                    SetSalesPriceEditable(false);
-                    PlanDoc_LT."Sales Value" := PlanDoc_LT."Sales Value"::"Sales Price";
-                    PlanDoc_LT."Cost Value" := PlanDoc_LT."Cost Value"::"Unit Price";
-                    PlanDoc_LT."Unit Price" := PlanDoc_LT."Unit Price"::"Cost Value";
-                    PlanDoc_LT."Sales Price" := PlanDoc_LT."Sales Price"::"Sales Value";
-                    PlanDoc_LT."Cost Value (Margin)" := PlanDoc_LT."Cost Value (Margin)"::"Sales Value";
-                    PlanDoc_LT."Sales Value (Margin)" := PlanDoc_LT."Sales Value (Margin)"::"Cost Value";
-                end;
-            3: // FixedBlock::"Werte und Spanne" :
-                begin
-                    SetSalesValueEditable(false);
-                    SetCostValueEditable(false);
-                    SetMarginEditable(false);
-                    // ### Matrix setzen:
-                    PlanDoc_LT.Quantity := PlanDoc_LT.Quantity::Prices;
-                    PlanDoc_LT."Sales Price" := PlanDoc_LT."Sales Price"::Quantity;
-                    PlanDoc_LT."Unit Price" := PlanDoc_LT."Unit Price"::Quantity;
-                end;
-            4: // FixedBlock::"Preise und Spanne" :
-                begin
-                    SetUnitPriceEditable(false);
-                    SetSalesPriceEditable(false);
-                    SetMarginEditable(false);
-                    PlanDoc_LT."Sales Value (Margin)" := PlanDoc_LT."Sales Value (Margin)"::"Cost Value";
-                    PlanDoc_LT."Cost Value (Margin)" := PlanDoc_LT."Cost Value (Margin)"::"Sales Value";
-                    PlanDoc_LT.Quantity := PlanDoc_LT.Quantity::Values;
-                    PlanDoc_LT."Cost Value" := PlanDoc_LT."Cost Value"::Quantity;
-                    PlanDoc_LT."Sales Value" := PlanDoc_LT."Sales Value"::Quantity;
-                end;
-        end;
-        PlanDoc_LT.Modify();
     end;
 
     [Obsolete('Pending removal', '22.4')]
     procedure GetFixed()
     var
-        PlanDoc_LT: Record "BET FN Planning Document";
     begin
-        exit;
-
-        SetSalesValueEditable(true);
-        SetSalesPriceEditable(true);
-        SetQuantityEditable(true);
-        SetCostValueEditable(true);
-        SetUnitPriceEditable(true);
-        SetMarginEditable(true);
-
-        Rec.FilterGroup(2);
-        //Evaluate(DocNo_L, GetFilter("Planning Document No."));
-        PlanDoc_LT.Get(Rec.GetFilter("Planning Document No."));
-        Rec.FilterGroup(0);
-        //PlanDoc_LT.Get(DocNo_L);
-
-
-        begin
-            if PlanDoc_LT.QuantityAndSalesValueFixed() then begin
-                FixedBlock_G := 0; //FixedBlock::"Menge und VK";
-                SetSalesValueEditable(false);
-                SetSalesPriceEditable(false);
-                SetQuantityEditable(false);
-                SetUnitPriceEditable(false);
-            end;
-            if PlanDoc_LT.QuantityAndSalesValueCostFixed() then begin
-                FixedBlock_G := 1; //FixedBlock::"Menge und EK";
-                SetCostValueEditable(false);
-                SetUnitPriceEditable(false);
-                SetQuantityEditable(false);
-                SetSalesPriceEditable(false);
-            end;
-            if PlanDoc_LT.QuantityAndMarginFixed() then begin
-                FixedBlock_G := 2; //FixedBlock::"Menge und Spanne";
-                SetMarginEditable(false);
-                SetQuantityEditable(false);
-                SetUnitPriceEditable(false);
-                SetSalesPriceEditable(false);
-            end;
-            if PlanDoc_LT.ValuesFixed() then begin
-                FixedBlock_G := 3; //FixedBlock::"Werte und Spanne";
-                SetSalesValueEditable(false);
-                SetCostValueEditable(false);
-                SetMarginEditable(false);
-            end;
-            if PlanDoc_LT.PricesFixed() then begin
-                FixedBlock_G := 4; //FixedBlock::"Preise und Spanne";
-                SetUnitPriceEditable(false);
-                SetSalesPriceEditable(false);
-                SetMarginEditable(false);
-            end;
-        end;
     end;
 
     [Obsolete('Pending removal', '22.4')]
     procedure SetQuantityEditable(Editable_P: Boolean)
     begin
-        Editable001_G := Editable_P;    //"PlanMengeUmsatzEntw%
-        Editable002_G := Editable_P;    //"Plan Menge Umsatz
-        Editable003_G := Editable_P;    //"Plan Menge WE (Limit)
-        Editable004_G := Editable_P;    //PlanMengeAnfangsbestand
-        Editable005_G := Editable_P;    //"Plan Menge Endbestand
-        Editable006_G := Editable_P;    //PlanMengeLageränderung
-        Editable007_G := Editable_P;    //"PlanMengeEndbestand%
-        Editable008_G := Editable_P;    //"Plan Menge DS-Bestand
     end;
 
     [Obsolete('Pending removal', '22.4')]
     procedure SetSalesPriceEditable(Editable_P: Boolean)
     begin
-        Editable009_G := Editable_P;    //"Plan d.VKP Umsatz
-        Editable010_G := Editable_P;    //PlandVKPUmsatzmitPÄ
-        Editable011_G := Editable_P;    //"Plan d.VKP WE (Limit)
-        Editable012_G := Editable_P;    //PlandVKPAnfangsbestand
-        Editable013_G := Editable_P;    //"Plan d.VKP Endbestand
     end;
 
     [Obsolete('Pending removal', '22.4')]
     procedure SetUnitPriceEditable(Editable_P: Boolean)
     begin
-        Editable014_G := Editable_P;    //PlandEKPAnfangsbestand
-        Editable015_G := Editable_P;    //"Plan d.EKP Endbestand
-        Editable016_G := Editable_P;    //"Plan d.EKP WE (Limit)
-        Editable017_G := Editable_P;    //"Plan d.EKP Umsatz
     end;
 
     [Obsolete('Pending removal', '22.4')]
     procedure SetSalesValueEditable(Editable_P: Boolean)
     begin
-        Editable018_G := Editable_P;    //"Plan VK Lageränderung
-        Editable019_G := Editable_P;    //"Plan VK Endbestand
-        Editable020_G := Editable_P;    //"Plan VK Anfangsbestand
-        Editable021_G := Editable_P;    //"Plan VK BPA
-        Editable022_G := Editable_P;    //"Plan VK WE (Limit)
-        Editable023_G := Editable_P;    //"Plan VK Umsatz PÄ
-        Editable024_G := Editable_P;    //"Plan VK Umsatz PÄ %
-        Editable025_G := Editable_P;    //"Plan VK Umsatz Entw. %
-        Editable026_G := Editable_P;    //"Plan VK Umsatz mit PÄ
-        Editable027_G := Editable_P;    //"Plan VK Umsatz
-        Editable028_G := Editable_P;    //"Plan VK DS-Bestand
     end;
 
     [Obsolete('Pending removal', '22.4')]
     procedure SetCostValueEditable(Editable_P: Boolean)
     begin
-        Editable029_G := Editable_P;    //"Plan EK Anfangsbestand
-        Editable030_G := Editable_P;    //"Plan EK Endbestand
-        Editable031_G := Editable_P;    //"Plan EK Lageränderung
-        Editable032_G := Editable_P;    //"Plan EK WE (Limit)
-        Editable033_G := Editable_P;    //"Plan EK Umsatz
-        Editable034_G := Editable_P;    //"Plan EK Umsatz Entw. %
-        Editable035_G := Editable_P;    //"Plan EK DS-Bestand
     end;
 
     [Obsolete('Pending removal', '22.4')]
     procedure SetMarginEditable(Editable_P: Boolean)
     begin
-        Editable036_G := Editable_P;    //"Plan Sp% Umsatz mit PÄ
-        Editable037_G := Editable_P;    //"Plan Sp% Umsatz
-        Editable038_G := Editable_P;    //"PlanSp%Anfangsbestand
-        Editable039_G := Editable_P;    //"Plan Sp% WE (Limit)
-        Editable040_G := Editable_P;    //"Plan Sp% Endbestand
-        Editable041_G := Editable_P;    //"PlanSp%UmsatzVorgabe
-        Editable042_G := Editable_P;    //"Plan Sp% Umsatz Abw.
     end;
 
     procedure SetRefCaptions()
