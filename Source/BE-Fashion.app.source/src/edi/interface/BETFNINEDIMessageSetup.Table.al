@@ -75,5 +75,12 @@ table 5079343 "BET FN IN EDI Message Setup"
             BETFNINEDIMessageSetup."IN EDI Message Implementation" := Enum::"BET FN IN EDI Message"::"IN INVRPT";
             if BETFNINEDIMessageSetup.Insert() then;
         end;
+
+        if BETFNEDISetup."SLSRPT Message name" <> '' then begin
+            Clear(BETFNINEDIMessageSetup);
+            BETFNINEDIMessageSetup."IN EDI Message Name" := BETFNEDISetup."SLSRPT Message name";
+            BETFNINEDIMessageSetup."IN EDI Message Implementation" := Enum::"BET FN IN EDI Message"::"IN SLSRPT";
+            if BETFNINEDIMessageSetup.Insert() then;
+        end;
     end;
 }

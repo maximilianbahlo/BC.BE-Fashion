@@ -9,7 +9,7 @@ codeunit 5407704 "BET FN EDI Import Message"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
-        INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
+        //INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
         //ININVRPTMgt_LC: Codeunit "BET FN IN INVRPT Mgt";
         //INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
         //INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
@@ -37,7 +37,8 @@ codeunit 5407704 "BET FN EDI Import Message"
                 BETFNINEDIMessageMgt.Import(EDISetup_LT."DESADV Message name", FileName_G, HideDialog_G);
             EDISetup_LT."SLSRPT Message name":
                 // !! INSLSRPTMgt_LC.SetHideDialog(HideDialog_G);
-                INSLSRPTMgt_LC.ImportFromFile(FileName_G);
+                //INSLSRPTMgt_LC.ImportFromFile(FileName_G);
+                BETFNINEDIMessageMgt.Import(EDISetup_LT."SLSRPT Message name", FileName_G, HideDialog_G);
             EDISetup_LT."INVRPT Message name":
                 // !! ININVRPTMgt_LC.SetHideDialog(HideDialog_G);
                 //ININVRPTMgt_LC.ImportFromFile(FileName_G);

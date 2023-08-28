@@ -349,11 +349,26 @@ page 5079467 "BET FN IN SLSRPT"
 
                     trigger OnAction()
                     var
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                         INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
+                        RecordVariant: Variant;
                         CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                     begin
-                        if Confirm(CreateConversionsQst, false, Rec.TableCaption(), Rec."No.") then
-                            INSLSRPTMgt_LC.CheckINSLSRPT(Rec);
+                        if Confirm(CreateConversionsQst, false, Rec.TableCaption(), Rec."No.") then begin
+                            //INSLSRPTMgt_LC.CheckINSLSRPT(Rec);
+                            BETFNEDISetup.Get();
+                            BETFNEDISetup.TestField("SLSRPT Message name");
+
+                            BETFNINSLSRPTHeader := Rec;
+                            BETFNINSLSRPTHeader.SetRecFilter();
+
+                            RecordVariant := BETFNINSLSRPTHeader;
+                            BETFNINEDIMessageMgt.Check(BETFNEDISetup."SLSRPT Message name", RecordVariant, false);
+
+                            if Rec.Find('=') then;
+                        end;
                     end;
                 }
                 action("&Verarbeite IN SLSRPT")
@@ -371,9 +386,23 @@ page 5079467 "BET FN IN SLSRPT"
 
                     trigger OnAction()
                     var
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                         INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
+                        RecordVariant: Variant;
                     begin
-                        INSLSRPTMgt_LC.StartProcessInSLSRPT(Rec, false);
+                        //INSLSRPTMgt_LC.StartProcessInSLSRPT(Rec, false);
+                        BETFNEDISetup.Get();
+                        BETFNEDISetup.TestField("SLSRPT Message name");
+
+                        BETFNINSLSRPTHeader := Rec;
+                        BETFNINSLSRPTHeader.SetRecFilter();
+
+                        RecordVariant := BETFNINSLSRPTHeader;
+                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."SLSRPT Message name", RecordVariant, true, false, false);
+
+                        if Rec.Find('=') then;
                     end;
                 }
                 action("&Process IN SLSRPT")
@@ -386,9 +415,23 @@ page 5079467 "BET FN IN SLSRPT"
 
                     trigger OnAction()
                     var
+                        BETFNEDISetup: Record "BET FN EDI Setup";
+                        BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header";
+                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                         INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
+                        RecordVariant: Variant;
                     begin
-                        INSLSRPTMgt_LC.StartProcessInSLSRPT(Rec, false);
+                        //INSLSRPTMgt_LC.StartProcessInSLSRPT(Rec, false);
+                        BETFNEDISetup.Get();
+                        BETFNEDISetup.TestField("SLSRPT Message name");
+
+                        BETFNINSLSRPTHeader := Rec;
+                        BETFNINSLSRPTHeader.SetRecFilter();
+
+                        RecordVariant := BETFNINSLSRPTHeader;
+                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."SLSRPT Message name", RecordVariant, true, false, false);
+
+                        if Rec.Find('=') then;
                     end;
                 }
                 action("Archie Document manually")

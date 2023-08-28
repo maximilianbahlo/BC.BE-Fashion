@@ -39,4 +39,10 @@ enum 5079244 "BET FN IN EDI Message" implements "BET FN IN EDI Message"
         Caption = 'IN INVRPT';
         Implementation = "BET FN IN EDI Message" = "BET FN IN INVRPT EDI Msg. Mgt.";
     }
+
+    value(6; "IN SLSRPT")
+    {
+        Caption = 'IN SLSRPT';
+        Implementation = "BET FN IN EDI Message" = "BET FN IN SLSRPT EDI Msg. Mgt.";
+    }
 }
