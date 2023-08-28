@@ -606,9 +606,8 @@ page 5407685 "BET FN Scan Check Brick"
                     ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
                 begin
                     Clear(ScanCheckMgt_LC);
-                    ScanCheckMgt_LC.FinishScanCheck(ScanCheckHeader_GT, true);
-                    ScanCheckMgt_LC.DeleteScanCheck(ScanCheckHeader_GT);
-                    CurrPage.Close();
+                    if ScanCheckMgt_LC.FinishScanPostDocDeleteScan(ScanCheckHeader_GT, true) then
+                        CurrPage.Close();
                 end;
             }
             action("Reopen Scan")
@@ -657,9 +656,8 @@ page 5407685 "BET FN Scan Check Brick"
                     ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
                 begin
                     Clear(ScanCheckMgt_LC);
-                    ScanCheckMgt_LC.PostScanCheck(ScanCheckHeader_GT, true);
-                    ScanCheckMgt_LC.DeleteScanCheck(ScanCheckHeader_GT);
-                    CurrPage.Close();
+                    if ScanCheckMgt_LC.FinishScanPostDocDeleteScan(ScanCheckHeader_GT, true) then
+                        CurrPage.Close();
                 end;
             }
         }
@@ -1016,7 +1014,7 @@ page 5407685 "BET FN Scan Check Brick"
         // Avoid error "Scan Already Finished" after posting error:
         ShowPost_G := ScanCheckHeader_GT."Scan Finished" and not ScanCheckHeader_GT."Document Posted";
         ShowFinishAndPost := not ScanCheckHeader_GT."Scan Finished";
-        ShowApprove_G := ScanCheckHeader_GT."Approval needed";
         ShowReopen := ScanCheckHeader_GT."Scan Finished" and not ScanCheckHeader_GT."Document Posted";
+        ShowApprove_G := ScanCheckHeader_GT."Approval needed" and not ScanCheckHeader_GT."Document is approved";
     end;
 }

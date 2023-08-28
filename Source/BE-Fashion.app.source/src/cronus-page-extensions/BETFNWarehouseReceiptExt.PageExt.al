@@ -352,12 +352,13 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                     Message(IdentNumbersCreatedMsg);
                 end;
             }
+            #region [scancheck]
             action("BET FN Scan Document")
             {
                 ApplicationArea = All;
-                Caption = 'Scan Document';
+                Caption = 'Scan';
                 ToolTip = 'Specifies the Scan Document.';
-                Image = Check;
+                Image = BarCode;
 
                 trigger OnAction()
                 var
@@ -365,10 +366,24 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 begin
                     // [licensing]
                     CheckLicence();
-
                     ScanCheckMgt_LC.CreateScanDocument(Rec, true);
                 end;
             }
+            action("BET FN Delete Scan Document")
+            {
+                ApplicationArea = All;
+                Caption = 'Delete Scan Document';
+                ToolTip = 'Deletes the current scan document. This is necessary if you want to post the document without the scan document!';
+                Image = Delete;
+
+                trigger OnAction()
+                var
+                    BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
+                begin
+                    BETFNScanCheckMgt.DeleteScanCheck(Database::"Warehouse Receipt Header", 0, Rec."No.", true);
+                end;
+            }
+            #endregion [scancheck]
         }
         addlast(navigation)
         {
@@ -420,6 +435,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
             }
             actionref("BET FN Scan Document_Promoted"; "BET FN Scan Document")
             {
+                Visible = false;
             }
         }
         addlast(Category_Process)
@@ -438,6 +454,22 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
             }
             actionref(BETFNExtDocs_Promoted; BETFNExtDocs)
             {
+            }
+        }
+        addlast(Promoted)
+        {
+            group("BET FN Scanning")
+            {
+                Caption = 'Scanning';
+                Image = BarCode;
+                ShowAs = SplitButton;
+
+                actionref("BET FN Scan Document_Promoted2"; "BET FN Scan Document")
+                {
+                }
+                actionref("BET FN Delete Scan Document_Promoted"; "BET FN Delete Scan Document")
+                {
+                }
             }
         }
     }

@@ -244,9 +244,9 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             action("BET FN Scan Document")
             {
                 ApplicationArea = All;
-                Caption = 'Create Scan Document';
+                Caption = 'Scan';
                 ToolTip = 'Creates a new scan document.';
-                Image = Check;
+                Image = BarCode;
                 Gesture = RightSwipe;
 
                 trigger OnAction()
@@ -254,6 +254,20 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                     BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
                 begin
                     BETFNScanCheckMgt.CreateScanDocument(Rec, true);
+                end;
+            }
+            action("BET FN Delete Scan Document")
+            {
+                ApplicationArea = All;
+                Caption = 'Delete Scan Document';
+                ToolTip = 'Deletes the current scan document. This is necessary if you want to post the document without the scan document!';
+                Image = Delete;
+
+                trigger OnAction()
+                var
+                    BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
+                begin
+                    BETFNScanCheckMgt.DeleteScanCheck(Database::"Transfer Header", 0, Rec."No.", true);
                 end;
             }
             action("BET FN Scan Documents")
@@ -349,13 +363,18 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             group("BET FN Scanning_Promoted")
             {
                 Caption = 'Scanning';
-                Image = Check;
+                Image = BarCode;
+                ShowAs = SplitButton;
 
                 actionref("BET FN Scan Document_Promoted"; "BET FN Scan Document")
                 {
                 }
+                actionref("BET FN Delete Scan Document_Promoted"; "BET FN Delete Scan Document")
+                {
+                }
                 actionref("BET FN Scan Documents_Promoted"; "BET FN Scan Documents")
                 {
+                    Visible = false;
                 }
             }
         }

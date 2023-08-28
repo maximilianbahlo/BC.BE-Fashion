@@ -127,9 +127,9 @@ page 5594107 "BET FN Pull Back Scan Req.s"
             action(StartScan)
             {
                 ApplicationArea = All;
-                Caption = 'Create Scan Document';
+                Caption = 'Scan';
                 ToolTip = 'Creates a new scan document.';
-                Image = Check;
+                Image = BarCode;
                 Gesture = RightSwipe;
                 Enabled = not Rec."Scan finished";
 
@@ -224,7 +224,9 @@ page 5594107 "BET FN Pull Back Scan Req.s"
             group(Scanning)
             {
                 Caption = 'Scanning';
-                Image = Check;
+                Image = BarCode;
+                ShowAs = SplitButton;
+
                 actionref("BET FN Scan Document_Promoted"; StartScan)
                 {
                 }

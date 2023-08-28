@@ -183,9 +183,9 @@ page 5594122 "BET FN Restacking Scan Reqs."
             action("BET FN Scan Document")
             {
                 ApplicationArea = All;
-                Caption = 'Create Scan Document';
+                Caption = 'Scan';
                 ToolTip = 'Creates a new scan document.';
-                Image = Check;
+                Image = BarCode;
                 Gesture = RightSwipe;
                 Enabled = not Rec."Scan finished";
 
@@ -259,20 +259,21 @@ page 5594122 "BET FN Restacking Scan Reqs."
             group(Scanning)
             {
                 Caption = 'Scanning';
-                Image = Check;
+                Image = BarCode;
+                ShowAs = SplitButton;
+                actionref("BET FN Scan Document_Promoted"; "BET FN Scan Document")
+                {
+                }
+                actionref("Finish Restacking Scan Request_Promoted"; "Finish Restacking Scan Request")
+                {
+                }
                 actionref(StartScan_Promoted; StartScan)
                 {
                     ObsoleteState = Pending;
                     ObsoleteTag = '22.1';
                     ObsoleteReason = 'replaced by "BET FN Scan Document_Promoted" actionref';
                 }
-                actionref("BET FN Scan Document_Promoted"; "BET FN Scan Document")
-                {
-                }
                 actionref("BET FN Scan Documents_Promoted"; "BET FN Scan Documents")
-                {
-                }
-                actionref("Finish Restacking Scan Request_Promoted"; "Finish Restacking Scan Request")
                 {
                 }
             }

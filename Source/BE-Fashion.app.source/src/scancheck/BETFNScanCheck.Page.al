@@ -349,9 +349,8 @@ page 5407682 "BET FN Scan Check"
                     ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
                 begin
                     Clear(ScanCheckMgt_LC);
-                    ScanCheckMgt_LC.FinishScanCheck(Rec, true);
-                    ScanCheckMgt_LC.DeleteScanCheck(Rec);
-                    CurrPage.Close();
+                    if ScanCheckMgt_LC.FinishScanPostDocDeleteScan(Rec, true) then
+                        CurrPage.Close();
                 end;
             }
             action("Reopen Scan")
@@ -400,9 +399,8 @@ page 5407682 "BET FN Scan Check"
                     ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
                 begin
                     Clear(ScanCheckMgt_LC);
-                    ScanCheckMgt_LC.PostScanCheck(Rec, true);
-                    ScanCheckMgt_LC.DeleteScanCheck(Rec);
-                    CurrPage.Close();
+                    if ScanCheckMgt_LC.FinishScanPostDocDeleteScan(Rec, true) then
+                        CurrPage.Close();
                 end;
             }
         }

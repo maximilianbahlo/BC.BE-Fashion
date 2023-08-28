@@ -69,9 +69,9 @@ page 5407557 "BET FN Mobile Whse Receipts"
             action("BET FN Scan Document")
             {
                 ApplicationArea = All;
-                Caption = 'Create Scan Document';
+                Caption = 'Scan';
                 ToolTip = 'Creates a new scan document.';
-                Image = Check;
+                Image = BarCode;
                 Gesture = RightSwipe;
 
                 trigger OnAction()
@@ -79,6 +79,20 @@ page 5407557 "BET FN Mobile Whse Receipts"
                     ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
                 begin
                     ScanCheckMgt_LC.CreateScanDocument(Rec, true);
+                end;
+            }
+            action("BET FN Delete Scan Document")
+            {
+                ApplicationArea = All;
+                Caption = 'Delete Scan Document';
+                ToolTip = 'Deletes the current scan document. This is necessary if you want to post the document without the scan document!';
+                Image = Delete;
+
+                trigger OnAction()
+                var
+                    BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
+                begin
+                    BETFNScanCheckMgt.DeleteScanCheck(Database::"Warehouse Receipt Header", 0, Rec."No.", true);
                 end;
             }
         }
@@ -133,6 +147,19 @@ page 5407557 "BET FN Mobile Whse Receipts"
             {
                 Caption = 'Process';
                 actionref("Scan Document_Promoted"; "BET FN Scan Document")
+                {
+                    Visible = false;
+                }
+            }
+            group("Scanning")
+            {
+                Caption = 'Scanning';
+                Image = BarCode;
+                ShowAs = SplitButton;
+                actionref("Scan Document_Promoted2"; "BET FN Scan Document")
+                {
+                }
+                actionref("BET FN Delete Scan Document_Promoted"; "BET FN Delete Scan Document")
                 {
                 }
             }
