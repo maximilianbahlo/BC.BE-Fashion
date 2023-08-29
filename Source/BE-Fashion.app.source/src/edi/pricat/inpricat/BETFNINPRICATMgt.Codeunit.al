@@ -1315,6 +1315,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 TempPurchaseLine_LTT."BET FN Brand" := INPRICATLine_PT."Brand (internal)";
                 TempPurchaseLine_LTT."BET FN Division" := ItemCategory_LT."BET FN Division";
                 TempPurchaseLine_LTT."BET FN Main Waregroup" := ItemCategory_LT."BET FN Main Waregroup";
+                TempPurchaseLine_LTT."BET FN Label Type" := ItemCategory_LT."BET FN Def Label Type";
                 //PurchaseLineTemp_LT."Product Group Code" := INPRICATLine_PT."Product Group Code (internal)";  // beterna CLI 09.12.2018
 
                 TempPurchaseLine_LTT."BET FN Vendor Colour Code" := INPRICATLine_PT."Vendor Colour (int.)";
