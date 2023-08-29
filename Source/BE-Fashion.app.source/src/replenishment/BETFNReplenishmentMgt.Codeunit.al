@@ -52,6 +52,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         ReplenishmentLine_LT: Record "BET FN Replenishment Line";
         TempReplenishmentLineBuffer_LTT: Record "BET FN Replenishment Line" temporary;
         TransitLocation_LT: Record Location;
+        Location: Record Location;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         IsHandled: Boolean;
         AvailQty_L: Decimal;
@@ -68,6 +69,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         SalesLineQty: Decimal;
         CalculateReplacementProposalQst: Label 'Would you like to calculate the replacement proposal?';
         CalculateValuesLbl: Label 'Calculate Values';
+        CompanyName_L: Text[30];
     begin
         IsHandled := false;
         OnBeforeInitProcessing(ReplenishmentHeader_PT, AskConfirm_P, IsHandled);
@@ -126,10 +128,16 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
                             if not IsHandled then begin
                                 //Bestand für Lagerort der nachsortiert werden soll
+                                Location.Get(TempReplenishmentLineBuffer_LTT."Location Code");
+                                if Location."BET FN Attached To Company" <> '' then
+                                    CompanyName_L := Location."BET FN Attached To Company"
+                                else
+                                    CompanyName_L := CompanyName();
+
                                 InventoryQty_L := GetInventoryQty(TempReplenishmentLineBuffer_LTT."Item No.",
                                                                   TempReplenishmentLineBuffer_LTT."Variant Code",
                                                                   TempReplenishmentLineBuffer_LTT."Location Code",
-                                                                  CompanyName());
+                                                                  CompanyName_L);
                                 TempReplenishmentLineBuffer_LTT."Inventory Quantity" := InventoryQty_L;
                                 if InventoryQty_L < 0 then
                                     InventoryQty_L := 0;
@@ -137,10 +145,15 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                 //Bestand Transitlagerort für Lagerort der nachsortiert werden soll
                                 TransitLocation_LT.Get(TempReplenishmentLineBuffer_LTT."Location Code");
                                 if TransitLocation_LT."BET FN Allocated Transtloc" <> '' then begin
+                                    if TransitLocation_LT."BET FN Attached To Company" <> '' then
+                                        CompanyName_L := TransitLocation_LT."BET FN Attached To Company"
+                                    else
+                                        CompanyName_L := CompanyName();
+
                                     QtyInTransit_L := GetInventoryQty(TempReplenishmentLineBuffer_LTT."Item No.",
                                                                       TempReplenishmentLineBuffer_LTT."Variant Code",
                                                                       TransitLocation_LT."BET FN Allocated Transtloc",
-                                                                      CompanyName());
+                                                                      CompanyName_L);
                                     TempReplenishmentLineBuffer_LTT."Quantity in Transit Location" := QtyInTransit_L;
                                     if QtyInTransit_L < 0 then
                                         QtyInTransit_L := 0;
