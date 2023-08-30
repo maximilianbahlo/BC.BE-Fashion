@@ -21467,7 +21467,7 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1677000640 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reg. Inv. Restacking Nos.</source>
-          <target state="needs-adaptation">Gruppenidentnummern</target>
+          <target state="translated">Registrierte Umschichtungen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Reg. Inv. Restacking Nos. - Property Caption</note>
         </trans-unit>
@@ -107961,6 +107961,12 @@
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Shipment Ln Funcs - Method InsertDescriptionLineWithExternalDocNo - NamedType ExternalDocNoTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2438674432 - Method 407249416 - NamedType 3649753675" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Whse. Shipment No. %1 (%2):</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1, %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Shipment Ln Funcs - Method InsertDescriptionLineWithShipmentNo - NamedType PostedWhseShipmentNoTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2438674432 - Method 407249416 - NamedType 1628886251" size-unit="char" translate="yes" xml:space="preserve">
           <source>Shipment No. %1 (%2):</source>
           <target state="translated">Lieferungsnr. %1 (%2):</target>
@@ -108054,7 +108060,6 @@
         <trans-unit id="Codeunit 2014341560 - Method 1955983946 - NamedType 2608836237" size-unit="char" translate="yes" xml:space="preserve">
           <source>You will approve %1 \Confirm scan inputs?</source>
           <target state="needs-adaptation">Scan-Ergebnis bestätigen?</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method ApproveScanCheck - NamedType ConfResultQst</note>
         </trans-unit>
@@ -150583,7 +150588,6 @@
         <trans-unit id="Page 3778302012 - Control 1704502952 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies whether negative inventory is allowed for an item with item tracking (e.g. serial no. / lot no.).</source>
           <target state="needs-adaptation">Gibt an, ob ein negativer Bestand zulässig ist.</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Negativ Inventory allowed - Property ToolTip</note>
         </trans-unit>
@@ -151405,7 +151409,7 @@
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 138642376 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Would you like to use the default settings for the BE-Fashion master data model?</source>
-          <target state="translated">Sie möchten die Standardeinstellungen für das Stammdatenmodell BE-Fashion nutzen?</target>
+          <target state="translated">Möchten Sie die Standardeinstellungen für das Stammdatenmodell BE-Fashion nutzen?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Master Data - Property Caption</note>
         </trans-unit>
@@ -151564,6 +151568,36 @@
           <target state="translated">BE-Fashion Demodaten erstellen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control CreateDemoData - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 1351594800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Step 5: No. Series</source>
+          <target state="translated">Schritt 5: Nummernserien</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control No. Series - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 2295453870 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The default settings are recommended and help make setup a little easier.</source>
+          <target state="translated">Die Standardeinstellungen werden empfohlen und erleichtern die Einrichtung etwas.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control NoSeries - Property InstructionalText</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 2295453870 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Would you like to create default number series?</source>
+          <target state="translated">Möchten Sie alle Nummernserien erstellen, die für BE-Fashion benötigt werden?</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control NoSeries - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 1306878442 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the default settings will be used.</source>
+          <target state="translated">Gibt an, ob die Standardeinstellungen verwendet werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control CreateDefaultSNoSeries - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1325618869 - Control 1306878442 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create No. Series</source>
+          <target state="translated">Nummernserien errichten</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control CreateDefaultSNoSeries - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Action 2438272767 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Back</source>
@@ -202970,7 +203004,6 @@
         <trans-unit id="Page 1352301023 - Action 2893662573 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan</source>
           <target state="translated">Scannen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Whse Receipts - Action BET FN Scan Document - Property Caption</note>
         </trans-unit>
@@ -245049,7 +245082,6 @@
         <trans-unit id="Page 3345375891 - Action 3559653129 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Scan</source>
           <target state="translated">Scannen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Action StartScan - Property Caption</note>
         </trans-unit>
@@ -314422,7 +314454,6 @@
         <trans-unit id="PageExtension 2058996613 - Action 2893662573 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2447066187">
           <source>Scan</source>
           <target state="translated">Scannen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Receipt Ext - Action BET FN Scan Document - Property Caption</note>
         </trans-unit>
