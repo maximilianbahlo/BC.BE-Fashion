@@ -69,7 +69,9 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
         PostedWhseShpmtLine_LT: Record "Posted Whse. Shipment Line";
         SalesShipmentLineFunctions_LC: Codeunit "BET FN Sales Shipment Ln Funcs";
         TranslationHelper: Codeunit "Translation Helper";
+        PostedWhseShipmentNoTxt: Label 'Whse. Shipment No. %1 (%2):', Comment = '%1, %2';
         ShipmentNoTxt: Label 'Shipment No. %1 (%2):', Comment = '%1, %2';
+        IsHandled: Boolean;
     begin
         // beterna SKe 03.01.2020
         // Insert Description Line With Shipment No./ Whse. Shipment No. to invoice.
@@ -85,7 +87,10 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
                 SalesLine."Document No." := TempSalesLine."Document No.";
                 TranslationHelper.SetGlobalLanguageByCode(SalesInvHeader."Language Code");
                 // BEDAV USC 16.02.2017...
-                SalesLine.Description := StrSubstNo(ShipmentNoTxt, PostedWhseShpmtLine_LT."No.", PostedWhseShpmtLine_LT."Posting Date");
+                IsHandled := false;
+                OnInsertInvLineFromWhseShptLineOnBeforeInsertDescriptionLine_FN(SalesLine, PostedWhseShpmtLine_LT, IsHandled);
+                if not IsHandled then
+                    SalesLine.Description := StrSubstNo(PostedWhseShipmentNoTxt, PostedWhseShpmtLine_LT."No.", PostedWhseShpmtLine_LT."Posting Date");
                 TranslationHelper.RestoreGlobalLanguage();
                 // ...BEDAV USC 16.02.2017
                 SalesLine.Insert();
@@ -99,14 +104,16 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
 
             // BEDAV USC 16.02.2017...
             TranslationHelper.SetGlobalLanguageByCode(SalesInvHeader."Language Code");
-            SalesLine.Description := StrSubstNo(ShipmentNoTxt, SalesShipmentLine."Document No.", SalesShipmentLine."Posting Date");
-            TranslationHelper.RestoreGlobalLanguage();
+
+            IsHandled := false;
+            OnInsertInvLineFromShptLineOnBeforeInsertDescriptionLine_FN(SalesLine, SalesShipmentLine, IsHandled);
+            if not IsHandled then
+                SalesLine.Description := StrSubstNo(ShipmentNoTxt, SalesShipmentLine."Document No.", SalesShipmentLine."Posting Date");
             // ...BEDAV USC 16.02.2017
 
             SalesLine.Insert();
             NextLineNo := NextLineNo + 10000;
         end;
-
     end;
 
     procedure InsertDescriptionLineWithExternalDocNo(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: integer)
@@ -190,8 +197,16 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
             SalesLine.Insert();
             NextLineNo := NextLineNo + 10000;
         end;
-
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertInvLineFromShptLineOnBeforeInsertDescriptionLine_FN(var SalesLine: Record "Sales Line"; SalesShipmentLine: Record "Sales Shipment Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertInvLineFromWhseShptLineOnBeforeInsertDescriptionLine_FN(var SalesLine: Record "Sales Line"; PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"; var IsHandled: Boolean)
+    begin
+    end;
 }
 
