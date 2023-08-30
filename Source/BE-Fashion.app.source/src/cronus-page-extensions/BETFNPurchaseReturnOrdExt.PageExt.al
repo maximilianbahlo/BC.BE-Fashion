@@ -16,11 +16,45 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
             group("BET FN Item")
             {
                 Caption = 'Item';
+                usercontrol(BETFNScanField; "BET ADD ScanField")
+                {
+                    ApplicationArea = All;
+
+                    trigger OnReady()
+                    var
+                        BarcodeScanCapLbl: Label 'Scan';
+                    begin
+                        CurrPage.BETFNScanField.Caption(BarcodeScanCapLbl);
+                        CurrPage.BETFNScanField.Focus();
+                        CurrPage.BETFNScanField.Create();
+                    end;
+
+                    trigger OnValidate(Value: Text)
+                    var
+                        BarcodeScanMgt: Codeunit "BET FN Barcode Scan Mgt";
+                        Barcode: Code[20];
+                    begin
+                        if Value = '' then
+                            exit;
+
+                        Rec.Modify(true);
+                        Barcode := CopyStr(Value, 1, 20);
+                        BarcodeScanMgt.InsertPurchLineFromScanfield(Barcode, Rec, Cancel_G, ReturnReason_G);
+
+                        Cancel_G := false;
+                        CurrPage.Update(false);
+                        CurrPage.BETFNScanField.Focus();
+                    end;
+                }
                 field("BET FN ScanField"; Barcode_G)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Scanfield.';
                     Caption = 'Scan';
+                    Visible = false;
+                    ObsoleteReason = 'Replaced by field "BET ADD ScanField"';
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '22.4';
 
                     trigger OnValidate()
                     var
@@ -245,6 +279,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
     end;
 
     var
+        [Obsolete('Pending removal - replaced by field "BET ADD ScanField"', '20.2')]
         Barcode_G: Code[20];
         Cancel_G: Boolean;
         ExtDocsVisible_G: Boolean;
