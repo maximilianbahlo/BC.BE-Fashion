@@ -284,11 +284,12 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
         if BETFNKeepInStockQties.IsEmpty() then
             Error(NoKeepInStockQtyForLocationErr, CopyFromLocationGlobal);
 
-        BETFNKeepInStockQties.SetRange("Item No.", CopyFromItemGlobal);
-        if BETFNKeepInStockQties.IsEmpty() then
-            Error(NoKeepInStockQtyForItemErr, CopyFromItemGlobal);
+        if not IsCopyAllItems then begin
+            BETFNKeepInStockQties.SetRange("Item No.", CopyFromItemGlobal);
+            if BETFNKeepInStockQties.IsEmpty() then
+                Error(NoKeepInStockQtyForItemErr, CopyFromItemGlobal);
+        end;
     end;
-
 
     local procedure CreateKeepInStockQtyLine(BETFNKeepInStockQtiesCopyFrom: Record "BET FN Keep In Stock Qties"; LocationCode: Code[10])
     var

@@ -742,8 +742,8 @@ page 5079316 "BET FN Inventory Matrix"
                     BETFNCopyKeepInStckQty.SetMatrix(Rec, TempInventoryMatrix_LTT);
                     BETFNCopyKeepInStckQty.RunModal();
 
-                    StartCalcualtion();
-                    CurrPage.SubForm.Page.ActivateFirstLine();
+                    // StartCalcualtion();
+                    // CurrPage.SubForm.Page.ActivateFirstLine();
                 end;
             }
             action("Save keep in stock quantity")
