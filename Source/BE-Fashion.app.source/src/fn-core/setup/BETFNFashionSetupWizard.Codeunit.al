@@ -199,6 +199,10 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         BETFNFashionSetup.Packages := NoSeries.Code;
 
         Clear(NoSeries);
+        CreateNoSeriesCode(NoSeries, 'PACKSCAN', 'Nummernserie Paket Scans', true, false, 'PS00001', '');
+        BETFNFashionSetup."Package Scan Nos." := NoSeries.Code;
+
+        Clear(NoSeries);
         CreateNoSeriesCode(NoSeries, 'NOS', 'NOS VORSCHLÄGE', true, false, 'NOSV00001', '');
         BETFNFashionSetup."NOS Proposal" := NoSeries.Code;
 
@@ -272,6 +276,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         CreateNoSeriesCode(NoSeries, 'UMSCHICHT', 'Nummernserie UMSCHICHT', true, false, 'UMSCHICHT00001', '');
         BETFNFashionSetup."Restacking Nos." := NoSeries.Code;
         BETFNFashionSetup.Redistribution := NoSeries.Code;
+        BETFNFashionSetup."Reg. Inv. Restacking Nos." := NoSeries.Code;
 
         Clear(NoSeries);
         CreateNoSeriesCode(NoSeries, 'RÜCKZUG', 'Nummerserie Rückzüge', true, false, 'RZ000000001', '');
@@ -316,8 +321,18 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         Clear(NoSeries);
         CreateNoSeriesCode(NoSeries, 'UMSSCAN', 'Nummernserie UMSSCAN', true, false, 'UMSSCAN00001', '');
         BETFNFashionSetup."Restacking Scan Nos." := NoSeries.Code;
+        
+        Clear(NoSeries);
+        CreateNoSeriesCode(NoSeries, 'LAGBEW', 'Nummernserie Lagerbewertungen', true, false, 'LBW000001', '');
+        BETFNFashionSetup."Inventory Valuation Nos." := NoSeries.Code;
+
 
         // [commission]
+        if not BETFNCommissionSetup.Get() then begin
+            BETFNCommissionSetup.Init();
+            BETFNCommissionSetup.Insert();
+        end;
+        
         Clear(NoSeries);
         CreateNoSeriesCode(NoSeries, 'PROV', 'Provision', true, false, 'P000001', '');
         BETFNCommissionSetup."Commission Nos." := 'PROV';
@@ -329,6 +344,11 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         BETFNCommissionSetup.Modify();
 
         // [pdm]
+        if not BETFNPDMSetup.Get() then begin
+            BETFNPDMSetup.Init();
+            BETFNPDMSetup.Insert();
+        end;
+
         Clear(NoSeries);
         CreateNoSeriesCode(NoSeries, 'PDMCALC', 'PDM Kalkulationen', true, true, 'PDMC00001', '');
         BETFNPDMSetup.Calculations := 'PDMCALC';
@@ -346,7 +366,16 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         BETFNPDMSetup."Admeasurement Scale Nos." := 'MASSTAB';
         BETFNPDMSetup."Prod. Admeasurement Scale Nos." := 'MASSTAB';
 
-        BETFNPDMSetup.Modify()
+        BETFNPDMSetup.Modify();
+
+        // [deficiency]
+        Clear(NoSeries);
+        CreateNoSeriesCode(NoSeries, 'DEFIC', 'Nummernserie Mängelliste', true, false, 'DEFIC00001', '');
+        BETFNFashionSetup."Deficiency Nos." := NoSeries.Code;
+        
+        Clear(NoSeries);
+        CreateNoSeriesCode(NoSeries, 'DEFICTMPLT', 'Nummernserie Mängellisten Vorlagen', true, false, 'DEFICT0001', '');
+        BETFNFashionSetup."Deficiency Tmplt Nos." := NoSeries.Code;
     end;
 
     /// <summary>

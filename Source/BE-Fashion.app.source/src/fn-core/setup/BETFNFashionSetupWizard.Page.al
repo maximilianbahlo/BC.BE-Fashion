@@ -197,6 +197,30 @@ page 5079276 "BET FN Fashion Setup Wizard"
                     }
                 }
             }
+            group(Step5NoSeries)
+            {
+                Visible = Step5NoSeriesVisible;
+                group("No. Series")
+                {
+                    Caption = 'Step 5: No. Series';
+                    group("NoSeries")
+                    {
+                        Caption = 'Would you like to create default number series?';
+                        InstructionalText = 'The default settings are recommended and help make setup a little easier.';
+
+                        field(CreateDefaultSNoSeries; CreateDefaultSNoSeries)
+                        {
+                            Caption = 'Create No. Series';
+                            ApplicationArea = All;
+                            ToolTip = 'Specifies if the default settings will be used.';
+                            trigger OnValidate()
+                            begin
+                                BETFNFashionSetupWizardCodeunit.CreateDefaultNumberSeries(CreateSalesDefaultSettings, Rec);
+                            end;
+                        }
+                    }
+                }
+            }
             group(Finish)
             {
                 Visible = StepFinalVisible;
@@ -270,16 +294,18 @@ page 5079276 "BET FN Fashion Setup Wizard"
         NextActionEnabled: Boolean;
         CreatePurchaseDefaultSettings: Boolean;
         CreateSalesDefaultSettings: Boolean;
+        CreateDefaultSNoSeries: Boolean;
         CreateDemoData: Boolean;
         StartVisible: Boolean;
         Step1Visible: Boolean;
         Step2Visible: Boolean;
         Step3Visible: Boolean;
         Step4Visible: Boolean;
+        Step5NoSeriesVisible: Boolean;
         StepFinalVisible: Boolean;
         TopBannerVisible: Boolean;
         QuitQst: Label 'Do you want to exit and lose all progress?';
-        Step: Option Start,Step1,Step2,Step3,Step4,Final;
+        Step: Option Start,Step1,Step2,Step3,Step4,Step5NoSeries,Final;
 
     trigger OnInit();
     begin
@@ -327,6 +353,8 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 ShowStep3();
             Step::Step4:
                 ShowStep4();
+            Step::Step5NoSeries:
+                ShowStep5NoSeries();
             Step::Final:
                 ShowStepFinal();
         end;
@@ -383,6 +411,11 @@ page 5079276 "BET FN Fashion Setup Wizard"
         Step4Visible := true;
     end;
 
+    local procedure ShowStep5NoSeries();
+    begin
+        Step5NoSeriesVisible := true;
+    end;
+
     local procedure ShowStepFinal();
     begin
         StepFinalVisible := true;
@@ -402,6 +435,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         Step2Visible := false;
         Step3Visible := false;
         Step4Visible := false;
+        Step5NoSeriesVisible := false;
         StepFinalVisible := false;
     end;
 
