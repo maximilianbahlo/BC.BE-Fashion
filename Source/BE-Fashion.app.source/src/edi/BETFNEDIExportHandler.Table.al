@@ -103,6 +103,10 @@ table 5407710 "BET FN EDI Export Handler"
         {
             MaintainSIFTIndex = false;
         }
+        key(Key4; Status, "Has Error")
+        {
+
+        }
     }
 
     fieldgroups

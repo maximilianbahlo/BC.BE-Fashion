@@ -576,8 +576,8 @@ table 5079491 "BET FN EDI Cue"
         field(5407702; "EDI Event Journal Error"; Integer)
         {
 
-            CalcFormula = Count("BET FN EDI Event Journal" WHERE("Error Text" = FILTER(<> ''),
-                                                           Finished = CONST(false)));
+            CalcFormula = Count("BET FN EDI Event Journal" WHERE(Finished = CONST(false),
+                                                    "Has Error" = CONST(true)));
             Editable = false;
             FieldClass = FlowField;
         }

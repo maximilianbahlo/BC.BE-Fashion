@@ -95,6 +95,10 @@ table 5079487 "BET FN EDI Event Journal"
             Clustered = true;
             MaintainSIFTIndex = false;
         }
+        key(Key2; "Has Error", Finished)
+        {
+
+        }
     }
 
     fieldgroups
