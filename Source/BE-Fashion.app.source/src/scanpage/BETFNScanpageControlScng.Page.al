@@ -22,6 +22,10 @@ page 5407509 "BET FN Scanpage Control Scng"
             group(ScanFrame)
             {
                 Caption = 'Scan Value';
+                usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
+                {
+                    ApplicationArea = All;
+                }
                 field(Input; Input_G)
                 {
                     ApplicationArea = All;
@@ -664,8 +668,11 @@ page 5407509 "BET FN Scanpage Control Scng"
 
     trigger OnOpenPage()
     begin
-        BEWarehouseSetup_GT.Get();
-        BEWarehouseSetup_GT.TestField("Scan Code Weight");
+        BETFNBEWarehouseSetup.Get();
+        BETFNBEWarehouseSetup.TestField("Scan Code Weight");
+
+        PlayScanConfirmSound := BETFNBEWarehouseSetup."Play Conf. Sound";
+        PlayScanErrorSound := BETFNBEWarehouseSetup."Play Error Sound";
 
         if not UserSetup_GT.Get(UserId()) then
             Clear(UserSetup_GT);
@@ -699,7 +706,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         Colour_GT: Record "BET FN Colour";
         Size_GT: Record "BET FN Sizes Total";
         ShippingUnit_GT: Record "BET FN Shipping Unit";
-        BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup";
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         GeneralScanMgt_GC: Codeunit "BET FN General Scan Mgt";
         ScanformRetoureScanning_GF: Page "BET FN Scanpage Return Scng";
         ScanformStatistic_GF: Page "BET FN Scnp Whse Shpt Stats";
@@ -727,6 +734,8 @@ page 5407509 "BET FN Scanpage Control Scng"
         ShowCustShipComments_G: Boolean;
         MultiplierIsEditable_G: Boolean;
         InputIsEditable_G: Boolean;
+        PlayScanConfirmSound: boolean;
+        PlayScanErrorSound: boolean;
         PingPongField_G: Integer;
         ScanWhseShipFirstTxt: Label 'Scan a Whse. Shipment first.';
         InvalidValueTxt: Label 'Invalid Value. %1', Comment = '%1';
@@ -997,6 +1006,8 @@ page 5407509 "BET FN Scanpage Control Scng"
     // SystemSounds_L: DotNet SystemSounds;
     begin
         ErrorMsg_G := ErrorMsg_P;
+        If PlayScanErrorSound then
+            CurrPage.BETADDSoundHandler.Play("BET ADD Audiotype"::ErrorScan);
 
         /*
         case XXX."Whse. Shipm. Scan Error Sound" of
@@ -1149,6 +1160,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     Hint_G := StrSubstNo(ChosenPackageManuallyTxt, PackageHeader_GT."No.");
                     ShippingUnit_GT.Get(PackageHeader_GT."Shipping Unit");
                     ClearValues(2);
+                    ScanConfirmSound();
                 end else
                     ClearValues(0);
                 exit;
@@ -1163,8 +1175,10 @@ page 5407509 "BET FN Scanpage Control Scng"
                     ClearValues(1);
                     Hint_G := StrSubstNo(WhseShipScannedTxt, WarehouseShipmentHeader_GT."No.");
                     OnEvaluateInputOnAfterSetHintWhseShipment(WarehouseShipmentHeader_GT);
+                    ScanConfirmSound();
                 end else
                     ClearValues(0);
+
                 exit;
             end;
 
@@ -1177,17 +1191,19 @@ page 5407509 "BET FN Scanpage Control Scng"
                         Hint_G := StrSubstNo(PackageTypeScannedTxt, ShippingUnit_GT.Code);
                         PackageHeader_GT.PrintDefaultLabel(PackageHeader_GT, false);
                         ClearValues(2);
+                        ScanConfirmSound();
                     end else
                         ClearValues(1);
                     exit;
                 end;
 
-        if StrLen(Input_G) <= MaxStrLen(BEWarehouseSetup_GT."Scan Code Weight") then
-            if Input_G = BEWarehouseSetup_GT."Scan Code Weight" then begin                 // Modus Gewicht
+        if StrLen(Input_G) <= MaxStrLen(BETFNBEWarehouseSetup."Scan Code Weight") then
+            if Input_G = BETFNBEWarehouseSetup."Scan Code Weight" then begin                 // Modus Gewicht
                 if CheckStep(3, Input_G) then begin
                     ModeWeight_G := true;
                     Hint_G := WeightExpectedTxt;
                     ClearValues(3);
+                    ScanConfirmSound();
                     OnScanCodeWeightBeforeExit();
                     exit;
                 end else
@@ -1223,6 +1239,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     Hint_G := StrSubstNo(QtyOfItemScannedTxt, Multiplier_G, Item_GT."No.");
                     UpdateQuantities();
                     ClearValues(3);
+                    ScanConfirmSound();
                 end else
                     ClearValues(2);
                 exit;
@@ -1238,6 +1255,7 @@ page 5407509 "BET FN Scanpage Control Scng"
 
                     PackageHeader_GT.Validate(Weight, Weight_L);
                     PackageHeader_GT.Modify();
+                    ScanConfirmSound();
                     Commit();
 
                     case Customer_GT."BET FN Package List" of
@@ -1599,6 +1617,12 @@ page 5407509 "BET FN Scanpage Control Scng"
     procedure SetInput(ExternalInput: Text)
     begin
         Input_G := ExternalInput;
+    end;
+
+    local procedure ScanConfirmSound()
+    begin
+        if PlayScanConfirmSound then
+            CurrPage.BETADDSoundHandler.Play("BET ADD AudioType"::Success);
     end;
 
     [IntegrationEvent(false, false)]

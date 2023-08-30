@@ -103,6 +103,14 @@ page 5232650 "BET FN BE Warehouse Setup"
             group("Weight / Shipment")
             {
                 Caption = 'Weight / Shipment';
+                field("Play Conf. Sound"; Rec."Play Conf. Sound")
+                {
+                    ToolTip = 'Play confirm sound on Main Scan Page, when Barcode was sucessfully processed';
+                }
+                field("Play Error Sound"; Rec."Play Error Sound")
+                {
+                    ToolTip = 'Play sound in case of error scan in Main Scan Page';
+                }
                 field("Max.Permitted Weight Deviation"; Rec."Max.Permitted Weight Deviation")
                 {
                     ApplicationArea = All;

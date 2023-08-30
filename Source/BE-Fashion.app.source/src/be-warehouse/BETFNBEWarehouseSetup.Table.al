@@ -216,6 +216,20 @@ table 5232650 "BET FN BE Warehouse Setup"
             Caption = 'Scan Code Weight';
             Description = 'SCAN';
         }
+
+        field(801; "Play Conf. Sound"; Boolean)
+        {
+            Caption = 'Play Conf. Sound';
+            DataClassification = SystemMetadata;
+        }
+
+        field(802; "Play Error Sound"; Boolean)
+        {
+            Caption = 'Play Error Sound';
+            DataClassification = SystemMetadata;
+        }
+
+
         #region [pmde]
         field(32; "Phys. Invt. W. T. Name"; Code[10])
         {
