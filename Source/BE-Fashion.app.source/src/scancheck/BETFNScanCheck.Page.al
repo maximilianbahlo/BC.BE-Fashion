@@ -569,7 +569,7 @@ page 5407682 "BET FN Scan Check"
                         VendorShipmentNo_G := WarehouseReceiptHeader."Vendor Shipment No.";
                     end;
                 Database::"Purchase Header":
-                    if (PurchaseHeader.Get(ScanCheckHeader_PT."Source No.")) and ((ScanCheckHeader_PT."Scan Check Process Type" = ScanCheckHeader_PT."Scan Check Process Type"::Invoice)
+                    if (PurchaseHeader.Get(PurchaseHeader."Document Type"::"Return Order", ScanCheckHeader_PT."Source No.")) and ((ScanCheckHeader_PT."Scan Check Process Type" = ScanCheckHeader_PT."Scan Check Process Type"::Invoice)
                     or (ScanCheckHeader_PT."Scan Check Process Type" = ScanCheckHeader_PT."Scan Check Process Type"::"Shipment & Invoice")) then begin
                         NeedFurtherInput := true;
                         VendorCrMemoNoVisible := true;
