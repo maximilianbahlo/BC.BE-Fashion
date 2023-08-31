@@ -39,7 +39,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesLine_PT."BET FN Order Date" := SalesHeader_PT."Order Date";
         SalesLine_PT."BET FN Order Season" := SalesHeader_PT."BET FN Order Season";
         SalesLine_PT."BET FN Agent No" := SalesHeader_PT."BET FN Agent No";
-        SalesLine_PT."BET FN Order Type Fix" := SalesHeader_PT."BET FN Order Type Fix";
         SalesLine_PT."BET FN Option Order" := SalesHeader_PT."BET FN Option Order";
         SalesLine_PT."BET FN Option Order End Date" := SalesHeader_PT."BET FN Option Order End Date";
         SalesLine_PT."BET FN Customer Type" := SalesHeader_PT."BET FN Customer Type";

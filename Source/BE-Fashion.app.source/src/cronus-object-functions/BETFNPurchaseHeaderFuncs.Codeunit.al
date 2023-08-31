@@ -252,8 +252,6 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
                 PurchLine_PT.Validate("BET FN Due Date", PurchHeader_PT."Due Date");
             PurchHeader_PT.FieldNo(PurchHeader_PT."Campaign No."):
                 PurchLine_PT.Validate("BET FN Campaign No", PurchHeader_PT."Campaign No.");
-            PurchHeader_PT.FieldNo(PurchHeader_PT."BET FN Order Type Fix"):
-                PurchLine_PT.Validate("BET FN Order Type Fix", PurchHeader_PT."BET FN Order Type Fix");
             PurchHeader_PT.FieldNo(PurchHeader_PT."BET FN Purchase Type"):
                 PurchLine_PT.Validate("BET FN Purchase Type", PurchHeader_PT."BET FN Purchase Type");
             PurchHeader_PT.FieldNo(PurchHeader_PT."BET FN Order Season"):

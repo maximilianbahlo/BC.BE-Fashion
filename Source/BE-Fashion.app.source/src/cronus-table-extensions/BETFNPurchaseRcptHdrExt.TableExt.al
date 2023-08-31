@@ -152,6 +152,9 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
             Caption = 'Order Type (fix)';
             OptionCaption = ',Preorder,Immediatly Order,Sample,Special';
             OptionMembers = " ",Preorder,"Immediatly Order",Sample,Special;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
+            ObsoleteTag = '22.4';
         }
         #region [nos]
         field(5079367; "BET FN Replenishment No"; Code[20])

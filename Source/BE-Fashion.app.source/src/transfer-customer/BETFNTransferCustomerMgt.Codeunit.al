@@ -238,7 +238,6 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         ItemJnlLine_LT."BET FN EAN Code" := TransLine3."BET FN EAN Code";
         ItemJnlLine_LT."BET FN Agent No" := SalesHeader."BET FN Agent No";
         ItemJnlLine_LT."Country/Region Code" := SalesHeader."Sell-to Country/Region Code";
-        ItemJnlLine_LT."BET FN Order Type Fix" := SalesHeader."BET FN Order Type Fix";
         ItemJnlLine_LT."Order Date" := SalesHeader."Order Date";
         ItemJnlLine_LT."BET FN Order Season" := TransLine3."BET FN Order Season";
         ItemJnlLine_LT."Serial No." := TrackingSpecification."Serial No.";
@@ -248,7 +247,6 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         ItemJnlLine_LT."BET FN Brand" := TransLine3."BET FN Brand";
         ItemJnlLine_LT."BET FN Division" := FashionItem_LT."BET FN Division";
         ItemJnlLine_LT."BET FN Main Waregroup" := FashionItem_LT."BET FN Main Waregroup";
-        ItemJnlLine_LT."BET FN Order Type Fix" := TransLine3."BET FN Order Type Fix";
         ItemJnlLine_LT."Planned Delivery Date" := TransLine3."Planned Delivery Date";
         ItemJnlLine_LT."Order Date" := SalesHeader."Order Date";
 
@@ -606,7 +604,6 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         ItemJnlLine_LT."BET FN EAN Code" := TransLine3."BET FN EAN Code";
         ItemJnlLine_LT."BET FN Agent No" := SalesHeader."BET FN Agent No";
         ItemJnlLine_LT."Country/Region Code" := SalesHeader."Sell-to Country/Region Code";
-        ItemJnlLine_LT."BET FN Order Type Fix" := SalesHeader."BET FN Order Type Fix";
         ItemJnlLine_LT."Planned Delivery Date" := TransLine3."Planned Delivery Date";
         ItemJnlLine_LT."Order Date" := SalesHeader."Order Date";
         ItemJnlLine_LT."BET FN Order Season" := TransLine3."BET FN Order Season";
@@ -617,7 +614,6 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         ItemJnlLine_LT."BET FN Brand" := TransLine3."BET FN Brand";
         ItemJnlLine_LT."BET FN Division" := FashionItem_LT."BET FN Division";
         ItemJnlLine_LT."BET FN Main Waregroup" := FashionItem_LT."BET FN Main Waregroup";
-        ItemJnlLine_LT."BET FN Order Type Fix" := TransLine3."BET FN Order Type Fix";
         ItemJnlLine_LT."Planned Delivery Date" := TransLine3."Planned Delivery Date";
         ItemJnlLine_LT."Order Date" := SalesHeader."Order Date";
         ItemJnlLine_LT."Serial No." := TrackingSpecification."Serial No.";

@@ -331,6 +331,9 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             Caption = 'Order Type (fix)';
             OptionCaption = ' ,Preorder,Immediatly Order,Sample,Special';
             OptionMembers = " ",Preorder,"Immediatly Order",Sample,Special;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
+            ObsoleteTag = '22.4';
 
             trigger OnValidate()
             begin

@@ -99,7 +99,6 @@ codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
         ItemJournalLine_PT."BET FN Division" := SalesShipmentLine_PT."BET FN Division";
         ItemJournalLine_PT."BET FN Main Waregroup" := SalesShipmentLine_PT."BET FN Main Waregroup";
         ItemJournalLine_PT."BET FN Source Document No" := SalesShipmentLine_PT."Document No.";
-        ItemJournalLine_PT."BET FN Order Type Fix" := SalesShipmentLine_PT."BET FN Order Type Fix";
         ItemJournalLine_PT."BET FN Order Type Variable" := SalesShipmentLine_PT."BET FN Order Type Variable";
         ItemJournalLine_PT."BET FN FDim1" := SalesShipmentLine_PT."BET FN FDim1";
         ItemJournalLine_PT."BET FN FDim2" := SalesShipmentLine_PT."BET FN FDim2";

@@ -30,7 +30,6 @@ codeunit 5138682 "BET FN Undo Ret Rcpt Ln Funcs"
         ItemJournalLine_PT."BET FN Division" := ReturnReceiptLine_PT."BET FN Division";
         ItemJournalLine_PT."BET FN Main Waregroup" := ReturnReceiptLine_PT."BET FN Main Waregroup";
         ItemJournalLine_PT."BET FN Source Document No" := ReturnReceiptLine_PT."Document No.";
-        ItemJournalLine_PT."BET FN Order Type Fix" := ReturnReceiptLine_PT."BET FN Order Type Fix";
         ItemJournalLine_PT."BET FN Order Type Variable" := ReturnReceiptLine_PT."BET FN Order Type Variable";
         ItemJournalLine_PT."BET FN FDim1" := ReturnReceiptLine_PT."BET FN FDim1";
         ItemJournalLine_PT."BET FN FDim2" := ReturnReceiptLine_PT."BET FN FDim2";

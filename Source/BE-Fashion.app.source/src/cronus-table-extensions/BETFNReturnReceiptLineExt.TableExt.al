@@ -246,6 +246,9 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
             Caption = 'Order Type (fix)';
             OptionCaption = ' ,Preorder,Immediatly Order,Sample,Special';
             OptionMembers = " ",Preorder,"Immediatly Order",Sample,Special;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
+            ObsoleteTag = '22.4';
         }
         #region [commission]
         field(5079367; "BET FN Commission Code"; Code[20])

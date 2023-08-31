@@ -39,7 +39,6 @@ codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
         ItemJournalLine_PT."BET FN Vendor No" := PurchRcptLine_PT."Buy-from Vendor No.";
         ItemJournalLine_PT."BET FN Source Document No" := PurchRcptLine_PT."Document No.";
         ItemJournalLine_PT."BET FN Source Purchaser Code" := PurchRcptLine_PT."BET FN Purchaser Code";
-        ItemJournalLine_PT."BET FN Order Type Fix" := PurchRcptLine_PT."BET FN Order Type Fix";
         ItemJournalLine_PT."BET FN Order Type Variable" := PurchRcptLine_PT."BET FN Order Type Variable";
         ItemJournalLine_PT."BET FN Purchase Type" := PurchRcptLine_PT."BET FN Purchase Type";
         ItemJournalLine_PT."BET FN Sales Zone" := PurchRcptLine_PT."BET FN Sales Zone";

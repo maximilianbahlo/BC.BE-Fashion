@@ -170,8 +170,6 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
                             Validate("Due Date", SupplierCondition_LT."Fixed Due Date");
                         if SupplierCondition_LT.Season <> '' then
                             Validate("BET FN Order Season", SupplierCondition_LT.Season);
-                        if SupplierCondition_LT."Def. Order Type (fix)" <> 0 then
-                            Validate("BET FN Order Type Fix", SupplierCondition_LT."Def. Order Type (fix)");
                         "BET FN Discount Type" := SupplierCondition_LT."Reducing Type";
                         "BET FN Discount 1 Pctg" := SupplierCondition_LT."1. Reduce %";
                         "BET FN Discount 2 Pctg" := SupplierCondition_LT."2. Reduce %";
@@ -602,6 +600,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Caption = 'Order Type (fix)';
             OptionCaption = ' ,Preorder,Immediatly Order,Sample,Special';
             OptionMembers = " ",Preorder,"Immediatly Order",Sample,Special;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
+            ObsoleteTag = '22.4';
 
             trigger OnValidate()
             begin

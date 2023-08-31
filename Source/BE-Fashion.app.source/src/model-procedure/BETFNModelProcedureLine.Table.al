@@ -551,7 +551,6 @@ table 5138678 "BET FN Model Procedure Line"
             PurchHead_LT."No. Series" := PurchSetup_LT."Order Nos.";
 
         PurchHead_LT.Validate("Posting Date", WorkDate());
-        PurchHead_LT."BET FN Order Type Fix" := PurchHead_LT."BET FN Order Type Fix"::Sample;
         PurchHead_LT.Validate("Buy-from Vendor No.", ModProcLine_PT.Receiver);
         PurchHead_LT.Validate("Order Date", WorkDate());
         if ModProcLine_PT."Sample Type" <> '' then begin
@@ -590,8 +589,6 @@ table 5138678 "BET FN Model Procedure Line"
                         PurchLine_LT.Validate("BET FN Size", ModProcLine_PT.Size)
                     end;
                     PurchLine_LT.Validate(Quantity, ModProcLine_PT.Quantity);
-                    if PurchHead_LT."BET FN Order Type Fix" <> PurchHead_LT."BET FN Order Type Fix"::Sample then
-                        PurchLine_LT.TestField("Direct Unit Cost");
                     PurchLine_LT.Insert();
                     F_L.Close();
                 end;
@@ -627,8 +624,6 @@ table 5138678 "BET FN Model Procedure Line"
 
                             PurchLine_LT.Validate("Variant Code", ItemVar_LT.Code);
                             PurchLine_LT.Validate(Quantity, ModProcLine_PT.Quantity);
-                            if PurchHead_LT."BET FN Order Type Fix" <> PurchHead_LT."BET FN Order Type Fix"::Sample then
-                                PurchLine_LT.TestField(PurchLine_LT."Direct Unit Cost");
                             PurchLine_LT.Insert();
                         until ColourAssi_LT.Next() = 0;
                         F_L.Close();
@@ -656,8 +651,6 @@ table 5138678 "BET FN Model Procedure Line"
                             PurchLine_LT.Validate("No.", ModProcLine_PT."Item No.");
                             PurchLine_LT.Validate("Variant Code", ItemVar_LT.Code);
                             PurchLine_LT.Validate(Quantity, ModProcLine_PT.Quantity);
-                            if PurchHead_LT."BET FN Order Type Fix" <> PurchHead_LT."BET FN Order Type Fix"::Sample then
-                                PurchLine_LT.TestField("Direct Unit Cost");
                             PurchLine_LT.Insert();
                         until ItemVar_LT.Next() = 0;
                         F_L.Close();
@@ -967,7 +960,6 @@ table 5138678 "BET FN Model Procedure Line"
             SalesHead_LT."No. Series" := SalesSetup_LT."Order Nos.";
 
         SalesHead_LT.Validate("Posting Date", WorkDate());
-        SalesHead_LT."BET FN Order Type Fix" := SalesHead_LT."BET FN Order Type Fix"::Sample;
         SalesHead_LT.Validate("Sell-to Customer No.", ModProcLine_PT.Receiver);
         SalesHead_LT.Validate("Order Date", WorkDate());
         SalesHead_LT.Validate("Posting Date", WorkDate());
@@ -1005,8 +997,6 @@ table 5138678 "BET FN Model Procedure Line"
                         SalesLine_LT.Validate("BET FN Size", ModProcLine_PT.Size)
                     end;
                     SalesLine_LT.Validate(Quantity, ModProcLine_PT.Quantity);
-                    if SalesHead_LT."BET FN Order Type Fix" <> SalesHead_LT."BET FN Order Type Fix"::Sample then
-                        SalesLine_LT.TestField("Unit Price");
                     SalesLine_LT.Insert();
                     F_L.Close();
                 end;
@@ -1042,8 +1032,6 @@ table 5138678 "BET FN Model Procedure Line"
 
                             SalesLine_LT.Validate("Variant Code", ItemVar_LT.Code);
                             SalesLine_LT.Validate(Quantity, ModProcLine_PT.Quantity);
-                            if SalesHead_LT."BET FN Order Type Fix" <> SalesHead_LT."BET FN Order Type Fix"::Sample then
-                                SalesLine_LT.TestField("Unit Price");
                             SalesLine_LT.Insert();
                         until ColourAssi_LT.Next() = 0;
                         F_L.Close();
@@ -1070,8 +1058,6 @@ table 5138678 "BET FN Model Procedure Line"
                             SalesLine_LT.Validate("No.", ModProcLine_PT."Item No.");
                             SalesLine_LT.Validate("Variant Code", ItemVar_LT.Code);
                             SalesLine_LT.Validate(Quantity, ModProcLine_PT.Quantity);
-                            if SalesHead_LT."BET FN Order Type Fix" <> SalesHead_LT."BET FN Order Type Fix"::Sample then
-                                SalesLine_LT.TestField(SalesLine_LT."Unit Price");
                             SalesLine_LT.Insert();
                         until ItemVar_LT.Next() = 0;
                         F_L.Close();

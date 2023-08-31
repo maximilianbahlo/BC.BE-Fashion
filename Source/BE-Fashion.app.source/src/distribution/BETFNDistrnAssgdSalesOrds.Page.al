@@ -39,6 +39,10 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Type (fix).';
                     Caption = 'Order Type/Block Order';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
+                    ObsoleteTag = '22.4';
                 }
                 field("Block Order"; Rec."BET FN Block Order")
                 {

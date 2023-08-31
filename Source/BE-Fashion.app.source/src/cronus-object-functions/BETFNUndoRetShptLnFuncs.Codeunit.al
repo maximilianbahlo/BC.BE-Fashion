@@ -37,7 +37,6 @@ codeunit 5079423 "BET FN Undo Ret Shpt Ln Funcs"
         ItemJnlLine_PT."BET FN Vendor No" := ReturnShptLine_PT."Buy-from Vendor No.";
         ItemJnlLine_PT."BET FN Source Document No" := ReturnShptLine_PT."Document No.";
         ItemJnlLine_PT."BET FN Source Purchaser Code" := ReturnShptLine_PT."BET FN Purchaser Code";
-        ItemJnlLine_PT."BET FN Order Type Fix" := ReturnShptLine_PT."BET FN Order Type Fix";
         ItemJnlLine_PT."BET FN Order Type Variable" := ReturnShptLine_PT."BET FN Order Type Variable";
         ItemJnlLine_PT."BET FN FDim1" := ReturnShptLine_PT."BET FN FDim1";
         ItemJnlLine_PT."BET FN FDim2" := ReturnShptLine_PT."BET FN FDim2";

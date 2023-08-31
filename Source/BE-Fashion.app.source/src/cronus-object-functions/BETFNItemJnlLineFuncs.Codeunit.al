@@ -66,7 +66,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Vendor No" := Item_LT."Vendor No.";
         ItemJournalLine_PT."BET FN Vendor Item No" := Item_LT."Vendor Item No.";
         ItemJournalLine_PT."BET FN Agent No" := SalesLine_PT."BET FN Agent No";
-        ItemJournalLine_PT."BET FN Order Type Fix" := SalesLine_PT."BET FN Order Type Fix";
         ItemJournalLine_PT."BET FN Order Type Variable" := SalesLine_PT."BET FN Order Type Variable";
         ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr" := SalesLine_PT."VAT Bus. Posting Group";
         ItemJournalLine_PT."BET FN Retail Consignment Type" := SalesLine_PT."BET FN Retail Consignment Type";
@@ -140,7 +139,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Vendor Item No" := PurchLine_PT."Vendor Item No.";
         ItemJournalLine_PT."BET FN Vendor No" := PurchLine_PT."Buy-from Vendor No.";
         ItemJournalLine_PT."BET FN Source Document No" := PurchLine_PT."Document No.";
-        ItemJournalLine_PT."BET FN Order Type Fix" := PurchLine_PT."BET FN Order Type Fix";
         ItemJournalLine_PT."BET FN Order Type Variable" := PurchLine_PT."BET FN Order Type Variable";
         ItemJournalLine_PT."BET FN Purchase Type" := PurchLine_PT."BET FN Purchase Type";
         ItemJournalLine_PT."BET FN Sales Zone" := PurchLine_PT."BET FN Sales Zone";

@@ -228,6 +228,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Type (fix).';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
+                    ObsoleteTag = '22.4';
                 }
                 field("BET FN Order Season"; Rec."BET FN Order Season")
                 {

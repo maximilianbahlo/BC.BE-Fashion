@@ -59,8 +59,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
                     (SalesLine_PT."Return Receipt No." = '') and (SalesLine_PT."Return Receipt Line No." = 0)
                 then
                     SalesLine_PT.Validate("BET FN Agent No", SalesHeader_PT."BET FN Agent No");
-            SalesHeader_PT.FieldName(SalesHeader_PT."BET FN Order Type Fix"):
-                SalesLine_PT.Validate("BET FN Order Type Fix", SalesHeader_PT."BET FN Order Type Fix");
             SalesHeader_PT.FieldName(SalesHeader_PT."BET FN Option Order"):
                 SalesLine_PT.Validate("BET FN Option Order", SalesHeader_PT."BET FN Option Order");
             SalesHeader_PT.FieldName(SalesHeader_PT."BET FN Option Order End Date"):

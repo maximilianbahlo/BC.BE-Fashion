@@ -266,7 +266,6 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         ItemJournalLine."BET FN Vendor No" := PurchaseLine."Buy-from Vendor No.";
         ItemJournalLine."BET FN Source Document No" := PurchaseLine."Document No.";
         ItemJournalLine."BET FN Source Purchaser Code" := PurchaseHeader."Purchaser Code";
-        ItemJournalLine."BET FN Order Type Fix" := PurchaseLine."BET FN Order Type Fix";
         ItemJournalLine."BET FN Order Type Variable" := PurchaseLine."BET FN Order Type Variable";
         ItemJournalLine."BET FN Purchase Type" := PurchaseLine."BET FN Purchase Type";
         ItemJournalLine."BET FN Sales Zone" := PurchaseLine."BET FN Sales Zone";

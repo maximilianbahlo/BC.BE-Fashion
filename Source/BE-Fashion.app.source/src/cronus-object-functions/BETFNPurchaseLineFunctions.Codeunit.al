@@ -82,7 +82,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchaseLine_PT."Promised Receipt Date" := PurchHeader_PT."Promised Receipt Date";
         PurchaseLine_PT."Inbound Whse. Handling Time" := PurchHeader_PT."Inbound Whse. Handling Time";
         PurchaseLine_PT."Order Date" := PurchHeader_PT."Order Date";
-        PurchaseLine_PT."BET FN Order Type Fix" := PurchHeader_PT."BET FN Order Type Fix";
         PurchaseLine_PT."BET FN Season" := PurchHeader_PT."BET FN Order Season";
         PurchaseLine_PT."BET FN Order Season" := PurchHeader_PT."BET FN Order Season";
         PurchaseLine_PT."BET FN Purchase Type" := PurchHeader_PT."BET FN Purchase Type";
@@ -797,7 +796,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchLine_PT."BET FN Due Date" := PurchHeader_PT."Due Date";
         PurchLine_PT."BET FN Season" := PurchHeader_PT."BET FN Order Season";
         PurchLine_PT."BET FN Order Season" := PurchHeader_PT."BET FN Order Season";
-        PurchLine_PT."BET FN Order Type Fix" := PurchHeader_PT."BET FN Order Type Fix";
         PurchLine_PT."BET FN Campaign No" := PurchHeader_PT."Campaign No.";
         PurchLine_PT."BET FN Order Type Variable" := PurchHeader_PT."BET FN Order Type Variable";
         PurchLine_PT."BET FN Agent No" := PurchHeader_PT."BET FN Agent No";

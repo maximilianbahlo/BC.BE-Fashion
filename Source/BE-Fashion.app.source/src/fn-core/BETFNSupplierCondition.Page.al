@@ -55,6 +55,10 @@ page 5079256 "BET FN Supplier Condition"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default Order Type (fix).';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
+                    ObsoleteTag = '22.4';
                 }
                 field("Vendor Labelling"; Rec."Vendor Labelling")
                 {
