@@ -5169,6 +5169,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Phys. Invt. W. T. Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2227637354 - Field 2951802551 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Play Conf. Sound</source>
+          <target state="translated">Bestätigungston Scan Versandmaske</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Play Conf. Sound - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2227637354 - Field 2936357481 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Play Error Sound</source>
+          <target state="translated">Fehlerton Scan Versandmaske</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Play Error Sound - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Primary Key</source>
           <target state="translated">Primärschlüssel</target>
@@ -117836,6 +117848,18 @@
           <target state="translated">Max. zulässige Gewichtsabw.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Max.Permitted Weight Deviation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2227637354 - Control 2951802551 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Play confirm sound on Main Scan Page, when Barcode was sucessfully processed</source>
+          <target state="translated">Bestätigungston in Versandmaske abspielen, wenn der gescannte Barcode erfolgreich verarbeitet wurde</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Play Conf. Sound - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2227637354 - Control 2936357481 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Play sound in case of error scan in Main Scan Page</source>
+          <target state="translated">Fehlerton in Versandmaske abspielen, wenn der gescannte Barcode nicht erfolgreich verarbeitet werden konnte</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Play Error Sound - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2227637354 - Control 264410646 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Scan Code Weight.</source>
@@ -309104,6 +309128,12 @@
           <target state="translated">Scannen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Control BET FN ScanField - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1155552686 - Control 2665298914 - Method 2052315406 - NamedType 549176557" size-unit="char" translate="yes" xml:space="preserve" al-object-target="PageExtension 1155552686">
+          <source>Scan</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Return Ord Ext - Control BETFNScanField - Method OnReady - NamedType BarcodeScanCapLbl</note>
         </trans-unit>
         <trans-unit id="PageExtension 1155552686 - Control 2792564801 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1555938241">
           <source>Pull Back-to Vendor</source>
