@@ -867,6 +867,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
             ScanCheckLine.Modify();
         end;
+        OnAfterControlScan(ScanCheckLine, Barcode);
         exit(ScanCheckLine."Line No.");
     end;
 
@@ -2370,6 +2371,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSelectPurchaseHeaderOption(var IsHandled: Boolean; DefaultValue: Integer; HideDialog: Boolean; Result: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterControlScan(var ScanCheckLine_LT: Record "BET FN Scan Check Line"; Barcode_P: Code[20])
     begin
     end;
 
