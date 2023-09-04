@@ -284,7 +284,7 @@ page 5138692 "BET FN Admeasurement Scale Ln"
     begin
         // BEDAV USC 13.02.13..
         // statt: if SizeCaption[FieldNo_P] = '' then
-        if (SizeCaption[FieldNo_P] = Format(FieldNo_P)) or (SizeCaption[FieldNo_P] = '') then
+        if SizeCaption[FieldNo_P] = '' then
             exit(' ');
         exit(SizeCaption[FieldNo_P]);
     end;
