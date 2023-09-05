@@ -102947,7 +102947,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2043648308 - NamedType 2359003977" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item</source>
-          <target state="translated">Scannen</target>
+          <target state="translated">Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Item Search Mgt. - NamedType ItemLbl</note>
         </trans-unit>
@@ -121055,7 +121055,7 @@
         </trans-unit>
         <trans-unit id="Page 3289859373 - Action 4247615141 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item</source>
-          <target state="translated">Artikel         </target>
+          <target state="translated">Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle Card - Action &amp;Item - Property Caption</note>
         </trans-unit>
@@ -122453,7 +122453,7 @@
         </trans-unit>
         <trans-unit id="Page 1823209591 - Action 4247615141 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item</source>
-          <target state="translated">Artikel         </target>
+          <target state="translated">Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Bundle List - Action &amp;Item - Property Caption</note>
         </trans-unit>
@@ -176999,7 +176999,7 @@
         </trans-unit>
         <trans-unit id="Page 2095332238 - Action 4247615141 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item</source>
-          <target state="translated">Artikel         </target>
+          <target state="translated">Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Card - Action &amp;Item - Property Caption</note>
         </trans-unit>
@@ -177887,7 +177887,7 @@
         </trans-unit>
         <trans-unit id="Page 3089639528 - Action 4247615141 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item</source>
-          <target state="translated">Artikel         </target>
+          <target state="translated">Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action &amp;Item - Property Caption</note>
         </trans-unit>
@@ -185183,7 +185183,7 @@
         </trans-unit>
         <trans-unit id="Page 3961836488 - Action 4247615141 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item</source>
-          <target state="translated">Artikel         </target>
+          <target state="translated">Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Journal Sale - Action &amp;Item - Property Caption</note>
         </trans-unit>
@@ -259931,13 +259931,13 @@
         </trans-unit>
         <trans-unit id="Page 3674094626 - Action 4247615141 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item</source>
-          <target state="translated">Artikel         </target>
+          <target state="translated">Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Bonus - Action &amp;Item - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3674094626 - Action 4247615141 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item</source>
-          <target state="translated">Artikel         </target>
+          <target state="translated">Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Bonus - Action &amp;Item - Property Caption</note>
         </trans-unit>
@@ -281495,7 +281495,7 @@
         </trans-unit>
         <trans-unit id="Report 3957179720 - NamedType 3035617683" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item</source>
-          <target state="translated">Scannen</target>
+          <target state="translated">Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Admeasurement Scale - NamedType ItemCaptionLbl</note>
         </trans-unit>
@@ -285983,7 +285983,7 @@
         </trans-unit>
         <trans-unit id="Report 2454573633 - ReportLabel 2359003977" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item</source>
-          <target state="translated">AArtikel</target>
+          <target state="translated">Artikel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Order Analysis - ReportLabel ItemLbl</note>
         </trans-unit>
