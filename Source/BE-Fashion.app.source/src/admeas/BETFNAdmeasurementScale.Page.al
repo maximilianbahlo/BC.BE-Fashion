@@ -252,8 +252,12 @@ page 5138691 "BET FN Admeasurement Scale"
                 Image = Print;
 
                 trigger OnAction()
+                var
+                    BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
                 begin
-                    Report.Run(Report::"BET FN Admeasurement Scale", true, true, Rec);
+                    BETFNAdmeasurementScale.Get(Rec."No.");
+                    BETFNAdmeasurementScale.SetRecFilter();
+                    Report.Run(Report::"BET FN Admeasurement Scale", true, true, BETFNAdmeasurementScale);
                 end;
             }
         }
