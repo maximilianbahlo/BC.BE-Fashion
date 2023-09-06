@@ -234,6 +234,7 @@ page 5138692 "BET FN Admeasurement Scale Ln"
     var
         AdmScaleLine_LT: Record "BET FN Admeasurement Scale Ln";
     begin
+        Clear(SizeCaption);
         AdmScaleLine_LT.Reset();
         AdmScaleLine_LT.SetRange("Document No.", Rec."Document No.");  // beterna FD 21.06.17
         AdmScaleLine_LT.SetRange("Line Type", AdmScaleLine_LT."Line Type"::Size);
@@ -242,14 +243,8 @@ page 5138692 "BET FN Admeasurement Scale Ln"
     end;
 
     trigger OnOpenPage()
-    var
-        AdmScaleLine_LT: Record "BET FN Admeasurement Scale Ln";
     begin
-        AdmScaleLine_LT.Reset();
-        AdmScaleLine_LT.SetRange("Document No.", Rec.GetFilter("Document No."));  // beterna FD 21.06.17
-        AdmScaleLine_LT.SetRange("Line Type", AdmScaleLine_LT."Line Type"::Size);
-        if AdmScaleLine_LT.Find('-') then
-            ShowSize(AdmScaleLine_LT)
+        Clear(SizeCaption);
     end;
 
     var
@@ -257,7 +252,6 @@ page 5138692 "BET FN Admeasurement Scale Ln"
 
     procedure ShowSize(SizeRunLineLoc: Record "BET FN Admeasurement Scale Ln")
     begin
-        Clear(SizeCaption);
         SizeCaption[1] := SizeRunLineLoc."1";
         SizeCaption[2] := SizeRunLineLoc."2";
         SizeCaption[3] := SizeRunLineLoc."3";
