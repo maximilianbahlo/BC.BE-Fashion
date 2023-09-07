@@ -279,6 +279,7 @@ codeunit 92017 "BET FN Warehouse"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure ForbidCronusWhseShipmentPostingCodeunit()
     var
         Location: Record Location;
@@ -366,6 +367,16 @@ codeunit 92017 "BET FN Warehouse"
     end;
 
     #endregion helpers
+
+    #region handlers
+
+    [ConfirmHandler]
+    procedure ConfirmHandler(Question: Text[1024]; var Reply: Boolean)
+    begin
+        Reply := true;
+    end;
+
+    #endregion handlers
 
     local procedure Initialize()
     var

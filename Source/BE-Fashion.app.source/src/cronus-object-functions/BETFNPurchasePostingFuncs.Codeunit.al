@@ -607,8 +607,12 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 
     procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         NoSuppressCommitErr: Label 'The purchase posting codeunit must be called with SuppressCommit set to true.';
     begin
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Suppress Commit" then
+            exit;
         // [fn-core] Show error if cronus posting codeunit is used without suppress commit.
         if not SuppressCommit then
             Error(NoSuppressCommitErr);

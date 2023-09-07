@@ -719,6 +719,19 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNBEWarehouseSetup.Modify();
     end;
 
+    /// <summary>
+    /// Disables No Suppress Commit error when posting
+    /// </summary>
+    procedure DisableNoSuppressCommitErrorWhenPosting()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.LockTable();
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Suppress Commit" := false;
+        BETFNFashionSetup.Modify();
+    end;
+
     #region [edi]
     /// <summary>
     /// Enable master data creation from EDI documents.

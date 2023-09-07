@@ -1263,6 +1263,12 @@ table 5079200 "BET FN Fashion Setup"
             DataClassification = CustomerContent;
             Caption = 'Consignment Invoicing';
         }
+        field(5594113; "Suppress Commit"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Suppress Commit';
+            InitValue = true;
+        }
     }
 
     keys

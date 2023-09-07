@@ -23,8 +23,12 @@ codeunit 5079340 "BET FN Trans Ord Post Shpt Fct"
     /// <param name="SuppressCommit"></param>
     procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         NoSuppressCommitErr: Label 'The transfer order posting codeunit must be called with SuppressCommit set to true.';
     begin
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Suppress Commit" then
+            exit;
         if not SuppressCommit then
             Error(NoSuppressCommitErr);
     end;

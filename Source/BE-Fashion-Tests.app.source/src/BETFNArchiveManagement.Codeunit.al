@@ -80,6 +80,7 @@ codeunit 92016 "BET FN Archive Management"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure ArchiveSalesOrder()
     var
         Location: Record Location;
@@ -143,6 +144,16 @@ codeunit 92016 "BET FN Archive Management"
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(true);
     end;
+
+    #region handlers
+
+    [ConfirmHandler]
+    procedure ConfirmHandler(Question: Text[1024]; var Reply: Boolean)
+    begin
+        Reply := true;
+    end;
+
+    #endregion handlers
 
     local procedure Initialize()
     var

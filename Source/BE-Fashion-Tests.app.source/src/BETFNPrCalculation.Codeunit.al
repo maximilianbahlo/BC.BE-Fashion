@@ -949,6 +949,7 @@ codeunit 92058 "BET FN Pr Calculation"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure CheckWholeDiscountForSalesReturnOrderV16()
     var
         Location: Record Location;
@@ -1141,6 +1142,16 @@ codeunit 92058 "BET FN Pr Calculation"
         end;
     end;
 
+    #region handlers
+
+    [ConfirmHandler]
+    procedure ConfirmHandler(Question: Text[1024]; var Reply: Boolean)
+    begin
+        Reply := true;
+    end;
+
+    #endregion handlers
+
     local procedure Initialize()
     var
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
@@ -1179,7 +1190,4 @@ codeunit 92058 "BET FN Pr Calculation"
         isInitialized := true;
         Commit();
     end;
-
-
-
 }

@@ -9,6 +9,7 @@ codeunit 92018 "BET FN Package"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure FillWhseShipmentWithManualPackageQty()
     var
         Location: Record Location;
@@ -44,7 +45,7 @@ codeunit 92018 "BET FN Package"
     end;
 
     [Test]
-    //[HandlerFunctions('MessageHandler')]
+    [HandlerFunctions('ConfirmHandler')]
     procedure CreateWhseShipmentWithManualPackage()
     var
         Location: Record Location;
@@ -82,7 +83,7 @@ codeunit 92018 "BET FN Package"
     end;
 
     [Test]
-    //[HandlerFunctions('MessageHandler')]
+    [HandlerFunctions('ConfirmHandler')]
     procedure PostWhseShipmentWithManualPackage()
     var
         Location: Record Location;
@@ -117,7 +118,7 @@ codeunit 92018 "BET FN Package"
         Assert.RecordIsNotEmpty(BETFNPackageHeaderArchive);
     end;
 
-    #region handler
+    #region handlers
 
     [MessageHandler]
     procedure MessageHandler(Message: Text[1024])
@@ -126,7 +127,13 @@ codeunit 92018 "BET FN Package"
         ;
     end;
 
-    #endregion handler
+    [ConfirmHandler]
+    procedure ConfirmHandler(Question: Text[1024]; var Reply: Boolean)
+    begin
+        Reply := true;
+    end;
+
+    #endregion handlers
 
     local procedure Initialize()
     var

@@ -23,6 +23,7 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure SalesOrderCreation()
     var
         SalesHeader: Record "Sales Header";
@@ -48,6 +49,7 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure SalesOrderAsShip()
     var
         SalesHeader: Record "Sales Header";
@@ -83,6 +85,7 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure SalesOrderAsTransfWithInvoiceCrMemo()
     var
         SalesHeader: Record "Sales Header";
@@ -129,6 +132,7 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure SalesOrderAsTransfWithInvoiceCrMemo2()
     var
         SalesHeader: Record "Sales Header";
@@ -177,6 +181,7 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure SalesOrderWithWhseShipment()
     var
         SalesHeader: Record "Sales Header";
@@ -224,6 +229,7 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure SalesOrderWithWhseShipmentAndWithInvoiceCrMemo()
     var
         SalesHeader: Record "Sales Header";
@@ -279,6 +285,7 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure SalesOrderWithBins()
     var
         SalesHeader: Record "Sales Header";
@@ -346,6 +353,7 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure SalesOrderAsShipPartDeliverySkipEmptyLines()
     var
         SalesHeader: Record "Sales Header";
@@ -392,6 +400,7 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure SalesOrderAsShipPartDelivery()
     var
         SalesHeader: Record "Sales Header";
@@ -438,6 +447,7 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure SalesReturnOrderCreation()
     var
         SalesHeader: Record "Sales Header";
@@ -461,6 +471,7 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure SalesRetOrderAsTransfWithInvoiceCrMemo()
     var
         SalesHeader: Record "Sales Header";
@@ -506,6 +517,7 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure SalesRetOrderAsTransfWithInvoiceCrMemo2()
     var
         SalesHeader: Record "Sales Header";
@@ -553,6 +565,7 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure SalesRetOrderWithWhseReceive()
     var
         SalesHeader: Record "Sales Header";
@@ -596,6 +609,7 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure SalesRetOrderWithWhseReceiveAndWithInvoiceCrMemo()
     var
         SalesHeader: Record "Sales Header";
@@ -642,6 +656,7 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure SalesRetOrderWithBins()
     var
         SalesHeader: Record "Sales Header";
@@ -689,6 +704,7 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure SalesRetOrderWithoutInventory()
     var
         SalesHeader: Record "Sales Header";
@@ -766,6 +782,7 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure SalesOrderFromFullWhseAsTransfWithInvoiceCrMemo()
     var
         Location: Record Location;
@@ -829,6 +846,7 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure SalesOrderFromFullWhseAsTransfWithInvoiceCrMemo2()
     var
         ItemLedgerEntry: Record "Item Ledger Entry";
@@ -1484,6 +1502,16 @@ codeunit 92020 "BET FN Transfer Customer"
 
     #endregion helpers
 
+    #region handlers
+
+    [ConfirmHandler]
+    procedure ConfirmHandler(Question: Text[1024]; var Reply: Boolean)
+    begin
+        Reply := true;
+    end;
+
+    #endregion handlers
+
     local procedure Initialize()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -1537,4 +1565,3 @@ codeunit 92020 "BET FN Transfer Customer"
     end;
 
 }
-

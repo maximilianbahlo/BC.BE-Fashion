@@ -216,6 +216,7 @@ codeunit 92011 "BET FN Transfer Documents"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure TransferOrderPostAsSales()
     var
         CountryRegion: Record "Country/Region";
@@ -674,6 +675,7 @@ codeunit 92011 "BET FN Transfer Documents"
     end;
 
     [Test]
+    [HandlerFunctions('PostedMessageHandler')]
     procedure PostTransferOrderWithoutTransferWithIncomingBinsAndPartlyQty()
     var
         TransferHeader: Record "Transfer Header";
@@ -842,7 +844,7 @@ codeunit 92011 "BET FN Transfer Documents"
 
     #endregion helpers
 
-    #region handler
+    #region handlers
 
     [MessageHandler]
     procedure PostedMessageHandler(Message: Text)
@@ -850,7 +852,13 @@ codeunit 92011 "BET FN Transfer Documents"
         ;
     end;
 
-    #endregion handler
+    [ConfirmHandler]
+    procedure ConfirmHandler(Question: Text[1024]; var Reply: Boolean)
+    begin
+        Reply := true;
+    end;
+
+    #endregion handlers
 
     local procedure Initialize_FN()
     var

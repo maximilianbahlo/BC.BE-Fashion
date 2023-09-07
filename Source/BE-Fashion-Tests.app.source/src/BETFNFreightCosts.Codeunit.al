@@ -20,7 +20,7 @@ codeunit 92026 "BET FN Freight Costs"
         isInitialized: Boolean;
 
     [Test]
-    // [HandlerFunctions('PackageMsgHandler')]
+    [HandlerFunctions('ConfirmHandler')]
     procedure FreightCostsFromPackage()
     var
         Location: Record Location;
@@ -65,6 +65,7 @@ codeunit 92026 "BET FN Freight Costs"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure FreightCostsFromSalesOrder()
     var
         Location: Record Location;
@@ -108,6 +109,7 @@ codeunit 92026 "BET FN Freight Costs"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure FreightCostsFromWhseShipment()
     var
         Location: Record Location;
@@ -282,6 +284,21 @@ codeunit 92026 "BET FN Freight Costs"
 
     #endregion helpers
 
+    #region handlers
+
+    [MessageHandler]
+    procedure PackageMsgHandler(Message: Text)
+    begin
+    end;
+
+    [ConfirmHandler]
+    procedure ConfirmHandler(Question: Text[1024]; var Reply: Boolean)
+    begin
+        Reply := true;
+    end;
+
+    #endregion handlers
+
     local procedure Initialize()
     var
         SalesHeader: Record "Sales Header";
@@ -327,11 +344,6 @@ codeunit 92026 "BET FN Freight Costs"
         LibrarySetupStorage.Save(Database::"General Ledger Setup");
         isInitialized := true;
         Commit();
-    end;
-
-    [MessageHandler]
-    procedure PackageMsgHandler(Message: Text)
-    begin
     end;
 }
 
