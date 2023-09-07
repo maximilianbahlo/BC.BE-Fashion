@@ -60,6 +60,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 DialogMgt_LC.OpenDialog(PurchaseLine_LT.Count, CreatePrintJobLbl);
             end;
             SetLocationCode(LocationCode_L, PurchaseHeader_PT."Location Code");
+            CurrencyCode_L := PurchaseHeader_PT."Currency Code";
 
             repeat
                 // Pro Etikettentyp ein Etikettendruckauftrag
@@ -150,6 +151,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 DialogMgt_LC.OpenDialog(WarehouseReceiptLine_LT.Count, CreatePrintjobLbl);
             end;
             SetLocationCode(LocationCode_L, WarehouseReceiptHeader_PT."Location Code");
+            CurrencyCode_L := WarehouseReceiptHeader_PT."BET FN Currency Code";
 
             repeat
                 // Pro Etikettentyp ein Etikettendruckauftrag
@@ -248,6 +250,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 DialogMgt_LC.OpenDialog(PostedWhseReceiptLine_LT.Count, CreatePrintjobLbl);
             end;
             SetLocationCode(LocationCode_L, PostedWhseReceiptHeader_PT."Location Code");
+            CurrencyCode_L := PostedWhseReceiptHeader_PT."BET FN Currency Code";
 
             repeat
                 // Pro Etikettentyp ein Etikettendruckauftrag
@@ -361,6 +364,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 DialogMgt_LC.OpenDialog(SalesLine_LT.Count, CreatePrintjobLbl);
             end;
             SetLocationCode(LocationCode_L, SalesHeader_PT."Location Code");
+            CurrencyCode_L := SalesHeader_PT."Currency Code";
 
             repeat
                 // Pro Etikettentyp ein Etikettendruckauftrag
@@ -452,6 +456,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 DialogMgt_LC.OpenDialog(WarehouseShipmentLine_LT.Count, CreatePrintjobLbl);
             end;
             SetLocationCode(LocationCode_L, WarehouseShipmentHeader_PT."Location Code");
+            CurrencyCode_L := WarehouseShipmentHeader_PT."BET FN Currency Code";
 
             repeat
                 // Pro Etikettentyp ein Etikettendruckauftrag
