@@ -285,7 +285,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
         ExtDocsVisible_G: Boolean;
         ExtDocsNewVisible_G: Boolean;
         ReturnReason_G: Code[10];
-        ReturnReasonText_G: Text[30];
+        ReturnReasonText_G: Text[100];
         PullBackVisible_G: Boolean;
 
     local procedure SetActionsVisible()

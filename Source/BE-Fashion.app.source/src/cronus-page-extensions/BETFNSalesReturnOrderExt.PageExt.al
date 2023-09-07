@@ -430,7 +430,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
         Cancel_G: Boolean;
         ExtDocsNewVisible_G: Boolean;
         ExtDocsVisible_G: Boolean;
-        ReturnReasonText_G: Text[80];
+        ReturnReasonText_G: Text[100];
         ItemNo2_G: Code[20];
 
     local procedure FastEntry(ItemNo2: Code[20]; ItemNo: Code[20])
