@@ -662,11 +662,10 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     procedure DeleteMediaOnColoursAssigned(BETFNFashionDocument: Record "BET FN Fashion Document")
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
-        Item: Record Item;
     begin
-        BETFNFashionDocument.TestField("Source Table", Database::Item);
-        Item.GetBySystemId(BETFNFashionDocument."Source SystemId");
-        BETFNColoursAssigned.Get(Item."No.", BETFNFashionDocument."Colour Code");
+        BETFNFashionDocument.TestField("Source Table", Database::"BET FN Colours Assigned");
+        BETFNColoursAssigned.LockTable();
+        BETFNColoursAssigned.GetBySystemId(BETFNFashionDocument."Source SystemId");
         if not IsNullGuid(BETFNColoursAssigned."Picture (Media)".MediaId()) then begin
             Clear(BETFNColoursAssigned."Picture (Media)");
             BETFNColoursAssigned.Modify();
@@ -713,7 +712,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         //     DeleteTenantMediaSet(ColoursAssigned."Picture (Media)".MediaId());
 
         Clear(BETFNColoursAssigned."Picture (Media)");
-        if BETFNFashionDocument."Default Picture" then
+        if BETFNFashionDocument."Default Picture" and (BETFNFashionDocument.Media.Count() > 0) then
             BETFNColoursAssigned."Picture (Media)".Insert(BETFNFashionDocument.Media.Item(1));
 
         BETFNColoursAssigned.Modify();
