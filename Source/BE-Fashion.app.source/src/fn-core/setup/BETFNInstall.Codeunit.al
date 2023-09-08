@@ -193,7 +193,7 @@ codeunit 5079258 "BET FN Install"
         ReportSelections.Reset();
         ReportSelections.SetRange(Usage, Usage);
         ReportSelections.SetRange(Sequence, '1');
-        ReportSelections.SetFilter("Report ID", '<>%1', ReportID);
+        ReportSelections.SetFilter("Report ID", '<>%1&<49999', ReportID); // #27324 only replace cronus reports
         if ReportSelections.FindFirst() then begin
             ReportSelections.Delete(true);
 
