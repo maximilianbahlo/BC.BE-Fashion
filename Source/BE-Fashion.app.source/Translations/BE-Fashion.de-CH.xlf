@@ -324586,14 +324586,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Created From Advice No - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 3532779703 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>Difference Amount IN INVOICE</source>
-          <target state="translated">Differenzbetrag zu IN INVOICE</target>
+          <source>Difference Amount IN INVOIC</source>
+          <target state="translated">Differenzbetrag zu IN INVOIC</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Diff Amt IN INVOIC - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 4088054643 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>Difference Qty. IN INVOICE</source>
-          <target state="translated">Differenzmenge zu IN INVOICE</target>
+          <source>Difference Qty. IN INVOIC</source>
+          <target state="translated">Differenzmenge zu IN INVOIC</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Diff Qty IN INVOIC - Property Caption</note>
         </trans-unit>
@@ -324712,26 +324712,26 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Identification Nos Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2487648701 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>IN INVOICE Line Discount %</source>
-          <target state="translated">IN INVOICE Zeilenrabatt %</target>
+          <source>IN INVOIC Line Discount %</source>
+          <target state="translated">IN INVOIC Zeilenrabatt %</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN IN INVOIC Line DiscPctg - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2024130899 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>IN INVOICE Amount</source>
-          <target state="translated">IN INVOICE Betrag</target>
+          <source>IN INVOIC Amount</source>
+          <target state="translated">IN INVOIC Betrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN IN INVOICE Amount - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 4078769025 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>IN INVOICE Direct Unit Cost</source>
-          <target state="translated">IN INVOICE EK-Preis</target>
+          <source>IN INVOIC Direct Unit Cost</source>
+          <target state="translated">IN INVOIC EK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN IN INVOICE Dir Ut Cst - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 3291595722 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
-          <source>IN INVOICE Qty.</source>
-          <target state="translated">IN INVOICE Menge</target>
+          <source>IN INVOIC Qty.</source>
+          <target state="translated">IN INVOIC Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN IN INVOICE Quantity - Property Caption</note>
         </trans-unit>

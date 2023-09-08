@@ -1282,14 +1282,14 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             BlankZero = true;
-            Caption = 'IN INVOICE Qty.';
+            Caption = 'IN INVOIC Qty.';
             DecimalPlaces = 0 : 5;
         }
         field(5407712; "BET FN Diff Qty IN INVOIC"; Decimal)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
-            Caption = 'Difference Qty. IN INVOICE';
+            Caption = 'Difference Qty. IN INVOIC';
             DecimalPlaces = 0 : 5;
         }
         field(5407713; "BET FN IN INVOICE Dir Ut Cst"; Decimal)
@@ -1298,7 +1298,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 2;
             BlankZero = true;
-            Caption = 'IN INVOICE Direct Unit Cost';
+            Caption = 'IN INVOIC Direct Unit Cost';
         }
         field(5407714; "BET FN IN INVOICE Amount"; Decimal)
         {
@@ -1306,20 +1306,20 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
             BlankZero = true;
-            Caption = 'IN INVOICE Amount';
+            Caption = 'IN INVOIC Amount';
         }
         field(5407715; "BET FN Diff Amt IN INVOIC"; Decimal)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
-            Caption = 'Difference Amount IN INVOICE';
+            Caption = 'Difference Amount IN INVOIC';
             DecimalPlaces = 2 : 5;
         }
         field(5407716; "BET FN IN INVOIC Line DiscPctg"; Decimal)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
-            Caption = 'IN INVOICE Line Discount %';
+            Caption = 'IN INVOIC Line Discount %';
             DecimalPlaces = 0 : 5;
             MaxValue = 100;
             MinValue = 0;

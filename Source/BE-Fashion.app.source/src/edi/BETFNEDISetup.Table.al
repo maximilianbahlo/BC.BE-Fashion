@@ -664,7 +664,7 @@ table 5079440 "BET FN EDI Setup"
         field(306; "Del. Date For. IN INVOICE Arch"; DateFormula)
         {
             DataClassification = CustomerContent;
-            Caption = 'Delete Date Formular IN INVOICE Archiv';
+            Caption = 'Delete Date Formular IN INVOIC Archiv';
             Description = 'BEDAV FL 09.02.17 - Löschen Archiv Daten';
         }
         field(307; "Del. Date For. IN INVRPT Arch."; DateFormula)
