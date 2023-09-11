@@ -326,6 +326,11 @@ page 5079200 "BET FN Fashion Setup"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the attachment type for external documents that is beeing used when taking a picture based on a sales document.';
                 }
+                field("Consider Returns in Sales Entries to Replenish"; Rec."CsdrRets in SalesEntrsToRplnsh")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if returns will be considered in "Sales Entries to Replenish".';
+                }
                 group("Mandatory Fields")
                 {
                     Caption = 'Mandatory Fields';

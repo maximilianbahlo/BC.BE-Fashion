@@ -1269,6 +1269,11 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Suppress Commit';
             InitValue = true;
         }
+        field(5594114; "CsdrRets in SalesEntrsToRplnsh"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Consider Returns in Sales Entries to Replenish';
+        }
     }
 
     keys

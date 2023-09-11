@@ -1223,13 +1223,16 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     var
         NOSSalesEntryToReplenish_LT: Record "BET FN NOS Sales Ent To Rplnsh";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         NextEntryNo_L: Integer;
     begin
         if CallFromItemLedgerEntry_P then begin
             if ItemLedgerEntry_PT."Entry Type" <> ItemLedgerEntry_PT."Entry Type"::Sale then
                 exit;
 
-            if ItemLedgerEntry_PT.Quantity > 0 then   //keine Retouren
+            BETFNFashionSetup.Get();
+
+            if (ItemLedgerEntry_PT.Quantity > 0) and (not BETFNFashionSetup."CsdrRets in SalesEntrsToRplnsh") then
                 exit;
 
             if ItemLedgerEntry_PT."BET FN Colour" = '' then // Buchung ohne FN Artikelvariante (Einrichtung in Fashion Setup)
