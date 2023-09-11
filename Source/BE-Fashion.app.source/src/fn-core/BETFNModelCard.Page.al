@@ -722,8 +722,6 @@ page 5138671 "BET FN Model Card"
                             BETFNAdmeasurementScale.SetRange("Item No.", Rec."No.");
                             if BETFNAdmeasurementScale.IsEmpty() then
                                 BETFNAdmeasurementScale.CreateAdmeasurement(Rec);
-                            Page.Run(Page::"BET FN Admeasurement Scale Lt", BETFNAdmeasurementScale);
-
                         end;
                     }
                     action(AdmScaleDesign)
@@ -732,13 +730,9 @@ page 5138671 "BET FN Model Card"
                         Caption = 'Design';
                         Tooltip = 'Design';
                         Image = Approve;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#22881 - Pending removal';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
                         RunObject = Page "BET FN Admeasurement Scale Lt";
                         RunPageLink = "Item No." = FIELD("No.");
+                        Visible = AdmScaleDesignVisible;
                     }
                     action(AdmScaleMonitoringNew)
                     {
@@ -2163,97 +2157,52 @@ page 5138671 "BET FN Model Card"
         CalculateStandardCost: Codeunit "Calculate Standard Cost";
         ItemAvailabilityFormsMgt: Codeunit "Item Availability Forms Mgt";
         ItemCostMgt: Codeunit ItemCostManagement;
-        [InDataSet]
         AdmScaleDesignNewVisible: Boolean;
-        [InDataSet]
+        AdmScaleDesignVisible: Boolean;
         AdmScaleMonitoringNewVisible: Boolean;
-        [InDataSet]
         AdmScaleMonitoringVisible: Boolean;
-        [InDataSet]
         BOMNewVisible: Boolean;
-        [InDataSet]
         BOMVisible: Boolean;
-        [InDataSet]
         CalcNewVisible: Boolean;
-        [InDataSet]
         CalcVisible: Boolean;
-        [InDataSet]
         ColourMatrixNewVisible: Boolean;
-        [InDataSet]
         ColourMatrixVisible: Boolean;
-        [InDataSet]
         ColourPosNewVisible: Boolean;
-        [InDataSet]
         ColourPosVisible: Boolean;
-        [InDataSet]
         DampenerPeriodEnable: Boolean;
-        [InDataSet]
         DampenerQtyEnable: Boolean;
-        [InDataSet]
         ExtDocsNewVisible: Boolean;
-        [InDataSet]
         ExtDocsVisible: Boolean;
-        [InDataSet]
         FDim1Editable: Boolean;
-        [InDataSet]
         FDim2Editable: Boolean;
-        [InDataSet]
         FDim3Editable: Boolean;
-        [InDataSet]
         FDim4Editable: Boolean;
-        [InDataSet]
         FDim5Editable: Boolean;
-        [InDataSet]
         FDim6Editable: Boolean;
-        [InDataSet]
         FDim7Editable: Boolean;
-        [InDataSet]
         FDim8Editable: Boolean;
-        [InDataSet]
         FDim9Editable: Boolean;
-        [InDataSet]
         FDim10Editable: Boolean;
-        [InDataSet]
         IncludeInventoryEnable: Boolean;
-        [InDataSet]
         LotAccumulationPeriodEnable: Boolean;
-        [InDataSet]
         MaterialNewVisible: Boolean;
-        [InDataSet]
         MaterialVisible: Boolean;
-        [InDataSet]
         MaximumInventoryEnable: Boolean;
-        [InDataSet]
         MaximumOrderQtyEnable: Boolean;
-        [InDataSet]
         MinimumOrderQtyEnable: Boolean;
-        [InDataSet]
         OrderMultipleEnable: Boolean;
-        [InDataSet]
         OverflowLevelEnable: Boolean;
-        [InDataSet]
         ProcessChainNewVisible: Boolean;
-        [InDataSet]
         ProcessChainVisible: Boolean;
-        [InDataSet]
         PropertiesNewVisible: Boolean;
-        [InDataSet]
         PropertiesVisible: Boolean;
-        [InDataSet]
         ReorderPointEnable: Boolean;
-        [InDataSet]
         ReorderQtyEnable: Boolean;
-        [InDataSet]
         ReschedulingPeriodEnable: Boolean;
-        [InDataSet]
         RoutingNewVisible: Boolean;
-        [InDataSet]
         RoutingVisible: Boolean;
-        [InDataSet]
         SafetyLeadTimeEnable: Boolean;
-        [InDataSet]
         SafetyStockQtyEnable: Boolean;
-        [InDataSet]
         TimeBucketEnable: Boolean;
         AverageCostACY: Decimal;
         AverageCostLCY: Decimal;
@@ -2356,9 +2305,9 @@ page 5138671 "BET FN Model Card"
         BETFNModelProperty: Record "BET FN Model Property";
         BETFNColourPosition: Record "BET FN Colour Position";
         BETFNColourPositionMatrix: Record "BET FN Colour Position Matrix";
+        BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
         BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt";
         BETFNCalculationHeader: Record "BET FN Calculation Header";
-        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         RecRef: RecordRef;
     begin
@@ -2431,12 +2380,15 @@ page 5138671 "BET FN Model Card"
         end;
 
         // Entwurf Maßtabelle
-        BETFNSizeRunsAssigned.Reset();
-        BETFNSizeRunsAssigned.SetRange("Item No.", Item."No.");
-        if BETFNSizeRunsAssigned.IsEmpty() then
-            AdmScaleDesignNewVisible := false
-        else
+        BETFNAdmeasurementScale.Reset();
+        BETFNAdmeasurementScale.SetRange("Item No.", Item."No.");
+        if BETFNAdmeasurementScale.IsEmpty() then begin
             AdmScaleDesignNewVisible := true;
+            AdmScaleDesignVisible := false;
+        end else begin
+            AdmScaleDesignNewVisible := false;
+            AdmScaleDesignVisible := true;
+        end;
 
         // Produktüberwachung Maßtabelle
         BETFNAdmeasProdDvlpmt.Reset();
