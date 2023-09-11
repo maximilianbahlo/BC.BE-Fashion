@@ -12,6 +12,8 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         PurchPostICPostingFunct_LC: Codeunit "BET FN Purch Post IC Post Func";
     begin
+        OnBeforeOnBeforeReleasePurchaseDoc(PurchaseHeader, PreviewMode);
+
         // [component-providing] Berechnung Kosten Einkaufskomponenten.
         ProductionMgt_LC.UpdatePurchHeaderComponentCost(PurchaseHeader, true);
 
@@ -20,6 +22,8 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
 
         // [intercompany] Prüfungen.
         PurchPostICPostingFunct_LC.CheckICDocument(PurchaseHeader);
+
+        OnBeforeOnAfterReleasePurchaseDoc(PurchaseHeader, PreviewMode);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", "OnAfterReleasePurchaseDoc", '', false, false)]
@@ -29,6 +33,8 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
         ReleasePurchDocumentFcts_LC: Codeunit "BET FN Release Purch Doc Funcs";
         EdiExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
     begin
+        OnAfterOnBeforeReleasePurchaseDoc(PurchaseHeader, PreviewMode, LinesWereModified);
+        
         if not PreviewMode then begin
             // [commission] Berechnung Provision.
             CommissionMgt_LC.CalculatePurchaseCommissionLines(PurchaseHeader);
@@ -39,6 +45,8 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
 
         // [cronus-object-functions] Status auf Purchase Lines setzen.
         ReleasePurchDocumentFcts_LC.SetStatusOnPurchLinesOnRelease_FN(PurchaseHeader, LinesWereModified);
+
+        OnAfterOnAfterReleasePurchaseDoc(PurchaseHeader, PreviewMode, LinesWereModified);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", "OnAfterReopenPurchaseDoc", '', false, false)]
@@ -96,6 +104,25 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
     begin
         // [item-distribution-purchase] Prüfen, ob Einkaufsverteiler existiert.
         ItemDistributionMgt_LC.CheckOpenItemDistribution(PurchaseHeader);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnBeforeReleasePurchaseDoc(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnAfterReleasePurchaseDoc(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterOnBeforeReleasePurchaseDoc(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean; var LinesWereModified: Boolean)
+    begin
+    end;
+
+    local procedure OnAfterOnAfterReleasePurchaseDoc(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean; var LinesWereModified: Boolean)
+    begin
     end;
 }
 

@@ -13,6 +13,8 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         SalesPostFunctions_LC: Codeunit "BET FN Sales Posting Functions";
         SalesPostICPostingFunct_LC: Codeunit "BET FN Sales Post IC Post Func";
     begin
+        OnBeforeOnBeforeReleaseSalesDoc(SalesHeader, PreviewMode, SkipCheckReleaseRestrictions);
+
         // [cronus-object-functions] Allgemeine FN Prüfungen.
         ReleaseSalesDocumentFcts_LC.GeneralFNChecks(SalesHeader);
 
@@ -32,6 +34,8 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
 
         // [intercompany] Prüfungen.
         SalesPostICPostingFunct_LC.CheckICDocument(SalesHeader);
+
+        OnBeforeOnAfterReleaseSalesDoc(SalesHeader, PreviewMode, SkipCheckReleaseRestrictions);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", "OnAfterReleaseSalesDoc", '', false, false)]
@@ -43,6 +47,8 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         BETFNPrepaymentFashionMgt: Codeunit "BET FN Prepayment Fashion Mgt";
         BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
     begin
+        OnAfterOnBeforeReleaseSalesDoc(SalesHeader, PreviewMode, LinesWereModified);
+
         if not PreviewMode then begin
             // [commission] Provisionszeilen erstellen.
             CommissionMgt_LC.CalculateSalesCommissionLines(SalesHeader);
@@ -64,6 +70,8 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         // [multi-channel] Create Warehouse Shipment.
         if not PreviewMode then
             BETFNMultiChannelMgt.CheckCreateWhseShipmentForSalesOrder(SalesHeader);
+        
+        OnAfterOnAfterReleaseSalesDoc(SalesHeader, PreviewMode, LinesWereModified);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", "OnAfterReopenSalesDoc", '', false, false)]
@@ -136,6 +144,25 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
     begin
         // [multi-channel] Check Availability / Item Request.
         BETFNMultiChannelMgt.CheckAvailabilityWithItemRequest(SalesHeader, IsHandled);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnBeforeReleaseSalesDoc(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; SkipCheckReleaseRestrictions: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnAfterReleaseSalesDoc(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; SkipCheckReleaseRestrictions: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterOnBeforeReleaseSalesDoc(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var LinesWereModified: Boolean)
+    begin
+    end;
+
+    local procedure OnAfterOnAfterReleaseSalesDoc(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var LinesWereModified: Boolean)
+    begin
     end;
 }
 
