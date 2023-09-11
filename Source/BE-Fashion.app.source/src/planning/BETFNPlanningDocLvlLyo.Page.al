@@ -11,6 +11,10 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
     SourceTable = "BET FN Planning Document Level";
     UsageCategory = None;
 
+    ObsoleteState = Pending;
+    ObsoleteTag = '22.5';
+    ObsoleteReason = '#19247 Pending removal - Page will be removed in future updates';
+
     layout
     {
         area(content)

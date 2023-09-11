@@ -1189,39 +1189,29 @@ page 5138653 "BET FN Planning View"
         }
         area(Promoted)
         {
-            group(Category_New)
+            actionref(TopDown_Promoted; TopDown)
             {
-                Caption = 'New';
-
-                actionref(TopDown_Promoted; TopDown)
-                {
-                }
             }
-            group(Category_Process)
+            actionref(LevelUp_Promoted; LevelUp)
             {
-                Caption = 'Process';
-
-                actionref(LevelUp_Promoted; LevelUp)
-                {
-                }
-                actionref(LevelDown_Promoted; LevelDown)
-                {
-                }
-                actionref(ShowDateLevel_Promoted; ShowDateLevel)
-                {
-                }
-                actionref(ChangeFilters_Promoted; ChangeFilters)
-                {
-                }
-                actionref(Previous_Promoted; Previous)
-                {
-                }
-                actionref(Next_Promoted; Next)
-                {
-                }
-                actionref(DefaultSorting_Promoted; DefaultSorting)
-                {
-                }
+            }
+            actionref(LevelDown_Promoted; LevelDown)
+            {
+            }
+            actionref(ShowDateLevel_Promoted; ShowDateLevel)
+            {
+            }
+            actionref(ChangeFilters_Promoted; ChangeFilters)
+            {
+            }
+            actionref(Previous_Promoted; Previous)
+            {
+            }
+            actionref(Next_Promoted; Next)
+            {
+            }
+            actionref(DefaultSorting_Promoted; DefaultSorting)
+            {
             }
         }
     }
@@ -1237,8 +1227,6 @@ page 5138653 "BET FN Planning View"
         SetRefCaptions();   // Vgl.-Captions anpassen
         ShowDim();
         CalculateSummary(Rec);
-
-        GetFixed();
     end;
 
     trigger OnAfterGetRecord()
@@ -2079,6 +2067,7 @@ page 5138653 "BET FN Planning View"
     procedure ChangeLayout()
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanDocLevelLayout_LP: Page "BET FN Plan Doc Lvl Layout";
         DocNo_L: Code[20];
         Vert_L: Integer;
     begin
@@ -2088,7 +2077,8 @@ page 5138653 "BET FN Planning View"
         Rec.FilterGroup(0);
 
         if PlanDocLevel_LT.Get(DocNo_L, Vert_L) then begin
-            Page.RunModal(Page::"BET FN Planning Doc Lvl Lyo", PlanDocLevel_LT);
+            PlanDocLevelLayout_LP.SetDocumentNo(DocNo_L);
+            PlanDocLevelLayout_LP.RunModal();
 
             PlanDocLevel_LT.Get(DocNo_L, Vert_L);
             UpdateLayout(PlanDocLevel_LT);

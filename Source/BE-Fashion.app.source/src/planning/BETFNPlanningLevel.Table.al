@@ -41,9 +41,8 @@ table 5138641 "BET FN Planning Level"
                 if xRec."Index Table No." <> Rec."Index Table No." then
                     if CheckUsed(xRec) then
                         Error(IndexAlreadyInUseErr);
-                if not Object_LT.Get(Object_LT."Object Type"::Table, '', "Index Table No.") then
+                if not Object_LT.Get(Object_LT."Object Type"::Table, "Index Table No.") then
                     Error(IndexTableNotFoundErr);
-                Object_LT.CalcFields("Object Caption");
                 "Index Description" := Object_LT."Object Caption";
             end;
         }
@@ -76,7 +75,7 @@ table 5138641 "BET FN Planning Level"
                 Field_LT.FilterGroup(2);
                 Field_LT.SetRange(TableNo, "Index Table No.");
                 Field_LT.FilterGroup(0);
-                if Page.RunModal(6521, Field_LT) = Action::LookupOK then
+                if Page.RunModal(Page::"Fields Lookup", Field_LT) = Action::LookupOK then
                     Validate("Primary Key Field No.", Field_LT."No.");
             end;
         }
@@ -94,7 +93,7 @@ table 5138641 "BET FN Planning Level"
                 Field_LT.FilterGroup(2);
                 Field_LT.SetRange(TableNo, "Index Table No.");
                 Field_LT.FilterGroup(0);
-                if Page.RunModal(6521, Field_LT) = Action::LookupOK then
+                if Page.RunModal(Page::"Fields Lookup", Field_LT) = Action::LookupOK then
                     Validate("Description Field No.", Field_LT."No.");
             end;
         }
@@ -112,7 +111,7 @@ table 5138641 "BET FN Planning Level"
                 Field_LT.FilterGroup(2);
                 Field_LT.SetRange(TableNo, Database::"BET FN Planning Statistic");
                 Field_LT.FilterGroup(0);
-                if Page.RunModal(6521, Field_LT) = Action::LookupOK then
+                if Page.RunModal(Page::"Fields Lookup", Field_LT) = Action::LookupOK then
                     Validate("Planning Statistic Field", Field_LT."No.");
             end;
         }
@@ -135,7 +134,7 @@ table 5138641 "BET FN Planning Level"
                 Field_LT.FilterGroup(2);
                 Field_LT.SetRange(TableNo, Database::"BET FN Planning Entry (DWH)");
                 Field_LT.FilterGroup(0);
-                if Page.RunModal(6521, Field_LT) = Action::LookupOK then
+                if Page.RunModal(Page::"Fields Lookup", Field_LT) = Action::LookupOK then
                     Validate("Export Field No.", Field_LT."No.");
             end;
         }
@@ -153,7 +152,7 @@ table 5138641 "BET FN Planning Level"
                 Field_LT.FilterGroup(2);
                 Field_LT.SetRange(TableNo, Database::"BET FN Fashion Statistic Entry");
                 Field_LT.FilterGroup(0);
-                if Page.RunModal(6521, Field_LT) = Action::LookupOK then
+                if Page.RunModal(Page::"Fields Lookup", Field_LT) = Action::LookupOK then
                     Validate("Fash. Stat. Entry Field", Field_LT."No.");
             end;
         }

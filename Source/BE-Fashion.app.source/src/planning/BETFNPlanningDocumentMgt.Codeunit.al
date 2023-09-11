@@ -331,6 +331,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    [Obsolete('Pending removal', '22.4')]
     procedure BufferIsValid(PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; PlanView_PT: Record "BET FN Planning View"): Boolean
     var
         PlanDocLevelNew_LT: Record "BET FN Planning Document Level";
@@ -451,7 +452,13 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         FoundLevel_L: Boolean;
         CheckAgain_L: Boolean;
         RelatedCode_L: Code[20];
+        IsHandled: Boolean;
+        BufferIsValidResult: Boolean;
     begin
+        OnBeforeBufferIsValid(PlanDocLevelBuffer_PT, PlanView_PT, PlanDoc_PT, PlanDocLevel_PT, BufferIsValidResult, IsHandled);
+        if IsHandled then
+            exit(BufferIsValidResult);
+
         //### durchlaufe alle höheren ebenen (vert. > akt. vert.) von UNTEN nach OBEN
         //### nimm jeweils PlanLevel der Ebene und PlanLevel der akt. Ebene
         //### prüfe, ob Zuordnung vorliegt; wenn ja: nimm diese Ebene zum Prüfen
@@ -1037,20 +1044,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
 
         Window_L.Close();
-
-        //### wenn Layout vorgegeben ist, dann Layout übernehmen:
-        if not PlanDoc_PT."Is Copy" then     //### 090701
-            if LayoutTemplate_LT.Get(PlanDoc_PT."Layout Template") then begin
-                RR_Template_L.GetTable(LayoutTemplate_LT);
-                RR_Doc_L.GetTable(PlanDoc_PT);
-                for i_L := 12010 to 15000 do
-                    if RR_Template_L.FieldExist(i_L) and RR_Doc_L.FieldExist(i_L) then begin
-                        FR_Template_L := RR_Template_L.Field(i_L);
-                        FR_Doc_L := RR_Doc_L.Field(i_L);
-                        FR_Doc_L.Value := FR_Template_L.Value();
-                    end;
-                RR_Doc_L.SetTable(PlanDoc_PT);
-            end;
 
         //### 070814 : nach dem Erstellen nochmal die Zeilen aller Ebenen (außer der untersten) prüfen,
         //###          ob auch eine entsprechende Zeile in der untersten Ebene (zum Speichern) existiert:
@@ -1650,13 +1643,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
         Evaluate(VertLevel_L, PlanView_RT.GetFilter("Planning Document Level"));
 
-        //### 090623 : für Kontrollbeleg separate Aktualisierungsfunktion
-        if (PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Control Document") then begin
-            UpdateViewDataControlDoc(PlanView_RT);
-            exit;
-        end;
-        //### ...090623
-
         PlanStat_LT.Get();
 
         //### Aktualisierung der View-Planwerte ("To Update (Plan)")
@@ -1723,12 +1709,9 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                       , "Plan EK Limit 3"
                                       , "Plan EK Limit 4"
                                       , "Plan EK Limit 5"
-
-                                      //### BEDAV ASH 150722...
                                       , "Plan VK Endbestand"
                                       , "Plan EK Endbestand"
                                       , "Plan Menge Endbestand"
-                                      //### ...BEDAV ASH 150722
                                       );
                 PlanView2_LT."Plan Sales Amount" := PlanStat_LT."Plan VK Umsatz";
                 PlanView2_LT."Plan Sales Discount" := PlanStat_LT."Plan VK Rabatt";
@@ -1800,6 +1783,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    [Obsolete('Pending removal', '22.4')]
     procedure UpdateViewDataControlDoc(var PlanView_RT: Record "BET FN Planning View")
     var
         PlanView1_LT: Record "BET FN Planning View";
@@ -1904,11 +1888,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                       , "Plan Target Qty. Purchase"
                                       , "Plan Target Sales Am. Net"
                                       , "Plan Target Discount Net"
-                                      //,"Plan Target Purch. Limit 1"
-                                      //,"Plan Target Purch. Limit 2"
-                                      //,"Plan Target Purch. Limit 3"
-                                      //,"Plan Target Purch. Limit 4"
-                                      //,"Plan Target Purch. Limit 5"
                                       );
                 PlanView2_LT."Plan Target Cost of Sales" := PlanStat_LT."Plan Target Cost of Sales";
                 PlanView2_LT."Plan Target Cost Am. Purch." := PlanStat_LT."Plan Target Cost Am. Purch.";
@@ -1920,12 +1899,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                 PlanView2_LT."Plan Target Sal. Am. Purch." := PlanStat_LT."Plan Target Sal. Am. Purch.";
                 PlanView2_LT."Plan Target Qty. Sale" := PlanStat_LT."Plan Target Qty. Sale";
                 PlanView2_LT."Plan Target Qty. Purchase" := PlanStat_LT."Plan Target Qty. Purchase";
-                //PlanView_LT."Plan Target Purch. Limit 1" := PlanStat_LT."Plan Target Purch. Limit 1";
-                //PlanView_LT."Plan Target Purch. Limit 2" := PlanStat_LT."Plan Target Purch. Limit 2";
-                //PlanView_LT."Plan Target Purch. Limit 3" := PlanStat_LT."Plan Target Purch. Limit 3";
-                //PlanView_LT."Plan Target Purch. Limit 4" := PlanStat_LT."Plan Target Purch. Limit 4";
-                //PlanView_LT."Plan Target Purch. Limit 5" := PlanStat_LT."Plan Target Purch. Limit 5";
-
 
                 //### Bestände separat, da auf Monatsebene nur letzter Monat:
                 //### Endbestand:
@@ -1960,9 +1933,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                       , "Plan Target Sales Init. Inv."
                                       , "Plan Target Qty. Init. Inv."
                                       );
-                //PlanView2_LT."Plan Cost Init. Inv." := PlanStat_LT."Plan EK Anfangsbestand";
-                //PlanView2_LT."Plan Sales Init. Inv." := PlanStat_LT."Plan VK Anfangsbestand";
-                //PlanView2_LT."Plan Qty. Init. Inv." := PlanStat_LT."Plan Menge Anfangsbestand";
                 PlanView2_LT."Plan Cost Init. Inv." := PlanView2_LT."Plan Cost Closing Inv."
                                                        + PlanView2_LT."Plan Cost of Sales"
                                                        - PlanView2_LT."Plan Cost Am. Purchase";
@@ -1977,11 +1947,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                                        + PlanView2_LT."Plan Qty. Sale"
                                                        - PlanView2_LT."Plan Qty. Purchase";
 
-
-                //### Anfangsbestand Planvorgabe:
-                //PlanView2_LT."Plan Target Cost Init. Inv." := PlanStat_LT."Plan Target Cost Init. Inv.";
-                //PlanView2_LT."Plan Target Sales Init. Inv." := PlanStat_LT."Plan Target Sales Init. Inv.";
-                //PlanView2_LT."Plan Target Qty. Init. Inv." := PlanStat_LT."Plan Target Qty. Init. Inv.";
                 //### geht so nicht, Rückwärtsrechnung notwendig:
                 PlanView2_LT."Plan Target Cost Init. Inv." := PlanView2_LT."Plan Target Cost Closing Inv."
                                                               + PlanView2_LT."Plan Target Cost of Sales"
@@ -3148,6 +3113,11 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeImportPlanningValues(BETFNPlanningDocument: Record "BET FN Planning Document"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeBufferIsValid(BETFNPlanningDocLvlBuf: Record "BET FN Planning Doc Lvl Buf"; BETFNPlanningView: Record "BET FN Planning View"; BETFNPlanningDocument: Record "BET FN Planning Document"; BETFNPlanningDocumentLevel: Record "BET FN Planning Document Level"; var BufferIsValidResult: Boolean; var IsHandled: Boolean)
     begin
     end;
 }
