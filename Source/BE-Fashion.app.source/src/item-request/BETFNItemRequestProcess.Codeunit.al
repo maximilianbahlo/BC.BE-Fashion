@@ -14,7 +14,7 @@ codeunit 5079298 "BET FN Item Request Process"
 
     var
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
-        ReleaseTransfer: Boolean;
+        GotItemRequestSetup: Boolean;
 
     /// <summary>
     /// Cancel the outstanding quantity of one item request line or disable the cancellation again.
@@ -71,7 +71,7 @@ codeunit 5079298 "BET FN Item Request Process"
                 CreateTransferLine(TransferHeader, TransferLine, BETFNItemRequestLine, IsForwarding);
             until BETFNItemRequestLine.Next() = 0;
 
-            if ReleaseTransfer then
+            if CheckReleaseTransferOrder() then
                 ReleaseTransferOrder(TransferHeader);
         end;
     end;
@@ -149,13 +149,13 @@ codeunit 5079298 "BET FN Item Request Process"
         Error(NoOutstQtyErr, BETFNItemRequestHeader."No.")
     end;
 
-    local procedure CheckReleaseTransferOrder();
+    local procedure CheckReleaseTransferOrder(): Boolean
     begin
-        BETFNItemRequestSetup.Get();
-        if BETFNItemRequestSetup."Release Transfer Orders" = true then
-            ReleaseTransfer := true
+        GetItemRequestSetup();
+        if BETFNItemRequestSetup."Release Transfer Orders" then
+            exit(true)
         else
-            ReleaseTransfer := false;
+            exit(false);
     end;
 
     local procedure Code(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
@@ -181,7 +181,6 @@ codeunit 5079298 "BET FN Item Request Process"
         ShippingAgentCode: Code[10];
         ShippingAgentServiceCode: Code[10];
     begin
-
         TransferHeader.Reset();
         TransferHeader.Init();
         TransferHeader."No." := '';
@@ -230,26 +229,24 @@ codeunit 5079298 "BET FN Item Request Process"
 
         if IsForwarding then
             // based on existing but forwarded transfer order
-            TransferLine.Validate(Quantity, BETFNItemRequestLine."Outstanding Quantity")
-        else begin
+            TransferLine.Validate(Quantity, BETFNItemRequestLine.Quantity)
+        else
             // new transfer order that is crated from a item request line and not from a forwarding process.
+            if BETFNItemRequestLine."Canceled Quantity" = 0 then
+                TransferLine.Validate(Quantity, BETFNItemRequestLine.Quantity)
             // new transfer order must contain the outstanding qty but not the qty that is already contained in existing transfer orders.
-            BETFNItemRequestLine.CalcFields("Quantity In Transfer Orders");
-            ShippedQuantity := GetShippedQty(BETFNItemRequestLine);
-            TransferLine.Validate(Quantity, BETFNItemRequestLine."Outstanding Quantity" - (BETFNItemRequestLine."Quantity In Transfer Orders" - ShippedQuantity));
-        end;
+            else
+                TransferLine.Validate(Quantity, BETFNItemRequestLine."Canceled Quantity");
 
         TransferLine.Validate("BET FN Source Type", Database::"BET FN Item Request Line");
         TransferLine.Validate("BET FN Source No", BETFNItemRequestLine."Document No.");
         TransferLine.Validate("BET FN Source Line No", BETFNItemRequestLine."Line No.");
-
         TransferLine.Insert();
 
         BETFNItemRequestLine."Target Type" := Database::"Transfer Header";
         BETFNItemRequestLine."Target No." := TransferLine."Document No.";
         BETFNItemRequestLine."Target Line No." := TransferLine."Line No.";
         BETFNItemRequestLine.Validate("Expected Receipt Date", TransferLine."Receipt Date");
-
         BETFNItemRequestLine.Modify();
     end;
 
@@ -278,6 +275,9 @@ codeunit 5079298 "BET FN Item Request Process"
                 BETFNItemRequestLine.Reset();
                 BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
                 BETFNItemRequestLine.SetRange("Transfer-from Code", TempLocationBuffer.Code);
+                BETFNItemRequestLine.SetRange(Canceled, false);
+                BETFNItemRequestLine.CalcFields("Quantity In Transfer Orders");
+                BETFNItemRequestLine.SetFilter("Quantity In Transfer Orders", '<>%1', BETFNItemRequestLine.Quantity);
                 BETFNItemRequestLine.SetFilter("Outstanding Quantity", '>0');
                 CreateTransferOrder(BETFNItemRequestHeader, BETFNItemRequestLine, false);
                 Counter := Counter + 1;
@@ -313,5 +313,12 @@ codeunit 5079298 "BET FN Item Request Process"
         TransferLine.SetRange("Line No.", BETFNItemRequestLine."Line No.");
         TransferLine.CalcSums("Quantity Shipped");
         exit(TransferLine."Quantity Shipped")
+    end;
+
+    local procedure GetItemRequestSetup()
+    begin
+        if not GotItemRequestSetup then
+            BETFNItemRequestSetup.Get();
+        GotItemRequestSetup := true;
     end;
 }

@@ -29,7 +29,11 @@ page 5232651 "BET FN Item Request Setup"
             group("Transfer Options")
             {
                 Caption = 'Transfer Options';
-                field("Tranfer-from Location Calc."; Rec."Tranfer-from Location Calc.")
+                field("Forward Cancel Transfer Order"; Rec."Forward Cancel Transfer Order")
+                {
+                    ToolTip = 'Specifies if the transfer order should be forwarded to another location calculated by "Forwarding Calculation" after the item request got rejected.';
+                }
+                field("Tranfer-from Location Calc."; Rec."Tranfer-from Location Calc.") // 
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies which interface codeunit is used to calculate the transfer-from locations.';

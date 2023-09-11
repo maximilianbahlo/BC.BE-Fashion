@@ -24,7 +24,7 @@ table 5079288 "BET FN Item Request Setup"
         field(4; "Tranfer-from Location Calc."; Enum "BET FN Item Request Loc Calc")
         {
             DataClassification = CustomerContent;
-            Caption = 'Tranfer-from Location Calc.';
+            Caption = 'Forwarding Calculation';
         }
         field(5; "Item Request Nos."; Code[20])
         {
@@ -96,6 +96,11 @@ table 5079288 "BET FN Item Request Setup"
             DataClassification = CustomerContent;
             Caption = 'Phone No. mandatory';
             InitValue = true;
+        }
+        field(27; "Forward Cancel Transfer Order"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Forward Canceled Transfer Order';
         }
     }
 

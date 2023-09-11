@@ -90,12 +90,16 @@ codeunit 5407844 "BET FN T5740TransferHeaderEH"
     var
         BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
         BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
+        BETFNRejTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
     begin
         // [scancheck] [pmde] Finish Scan Check if Transfer Header was created from a Pull Back Scan Request
         BETFNPullBackMgt.FinishTransferScan(TransferHeader);
 
         // [scancheck] [pmde] Finish Scan Check if Transfer Header was created from a Restacking Scan Request
         BETFNRestackingMgt.FinishScan(TransferHeader);
+
+        // [Item-request] Reject Item Request if Transfer Header was created from an Item Request
+        BETFNRejTransferOrderMgt.RejectItemRequestOnDeleteTransferHeader(TransferHeader);
     end;
 }
 

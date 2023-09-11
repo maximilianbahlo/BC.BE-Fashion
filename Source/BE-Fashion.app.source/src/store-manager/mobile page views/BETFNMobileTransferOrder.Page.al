@@ -472,8 +472,8 @@ page 5407574 "BET FN Mobile Transfer Order"
                 action("BET FN Reject Item Request Def")
                 {
                     ApplicationArea = All;
-                    Caption = 'Reject definitively';
-                    ToolTip = 'Reject this transfer order definitively. Do not forward the request to the next location. The Outstanding Qty. will be cancelled on the item request.';
+                    Caption = 'Reject';
+                    ToolTip = 'Reject this Transfer Order. If you modified the quantity and the requested quantity differs than you will reject partly otherwise completely.';
                     Image = Cancel;
                     Visible = Rec."BET FN Source Type2" = Rec."BET FN Source Type2"::"Item Request";
 
@@ -481,7 +481,6 @@ page 5407574 "BET FN Mobile Transfer Order"
                     var
                         RejectTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
                     begin
-                        RejectTransferOrderMgt.SetCancelTransferOrderDefinitively(true);
                         RejectTransferOrderMgt.Run(Rec);
                     end;
                 }

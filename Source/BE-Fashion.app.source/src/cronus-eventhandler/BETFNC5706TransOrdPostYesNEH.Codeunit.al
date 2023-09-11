@@ -8,7 +8,11 @@ codeunit 5407877 "BET FN C5706TransOrdPostYesNEH"
     local procedure OnBeforePost_FN(var TransHeader: Record "Transfer Header"; var IsHandled: Boolean)
     var
         TransfOrderPostYesNoFun_LC: Codeunit "BET FN TransOrd PostYesNo Func";
+        BETFNRejTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
     begin
+        // [item-request] Check if
+        BETFNRejTransferOrderMgt.CheckRejectOnBeforeTransferOrderPost(TransHeader);
+        
         // [cronus-object-functions] Buchung mit SuppressCommit. Ersetzt codeunit 5706 "TransferOrder-Post (Yes/No).
         TransfOrderPostYesNoFun_LC.TransferOrderPostYesNo_FN(TransHeader, IsHandled);
     end;

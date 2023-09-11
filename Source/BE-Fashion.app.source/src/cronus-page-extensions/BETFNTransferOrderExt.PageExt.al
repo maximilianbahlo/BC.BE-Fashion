@@ -333,23 +333,27 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                     Caption = 'Reject and forward';
                     ToolTip = 'Reject this transfer order and forward it to the next location. A new transfer order will be created and linked to the item request.';
                     Image = Cancel;
-                    Visible = RejectItemRequestTransferOrderVisible;
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '22.4';
+                    ObsoleteReason = '#27363 Pending removal - action will be removed in future updates';
+                    Visible = false;
 
                     trigger OnAction()
                     begin
-                        RejectItemRequestTransferOrderAndForward();
+                        ;// RejectItemRequestTransferOrderAndForward();
                     end;
                 }
                 action("BET FN Reject Item Request Def")
                 {
                     ApplicationArea = All;
-                    Caption = 'Reject definitively';
-                    ToolTip = 'Reject this transfer order definitively. Do not forward the request to the next location. The Outstanding Qty. will be cancelled on the item request.';
+                    Caption = 'Reject';
+                    ToolTip = 'Reject this Transfer Order. If you modified the quantity and the requested quantity differs than you will reject partly otherwise completely.';
                     Image = Cancel;
+                    Visible = RejectItemRequestTransferOrderVisible;
 
                     trigger OnAction()
                     begin
-                        RejectItemRequestTransferOrderDefinitively();
+                        RejectItemRequestTransferOrder();
                     end;
                 }
             }
@@ -423,26 +427,18 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
 
     #region [item-request]
 
-    local procedure RejectItemRequestTransferOrderAndForward()
+    local procedure RejectItemRequestTransferOrder()
     var
-        RejectTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
+        BETFNRejTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
     begin
-        RejectTransferOrderMgt.Run(Rec);
-    end;
-
-    local procedure RejectItemRequestTransferOrderDefinitively()
-    var
-        RejectTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
-    begin
-        RejectTransferOrderMgt.SetCancelTransferOrderDefinitively(true);
-        RejectTransferOrderMgt.Run(Rec);
+        BETFNRejTransferOrderMgt.Run(Rec);
     end;
 
     local procedure ShowRejectItemRequestTransferOrder()
     var
-        RejectTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
+        BETFNRejTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
     begin
-        RejectTransferOrderMgt.ShowRejectTransferRequest(Rec, RejectItemRequestTransferOrderVisible);
+        BETFNRejTransferOrderMgt.ShowRejectTransferRequest(Rec, RejectItemRequestTransferOrderVisible);
     end;
 
     #endregion [item-request]
