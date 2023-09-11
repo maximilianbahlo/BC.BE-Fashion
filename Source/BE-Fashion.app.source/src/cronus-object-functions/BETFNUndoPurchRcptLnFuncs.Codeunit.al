@@ -16,7 +16,7 @@ codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
         Item_LT: Record Item;
     begin
         // beterna SKe 12.07.2019
-        // FN-Felder füllen in COD5813 Undo Purchase Receipt Line PostItemJournalLine()
+        //Fill fashion fields inCOD5813 Undo Purchase Receipt Line PostItemJournalLine()
         ItemJournalLine_PT."Item Category Code" := PurchRcptLine_PT."Item Category Code";
         //ItemJournalLine_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
         ItemJournalLine_PT."BET FN Colour" := PurchRcptLine_PT."BET FN Colour";
@@ -60,7 +60,7 @@ codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
     procedure FillFNFieldsInInsertNewReceiptLine(var NewPurchRcptLine_PT: Record "Purch. Rcpt. Line"; OldPurchRcptLine_PT: Record "Purch. Rcpt. Line")
     begin
         // beterna SKe 12.07.2019
-        // FN-Felder füllen in COD5813 Undo Purchase Receipt Line InsertNewReceiptLine()
+        //Fill fashion fields inCOD5813 Undo Purchase Receipt Line InsertNewReceiptLine()
         NewPurchRcptLine_PT."BET FN Amount" := -OldPurchRcptLine_PT."BET FN Amount";
         NewPurchRcptLine_PT."BET FN Amount LCY" := -OldPurchRcptLine_PT."BET FN Amount LCY";
 

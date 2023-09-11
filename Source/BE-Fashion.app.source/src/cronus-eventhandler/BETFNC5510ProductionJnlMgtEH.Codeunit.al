@@ -9,7 +9,7 @@ codeunit 5407885 "BET FN C5510ProductionJnlMgtEH"
     var
         ProductionJournalMgtFcts_LC: Codeunit "BET FN Prod Jnl Mgt Funcs";
     begin
-        // [cronus-object-functions] FN-Felder füllen in COD5510 Production Journal Mgt InsertConsumptionJnlLine().
+        // [cronus-object-functions]Fill fashion fields inCOD5510 Production Journal Mgt InsertConsumptionJnlLine().
         ProductionJournalMgtFcts_LC.FillFNFieldsInInsertConsumptionJnlLine(ItemJournalLine, ProdOrderComp, ProdOrderLine, Level);
     end;
 }

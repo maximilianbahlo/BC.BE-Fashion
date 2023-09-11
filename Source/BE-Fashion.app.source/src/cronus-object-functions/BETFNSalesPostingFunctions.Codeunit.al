@@ -76,7 +76,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     procedure FillFNFieldsInPostItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; SalesLine: Record "Sales Line")
     begin
         // beterna SKe 24.04.2019
-        // FN-Felder füllen in PostItemJnlLine(). Ausgelagert aus CU80: statt "QtyToBeInvoiced" mit -"Invoiced Quantity".
+        //Fill fashion fields inPostItemJnlLine(). Ausgelagert aus CU80: statt "QtyToBeInvoiced" mit -"Invoiced Quantity".
         if ItemJournalLine."Invoiced Quantity" <> 0 then begin
             ItemJournalLine."BET FN Real Gs Sales Pr LCY" := SalesLine."BET FN Real Gs Sales Pr LCY";
 
@@ -92,7 +92,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     procedure FillFNFieldsInInsertPurchRcptLine_FN(PurchRcptHeader: Record "Purch. Rcpt. Header"; PurchOrderLine: Record "Purchase Line"; var PurchRcptLine: Record "Purch. Rcpt. Line")
     begin
         // beterna SKe 24.04.2019
-        // FN-Felder füllen in InsertPurchRcptLine().
+        //Fill fashion fields inInsertPurchRcptLine().
         if PurchRcptLine.Quantity <> 0 then
             PurchRcptLine."Item Charge Base Amount" := Round(PurchOrderLine."Line Amount" / PurchOrderLine.Quantity * PurchRcptLine.Quantity);
         PurchRcptLine."BET FN Currency Code Normal" := PurchRcptHeader."Currency Code";
@@ -102,14 +102,14 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     procedure FillFNFieldsInInsertPurchRcptHeader_FN(PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header"; var PurchRcptHeader: Record "Purch. Rcpt. Header")
     begin
         // beterna SKe 24.04.2019
-        // FN-Felder füllen in InsertPurchRcptHeader().
+        //Fill fashion fields inInsertPurchRcptHeader().
         PurchRcptHeader."BET FN Received Not Invoiced" := true;
     end;
 
     procedure FillFNFieldsInInsertReturnReceiptLine_FN(var ReturnRcptLine: Record "Return Receipt Line"; ReturnRcptHeader: Record "Return Receipt Header"; SalesLine: Record "Sales Line")
     begin
         // beterna SKe 24.04.2019
-        // FN-Felder füllen in InsertReturnReceiptLine().
+        //Fill fashion fields inInsertReturnReceiptLine().
         ReturnRcptLine."BET FN Currency Code Normal" := ReturnRcptHeader."Currency Code";
     end;
 
@@ -118,7 +118,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SalesLine2: Record "Sales Line";
     begin
         // beterna SKe 24.04.2019
-        // FN-Felder füllen in InsertShipmentLine().
+        //Fill fashion fields inInsertShipmentLine().
         SalesShipmentLine."BET FN Currency Code Normal" := SalesShipmentHeader."Currency Code";
         SalesShipmentLine."BET FN Amount LCY" := CalcAmountLCYSalesShptLine_FN(SalesLine, SalesShipmentLine);
 
@@ -159,7 +159,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     procedure FillFNFieldsInCreatePrepaymentLines_FN(var TempPrepmtSalesLine: Record "Sales Line" temporary; var TempSalesLine: Record "Sales Line" temporary; SalesHeader: Record "Sales Header")
     begin
         // beterna SKe 25.04.2019
-        // FN-Felder füllen in CreatePrepaymentLines().
+        //Fill fashion fields inCreatePrepaymentLines().
         if not SalesHeader."Compress Prepayment" then begin
             TempPrepmtSalesLine.Description := TempSalesLine.Description;
             TempPrepmtSalesLine."Description 2" := TempSalesLine."Description 2";
@@ -243,7 +243,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     procedure FillFNFieldsInInitAssocItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line")
     begin
         // beterna SKe 25.04.2019
-        // FN-Felder füllen in InitAssocItemJnlLine().
+        //Fill fashion fields inInitAssocItemJnlLine().
         //"Product Group Code" := PurchaseLine."Product Group Code";  // beterna CLI 09.12.2018
         ItemJournalLine."BET FN Colour" := PurchaseLine."BET FN Colour";
         ItemJournalLine."BET FN Statistic Colour Code" := PurchaseLine."BET FN Statistic Colour Code";
@@ -385,7 +385,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
         // beterna SKe 06.05.2019
-        // FN-Felder füllen in InitAssocItemJnlLine().
+        //Fill fashion fields inInitAssocItemJnlLine().
         BEWarehouseSetup.Get();
         if BEWarehouseSetup."Fashion Whse. Entry Posting" then begin
             ItemJnlLine."BET FN Warehouse Source Type" := Database::"Sales Line";

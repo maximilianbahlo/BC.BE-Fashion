@@ -14,10 +14,10 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         // [fn-core] Show error if cronus posting codeunit is used without commit.
         BETFNSalesPostFunctions.ShowNoSuppressCommitError(CommitIsSuppressed);
 
-        // [cronus-object-functions] Allgemeine FN Prüfungen.
+        // [cronus-object-functions] General FN checks.
         BETFNSalesPostFunctions.CheckBeforeSalesPost_FN(SalesHeader);
 
-        // [customer-block] Prüfen, ob Debitor geblockt ist.
+        // [customer-block] Check whether the customer is blocked.
         BETFNCustomerBlockReasonMgt.CheckCustomerBlockedOnBeforePostSalesDoc(SalesHeader);
 
         // [consignment]
@@ -32,16 +32,16 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
         BETFNConsgtReturnMgt: Codeunit "BET FN Consgt. Return Mgt";
     begin
-        // [edi] EDI-Belege (OUT INVOIC) nach Sales Post exportieren.
+        // [edi] Export EDI documents (OUT INVOIC) to Sales Post.
         BETFNEDIExportMgt.EDIExportAfterSalesPost_FN(SalesHeader, SalesShptHdrNo, SalesInvHdrNo, SalesCrMemoHdrNo);
 
-        // [cronus-object-functions] "Shipped Not Invoiced" auf Verkaufslieferung setzen.
+        // [cronus-object-functions] Set “Shipped Not Invoiced” to sales shipment.
         BETFNSalesPostFunctions.SetShippedNotInvoicedOnSalesShptHeader(SalesShptHdrNo, SalesInvHdrNo);
 
-        // [transfer-customer] Innercompanybelege für Umlagerungsdebitoren buchen.
+        // [transfer-customer] Post innercompany documents for transfer customers.
         BETFNTransferCustomerMgt.PostInnerCompanyDocuments(SalesHeader);
 
-        // [cronus-object-functions] "Returned Not Credited" auf Rücksendung setzen
+        // [cronus-object-functions] Post innercompany documents for stock transfer customers.
         BETFNSalesPostFunctions.SetReturnedNotCreditedOnReturnReceiptHeader(RetRcpHdrNo, SalesCrMemoHdrNo);
 
         // [consignment]
@@ -53,7 +53,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNWHSPostWhseJnlLineBatch: Codeunit "BET FN Whse Posting Mgt";
     begin
-        // [general-whs] WHS PSB Lagerplatzprüfung.
+        // [general-whs] WHS PSB bin check.
         BETFNWHSPostWhseJnlLineBatch.SalesHeaderCheckBinMandantoryLocation(SalesHeader);
     end;
 
@@ -63,10 +63,10 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         BETFNWhseFreightCostMgt: Codeunit "BET FN Warehouse Frt Cst Mgt";
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
-        // [transfer-customer] FN-Felder füllen auf Sales Invoice Line
+        // [transfer-customer] Fill fashion fields in Sales Invoice Line.
         BETFNSalesPostFunctions.BeforeInsertInvLineFromSalesLine_FN(SalesInvLine, SalesInvHeader, SalesLine);
 
-        // [freight-costs] Geb. WA Nebenkosten anlegen/addieren.
+        // [freight-costs] Create/add additional costs for posted warehouse receipt.
         BETFNWhseFreightCostMgt.UpdateInvQtyInPostedWhseAdditionalCosts(SalesInvLine);
     end;
 
@@ -75,7 +75,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
     begin
-        // [commission] Provisionsposten errichten für Verkaufsrechnung.
+        // [commission] Create commission entries for sales invoice.
         BETFNCommissionMgt.CreateCommissionEntrySalesInv(SalesInvLine, SalesInvHeader, SalesLine);
     end;
 
@@ -84,7 +84,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
     begin
-        // [commission] Bei Buchung einer Provisionsgutschrift Provisionsposten als gebucht markieren.
+        // [commission] When posting a commission credit memo, mark the commission entry item as posted.
         BETFNCommissionMgt.SetSalesCommissionHeaderPosted(SalesCrMemoHeader, SalesHeader);
     end;
 
@@ -93,7 +93,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
-        // [cronus-object-functions] FN Felder füllen in Sales Invoice Line.
+        // [cronus-object-functions] Fill FN fields in Sales Invoice Line.
         BETFNSalesPostFunctions.BeforeInsertCrMemoLineFromSalesLine_FN(SalesCrMemoLine, SalesCrMemoHeader, SalesLine);
     end;
 
@@ -102,7 +102,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNCommissionMgt: Codeunit "BET FN Commission Mgt";
     begin
-        // [commission] Provisionsposten errichten für Verkaufsgutschrift.
+        // [commission] Create commission entries for sales credit memo.
         BETFNCommissionMgt.CreateCommissionEntrySalesCrMemo(SalesCrMemoLine, SalesCrMemoHeader, SalesLine);
     end;
 
@@ -111,7 +111,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
-        // [cronus-object-functions] Fashion Felder auf Verkauslieferkopf füllen.
+        // [cronus-object-functions] Fill fashion fields on sales shipment header.
         BETFNSalesPostFunctions.BeforeInsertShptHeaderFromSalesHeader_FN(SalesShptHeader, SalesHeader);
     end;
 
@@ -120,7 +120,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
-        // [cronus-object-functions] Leere Zeilen abfiltern im Verkauf.
+        // [cronus-object-functions] Filter out empty lines in sales.
         BETFNSalesPostFunctions.FilterEmptySalesLines(SalesLine, SalesHeader);
     end;
 
@@ -129,7 +129,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
-        // [cronus-object-functions] FN-Felder füllen auf Purchase Receipt Line.
+        // [cronus-object-functions] Fill fashion fields in Purchase Receipt Line.
         BETFNSalesPostFunctions.FillFNFieldsInInsertPurchRcptLine_FN(PurchRcptHeader, PurchOrderLine, PurchRcptLine);
     end;
 
@@ -138,7 +138,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
-        // [cronus-object-functions] FN-Felder füllen auf Purchase Receipt Header.
+        // [cronus-object-functions] Fill fashion fields inPurchase Receipt Header.
         BETFNSalesPostFunctions.FillFNFieldsInInsertPurchRcptHeader_FN(PurchaseHeader, SalesHeader, PurchRcptHeader);
     end;
 
@@ -151,7 +151,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         // [cronus-object-functions] FN-Felder füllen auf Return Receipt Line.
         BETFNSalesPostFunctions.FillFNFieldsInInsertReturnReceiptLine_FN(ReturnRcptLine, ReturnRcptHeader, SalesLine);
 
-        // [invoiced-qty] Bei direkter Fakturierung & Lieferung einer VK-Reklamation auch Quantity in Invoice füllen.
+        // [invoiced-qty] For direct invoicing & delivery of a sales return order, also fill "Quantity in Invoice".
         BETFNInvoicedQtyMgt.SetQtyInCrMemoFieldsForShipAndInvoice(ReturnRcptLine);
     end;
 
@@ -173,7 +173,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         // [cronus-object-functions] FN-Felder füllen auf Sales Shipment Line.
         BETFNSalesPostFunctions.FillFNFieldsInInsertShipmentLine_FN(SalesShptLine, SalesShptHeader, SalesLine, PostedWhseShipmentLine);
 
-        // [invoiced-qty] Bei direkter Fakturierung & Liefrung eines VK-Auftrages auch Quantity in Invoice füllen.
+        // [invoiced-qty] For direct invoicing & delivery of a sales order, also fill "Quantity in Invoice".
         BETFNInvoicedQtyMgt.SetQtyInInvoiceFieldsForShipAndInvoice(SalesShptLine);
     end;
 
@@ -200,7 +200,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
-        // [cronus-object-functions] Erstellung einer Verkaufsgutschrift aus Rücksendung.
+        // [cronus-object-functions] Creating a sales credit memo from return shipment.
         BETFNSalesPostFunctions.CheckSalesCrMemoCreation(SalesHeader, ReturnReceiptHeader);
     end;
 
@@ -219,7 +219,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         BETFNSalesPostICPostingFunct: Codeunit "BET FN Sales Post IC Post Func";
     begin
         if not PreviewMode then
-            // [intercompany] IC Outbox Transactions erstellen.
+            // [intercompany] Create IC Outbox Transactions.
             BETFNSalesPostICPostingFunct.CreateICOutboxTransaction(SalesHeader, SalesShipmentHeader, SalesInvoiceHeader, SalesCrMemoHeader, WhseShip);
     end;
 
@@ -229,7 +229,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         BETFNSalesPostICPostingFunct: Codeunit "BET FN Sales Post IC Post Func";
     begin
         if not PreviewMode then
-            // [intercompany] IC: Prüfung auf "IC Source No."/Verarbeitung der IC Inbox.
+            // [intercompany] Check if "IC Source No." exists and process IC Inbox.
             BETFNSalesPostICPostingFunct.CheckICSourceNo(SalesHeader);
     end;
 
@@ -238,7 +238,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNSalesPostICPostingFunct: Codeunit "BET FN Sales Post IC Post Func";
     begin
-        // [intercompany] Cronus-Standard deaktivieren.
+        // [intercompany] Disable Cronus-Standard.
         BETFNSalesPostICPostingFunct.DeactivateSendICDocument(SalesHeader, ModifyHeader, IsHandled);
     end;
 
@@ -247,7 +247,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNSalesPostICPostingFunct: Codeunit "BET FN Sales Post IC Post Func";
     begin
-        // [intercompany] Cronus-Standard deaktivieren.
+        // [intercompany] Disable Cronus-Standard.
         BETFNSalesPostICPostingFunct.DeactivateUpdateHandledICInboxTransaction(SalesHeader, IsHandled);
     end;
 
@@ -256,7 +256,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
-        // [transfer-customer] Buchungsfunktion Umlagerungsdebitor.
+        // [transfer-customer] Posting function transfer customer.
         BETFNTransferCustomerMgt.PostTransfer(SalesHeader, SalesLine, QtyToBeShipped, QtyToBeShippedBase, QtyToBeInvoiced, QtyToBeInvoicedBase, ItemLedgShptEntryNo, ItemChargeNo, TrackingSpecification, IsATO, CommitIsSuppressed, IsHandled);
     end;
 
@@ -265,7 +265,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
-        // [transfer-customer] Abeichende posting flags für Auftrag für Umlagerungsdebitor setzen.
+        // [transfer-customer] Set different posting flags for order for transfer customer.
         BETFNTransferCustomerMgt.SetPostingFlags(SalesHeader);
     end;
 
@@ -274,7 +274,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
-        // [transfer-customer] Buchung für Umlagerungsdebitor deaktivieren.
+        // [transfer-customer] Deactivate posting for transfer customer.
         BETFNTransferCustomerMgt.DisableForTransferCustomer(SalesHeader, IsHandled);
     end;
 
@@ -283,7 +283,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
-        // [transfer-customer] Buchung für Umlagerungsdebitor deaktivieren.
+        // [transfer-customer] Deactivate posting for transfer customer.
         BETFNTransferCustomerMgt.DisableForTransferCustomer(SalesHeader, IsHandled);
     end;
 
@@ -292,7 +292,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
-        // [transfer-customer] Buchung für Umlagerungsdebitor deaktivieren.
+        // [transfer-customer] Deactivate posting for transfer customer.
         BETFNTransferCustomerMgt.DisableForTransferCustomer(SalesHeader, IsHandled);
     end;
 
@@ -301,7 +301,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
-        // [transfer-customer] Buchung für Umlagerungsdebitor deaktivieren.
+        // [transfer-customer] Deactivate posting for transfer customer.
         BETFNTransferCustomerMgt.DisableForTransferCustomer(SalesHeader, IsHandled);
     end;
 
@@ -310,7 +310,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
-        // [transfer-customer] Buchung für Umlagerungsdebitor deaktivieren.
+        // [transfer-customer] Deactivate posting for transfer customer.
         BETFNTransferCustomerMgt.DisableForTransferCustomer(SalesHeader, IsHandled);
     end;
 
@@ -328,7 +328,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
-        // [transfer-customer] Buchung für Umlagerungsdebitor deaktivieren.
+        // [transfer-customer] Deactivate posting for transfer customer.
         BETFNTransferCustomerMgt.DisableForTransferCustomer(SalesHeader, IsHandled);
     end;
 
@@ -346,7 +346,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
-        // [transfer-customer] Buchung für Umlagerungsdebitor deaktivieren.
+        // [transfer-customer] Deactivate posting for transfer customer.
         BETFNTransferCustomerMgt.DisableForTransferCustomer(SalesHeader, IsHandled);
     end;
 
@@ -356,7 +356,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     var
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
-        // FN-Felder füllen vor Buchung der ItemJnlLine
+        // Fill FN fields before posting the ItemJnlLine
         BETFNSalesPostingFunctions.FillFNFieldsInPostItemJnlLine_FN(ItemJournalLine, SalesLine);
     end;
 

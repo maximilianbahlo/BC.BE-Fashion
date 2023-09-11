@@ -83,7 +83,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
     begin
-        // [cronus-object-functions] FN-Felder füllen in InsertReceiptHeader().
+        // [cronus-object-functions]Fill fashion fields inInsertReceiptHeader().
         PurchPostFunctions_LC.FillFNFieldsInInsertReceiptHeader(PurchRcptHeader, PurchaseHeader);
     end;
 
@@ -93,7 +93,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
-        // [cronus-object-functions] FN-Felder füllen in Return Shipment Line InsertReturnShipmentLine().
+        // [cronus-object-functions]Fill fashion fields inReturn Shipment Line InsertReturnShipmentLine().
         PurchPostFunctions_LC.FillFNFieldsInInsertReturnShipmentLine(ReturnShptLine, ReturnShptHeader);
 
         // [invoiced-qty] Bei direkter Fakturierung & Lieferung einer EK-Reklamation auch Quantity in Cr. Memo füllen.

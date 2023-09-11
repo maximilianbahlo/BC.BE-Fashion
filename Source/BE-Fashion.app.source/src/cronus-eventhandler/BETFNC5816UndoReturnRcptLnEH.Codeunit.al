@@ -9,7 +9,7 @@ codeunit 5407881 "BET FN C5816UndoReturnRcptLnEH"
     var
         UndoReturnReceiptLineFcts_LC: Codeunit "BET FN Undo Ret Rcpt Ln Funcs";
     begin
-        // [cronus-object-functions] FN-Felder füllen in COD5816 Undo Return Receipt Line PostItemJournalLine().
+        // [cronus-object-functions]Fill fashion fields inCOD5816 Undo Return Receipt Line PostItemJournalLine().
         UndoReturnReceiptLineFcts_LC.FillFNFieldsInPostItemJnlLine(ItemJournalLine, ReturnReceiptLine);
     end;
 }

@@ -9,7 +9,7 @@ codeunit 5407880 "BET FN C5813UndoPurchRcptLnEH"
     var
         UndoPurchReceiptLineFcts_LC: Codeunit "BET FN Undo PurchRcpt Ln Funcs";
     begin
-        // [cronus-object-functions] FN-Felder füllen in COD5813 Undo Purchase Receipt Line PostItemJournalLine_PT().
+        // [cronus-object-functions]Fill fashion fields inCOD5813 Undo Purchase Receipt Line PostItemJournalLine_PT().
         UndoPurchReceiptLineFcts_LC.FillFNFieldsInPostItemJnlLine(ItemJournalLine, PurchRcptHeader, PurchRcptLine);
     end;
 
@@ -18,7 +18,7 @@ codeunit 5407880 "BET FN C5813UndoPurchRcptLnEH"
     var
         UndoPurchReceiptLineFcts_LC: Codeunit "BET FN Undo PurchRcpt Ln Funcs";
     begin
-        // [cronus-object-functions] FN-Felder füllen in COD5813 Undo Purchase Receipt Line InsertNewReceiptLine().
+        // [cronus-object-functions]Fill fashion fields inCOD5813 Undo Purchase Receipt Line InsertNewReceiptLine().
         UndoPurchReceiptLineFcts_LC.FillFNFieldsInInsertNewReceiptLine(NewPurchRcptLine, OldPurchRcptLine);
     end;
 

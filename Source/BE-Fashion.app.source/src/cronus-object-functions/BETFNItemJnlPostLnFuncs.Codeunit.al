@@ -19,7 +19,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     procedure FillFNFieldsInInsertCapValueEntry(var ValueEntry_PT: Record "Value Entry"; ItemJnlLine_PT: Record "Item Journal Line")
     begin
         // beterna SKe 30.04.2019
-        // FN-Felder füllen in InsertCapValueEntry().
+        //Fill fashion fields inInsertCapValueEntry().
         ValueEntry_PT."Location Code" := ItemJnlLine_PT."Location Code";
 
         if (ItemJnlLine_PT."Entry Type" = ItemJnlLine_PT."Entry Type"::Transfer) then
@@ -33,7 +33,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     procedure FillFNFieldsInApplyItemLedgEntry(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; var OldItemLedgerEntry_PT: Record "Item Ledger Entry")
     begin
         // beterna SKe 02.05.2019
-        // FN-Felder füllen in FillFNFieldsOnApplyItemLedgEntry().
+        //Fill fashion fields inFillFNFieldsOnApplyItemLedgEntry().
         if not ItemLedgerEntry_PT.Positive then begin
             ItemLedgerEntry_PT."BET FN Source Purchaser Code" := OldItemLedgerEntry_PT."BET FN Source Purchaser Code";
             ItemLedgerEntry_PT."BET FN Source Purchase Date" := OldItemLedgerEntry_PT."BET FN Source Purchase Date";
@@ -84,7 +84,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     procedure FillFNFieldsInInsertPhysInventoryEntry(var PhysInvtLedgEntry_PT: Record "Phys. Inventory Ledger Entry"; ItemJournalLine_PT: Record "Item Journal Line")
     begin
         // beterna SKe 03.05.2019
-        // FN-Felder füllen in InsertPhysInventoryEntry().
+        //Fill fashion fields inInsertPhysInventoryEntry().
         // EDI / [consignment]
         PhysInvtLedgEntry_PT."BET FN Retail Consignment Type" := ItemJournalLine_PT."BET FN Retail Consignment Type";
         // [consignment] BEDAV CZ 12.02.16
@@ -132,7 +132,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     procedure FillFNFieldsInInsertApplEntry(var ItemApplnEntry_PT: Record "Item Application Entry"; ItemLedgEntry_PT: Record "Item Ledger Entry"; OldItemLedgEntry_PT: Record "Item Ledger Entry")
     begin
         // beterna SKe 03.05.2019
-        // FN-Felder füllen in InsertApplEntry().
+        //Fill fashion fields inInsertApplEntry().
         // BruttoLagerwert bei Umlagerung
         if (ItemLedgEntry_PT."Entry Type" = ItemLedgEntry_PT."Entry Type"::Transfer) and
           (ItemApplnEntry_PT.Quantity > 0) then
@@ -142,7 +142,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     procedure FillFNFieldsInInitValueEntry(var ValueEntry_PT: Record "Value Entry"; ItemJournalLine_PT: Record "Item Journal Line")
     begin
         // beterna SKe 03.05.2019
-        // FN-Felder füllen in InitValueEntry().
+        //Fill fashion fields inInitValueEntry().
         ValueEntry_PT."BET FN Contact No" := ItemJournalLine_PT."BET FN Contact No";  // beterna USC 10.11.17 #1012
     end;
 
@@ -197,7 +197,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     procedure FillFNFieldsInInsertValueEntry(var ValueEntry_PT: Record "Value Entry"; ItemJournalLine_PT: Record "Item Journal Line"; var ItemLedgerEntry_PT: Record "Item Ledger Entry")
     begin
         // beterna SKe 03.05.2019
-        // FN-Felder füllen in FillFNFieldsOnInsertValueEntry().
+        //Fill fashion fields inFillFNFieldsOnInsertValueEntry().
         ValueEntry_PT."BET FN Colour" := ItemLedgerEntry_PT."BET FN Colour";
         ValueEntry_PT."BET FN Size Run" := ItemLedgerEntry_PT."BET FN Size Run";
         ValueEntry_PT."BET FN Size" := ItemLedgerEntry_PT."BET FN Size";
@@ -373,7 +373,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         Sign_L: Integer;
     begin
         // beterna SKe 02.05.2019
-        // FN-Felder füllen in InsertCorrValueEntry().
+        //Fill fashion fields inInsertCorrValueEntry().
         // BEDAV DAN 10.10.16
         // Ermittlung von Sign, da Wert nicht übergeben wird..
         case true of
@@ -401,7 +401,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     end;
 
     /// <summary>
-    /// FN-Felder füllen in InitItemLedgEntry().
+    ///Fill fashion fields inInitItemLedgEntry().
     /// </summary>
     /// <param name="NewItemLedgEntry_PT"></param>
     /// <param name="ItemJournalLine_PT"></param>

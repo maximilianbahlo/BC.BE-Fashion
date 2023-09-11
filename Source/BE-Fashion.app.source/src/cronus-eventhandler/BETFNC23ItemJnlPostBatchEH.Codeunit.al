@@ -9,7 +9,7 @@ codeunit 5407757 "BET FN C23ItemJnlPostBatchEH"
     var
         WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
     begin
-        // [general-whs] FN Prüfung auf Lagerplatzpflicht
+        // [general-whs] check if bin is required
         WHSGoodDataMgt_LC.CheckBinForItemJnlLine(ItemJnlLine, true);
     end;
 

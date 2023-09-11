@@ -25,7 +25,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         Item_LT: Record Item;
     begin
         // beterna CLI 12.10.2018
-        // FN-Felder füllen in CopyFromSalesLine().
+        //Fill fashion fields inCopyFromSalesLine().
         ItemJournalLine_PT."BET FN VAT Prod Posting Group" := SalesLine_PT."VAT Prod. Posting Group";
         // FN WHS
         BEWarehouseSetup_LT.Get();
@@ -94,7 +94,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
     begin
         // beterna CLI 12.10.2018
-        // FN-Felder füllen in CopyFromPurchLine().
+        //Fill fashion fields inCopyFromPurchLine().
         ItemJournalLine_PT."BET FN VAT Prod Posting Group" := PurchLine_PT."VAT Prod. Posting Group";
         // FN WHS
         BEWarehouseSetup_LT.Get();
@@ -212,7 +212,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     procedure FillFNFieldsInItemJnlLineFromSalesHeader(var ItemJournalLine_PT: Record "Item Journal Line"; SalesHeader_PT: Record "Sales Header")
     begin
         // beterna SKe 24.04.2019
-        // FN-Felder füllen in CopyFromSalesLine().
+        //Fill fashion fields inCopyFromSalesLine().
         ItemJournalLine_PT."Salespers./Purch. Code" := SalesHeader_PT."Salesperson Code";
         ItemJournalLine_PT."BET FN Contact No" := SalesHeader_PT."Sell-to Contact No.";
         // BEDAV THK 23.04.14

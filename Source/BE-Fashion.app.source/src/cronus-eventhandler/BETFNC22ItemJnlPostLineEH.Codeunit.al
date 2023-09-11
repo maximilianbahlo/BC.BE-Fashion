@@ -10,7 +10,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
     begin
-        // [cronus-object-functions] FN-Prüfungen vor Buchung einer Item Journal Line.
+        // [cronus-object-functions] FN checks before posting an Item Journal Line..
         ItemJnlPostLineFunctions_LC.CheckBeforePostItemJnlLine_FN(ItemJournalLine);
 
         // [consignment] Prevent false item postings
@@ -22,7 +22,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     var
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
     begin
-        // [cronus-object-functions] FN-Felder füllen in InitItemLedgEntry().
+        // [cronus-object-functions] Fill FN fields in InitItemLedgEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInitItemLedgEntry(NewItemLedgEntry, ItemJournalLine);
     end;
 
@@ -37,22 +37,22 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
     begin
-        // [consignment] check if consignment application is in place
+        // [consignment] check if consignment application is in place.
         BETFNConsignmentMgt.CheckConsignmentApplication(ItemLedgerEntry);
 
-        // [stock-value] VK Lagerwertposten errichten
+        // [stock-value] Create Stock Value Entries.
         StockValueEntriesMgt_LC.InsertEntriesFromItemLedgerEntry(ItemLedgerEntry);
 
-        // [edi] EDI Export Posten errichten
+        // [edi] Create EDI Export Entries.
         ItemJnlPostLineFunctions_LC.CreateEDIExportEntriesFromItemLedgerEntry(ItemLedgerEntry, ItemJournalLine);
 
-        // [replenishment] NOS Abverkaufsposten zum Nachsortieren errichten
+        // [replenishment] Create NOS Entries to replenis.
         ReplenishmentMgt_LC.InsertSalesQtyToReplenish(true, ItemLedgerEntry, ReplenishmentLineDummy_LT);
 
-        // [advice] [LDIFF] Lieferdifferenzen errichten
+        // [advice] [LDIFF] Set up delivery discrepancies.
         AdviceMgt_LC.UpdateStatisticTables(ItemLedgerEntry);
 
-        // [in-season-controlling] In-Season Artikelverfolgung
+        // [in-season-controlling] In-Season Item tracking.
         InSeasonControllingMgt_LC.UpdateStatisticTables(ItemLedgerEntry); // beterna FD 29.10.2021
         InSeasonControllingMgt_LC.InsertInSeasonFromItemLedgerEntry(ItemLedgerEntry);
     end;
@@ -62,7 +62,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     var
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
     begin
-        // [cronus-object-functions] FN-Felder füllen in InsertTransferEntry().
+        // [cronus-object-functions] Fill FN fields in InsertTransferEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertTransferEntry(NewItemLedgerEntry, OldItemLedgerEntry, ItemJournalLine);
     end;
 
@@ -71,7 +71,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     var
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
     begin
-        // [cronus-object-functions] FN-Felder füllen in InsertValueEntry().
+        // [cronus-object-functions] Fill FN fields in InsertValueEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertValueEntry(ValueEntry, ItemJournalLine, ItemLedgerEntry);
     end;
 
@@ -80,7 +80,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     var
         StockValueEntriesMgt_LC: Codeunit "BET FN Stock Value Entries Mgt";
     begin
-        // [stock-value] VK Lagerwertposten errichten.
+        // [stock-value] Create Stock Value Entries.
         StockValueEntriesMgt_LC.InsertEntriesFromItemLedgerEntry(NewItemLedgerEntry);
     end;
 
@@ -89,7 +89,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     var
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
     begin
-        // [cronus-object-functions] FN-Felder füllen in InsertCorrValueEntry().
+        // [cronus-object-functions] Fill FN fields in InsertCorrValueEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertCorrValueEntry(NewValueEntry, OldValueEntry);
     end;
 
@@ -99,10 +99,10 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
         OUTINVRPTMgt_LC: Codeunit "BET FN OUT INVRPT Mgt";
     begin
-        // [cronus-object-functions] FN-Felder füllen in InsertPhysInventoryEntry().
+        // [cronus-object-functions] Fill FN fields in InsertPhysInventoryEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertPhysInventoryEntry(PhysInventoryLedgerEntry, ItemJournalLine);
 
-        // [edi] EDI Export Posten für Out INVRPT erstellen.
+        // [edi] Create EDI Export Entry for OUT INVRPT.
         OUTINVRPTMgt_LC.CreateOutInvrptEntryPhysInventoryFromPhysEntry(PhysInventoryLedgerEntry);
     end;
 
@@ -111,7 +111,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     var
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
     begin
-        // [cronus-object-functions] FN-Felder füllen in InsertCapValueEntry().
+        // [cronus-object-functions] Fill FN fields in InsertCapValueEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertCapValueEntry(ValueEntry, ItemJnlLine);
     end;
 
@@ -120,7 +120,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     var
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
     begin
-        // [cronus-object-functions] FN-Felder füllen in FillFNFieldsOnApplyItemLedgEntry().
+        // [cronus-object-functions] Fill FN fields in FillFNFieldsOnApplyItemLedgEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInApplyItemLedgEntry(ItemLedgerEntry, OldItemLedgerEntry);
     end;
 
@@ -129,7 +129,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     var
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
     begin
-        // [cronus-object-functions] Prüfung auf negativen Bestand bei Item Tracking Code.
+        // [cronus-object-functions] Check for negative inventory w. Item Tracking Code.
         ItemJnlPostLineFunctions_LC.CheckIfNegativInventoryallowed(ItemLedgerEntry, ItemJournalLine);
     end;
 
@@ -138,7 +138,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     var
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
     begin
-        // [cronus-object-functions] FN-Felder füllen in InitValueEntry().
+        // [cronus-object-functions] Fill FN fields in InitValueEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInitValueEntry(ValueEntry, ItemJournalLine);
     end;
 
@@ -146,7 +146,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     var
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
     begin
-        // [cronus-object-functions] zusätzliche FN-Prüfungen in CheckItemTrackingInfo().
+        // [cronus-object-functions] additional FN tests in CheckItemTrackingInfo().
         ItemJnlPostLineFunctions_LC.CheckItemTrackingInfo_FN(ItemJnlLine_PT, TrackingSpecification_PT, SNInfoRequired_P, LotInfoRequired_P);
     end;
 
@@ -155,7 +155,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     var
         ItemJnlPostLineFunctions_LC: Codeunit "BET FN Item Jnl Post Ln Funcs";
     begin
-        // [cronus-object-functions] FN-Felder füllen in ItemApplnEntry().
+        // [cronus-object-functions] Fill fashion fields inItemApplnEntry().
         ItemJnlPostLineFunctions_LC.FillFNFieldsInInsertApplEntry(ItemApplicationEntry, GlobalItemLedgerEntry, OldItemLedgerEntry);
     end;
 

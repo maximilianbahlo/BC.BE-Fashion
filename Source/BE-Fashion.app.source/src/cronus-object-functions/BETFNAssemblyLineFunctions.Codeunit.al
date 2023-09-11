@@ -153,7 +153,7 @@ codeunit 5079418 "BET FN Assembly Line Functions"
     end;
 
     /// <summary>
-    /// FN-Felder füllen in PostItemConsumption().
+    ///Fill fashion fields inPostItemConsumption().
     /// </summary>
     /// <param name="AssemblyHeader_PT"></param>
     /// <param name="AssemblyLine_PT"></param>
@@ -185,7 +185,7 @@ codeunit 5079418 "BET FN Assembly Line Functions"
     end;
 
     /// <summary>
-    /// FN-Felder füllen in PostItemOutput().
+    ///Fill fashion fields inPostItemOutput().
     /// </summary>
     /// <param name="ItemJournalLine_PT"></param>
     /// <param name="AssemblyHeader_PT"></param>

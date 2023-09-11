@@ -9,7 +9,7 @@ codeunit 5407886 "BET FN C333ReqWkshMakeOrderEH"
     var
         ReqWkshMakeOrderFcts_LC: Codeunit "BET FN Req Wksh Make Ord Funcs";
     begin
-        // [cronus-object-functions] FN-Felder füllen in COD333 Req. Wksh.-Make Order InitPurchOrderLine().
+        // [cronus-object-functions]Fill fashion fields inCOD333 Req. Wksh.-Make Order InitPurchOrderLine().
         ReqWkshMakeOrderFcts_LC.FillFNFieldsInInitPurchOrderLine(PurchaseLine, RequisitionLine);
     end;
 }

@@ -9,7 +9,7 @@ codeunit 5407748 "BET FN C5814UndoReturnShptLnEH"
     var
         UndoRetShipLineFunctions_LC: Codeunit "BET FN Undo Ret Shpt Ln Funcs";
     begin
-        // [cronus-object-functions] FN-Felder füllen in PostItemJnlLine_PT().
+        // [cronus-object-functions]Fill fashion fields inPostItemJnlLine_PT().
         UndoRetShipLineFunctions_LC.FillFNFieldsInPostItemJnlLine(ReturnShipmentLine, ItemJournalLine);
     end;
 

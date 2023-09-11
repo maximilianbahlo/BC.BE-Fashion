@@ -14,7 +14,7 @@ codeunit 5138685 "BET FN Prod Jnl Mgt Funcs"
     procedure FillFNFieldsInInsertConsumptionJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; ProdOrderComp_PT: Record "Prod. Order Component"; ProdOrderLine_PT: Record "Prod. Order Line"; Level_P: Integer)
     begin
         // beterna KWE 15.07.2019
-        // FN-Felder füllen in InsertConsumptionJnlLine().
+        //Fill fashion fields inInsertConsumptionJnlLine().
         ItemJournalLine_PT.Validate("Variant Code", ProdOrderComp_PT."Variant Code");
     end;
 }

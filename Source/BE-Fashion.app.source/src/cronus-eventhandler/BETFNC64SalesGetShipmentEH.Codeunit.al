@@ -9,7 +9,7 @@ codeunit 5407738 "BET FN C64SalesGetShipmentEH"
     var
         SalesGetShipmentFunctions_LC: Codeunit "BET FN Sales Get Shpt Funcs";
     begin
-        // [cronus-object-functions] SETCURRENTKEY auf zu holenden Lieferzeilen setzen (Performance).
+        // [cronus-object-functions] Set SETCURRENTKEY on shipment lines to be fetched (performance).
         SalesGetShipmentFunctions_LC.SetSalesShpLineFilters_FN(SalesShptLine);
     end;
 
@@ -18,8 +18,8 @@ codeunit 5407738 "BET FN C64SalesGetShipmentEH"
     var
         SalesGetShipmentFunctions_LC: Codeunit "BET FN Sales Get Shpt Funcs";
     begin
-        // [cronus-object-functions] FN-Funktion vor Übernahme der Verkaufslieferzeilen in die Verkaufsrechnung.
-        // Übernahme der FN Felder von Verkaufslieferkopf auf Verkaufskopf.
+        // [cronus-object-functions] FN function before transferring the sales shipment lines to the sales invoice.
+        // Transfer of the FN fields from sales shipment header to sales header.
         SalesGetShipmentFunctions_LC.ProcessOnBeforeTransferLineToSalesDoc(SalesShipmentHeader, SalesShipmentLine, SalesHeader, TransferLine);
     end;
 
@@ -28,7 +28,7 @@ codeunit 5407738 "BET FN C64SalesGetShipmentEH"
     var
         WhseFreightCostMgt_LC: Codeunit "BET FN Warehouse Frt Cst Mgt";
     begin
-        // [freight-costs] Frachtkostenberechnung bei Übernahme der Verkaufslieferzeilen in eine Verkaufsrechnung.
+        // [freight-costs] Freight cost calculation when transferring the sales shipment lines to a sales invoice.
         WhseFreightCostMgt_LC.ProcessFreightCosts(SalesHeader);
     end;
 }

@@ -9,7 +9,7 @@ codeunit 5407888 "BET FN C900AssemblyPostEH"
     var
         AssemblyLineFunctions_LC: Codeunit "BET FN Assembly Line Functions";
     begin
-        // [cronus-object-functions] FN-Felder füllen in codeunit 900 "Assembly-Post" PostItemConsumption().
+        // [cronus-object-functions]Fill fashion fields incodeunit 900 "Assembly-Post" PostItemConsumption().
         AssemblyLineFunctions_LC.FillFNFieldsInPostItemConsumption(AssemblyHeader, AssemblyLine, ItemJournalLine);
     end;
 
@@ -18,7 +18,7 @@ codeunit 5407888 "BET FN C900AssemblyPostEH"
     var
         AssemblyLineFunctions_LC: Codeunit "BET FN Assembly Line Functions";
     begin
-        // [cronus-object-functions] FN-Felder füllen in codeunit 900 "Assembly-Post" PostItemOutput().
+        // [cronus-object-functions]Fill fashion fields incodeunit 900 "Assembly-Post" PostItemOutput().
         AssemblyLineFunctions_LC.FillFNFieldsInPostItemOutput(ItemJournalLine, AssemblyHeader);
     end;
 }

@@ -73,7 +73,7 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
     begin
-        // [cronus-object-functions] FN-Felder füllen in Posted Whse. Ship. Header CreatePostedShptHeader()
+        // [cronus-object-functions]Fill fashion fields inPosted Whse. Ship. Header CreatePostedShptHeader()
         BETFNWhsePostShptFuncs.FillFNFieldsInCreatePostedShptHeader(PostedWhseShipmentHeader, WarehouseShipmentHeader);
 
         // [fashion-documents] Externe Dokumente kopieren.

@@ -14,7 +14,7 @@ codeunit 5138682 "BET FN Undo Ret Rcpt Ln Funcs"
     procedure FillFNFieldsInPostItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; ReturnReceiptLine_PT: Record "Return Receipt Line")
     begin
         // beterna SKe 15.07.2019
-        // FN-Felder füllen in COD5816 Undo Return Receipt Line PostItemJournalLine()
+        //Fill fashion fields inCOD5816 Undo Return Receipt Line PostItemJournalLine()
         ItemJournalLine_PT."Item Category Code" := ReturnReceiptLine_PT."Item Category Code";
         //ItemJournalLine_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
         ItemJournalLine_PT."BET FN Colour" := ReturnReceiptLine_PT."BET FN Colour";

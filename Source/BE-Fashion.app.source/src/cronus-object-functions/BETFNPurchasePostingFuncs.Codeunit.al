@@ -177,7 +177,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     procedure FillFNFieldsInInsertReceiptHeader(var PurchRcptHeader_PT: Record "Purch. Rcpt. Header"; PurchaseHeader_PT: Record "Purchase Header")
     begin
         // beterna SKe 07.05.2019
-        // FN-Felder füllen in InsertReceiptHeader().
+        //Fill fashion fields inInsertReceiptHeader().
         PurchRcptHeader_PT."BET FN Vendor Invoice No" := PurchaseHeader_PT."Vendor Invoice No.";
         PurchRcptHeader_PT."BET FN Received Not Invoiced" := true;
     end;

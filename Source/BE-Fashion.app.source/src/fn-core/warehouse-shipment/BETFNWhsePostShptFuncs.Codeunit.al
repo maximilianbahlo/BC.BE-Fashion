@@ -128,7 +128,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     end;
 
     /// <summary>
-    /// FN-Felder füllen in Posted Whse. Ship. Header CreatePostedShptHeader()
+    ///Fill fashion fields inPosted Whse. Ship. Header CreatePostedShptHeader()
     /// </summary>
     /// <param name="PostedWhseShipmentHeader_PT"></param>
     /// <param name="WhseShptHeader_PT"></param>

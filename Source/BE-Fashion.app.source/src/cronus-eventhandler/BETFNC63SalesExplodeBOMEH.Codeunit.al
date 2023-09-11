@@ -9,7 +9,7 @@ codeunit 5407640 "BET FN C63SalesExplodeBOMEH"
     var
         SalesExplodeBOMFunctions_LC: Codeunit "BET FN Sales Explode BOM Funcs";
     begin
-        // [cronus-object-functions] Prüfen: BOM kann nur aufgelöst werden, wenn Variantencode angegeben ist.
+        // [cronus-object-functions] Check: BOM can only be resolved if variant code is specified.
         SalesExplodeBOMFunctions_LC.CheckVariantCodeInSalesLine(SalesLine);
     end;
 
@@ -18,7 +18,7 @@ codeunit 5407640 "BET FN C63SalesExplodeBOMEH"
     var
         SalesExplodeBOMFunctions_LC: Codeunit "BET FN Sales Explode BOM Funcs";
     begin
-        // [cronus-object-functions] BOM filtern bei Artikelvariantenpflicht in Stückliste/BOM.
+        // [cronus-object-functions] Filter BOM if item variants are required in the parts list/BOM.
         SalesExplodeBOMFunctions_LC.SetBOMFilters(BOMComponent, SalesLine);
     end;
 
@@ -27,7 +27,7 @@ codeunit 5407640 "BET FN C63SalesExplodeBOMEH"
     var
         SalesExplodeBOMFunctions_LC: Codeunit "BET FN Sales Explode BOM Funcs";
     begin
-        // [cronus-object-functions] BOM filtern bei Artikelvariantenpflicht in Stückliste/BOM.
+        // [cronus-object-functions] Filter BOM if item variants are required in the parts list/BOM.
         SalesExplodeBOMFunctions_LC.SetBOMFilters(BOMComponent, SalesLine);
     end;
 
@@ -36,7 +36,7 @@ codeunit 5407640 "BET FN C63SalesExplodeBOMEH"
     var
         SalesExplodeBOMFunctions_LC: Codeunit "BET FN Sales Explode BOM Funcs";
     begin
-        // [cronus-object-functions] Prüfen: BOM kann nur aufgelöst werden, wenn Variantencode angegeben ist.
+        // [cronus-object-functions] Check: BOM can only be resolved if variant code is specified.
         SalesExplodeBOMFunctions_LC.CheckVariantCodeInBOM(BOMComponent);
     end;
 

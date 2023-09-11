@@ -14,7 +14,7 @@ codeunit 5079423 "BET FN Undo Ret Shpt Ln Funcs"
     procedure FillFNFieldsInPostItemJnlLine(ReturnShptLine_PT: Record "Return Shipment Line"; var ItemJnlLine_PT: Record "Item Journal Line")
     begin
         // beterna SKe 21.06.2019
-        // FN-Felder füllen in PostItemJnlLine_PT().
+        //Fill fashion fields inPostItemJnlLine_PT().
         ItemJnlLine_PT."Item Category Code" := ReturnShptLine_PT."Item Category Code";
         //ItemJnlLine_PT."Product Group Code" := "Product Group Code";  // beterna CLI 09.12.2018
         ItemJnlLine_PT."BET FN Colour" := ReturnShptLine_PT."BET FN Colour";
