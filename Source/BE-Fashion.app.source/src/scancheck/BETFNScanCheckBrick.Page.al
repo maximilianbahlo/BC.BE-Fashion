@@ -91,31 +91,31 @@ page 5407685 "BET FN Scan Check Brick"
             {
                 Caption = 'Further Input';
                 Visible = NeedFurtherInput;
-                field("Vendor Shipment No."; VendorShipmentNo_G)
+                field("Vendor Shipment No."; ScanCheckHeader_GT."Vendor Shipment No.")
                 {
                     Tooltip = 'Specifies the Vendor Shipment No.';
                     Caption = 'Vendor Shipment No.';
                     ApplicationArea = All;
                     Visible = VendorShipmentNoVis_G;
 
-                    trigger OnValidate()
-                    begin
-                        ScanCheckHeader_GT."Vendor Shipment No." := VendorShipmentNo_G;
-                        ScanCheckHeader_GT.Modify();
-                    end;
+                    // trigger OnValidate()
+                    // begin
+                    //     ScanCheckHeader_GT."Vendor Shipment No." := VendorShipmentNo_G;
+                    //     ScanCheckHeader_GT.Modify();
+                    // end;
                 }
-                field("Vendor Cr. Memo No."; VendorCrMemoNo)
+                field("Vendor Cr. Memo No."; ScanCheckHeader_GT."Vendor Cr. Memo No.")
                 {
                     Tooltip = 'Specifies the Vendor Cr. Memo No.';
                     Caption = 'Vendor Cr. Memo No.';
                     ApplicationArea = All;
                     Visible = VendorCrMemoNoVisible;
 
-                    trigger OnValidate()
-                    begin
-                        ScanCheckHeader_GT."Vendor Cr. Memo No." := VendorCrMemoNo;
-                        ScanCheckHeader_GT.Modify();
-                    end;
+                    // trigger OnValidate()
+                    // begin
+                    //     ScanCheckHeader_GT."Vendor Cr. Memo No." := VendorCrMemoNo;
+                    //     ScanCheckHeader_GT.Modify();
+                    // end;
                 }
             }
             group(Allgemein)
@@ -991,7 +991,8 @@ page 5407685 "BET FN Scan Check Brick"
                     (WarehouseReceiptHeader."BET FN Source Type" = Database::"Purchase Line") then begin
                         NeedFurtherInput := true;
                         VendorShipmentNoVis_G := true;
-                        VendorShipmentNo_G := WarehouseReceiptHeader."Vendor Shipment No.";
+                        if WarehouseReceiptHeader."Vendor Shipment No." <> '' then
+                            ScanCheckHeader_PT.Validate("Vendor Shipment No.", WarehouseReceiptHeader."Vendor Shipment No.");
                     end;
 
                 Database::"Purchase Header":
@@ -1001,7 +1002,8 @@ page 5407685 "BET FN Scan Check Brick"
                         or (ScanCheckHeader_PT."Scan Check Process Type" = ScanCheckHeader_PT."Scan Check Process Type"::"Shipment & Invoice") then begin
                             NeedFurtherInput := true;
                             VendorCrMemoNoVisible := true;
-                            VendorCrMemoNo := PurchaseHeader."Vendor Cr. Memo No.";
+                            if PurchaseHeader."Vendor Cr. Memo No." <> '' then
+                                ScanCheckHeader_PT.Validate("Vendor Cr. Memo No.", PurchaseHeader."Vendor Cr. Memo No.");
                         end
             end;
         end;

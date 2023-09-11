@@ -1471,6 +1471,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ProcessLineTxt: Label 'Processing lines';
         NotScannedErr: Label 'Please Scan Items first!';
     begin
+        ResetQtyOnLines(ScanCheckHeader);
+
         ScanCheckLine.Reset();
         ScanCheckLine.SetRange("Document No.", ScanCheckHeader."Document No.");
         ScanCheckLine.SetRange("Line Type", ScanCheckLine."Line Type"::SKU);
@@ -2094,6 +2096,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     var
         TransferHeader: Record "Transfer Header";
         TransferLine: Record "Transfer Line";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
         LineModified: Boolean;
@@ -2129,7 +2133,25 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             Database::"Transfer Receipt Header":
                 ; // Not Needed Yet!
             Database::"Warehouse Receipt Header":
-                ; // Not Needed Yet!
+                begin
+                    WarehouseReceiptHeader.Reset();
+                    WarehouseReceiptHeader.Get(ScanCheckHeader."Source No.");
+
+                    WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeader."No.");
+                    if WarehouseReceiptLine.FindSet(true) then
+                        repeat
+                            LineModified := false;
+
+                            if WarehouseReceiptLine."Qty. to Receive" > 0 then begin
+                                WarehouseReceiptLine.Validate("Qty. to Receive", 0);
+                                WarehouseReceiptLine.Validate("Qty. to Receive (Base)", 0);
+                                LineModified := true
+                            end;
+
+                            if LineModified then
+                                WarehouseReceiptLine.Modify();
+                        until WarehouseReceiptLine.Next() = 0;
+                end;
             Database::"BET FN Label Print Job Header":
                 ; // Not Needed Yet!
             Database::"Phys. Invt. Record Header":
