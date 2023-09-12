@@ -167,7 +167,7 @@ extends:
       enabled: true
       inputs:
         Script: |
-          $files=Get-ChildItem -Path "$(Build.Repository.LocalPath)/*" -Exclude ".git"
+          $files=Get-ChildItem -Path "$(Build.Repository.LocalPath)/Source/BE-Fashion.app.source" -Exclude ".git", ".*", "SuggestedNewFNNamesinExtensions.json", "SuggestedNewFNObjectNames.json", "*.app"
           $compress = @{
             Path = $files
             CompressionLevel = "Optimal"
