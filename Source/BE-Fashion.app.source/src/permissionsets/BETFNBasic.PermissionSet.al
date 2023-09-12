@@ -548,5 +548,11 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Whse. Rcpt. Freight H." = RIMD,
                 tabledata "BET FN Whse. Receipt P. Header" = RIMD,
                 tabledata "BET FN Whse. Receipt P. Line" = RIMD,
-                tabledata "BET FN Price Notif. Entry" = RIDM;
+                tabledata "BET FN Price Notif. Entry" = RIDM,
+                tabledata "BET FN Post Consumptions" = RIDM,
+                tabledata "BET FN Feature Data Update Sts" = RIDM,
+                tabledata "BET FN Feature Key" = RIDM,
+                tabledata "BET FN Whse. Rcpt. Freight L." = RIDM,
+                tabledata "BET FN Plan. Dim. Assign." = RIDM,
+                tabledata "BET FN Standard Unit Cost" = RIDM;
 }
