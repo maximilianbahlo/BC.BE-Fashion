@@ -73,6 +73,11 @@ table 5407830 "BET FN Providing Setup"
             DataClassification = CustomerContent;
             Caption = 'Post Consumption with NAS';
         }
+        field(53; "Enable Standard Bom Component"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Enable Standard Bom Component';
+        }
     }
 
     keys

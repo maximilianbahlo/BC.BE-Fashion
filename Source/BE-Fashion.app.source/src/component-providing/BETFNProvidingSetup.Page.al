@@ -59,6 +59,11 @@ page 5407830 "BET FN Providing Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Post Consumption with NAS.';
                 }
+                field("Enable Standard Bom Component"; Rec."Enable Standard Bom Component")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Enable Standard Bom Component field.';
+                }
             }
         }
     }

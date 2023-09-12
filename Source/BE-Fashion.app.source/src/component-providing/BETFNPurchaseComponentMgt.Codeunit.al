@@ -138,12 +138,13 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     procedure CreateOrUpdateProductionCompLine2(var PurchaseLine_PT: Record "Purchase Line"; var xPurchaseLine_PT: Record "Purchase Line"; CurrFieldNo: Integer)
     var
-        Item_LT: Record Item;
+
         ProvidingSetup_LT: Record "BET FN Providing Setup";
         ProductionBOMHeader_LT: Record "Production BOM Header";
         ProductionBOMLine_LT: Record "Production BOM Line";
         PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
-        LineNo_L: Integer;
+        Item_LT: Record Item;
+        BomComponent: Record "BOM Component";
         IsHandled: Boolean;
         ExistPurchCompLine: Boolean;
         OnlyQtyIsChanged: Boolean;
@@ -217,75 +218,11 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         if IsHandled then
             exit;
 
-        OnBeforeGetProductionBomHeader(ProductionBOMHeader_LT, PurchaseLine_PT, IsHandled);
-        if not IsHandled then begin
-            ProductionBOMHeader_LT.Get(Item_LT."Production BOM No.");
-            ProductionBOMHeader_LT.TestField("BET FN Model No", Item_LT."No.");
-            ProductionBOMHeader_LT.TestField("Unit of Measure Code", PurchaseLine_PT."Unit of Measure Code");
-            ProductionBOMHeader_LT.TestField(Status, ProductionBOMHeader_LT.Status::Certified);
-        end;
+        IF ProvidingSetup_LT."Enable Standard Bom Component" then
+            CreatePurchCompFromBomComponent(BomComponent, PurchaseLine_PT, xPurchaseLine_PT, Item_LT)
+        else
+            CreatePurchCompFromProductionBOMHeader(ProductionBOMHeader_LT, ProductionBOMLine_LT, PurchaseLine_PT, xPurchaseLine_PT, Item_LT)
 
-        ProductionBOMHeader_LT.TestField("No.");
-
-        ProductionBOMLine_LT.Reset();
-        ProductionBOMLine_LT.SetRange("Production BOM No.", ProductionBOMHeader_LT."No.");
-        ProductionBOMLine_LT.SetRange("Version Code", '');   //Achtung
-        ProductionBOMLine_LT.SetRange("BET FN Model No", PurchaseLine_PT."No.");
-        ProductionBOMLine_LT.SetRange("BET FN Model Variant", PurchaseLine_PT."Variant Code");
-        ProductionBOMLine_LT.SetRange("BET FN Will Be Provided", true);
-        ProductionBOMLine_LT.SetRange("BET FN Base BOM", false);
-        OnAfterFilterProductionBOMLine(ProductionBOMLine_LT);
-        if ProductionBOMLine_LT.IsEmpty() then
-            exit;
-        ProductionBOMLine_LT.FindSet(true);
-
-        Clear(LineNo_L);
-        PurchaseComponentLine_LT.Reset();
-        PurchaseComponentLine_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
-        PurchaseComponentLine_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
-        PurchaseComponentLine_LT.SetRange("Document Line No.", PurchaseLine_PT."Line No.");
-        OnAfterFilterPurchaseComponentLine(PurchaseComponentLine_LT, PurchaseLine_PT);
-        if PurchaseComponentLine_LT.FindLast() then
-            LineNo_L := PurchaseComponentLine_LT."Line No.";
-
-        repeat
-            PurchaseComponentLine_LT.Reset();
-            PurchaseComponentLine_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
-            PurchaseComponentLine_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
-            PurchaseComponentLine_LT.SetRange("Document Line No.", PurchaseLine_PT."Line No.");
-            PurchaseComponentLine_LT.SetRange("Production BOM No.", ProductionBOMLine_LT."Production BOM No.");
-            PurchaseComponentLine_LT.SetRange("Production BOM Version Code", ProductionBOMLine_LT."Version Code");
-            PurchaseComponentLine_LT.SetRange("Production BOM Line No.", ProductionBOMLine_LT."Line No.");
-            OnAfterFilterPurchaseComponentLine(PurchaseComponentLine_LT, PurchaseLine_PT);
-
-            if not PurchaseComponentLine_LT.FindFirst() then begin
-                LineNo_L += 10000;
-
-                PurchaseComponentLine_LT.Reset();
-                PurchaseComponentLine_LT.Init();
-                PurchaseComponentLine_LT."Document Type" := PurchaseLine_PT."Document Type";
-                PurchaseComponentLine_LT."Document No." := PurchaseLine_PT."Document No.";
-                PurchaseComponentLine_LT."Document Line No." := PurchaseLine_PT."Line No.";
-                PurchaseComponentLine_LT."Line No." := LineNo_L;
-                InitValuesFromPurchaseLine(PurchaseComponentLine_LT, PurchaseLine_PT, false);
-                PurchaseComponentLine_LT.Insert(); //not true, because the double call of fct. InitValuesFromPurchaseLine, only for manualy lines
-
-                PurchaseComponentLine_LT."Production BOM No." := ProductionBOMLine_LT."Production BOM No.";
-                PurchaseComponentLine_LT."Production BOM Version Code" := ProductionBOMLine_LT."Version Code";
-                PurchaseComponentLine_LT."Production BOM Line No." := ProductionBOMLine_LT."Line No.";
-
-                PurchaseComponentLine_LT.Validate("Item No.", ProductionBOMLine_LT."No.");
-                PurchaseComponentLine_LT.Validate("Variant Code", ProductionBOMLine_LT."Variant Code");
-                PurchaseComponentLine_LT."Manual changed" := false;
-                PurchaseComponentLine_LT."Component Quantity" := ProductionBOMLine_LT."Quantity per";
-                PurchaseComponentLine_LT."Original Component Quantity" := PurchaseComponentLine_LT."Component Quantity";
-                PurchaseComponentLine_LT.Validate("Component Quantity");
-                OnBeforeModifyPurchaseComponentLine(PurchaseComponentLine_LT, ProductionBOMLine_LT, ProductionBOMHeader_LT, PurchaseLine_PT);
-                PurchaseComponentLine_LT.Modify();
-            end;
-
-            UpdatePurchaseComponentValue(PurchaseComponentLine_LT, PurchaseLine_PT, xPurchaseLine_PT);
-        until ProductionBOMLine_LT.Next() = 0;
     end;
 
     procedure DeleteProductionCompLine(var PurchaseLine_PT: Record "Purchase Line"; CheckProviding_P: Boolean; RunTrigger_P: Boolean)
@@ -873,6 +810,148 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         BETFNPurchaseComponentLine2.Modify();
     end;
 
+    local procedure CreatePurchCompFromProductionBOMHeader(ProductionBOMHeader: Record "Production BOM Header"; ProductionBOMLine: Record "Production BOM Line"; PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line"; Item: Record Item)
+    var
+        BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
+        IsHandled: Boolean;
+        LineNo_L: Integer;
+    begin
+
+        OnBeforeGetProductionBomHeader(ProductionBOMHeader, PurchaseLine, IsHandled);
+        if not IsHandled then begin
+            ProductionBOMHeader.Get(Item."Production BOM No.");
+            ProductionBOMHeader.TestField("BET FN Model No", Item."No.");
+            ProductionBOMHeader.TestField("Unit of Measure Code", PurchaseLine."Unit of Measure Code");
+            ProductionBOMHeader.TestField(Status, ProductionBOMHeader.Status::Certified);
+        end;
+
+        ProductionBOMHeader.TestField("No.");
+
+        ProductionBOMLine.Reset();
+        ProductionBOMLine.SetRange("Production BOM No.", ProductionBOMHeader."No.");
+        ProductionBOMLine.SetRange("Version Code", '');   //Achtung
+        ProductionBOMLine.SetRange("BET FN Model No", PurchaseLine."No.");
+        ProductionBOMLine.SetRange("BET FN Model Variant", PurchaseLine."Variant Code");
+        ProductionBOMLine.SetRange("BET FN Will Be Provided", true);
+        ProductionBOMLine.SetRange("BET FN Base BOM", false);
+        OnAfterFilterProductionBOMLine(ProductionBOMLine);
+        if ProductionBOMLine.IsEmpty() then
+            exit;
+        ProductionBOMLine.FindSet(true);
+
+        Clear(LineNo_L);
+        BETFNPurchaseComponentLine.Reset();
+        BETFNPurchaseComponentLine.SetRange("Document Type", PurchaseLine."Document Type");
+        BETFNPurchaseComponentLine.SetRange("Document No.", PurchaseLine."Document No.");
+        BETFNPurchaseComponentLine.SetRange("Document Line No.", PurchaseLine."Line No.");
+        OnAfterFilterPurchaseComponentLine(BETFNPurchaseComponentLine, PurchaseLine);
+        if BETFNPurchaseComponentLine.FindLast() then
+            LineNo_L := BETFNPurchaseComponentLine."Line No.";
+
+        repeat
+            BETFNPurchaseComponentLine.Reset();
+            BETFNPurchaseComponentLine.SetRange("Document Type", PurchaseLine."Document Type");
+            BETFNPurchaseComponentLine.SetRange("Document No.", PurchaseLine."Document No.");
+            BETFNPurchaseComponentLine.SetRange("Document Line No.", PurchaseLine."Line No.");
+            BETFNPurchaseComponentLine.SetRange("Production BOM No.", ProductionBOMLine."Production BOM No.");
+            BETFNPurchaseComponentLine.SetRange("Production BOM Version Code", ProductionBOMLine."Version Code");
+            BETFNPurchaseComponentLine.SetRange("Production BOM Line No.", ProductionBOMLine."Line No.");
+            OnAfterFilterPurchaseComponentLine(BETFNPurchaseComponentLine, PurchaseLine);
+
+            if not BETFNPurchaseComponentLine.FindFirst() then begin
+                LineNo_L += 10000;
+
+                BETFNPurchaseComponentLine.Reset();
+                BETFNPurchaseComponentLine.Init();
+                BETFNPurchaseComponentLine."Document Type" := PurchaseLine."Document Type";
+                BETFNPurchaseComponentLine."Document No." := PurchaseLine."Document No.";
+                BETFNPurchaseComponentLine."Document Line No." := PurchaseLine."Line No.";
+                BETFNPurchaseComponentLine."Line No." := LineNo_L;
+                InitValuesFromPurchaseLine(BETFNPurchaseComponentLine, PurchaseLine, false);
+                BETFNPurchaseComponentLine.Insert(); //not true, because the double call of fct. InitValuesFromPurchaseLine, only for manualy lines
+
+                BETFNPurchaseComponentLine."Production BOM No." := ProductionBOMLine."Production BOM No.";
+                BETFNPurchaseComponentLine."Production BOM Version Code" := ProductionBOMLine."Version Code";
+                BETFNPurchaseComponentLine."Production BOM Line No." := ProductionBOMLine."Line No.";
+
+                BETFNPurchaseComponentLine.Validate("Item No.", ProductionBOMLine."No.");
+                BETFNPurchaseComponentLine.Validate("Variant Code", ProductionBOMLine."Variant Code");
+                BETFNPurchaseComponentLine."Manual changed" := false;
+                BETFNPurchaseComponentLine."Component Quantity" := ProductionBOMLine."Quantity per";
+                BETFNPurchaseComponentLine."Original Component Quantity" := BETFNPurchaseComponentLine."Component Quantity";
+                BETFNPurchaseComponentLine.Validate("Component Quantity");
+                OnBeforeModifyPurchaseComponentLine(BETFNPurchaseComponentLine, ProductionBOMLine, ProductionBOMHeader, PurchaseLine);
+                BETFNPurchaseComponentLine.Modify();
+            end;
+
+            UpdatePurchaseComponentValue(BETFNPurchaseComponentLine, PurchaseLine, xPurchaseLine);
+        until ProductionBOMLine.Next() = 0;
+    end;
+
+    local procedure CreatePurchCompFromBomComponent(var "BOMComponent": Record "BOM Component"; PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line"; Item: Record Item)
+    var
+        BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
+        LineNo_L: Integer;
+    begin
+
+        BOMComponent.Reset();
+        BOMComponent.SetRange("Parent Item No.", PurchaseLine."No.");
+        BOMComponent.SetRange("Variant Code", PurchaseLine."Variant Code");
+        OnAfterFilterBomComponent(BOMComponent);
+        if BOMComponent.IsEmpty() then
+            exit;
+        BOMComponent.FindSet(true);
+
+        Clear(LineNo_L);
+        BETFNPurchaseComponentLine.Reset();
+        BETFNPurchaseComponentLine.SetRange("Document Type", PurchaseLine."Document Type");
+        BETFNPurchaseComponentLine.SetRange("Document No.", PurchaseLine."Document No.");
+        BETFNPurchaseComponentLine.SetRange("Document Line No.", PurchaseLine."Line No.");
+        OnAfterFilterPurchaseComponentLine(BETFNPurchaseComponentLine, PurchaseLine);
+        if BETFNPurchaseComponentLine.FindLast() then
+            LineNo_L := BETFNPurchaseComponentLine."Line No.";
+
+        repeat
+            BETFNPurchaseComponentLine.Reset();
+            BETFNPurchaseComponentLine.SetRange("Document Type", PurchaseLine."Document Type");
+            BETFNPurchaseComponentLine.SetRange("Document No.", PurchaseLine."Document No.");
+            BETFNPurchaseComponentLine.SetRange("Document Line No.", PurchaseLine."Line No.");
+            //BETFNPurchaseComponentLine.SetRange("Production BOM No.", BOMComponent."No.");
+            //BETFNPurchaseComponentLine.SetRange("Production BOM Version Code", BOMComponent."Line No.");
+            BETFNPurchaseComponentLine.SetRange("Production BOM Line No.", BOMComponent."Line No.");
+            BETFNPurchaseComponentLine.SetRange("Item No.", BOMComponent."No.");
+            BETFNPurchaseComponentLine.SetRange("Variant Code", BOMComponent."Variant Code");
+            OnAfterFilterPurchaseComponentLine(BETFNPurchaseComponentLine, PurchaseLine);
+
+            if not BETFNPurchaseComponentLine.FindFirst() then begin
+                LineNo_L += 10000;
+
+                BETFNPurchaseComponentLine.Reset();
+                BETFNPurchaseComponentLine.Init();
+                BETFNPurchaseComponentLine."Document Type" := PurchaseLine."Document Type";
+                BETFNPurchaseComponentLine."Document No." := PurchaseLine."Document No.";
+                BETFNPurchaseComponentLine."Document Line No." := PurchaseLine."Line No.";
+                BETFNPurchaseComponentLine."Line No." := LineNo_L;
+                InitValuesFromPurchaseLine(BETFNPurchaseComponentLine, PurchaseLine, false);
+                BETFNPurchaseComponentLine.Insert(); //not true, because the double call of fct. InitValuesFromPurchaseLine, only for manualy lines
+
+                //BETFNPurchaseComponentLine."Production BOM No." := ProductionBOMLine."Production BOM No.";
+                //BETFNPurchaseComponentLine."Production BOM Version Code" := ProductionBOMLine."Version Code";
+                BETFNPurchaseComponentLine."Production BOM Line No." := BOMComponent."Line No.";
+
+                BETFNPurchaseComponentLine.Validate("Item No.", BOMComponent."No.");
+                BETFNPurchaseComponentLine.Validate("Variant Code", BOMComponent."Variant Code");
+                BETFNPurchaseComponentLine."Manual changed" := false;
+                BETFNPurchaseComponentLine."Component Quantity" := BOMComponent."Quantity per";
+                BETFNPurchaseComponentLine."Original Component Quantity" := BETFNPurchaseComponentLine."Component Quantity";
+                BETFNPurchaseComponentLine.Validate("Component Quantity");
+                OnBeforeModifyPurchaseComponentLineWithBomComponent(BETFNPurchaseComponentLine, BOMComponent, PurchaseLine);
+                BETFNPurchaseComponentLine.Modify();
+            end;
+
+            UpdatePurchaseComponentValue(BETFNPurchaseComponentLine, PurchaseLine, xPurchaseLine);
+        until BOMComponent.Next() = 0;
+    end;
     //Integrationsevents
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckBeforeStart(PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
@@ -881,6 +960,11 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFilterProductionBOMLine(var ProductionBOMLine: Record "Production BOM Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterBomComponent(var BomComponent: Record "Bom Component")
     begin
     end;
 
@@ -898,4 +982,10 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     local procedure OnBeforeModifyPurchaseComponentLine(PurchaseComponentLine: Record "BET FN Purchase Component Line"; var ProductionBOMLine: Record "Production BOM Line"; ProductionBOMHeader: Record "Production BOM Header"; PurchaseLine: Record "Purchase Line")
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPurchaseComponentLineWithBomComponent(PurchaseComponentLine: Record "BET FN Purchase Component Line"; BomComponent: Record "BOM Component"; PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
 }
