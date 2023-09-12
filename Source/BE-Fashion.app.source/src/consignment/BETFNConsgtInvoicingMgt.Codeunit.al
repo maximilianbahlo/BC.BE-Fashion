@@ -13,19 +13,22 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
         EDIExportEntry.TestField("Item Ledger Entry No.");
         PurchaseHeader.TestField("No.");
         PurchaseHeader.TestField("Buy-from Vendor No.");
+
         ItemLedgerEntry.Get(EDIExportEntry."Item Ledger Entry No.");
         ItemLedgerEntry.TestField(Open, false);
+
         BETFNItemLedgerEntryTemp.Reset();
         BETFNItemLedgerEntryTemp.DeleteAll();
         TempPurchRcptLine.Reset();
         TempPurchRcptLine.DeleteAll();
         TempReturnShptLine.Reset();
         TempReturnShptLine.DeleteAll();
-        FindAllAppliedEntries(ItemLedgerEntry, BETFNItemLedgerEntryTemp);
 
         case PurchaseHeader."Document Type" of
             PurchaseHeader."Document Type"::Invoice:
                 begin
+                    FindAllAppliedEntries(ItemLedgerEntry, BETFNItemLedgerEntryTemp, Enum::"Item Ledger Document Type"::"Purchase Receipt");
+
                     BETFNItemLedgerEntryTemp.FindSet();
                     repeat
                         ItemLedgerEntry.Get(BETFNItemLedgerEntryTemp."Item Ledger Entry No.");
@@ -51,8 +54,11 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
                         end;
                     until BETFNItemLedgerEntryTemp.Next() = 0;
                 end;
+
             PurchaseHeader."Document Type"::"Credit Memo":
                 begin
+                    FindAllAppliedEntries(ItemLedgerEntry, BETFNItemLedgerEntryTemp, Enum::"Item Ledger Document Type"::"Purchase Return Shipment");
+
                     BETFNItemLedgerEntryTemp.FindSet();
                     repeat
                         ItemLedgerEntry.Get(BETFNItemLedgerEntryTemp."Item Ledger Entry No.");
@@ -72,13 +78,14 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
                             TempReturnShptLine.Modify();
                         end;
                     until BETFNItemLedgerEntryTemp.Next() = 0;
-                end
+                end;
+
             else
                 Error(UnknownDocumentTypeErr);
         end;
     end;
 
-    local procedure FindAllAppliedEntries(ItemLedgerEntry: Record "Item Ledger Entry"; var BETFNItemLedgerEntryTemp: Record "BET FN Item Ledger Entry Temp")
+    local procedure FindAllAppliedEntries(ItemLedgerEntry: Record "Item Ledger Entry"; var BETFNItemLedgerEntryTemp: Record "BET FN Item Ledger Entry Temp"; ItemLedgerDocumentTypeReturn: Enum "Item Ledger Document Type")
     var
         ItemApplicationEntry: Record "Item Application Entry";
         ItemApplicationEntry2: Record "Item Application Entry";
@@ -95,14 +102,15 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
             ItemApplicationEntry.SetFilter("Outbound Item Entry No.", '<>0');
             ItemApplicationEntry.FindSet();
             repeat
-                OutboundItemLedgerEntry.get(ItemApplicationEntry."Outbound Item Entry No.");
-                if OutboundItemLedgerEntry."Entry Type" = OutboundItemLedgerEntry."Entry Type"::Purchase then begin
+                OutboundItemLedgerEntry.Get(ItemApplicationEntry."Outbound Item Entry No.");
+
+                // a check on the entry type is not enough here. There can be an application with the wrong document type, too.
+                if (OutboundItemLedgerEntry."Entry Type" = OutboundItemLedgerEntry."Entry Type"::Purchase) and (OutboundItemLedgerEntry."Document Type" = ItemLedgerDocumentTypeReturn) then begin
                     BETFNItemLedgerEntryTemp.Init();
                     BETFNItemLedgerEntryTemp."Item Ledger Entry No." := ItemApplicationEntry."Outbound Item Entry No.";
                     BETFNItemLedgerEntryTemp."Applied Quantity" := -ItemApplicationEntry.Quantity;
                     BETFNItemLedgerEntryTemp.Insert();
                 end else begin
-                    ItemLedgerEntry.TestField("Entry Type", ItemLedgerEntry."Entry Type"::Sale);
                     BETFNEDIExportEntry.Reset();
                     BETFNEDIExportEntry.SetCurrentKey("Item Ledger Entry No.");
                     BETFNEDIExportEntry.SetRange("Item Ledger Entry No.", ItemLedgerEntry."Entry No.");
