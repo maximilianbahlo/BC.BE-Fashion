@@ -181,6 +181,7 @@ table 5138689 "BET FN Admeasurement Scale"
         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
         RecRef_LRR: RecordRef;
     begin
+        TestStatusOpen();
         AdmScaleLine_GT.Reset();
         AdmScaleLine_GT.SetRange("Document No.", "No.");  // beterna FD 21.06.17
         if AdmScaleLine_GT.Find('-') then
@@ -202,7 +203,7 @@ table 5138689 "BET FN Admeasurement Scale"
             AdmeasScale_LT.SetRange("Size Run", "Size Run");
             AdmeasScale_LT.SetFilter("No.", '<>%1', "No.");
             AdmeasScale_LT.LockTable();
-            if AdmeasScale_LT.Find('+') then begin
+            if AdmeasScale_LT.FindLast() then begin
                 AdmeasScale_LT."Active Version" := true;
                 AdmeasScale_LT.Modify();
             end;
@@ -253,6 +254,7 @@ table 5138689 "BET FN Admeasurement Scale"
         AdmScaleText_GT: Record "BET FN Admeasurement Scale Txt";
         Item_GT: Record Item;
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
+        StatusCheckSuspended: Boolean;
 
     procedure AssistEdit(): Boolean
     begin
@@ -261,6 +263,18 @@ table 5138689 "BET FN Admeasurement Scale"
             NoSeriesMgt_GC.SetSeries("No.");
             exit(true);
         end;
+    end;
+
+    procedure TestStatusOpen()
+    begin
+        OnBeforeTestStatusOpen(Rec, xRec, CurrFieldNo);
+
+        if StatusCheckSuspended then
+            exit;
+
+        TestField(Status, Status::Open);
+
+        OnAfterTestStatusOpen(Rec);
     end;
 
     procedure TestNoSeries()
@@ -463,5 +477,25 @@ table 5138689 "BET FN Admeasurement Scale"
     procedure SetStatus(var AdmeasurementScale_PT: Record "BET FN Admeasurement Scale"; Status_P: Option Open,Released)
     begin
         AdmeasurementScale_PT.Validate(Status, Status_P);
+    end;
+
+    procedure GetSuspendedStatusCheck(): Boolean
+    begin
+        exit(StatusCheckSuspended);
+    end;
+
+    procedure SuspendStatusCheck(Suspend: Boolean)
+    begin
+        StatusCheckSuspended := Suspend;
+    end;
+
+    [IntegrationEvent(TRUE, false)]
+    local procedure OnBeforeTestStatusOpen(var BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale"; xBETFNAdmeasurementScale: Record "BET FN Admeasurement Scale"; CallingFieldNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(TRUE, false)]
+    local procedure OnAfterTestStatusOpen(var BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale")
+    begin
     end;
 }

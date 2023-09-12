@@ -9,7 +9,7 @@ page 5138691 "BET FN Admeasurement Scale"
     // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel, Update aus AS
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Admeasurement Scale';
     DelayedInsert = true;
     InsertAllowed = false;
