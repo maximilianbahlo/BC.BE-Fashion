@@ -12,5 +12,13 @@ codeunit 5407899 "BET FN C5882PhysInvtOrdReopEH"
         // [cronus-object-functions] Inventurterminverwaltung aktualisieren.
         PhysInvtOrderReopenFcts_LC.UpdatePhysInventoryManagement(PhysInvtOrderHeader);
     end;
-}
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Order-Reopen", "OnBeforePhysInvtOrderLineModify", '', false, false)]
+    local procedure OnBeforePhysInvtOrderLineModify_FN(var PhysInvtOrderLine: Record "Phys. Invt. Order Line");
+    var
+        PhysInvtOrderReopenFcts_LC: Codeunit "BET FN Phys Invt OrdReop Funcs";
+    begin
+        // [cronus-object-functions] Reset check on phys. inventory order lines
+        PhysInvtOrderReopenFcts_LC.CheckOnRecordingLines(PhysInvtOrderLine);
+    end;
+}

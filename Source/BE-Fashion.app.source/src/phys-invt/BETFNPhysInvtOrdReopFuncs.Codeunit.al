@@ -26,5 +26,21 @@ codeunit 5138698 "BET FN Phys Invt OrdReop Funcs"
             end;
         end;
     end;
+
+    procedure CheckOnRecordingLines(var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
+    var
+        PhysInvtRecordLine: Record "Phys. Invt. Record Line";
+    begin
+        if not PhysInvtOrderLine."On Recording Lines" then
+            exit;
+
+        PhysInvtRecordLine.Reset();
+        PhysInvtRecordLine.SetCurrentKey("Order No.", "Order Line No.");
+        PhysInvtRecordLine.SetRange("Order No.", PhysInvtOrderLine."Document No.");
+        PhysInvtRecordLine.SetRange("Order Line No.", PhysInvtOrderLine."Line No.");
+
+        PhysInvtOrderLine."On Recording Lines" := not PhysInvtRecordLine.IsEmpty();
+    end;
+
 }
 
