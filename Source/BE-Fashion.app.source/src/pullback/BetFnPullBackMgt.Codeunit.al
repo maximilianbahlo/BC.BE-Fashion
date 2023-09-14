@@ -549,6 +549,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         DeleteExistingValues_Qst: Label 'Scan Request exists. Would you like to delete the existing values?';
         ResetStatus_Qst: Label 'Would you like to reset the status?';
         ActionNotAllowed_Err: Label 'Action not allowed, documents printed!';
+        ActionNotAllowedErr: Label 'Action not allowed, scan already began or finished!';
     begin
         if not Confirm(ResetStatus_Qst, true) then
             exit;
@@ -580,15 +581,20 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
             PullBackHeader_PT.Status::Scan:
                 begin
-                    if not Confirm(DeleteExistingValues_Qst) then
-                        Error('');
-
-
                     PullBackScanRequest_LT.Reset();
                     PullBackScanRequest_LT.SetRange("Document No.", PullBackHeader_PT."No.");
                     PullBackScanRequest_LT.SetRange("Requestlist Printed", true);
                     if not PullBackScanRequest_LT.IsEmpty then
                         Error(ActionNotAllowed_Err);
+
+                    PullBackScanRequest_LT.Reset();
+                    PullBackScanRequest_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+                    PullBackScanRequest_LT.SetRange("Scan Started", true);
+                    if not PullBackScanRequest_LT.IsEmpty then
+                        Error(ActionNotAllowedErr);
+
+                    if not Confirm(DeleteExistingValues_Qst) then
+                        Error('');
 
                     PullBackScanRequest_LT.SetRange("Requestlist Printed");
                     PullBackScanRequest_LT.DeleteAll(true);
