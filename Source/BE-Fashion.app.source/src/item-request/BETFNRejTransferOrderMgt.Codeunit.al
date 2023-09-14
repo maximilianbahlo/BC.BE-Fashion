@@ -383,22 +383,24 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
     begin
-        BETFNItemRequestHeader.Get(TransferHeader."BET FN Source No");
-        BETFNItemRequestLine.Reset();
-        BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
-        BETFNItemRequestLine.SetRange("Target No.", TransferHeader."No.");
+        if BETFNItemRequestHeader.Get(TransferHeader."BET FN Source No") then begin
+            BETFNItemRequestLine.Reset();
+            BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
+            BETFNItemRequestLine.SetRange("Target No.", TransferHeader."No.");
 
-        if not BETFNItemRequestLine.FindSet(true) then
-            exit(false);
+            if not BETFNItemRequestLine.FindSet(true) then
+                exit(false);
 
-        repeat
-            if TransferLine.Get(BETFNItemRequestLine."Target No.", BETFNItemRequestLine."Target Line No.") then begin
-                if BETFNItemRequestLine.Quantity - BETFNItemRequestLine."Canceled Quantity" <> TransferLine.Quantity then
-                    exit(false) // Qty differs
-            end else
-                exit(false) // no transfer line found for item request
-        until BETFNItemRequestLine.Next() = 0;
-        exit(true); // every TO line has the same qty as in IR Line
+            repeat
+                if TransferLine.Get(BETFNItemRequestLine."Target No.", BETFNItemRequestLine."Target Line No.") then begin
+                    if BETFNItemRequestLine.Quantity - BETFNItemRequestLine."Canceled Quantity" <> TransferLine.Quantity then
+                        exit(false) // Qty differs
+                end else
+                    exit(false) // no transfer line found for item request
+            until BETFNItemRequestLine.Next() = 0;
+            exit(true); // every TO line has the same qty as in IR Line
+        end else
+            exit(false)
     end;
 
     procedure CheckRejectOnBeforeTransferOrderPost(var TransferHeader: Record "Transfer Header")
@@ -430,9 +432,9 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
                                 Error(ErrorInfo);
                             end
                     until BETFNItemRequestLine.Next() = 0;
+                    CheckCompleteReject(TransferHeader)
                 end;
         end;
-        CheckCompleteReject(TransferHeader)
     end;
 
     procedure RejectTransferOrderFromErrorHandling(ErrorInfo: ErrorInfo)
