@@ -92,6 +92,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckLineVariant: Record "BET FN Scan Check Line";
         ScanCheckSourceTable: Record "BET FN Scan Check Source Table";
         TransferLine: Record "Transfer Line";
+        BETFNPullBackHeader: Record "BET FN Pull Back Header";
         LineNo: Integer;
         NotValidTypeErr: Label 'The Type %1 is not valid for the Document %2', Comment = '%1; %2';
     begin
@@ -112,6 +113,19 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader."Only Qty. Recorded avail." := TransferLine.IsEmpty;
         ScanCheckHeader."Origin Source Type" := TransferHeader."BET FN Source Type";
         ScanCheckHeader."Origin Source Type2" := TransferHeader."BET FN Source Type2";
+        ScanCheckHeader."Origin Source No." := TransferHeader."BET FN Source No";
+        ScanCheckHeader."Origin Source Subtype" := TransferHeader."BET FN Source Subtype";
+
+        case ScanCheckHeader."Origin Source Type" of
+            //  [pull-back]
+            Database::"BET FN Pull Back Header":
+                begin
+                    BETFNPullBackHeader.LockTable();
+                    if BETFNPullBackHeader.Get(ScanCheckHeader."Origin Source No.") then
+                        ScanCheckHeader."Add new Lines allowed" := BETFNPullBackHeader."Scan allow only this Items";
+                end;
+        end;
+
         case BETFNScanCheckProcessType of
             BETFNScanCheckProcessType::"Shipment":
                 ScanCheckHeader."Scan Check Process Type" := ScanCheckHeader."Scan Check Process Type"::"Shipment";
@@ -252,6 +266,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             ScanCheckHeader."Vendor Shipment No." := WarehouseReceiptHeader."Vendor Shipment No.";
         ScanCheckHeader."Origin Source Type" := WarehouseReceiptHeader."BET FN Source Type";
         ScanCheckHeader."Origin Source Type2" := WarehouseReceiptHeader."BET FN TO Source Type2";
+        ScanCheckHeader."Origin Source No." := WarehouseReceiptHeader."BET FN Source No";
+        ScanCheckHeader."Origin Source Subtype" := WarehouseReceiptHeader."BET FN Source Subtype";
         ScanCheckHeader.Modify();
 
         if WarehouseReceiptLine.FindSet() then
@@ -390,6 +406,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckLineColour: Record "BET FN Scan Check Line";
         ScanCheckLineItem: Record "BET FN Scan Check Line";
         ScanCheckLineVariant: Record "BET FN Scan Check Line";
+        BETFNPullBackHeader: Record "BET FN Pull Back Header";
         LineNo: Integer;
         NotValidTypeErr: Label 'The Type %1 is not valid for the Document %2', Comment = '%1; %2';
     begin
@@ -411,6 +428,18 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         ScanCheckHeader."Vendor Cr. Memo No." := PurchaseHeader."Vendor Cr. Memo No.";
         ScanCheckHeader."Origin Source Type" := PurchaseHeader."BET FN Source Type";
+        ScanCheckHeader."Origin Source No." := PurchaseHeader."BET FN Source No";
+        ScanCheckHeader."Origin Source Subtype" := PurchaseHeader."BET FN Source Subtype";
+
+        case ScanCheckHeader."Origin Source Type" of
+            //  [pull-back]
+            Database::"BET FN Pull Back Header":
+                begin
+                    BETFNPullBackHeader.LockTable();
+                    if BETFNPullBackHeader.Get(ScanCheckHeader."Origin Source No.") then
+                        ScanCheckHeader."Add new Lines allowed" := BETFNPullBackHeader."Scan allow only this Items";
+                end;
+        end;
 
         case BETFNScanCheckProcessType of
             BETFNScanCheckProcessType::"Shipment":

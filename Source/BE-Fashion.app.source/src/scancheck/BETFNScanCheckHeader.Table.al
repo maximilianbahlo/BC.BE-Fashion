@@ -89,6 +89,16 @@ table 5407678 "BET FN Scan Check Header"
             Caption = 'Only Qty. Recorded avail.';
             DataClassification = CustomerContent;
         }
+        field(24; "Origin Source No."; Code[20])
+        {
+            Caption = 'Origin Source No.';
+            DataClassification = CustomerContent;
+        }
+        field(25; "Origin Source Subtype"; Integer)
+        {
+            Caption = 'Origin Source Subtype';
+            DataClassification = CustomerContent;
+        }
         field(30; "Scan Finished"; Boolean)
         {
             Caption = 'Finished';
