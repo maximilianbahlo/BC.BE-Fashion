@@ -161,25 +161,17 @@ extends:
         vstsFeedPackagePublish: 'bc.be-fashion-insider'
         versionOption: 'custom'
         versionPublish: '$(SetPackageVersion.PackageVersion)'
-    - task: InlinePowershell@1
+    - task: PowerShell@2
       displayName: 'zip source code'
-      condition: and(ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isRelease, 'true'), eq(variables['IsInsider'], ''))
-      enabled: true
       inputs:
-        Script: |
-          $files=Get-ChildItem -Path "$(Build.Repository.LocalPath)/Source/BE-Fashion.app.source" -Exclude ".git", ".*", "SuggestedNewFNNamesinExtensions.json", "SuggestedNewFNObjectNames.json", "*.app"
-          $compress = @{
-            Path = $files
-            CompressionLevel = "Optimal"
-            DestinationPath = "$(Build.ArtifactStagingDirectory)/$(Build.Repository.Name)-$(SetPackageVersion.PackageVersion).zip"
-          }
-          Compress-Archive @compress
+        filePath: '$(Agent.BuildDirectory)\BC.DevToolkit\Pipeline\Create-SourceCodeZipFile.ps1'
+        arguments: '-SourceFolder "$(Build.Repository.LocalPath)" -DestinationFolder "$(Agent.BuildDirectory)\work\publish-src" -ZipFileFolder "$(Build.SourcesDirectory)\zipped\" -RepoName "$(Build.Repository.Name)" -Version "$(SetPackageVersion.PackageVersion)"'
     - task: UniversalPackages@0
       displayName: 'Publish source code package'
       condition: and(ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isRelease, 'true'), eq(variables['IsInsider'], ''))
       inputs:
         command: 'publish'
-        publishDirectory: '$(Build.ArtifactStagingDirectory)/$(SetPackageVersion.PackageVersion).zip'
+        publishDirectory: '$(Build.SourcesDirectory)\zipped\'
         feedsToUsePublish: 'internal'
         vstsFeedPublish: '7c38e0b4-1a8b-4797-93dc-097322cbd337/87d80cfd-b885-4b0f-8718-034d9c85cb26'
         vstsFeedPackagePublish: 'bc.be-fashion-src-release'
