@@ -240,6 +240,7 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
         PriceListLine."BET FN Source No" := BETFNSourceNo;
         PriceListLine."BET FN Source Line No" := BETFNSourceLineNo;
         PriceListLine."BET FN Source ID" := BETFNSourceID;
+        OnBeforeInsertPriceListLine(PriceListLine);
         PriceListLine.Insert(true);
     end;
 
@@ -322,6 +323,11 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFindDefaultPriceListHeaderForSalesType(var PriceListHeader: Record "Price List Header"; var DefaultCode: Code[20]; PriceType: Enum "Price Type")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPriceListLine(var PriceListLine: Record "Price List Line")
     begin
     end;
 }

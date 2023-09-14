@@ -804,6 +804,7 @@ codeunit 5079252 "BET FN Price Mgt"
                                         BETFNPriceMgtDetailLine."Line No.", // BET FN Source Line No
                                         BETFNPriceMgtDetailLine.SystemId // BET FN Source ID
                                         );
+
         end else
             if (PriceListLine."Starting Date" = BETFNPriceMgtDetailLine."Reduction Date") then begin
                 // CAUTION: the function CheckNewVariantPrices returns true if there are no different variant prices
@@ -818,6 +819,7 @@ codeunit 5079252 "BET FN Price Mgt"
                                                             (1 + VATPostingSetup."VAT %" / 100), 0.00001);
                     end else
                         PriceListLine."Unit Price" := BETFNPriceMgtDetailLine."New Gross Sales Price (LCY)";
+                    OnBeforeModifyPriceListLine(PriceListLine, BETFNPriceMgtLine, BETFNPriceMgtDetailLine, VATPostingSetup, CustomerPriceGroup, PriceMgtSalesPriceList, Item);
                     PriceListLine.Modify(true);
                 end;
             end else begin
@@ -853,9 +855,9 @@ codeunit 5079252 "BET FN Price Mgt"
     end;
 
     local procedure CreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
-                                                                                                                                                                                               StartingDate: Date;
-                                                                                                                                                                                               GrSalesPrice: Decimal;
-                                                                                                                                                                                               SuggestedRetailPrice: Decimal; PriceIncludesVAT: Boolean; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
+    StartingDate: Date;
+    GrSalesPrice: Decimal;
+    SuggestedRetailPrice: Decimal; PriceIncludesVAT: Boolean; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
     var
         PriceListLine: Record "Price List Line";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
@@ -896,6 +898,7 @@ codeunit 5079252 "BET FN Price Mgt"
                                     BETFNSourceLineNo, // BET FN Source Line No
                                     BETFNSourceId // BET FN Source ID
                                     );
+        OnAfterCreateSalesPriceListLine(PriceListHeader, PriceListLine);
     end;
 
     local procedure CreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
@@ -2011,19 +2014,16 @@ codeunit 5079252 "BET FN Price Mgt"
     [IntegrationEvent(false, false)]
     local procedure OnBeforeDisbandPriceMatrixIntoDetLine(var MatrixBuffer_PTT: Record "BET FN Matrix Buffer"; PriceMgtLine_PT: Record "BET FN Price Mgt Line"; var IsHandled: Boolean)
     begin
-
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckIfOldPriceExist(var MatrixBuffer_PTT: Record "BET FN Matrix Buffer"; var FieldNo_P: Integer; var Result: Boolean; var IsHandled: Boolean)
     begin
-
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckVariantPrices(var PriceManagementLine: Record "BET FN Price Mgt Line"; var VariantPriceExists: Boolean; var IsHandled: Boolean)
     begin
-
     end;
 
     [IntegrationEvent(false, false)]
@@ -2033,6 +2033,16 @@ codeunit 5079252 "BET FN Price Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyDetailLine(BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; var BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateSalesPriceListLine(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPriceListLine(var PriceListLine: Record "Price List Line"; BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; VATPostingSetup: Record "VAT Posting Setup"; CustomerPriceGroup: Record "Customer Price Group"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; Item: Record Item)
     begin
     end;
 }
