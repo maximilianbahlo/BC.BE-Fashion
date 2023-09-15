@@ -337,6 +337,60 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     end;
     #endregion [pmde]
 
+    procedure UpdateWarehouseShipmentAddress(SalesHeader: Record "Sales Header"; FieldNumber: Integer)
+    var
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        UpdateWhseShipAddrQst: Label 'Update ship-to address fields on %1 warehouse shipment(s)?.', Comment = '%1, %2';
+    begin
+        WarehouseShipmentHeader.Reset();
+        WarehouseShipmentHeader.SetCurrentKey("BET FN Source Type", "BET FN Source Subtype", "BET FN Source No");
+        WarehouseShipmentHeader.SetRange("BET FN Source Document", WarehouseShipmentHeader."BET FN Source Document"::"Sales Order");
+        WarehouseShipmentHeader.SetRange("BET FN Source Type", Database::"Sales Line");
+        WarehouseShipmentHeader.SetRange("BET FN Source Subtype", SalesHeader."Document Type".AsInteger());
+        WarehouseShipmentHeader.SetRange("BET FN Source No", SalesHeader."No.");
+        if not WarehouseShipmentHeader.IsEmpty() and GuiAllowed() and (FieldNumber <> 0) then
+            if not Confirm(UpdateWhseShipAddrQst, false, WarehouseShipmentHeader.Count()) then
+                exit;        
+        if WarehouseShipmentHeader.FindSet(true) then begin
+            repeat
+                case FieldNumber of
+                    SalesHeader.FieldNo("Ship-to Code"):
+                        begin
+                            WarehouseShipmentHeader."BET FN Ship To Code" := SalesHeader."Ship-to Code";
+                            WarehouseShipmentHeader."BET FN Ship To Address" := SalesHeader."Ship-to Address";
+                            WarehouseShipmentHeader."BET FN Ship To Address 2" := SalesHeader."Ship-to Address 2";
+                            WarehouseShipmentHeader."BET FN Ship To City" := SalesHeader."Ship-to City";
+                            WarehouseShipmentHeader."BET FN Ship To Posting Code" := SalesHeader."Ship-to Post Code";
+                            WarehouseShipmentHeader."BET FN Ship To County" := SalesHeader."Ship-to County";
+                            WarehouseShipmentHeader."BET FN Ship To Cntry Rgn Code" := SalesHeader."Ship-to Country/Region Code";
+                            WarehouseShipmentHeader."BET FN Ship To Name" := SalesHeader."Ship-to Name";
+                            WarehouseShipmentHeader."BET FN Ship To Name 2" := SalesHeader."Ship-to Name 2";
+                            WarehouseShipmentHeader."BET FN Ship To Contact" := SalesHeader."Ship-to Contact";
+                        end;
+                    SalesHeader.FieldNo("Ship-to Address"):
+                        WarehouseShipmentHeader."BET FN Ship To Address" := SalesHeader."Ship-to Address";
+                    SalesHeader.FieldNo("Ship-to Address 2"):
+                        WarehouseShipmentHeader."BET FN Ship To Address 2" := SalesHeader."Ship-to Address 2";
+                    SalesHeader.FieldNo("Ship-to City"):
+                        WarehouseShipmentHeader."BET FN Ship To City" := SalesHeader."Ship-to City";
+                    SalesHeader.FieldNo("Ship-to Post Code"):
+                        WarehouseShipmentHeader."BET FN Ship To Posting Code" := SalesHeader."Ship-to Post Code";
+                    SalesHeader.FieldNo("Ship-to County"):
+                        WarehouseShipmentHeader."BET FN Ship To County" := SalesHeader."Ship-to County";
+                    SalesHeader.FieldNo("Ship-to Country/Region Code"):
+                        WarehouseShipmentHeader."BET FN Ship To Cntry Rgn Code" := SalesHeader."Ship-to Country/Region Code";
+                    SalesHeader.FieldNo("Ship-to Name"):
+                        WarehouseShipmentHeader."BET FN Ship To Name" := SalesHeader."Ship-to Name";
+                    SalesHeader.FieldNo("Ship-to Name 2"):
+                        WarehouseShipmentHeader."BET FN Ship To Name 2" := SalesHeader."Ship-to Name 2";
+                    SalesHeader.FieldNo("Ship-to Contact"):
+                        WarehouseShipmentHeader."BET FN Ship To Contact" := SalesHeader."Ship-to Contact";
+                end;
+                WarehouseShipmentHeader.Modify();
+            until WarehouseShipmentHeader.Next() = 0;
+        end;
+    end;
+
     #region Events
     [IntegrationEvent(false, false)]
     local procedure OnAfterFillWhseShpmtHeaderFields_FN(var WhseShpmtHeader: Record "Warehouse Shipment Header"; SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")

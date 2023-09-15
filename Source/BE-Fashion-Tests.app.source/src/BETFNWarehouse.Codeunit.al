@@ -338,6 +338,48 @@ codeunit 92017 "BET FN Warehouse"
         ASSERTERROR BETFNLibraryPurchase.ReceiveWarehouseDocumentCronus(PurchaseHeader."No.", 0, false);
     end;
 
+    [Test]
+    [HandlerFunctions('ConfirmHandler')]
+    procedure UpdateAddressOnWhseShipment()
+    var
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+    begin
+        // [FEATURE] [Sales]
+        // [SCENARIO] Update adress on Warehouse Shipment after shipping address has been changed on Sales Order. FN Bug #14974.
+
+        // [GIVEN] Setup FN demonstration data.
+        Initialize();
+        LibrarySales.SetStockoutWarning(false);
+
+        // [GIVEN] Create sales order with warehouse shipment.
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+
+        // [WHEN] Change address on Sales Order.
+        SalesHeader.Validate("Ship-to Address", 'Bornaer Str. 19');
+        SalesHeader.Validate("Ship-to City", 'Leipzig');
+        SalesHeader.Validate("Ship-to Post Code", '04229');
+        SalesHeader.Validate("Ship-to Country/Region Code", 'DE');
+        SalesHeader.Modify();
+
+        // [THEN] Address has been updated on Warehouse Shipment.
+        WarehouseShipmentHeader.Reset();
+        WarehouseShipmentHeader.SetCurrentKey("BET FN Source Type", "BET FN Source Subtype", "BET FN Source No");
+        WarehouseShipmentHeader.SetRange("BET FN Source Document", WarehouseShipmentHeader."BET FN Source Document"::"Sales Order");
+        WarehouseShipmentHeader.SetRange("BET FN Source Type", Database::"Sales Line");
+        WarehouseShipmentHeader.SetRange("BET FN Source Subtype", SalesHeader."Document Type".AsInteger());
+        WarehouseShipmentHeader.SetRange("BET FN Source No", SalesHeader."No.");
+        WarehouseShipmentHeader.FindFirst();
+        Assert.AreEqual(SalesHeader."Ship-to Address", WarehouseShipmentHeader."BET FN Ship To Address", '');
+        Assert.AreEqual(SalesHeader."Ship-to City", WarehouseShipmentHeader."BET FN Ship To City", '');
+        Assert.AreEqual(SalesHeader."Ship-to Post Code", WarehouseShipmentHeader."BET FN Ship To Posting Code", '');
+        Assert.AreEqual(SalesHeader."Ship-to Country/Region Code", WarehouseShipmentHeader."BET FN Ship To Cntry Rgn Code", '');
+    end;
+
     #region helpers
 
     local procedure CreateAndPostItemJournalLine(EntryType: Option; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; Bin: Code[20]; Quantity: Decimal)
