@@ -944,6 +944,32 @@ codeunit 92020 "BET FN Transfer Customer"
         BETFNHelpersSetup.SetDefBinLengthToMax();
     end;
 
+    [Test]
+    [HandlerFunctions('ConfirmHandler')]
+    procedure TransferCustomerShippedNotInvoicedFlag()
+    var
+        SalesHeader: Record "Sales Header";
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        Location: Record Location;
+    begin
+        // [FEATURE] [Sales] [transfer-customer]
+        // [SCENARIO] Create and post sales order for transfer customer, field Shipped not Invoiced on Sales Shipment Header should be false. FN Bug #27436.
+        Initialize();
+
+        // [GIVEN] Create sales order
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
+        BETFNLibrarySales.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, Location);
+
+        // [WHEN] Post sales order.
+        PostSalesOrder(SalesHeader);
+
+        // [THEN] Shipped not Invoiced is false
+        SalesShipmentHeader.Reset();
+        SalesShipmentHeader.SetRange("Order No.", SalesHeader."No.");
+        SalesShipmentHeader.FindLast();
+        Assert.AreEqual(false, SalesShipmentHeader."BET FN Shipped Not Invoiced", '');
+    end;
+
     #region helpers
 
     local procedure FillQtyToShipInWarehouseDocument(DocumentNo: Code[20]; LineNo_P: Integer)

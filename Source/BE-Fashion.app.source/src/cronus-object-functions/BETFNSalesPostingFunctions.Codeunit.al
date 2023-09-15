@@ -70,7 +70,8 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SalesShptHeader."BET FN Invoice Discount Calcu" := SalesHeader."Invoice Discount Calculation";
         SalesShptHeader."BET FN Invoice Discount Value" := SalesHeader."Invoice Discount Value";
 
-        SalesShptHeader."BET FN Shipped Not Invoiced" := true;
+        if not SalesShptHeader."BET FN Transfer Customer" then
+            SalesShptHeader."BET FN Shipped Not Invoiced" := true;
     end;
 
     procedure FillFNFieldsInPostItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; SalesLine: Record "Sales Line")
