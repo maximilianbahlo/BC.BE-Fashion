@@ -65,9 +65,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         BETFNEDIStorage := EDISetup_LT."Storage Provider";
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
-        EDIMgt_LC.ArchiveFile(FileName_P, ArchivedFileName, ImportedFileName);
-        FileName_P := FileName_P.Replace(ImportedFileName, ArchivedFileName);
-
         if ImportFileList.Count() > 0 then begin
             // Fashion BEDAV YB 30.11.16 ...
             if not HideDialog_G then begin
@@ -250,6 +247,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
 
         Commit();
+
+        EDIMgt_LC.ArchiveFile(FileName_P);
 
         ProcessInPricat(INPRICATHeader_LT, true, true);
     end;

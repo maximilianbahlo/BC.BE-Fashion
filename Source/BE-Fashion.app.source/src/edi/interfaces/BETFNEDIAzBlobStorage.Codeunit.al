@@ -47,6 +47,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     /// <param name="FullFileName">Full uri of the file to be archived.</param>
     /// <param name="ArchivedFileName">Name of the archived file.</param>
     /// <param name="ImportedFileName">Name of the file to be archived.</param>
+    [Obsolete('#27475 Procedure will be removed.', '22.5')]
     procedure ArchiveFile(FullFileName: Text[2048]; var ArchivedFileName: Text; var ImportedFileName: Text)
     var
         ABSBlobClient: Codeunit "ABS Blob Client";
@@ -185,15 +186,31 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     /// <param name="FullFileName">The uri of the import file.</param>
     procedure DownloadImportFile(FullFileName: Text[2048])
     var
+        ABSContainerContent: Record "ABS Container Content";
         ABSBlobClient: Codeunit "ABS Blob Client";
         ABSOperationResponse: Codeunit "ABS Operation Response";
         StorageContainer: Text;
         StorageAccount: Text;
         Blob: Text;
+        FileNotFoundMsg: Label 'File not found.';
     begin
-        ABSBlobClient := GetImportArchiveStorageContainerClient();
+        ABSBlobClient := GetImportStorageContainerClient();
         DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
         ABSOperationResponse := ABSBlobClient.GetBlobAsFile(Blob);
+        // download from archive if file does not exist
+        if not ABSOperationResponse.IsSuccessful() then begin
+            ABSBlobClient := GetImportArchiveStorageContainerClient();
+            ABSOperationResponse := ABSBlobClient.ListBlobs(ABSContainerContent);
+            if not ABSOperationResponse.IsSuccessful() then
+                Error(ABSOperationResponse.GetError());
+            DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
+            ABSContainerContent.Reset();
+            ABSContainerContent.SetFilter("Full Name", '*' + '_' + Blob);
+            if ABSContainerContent.FindFirst() then
+                ABSOperationResponse := ABSBlobClient.GetBlobAsFile(ABSContainerContent."Full Name")
+            else
+                Message(FileNotFoundMsg);
+        end;
     end;
 
     /// <summary>

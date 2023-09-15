@@ -79,6 +79,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     /// <param name="FullFileName">Full path of the file to be archived.</param>
     /// <param name="ArchivedFileName">Name of the arcived file.</param>
     /// <param name="ImportedFileName">Name of the file to be archived.</param>
+    [Obsolete('#27475 Procedure will be removed.', '22.5')]
     procedure ArchiveFile(FullFileName: Text[2048]; var ArchivedFileName: Text; var ImportedFileName: Text)
     var
         BETFNEDIAzBlobStorage: Codeunit "BET FN EDI Az Blob Storage";

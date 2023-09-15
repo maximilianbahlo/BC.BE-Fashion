@@ -63,9 +63,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         BETFNEDIStorage := EDISetup_LT."Storage Provider";
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
-        EDIMgt_LC.ArchiveFile(FileName_P, ArchivedFileName, ImportedFileName);
-        FileName_P := FileName_P.Replace(ImportedFileName, ArchivedFileName);
-
         if ImportFileList.Count() > 0 then begin
             // Fashion BEDAV YB 30.11.16 ...
             if not HideDialog_G then begin
@@ -193,6 +190,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN INVRPT".AsInteger());
 
         Commit();
+
+        EDIMgt_LC.ArchiveFile(FileName_P);
 
         TempININVRPTHeader_LTT.Reset(); // process all read messages here, not just the last one
         BatchProcessInInvrpt(TempININVRPTHeader_LTT, true);

@@ -76,9 +76,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         BETFNEDIStorage := EDISetup_LT."Storage Provider";
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
-        EDIMgt_LC.ArchiveFile(FileName_P, ArchivedFileName, ImportedFileName);
-        FileName_P := FileName_P.Replace(ImportedFileName, ArchivedFileName);
-
         if ImportFileList.Count() > 0 then begin
             // Fashion BEDAV YB 30.11.16 ...
             if not HideDialog_G then begin
@@ -227,6 +224,8 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN ORDERS".AsInteger());
 
         Commit();
+
+        EDIMgt_LC.ArchiveFile(FileName_P);
 
         TempINORDERSHeader_LTT.Reset(); // process all read messages here, not just the last one
         BatchProcessInORDERS(TempINORDERSHeader_LTT, true); // BEDAV BL 07.04.2016

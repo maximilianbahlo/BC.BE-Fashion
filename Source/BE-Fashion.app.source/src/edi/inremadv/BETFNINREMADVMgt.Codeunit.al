@@ -51,9 +51,6 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
         BETFNEDIStorage := EDISetup_LT."Storage Provider";
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
-        EDIMgt_LC.ArchiveFile(FileName_P, ArchivedFileName, ImportedFileName);
-        FileName_P := FileName_P.Replace(ImportedFileName, ArchivedFileName);
-
         if ImportFileList.Count() > 0 then begin
             if GuiAllowed() then
                 Window_L.Open(ImportFromFileTxt + '@1@@@@@@@@@@@@@@@@@@@@');
@@ -159,6 +156,8 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, 15);
 
         Commit();
+
+        EDIMgt_LC.ArchiveFile(FileName_P);
 
         TempINREMADVHeader_LTT.Reset();
         if TempINREMADVHeader_LTT.Find('-') then

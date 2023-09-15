@@ -72,9 +72,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         BETFNEDIStorage := EDISetup_LT."Storage Provider";
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
-        EDIMgt_LC.ArchiveFile(FileName_P, ArchivedFileName, ImportedFileName);
-        FileName_P := FileName_P.Replace(ImportedFileName, ArchivedFileName);
-
         if ImportFileList.Count() > 0 then begin
             // Fashion BEDAV YB 30.11.16 ...
             if not HideDialog_G then begin
@@ -393,6 +390,8 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
             EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN INVOIC".AsInteger());
 
         Commit();
+
+        EDIMgt_LC.ArchiveFile(FileName_P);
 
         TempININVOICHeaderTemp_LTT.Reset(); // hier alle importierten Datensätze verarbeiten, nicht nur den letzten
         BatchProcessInINVOIC(TempININVOICHeaderTemp_LTT, true);
