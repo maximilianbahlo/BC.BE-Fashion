@@ -827,11 +827,18 @@ tableextension 5407857 "BET FN Item Ext" extends Item
                 OnAfterValidateNoCheckUnitCostNecessary(Rec, xRec, CurrFieldNo);
             end;
         }
+        #region [in-season-controlling]
         field(5138680; "BET FN In Seas Item Trkg Activ"; Boolean)
         {
             Caption = 'In-Season Item Tracking Active';
             DataClassification = CustomerContent;
             InitValue = true;
+            trigger OnValidate()
+            var
+                BETFNInSeasonCtrlgMgt: Codeunit "BET FN In Season Ctrlg Mgt";
+            begin
+                BETFNInSeasonCtrlgMgt.InsertInSeasonFromItemLedgerEntries(Rec);
+            end;
         }
         field(5138681; "BET FN In Seas Show Item Trkg"; Boolean)
         {
@@ -839,6 +846,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             InitValue = true;
         }
+        #endregion [consignment]
         #region [consignment]
         field(5407700; "BET FN Retail Consignment Type"; Enum "BET FN Retail Consignment Type")
         {

@@ -9,12 +9,15 @@ codeunit 92030 "BET FN Item Journal Line"
     var
         Assert: Codeunit Assert;
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
+        LibraryPurchase: Codeunit "Library - Purchase";
         LibraryInventory: Codeunit "Library - Inventory";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
         LibraryWarehouse: Codeunit "Library - Warehouse";
+        LibraryUtility: Codeunit "Library - Utility";
         isInitialized: Boolean;
 
 
@@ -164,6 +167,18 @@ codeunit 92030 "BET FN Item Journal Line"
         PriceListLine.FindFirst();
     end;
 
+    local procedure CreateAndPostItemJournalLine(EntryType: Option; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; Bin: Code[20]; Quantity: Decimal)
+    var
+        ItemJournalLine: Record "Item Journal Line";
+    begin
+        LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, ItemNo, LocationCode, Bin, Quantity);
+        ItemJournalLine.Validate("Entry Type", EntryType);
+        ItemJournalLine.Validate("Variant Code", VariantCode);
+        ItemJournalLine.Validate("Bin Code", Bin);
+        ItemJournalLine.Modify();
+        CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
+    end;
+
     #endregion helper
 
     local procedure Initialize()
@@ -210,5 +225,13 @@ codeunit 92030 "BET FN Item Journal Line"
         isInitialized := true;
         Commit();
     end;
+
+    #region handlers
+    [ConfirmHandler]
+    procedure ConfirmHandler(Question: Text[1024]; var Reply: Boolean)
+    begin
+        Reply := true;
+    end;
+    #endregion handlers
 
 }

@@ -119,99 +119,137 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
     procedure InsertInSeasonFromItemLedgerEntry(var ItemLedgerEntry: Record "Item Ledger Entry")
     var
-        InSeasonItemTracking_LT: Record "BET FN In Season Item Trkg";
-        Location_LT: Record Location;
-        Item_LT: Record Item;
-        CurrentCalendarWeek_L: Integer;
-        CurrentYear_L: Integer;
-        IsBranch_L: Boolean;
+        BETFNInSeasonItemTrkg: Record "BET FN In Season Item Trkg";
+        Location: Record Location;
+        Item: Record Item;
+        CurrentCalendarWeek: Integer;
+        CurrentYear: Integer;
+        IsBranch: Boolean;
     begin
         // beterna FD 06.09.18 recreated as hook, called by event subscriber in codeunit C_22_ItemJnlPostLine_EH
         if ItemLedgerEntry.IsTemporary() then
             exit;
 
-        Item_LT.Get(ItemLedgerEntry."Item No.");
-        if not Item_LT."BET FN In Seas Item Trkg Activ" then
+        Item.Get(ItemLedgerEntry."Item No.");
+        if not Item."BET FN In Seas Item Trkg Activ" then
             exit;
 
         //In-Season Artikelverfolgung
         if ItemLedgerEntry.Quantity <> 0 then begin
-            InSeasonItemTracking_LT.LockTable();
-            Clear(CurrentCalendarWeek_L);
-            Clear(CurrentYear_L);
-            CurrentCalendarWeek_L := Date2DWY(ItemLedgerEntry."Posting Date", 2);
-            CurrentYear_L := Date2DWY(ItemLedgerEntry."Posting Date", 3);
-            if not InSeasonItemTracking_LT.Get(ItemLedgerEntry."Item No.", ItemLedgerEntry."BET FN Colour",
-                                               CurrentYear_L, CurrentCalendarWeek_L, ItemLedgerEntry."Location Code"
-                                               , CompanyName())
-            then begin
-                Clear(IsBranch_L);
-                Location_LT.Reset();
-                if (ItemLedgerEntry."Location Code" <> '') and
-                   Location_LT.Get(ItemLedgerEntry."Location Code")
-                then
-                    if (not Location_LT."Use As In-Transit") and
-                      Location_LT."BET FN Shop"
-                    then
-                        IsBranch_L := true;
+            BETFNInSeasonItemTrkg.LockTable();
+            Clear(CurrentCalendarWeek);
+            Clear(CurrentYear);
+            CurrentCalendarWeek := Date2DWY(ItemLedgerEntry."Posting Date", 2);
+            CurrentYear := Date2DWY(ItemLedgerEntry."Posting Date", 3);
+            if not BETFNInSeasonItemTrkg.Get(ItemLedgerEntry."Item No.", ItemLedgerEntry."BET FN Colour",
+                                               CurrentYear, CurrentCalendarWeek, ItemLedgerEntry."Location Code"
+                                               , CompanyName()) then begin
 
-                InSeasonItemTracking_LT.Init();
-                InSeasonItemTracking_LT."Item No." := ItemLedgerEntry."Item No.";
-                InSeasonItemTracking_LT."Colour Code" := ItemLedgerEntry."BET FN Colour";
-                InSeasonItemTracking_LT."Item Category Code" := ItemLedgerEntry."Item Category Code";
-                InSeasonItemTracking_LT."Location Code" := ItemLedgerEntry."Location Code";
-                InSeasonItemTracking_LT."Company Name" := CompanyName();
-                InSeasonItemTracking_LT."Is Branch" := IsBranch_L;
-                InSeasonItemTracking_LT.Year := CurrentYear_L;
-                InSeasonItemTracking_LT."Calendar Week" := CurrentCalendarWeek_L;
-                InSeasonItemTracking_LT."Swimming Goods" := Location_LT."BET FN Advice Location";
-                InSeasonItemTracking_LT."From Date" := DWY2Date(1, CurrentCalendarWeek_L, CurrentYear_L);
-                InSeasonItemTracking_LT."To Date" := DWY2Date(7, CurrentCalendarWeek_L, CurrentYear_L);
-                InSeasonItemTracking_LT."Inventory Modification" := ItemLedgerEntry.Quantity;
+                Clear(IsBranch);
+                if (ItemLedgerEntry."Location Code" <> '') and (ItemLedgerEntry."Location Code" <> Location.Code) then begin
+                    Location.Reset();
+
+                    if Location.Get(ItemLedgerEntry."Location Code") then
+                        if (not Location."Use As In-Transit") and Location."BET FN Shop" then
+                            IsBranch := true;
+                end;
+
+                BETFNInSeasonItemTrkg.Init();
+                BETFNInSeasonItemTrkg."Item No." := ItemLedgerEntry."Item No.";
+                BETFNInSeasonItemTrkg."Colour Code" := ItemLedgerEntry."BET FN Colour";
+                BETFNInSeasonItemTrkg."Item Category Code" := ItemLedgerEntry."Item Category Code";
+                BETFNInSeasonItemTrkg."Location Code" := ItemLedgerEntry."Location Code";
+                BETFNInSeasonItemTrkg."Company Name" := Format(CompanyName(), 30);
+                BETFNInSeasonItemTrkg."Is Branch" := IsBranch;
+                BETFNInSeasonItemTrkg.Year := CurrentYear;
+                BETFNInSeasonItemTrkg."Calendar Week" := CurrentCalendarWeek;
+                BETFNInSeasonItemTrkg."Swimming Goods" := Location."BET FN Advice Location";
+                BETFNInSeasonItemTrkg."From Date" := DWY2Date(1, CurrentCalendarWeek, CurrentYear);
+                BETFNInSeasonItemTrkg."To Date" := DWY2Date(7, CurrentCalendarWeek, CurrentYear);
+                BETFNInSeasonItemTrkg."Inventory Modification" := ItemLedgerEntry.Quantity;
                 case ItemLedgerEntry."Entry Type" of
                     ItemLedgerEntry."Entry Type"::Sale:
                         if not ItemLedgerEntry."BET FN Is Intercompany Sale" then
-                            InSeasonItemTracking_LT."Sales Quantity" := -ItemLedgerEntry.Quantity
+                            BETFNInSeasonItemTrkg."Sales Quantity" := -ItemLedgerEntry.Quantity
                         else
-                            InSeasonItemTracking_LT."Sales Quantity (IC)" := -ItemLedgerEntry.Quantity;
+                            BETFNInSeasonItemTrkg."Sales Quantity (IC)" := -ItemLedgerEntry.Quantity;
                     ItemLedgerEntry."Entry Type"::Purchase:
-                        InSeasonItemTracking_LT."Purchase Quantity" := ItemLedgerEntry.Quantity;
+                        BETFNInSeasonItemTrkg."Purchase Quantity" := ItemLedgerEntry.Quantity;
                     ItemLedgerEntry."Entry Type"::"Positive Adjmt.":
-                        InSeasonItemTracking_LT."Pos. Adjmt. Quantity" := ItemLedgerEntry.Quantity;
+                        BETFNInSeasonItemTrkg."Pos. Adjmt. Quantity" := ItemLedgerEntry.Quantity;
                     ItemLedgerEntry."Entry Type"::"Negative Adjmt.":
-                        InSeasonItemTracking_LT."Neg. Adjmt. Quantity" := -ItemLedgerEntry.Quantity;
+                        BETFNInSeasonItemTrkg."Neg. Adjmt. Quantity" := -ItemLedgerEntry.Quantity;
                     ItemLedgerEntry."Entry Type"::Transfer:
                         if ItemLedgerEntry.Quantity > 0 then
-                            InSeasonItemTracking_LT."Transfer Receipt Qty." := ItemLedgerEntry.Quantity;
+                            BETFNInSeasonItemTrkg."Transfer Receipt Qty." := ItemLedgerEntry.Quantity;
                 end;
-                InSeasonItemTracking_LT."Gross Sales Price (LCY)" := ItemLedgerEntry."BET FN Gross Sales Price LCY";
-                InSeasonItemTracking_LT.Insert();
+                BETFNInSeasonItemTrkg."Gross Sales Price (LCY)" := ItemLedgerEntry."BET FN Gross Sales Price LCY";
+                BETFNInSeasonItemTrkg.Insert();
             end else begin
-                InSeasonItemTracking_LT."Inventory Modification" := InSeasonItemTracking_LT."Inventory Modification" +
+                BETFNInSeasonItemTrkg.LockTable();
+                BETFNInSeasonItemTrkg."Inventory Modification" := BETFNInSeasonItemTrkg."Inventory Modification" +
                                                                     ItemLedgerEntry.Quantity;
                 case ItemLedgerEntry."Entry Type" of
                     ItemLedgerEntry."Entry Type"::Sale:
                         if not ItemLedgerEntry."BET FN Is Intercompany Sale" then
-                            InSeasonItemTracking_LT."Sales Quantity" := InSeasonItemTracking_LT."Sales Quantity" + (-ItemLedgerEntry.Quantity)
+                            BETFNInSeasonItemTrkg."Sales Quantity" := BETFNInSeasonItemTrkg."Sales Quantity" + (-ItemLedgerEntry.Quantity)
                         else
-                            InSeasonItemTracking_LT."Sales Quantity (IC)" := InSeasonItemTracking_LT."Sales Quantity (IC)" + (-ItemLedgerEntry.Quantity);
+                            BETFNInSeasonItemTrkg."Sales Quantity (IC)" := BETFNInSeasonItemTrkg."Sales Quantity (IC)" + (-ItemLedgerEntry.Quantity);
                     ItemLedgerEntry."Entry Type"::Purchase:
-                        InSeasonItemTracking_LT."Purchase Quantity" := InSeasonItemTracking_LT."Purchase Quantity" + ItemLedgerEntry.Quantity;
+                        BETFNInSeasonItemTrkg."Purchase Quantity" := BETFNInSeasonItemTrkg."Purchase Quantity" + ItemLedgerEntry.Quantity;
                     ItemLedgerEntry."Entry Type"::"Positive Adjmt.":
-                        InSeasonItemTracking_LT."Pos. Adjmt. Quantity" := InSeasonItemTracking_LT."Pos. Adjmt. Quantity" +
+                        BETFNInSeasonItemTrkg."Pos. Adjmt. Quantity" := BETFNInSeasonItemTrkg."Pos. Adjmt. Quantity" +
                                                                           ItemLedgerEntry.Quantity;
                     ItemLedgerEntry."Entry Type"::"Negative Adjmt.":
-                        InSeasonItemTracking_LT."Neg. Adjmt. Quantity" := InSeasonItemTracking_LT."Neg. Adjmt. Quantity" +
+                        BETFNInSeasonItemTrkg."Neg. Adjmt. Quantity" := BETFNInSeasonItemTrkg."Neg. Adjmt. Quantity" +
                                                                           (-ItemLedgerEntry.Quantity);
                     ItemLedgerEntry."Entry Type"::Transfer:
                         if ItemLedgerEntry.Quantity > 0 then
-                            InSeasonItemTracking_LT."Transfer Receipt Qty." := InSeasonItemTracking_LT."Transfer Receipt Qty." +
+                            BETFNInSeasonItemTrkg."Transfer Receipt Qty." := BETFNInSeasonItemTrkg."Transfer Receipt Qty." +
                                                                                 ItemLedgerEntry.Quantity;
                 end;
-                InSeasonItemTracking_LT."Gross Sales Price (LCY)" := ItemLedgerEntry."BET FN Gross Sales Price LCY";
-                InSeasonItemTracking_LT.Modify();
+                BETFNInSeasonItemTrkg."Gross Sales Price (LCY)" := ItemLedgerEntry."BET FN Gross Sales Price LCY";
+                BETFNInSeasonItemTrkg.Modify();
             end;
         end;
+    end;
+
+    /// <summary>
+    /// Creates/deletes all records in 'In-Season Item Tracking' for a given item no based on the existien ILE. #26772
+    /// </summary>
+    /// <param name="Item"></param>
+    procedure InsertInSeasonFromItemLedgerEntries(Item: Record Item)
+    var
+        BETFNInSeasonItemTrkg: Record "BET FN In Season Item Trkg";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        ConfirmActiveTxt: Label 'This will create all records in %1 for existing Item Ledger Entries. Do you want to continue?', Comment = '%1: Item No.';
+        ConfirmDeactiveTxt: Label 'This will delete all records in %1 for existing Item Ledger Entries. Do you want to continue?', Comment = '%1: Item No.';
+        DialogTxt: Label 'Processing...';
+    begin
+        if Item."BET FN In Seas Item Trkg Activ" then begin
+            if Confirm(ConfirmActiveTxt, true, BETFNInSeasonItemTrkg.TableCaption()) then begin
+                ItemLedgerEntry.Reset();
+                ItemLedgerEntry.SetRange("Item No.", Item."No.");
+                if ItemLedgerEntry.FindSet() then begin
+                    BETFNDialogMgt.OpenDialog(ItemLedgerEntry.Count, DialogTxt);
+                    repeat
+                        BETFNDialogMgt.UpdateDialog(0);
+                        InsertInSeasonFromItemLedgerEntry(ItemLedgerEntry);
+                    until ItemLedgerEntry.Next() = 0;
+                    BETFNDialogMgt.CloseDialog();
+                end;
+            end;
+        end
+        else
+            if Confirm(ConfirmDeactiveTxt, true, Item."No.") then begin
+                BETFNInSeasonItemTrkg.SetRange("Item No.", Item."No.");
+                Clear(BETFNDialogMgt);
+                BETFNDialogMgt.OpenDialog(BETFNInSeasonItemTrkg.Count, DialogTxt);
+                BETFNInSeasonItemTrkg.LockTable();
+                BETFNInSeasonItemTrkg.DeleteAll();
+                BETFNDialogMgt.CloseDialog();
+            end;
     end;
 
     procedure CreateMatrix(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"): Boolean

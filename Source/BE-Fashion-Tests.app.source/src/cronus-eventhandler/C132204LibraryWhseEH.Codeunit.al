@@ -7,7 +7,7 @@ codeunit 92007 C_132204_LibraryWhse_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 132204, 'OnAfterCreateLocationCodeAndName', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, 132204, "OnAfterCreateLocationCodeAndName", '', false, false)]
     local procedure OnAfterCreateLocationCodeAndName_FN(var Location: Record Location)
     begin
         // Einstandspreispflicht Lagerort deaktivieren

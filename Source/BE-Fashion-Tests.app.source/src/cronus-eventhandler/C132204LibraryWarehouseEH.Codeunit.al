@@ -7,7 +7,7 @@ codeunit 92004 C_132204_LibraryWarehouse_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 132204, 'OnAfterCreateLocationWMS', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, 132204, "OnAfterCreateLocationWMS", '', false, false)]
     local procedure OnAfterCreateLocationWMS(var Location: Record Location; BinMandatory: Boolean; RequirePutAway: Boolean; RequirePick: Boolean; RequireReceive: Boolean; RequireShipment: Boolean)
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
