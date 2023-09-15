@@ -545,24 +545,22 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         if SalesInvHdrNo = '' then
             exit;
 
-        if (SalesShptHdrNo <> '') and (SalesInvHdrNo <> '') then
+        if (SalesShptHdrNo <> '') then
             // Direkte Buchung eines VK-Auftrags mit Liefern & Fakturieren
-            SetShippedNotInvoicedOnSalesShpmtHeader(SalesShptHdrNo, false)
-        else begin
-            // Buchung VK-Rechnung mit "Lieferzeilen holen" -> Shipment No ist in VK-Rechnungszeilen gefüllt
-            SalesInvoiceLine.Reset();
-            SalesInvoiceLine.SetRange("Document No.", SalesInvHdrNo);
-            SalesInvoiceLine.SetFilter("Shipment No.", '<>%1', '');
-            if SalesInvoiceLine.FindSet() then begin
-                repeat
-                    if not TempSalesShipmentHeader.Get(SalesInvoiceLine."Shipment No.") then begin
-                        TempSalesShipmentHeader.Init();
-                        TempSalesShipmentHeader."No." := SalesInvoiceLine."Shipment No.";
-                        TempSalesShipmentHeader.Insert();
-                    end;
-                until SalesInvoiceLine.Next() = 0;
-                ModifySalesShpmtHeaders_FN(TempSalesShipmentHeader);
-            end;
+            SetShippedNotInvoicedOnSalesShpmtHeader(SalesShptHdrNo, false);
+        // Buchung VK-Rechnung mit "Lieferzeilen holen" -> Shipment No ist in VK-Rechnungszeilen gefüllt
+        SalesInvoiceLine.Reset();
+        SalesInvoiceLine.SetRange("Document No.", SalesInvHdrNo);
+        SalesInvoiceLine.SetFilter("Shipment No.", '<>%1&<>%2', SalesShptHdrNo, '');
+        if SalesInvoiceLine.FindSet() then begin
+            repeat
+                if not TempSalesShipmentHeader.Get(SalesInvoiceLine."Shipment No.") then begin
+                    TempSalesShipmentHeader.Init();
+                    TempSalesShipmentHeader."No." := SalesInvoiceLine."Shipment No.";
+                    TempSalesShipmentHeader.Insert();
+                end;
+            until SalesInvoiceLine.Next() = 0;
+            ModifySalesShpmtHeaders_FN(TempSalesShipmentHeader);
         end;
     end;
 

@@ -35,8 +35,8 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         // [edi] Export EDI documents (OUT INVOIC) to Sales Post.
         BETFNEDIExportMgt.EDIExportAfterSalesPost_FN(SalesHeader, SalesShptHdrNo, SalesInvHdrNo, SalesCrMemoHdrNo);
 
-        // [cronus-object-functions] Set “Shipped Not Invoiced” to sales shipment.
-        BETFNSalesPostFunctions.SetShippedNotInvoicedOnSalesShptHeader(SalesShptHdrNo, SalesInvHdrNo);
+        // [cronus-object-functions] Set "Shipped Not Invoiced" to sales shipment.
+        BETFNSalesPostFunctions.SetShippedNotInvoicedOnSalesShptHeader(SalesHeader."Last Shipping No.", SalesInvHdrNo);
 
         // [transfer-customer] Post innercompany documents for transfer customers.
         BETFNTransferCustomerMgt.PostInnerCompanyDocuments(SalesHeader);
@@ -351,13 +351,21 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
 
-    [EventSubscriber(ObjectType::Codeunit, 80, "OnPostItemJnlLineOnAfterPrepareItemJnlLine", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", "OnPostItemJnlLineOnAfterPrepareItemJnlLine", '', false, false)]
     local procedure OnPostItemJnlLineOnAfterPrepareItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
     var
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
         // Fill FN fields before posting the ItemJnlLine
         BETFNSalesPostingFunctions.FillFNFieldsInPostItemJnlLine_FN(ItemJournalLine, SalesLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", "OnUpdateInvoicedQtyOnShipmentLineOnBeforeModifySalesShptLine", '', false, false)]
+    local procedure OnUpdateInvoicedQtyOnShipmentLineOnBeforeModifySalesShptLine(var SalesShptLine: Record "Sales Shipment Line"; QtyToBeInvoiced: Decimal; QtyToBeInvoicedBase: Decimal)
+    var
+        BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
+    begin
+        BETFNInvoicedQtyMgt.SetQtyInInvoiceFieldsForShipAndInvoice(SalesShptLine);
     end;
 
 }
