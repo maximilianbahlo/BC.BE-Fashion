@@ -440,9 +440,7 @@ page 5079279 "BET FN ID Crd Stats"
         InvQty_G: array[20] of Decimal;
         LocationName_G: array[20] of Text[50];
         LocationFilter_G: Code[10];
-        [InDataSet]
         SerialFrameVisible: Boolean;
-        [InDataSet]
         LotFrameVisible: Boolean;
 
     local procedure LocationFilterGOnAfterValidate()

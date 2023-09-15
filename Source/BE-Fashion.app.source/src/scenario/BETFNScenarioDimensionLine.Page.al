@@ -182,13 +182,9 @@ page 5138656 "BET FN Scenario Dimension Line"
     var
         DateLine_G: Boolean;
         SumPercent_G: Decimal;
-        [InDataSet]
         WeightEditable: Boolean;
-        [InDataSet]
         "Avg. PriceVisible": Boolean;
-        [InDataSet]
         "Avg. PriceEditable": Boolean;
-        [InDataSet]
         PercentageEditable: Boolean;
 
     procedure CalcSumPercent()

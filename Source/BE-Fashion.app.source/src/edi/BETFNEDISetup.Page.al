@@ -944,9 +944,7 @@ page 5079440 "BET FN EDI Setup"
     end;
 
     var
-        [InDataSet]
         ABSSharedKeyImport, ABSSharedKeyImportTest, ABSSAStoken, ABSSAStokenTest : Text;
-        [InDataSet]
         PageEdit: Boolean;
 
 }

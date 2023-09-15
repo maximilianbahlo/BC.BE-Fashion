@@ -306,7 +306,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
         MDEMultiPickWhseMgt_GC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         Information_G: Text[250];
         Multiplier_G: Integer;
-        [InDataSet]
         MultiplierEditable_G: Boolean;
         ShowCustShipComments_G: Boolean;
         OpenShipment_G: Code[20];

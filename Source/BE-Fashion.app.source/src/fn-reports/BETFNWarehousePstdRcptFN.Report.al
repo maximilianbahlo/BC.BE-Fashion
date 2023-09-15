@@ -627,10 +627,8 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
         TempBlob_GC: Codeunit "Temp Blob";
         DocNoAsBarcode_G: Text[25];
-        [InDataSet]
         PrintMatrix_G: Boolean;
         PrintAllSizes_G: Boolean;
-        [InDataSet]
         CompressSizes_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;

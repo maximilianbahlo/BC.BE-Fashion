@@ -227,17 +227,11 @@ page 5407577 "BET FN Sched Feature Data Upd"
         ReviewDataTok: Label 'Review affected data';
         NoDataMsg: Label 'There is no data to be updated. Complete the update in the current session to enable the feature.';
         NotImplementedMsg: Label 'The feature %1 cannot be enabled because data update handling is not implemented.', Comment = '%1 - feature key id';
-        [InDataSet]
         DataUpdateImplemented: Boolean;
-        [InDataSet]
         Step1Visible: Boolean;
-        [InDataSet]
         Step2Visible: Boolean;
-        [InDataSet]
         NextEnable: Boolean;
-        [InDataSet]
         BackEnable: Boolean;
-        [InDataSet]
         FinishEnable: Boolean;
         WizardStep: Integer;
 

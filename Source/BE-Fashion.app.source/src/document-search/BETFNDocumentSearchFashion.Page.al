@@ -452,7 +452,6 @@ page 5407525 "BET FN Document Search Fashion"
         RespectTallSmall_G: Boolean;
         ShowOnlyOriginallyRoot_G: Boolean;
         ParaTallSmall_G: Code[10];
-        [InDataSet]
         DescriptionIndent: Integer;
         MaxNoOfEntries_G: Integer;
         NoOfDocuments_G: Integer;

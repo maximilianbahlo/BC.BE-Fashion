@@ -409,47 +409,26 @@ page 5079212 "BET FN Lot Line Subpage"
     var
         TempLotSizeLine_GTT: Record "BET FN Lot Line" temporary;
         SizeCaption_G: array[30] of Code[30];
-        [InDataSet]
         FieldEmphasize_G: Boolean;
-        [InDataSet]
         Field1Editable_G: Boolean;
-        [InDataSet]
         Field2Editable_G: Boolean;
-        [InDataSet]
         Field3Editable_G: Boolean;
-        [InDataSet]
         Field4Editable_G: Boolean;
-        [InDataSet]
         Field5Editable_G: Boolean;
-        [InDataSet]
         Field6Editable_G: Boolean;
-        [InDataSet]
         Field7Editable_G: Boolean;
-        [InDataSet]
         Field8Editable_G: Boolean;
-        [InDataSet]
         Field9Editable_G: Boolean;
-        [InDataSet]
         Field10Editable_G: Boolean;
-        [InDataSet]
         Field11Editable_G: Boolean;
-        [InDataSet]
         Field12Editable_G: Boolean;
-        [InDataSet]
         Field13Editable_G: Boolean;
-        [InDataSet]
         Field14Editable_G: Boolean;
-        [InDataSet]
         Field15Editable_G: Boolean;
-        [InDataSet]
         Field16Editable_G: Boolean;
-        [InDataSet]
         Field17Editable_G: Boolean;
-        [InDataSet]
         Field18Editable_G: Boolean;
-        [InDataSet]
         Field19Editable_G: Boolean;
-        [InDataSet]
         Field20Editable_G: Boolean;
 
     procedure ShowSize(SizeRunLine_PT: Record "BET FN Lot Line")

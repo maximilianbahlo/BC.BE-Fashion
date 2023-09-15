@@ -126,11 +126,8 @@ page 5407521 "BET FN Item Search EAN FactBox"
         TotalInv_G: Decimal;
         CalcInventory_G: Boolean;
         CalcAvailability_G: Boolean;
-        [InDataSet]
         TotalInv_CtrlVisible: Boolean;
-        [InDataSet]
         CentralWhseInv_CtrlVisible: Boolean;
-        [InDataSet]
         Avail_CtrlVisible: Boolean;
 
     procedure UpdateFilters(var SearchTable_PT: Record "BET FN Item Search")

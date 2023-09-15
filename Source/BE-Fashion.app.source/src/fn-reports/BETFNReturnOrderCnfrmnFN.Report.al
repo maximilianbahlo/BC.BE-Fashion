@@ -1677,7 +1677,6 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
         TypeInt: Integer;
         TempSalesLineNo: Code[20];
         TempSalesLineLineNo: Integer;
-        [InDataSet]
         LogInteractionEnable: Boolean;
         AmountCaptionLbl: Label 'Amount';
         UnitPriceCaptionLbl: Label 'Unit Price';
@@ -1713,17 +1712,14 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
         TotalLineAmount_G: Decimal;
         TotalInvDiscAmount_G: Decimal;
         SalesLineQuantity: Decimal;
-        [InDataSet]
         PrintMatrix_G: Boolean;
         PrintAllSizes_G: Boolean;
-        [InDataSet]
         CompressSizes_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;
         PrintFourthMatrixLine_G: Boolean;
         PrintLogo_G: Boolean;
         PrintItemPicture_G: Boolean;
-        [InDataSet]
         ShowPrintLogo_G: Boolean;
         PrintNonItemLineCaptions_G: Boolean;
         PrintNonItemDiscountCaption_G: Boolean;

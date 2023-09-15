@@ -63,6 +63,5 @@ pageextension 5407893 "BET FN Sales Comment Sheet Ext" extends "Sales Comment Sh
     end;
 
     var
-        [InDataSet]
         ControlVisible_G: Boolean;
 }

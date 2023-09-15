@@ -623,10 +623,8 @@ report 5079232 "BET FN Warehouse Receipt FN"
         TempBlob_GC: Codeunit "Temp Blob";
         DocNoAsBarcode_G: Text[25];
         // EANAsBarcode_G: Text[20];
-        [InDataSet]
         PrintMatrix_G: Boolean;
         PrintAllSizes_G: Boolean;
-        [InDataSet]
         CompressSizes_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;

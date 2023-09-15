@@ -59,7 +59,6 @@ page 5232716 "BET FN Picking Proposal Stats"
     end;
 
     var
-        [InDataSet]
         "Qty. not allocatedAttention": Boolean;
 
     local procedure QtynotallocatedOnFormat()

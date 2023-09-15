@@ -267,19 +267,12 @@ page 5138635 "BET FN OTB Statistic Subpage"
         FilterText_G: array[10] of Text[250];
         LevelText_G: array[10] of Text[30];
         LevelCaption_G: array[10] of Text[30];
-        [InDataSet]
         LevelControl1Visible_G: Boolean;
-        [InDataSet]
         LevelControl2Visible_G: Boolean;
-        [InDataSet]
         LevelControl3Visible_G: Boolean;
-        [InDataSet]
         LevelControl4Visible_G: Boolean;
-        [InDataSet]
         ThisOrderPurchaseAttention_G: Boolean;
-        [InDataSet]
         ThisOrderQuantityAttention_G: Boolean;
-        [InDataSet]
         ThisOrderSaleAttention_G: Boolean;
 
     procedure TransferLines(var NewLine_LT: Record "BET FN OTB Statistic Line")

@@ -178,7 +178,6 @@ page 5407512 "BET FN Scnp Whse Shpt Stats"
         TotalWeight_G: Decimal;
         TotalWSQuantity_G: Decimal;
         TotalPQuantity_G: Decimal;
-        [InDataSet]
         ActionEnabled_G: Boolean;
         WhsShipNo_G: Code[20];
 

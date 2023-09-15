@@ -148,7 +148,6 @@ page 5407692 "BET FN MDE Warehouse Statistic"
         TotalWeight_G: Decimal;
         TotalWSQuantity_G: Decimal;
         TotalPQuantity_G: Decimal;
-        [InDataSet]
         ActionEnabled_G: Boolean;
 
 

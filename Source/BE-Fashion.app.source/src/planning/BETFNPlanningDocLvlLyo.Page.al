@@ -868,7 +868,6 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
 
     var
         GlobalLayout_G: Boolean;
-        [InDataSet]
         FieldsEditable_G: Boolean;
         DocIsControlDoc_G: Boolean;
 

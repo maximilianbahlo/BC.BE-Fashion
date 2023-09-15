@@ -1681,35 +1681,20 @@ page 5079217 "BET FN Bundle Card"
         CalculateStandardCost_GC: Codeunit "Calculate Standard Cost";
         ItemAvailabilityFormsMgt_GC: Codeunit "Item Availability Forms Mgt";
         ItemCostMgt_GC: Codeunit ItemCostManagement;
-        [InDataSet]
         DampenerPeriodEnable_G: Boolean;
-        [InDataSet]
         DampenerQtyEnable_G: Boolean;
-        [InDataSet]
         IncludeInventoryEnable_G: Boolean;
-        [InDataSet]
         LotAccumulationPeriodEnable_G: Boolean;
-        [InDataSet]
         MaximumInventoryEnable_G: Boolean;
-        [InDataSet]
         MaximumOrderQtyEnable_G: Boolean;
-        [InDataSet]
         MinimumOrderQtyEnable_G: Boolean;
-        [InDataSet]
         OrderMultipleEnable_G: Boolean;
-        [InDataSet]
         OverflowLevelEnable_G: Boolean;
-        [InDataSet]
         ReorderPointEnable_G: Boolean;
-        [InDataSet]
         ReorderQtyEnable_G: Boolean;
-        [InDataSet]
         ReschedulingPeriodEnable_G: Boolean;
-        [InDataSet]
         SafetyLeadTimeEnable_G: Boolean;
-        [InDataSet]
         SafetyStockQtyEnable_G: Boolean;
-        [InDataSet]
         TimeBucketEnable_G: Boolean;
         DimCaption_G: array[10] of Code[30];
         AverageCostACY_G: Decimal;

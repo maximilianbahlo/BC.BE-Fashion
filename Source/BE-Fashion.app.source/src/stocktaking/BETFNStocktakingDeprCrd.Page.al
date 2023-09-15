@@ -216,7 +216,6 @@ page 5079359 "BET FN Stocktaking Depr Crd"
 
     var
         StocktakingAmortise_GT: Record "BET FN Stocktaking Depr";
-        [InDataSet]
         "Calculation BaseEditable": Boolean;
 }
 

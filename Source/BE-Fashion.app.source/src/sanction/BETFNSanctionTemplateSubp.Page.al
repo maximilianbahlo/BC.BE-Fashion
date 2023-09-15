@@ -105,17 +105,11 @@ page 5407669 "BET FN Sanction Template Subp"
 
     var
         SanctionMgt_GC: Codeunit "BET FN Sanction Mgt";
-        [InDataSet]
         DescriptionIndent: Integer;
-        [InDataSet]
         "Description (Engl.)Indent": Integer;
-        [InDataSet]
         "Description (Engl.)Emphasize": Boolean;
-        [InDataSet]
         DescriptionEmphasize: Boolean;
-        [InDataSet]
         "Base QuantityHideValue": Boolean;
-        [InDataSet]
         "Unit Price (LCY)HideValue": Boolean;
 
     procedure UpdateIndentForForm(Direction_P: Option " ",Left,Right)

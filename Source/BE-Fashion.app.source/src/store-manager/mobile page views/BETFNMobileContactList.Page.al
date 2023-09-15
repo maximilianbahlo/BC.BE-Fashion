@@ -1229,9 +1229,7 @@ page 5407563 "BET FN Mobile Contact List"
     var
         CRMCouplingManagement: Codeunit "CRM Coupling Management";
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
-        [InDataSet]
         CanSendEmail: Boolean;
-        [InDataSet]
         StyleIsStrong: Boolean;
         CompanyGroupEnabled: Boolean;
         PersonGroupEnabled: Boolean;

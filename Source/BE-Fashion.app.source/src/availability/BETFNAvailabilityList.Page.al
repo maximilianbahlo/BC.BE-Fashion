@@ -502,119 +502,62 @@ page 5232537 "BET FN Availability List"
         SizeCaptions_G: array[40] of Code[30];
         ShowSizes_G: Boolean;
         ShowOnlyNegatives_G: Boolean;
-        [InDataSet]
         "Item No.Attention": Boolean;
-        [InDataSet]
         DescriptionAttention: Boolean;
-        [InDataSet]
         "Main WaregroupAttention": Boolean;
-        [InDataSet]
         MainWaregroupDescriptionAttent: Boolean;
-        [InDataSet]
         "Item Category CodeAttention": Boolean;
-        [InDataSet]
         ItemCategoryDescriptionAttenti: Boolean;
-        [InDataSet]
         ColourAttention: Boolean;
-        [InDataSet]
         "Description 2Attention": Boolean;
-        [InDataSet]
         "Size RunAttention": Boolean;
-        [InDataSet]
         "Unit PriceAttention": Boolean;
-        [InDataSet]
         SuggestedretailpriceAttention: Boolean;
-        [InDataSet]
         DateAttention: Boolean;
-        [InDataSet]
         "Start DateAttention": Boolean;
-        [InDataSet]
         "End DateAttention": Boolean;
-        [InDataSet]
         CWAttention: Boolean;
-        [InDataSet]
         TextAttention: Boolean;
-        [InDataSet]
         "Total QuantityAttention": Boolean;
-        [InDataSet]
         "Field 1Attention": Boolean;
-        [InDataSet]
         "Field 1Emphasize": Boolean;
-        [InDataSet]
         "Field 2Attention": Boolean;
-        [InDataSet]
         "Field 2Emphasize": Boolean;
-        [InDataSet]
         "Field 3Attention": Boolean;
-        [InDataSet]
         "Field 3Emphasize": Boolean;
-        [InDataSet]
         "Field 4Attention": Boolean;
-        [InDataSet]
         "Field 4Emphasize": Boolean;
-        [InDataSet]
         "Field 5Attention": Boolean;
-        [InDataSet]
         "Field 5Emphasize": Boolean;
-        [InDataSet]
         "Field 6Attention": Boolean;
-        [InDataSet]
         "Field 6Emphasize": Boolean;
-        [InDataSet]
         "Field 7Attention": Boolean;
-        [InDataSet]
         "Field 7Emphasize": Boolean;
-        [InDataSet]
         "Field 8Attention": Boolean;
-        [InDataSet]
         "Field 8Emphasize": Boolean;
-        [InDataSet]
         "Field 9Attention": Boolean;
-        [InDataSet]
         "Field 9Emphasize": Boolean;
-        [InDataSet]
         "Field 10Attention": Boolean;
-        [InDataSet]
         "Field 10Emphasize": Boolean;
-        [InDataSet]
         "Field 11Attention": Boolean;
-        [InDataSet]
         "Field 11Emphasize": Boolean;
-        [InDataSet]
         "Field 12Attention": Boolean;
-        [InDataSet]
         "Field 12Emphasize": Boolean;
-        [InDataSet]
         "Field 13Attention": Boolean;
-        [InDataSet]
         "Field 13Emphasize": Boolean;
-        [InDataSet]
         "Field 14Attention": Boolean;
-        [InDataSet]
         "Field 14Emphasize": Boolean;
-        [InDataSet]
         "Field 15Attention": Boolean;
-        [InDataSet]
         "Field 15Emphasize": Boolean;
-        [InDataSet]
         "Field 16Attention": Boolean;
-        [InDataSet]
         "Field 16Emphasize": Boolean;
-        [InDataSet]
         "Field 17Attention": Boolean;
-        [InDataSet]
         "Field 17Emphasize": Boolean;
-        [InDataSet]
         "Field 18Attention": Boolean;
-        [InDataSet]
         "Field 18Emphasize": Boolean;
-        [InDataSet]
         "Field 19Attention": Boolean;
-        [InDataSet]
         "Field 19Emphasize": Boolean;
-        [InDataSet]
         "Field 20Attention": Boolean;
-        [InDataSet]
         "Field 20Emphasize": Boolean;
         MainWareGroupVisible: Boolean;
 

@@ -159,8 +159,6 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
     end;
 
     var
-        [InDataSet]
         AzSharedKey, AzSharedAccessSignature : Text;
-        [InDataSet]
         PageEdit: Boolean;
 }

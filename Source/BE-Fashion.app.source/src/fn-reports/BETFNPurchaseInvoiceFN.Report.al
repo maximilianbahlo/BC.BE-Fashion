@@ -1138,7 +1138,6 @@ report 5079405 "BET FN Purchase Invoice FN"
         VATAmountText_G: Text[30];
         PurchInLineTypeNo_G: Integer;
         RegNoText_G: Text[20];
-        [InDataSet]
         LogInteractionEnable_G: Boolean;
         TotalSubTotal_G: Decimal;
         TotalAmount_G: Decimal;

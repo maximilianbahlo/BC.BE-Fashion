@@ -2056,12 +2056,9 @@ report 5079403 "BET FN Sales Credit Memo FN"
         NNC_TotalAmount: Decimal;
         SizeFromComment_G: Text[50];
         CurrencyCode_G: Code[10];
-        [InDataSet]
         PrintMatrix_G: Boolean;
         PrintAllSizes_G: Boolean;
-        [InDataSet]
         CompressSizes_G: Boolean;
-        [InDataSet]
         LogInteractionEnable: Boolean;
         UseEpostLayout_G: Boolean;
         PrintReferenceSize_G: Boolean;

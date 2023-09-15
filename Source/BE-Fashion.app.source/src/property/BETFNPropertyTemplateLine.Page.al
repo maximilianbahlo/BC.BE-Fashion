@@ -132,11 +132,8 @@ page 5138715 "BET FN Property Template Line"
     end;
 
     var
-        [InDataSet]
         "Property GroupEmphasize": Boolean;
-        [InDataSet]
         PropertyGroupDescriptionEmphas: Boolean;
-        [InDataSet]
         PropertyGroupDescription2Empha: Boolean;
 
     local procedure PropertyGroupOnAfterValidate()

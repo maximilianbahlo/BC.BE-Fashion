@@ -609,7 +609,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
     var
         SourceRef: RecordRef;
-        [InDataSet]
         BETFNShowVendorColours: Boolean;
 
     procedure BETFNCreateItem()

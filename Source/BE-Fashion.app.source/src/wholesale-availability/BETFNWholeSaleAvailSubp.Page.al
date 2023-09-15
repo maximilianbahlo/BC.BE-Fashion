@@ -505,21 +505,13 @@ page 5079308 "BET FN Whole Sale Avail Subp"
         Week_G: Text[30];
         SizeCaption_G: array[40] of Text[30];
         CurrentWeekLbl: Label 'CW';
-        [InDataSet]
         DatumSpalteEmphasize: Boolean;
-        [InDataSet]
         KWAngabeEmphasize: Boolean;
-        [InDataSet]
         DatumSpalteVisible: Boolean;
-        [InDataSet]
         VonDatumSpalteVisible: Boolean;
-        [InDataSet]
         BisDatumSpalteVisible: Boolean;
-        [InDataSet]
         KWAngabeVisible: Boolean;
-        [InDataSet]
         SourceDocumentNoVisible: Boolean;
-        [InDataSet]
         DestinationNoVisible: Boolean;
 
     procedure ShowSize(SizeRunLine_PT: Record "BET FN Whole Sale Availability")

@@ -102,17 +102,11 @@ page 5594094 "BET FN Deficiency Tmplt Subp"
 
     var
         BETFNDeficiencyMgt: Codeunit "BET FN Deficiency Mgt";
-        [InDataSet]
         DescriptionIndent: Integer;
-        [InDataSet]
         DescriptionEnglIndent: Integer;
-        [InDataSet]
         DescriptionEnglEmphasize: Boolean;
-        [InDataSet]
         DescriptionEmphasize: Boolean;
-        [InDataSet]
         BaseQuantityHideValue: Boolean;
-        [InDataSet]
         UnitPriceLCYHideValue: Boolean;
 
     procedure UpdateIndentForForm(Direction: Option " ",Left,Right)

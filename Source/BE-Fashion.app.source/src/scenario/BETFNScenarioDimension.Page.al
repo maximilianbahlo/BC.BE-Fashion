@@ -76,7 +76,6 @@ page 5138655 "BET FN Scenario Dimension"
     end;
 
     var
-        [InDataSet]
         CodeEditable: Boolean;
 
     procedure UpdateSubform1()

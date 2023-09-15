@@ -357,51 +357,28 @@ page 5138680 "BET FN Colour Position Matrix"
     end;
 
     var
-        [InDataSet]
         ColourEditable_G: Boolean;
-        [InDataSet]
         LineTypeEditable_G: Boolean;
-        [InDataSet]
         TextEditable_G: Boolean;
-        [InDataSet]
         Editable1_G: Boolean;
-        [InDataSet]
         Editable2_G: Boolean;
-        [InDataSet]
         Editable3_G: Boolean;
-        [InDataSet]
         Editable4_G: Boolean;
-        [InDataSet]
         Editable5_G: Boolean;
-        [InDataSet]
         Editable6_G: Boolean;
-        [InDataSet]
         Editable7_G: Boolean;
-        [InDataSet]
         Editable8_G: Boolean;
-        [InDataSet]
         Editable9_G: Boolean;
-        [InDataSet]
         Editable10_G: Boolean;
-        [InDataSet]
         Emphasize1_G: Boolean;
-        [InDataSet]
         Emphasize2_G: Boolean;
-        [InDataSet]
         Emphasize3_G: Boolean;
-        [InDataSet]
         Emphasize4_G: Boolean;
-        [InDataSet]
         Emphasize5_G: Boolean;
-        [InDataSet]
         Emphasize6_G: Boolean;
-        [InDataSet]
         Emphasize7_G: Boolean;
-        [InDataSet]
         Emphasize8_G: Boolean;
-        [InDataSet]
         Emphasize9_G: Boolean;
-        [InDataSet]
         Emphasize10_G: Boolean;
         ColourPosDescArray: array[10] of Text[25];
 

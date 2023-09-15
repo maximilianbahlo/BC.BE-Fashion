@@ -329,6 +329,5 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
 
     var
         DeliveryStatus_G: Decimal;
-        [InDataSet]
         StatusAttention_G: Boolean;
 }

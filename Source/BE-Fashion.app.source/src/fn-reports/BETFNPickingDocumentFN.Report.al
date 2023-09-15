@@ -765,10 +765,8 @@ report 5079409 "BET FN Picking Document FN"
         SizeFromComment_G: Code[10];
         ShipToAddr_G: array[8] of Text[50];
         EANBarcode_G: Text[20];
-        [InDataSet]
         PrintMatrix_G: Boolean;
         PrintAllSizes_G: Boolean;
-        [InDataSet]
         CompressSizes_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;

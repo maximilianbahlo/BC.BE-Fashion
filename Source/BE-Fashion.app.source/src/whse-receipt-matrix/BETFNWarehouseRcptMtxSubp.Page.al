@@ -655,7 +655,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
         DocumentNoFilter_G: Text[1024];
         DateFilter_G: Text[1024];
         SizeFieldsStyle_G: Text;
-        [InDataSet]
         Editable_G: Boolean;
 
     procedure ShowSize(WarehouseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx")

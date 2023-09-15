@@ -129,17 +129,11 @@ page 5079348 "BET FN Sales Bonus Item"
     end;
 
     var
-        [InDataSet]
         "Item VariantEditable": Boolean;
-        [InDataSet]
         ColourEditable: Boolean;
-        [InDataSet]
         "Size RunEditable": Boolean;
-        [InDataSet]
         SizeEditable: Boolean;
-        [InDataSet]
         SubtypeEditable: Boolean;
-        [InDataSet]
         "Sub CodeEditable": Boolean;
 
     local procedure ItemVariantOnBeforeInput()

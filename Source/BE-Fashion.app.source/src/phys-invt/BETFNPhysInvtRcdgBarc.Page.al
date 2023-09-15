@@ -307,13 +307,9 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
         ConfirmedErrorCounter_G: Integer;
         BlockUntilConfirmation_G: Boolean;
         Shelf_G: Code[10];
-        [InDataSet]
         JournalTemplateNameVisible: Boolean;
-        [InDataSet]
         JournalBatchNameVisible: Boolean;
-        [InDataSet]
         OrderNoVisible: Boolean;
-        [InDataSet]
         RecordingNoVisible: Boolean;
 
     procedure CallProcessing()

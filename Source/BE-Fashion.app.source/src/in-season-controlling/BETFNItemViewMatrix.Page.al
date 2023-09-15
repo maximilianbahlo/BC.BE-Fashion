@@ -996,42 +996,24 @@ page 5232687 "BET FN Item View Matrix"
         Created_G: Boolean;
         RecalculateDataQst: Label 'The filter criteria have changed. The data must be recalculated.\\Continue and recalculate data?';
         AverageInventory_G: Decimal;
-        // [InDataSet]
-        // WeeklyStockTurnoverVisible_G: Boolean;
-        // [InDataSet]
-        // WeeklySalesRateVisible_G: Boolean;
-        // [InDataSet]
-        // CumulatedSalesQtyVisible_G: Boolean;
-        // [InDataSet]
-        // BranchEndingInventoryVisible_G: Boolean;
-        // [InDataSet]
-        // ItemRuntimeSinceVisible_G: Boolean;
-        // [InDataSet]
-        // IgnoreItemVisible_G: Boolean;
-        [InDataSet]
+        //         // WeeklyStockTurnoverVisible_G: Boolean;
+        //         // WeeklySalesRateVisible_G: Boolean;
+        //         // CumulatedSalesQtyVisible_G: Boolean;
+        //         // BranchEndingInventoryVisible_G: Boolean;
+        //         // ItemRuntimeSinceVisible_G: Boolean;
+        //         // IgnoreItemVisible_G: Boolean;
         ItemNoVisible_G: Boolean;
-        [InDataSet]
         No2Visible_G: Boolean;
-        [InDataSet]
         ColourCodeVisible_G: Boolean;
-        [InDataSet]
         ColourTextVisible_G: Boolean;
-        // [InDataSet]
-        // FirstReceiptDateVisible_G: Boolean;
-        // [InDataSet]
-        // FirstGrossSalesPriceVisible_G: Boolean;
-        // [InDataSet]
-        // FirstReductionDateVisible_G: Boolean;
-        // [InDataSet]
-        // SecondReductionDateVisible_G: Boolean;
-        // [InDataSet]
-        // TotalSalesQuantityVisible_G: Boolean;
-        // [InDataSet]
-        // TotalEndingInventoryVisible_G: Boolean;
-        // [InDataSet]
-        // CurrentGrSalesPriceVisible_G: Boolean;
-        // [InDataSet]
-        // RealizedCalculationVisible_G: Boolean;
+        //         // FirstReceiptDateVisible_G: Boolean;
+        //         // FirstGrossSalesPriceVisible_G: Boolean;
+        //         // FirstReductionDateVisible_G: Boolean;
+        //         // SecondReductionDateVisible_G: Boolean;
+        //         // TotalSalesQuantityVisible_G: Boolean;
+        //         // TotalEndingInventoryVisible_G: Boolean;
+        //         // CurrentGrSalesPriceVisible_G: Boolean;
+        //         // RealizedCalculationVisible_G: Boolean;
         WeekCaption_G: array[100] of Text;
         TotalReduction_G: Decimal;
         MonthCaption_G: array[4] of Text;

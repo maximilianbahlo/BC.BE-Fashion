@@ -440,7 +440,6 @@ report 5138632 "BET FN Planning Document Cmpsn"
         LimitEKVorgabe_G: Decimal;
         LimitEKPlan_G: Decimal;
         LimitEKAbweichung_G: Decimal;
-        [InDataSet]
         DateControlEnable: Boolean;
         IntersectionNotFoundErr: Label 'Intersection in %1 found.', Comment = '%1';
         Target_Document_CaptionLbl: Label 'Target Document:';

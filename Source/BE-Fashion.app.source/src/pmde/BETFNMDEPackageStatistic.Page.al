@@ -144,7 +144,6 @@ page 5407694 "BET FN MDE Package Statistic"
         TotalPQuantity_G: Decimal;
         PQuantity_G: Decimal;
         PWeight_G: Decimal;
-        [InDataSet]
         ActionEnabled_G: Boolean;
 
 

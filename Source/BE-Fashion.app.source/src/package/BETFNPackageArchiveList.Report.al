@@ -767,14 +767,12 @@ report 5079207 "BET FN Package Archive List"
         kgCaptionLbl: Label 'kg';
         Total_CaptionLbl: Label 'Total:';
         PrintCompanyLogo_G: Boolean;
-        [InDataSet]
         PrintMatrix_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
         PrintItemPicture_G: Boolean;
         SrLbl: Label 'SR';
         PrintAllSizes_G: Boolean;
         ReportNo_G: Code[20];
-        [InDataSet]
         CompressSizes_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;
         PrintFourthMatrixLine_G: Boolean;

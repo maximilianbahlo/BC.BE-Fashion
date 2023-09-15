@@ -134,7 +134,6 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
         Location: Record Location;
         DeleteExistingKeepInStockQty_G: Boolean;
         BETFNCopyKeepInStQtyTyp: Enum "BET FN Copy Keep In St Qty Typ";
-        [InDataSet]
         IsCopyAllItems: Boolean;
         CopyFromLocationGlobal: Code[10];
         CopyFromItemGlobal: Code[20];

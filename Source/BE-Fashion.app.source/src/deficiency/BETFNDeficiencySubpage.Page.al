@@ -91,21 +91,13 @@ page 5594091 "BET FN Deficiency Subpage"
     end;
 
     var
-        [InDataSet]
         DescriptionIndent: Integer;
-        [InDataSet]
         DescriptionEnglIndent: Integer;
-        [InDataSet]
         DescriptionEmphasize: Boolean;
-        [InDataSet]
         DescriptionEnglEmphasize: Boolean;
-        [InDataSet]
         QuantityHideValue: Boolean;
-        [InDataSet]
         UnitPriceLCYHideValue: Boolean;
-        [InDataSet]
         TotalLCYHideValue: Boolean;
-        [InDataSet]
         QuantityEditable: Boolean;
 
     local procedure DescriptionOnFormat()

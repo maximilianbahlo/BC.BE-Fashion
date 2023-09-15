@@ -512,7 +512,6 @@ page 5079314 "BET FN Availability Info"
         AvailabilityCalcMgt_GC: Codeunit "BET FN Availability Calc Mgt";
         CWText_G: Text[30];
         SizeCaptions_G: array[40] of Code[30];
-        [InDataSet]
         TotalQuantityVisible_G: Boolean;
         FieldVisible2_G: Boolean;
         FieldVisible3_G: Boolean;

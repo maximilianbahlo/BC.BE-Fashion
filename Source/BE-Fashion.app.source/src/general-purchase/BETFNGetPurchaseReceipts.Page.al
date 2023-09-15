@@ -294,9 +294,7 @@ page 5232564 "BET FN Get Purchase Receipts"
         TempPurchRcptHeader_GTT: Record "Purch. Rcpt. Header" temporary;
         PurchInvHeader_GT: Record "Purchase Header";
         InitialCalled_G: Boolean;
-        [InDataSet]
         "Currency CodeAttention": Boolean;
-        [InDataSet]
         "Due DateAttention": Boolean;
 
     procedure FillTempRecord(PurchInvHeader_PT: Record "Purchase Header")

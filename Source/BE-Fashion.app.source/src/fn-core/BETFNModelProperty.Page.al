@@ -280,17 +280,11 @@ page 5138708 "BET FN Model Property"
 
     var
         ModProp_GT: Record "BET FN Model Property";
-        [InDataSet]
         TypeEmphasize: Boolean;
-        [InDataSet]
         PropertyEmphasize: Boolean;
-        [InDataSet]
         "Description PropertyEmphasize": Boolean;
-        [InDataSet]
         "Property ClassEmphasize": Boolean;
-        [InDataSet]
         ValueEmphasize: Boolean;
-        [InDataSet]
         DescriptionEmphasize: Boolean;
 
     local procedure PropertyOnAfterValidate()

@@ -100,7 +100,6 @@ page 5232715 "BET FN Picking Proposal List"
     end;
 
     var
-        [InDataSet]
         StatusAttention: Boolean;
 
     local procedure StatusOnFormat()

@@ -108,9 +108,7 @@ page 5138729 "BET FN Collection Ln Item Subp"
 
     var
         DimCaption: array[10] of Text[30];
-        [InDataSet]
         "No.Attention": Boolean;
-        [InDataSet]
         "No.Emphasize": Boolean;
 
     procedure ShowDim()

@@ -1230,7 +1230,6 @@ report 5079407 "BET FN Purchase Return Shpt FN"
         PayToVendorNo: Code[20];
         BuyFromVendorNo: Code[20];
         PayToCaption: Text[30];
-        [InDataSet]
         LogInteractionEnable: Boolean;
         PurchaserLbl: Label 'Purchaser';
         CopyLbl: Label ' COPY';
@@ -1249,7 +1248,6 @@ report 5079407 "BET FN Purchase Return Shpt FN"
         LineDimensionsCaptionLbl: Label 'Line Dimensions';
         PaytoAddressCaptionLbl: Label 'Pay-to Address';
         SizeFromComment_G: Text[50];
-        [InDataSet]
         PrintMatrix_G: Boolean;
         PrintAllSizes_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
@@ -1268,7 +1266,6 @@ report 5079407 "BET FN Purchase Return Shpt FN"
         ReportItemNo_G: Code[20];
         ReturnReasonDescription_G: Text;
         ReturnReasonLbl: Label 'Return Reason';
-        [InDataSet]
         CompressSizes_G: Boolean;
 
     procedure InitializeRequest(NewNoOfCopies: Decimal; NewShowInternalInfo: Boolean; NewShowCorrectionLines: Boolean; NewLogInteraction: Boolean)

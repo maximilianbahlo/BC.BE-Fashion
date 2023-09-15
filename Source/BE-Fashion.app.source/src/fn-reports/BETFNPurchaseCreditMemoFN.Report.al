@@ -1851,7 +1851,6 @@ report 5079406 "BET FN Purchase Credit Memo FN"
         CopyText: Text[30];
         DimText: Text[120];
         OldDimText: Text[75];
-        [InDataSet]
         ShowInternalInfo: Boolean;
         Continue: Boolean;
         LogInteraction: Boolean;
@@ -1861,7 +1860,6 @@ report 5079406 "BET FN Purchase Credit Memo FN"
         VALExchRate: Text[50];
         CalculatedExchRate: Decimal;
         RegNoText: Text[20];
-        [InDataSet]
         LogInteractionEnable: Boolean;
         TotalSubTotal: Decimal;
         TotalAmount: Decimal;
@@ -1898,10 +1896,8 @@ report 5079406 "BET FN Purchase Credit Memo FN"
         PageCaptionLbl: Label 'Page';
         CurrencyCode_G: Code[10];
         SizeFromComment_G: Code[10];
-        [InDataSet]
         PrintMatrix_G: Boolean;
         PrintAllSizes_G: Boolean;
-        [InDataSet]
         CompressSizes_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;
@@ -1921,7 +1917,6 @@ report 5079406 "BET FN Purchase Credit Memo FN"
         FirstComment_G: Boolean;
         ColourLbl: Label 'Colour';
         PrintDescr2_G: Boolean;
-        [InDataSet]
         UseEpostLayout_G: Boolean;
         ReportItemNo_G: Code[20];
         FooterArray_G: array[4, 4] of Text[50];

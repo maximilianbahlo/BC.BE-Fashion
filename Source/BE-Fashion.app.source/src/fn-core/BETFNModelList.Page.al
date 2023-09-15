@@ -1576,49 +1576,27 @@ page 5138689 "BET FN Model List"
     protected var
         ProdPlan_GT: Record "BET FN Product Planning";
         ItemAvailFormsMgt_GC: Codeunit "Item Availability Forms Mgt";
-        [InDataSet]
         AdmScaleDesignNewVisible_G: Boolean;
-        [InDataSet]
         AdmScaleDesignVisible_G: Boolean;
-        [InDataSet]
         AdmScaleMonitoringNewVisible_G: Boolean;
-        [InDataSet]
         AdmScaleMonitoringVisible_G: Boolean;
-        [InDataSet]
         BOMNewVisible_G: Boolean;
-        [InDataSet]
         BOMVisible_G: Boolean;
-        [InDataSet]
         CalcNewVisible_G: Boolean;
-        [InDataSet]
         CalcVisible_G: Boolean;
-        [InDataSet]
         ColourMatrixNewVisible_G: Boolean;
-        [InDataSet]
         ColourMatrixVisible_G: Boolean;
-        [InDataSet]
         ColourPosNewVisible_G: Boolean;
-        [InDataSet]
         ColourPosVisible_G: Boolean;
-        [InDataSet]
         ExtDocsNewVisible_G: Boolean;
-        [InDataSet]
         ExtDocsVisible_G: Boolean;
-        [InDataSet]
         MaterialNewVisible_G: Boolean;
-        [InDataSet]
         MaterialVisible_G: Boolean;
-        [InDataSet]
         ProcessChainNewVisible_G: Boolean;
-        [InDataSet]
         ProcessChainVisible_G: Boolean;
-        [InDataSet]
         PropertiesNewVisible_G: Boolean;
-        [InDataSet]
         PropertiesVisible_G: Boolean;
-        [InDataSet]
         RoutingNewVisible_G: Boolean;
-        [InDataSet]
         RoutingVisible_G: Boolean;
         DimCaption_G: array[10] of Text[30];
 

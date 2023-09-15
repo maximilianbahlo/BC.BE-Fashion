@@ -130,9 +130,7 @@ page 5138684 "BET FN Model Proc Tmplt Ln"
     end;
 
     var
-        [InDataSet]
         "Task CodeAttention": Boolean;
-        [InDataSet]
         "Task DescriptionAttention": Boolean;
 
     local procedure TaskCodeOnFormat()

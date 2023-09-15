@@ -164,21 +164,13 @@ page 5079305 "BET FN Product Planning"
     end;
 
     var
-        [InDataSet]
         "Item No.Editable": Boolean;
-        [InDataSet]
         ColourEditable: Boolean;
-        [InDataSet]
         "Vendor No.Editable": Boolean;
-        [InDataSet]
         DivisionEditable: Boolean;
-        [InDataSet]
         "Item Category CodeEditable": Boolean;
-        [InDataSet]
         "Product Group CodeEditable": Boolean;
-        [InDataSet]
         "Delivery RhythmEditable": Boolean;
-        [InDataSet]
         "1. Delivery DateEditable": Boolean;
 
     procedure SetPlanTypeEditable()

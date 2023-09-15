@@ -138,7 +138,6 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
 
     var
         AllActive_G: Boolean;
-        [InDataSet]
         WeightEditable_G: Boolean;
 
     procedure SetActive()

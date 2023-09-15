@@ -818,103 +818,54 @@ page 5079457 "BET FN Availability Editing"
         Price_G: Decimal;
         Price2_G: Decimal;
         Discount_G: Decimal;
-        [InDataSet]
         FnBtnVisible: Boolean;
-        [InDataSet]
         IgnoreAvailVisible: Boolean;
-        [InDataSet]
         DateEmphasize: Boolean;
-        [InDataSet]
         CWTextEmphasize: Boolean;
-        [InDataSet]
         "Total QuantityAttention": Boolean;
-        [InDataSet]
         "Total QuantityEmphasize": Boolean;
-        [InDataSet]
         TotalQuantityText: Text[1024];
-        [InDataSet]
         "Amount TotalAttention": Boolean;
-        [InDataSet]
         "Amount TotalEmphasize": Boolean;
-        [InDataSet]
         "Field 1Editable": Boolean;
-        [InDataSet]
         "Field 2Editable": Boolean;
-        [InDataSet]
         "Field 3Editable": Boolean;
-        [InDataSet]
         "Field 4Editable": Boolean;
-        [InDataSet]
         "Field 5Editable": Boolean;
-        [InDataSet]
         "Field 6Editable": Boolean;
-        [InDataSet]
         "Field 7Editable": Boolean;
-        [InDataSet]
         "Field 8Editable": Boolean;
-        [InDataSet]
         "Field 9Editable": Boolean;
-        [InDataSet]
         "Field 10Editable": Boolean;
-        [InDataSet]
         "Field 11Editable": Boolean;
-        [InDataSet]
         "Field 12Editable": Boolean;
-        [InDataSet]
         "Field 13Editable": Boolean;
-        [InDataSet]
         "Field 14Editable": Boolean;
-        [InDataSet]
         "Field 15Editable": Boolean;
-        [InDataSet]
         "Field 16Editable": Boolean;
-        [InDataSet]
         "Field 17Editable": Boolean;
-        [InDataSet]
         "Field 18Editable": Boolean;
-        [InDataSet]
         "Field 19Editable": Boolean;
-        [InDataSet]
         "Field 20Editable": Boolean;
-        [InDataSet]
         "Total QuantityVisible": Boolean;
-        [InDataSet]
         "Field 2Visible": Boolean;
-        [InDataSet]
         "Field 3Visible": Boolean;
-        [InDataSet]
         "Field 4Visible": Boolean;
-        [InDataSet]
         "Field 5Visible": Boolean;
-        [InDataSet]
         "Field 6Visible": Boolean;
-        [InDataSet]
         "Field 7Visible": Boolean;
-        [InDataSet]
         "Field 8Visible": Boolean;
-        [InDataSet]
         "Field 9Visible": Boolean;
-        [InDataSet]
         "Field 10Visible": Boolean;
-        [InDataSet]
         "Field 11Visible": Boolean;
-        [InDataSet]
         "Field 12Visible": Boolean;
-        [InDataSet]
         "Field 13Visible": Boolean;
-        [InDataSet]
         "Field 14Visible": Boolean;
-        [InDataSet]
         "Field 15Visible": Boolean;
-        [InDataSet]
         "Field 16Visible": Boolean;
-        [InDataSet]
         "Field 17Visible": Boolean;
-        [InDataSet]
         "Field 18Visible": Boolean;
-        [InDataSet]
         "Field 19Visible": Boolean;
-        [InDataSet]
         "Field 20Visible": Boolean;
         SizeFieldFormat_G: Text;
 

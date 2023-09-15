@@ -271,49 +271,27 @@ page 5138674 "BET FN Calculation Lines Subp"
 
     var
         CalculationCaption: array[5] of Text[30];
-        [InDataSet]
         "Calculation 1Editable": Boolean;
-        [InDataSet]
         "Calculation 2Editable": Boolean;
-        [InDataSet]
         "Calculation 3Editable": Boolean;
-        [InDataSet]
         "Calculation 4Editable": Boolean;
-        [InDataSet]
         "Calculation 5Editable": Boolean;
-        [InDataSet]
         "Row No.Attention": Boolean;
-        [InDataSet]
         "Row No.Emphasize": Boolean;
-        [InDataSet]
         "Row DescriptionAttention": Boolean;
-        [InDataSet]
         "Row DescriptionEmphasize": Boolean;
-        [InDataSet]
         TotalingAttention: Boolean;
-        [InDataSet]
         TotalingEmphasize: Boolean;
-        [InDataSet]
         "Calculation 1Attention": Boolean;
-        [InDataSet]
         "Calculation 2Attention": Boolean;
-        [InDataSet]
         "Calculation 3Attention": Boolean;
-        [InDataSet]
         "Calculation 4Attention": Boolean;
-        [InDataSet]
         "Calculation 5Attention": Boolean;
-        [InDataSet]
         "Line TypeAttention": Boolean;
-        [InDataSet]
         "Line TypeEmphasize": Boolean;
-        [InDataSet]
         "Amount / %Attention": Boolean;
-        [InDataSet]
         "Amount / %Emphasize": Boolean;
-        [InDataSet]
         "Target Value CommentAttention": Boolean;
-        [InDataSet]
         "Target Value CommentEmphasize": Boolean;
 
     procedure ShowCaption()

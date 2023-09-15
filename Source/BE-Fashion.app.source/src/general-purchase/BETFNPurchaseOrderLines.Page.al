@@ -190,11 +190,9 @@ page 5232582 "BET FN Purchase Order Lines"
     var
         PurchaseLine_GT: Record "Purchase Line";
         TempPurchaseColHdLine_GTT: Record "Purchase Line" temporary;
-        [InDataSet]
         DocType_G: Integer;
         DocNo_G: Code[20];
         PrevColour_G: Code[35];
-        [InDataSet]
         ShowAsBold_G: Boolean;
 
     procedure SetDocNo(DocType_P: Integer; DocNo_P: Code[20])

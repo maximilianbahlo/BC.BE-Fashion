@@ -261,7 +261,6 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
         NoHeaderCreation_G: Boolean;
         CreateOUTPRICAT_G: Boolean;
         ExportToFile_G: Boolean;
-        [InDataSet]
         ExportToFileEditable: Boolean;
 
     procedure SetSalesHeader(SalesHeader_PT: Record "Sales Header")

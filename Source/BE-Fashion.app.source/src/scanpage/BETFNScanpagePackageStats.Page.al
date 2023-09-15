@@ -154,7 +154,6 @@ page 5407514 "BET FN Scanpage Package Stats"
         TotalPQuantity_G: Decimal;
         PQuantity_G: Decimal;
         PWeight_G: Decimal;
-        [InDataSet]
         ActionEnabled_G: Boolean;
 
     procedure SetPackage(PackageNo_P: Code[20])

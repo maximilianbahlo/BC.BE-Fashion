@@ -922,13 +922,11 @@ report 5079397 "BET FN Transfer Order Fashion"
         // DocNoAsBarcode_G: Text[30];
         // EANAsBarcode_G: Text[30];
         Quantity_G: Decimal;
-        [InDataSet]
         PrintMatrix_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;
         PrintFourthMatrixLine_G: Boolean;
         PrintAllSizes_G: Boolean;
-        [InDataSet]
         CompressSizes_G: Boolean;
         PrintItemPicture_G: Boolean;
         PrintQuantityType_G: Option Quantity,"Qty. to Ship","Qty. to Receive","Quantity Shipped","Quantity Received";

@@ -299,13 +299,9 @@ page 5232717 "BET FN Picking Proposal"
 
     var
         PickingProposalMgt_GC: Codeunit "BET FN Picking Proposal Mgt";
-        [InDataSet]
         AllocationSequenceEditable_G: Boolean;
-        [InDataSet]
         StatusOpenEditable_G: Boolean;
-        [InDataSet]
         CustOrderVisible_G: Boolean;
-        [InDataSet]
         OrderVisible_G: Boolean;
 
     procedure SetupForm()

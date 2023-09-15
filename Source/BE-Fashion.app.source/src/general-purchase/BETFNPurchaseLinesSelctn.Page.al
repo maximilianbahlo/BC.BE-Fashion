@@ -551,29 +551,17 @@ page 5232542 "BET FN Purchase Lines Selctn"
         IsBold_G: Boolean;
         CurrencyFilter_G: Text[30];
         NoFilterActiveTxt: Label 'No Filter activ.';
-        [InDataSet]
         VendorFilterEditable: Boolean;
-        [InDataSet]
         LocationFilterEditable: Boolean;
-        [InDataSet]
         PosOutEditable: Boolean;
-        [InDataSet]
         CurrencyFilterEditable: Boolean;
-        [InDataSet]
         "Document No.Attention": Boolean;
-        [InDataSet]
         BrandAttention: Boolean;
-        [InDataSet]
         "Vendor Item No.Emphasize": Boolean;
-        [InDataSet]
         "Item Category CodeEmphasize": Boolean;
-        [InDataSet]
         DescriptionEmphasize: Boolean;
-        [InDataSet]
         "Expected Receipt DateAttention": Boolean;
-        [InDataSet]
         FilterAnzeigeAttention: Boolean;
-        [InDataSet]
         FilterAnzeigeEmphasize: Boolean;
 
     procedure IsForeColourRed(Date_P: Date): Boolean

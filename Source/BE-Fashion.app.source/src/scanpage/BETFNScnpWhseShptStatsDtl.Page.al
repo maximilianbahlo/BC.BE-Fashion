@@ -107,7 +107,6 @@ page 5407513 "BET FN Scnp Whse Shpt StatsDtl"
 
     var
         WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
-        [InDataSet]
         ColourAttention: Boolean;
 
     procedure SetWhseShipmentHeader(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")

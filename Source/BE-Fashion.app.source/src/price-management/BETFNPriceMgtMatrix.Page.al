@@ -774,7 +774,6 @@ page 5232625 "BET FN Price Mgt Matrix"
         PriceManagementMgt_GC: Codeunit "BET FN Price Mgt";
         SizeCaption_G: array[40] of Text;
         ColourCaption_G: Text;
-        [InDataSet]
         StyleVar_G: Text;
         PriceStyle_G: Text;
         Editable2_G: Boolean;

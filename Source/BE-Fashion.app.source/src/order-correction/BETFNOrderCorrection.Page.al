@@ -331,11 +331,8 @@ page 5079261 "BET FN Order Correction"
 
     var
         CustomerFilter_G: Code[20];
-        [InDataSet]
         NewShipmentDateVISIBLE_G: Boolean;
-        [InDataSet]
         CancelReasonCodeVISIBLE_G: Boolean;
-        [InDataSet]
         CancelReasonDescVISIBLE_G: Boolean;
 
     procedure EnableFields()

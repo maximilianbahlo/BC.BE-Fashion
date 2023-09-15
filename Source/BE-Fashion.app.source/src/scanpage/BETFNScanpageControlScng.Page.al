@@ -728,7 +728,6 @@ page 5407509 "BET FN Scanpage Control Scng"
         Hint_G: Text;
         ActualNumberFromTotalText_G: Text[30];
         ModeWeight_G: Boolean;
-        [InDataSet]
         MultiplierEditable_G: Boolean;
         TopMost_G: Boolean;
         ShowCustShipComments_G: Boolean;

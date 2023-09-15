@@ -223,51 +223,28 @@ page 5138677 "BET FN Calculation Template Ln"
     var
         CalculationCaption: array[5] of Text[50];
         CompareOptionLbl: Label 'Compare Option';
-        [InDataSet]
         "Template Amount 1Editable": Boolean;
-        [InDataSet]
         "Template Amount 2Editable": Boolean;
-        [InDataSet]
         "Template Amount 3Editable": Boolean;
-        [InDataSet]
         "Template Amount 4Editable": Boolean;
-        [InDataSet]
         "Template Amount 5Editable": Boolean;
-        [InDataSet]
         "Amount / %Editable": Boolean;
-        [InDataSet]
         CurrencyEditable: Boolean;
-        [InDataSet]
         "Currency FactorEditable": Boolean;
-        [InDataSet]
         "Row No.Attention": Boolean;
-        [InDataSet]
         "Row No.Emphasize": Boolean;
-        [InDataSet]
         "Row DescriptionAttention": Boolean;
-        [InDataSet]
         "Row DescriptionEmphasize": Boolean;
-        [InDataSet]
         TotalingAttention: Boolean;
-        [InDataSet]
         TotalingEmphasize: Boolean;
-        [InDataSet]
         "Template Amount 1Attention": Boolean;
-        [InDataSet]
         "Template Amount 2Attention": Boolean;
-        [InDataSet]
         "Template Amount 3Attention": Boolean;
-        [InDataSet]
         "Template Amount 4Attention": Boolean;
-        [InDataSet]
         "Template Amount 5Attention": Boolean;
-        [InDataSet]
         "Line TypeAttention": Boolean;
-        [InDataSet]
         "Line TypeEmphasize": Boolean;
-        [InDataSet]
         "Amount / %Attention": Boolean;
-        [InDataSet]
         "Amount / %Emphasize": Boolean;
 
     procedure ShowCaption(CalcTemplateLine: Record "BET FN Calculation Template Ln")

@@ -360,15 +360,10 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
     var
         Allocable_G: Decimal;
         PreselectionSubActive_G: Boolean;
-        [InDataSet]
         "No.Emphasize": Boolean;
-        [InDataSet]
         "Sell-to Customer No.Emphasize": Boolean;
-        [InDataSet]
         DescriptionEmphasize: Boolean;
-        [InDataSet]
         OutstandingAmountLCYEmphasize: Boolean;
-        [InDataSet]
         MaxShipmentAmountLCYEmphasize: Boolean;
 
     procedure GetSelectedLines(var PickingProposalPreselection_PT: Record "BET FN Picking Proposal Presel")

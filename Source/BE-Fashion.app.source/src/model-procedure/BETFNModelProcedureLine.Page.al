@@ -244,21 +244,13 @@ page 5138686 "BET FN Model Procedure Line"
     end;
 
     var
-        [InDataSet]
         "Task CodeAttention": Boolean;
-        [InDataSet]
         "Task CodeEmphasize": Boolean;
-        [InDataSet]
         DescriptionAttention: Boolean;
-        [InDataSet]
         DescriptionEmphasize: Boolean;
-        [InDataSet]
         "Start DateAttention": Boolean;
-        [InDataSet]
         "Start DateEmphasize": Boolean;
-        [InDataSet]
         "Due DateAttention": Boolean;
-        [InDataSet]
         "Due DateEmphasize": Boolean;
 
     local procedure TaskCodeOnFormat()

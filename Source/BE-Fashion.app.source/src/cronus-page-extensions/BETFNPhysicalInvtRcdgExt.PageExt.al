@@ -360,7 +360,6 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
         Barcode_G: Code[20];
         Cancel_G: Boolean;
         Factor_G: Integer;
-        [InDataSet]
         EnabledScanFactor_G: Boolean;
         LastScanItemNo_G: Code[20];
         LastScanItemDescription_G: Text[50];

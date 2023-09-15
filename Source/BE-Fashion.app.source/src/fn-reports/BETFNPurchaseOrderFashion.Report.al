@@ -2275,7 +2275,6 @@ report 5079320 "BET FN Purchase Order Fashion"
         CopyText: Text[30];
         DimText: Text[120];
         OldDimText: Text[75];
-        [InDataSet]
         ShowInternalInfo: Boolean;
         Continue: Boolean;
         ArchiveDocument: Boolean;
@@ -2292,9 +2291,7 @@ report 5079320 "BET FN Purchase Order Fashion"
         PrepmtVATBaseAmount: Decimal;
         PrepmtTotalAmountInclVAT: Decimal;
         PrepmtLineAmount: Decimal;
-        [InDataSet]
         ArchiveDocumentEnable: Boolean;
-        [InDataSet]
         LogInteractionEnable: Boolean;
         TotalSubTotal: Decimal;
         TotalAmount: Decimal;
@@ -2354,7 +2351,6 @@ report 5079320 "BET FN Purchase Order Fashion"
         PrepmtVATAmountLine__VAT_Identifier_CaptionLbl: Label 'VAT Identifier';
         PrepmtVATAmountLine__VAT_Base__Control216CaptionLbl: Label 'Total';
         PrepmtPaymentTerms_DescriptionCaptionLbl: Label 'Prepmt. Payment Terms';
-        [InDataSet]
         PrintMatrix_G: Boolean;
         PrintItemPicture_G: Boolean;
         PrintCompanyLogo_G: Boolean;
@@ -2370,9 +2366,7 @@ report 5079320 "BET FN Purchase Order Fashion"
         SizeFromComment_G: Text[50];
         CurrencyCode_G: Code[10];
         ReportItemNo_G: Code[20];
-        [InDataSet]
         CompressSizes_G: Boolean;
-        [InDataSet]
         UseEpostLayout_G: Boolean;
         PrintReferenceSize_G: Boolean;
         SrLbl: Label 'SR';

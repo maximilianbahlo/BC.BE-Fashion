@@ -858,9 +858,7 @@ report 5079399 "BET FN Transfer Receipt FN"
         ShowInternalInfo: Boolean;
         Continue: Boolean;
         EANBarcodeBase64: Text;
-        [InDataSet]
         PrintMatrix_G: Boolean;
-        [InDataSet]
         CompressSizes_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;

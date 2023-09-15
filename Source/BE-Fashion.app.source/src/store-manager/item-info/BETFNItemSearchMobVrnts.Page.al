@@ -184,9 +184,7 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
         ColourText_G: Text[60];
         InventoryOnStore: Decimal;
         CalcAvailability_G: Boolean;
-        [InDataSet]
         InventoryVisible_G: Boolean;
-        [InDataSet]
         AvailCtrlVisible_G: Boolean;
         ExprEmphasize_G: Boolean;
 

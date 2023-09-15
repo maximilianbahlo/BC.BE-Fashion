@@ -147,9 +147,7 @@ page 5407522 "BET FN Item Search Vrnts FactB"
         ColourCode_G: Code[35];
         ColourText_G: Text[60];
         CalcAvailability_G: Boolean;
-        [InDataSet]
         InventoryVisible_G: Boolean;
-        [InDataSet]
         AvailCtrlVisible_G: Boolean;
         ExprEmphasize_G: Boolean;
 

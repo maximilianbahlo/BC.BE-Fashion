@@ -280,7 +280,6 @@ page 5079429 "BET FN Prod BOM Variant Subp"
     end;
 
     var
-        [InDataSet]
         Emphasize_G: Boolean;
 
     procedure ShowComment()

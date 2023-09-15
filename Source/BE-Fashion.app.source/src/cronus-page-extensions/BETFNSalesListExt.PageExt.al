@@ -72,8 +72,6 @@ pageextension 5407901 "BET FN Sales List Ext" extends "Sales List"
     end;
 
     var
-        [InDataSet]
         NoStyle_G: Text;
-        [InDataSet]
         ShipDateStyle_G: Text;
 }

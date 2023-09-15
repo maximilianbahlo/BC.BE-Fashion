@@ -291,7 +291,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         Information_G: Text[250];
         Information2_G: Text[250];
         Multiplier_G: Integer;
-        [InDataSet]
         MultiplierEditable_G: Boolean;
         ShowCustShipComments_G: Boolean;
         OpenShipment_G: Code[20];

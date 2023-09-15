@@ -445,17 +445,11 @@ page 5232557 "BET FN Advice"
 
     var
         CommentsExists_G: Boolean;
-        [InDataSet]
         LocationCodeEditable: Boolean;
-        [InDataSet]
         VendorShipmentNoEditable: Boolean;
-        [InDataSet]
         BuyFromVendorNoEditable: Boolean;
-        [InDataSet]
         BuyFromVendorNameEditable: Boolean;
-        [InDataSet]
         VendorInvoiceNoEditable: Boolean;
-        [InDataSet]
         CurrencyCodeEditable: Boolean;
 
     procedure SetFieldProperties()

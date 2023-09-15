@@ -2590,18 +2590,15 @@ report 5079401 "BET FN Sales Invoice Fashion"
         FormatAddr: Codeunit "Format Address";
         FormatDocument: Codeunit "Format Document";
         SegManagement: Codeunit SegManagement;
-        [InDataSet]
         PrintMatrix_G: Boolean;
         PrintItemPicture_G: Boolean;
         PrintCompanyLogo_G: Boolean;
-        [InDataSet]
         ShowPrintCompanyLogo_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;
         PrintFourthMatrixLine_G: Boolean;
         PrintNonItemLineCaptions_G: Boolean;
         PrintAllSizes_G: Boolean;
-        [InDataSet]
         CompressSizes_G: Boolean;
         FirstComment_G: Boolean;
         PrintNonItemDiscountCaption_G: Boolean;
@@ -2632,7 +2629,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
         FirstValueEntryNo: Integer;
         DimText: Text[120];
         OldDimText: Text[75];
-        [InDataSet]
         ShowInternalInfo: Boolean;
         Continue: Boolean;
         LogInteraction: Boolean;
@@ -2649,7 +2645,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
         TotalInvoiceDiscountAmt: Decimal;
         RemainingAmount: Decimal;
         TotalPaymentDiscountOnVAT: Decimal;
-        [InDataSet]
         LogInteractionEnable: Boolean;
         DisplayAssemblyInformation: Boolean;
         CopyLbl: Label ' COPY';

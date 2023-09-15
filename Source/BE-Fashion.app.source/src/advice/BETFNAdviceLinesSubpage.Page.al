@@ -282,7 +282,6 @@ page 5232558 "BET FN Advice Lines Subpage"
     end;
 
     var
-        [InDataSet]
         FieldsEditable: Boolean;
 }
 

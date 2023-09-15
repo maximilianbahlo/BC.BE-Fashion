@@ -1617,16 +1617,13 @@ report 5079402 "BET FN Sales Shipment Fashion"
         FooterArray_G: array[4, 4] of Text[50];
         ItemReferenceNoCaption_G: Text[50];
         TotalAmount_G: Decimal;
-        [InDataSet]
         PrintMatrix_G: Boolean;
         PrintAllSizes_G: Boolean;
-        [InDataSet]
         CompressSizes_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;
         PrintFourthMatrixLine_G: Boolean;
         PrintLogo_G: Boolean;
-        [InDataSet]
         ShowPrintLogo_G: Boolean;
         PrintItemPicture_G: Boolean;
         PrintUnitPrices_G: Boolean;
@@ -1645,7 +1642,6 @@ report 5079402 "BET FN Sales Shipment Fashion"
         ShowCustAddr: Boolean;
         DimText: Text[120];
         OldDimText: Text[75];
-        [InDataSet]
         ShowInternalInfo: Boolean;
         Continue: Boolean;
         LogInteraction: Boolean;
@@ -1654,13 +1650,11 @@ report 5079402 "BET FN Sales Shipment Fashion"
         ShowTotal: Boolean;
         ShowGroup: Boolean;
         TotalQty: Decimal;
-        [InDataSet]
         LogInteractionEnable: Boolean;
         DisplayAssemblyInformation: Boolean;
         AsmHeaderExists: Boolean;
         FirstComment_G: Boolean;
         PrintNonItemLineCaptions_G: Boolean;
-        [InDataSet]
         UseEpostLayout_G: Boolean;
         ReportNo_G: Code[20];
         TotalQty_G: Decimal;

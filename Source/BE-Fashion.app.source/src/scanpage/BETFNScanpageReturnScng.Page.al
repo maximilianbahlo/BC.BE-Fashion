@@ -497,7 +497,6 @@ page 5407510 "BET FN Scanpage Return Scng"
         Input_G: Text;
         ErrorMsg_G: Text;
         Hint_G: Text;
-        [InDataSet]
         MultiplierEditable_G: Boolean;
         ModeWeight_G: Boolean;
         ScanFirstWhseShipmOrPackHeaderErr: Label 'Scan a Whse. Shipment or Package Header first.';

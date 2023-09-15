@@ -79,7 +79,6 @@ page 5407693 "BET FN MDE Warehouse Stats Dtl"
 
     var
         WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
-        [InDataSet]
         ColourAttention: Boolean;
 
 

@@ -265,9 +265,7 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
     var
         PurchCrMemoHeader_GT: Record "Purchase Header";
         InitialCalled_G: Boolean;
-        [InDataSet]
         CurrencyCodeAttention_G: Boolean;
-        [InDataSet]
         DueDateAttention_G: Boolean;
 
     procedure FillTempRecord(PurchaseCrMemoHeader_PT: Record "Purchase Header")

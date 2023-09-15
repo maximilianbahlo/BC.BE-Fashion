@@ -1672,7 +1672,6 @@ report 5079321 "BET FN Return Order Fashion"
         VALSpecLCYHeader: Text[80];
         VALExchRate: Text[50];
         TypeInt: Integer;
-        [InDataSet]
         LogInteractionEnable: Boolean;
         TotalSubTotal: Decimal;
         TotalAmount: Decimal;
@@ -1690,7 +1689,6 @@ report 5079321 "BET FN Return Order Fashion"
         PrintNonItemLineCaptions_G: Boolean;
         ReportItemNo_G: Code[20];
         ReturnReasonDescription_G: Text;
-        [InDataSet]
         CompressSizes_G: Boolean;
         PurchaserLbl: Label 'Purchaser';
         TotalLbl: Label 'Total %1', Comment = '%1';
@@ -1735,7 +1733,6 @@ report 5079321 "BET FN Return Order Fashion"
         VATBaseCaption2Lbl: Label 'VAT Base';
         VATAmountCaptionLbl: Label 'VAT Amount';
         TotalCaption1Lbl: Label 'Total';
-        [InDataSet]
         PrintMatrix_G: Boolean;
         ColourLbl: Label 'Colour';
         SrLbl: Label 'SR';

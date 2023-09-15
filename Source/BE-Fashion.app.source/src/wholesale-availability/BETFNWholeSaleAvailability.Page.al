@@ -436,9 +436,7 @@ page 5079307 "BET FN Whole Sale Availability"
         CalcDateMinusCurrWeekPlus5DaysTxt: Label '<-CW+5D>';
         CalcDateMinusCurrWeekPlus6DaysTxt: Label '<-CW+6D>';
         CurrentSeason_G: Code[10];
-        [InDataSet]
         NurNegativeWaehlenEnable: Boolean;
-        [InDataSet]
         MitPlanAnzeigeEnable: Boolean;
         ItemNoFilter: Code[100];
         ItemNo2Filter: Code[100];

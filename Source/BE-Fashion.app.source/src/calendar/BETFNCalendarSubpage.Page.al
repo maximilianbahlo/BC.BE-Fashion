@@ -157,13 +157,9 @@ page 5079448 "BET FN Calendar Subpage"
         WeekNo: Integer;
         NosTasks_G: Integer;
         CalendarPersonFilter_G: Text[80];
-        [InDataSet]
         CurrentCalendarCodeAttention: Boolean;
-        [InDataSet]
         "Period StartAttention": Boolean;
-        [InDataSet]
         "Period NameAttention": Boolean;
-        [InDataSet]
         DescriptionAttention: Boolean;
 
     procedure SetCalendarCode(CalendarCode: Code[10])

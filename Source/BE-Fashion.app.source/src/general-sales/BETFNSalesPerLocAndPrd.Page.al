@@ -448,29 +448,17 @@ page 5079412 "BET FN Sales Per Loc And Prd"
         BranchFilter_G: Text[100];
         ItemNoFilter_G: Text[100];
         ItemCategoryFilter_G: Text[100];
-        [InDataSet]
         Field1Visible_G: Boolean;
-        [InDataSet]
         Field2Visible_G: Boolean;
-        [InDataSet]
         Field3Visible_G: Boolean;
-        [InDataSet]
         Field4Visible_G: Boolean;
-        [InDataSet]
         Field5Visible_G: Boolean;
-        [InDataSet]
         Field6Visible_G: Boolean;
-        [InDataSet]
         Field7Visible_G: Boolean;
-        [InDataSet]
         Field8Visible_G: Boolean;
-        [InDataSet]
         Field9Visible_G: Boolean;
-        [InDataSet]
         Field10Visible_G: Boolean;
-        [InDataSet]
         Field11Visible_G: Boolean;
-        [InDataSet]
         Field12Visible_G: Boolean;
         SalesPerLocationAndPeriodLbl: Label 'Sales per Location an Period ML';
 

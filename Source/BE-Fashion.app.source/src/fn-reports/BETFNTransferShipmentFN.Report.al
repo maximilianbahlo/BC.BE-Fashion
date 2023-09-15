@@ -870,13 +870,11 @@ report 5079398 "BET FN Transfer Shipment FN"
         OldDimText: Text[75];
         ShowInternalInfo: Boolean;
         Continue: Boolean;
-        [InDataSet]
         PrintMatrix_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;
         PrintFourthMatrixLine_G: Boolean;
         PrintAllSizes_G: Boolean;
-        [InDataSet]
         CompressSizes_G: Boolean;
         PrintItemPicture_G: Boolean;
         ReportItemNo_G: Code[20];

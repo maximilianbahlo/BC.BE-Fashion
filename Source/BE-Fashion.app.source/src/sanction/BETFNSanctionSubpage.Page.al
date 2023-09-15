@@ -94,21 +94,13 @@ page 5407666 "BET FN Sanction Subpage"
     end;
 
     var
-        [InDataSet]
         DescriptionIndent: Integer;
-        [InDataSet]
         "Description (Engl.)Indent": Integer;
-        [InDataSet]
         DescriptionEmphasize: Boolean;
-        [InDataSet]
         "Description (Engl.)Emphasize": Boolean;
-        [InDataSet]
         QuantityHideValue: Boolean;
-        [InDataSet]
         "Unit Price (LCY)HideValue": Boolean;
-        [InDataSet]
         "Total (LCY)HideValue": Boolean;
-        [InDataSet]
         QuantityEditable_G: Boolean;
 
     local procedure DescriptionOnFormat()

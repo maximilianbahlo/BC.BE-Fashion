@@ -296,23 +296,14 @@ page 5138687 "BET FN Model Procedure Card"
         FashItem_GT: Record Item;
         QtyType_G: Option "Eine Variante","Pro Farbe eine Variante","Alle Varianten";
         SourceShipDate_G: Date;
-        [InDataSet]
         MengenTyp1Visible: Boolean;
-        [InDataSet]
         MengenTyp2Visible: Boolean;
-        [InDataSet]
         MengenTyp3Visible: Boolean;
-        [InDataSet]
         Date1Visible: Boolean;
-        [InDataSet]
         DateText1Visible: Boolean;
-        [InDataSet]
         Var1Editable: Boolean;
-        [InDataSet]
         Var2Editable: Boolean;
-        [InDataSet]
         Var3Editable: Boolean;
-        [InDataSet]
         Var4Editable: Boolean;
         NoValidSelectionErr: Label '%1 is not a valid selection.', Comment = ' %1';
 

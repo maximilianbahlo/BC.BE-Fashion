@@ -2588,7 +2588,6 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         ShowShippingAddr: Boolean;
         DimText: Text[120];
         OldDimText: Text[75];
-        [InDataSet]
         ShowInternalInfo: Boolean;
         ShowShipmentDate: Boolean;
         Continue: Boolean;
@@ -2617,28 +2616,22 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         NNC_SalesLineLineAmt: Decimal;
         NNC_SalesLineInvDiscAmt: Decimal;
         Print: Boolean;
-        [InDataSet]
         ArchiveDocumentEnable: Boolean;
-        [InDataSet]
         LogInteractionEnable: Boolean;
         DisplayAssemblyInfo: Boolean;
         AsmInfoExistsForLine: Boolean;
-        [InDataSet]
         PrintMatrix_G: Boolean;
         PrintItemPicture_G: Boolean;
         PrintCompanyLogo_G: Boolean;
-        [InDataSet]
         ShowPrintCompanyLogo_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;
         PrintFourthMatrixLine_G: Boolean;
         PrintNonItemLineCaptions_G: Boolean;
         PrintAllSizes_G: Boolean;
-        [InDataSet]
         CompressSizes_G: Boolean;
         FirstComment_G: Boolean;
         PrintNonItemDiscountCaption_G: Boolean;
-        [InDataSet]
         UseEpostLayout_G: Boolean;
         PrintCancelledPos_G: Boolean;
         FooterArray_G: array[4, 4] of Text[50];

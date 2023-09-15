@@ -677,7 +677,6 @@ page 5407574 "BET FN Mobile Transfer Order"
         DocNoVisible: Boolean;
         IsFromCountyVisible: Boolean;
         IsToCountyVisible: Boolean;
-        [InDataSet]
         IsTransferLinesEditable: Boolean;
 
         //Added from page extension

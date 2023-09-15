@@ -587,27 +587,16 @@ page 5138673 "BET FN Calculation"
     var
         VendorName_G: Text;
         PlaceholderLbl: Label 'Placeholder';
-        [InDataSet]
         "Compare Code 1Editable": Boolean;
-        [InDataSet]
         "Compare Code 2Editable": Boolean;
-        [InDataSet]
         "Compare Code 3Editable": Boolean;
-        [InDataSet]
         "Compare Code 4Editable": Boolean;
-        [InDataSet]
         "Compare Code 5Editable": Boolean;
-        [InDataSet]
         DescriptionCalculation1Editabl: Boolean;
-        [InDataSet]
         DescriptionCalculation2Editabl: Boolean;
-        [InDataSet]
         DescriptionCalculation3Editabl: Boolean;
-        [InDataSet]
         DescriptionCalculation4Editabl: Boolean;
-        [InDataSet]
         DescriptionCalculation5Editabl: Boolean;
-        [InDataSet]
         "Base Amount SourceEditable": Boolean;
         SystemModifiedByDisplayName: Text;
         SystemCreatedByDisplayName: Text;

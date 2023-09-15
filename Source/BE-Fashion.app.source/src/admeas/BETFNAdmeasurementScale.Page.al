@@ -302,7 +302,6 @@ page 5138691 "BET FN Admeasurement Scale"
     end;
 
     var
-        [InDataSet]
         PageEditable_G: Boolean;
 
     local procedure TemplateNameOnAfterValidate()

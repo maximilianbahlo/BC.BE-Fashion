@@ -341,85 +341,45 @@ page 5079375 "BET FN NOS Proposal Subpage"
 
     var
         Item_GT: Code[20];
-        [InDataSet]
         "Field 1Emphasize": Boolean;
-        [InDataSet]
         "Field 2Emphasize": Boolean;
-        [InDataSet]
         "Field 3Emphasize": Boolean;
-        [InDataSet]
         "Field 4Emphasize": Boolean;
-        [InDataSet]
         "Field 5Emphasize": Boolean;
-        [InDataSet]
         "Field 6Emphasize": Boolean;
-        [InDataSet]
         "Field 7Emphasize": Boolean;
-        [InDataSet]
         "Field 8Emphasize": Boolean;
-        [InDataSet]
         "Field 9Emphasize": Boolean;
-        [InDataSet]
         "Field 10Emphasize": Boolean;
-        [InDataSet]
         "Field 11Emphasize": Boolean;
-        [InDataSet]
         "Field 12Emphasize": Boolean;
-        [InDataSet]
         "Field 13Emphasize": Boolean;
-        [InDataSet]
         "Field 14Emphasize": Boolean;
-        [InDataSet]
         "Field 15Emphasize": Boolean;
-        [InDataSet]
         "Field 16Emphasize": Boolean;
-        [InDataSet]
         "Field 17Emphasize": Boolean;
-        [InDataSet]
         "Field 18Emphasize": Boolean;
-        [InDataSet]
         "Field 19Emphasize": Boolean;
-        [InDataSet]
         "Field 20Emphasize": Boolean;
-        [InDataSet]
         "Field 1Editable": Boolean;
-        [InDataSet]
         "Field 2Editable": Boolean;
-        [InDataSet]
         "Field 3Editable": Boolean;
-        [InDataSet]
         "Field 4Editable": Boolean;
-        [InDataSet]
         "Field 5Editable": Boolean;
-        [InDataSet]
         "Field 6Editable": Boolean;
-        [InDataSet]
         "Field 7Editable": Boolean;
-        [InDataSet]
         "Field 8Editable": Boolean;
-        [InDataSet]
         "Field 9Editable": Boolean;
-        [InDataSet]
         "Field 10Editable": Boolean;
-        [InDataSet]
         "Field 11Editable": Boolean;
-        [InDataSet]
         "Field 12Editable": Boolean;
-        [InDataSet]
         "Field 13Editable": Boolean;
-        [InDataSet]
         "Field 14Editable": Boolean;
-        [InDataSet]
         "Field 15Editable": Boolean;
-        [InDataSet]
         "Field 16Editable": Boolean;
-        [InDataSet]
         "Field 17Editable": Boolean;
-        [InDataSet]
         "Field 18Editable": Boolean;
-        [InDataSet]
         "Field 19Editable": Boolean;
-        [InDataSet]
         "Field 20Editable": Boolean;
 
     procedure CheckVariantExists(LotLine_PT: Record "BET FN NOS Proposal Line"; FieldNo_P: Integer) ItemVarFound: Boolean

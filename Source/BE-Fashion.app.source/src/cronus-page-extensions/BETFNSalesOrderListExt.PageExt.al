@@ -160,7 +160,6 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
 
     var
         ShipDateStyle_G: Text;
-        [InDataSet]
         NoAttention_G: Boolean;
 
     procedure BETFNGetSelectionFilter(): Text

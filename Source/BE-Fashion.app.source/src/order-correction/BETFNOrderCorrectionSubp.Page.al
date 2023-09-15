@@ -210,9 +210,7 @@ page 5079262 "BET FN Order Correction Subp"
     var
         SubsEDITABLE_G: Boolean;
         ItemEDITABLE_G: Boolean;
-        [InDataSet]
         NewShipmentDateVISIBLE_G: Boolean;
-        [InDataSet]
         SubstFieldsVISIBLE_G: Boolean;
 
     procedure SetFieldsEditable()

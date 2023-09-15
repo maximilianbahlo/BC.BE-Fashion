@@ -259,45 +259,25 @@ page 5138703 "BET FN Admeasurement Tmplt Ln"
 
     var
         Name: array[20] of Text[30];
-        [InDataSet]
         "Gradin Size 1Editable": Boolean;
-        [InDataSet]
         "Gradin Size 2Editable": Boolean;
-        [InDataSet]
         "Gradin Size 3Editable": Boolean;
-        [InDataSet]
         "Gradin Size 4Editable": Boolean;
-        [InDataSet]
         "Gradin Size 5Editable": Boolean;
-        [InDataSet]
         "Gradin Size 6Editable": Boolean;
-        [InDataSet]
         "Gradin Size 7Editable": Boolean;
-        [InDataSet]
         "Gradin Size 8Editable": Boolean;
-        [InDataSet]
         "Gradin Size 9Editable": Boolean;
-        [InDataSet]
         "Gradin Size 10Editable": Boolean;
-        [InDataSet]
         "Gradin Size 11Editable": Boolean;
-        [InDataSet]
         "Gradin Size 12Editable": Boolean;
-        [InDataSet]
         "Gradin Size 13Editable": Boolean;
-        [InDataSet]
         "Gradin Size 14Editable": Boolean;
-        [InDataSet]
         "Gradin Size 15Editable": Boolean;
-        [InDataSet]
         "Gradin Size 16Editable": Boolean;
-        [InDataSet]
         "Gradin Size 17Editable": Boolean;
-        [InDataSet]
         "Gradin Size 18Editable": Boolean;
-        [InDataSet]
         "Gradin Size 19Editable": Boolean;
-        [InDataSet]
         "Gradin Size 20Editable": Boolean;
 
     procedure ShowCaption(BETFNAdmeasurementTmpltLn_PT: Record "BET FN Admeasurement Tmplt Ln")

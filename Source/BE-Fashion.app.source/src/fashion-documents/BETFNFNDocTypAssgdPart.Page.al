@@ -193,8 +193,6 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
     end;
 
     var
-        [InDataSet]
         AzSharedKey, AzSharedAccessSignature : Text;
-        [InDataSet]
         PageEdit: Boolean;
 }
