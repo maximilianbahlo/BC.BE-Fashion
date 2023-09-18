@@ -177,8 +177,13 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                 IsHandled := false;
                 OnBeforeValidateDepriciationPercentIndividualLevel(InvValuation_PT, InvValuationLevel_LT, InvValuationLine_PT, IsHandled);
 
-                if not IsHandled then
-                    InvValuationLine_PT.Validate("Depreciation Pctg", InvValualtionIndividualLevel_LT."Depreciation Pctg");
+                if not IsHandled then begin
+                    IsHandled := false;
+                    OnBeforeValidateDepriciationPercentIndividualLevelEx(InvValuation_PT, InvValualtionIndividualLevel_LT, InvValuationLine_PT, IsHandled);
+
+                    if not IsHandled then
+                        InvValuationLine_PT.Validate("Depreciation Pctg", InvValualtionIndividualLevel_LT."Depreciation Pctg");
+                end;
             end;
         end else
             if InvValuationLevel_LT.Get(InvValuationLine_PT."Calculated Age") and (InvValuationLevel_LT."Depreciation Pctg" <> InvValuationLine_PT."Depreciation Pctg") then begin
@@ -754,8 +759,14 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
     begin
     end;
 
+    [Obsolete('use OnBeforeValidateDepriciationPercentIndividualLevelEx instead', '22.5')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateDepriciationPercentIndividualLevel(BETFNInventoryValHeader: Record "BET FN Inventory Val. Header"; BETFNInventoryValLevel: Record "BET FN Inventory Val. Level"; var BETFNInventoryValLine: Record "BET FN Inventory Val. Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateDepriciationPercentIndividualLevelEx(BETFNInventoryValHeader: Record "BET FN Inventory Val. Header"; BETFNInventoryValIndLev: Record "BET FN Inventory Val. Ind. Lev"; var BETFNInventoryValLine: Record "BET FN Inventory Val. Line"; var IsHandled: Boolean)
     begin
     end;
 
