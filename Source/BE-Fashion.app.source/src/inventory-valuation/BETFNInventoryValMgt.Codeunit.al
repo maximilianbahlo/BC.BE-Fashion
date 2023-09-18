@@ -124,6 +124,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         InvValualtionIndividualLevel_LT: Record "BET FN Inventory Val. Ind. Lev";
         IndividualLevelFound_L: Boolean;
         IndividualLevelExceeded_L: Boolean;
+        IsHandled: Boolean;
     begin
         InvValualtionIndividualLevel_LT.Reset();
         if not InvValualtionIndividualLevel_LT.IsEmpty then begin
@@ -172,23 +173,32 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         end;
 
         if IndividualLevelFound_L then begin
-            if (InvValualtionIndividualLevel_LT."Depreciation Pctg" <> InvValuationLine_PT."Depreciation Pctg")
-                and not IndividualLevelExceeded_L
-            then
-                InvValuationLine_PT.Validate("Depreciation Pctg", InvValualtionIndividualLevel_LT."Depreciation Pctg");
+            if (InvValualtionIndividualLevel_LT."Depreciation Pctg" <> InvValuationLine_PT."Depreciation Pctg") and not IndividualLevelExceeded_L then begin
+                IsHandled := false;
+                OnBeforeValidateDepriciationPercentIndividualLevel(InvValuation_PT, InvValuationLevel_LT, InvValuationLine_PT, IsHandled);
+
+                if not IsHandled then
+                    InvValuationLine_PT.Validate("Depreciation Pctg", InvValualtionIndividualLevel_LT."Depreciation Pctg");
+            end;
         end else
-            if InvValuationLevel_LT.Get(InvValuationLine_PT."Calculated Age")
-                and (InvValuationLevel_LT."Depreciation Pctg" <> InvValuationLine_PT."Depreciation Pctg")
-            then
-                InvValuationLine_PT.Validate("Depreciation Pctg", InvValuationLevel_LT."Depreciation Pctg")
-            else
+            if InvValuationLevel_LT.Get(InvValuationLine_PT."Calculated Age") and (InvValuationLevel_LT."Depreciation Pctg" <> InvValuationLine_PT."Depreciation Pctg") then begin
+                IsHandled := false;
+                OnBeforeValidateDepriciationPercent(InvValuation_PT, InvValuationLevel_LT, InvValuationLine_PT, IsHandled);
+
+                if not IsHandled then
+                    InvValuationLine_PT.Validate("Depreciation Pctg", InvValuationLevel_LT."Depreciation Pctg");
+            end else
                 if InvValuation_PT."Initial Depreciation" then begin
                     InvValuationLevel_LT.Reset();
                     InvValuationLevel_LT.SetFilter(Level, '<=%1', InvValuationLine_PT."Calculated Age");
-                    if InvValuationLevel_LT.FindLast()
-                        and (InvValuationLevel_LT."Depreciation Pctg" <> InvValuationLine_PT."Depreciation Pctg")
-                    then
-                        InvValuationLine_PT.Validate("Depreciation Pctg", InvValuationLevel_LT."Depreciation Pctg");
+
+                    if InvValuationLevel_LT.FindLast() and (InvValuationLevel_LT."Depreciation Pctg" <> InvValuationLine_PT."Depreciation Pctg") then begin
+                        IsHandled := false;
+                        OnBeforeValidateDepriciationPercentInitialValuation(InvValuation_PT, InvValuationLevel_LT, InvValuationLine_PT, IsHandled);
+
+                        if not IsHandled then
+                            InvValuationLine_PT.Validate("Depreciation Pctg", InvValuationLevel_LT."Depreciation Pctg");
+                    end;
                 end;
     end;
 
@@ -284,6 +294,9 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                         InvValLine_LT.Validate("Variant Code", ItemRevaluationInventory_LQ.VariantCode);
                         InvValLine_LT.Location := ItemRevaluationInventory_LQ.LocationCode;
                     end;
+
+                    OnBeforeInsertInventoryValuationLine(InvValuation_PT, InvValLine_LT);
+
                     InvValLine_LT.Insert();
                     NextLineNo_L += 1;
 
@@ -327,6 +340,9 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                                                                                                               + InvValLine_LT."Cost Amount Tot. (Exp)")
                                                                                                               / InvValLine_LT.Inventory;
                 InvValLine_LT."Retail Amount" := InvValLine_LT."Suggested Retail Price" * InvValLine_LT.Inventory;
+
+                OnBeforeModifyInventoryValuationLine(InvValuation_PT, InvValLine_LT);
+
                 InvValLine_LT.Modify();
 
                 xColour_L := InvValLine_LT.Colour;
@@ -725,6 +741,31 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetFirstLastReceiptDate(InvValuation_PT: Record "BET FN Inventory Val. Header"; InvValuationLine_PT: Record "BET FN Inventory Val. Line"; var FirstReceiptDate_P: Date; var LastReceiptDate_P: Date; var IsHandled_P: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateDepriciationPercent(BETFNInventoryValHeader: Record "BET FN Inventory Val. Header"; BETFNInventoryValLevel: Record "BET FN Inventory Val. Level"; var BETFNInventoryValLine: Record "BET FN Inventory Val. Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateDepriciationPercentInitialValuation(BETFNInventoryValHeader: Record "BET FN Inventory Val. Header"; BETFNInventoryValLevel: Record "BET FN Inventory Val. Level"; var BETFNInventoryValLine: Record "BET FN Inventory Val. Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateDepriciationPercentIndividualLevel(BETFNInventoryValHeader: Record "BET FN Inventory Val. Header"; BETFNInventoryValLevel: Record "BET FN Inventory Val. Level"; var BETFNInventoryValLine: Record "BET FN Inventory Val. Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertInventoryValuationLine(BETFNInventoryValHeader: Record "BET FN Inventory Val. Header"; var BETFNInventoryValLine: Record "BET FN Inventory Val. Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyInventoryValuationLine(BETFNInventoryValHeader: Record "BET FN Inventory Val. Header"; var BETFNInventoryValLine: Record "BET FN Inventory Val. Line")
     begin
     end;
 }
