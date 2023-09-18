@@ -83,6 +83,13 @@ page 5232668 "BET FN Mobile Storemngr Activs"
             {
                 Caption = 'Transfer Orders';
                 Visible = TransOrdsVisible;
+                field("Transfer Orders from Location"; Rec."Transfer Orders from Location")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of transfer orders for your store (location).';
+                    DrillDownPageID = "BET FN Mobile Transfer Orders";
+                    Image = Receipt;
+                }
                 field("Transfer Orders to Location"; Rec."Transfer Orders to Location")
                 {
                     ApplicationArea = All;
@@ -96,6 +103,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     ToolTip = 'Specifies the no. of transfer orders from an item request for your store (location).';
                     DrillDownPageID = "BET FN Mobile Transfer Orders";
                     Image = Receipt;
+                    Visible = false;
                 }
             }
             cuegroup("Scan Documents (Transfer Order)")
@@ -103,6 +111,13 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 Caption = 'Transfer Order Scans';
                 Visible = ScanChecksTOVisible;
                 field("Scan Checks TO All"; Rec."Scan Checks TO All")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of scan documents from your store (location). The scan documents are based on a transfer order.';
+                    DrillDownPageID = "BET FN Scan Check List";
+                    Image = Receipt;
+                }
+                field("Scan Checks TO All Receive"; Rec."Scan Checks TO All Receive")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the no. of scan documents for your store (location). The scan documents are based on a transfer order.';
@@ -115,6 +130,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     ToolTip = 'Specifies the no. of scan documents created from an item requests for your store (location). The scan documents are based on a transfer order. The transfer order has been created by an item request.';
                     DrillDownPageID = "BET FN Scan Check List";
                     Image = Receipt;
+                    Visible = false;
                 }
             }
 

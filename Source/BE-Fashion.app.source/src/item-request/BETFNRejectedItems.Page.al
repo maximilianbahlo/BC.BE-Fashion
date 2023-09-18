@@ -123,6 +123,18 @@ page 5407559 "BET FN Rejected Items"
                 RunObject = Page "BET FN Item Request";
                 RunPageLink = "No." = field("Document No.");
             }
+            action("Create New Item Request")
+            {
+                ApplicationArea = All;
+                Caption = 'Create New Item Request';
+                ToolTip = 'Creates a new item request document with the selected lines.';
+                Image = NewDocument;
+
+                trigger OnAction()
+                begin
+                    CreateNewItemRequest()
+                end;
+            }
         }
         area(Promoted)
         {
@@ -133,8 +145,29 @@ page 5407559 "BET FN Rejected Items"
                 actionref("Requested Item Document Promoted"; "Requested Item Document")
                 {
                 }
+                actionref("Create New Item Request Promoted"; "Create New Item Request")
+                {
+                }
             }
         }
     }
+
+    procedure CreateNewItemRequest()
+    var
+        BETFNItemRequestHeader: Record "BET FN Item Request Header";
+        BETFNItemRequestLine: Record "BET FN Item Request Line";
+        BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
+        BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
+        BETFNItemRequest: Page "BET FN Item Request";
+        NoRecordSelectedErr: Label 'No Record Selected!';
+    begin
+        CurrPage.SetSelectionFilter(BETFNItemRequestLine);
+        if BETFNItemRequestLine.IsEmpty() then
+            Error(NoRecordSelectedErr);
+
+        BETFNItemRequestHeader := BETFNItemRequestMgt.CreateItemRequestFromSelectedRejectedItems(BETFNItemRequestLine, BETFNMobileStoremanagerMgt.GetStore(true));
+        BETFNItemRequest.SetRecord(BETFNItemRequestHeader);
+        BETFNItemRequest.Run();
+    end;
 
 }

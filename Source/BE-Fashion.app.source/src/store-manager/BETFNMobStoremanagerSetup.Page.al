@@ -214,6 +214,20 @@ page 5407542 "BET FN Mob Storemanager Setup"
                 Image = Setup;
                 RunObject = Page "Transfer Routes";
             }
+            action("Open Locations")
+            {
+                Caption = 'Open Locations';
+                Tooltip = 'Open the Locations for further setups.';
+                Image = Warehouse;
+                RunObject = Page "Location List";
+            }
+            action("Open Scan Check Setup")
+            {
+                Caption = 'Open Scan Check Setup';
+                Tooltip = 'Open the Scan Check Setup for further setups.';
+                Image = Setup;
+                RunObject = Page "BET FN Scan Check Source Tabs";
+            }
         }
         area(Promoted)
         {
@@ -225,6 +239,8 @@ page 5407542 "BET FN Mob Storemanager Setup"
                 actionref("Open Item Request Setup_Promoted"; "Open Item Request Setup") { }
                 actionref("Open Warehouse Employee_Promoted"; "Open Warehouse Employee") { }
                 actionref("Open Transfer Routes_Promoted"; "Open Transfer Routes") { }
+                actionref("Open Locations_Promoted"; "Open Locations") { }
+                actionref("Open Scan Check Setup_Promoted"; "Open Scan Check Setup") { }
             }
         }
     }

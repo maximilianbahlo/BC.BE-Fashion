@@ -94,8 +94,9 @@ table 5079234 "BET FN Store Mgt Cue"
         field(53; "Transfer Orders to Location"; Integer)
         {
             CalcFormula = Count("Transfer Header" WHERE("Transfer-to Code" = FIELD("Location Filter"),
-                                                         Status = FILTER(Released)));
-            Caption = 'Transfer Orders to Location';
+                                                         Status = FILTER(Released),
+                                                         "BET FN Quantity Shipped" = filter(> 0)));
+            Caption = 'Transfer Orders - To Receive';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -124,8 +125,9 @@ table 5079234 "BET FN Store Mgt Cue"
         field(57; "Transfer Orders from Location"; Integer)
         {
             CalcFormula = Count("Transfer Header" WHERE("Transfer-from Code" = FIELD("Location Filter"),
-                                                         Status = FILTER(Released)));
-            Caption = 'Transfer Orders from Location';
+                                                         Status = FILTER(Released),
+                                                         "BET FN Outstanding Quantity" = filter(> 0)));
+            Caption = 'Transfer Orders - To Ship';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -450,7 +452,17 @@ table 5079234 "BET FN Store Mgt Cue"
                                                                 "Source Type" = const(Database::"Transfer Header"),
                                                                 "Scan Finished" = const(false),
                                                                 "Scan Check Process Type" = const(Shipment)));
-            Caption = 'Scan Checks TO - All';
+            Caption = 'Transfer Order Scans - To Ship';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(2; "Scan Checks TO All Receive"; Integer)
+        {
+            CalcFormula = count("BET FN Scan Check Header" where("New Document Location Code" = field("Location Filter"),
+                                                                "Source Type" = const(Database::"Transfer Header"),
+                                                                "Scan Finished" = const(false),
+                                                                "Scan Check Process Type" = const(Receive)));
+            Caption = 'Transfer Order Scans - To Receive';
             Editable = false;
             FieldClass = FlowField;
         }

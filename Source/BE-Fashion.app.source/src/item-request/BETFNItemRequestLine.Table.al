@@ -335,8 +335,7 @@ table 5079284 "BET FN Item Request Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Location Code';
-            TableRelation = Location where("Use As In-Transit" = const(false),
-                                           "BET FN Shop" = const(true));
+            TableRelation = Location;
 
             trigger OnValidate()
             begin

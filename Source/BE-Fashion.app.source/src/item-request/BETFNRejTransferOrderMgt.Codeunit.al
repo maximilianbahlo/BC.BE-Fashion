@@ -182,6 +182,11 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
 
                     BETFNItemRequestLineNew.Init();
                     BETFNItemRequestLineNew.TransferFields(BETFNItemRequestLine);
+                    BETFNItemRequestLineNew.Validate("Source No.", BETFNItemRequestLine."Document No.");
+                    BETFNItemRequestLineNew.Validate("Source Line No.", BETFNItemRequestLine."Line No.");
+                    BETFNItemRequestLineNew.Validate("Source Type", Database::"BET FN Item Request Line");
+                    BETFNItemRequestLineNew.Validate("Source Subtype", 0);
+
                     BETFNItemRequestLineNew."Line No." := NextLineNo;
                     BETFNItemRequestLineNew.Validate(Quantity, BETFNItemRequestLine."Canceled Quantity");
                     BETFNItemRequestLineNew.Validate("Outstanding Quantity", BETFNItemRequestLine."Canceled Quantity");

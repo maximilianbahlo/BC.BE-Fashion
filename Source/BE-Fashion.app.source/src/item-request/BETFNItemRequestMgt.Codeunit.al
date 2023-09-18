@@ -405,7 +405,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
         if (BETFNItemSearch.IsEmpty()) then
             Error(FindItemsFirstErr);
 
-        CreateItemRequestHeader(ItemRequestHeader, DocumentNo);
+        InitItemRequestHeader(ItemRequestHeader);
         NextLineNo := GetNextItemRequestLineNo(ItemRequestHeader."No.");
 
         if BETFNItemSearch.FindSet() then
@@ -436,7 +436,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
             exit(ItemRequestLine."Line No." + 10000);
     end;
 
-    local procedure CreateItemRequestHeader(var ItemRequestHeader: Record "BET FN Item Request Header"; DocumentNo: Code[20])
+    local procedure InitItemRequestHeader(var ItemRequestHeader: Record "BET FN Item Request Header")
     begin
         ItemRequestHeader.Init();
         ItemRequestHeader.Validate("No.");
@@ -518,5 +518,77 @@ codeunit 5079295 "BET FN Item Request Mgt"
         BETFNItemRequestLine."Source Line No." := SalesLine."Line No.";
 
         BETFNItemRequestLine.Insert(true);
+    end;
+
+    procedure CreateItemRequestFromSelectedRejectedItems(var BETFNItemRequestLine: Record "BET FN Item Request Line"; LocationCode: Code[10]) BETFNItemRequestHeader: Record "BET FN Item Request Header";
+    var
+        BETFNItemRequestLineNew: Record "BET FN Item Request Line";
+        BETFNItemRequestHeaderOld: Record "BET FN Item Request Header";
+        TransferLine: Record "Transfer Line";
+        NextLineNo: Integer;
+    begin
+        NextLineNo := 10000;
+        BETFNItemRequestHeader.LockTable();
+        InitItemRequestHeader(BETFNItemRequestHeader);
+
+        BETFNItemRequestHeader.Validate("Source Type", Database::"BET FN Item Request Line");
+        BETFNItemRequestHeader.Validate("Source Subtype", 0);
+        BETFNItemRequestHeader.Validate("Source No.", '');
+        BETFNItemRequestHeader.Validate("Location Code", LocationCode);
+        BETFNItemRequestHeader.Modify();
+
+        BETFNItemRequestLine.LockTable();
+        BETFNItemRequestLine.MarkedOnly();
+        if BETFNItemRequestLine.FindSet() then
+            repeat
+                BETFNItemRequestLineNew.Init();
+                BETFNItemRequestLineNew.TransferFields(BETFNItemRequestLine);
+                BETFNItemRequestLineNew.Validate("Source No.", BETFNItemRequestLine."Document No.");
+                BETFNItemRequestLineNew.Validate("Source Line No.", BETFNItemRequestLine."Line No.");
+                BETFNItemRequestLineNew.Validate("Source Type", Database::"BET FN Item Request Line");
+                BETFNItemRequestLineNew.Validate("Source Subtype", 0);
+
+                BETFNItemRequestLineNew.Validate("Document No.", BETFNItemRequestHeader."No.");
+                BETFNItemRequestLineNew.Validate("Line No.", NextLineNo);
+                BETFNItemRequestLineNew.Validate(Quantity, BETFNItemRequestLine."Canceled Quantity");
+                BETFNItemRequestLineNew.Validate("Outstanding Quantity", BETFNItemRequestLine."Canceled Quantity");
+                BETFNItemRequestLineNew.Validate("Transfer-from Code", '');
+                BETFNItemRequestLineNew.Validate(Canceled, false);
+                BETFNItemRequestLineNew.Validate("Canceled Quantity", 0);
+                BETFNItemRequestLineNew.Validate("Cancel Reason Code", '');
+                BETFNItemRequestLineNew.Validate("Expected Receipt Date", 0D);
+                BETFNItemRequestLineNew.Validate("Location Code", LocationCode);
+                BETFNItemRequestLineNew.Insert(true);
+
+                // Update old Line and reset Cancel Status
+                if BETFNItemRequestHeaderOld.Get(BETFNItemRequestLine."Document No.") then begin
+                    if BETFNItemRequestHeaderOld.Status = BETFNItemRequestHeaderOld.Status::Released then begin
+                        BETFNItemRequestHeaderOld.Status := BETFNItemRequestHeaderOld.Status::Open;
+                        BETFNItemRequestHeaderOld.Modify();
+                    end;
+                    BETFNItemRequestLine.Validate(Quantity, BETFNItemRequestLine.Quantity - BETFNItemRequestLine."Canceled Quantity");
+                    BETFNItemRequestLine.Validate("Outstanding Quantity", BETFNItemRequestLine.Quantity);
+                    BETFNItemRequestLine."Cancel Reason Code" := '';
+                    BETFNItemRequestLine."Canceled Quantity" := 0;
+                    BETFNItemRequestLine.Canceled := false;
+                    BETFNItemRequestLine.Modify(false);
+
+                    BETFNItemRequestHeaderOld.Status := BETFNItemRequestHeaderOld.Status::Released;
+                    BETFNItemRequestHeaderOld.Modify();
+                end;
+
+                // TransferLine.Reset();
+                // TransferLine.SetRange("BET FN Source No", BETFNItemRequestLine."Document No.");
+                // TransferLine.SetRange("BET FN Source Type", Database::"BET FN Item Request Line");
+                // TransferLine.SetRange("BET FN Source Line No", BETFNItemRequestLine."Line No.");
+                // if TransferLine.FindFirst() then begin
+                //     TransferLine.Validate("BET FN Source No", BETFNItemRequestLineNew."Document No.");
+                //     TransferLine.Validate("BET FN Source Type", Database::"BET FN Item Request Line");
+                //     TransferLine.Validate("BET FN Source Line No", BETFNItemRequestLineNew."Line No.");
+                // end;
+
+                NextLineNo += 10000;
+            // BETFNItemRequestLine.Delete(true);
+            until BETFNItemRequestLine.Next() = 0;
     end;
 }

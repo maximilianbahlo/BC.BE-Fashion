@@ -88,32 +88,9 @@ page 5407560 "BET FN Mobile Storemngr Act2"
 
                         trigger OnAction()
                         var
-                            BETFNFashionSetup: Record "BET FN Fashion Setup";
-                            BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
-                            Location: Record Location;
-                            UserSetup: Record "User Setup";
-                            BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-                            BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
-                            BETFNLabelPrintJob: Page "BET FN Label Print Job";
-                            SalesCode: Code[20];
+                            BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
                         begin
-                            if LocationFilter <> '' then
-                                if Location.Get(LocationFilter) then
-                                    SalesCode := Location."BET FN Location Price Group";
-
-                            if SalesCode = '' then begin
-                                BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-                                SalesCode := BETFNFashionSetup."Retail Price Group";
-                            end;
-
-                            UserSetup.Get(UserId);
-
-                            BETFNLabelPrintJobMgt.CreateLabelPrintJobHeader(BETFNLabelPrintJobHeader, 0, 0, '', BETFNMobStoremanagerSetup."Default Label Type", UserSetup."BET FN Default Printer Name", Location.Code, '',
-                            BETFNLabelPrintJobHeader."Sales Type"::"Customer Price Group", SalesCode, WorkDate());
-
-                            BETFNLabelPrintJob.SetTableView(BETFNLabelPrintJobHeader);
-                            BETFNLabelPrintJob.SetRecord(BETFNLabelPrintJobHeader);
-                            BETFNLabelPrintJob.Run();
+                            BETFNMobileStoremanagerMgt.CreateLabelPrintJob(Database::"BET FN Store Mgt Cue", 0, '');
                         end;
                     }
                     action("Replenishment Document")

@@ -27,6 +27,7 @@ page 5232667 "BET FN Generic Matrix"
                     Editable = false;
                     Style = Standard;
                     Width = 15;
+                    Visible = false;
                 }
                 field("Item No."; Rec."Item No.")
                 {

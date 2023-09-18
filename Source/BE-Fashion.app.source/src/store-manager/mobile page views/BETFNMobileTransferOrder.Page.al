@@ -517,6 +517,43 @@ page 5407574 "BET FN Mobile Transfer Order"
                     end;
                 }
             }
+
+            #region [scancheck]
+            group("Scan")
+            {
+                Caption = 'Scan';
+                Image = BarCode;
+                action("BET FN Scan Document")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Scan';
+                    ToolTip = 'Creates a new scan document.';
+                    Image = BarCode;
+                    Gesture = RightSwipe;
+
+                    trigger OnAction()
+                    var
+                        BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
+                    begin
+                        BETFNScanCheckMgt.CreateScanDocument(Rec, true);
+                    end;
+                }
+                action("BET FN Delete Scan Document")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Delete Scan Document';
+                    ToolTip = 'Deletes the current scan document. This is necessary if you want to post the document without the scan document!';
+                    Image = Delete;
+
+                    trigger OnAction()
+                    var
+                        BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
+                    begin
+                        BETFNScanCheckMgt.DeleteScanCheck(Database::"Transfer Header", 0, Rec."No.", true);
+                    end;
+                }
+                #endregion [scancheck]
+            }
         }
         area(reporting)
         {
@@ -638,6 +675,19 @@ page 5407574 "BET FN Mobile Transfer Order"
                     ObsoleteTag = '21.0';
                 }
 #endif
+            }
+            group("BET FN Scanning_Promoted")
+            {
+                Caption = 'Scanning';
+                Image = BarCode;
+                ShowAs = SplitButton;
+
+                actionref("BET FN Scan Document_Promoted"; "BET FN Scan Document")
+                {
+                }
+                actionref("BET FN Delete Scan Document_Promoted"; "BET FN Delete Scan Document")
+                {
+                }
             }
         }
     }

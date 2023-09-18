@@ -136,6 +136,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
                 Caption = 'Set ''Completed''';
                 Tooltip = 'Mark as Complete when relabeling is done.';
                 Image = CompleteLine;
+                Visible = Rec.Status = Rec.Status::Open;
 
                 trigger OnAction()
                 var
@@ -150,6 +151,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
                 Caption = 'Set ''Open''';
                 Tooltip = 'Mark as Open.';
                 Image = NewStatusChange;
+                Visible = Rec.Status = Rec.Status::Completed;
 
                 trigger OnAction()
                 var
