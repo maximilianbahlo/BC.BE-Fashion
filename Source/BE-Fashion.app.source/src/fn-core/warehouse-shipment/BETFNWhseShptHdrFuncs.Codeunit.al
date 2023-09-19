@@ -350,8 +350,8 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         WarehouseShipmentHeader.SetRange("BET FN Source No", SalesHeader."No.");
         if not WarehouseShipmentHeader.IsEmpty() and GuiAllowed() and (FieldNumber <> 0) then
             if not Confirm(UpdateWhseShipAddrQst, false, WarehouseShipmentHeader.Count()) then
-                exit;        
-        if WarehouseShipmentHeader.FindSet(true) then begin
+                exit;
+        if WarehouseShipmentHeader.FindSet(true) then
             repeat
                 case FieldNumber of
                     SalesHeader.FieldNo("Ship-to Code"):
@@ -388,7 +388,6 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
                 end;
                 WarehouseShipmentHeader.Modify();
             until WarehouseShipmentHeader.Next() = 0;
-        end;
     end;
 
     #region Events

@@ -923,6 +923,48 @@ codeunit 92001 "BET FN Library - Inventory"
         BETFNBrandsAssigned.Insert(true);
     end;
 
+    procedure CreatePhysInvtOrderHeader(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header"; LocationCode: Code[10])
+    begin
+        PhysInvtOrderHeader.Init();
+        PhysInvtOrderHeader.Validate("Location Code", LocationCode);
+        PhysInvtOrderHeader.Insert(true);
+    end;
+
+    procedure CreatePhysInvtOrderLine(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; DocumentNo: Code[20]; ItemNo: Code[20]; ItemVariant: Code[10]; BinCode: Code[20])
+    begin
+        PhysInvtOrderLine.Init();
+        PhysInvtOrderLine.Validate("Document No.", DocumentNo);
+        PhysInvtOrderLine.Validate("Line No.", LibraryUtility.GetNewRecNo(PhysInvtOrderLine, PhysInvtOrderLine.FieldNo("Line No.")));
+        PhysInvtOrderLine.Validate("Item No.", ItemNo);
+        PhysInvtOrderLine.Validate("Variant Code", ItemVariant);
+        PhysInvtOrderLine.Validate("Bin Code", BinCode);
+        PhysInvtOrderLine.Insert(true);
+    end;
+
+    procedure CreatePhysInvtRecordHeader(var PhysInvtRecordHeader: Record "Phys. Invt. Record Header"; OrderNo: Code[20]; LocationCode: Code[10])
+    begin
+        PhysInvtRecordHeader.Init();
+        PhysInvtRecordHeader.Validate("Order No.", OrderNo);
+        PhysInvtRecordHeader.Validate("Recording No.", LibraryUtility.GetNewRecNo(PhysInvtRecordHeader, PhysInvtRecordHeader.FieldNo("Recording No.")));
+        PhysInvtRecordHeader.Validate("Location Code", LocationCode);
+        PhysInvtRecordHeader.Insert(true);
+    end;
+
+    procedure CreatePhysInvtRecordLine(var PhysInvtRecordLine: Record "Phys. Invt. Record Line"; PhysInvtOrderLine: Record "Phys. Invt. Order Line"; RecordingNo: Integer; Qty: Decimal; BinCode: Code[20]; ItemVariant: Code[10])
+    begin
+        PhysInvtRecordLine.Init();
+        PhysInvtRecordLine.Validate("Order No.", PhysInvtOrderLine."Document No.");
+        PhysInvtRecordLine.Validate("Order Line No.", PhysInvtOrderLine."Line No.");
+        PhysInvtRecordLine.Validate("Recording No.", RecordingNo);
+        PhysInvtRecordLine.Validate("Line No.", LibraryUtility.GetNewRecNo(PhysInvtRecordLine, PhysInvtRecordLine.FieldNo("Line No.")));
+        PhysInvtRecordLine.Validate("Item No.", PhysInvtOrderLine."Item No.");
+        PhysInvtRecordLine.Validate("Variant Code", ItemVariant);
+        PhysInvtRecordLine.Validate("Bin Code", BinCode);
+        PhysInvtRecordLine.Validate(Quantity, Qty);
+        PhysInvtRecordLine.Validate(Recorded, true);
+        PhysInvtRecordLine.Insert(true);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateFashionProperties(var Item: Record Item; var IsHandled: Boolean)
     begin
