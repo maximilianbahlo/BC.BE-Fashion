@@ -312,6 +312,8 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         // Prüfen, ob EK-Diff-Bestellung zu erstellen + EK-Preis zu berechnen
         ConsignmentMgt_LC.CalcPropertiesOutSlsrptEntry(EDIExportEntry_LT);
 
+        OnBeforeInsertEDIExportEntryFromItemLedgerEntryForSLSRPT(ItemLedgerEntry_PT, EDIExportEntry_LT);
+
         EDIExportEntry_LT.Insert();
 
     end;
@@ -324,7 +326,17 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         CheckVendorConsignmentVendorResult_L: Boolean;
+        IsHandled: Boolean;
+        Result: Boolean;
     begin
+        IsHandled := false;
+        Result := false;
+
+        OnBeforeCheckIfOutSlsrptEntryShouldBeCreateFromItemLedgerEntry(ItemLedgerEntry_PT, ItemNo_P, LocationCode_P, Result, IsHandled);
+
+        if IsHandled then
+            exit(Result);
+
         // Pro Artikelposten darf es nur einen Export Posten vom Typ OUT SLSRPT Posten geben...
         EDIExportEntry_LT.Reset();
         EDIExportEntry_LT.SetCurrentKey("Item Ledger Entry No.");
@@ -617,6 +629,8 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
             EDIExportEntry_LT.Modify();
         end;
 
+        OnBeforeModifyOUTSLSRPTLine(EDIExportLine_PT, OUTSLSRPTLine_LT);
+
         OUTSLSRPTLine_LT.Modify();
     end;
 
@@ -744,4 +758,18 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckIfOutSlsrptEntryShouldBeCreateFromItemLedgerEntry(ItemLedgerEntry: Record "Item Ledger Entry"; ItemNo: Code[20]; LocationCode: Code[10]; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyOUTSLSRPTLine(BETFNEDIExportLine: Record "BET FN EDI Export Line"; var BETFNOUTSLSRPTLine: Record "BET FN OUT SLSRPT Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertEDIExportEntryFromItemLedgerEntryForSLSRPT(ItemLedgerEntry: Record "Item Ledger Entry"; var BETFNEDIExportEntry: Record "BET FN EDI Export Entry")
+    begin
+    end;
 }

@@ -162,6 +162,9 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
 
             EDIExportEntry_LT."EDI Export Document Created" := true;
             EDIExportEntry_LT."EDI Export Document No." := EDIExportHeader_PT."No.";
+
+            OnBeforeInsertEDIExportLineForSlsRpt(EDIExportEntry_LT, EDIExportLine_LT);
+
             EDIExportEntry_LT.Modify();
 
         end;
@@ -453,6 +456,11 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeProcessOutInvrptFullExport(ExportScheduleCode: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertEDIExportLineForSlsRpt(BETFNEDIExportEntry: Record "BET FN EDI Export Entry"; var BETFNEDIExportLine: Record "BET FN EDI Export Line")
     begin
     end;
 }
