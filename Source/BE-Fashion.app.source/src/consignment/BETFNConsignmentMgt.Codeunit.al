@@ -542,8 +542,12 @@ codeunit 5407705 "BET FN Consignment Mgt"
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
     begin
         // Berechnet div. Eigenschaften für OUT SLSRPT Entry
-
         ItemLedgerEntry.Get(EDIExportEntry_PT."Item Ledger Entry No.");
+
+        // exit if the item is not a consignment item, SLSRPTs may be exported for non-consignment items, too
+        if ItemLedgerEntry."BET FN Retail Consignment Type" = ItemLedgerEntry."BET FN Retail Consignment Type"::" " then
+            exit;
+
         EDIExportEntry_PT."Exp. Direct Unit Cost" := BETFNConsgtCalcMgtDef.CalcPurchasePriceFromSalesPriceInclVAT(EDIExportEntry_PT."Vendor No.", '', EDIExportEntry_PT."Posting Date", EDIExportEntry_PT."VAT Bus. Posting Gr. (Price)", EDIExportEntry_PT."VAT Prod. Posting Group",
                                       ItemLedgerEntry."BET FN Gross Sales Price LCY", EDIExportEntry_PT."Realized Gross Sales Price");
 
