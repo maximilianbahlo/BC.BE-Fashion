@@ -158,13 +158,12 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
             EDIExportLine_LT."Source Type" := Database::"BET FN EDI Export Entry";
             EDIExportLine_LT."Source Entry No." := EDIExportEntry_LT."Entry No.";
 
+            OnBeforeInsertEDIExportLineForSlsRpt(EDIExportEntry_LT, EDIExportLine_LT);
+
             EDIExportLine_LT.Insert();
 
             EDIExportEntry_LT."EDI Export Document Created" := true;
             EDIExportEntry_LT."EDI Export Document No." := EDIExportHeader_PT."No.";
-
-            OnBeforeInsertEDIExportLineForSlsRpt(EDIExportEntry_LT, EDIExportLine_LT);
-
             EDIExportEntry_LT.Modify();
 
         end;
