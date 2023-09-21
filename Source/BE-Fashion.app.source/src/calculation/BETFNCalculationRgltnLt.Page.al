@@ -11,6 +11,9 @@ page 5079396 "BET FN Calculation Rgltn Lt"
     PageType = List;
     SourceTable = "BET FN Calculation Regulation";
     UsageCategory = Lists;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#27509 Pending removal - will be removed in future updates';
+    ObsoleteTag = '22.5';
 
     layout
     {

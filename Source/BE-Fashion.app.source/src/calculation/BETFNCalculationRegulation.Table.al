@@ -9,6 +9,9 @@ table 5079391 "BET FN Calculation Regulation"
     DrillDownPageID = "BET FN Calculation Rgltn Lt";
     LookupPageID = "BET FN Calculation Rgltn Lt";
     DataClassification = CustomerContent;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#27509 Pending removal - will be removed in future updates';
+    ObsoleteTag = '22.5';
 
     fields
     {
