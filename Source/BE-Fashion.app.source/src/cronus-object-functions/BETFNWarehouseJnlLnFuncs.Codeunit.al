@@ -79,13 +79,7 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
         case true of
             CalledByFieldNo_P in [WarehouseJournalLine_PT.FieldNo("Variant Code")]:
                 if WarehouseJournalLine_PT."Variant Code" <> '' then begin
-                    ItemVariant_LT.Get(WarehouseJournalLine_PT."Item No.", WarehouseJournalLine_PT."Variant Code");
-                    WarehouseJournalLine_PT."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
-                    WarehouseJournalLine_PT."BET FN Size" := ItemVariant_LT."BET FN Size";
-                    WarehouseJournalLine_PT."BET FN Colour" := ItemVariant_LT."BET FN Colour";
-                    WarehouseJournalLine_PT.Validate("BET FN Size Run");
-                    WarehouseJournalLine_PT.Validate("BET FN Size");
-                    WarehouseJournalLine_PT.Validate("BET FN Colour");
+                    FillVariantFieldsOnWhseJnlLine(WarehouseJournalLine_PT, ItemVariant_LT);
                 end else begin
                     WarehouseJournalLine_PT.Validate("BET FN Size Run", '');
                     WarehouseJournalLine_PT.Validate("BET FN Size", '');
@@ -177,6 +171,17 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
     begin
         if (WarehouseJournalLine."Item No." <> '') then
             Item.Get(WarehouseJournalLine."Item No.");
+    end;
+
+    procedure FillVariantFieldsOnWhseJnlLine(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; var ItemVariant_LT: Record "Item Variant")
+    begin
+        ItemVariant_LT.Get(WarehouseJournalLine_PT."Item No.", WarehouseJournalLine_PT."Variant Code");
+        WarehouseJournalLine_PT."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
+        WarehouseJournalLine_PT."BET FN Size" := ItemVariant_LT."BET FN Size";
+        WarehouseJournalLine_PT."BET FN Colour" := ItemVariant_LT."BET FN Colour";
+        WarehouseJournalLine_PT.Validate("BET FN Size Run");
+        WarehouseJournalLine_PT.Validate("BET FN Size");
+        WarehouseJournalLine_PT.Validate("BET FN Colour");
     end;
 }
 

@@ -1304,6 +1304,8 @@ codeunit 5407671 "BET FN MDE Post Documents"
         ToBin: Record Bin;
         Location: Record Location;
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        ItemVariant: Record "Item Variant";
+        WarehouseJnlLnFuncs: Codeunit "BET FN Warehouse Jnl Ln Funcs";
     begin
         //Warehouse Journal Line aus MDE Process Container füllen. Entry Type muss außerhalb gefüllt werden
         BETFNBEWarehouseSetup.Get();
@@ -1324,7 +1326,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         WarehouseJournalLine.Validate("Location Code", Location.Code);
         WarehouseJournalLine.Validate("Item No.", TempBETFNMDEProcess."Item No.");
         WarehouseJournalLine.Validate("Variant Code", TempBETFNMDEProcess."Variant Code");
-
+        WarehouseJnlLnFuncs.FillVariantFieldsOnWhseJnlLine(WarehouseJournalLine, ItemVariant);
 
         if FromBin.Code <> '' then begin
             WarehouseJournalLine.Validate("From Zone Code", FromBin."Zone Code");
