@@ -164,7 +164,7 @@ page 5079489 "BET FN IN INVOIC"
                 field("Consignment Vendor (int.)"; Rec."Consignment Vendor (int.)")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the item is a consignment item Vendor (internal).';
+                    Tooltip = 'Specifies if the vendor is a consignment vendor (internal).';
                 }
                 field("Invoice Date (internal)"; Rec."Invoice Date (internal)")
                 {
@@ -229,7 +229,7 @@ page 5079489 "BET FN IN INVOIC"
                 field("Consignment Invoice (int.)"; Rec."Consignment Invoice (int.)")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the internal consignment invoice number.';
+                    Tooltip = 'Specifies if the invoice is a consignment invoice.';
                 }
                 field("Amount all Doc. (int.)"; Rec."Amount all Doc. (int.)")
                 {

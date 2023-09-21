@@ -615,7 +615,7 @@ table 5079475 "BET FN IN INVOIC Header"
         field(5407713; "Consignment Vendor (int.)"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Konsignationswarelieferant';
+            Caption = 'Consignment Vendor (int.)';
         }
         field(5407714; "Buy-From Vendor Name (int.)"; Text[100])
         {
