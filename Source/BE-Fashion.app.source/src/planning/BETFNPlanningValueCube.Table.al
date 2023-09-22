@@ -214,6 +214,16 @@ table 5138650 "BET FN Planning Value Cube"
             DataClassification = CustomerContent;
             Caption = 'Plan Cost Amount Purchase 5';
         }
+        field(2260; "Plan Sales Order Amount"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Sales Order Amount';
+        }
+        field(2261; "Plan Sales Order Qty."; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Plan Sales Order Quantity';
+        }
         field(2514; "Plan Purch. Limit 1"; Decimal)
         {
             DataClassification = CustomerContent;

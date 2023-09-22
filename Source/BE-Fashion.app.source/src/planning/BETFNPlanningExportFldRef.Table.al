@@ -21,9 +21,9 @@ table 5138640 "BET FN Planning Export Fld Ref"
                 PlanSetup_GT.TestField("Export Table No.");
                 Field_GT.Reset();
                 Field_GT.SetRange(TableNo, PlanSetup_GT."Export Table No.");
-                if Page.RunModal(Page::"BET FN Fields List", Field_GT) = Action::LookupOK then begin
+                if Page.RunModal(Page::"Fields Lookup", Field_GT) = Action::LookupOK then begin
                     "Export Field No." := Field_GT."No.";
-                    "Export Field Description" := Field_GT."Field Caption";
+                    "Export Field Description" := CopyStr(Field_GT."Field Caption", 1, 50);
                 end;
             end;
 
@@ -37,7 +37,7 @@ table 5138640 "BET FN Planning Export Fld Ref"
                     Field_GT.SetRange(TableNo, PlanSetup_GT."Export Table No.");
                     Field_GT.SetRange("No.", "Export Field No.");
                     Field_GT.FindFirst();
-                    "Export Field Description" := Field_GT."Field Caption";
+                    "Export Field Description" := CopyStr(Field_GT."Field Caption", 1, 50);
                 end;
             end;
         }
@@ -51,9 +51,9 @@ table 5138640 "BET FN Planning Export Fld Ref"
             begin
                 Field_GT.Reset();
                 Field_GT.SetRange(TableNo, Database::"BET FN Planning Value Cube");
-                if Page.RunModal(Page::"BET FN Fields List", Field_GT) = Action::LookupOK then begin
+                if Page.RunModal(Page::"Fields Lookup", Field_GT) = Action::LookupOK then begin
                     "Cube Field No." := Field_GT."No.";
-                    "Cube Field Description" := Field_GT."Field Caption";
+                    "Cube Field Description" := CopyStr(Field_GT."Field Caption", 1, 50);
                 end;
             end;
 
@@ -67,7 +67,7 @@ table 5138640 "BET FN Planning Export Fld Ref"
                     Field_GT.SetRange(TableNo, Database::"BET FN Planning Value Cube");
                     Field_GT.SetRange("No.", "Cube Field No.");
                     Field_GT.FindFirst();
-                    "Cube Field Description" := Field_GT."Field Caption";
+                    "Cube Field Description" := CopyStr(Field_GT."Field Caption", 1, 50);
                 end;
             end;
         }

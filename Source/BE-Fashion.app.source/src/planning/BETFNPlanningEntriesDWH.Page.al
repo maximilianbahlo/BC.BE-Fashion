@@ -26,6 +26,21 @@ page 5138633 "BET FN Planning Entries DWH"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
                 }
+                field("Planning Document No."; Rec."Planning Document No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Planning Document No.';
+                }
+                field("Planning Type"; Rec."Planning Type")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Planning Type';
+                }
+                field("Planning Version"; Rec."Planning Version")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Planning Version';
+                }
                 field("Posting Date"; Rec."Posting Date")
                 {
                     ApplicationArea = All;
@@ -65,11 +80,6 @@ page 5138633 "BET FN Planning Entries DWH"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Season.';
-                }
-                field("Planning Document No."; Rec."Planning Document No.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Planning Document No.';
                 }
                 field("Plan Qty. Closing Inv."; Rec."Plan Qty. Closing Inv.")
                 {

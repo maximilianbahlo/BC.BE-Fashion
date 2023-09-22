@@ -4,40 +4,33 @@
 /// </summary>
 codeunit 5138638 "BET FN Export Planning Result"
 {
-    // //### 070802 : Filter in Hochkommas setzen, wegen Sonderzeichen! (Bsp.: Marken mit '(' !)
-    // //### 090702 : Marken mit Hochkomma (Levi's !) gesondert behandeln
-    // 
-    // BEDAV LINK 110331 : bei Export eines Kontrollbeleges nur die Planzeilen exportieren!
-
-
     trigger OnRun()
     begin
     end;
 
     var
-        ExportingPlanningDataLbl: Label 'Exporting Planning data\@1@@@@@@@@@@@@@@@@@@';
-        PlanningReceiptLevelNotFoundErr: Label 'Planning receipt level for cube entry %1 not found.', Comment = '%1';
+        ExportingPlanningDataLbl: Label 'Exporting Planning data';
 
     procedure ExportDocument(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
         PlanCube_LT: Record "BET FN Planning Value Cube";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanDocLevel2_LT: Record "BET FN Planning Document Level";
-        OTBPlanEntry_LT: Record "BET FN Planning Entry (DWH)";
+        PlanEntry_LT: Record "BET FN Planning Entry (DWH)";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         RR_L: RecordRef;
-        Window_L: Dialog;
-        Total_L: Integer;
-        Counter_L: Integer;
-        Found_L: Boolean;
         LastEntry_L: Integer;
+        IsHandled: Boolean;
     begin
-        Window_L.Open(ExportingPlanningDataLbl);
+        IsHandled := false;
+        OnBeforeExportDocument(PlanDoc_PT, IsHandled);
+        if IsHandled then
+            exit;
 
-        OTBPlanEntry_LT.Reset();
-        OTBPlanEntry_LT.LockTable();
-        if OTBPlanEntry_LT.FindLast() then
-            LastEntry_L := OTBPlanEntry_LT."Entry No."
+        PlanEntry_LT.Reset();
+        PlanEntry_LT.LockTable();
+        if PlanEntry_LT.FindLast() then
+            LastEntry_L := PlanEntry_LT."Entry No."
         else
             LastEntry_L := 0;
 
@@ -54,51 +47,73 @@ codeunit 5138638 "BET FN Export Planning Result"
         PlanCube_LT.SetCurrentKey("Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
         PlanCube_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
 
-        //### BEDAV LINK 110331...
-        if PlanDoc_PT."Document Type" = PlanDoc_PT."Document Type"::"Control Document" then
-            PlanCube_LT.SetRange("Line Type", PlanCube_LT."Line Type"::Plan);
-        //### ...BEDAV LINK 110331
-
-        Total_L := PlanCube_LT.Count();
-        Counter_L := 0;
-
         // ---------- Schleife über Cube-Entries
-        if PlanCube_LT.FindSet() then
+        if PlanCube_LT.FindSet() then begin
+            BETFNDialogMgt.OpenDialog(PlanCube_LT.Count, ExportingPlanningDataLbl);
+            PlanDocLevel_LT.FindLast();
             repeat
-                Counter_L := Counter_L + 1;
-                Window_L.Update(1, Round(Counter_L / Total_L * 10000, 1));
+                BETFNDialogMgt.UpdateDialog(0);
 
-                Found_L := false;
-                PlanDocLevel2_LT.Reset();
-                if PlanDocLevel_LT.Find('+') then
-                    repeat
-                        if (PlanDocLevel_LT."Activate Date Level" = (PlanCube_LT.Date <> 0D)) then begin
-                            PlanDocLevel2_LT.Get(PlanDocLevel_LT."Planning Document No.", PlanDocLevel_LT."Planning Document Level Index");
-                            Found_L := true;
-                        end;
-                    until Found_L or (PlanDocLevel_LT.Next(-1) = 0);
-                if not Found_L then
-                    Error(PlanningReceiptLevelNotFoundErr, PlanCube_LT."Entry No.");
+                // nur Zeilen mit Planwerten exportieren:
+                if LineHasPlanningValues(PlanCube_LT) then begin
 
-                // ---------- Setze Indexfilter
-                SetFilters(PlanCube_LT, PlanDocLevel2_LT, RR_L);
+                    // Setze Indexfilter
+                    SetFilters(PlanCube_LT, PlanDocLevel_LT, RR_L);
 
-                // ---------- Prüfe, ob bereits Entry in Exporttabelle existiert
-                if RR_L.FindFirst() then begin
+                    // Prüfe, ob bereits Zeile in Exporttabelle existiert
+                    if RR_L.FindFirst() then begin
 
-                    // ---------- Übertrage Werte
-                    TransferValuesToEntry(PlanCube_LT, RR_L, PlanDoc_PT);
-                    RR_L.Modify();
-                end else begin
-                    // ---------- Erzeuge neuen Entry
-                    RR_L.Init();
-                    LastEntry_L := LastEntry_L + 1;
-                    TransferIndexToEntry(PlanCube_LT, PlanDocLevel2_LT, RR_L, LastEntry_L);
-                    TransferValuesToEntry(PlanCube_LT, RR_L, PlanDoc_PT);
-                    RR_L.Insert();
+                        // Übertrage Werte
+                        TransferValuesToEntry(PlanCube_LT, RR_L, PlanDoc_PT);
+                        RR_L.Modify();
+                    end else begin
+                        // Erzeuge neue Postenzeile
+                        RR_L.Init();
+                        LastEntry_L := LastEntry_L + 1;
+                        TransferIndexToEntry(PlanCube_LT, PlanDocLevel_LT, RR_L, LastEntry_L);
+                        TransferValuesToEntry(PlanCube_LT, RR_L, PlanDoc_PT);
+                        RR_L.Insert();
+                    end;
                 end;
             until PlanCube_LT.Next() = 0;
-        Window_L.Close();
+            BETFNDialogMgt.CloseDialog();
+        end;
+    end;
+
+    local procedure LineHasPlanningValues(BETFNPlanningValueCube: Record "BET FN Planning Value Cube"): Boolean
+    var
+        LineHasPlanningValues_L: Boolean;
+    begin
+        // nur exportieren, wenn mind. ein Wert gefüllt ist
+        LineHasPlanningValues_L := false;
+
+        if (Round(BETFNPlanningValueCube."Plan Sales Amount", 1) <> 0)
+          or (Round(BETFNPlanningValueCube."Plan Sal. Am. Discount", 1) <> 0)
+          or (Round(BETFNPlanningValueCube."Plan Sales Init. Inv.", 1) <> 0)
+          or (Round(BETFNPlanningValueCube."Plan Sales Closing Inv.", 1) <> 0)
+          or (Round(BETFNPlanningValueCube."Plan Gross Sales Pr. Reduction", 1) <> 0)
+          or (Round(BETFNPlanningValueCube."Plan Sales Am. Purchase", 1) <> 0)
+          or (Round(BETFNPlanningValueCube."Plan Qty. Sale", 1) <> 0)
+          or (Round(BETFNPlanningValueCube."Plan Qty. Init. Inv.", 1) <> 0)
+          or (Round(BETFNPlanningValueCube."Plan Qty. Closing Inv.", 1) <> 0)
+          or (Round(BETFNPlanningValueCube."Plan Qty. Purchase", 1) <> 0)
+          or (Round(BETFNPlanningValueCube."Plan Cost of Sales", 1) <> 0)
+          or (Round(BETFNPlanningValueCube."Plan Cost Init. Inv.", 1) <> 0)
+          or (Round(BETFNPlanningValueCube."Plan Cost Closing Inv.", 1) <> 0)
+          or (Round(BETFNPlanningValueCube."Plan Cost Am. Purchase", 1) <> 0)
+          or (Round(BETFNPlanningValueCube."Plan Sales Order Amount", 1) <> 0)
+          or CheckOtherValues(BETFNPlanningValueCube)
+        then
+            LineHasPlanningValues_L := true;
+
+        exit(LineHasPlanningValues_L);
+    end;
+
+    local procedure CheckOtherValues(BETFNPlanningValueCube: Record "BET FN Planning Value Cube"): Boolean
+    var
+        CheckResult: Boolean;
+    begin
+        OnBeforeExportCheckValues(BETFNPlanningValueCube, CheckResult);
     end;
 
     procedure SetFilters(PlanCube_PT: Record "BET FN Planning Value Cube"; PlanDocLevel_PT: Record "BET FN Planning Document Level"; var RREntry_P: RecordRef)
@@ -213,6 +228,7 @@ codeunit 5138638 "BET FN Export Planning Result"
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
         ExportFieldref_LT: Record "BET FN Planning Export Fld Ref";
+        PlanningEntry_LT: Record "BET FN Planning Entry (DWH)";
         RRCube_L: RecordRef;
         FREntry_L: FieldRef;
         FRCube_L: FieldRef;
@@ -251,6 +267,24 @@ codeunit 5138638 "BET FN Export Planning Result"
         //### Geschäftsjahr speichern:
         FREntry_L := RREntry_P.Field(15);
         FREntry_L.Value(PlanDoc_PT."Financial Year");
+
+        //### Planungstyp speichern:
+        FREntry_L := RREntry_P.Field(PlanningEntry_LT.FieldNo("Planning Type"));
+        FREntry_L.Value(PlanDoc_PT."Planning Type");
+
+        //### Planungsversion:
+        FREntry_L := RREntry_P.Field(PlanningEntry_LT.FieldNo("Planning Version"));
+        FREntry_L.Value(PlanDoc_PT."Planning Version");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeExportCheckValues(BETFNPlanningValueCube: Record "BET FN Planning Value Cube"; var CheckResult: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeExportDocument(BETFNPlanningDocument: Record "BET FN Planning Document"; var IsHandled: Boolean)
+    begin
     end;
 }
 

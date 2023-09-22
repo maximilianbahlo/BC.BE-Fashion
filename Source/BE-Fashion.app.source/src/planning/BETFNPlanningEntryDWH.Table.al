@@ -139,6 +139,13 @@ table 5138634 "BET FN Planning Entry (DWH)"
             Description = 'BEDAV ASH 151230';
             TableRelation = "BET FN Planning Type";
         }
+        field(103; "Planning Version"; Option)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Planning Version';
+            OptionMembers = Origin,Forecast;
+            OptionCaption = 'Origin,Forecast';
+        }
         field(201; FDim1; Code[20])
         {
             DataClassification = CustomerContent;
