@@ -694,8 +694,13 @@ table 5079415 "BET FN Package Header"
     var
         BETSALShipAgServSetup: Record "BET SAL Ship. Ag. Serv. Setup";
         BETSALShipLabelPrintMgt: Codeunit "BET SAL Ship. Label Print Mgt.";
+        IsHandled: Boolean;
         RecordVariant: Variant;
     begin
+        OnBeforePrintShippingAgentLabel(PackageHeader, CheckPackageHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         if PackageHeader."No." = '' then
             exit;
 
@@ -835,6 +840,11 @@ table 5079415 "BET FN Package Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePrintDefaultLabel(PackageHeader_PT: Record "BET FN Package Header"; CheckPackageHeader_P: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePrintShippingAgentLabel(PackageHeader: Record "BET FN Package Header"; CheckPackageHeader: Boolean; var IsHandled: Boolean)
     begin
     end;
 }
