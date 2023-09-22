@@ -261,14 +261,21 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
                     //beterna TSC 22.08.2017...
                     case CalcEDIExportEntryList_LQ.OUTINVRPTType of
                         EDIExportEntry_LT."OUT INVRPT Type"::Inventory:
-                            EDIExportHeader_LT."Location Code" := CalcEDIExportEntryList_LQ.LocationCode;
+                            begin
+                                EDIExportHeader_LT."Location Code" := CalcEDIExportEntryList_LQ.LocationCode;
+                                EDIExportHeader_LT."Inventory Location Code" := CalcEDIExportEntryList_LQ.LocationCode;
+                            end;
+
                         EDIExportEntry_LT."OUT INVRPT Type"::Transfer:
                             begin
                                 EDIExportHeader_LT."Transfer from Location Code" := CalcEDIExportEntryList_LQ.TransferfromCode;
                                 EDIExportHeader_LT."Transfer To Location Code" := CalcEDIExportEntryList_LQ.TransfertoCode;
                             end;
                         EDIExportEntry_LT."OUT INVRPT Type"::Adjustment:
-                            EDIExportHeader_LT."Location Code" := CalcEDIExportEntryList_LQ.LocationCode;
+                            begin
+                                EDIExportHeader_LT."Location Code" := CalcEDIExportEntryList_LQ.LocationCode;
+                                EDIExportHeader_LT."Inventory Location Code" := CalcEDIExportEntryList_LQ.LocationCode;
+                            end;
                     end;
 
                     /*statt:
