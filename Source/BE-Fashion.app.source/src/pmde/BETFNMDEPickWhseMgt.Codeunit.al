@@ -581,6 +581,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         NextBinNotScannedErr: Label 'Scan Bin for "Stock-Out" process';
         TypeNotValidErr: Label 'Stock-out handling is only allowed in picking process.';
         IsHandled: Boolean;
+        ProcessStockOutQst: Label 'Do you want to process stock out for Item %1, Colour %2, Size %3 on Bin %4. %5 items will be transfered to the adjustment bin ? ', Comment = '%1 Item No., %2 Colour, %3 Size, %4 Bin %5 Quantity';
     begin
         OnBeforeHandleStockOut(TempBETFNMDEProcess, IsHandled);
         if IsHandled then
@@ -604,9 +605,13 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         BinContent.SetRange("Item No.", TempBETFNMDEProcess."Next Item No For Pick");
         BinContent.SetRange("Variant Code", TempBETFNMDEProcess."Next Variant For Pick");
         BinContent.SetRange("Bin Code", TempBETFNMDEProcess."Next Bin Code For Pick");
-        if BinContent.FindSet() then
+        if BinContent.FindSet() then begin
+            BinContent.CalcFields(Quantity);
+            if not confirm(ProcessStockOutQst, false, BinContent."Item No.", BinContent."BET FN Colour", BinContent."BET FN Size", BinContent."Bin Code", BinContent.Quantity) then
+                exit;
             //Buchen
             MoveBinContentToAdjustmentBin(BinContent);
+        end;
 
         //Aktuelle Kommi. Zeile holen
         GetNextWhseActivityLineForPicking(TempBETFNMDEProcess, TempWarehouseActivityLine);
