@@ -115,18 +115,18 @@ page 5407751 "BET FN EDI Partner Card"
                     field("IN ORDRSP Create Purch. Order"; Rec."IN ORDRSP Create Purch. Order")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the IN ORDRSP Create Purch. Order.';
+                        Tooltip = 'Specifies if purchase orders will be created based on IN ORDRSP documents.';
                     }
                     field("Use Net Price from ORDRSP"; Rec."Use Net Price from ORDRSP")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Use Net Price from ORDRSP.';
+                        Tooltip = 'Specifies if the "Net Price" from the IN ORDRSP document will be used as "Direct Unit Cost" for a corresponding purchase order line.';
                     }
                     field("Use Gr. Sal. Price from ORDRSP"; Rec."Use Gr. Sal. Price from ORDRSP")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Use Gr. Sal. Price from ORDRSP.';
-                        Visible = true;
+                        Tooltip = 'Specifies if the Gross Sales Price from the IN ORDRSP document will be used.';
+                        Visible = false;
                     }
                 }
             }
@@ -148,17 +148,17 @@ page 5407751 "BET FN EDI Partner Card"
                     field("Fill Del. Qty. From IN DESADV"; Rec."Fill Del. Qty. From IN DESADV")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Fill Del. Qty. From IN DESADV.';
+                        Tooltip = 'Specifies whether "Qty. to Receive" in a warehouse receipt is preset with the "Delivery Qty" from the IN DESADV document.';
                     }
                     field("IN DESADV Cr. Purch. Order"; Rec."IN DESADV Cr. Purch. Order")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the IN DESADV Cr. Purch. Order.';
+                        Tooltip = 'Specifies whether purchase orders should be automatically created from IN DESADV documents.';
                     }
                     field("IN DESADV Post Whse. Rcpt."; Rec."IN DESADV Post Whse. Rcpt.")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the IN DESADV Post Whse. Rcpt.';
+                        Tooltip = 'Specifies whether the warehouse shipment created from IN DESADV documents should be posted when the DESADV document is processed.';
                     }
                 }
             }
@@ -180,22 +180,22 @@ page 5407751 "BET FN EDI Partner Card"
                     field("IN INVOIC Use Direct Unit Cost"; Rec."IN INVOIC Use Direct Unit Cost")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the IN INVOIC Use Direct Unit Cost.';
+                        Tooltip = 'Specifies if the "Direct Unit Cost" of a purchase invoice line will be preassigned with the "Net Price" of an IN INVOIC line.';
                     }
                     field("IN INVOIC Post Inv./Cr. Memo"; Rec."IN INVOIC Post Inv./Cr. Memo")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the IN INVOIC Post Inv./Cr. Memo.';
+                        Tooltip = 'Specifies whether purchase invoices/purchase credit memos are automatically posted when the IN INVOIC document is processed..';
                     }
                     field("IN INVOIC Doc. Type Invoice"; Rec."IN INVOIC Doc. Type Invoice")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the IN INVOIC Doc. Type Invoice.';
+                        Tooltip = 'Specifies the three-digit code that the system uses to decide whether to create a purchase invoice or purchase credit memo. This code is included in the IN INVOIC file.';
                     }
                     field("IN INVOIC Doc. Type Cr. Memo"; Rec."IN INVOIC Doc. Type Cr. Memo")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the IN INVOIC Doc. Type Cr. Memo.';
+                        Tooltip = 'Specifies the three-digit code that the system uses to decide whether to create a purchase invoice or purchase credit memo. This code is included in the IN INVOIC file..';
                     }
                 }
             }
@@ -217,12 +217,12 @@ page 5407751 "BET FN EDI Partner Card"
                     field("Check Availability IN ORDERS"; Rec."Check Availability IN ORDERS")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Check Availability IN ORDERS.';
+                        Tooltip = 'Specifies whether an availability check is carried out for the items when the IN ORDER document is processed. The document remains with an error if the quantity is not available.';
                     }
                     field("Use IN ORDERS Prices"; Rec."Use IN ORDERS Prices")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Use IN ORDERS Prices.';
+                        Tooltip = 'Specifies if the "Net Price" of the IN ORDER document will be used as a "Unit Price" in the sales order line.';
                     }
                 }
             }
@@ -254,22 +254,22 @@ page 5407751 "BET FN EDI Partner Card"
                     field("SLSRPT Invoice Posting Date"; Rec."SLSRPT Invoice Posting Date")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the SLSRPT Invoice Posting Date.';
+                        Tooltip = 'Specifies the date that will be used as "SLSRPT Invoice Posting Date" for all IN SLSRPT documents.';
                     }
                     field("Realized Sales Price incl. VAT"; Rec."Realized Sales Price incl. VAT")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Realized Sales Price incl. VAT.';
+                        Tooltip = 'Specifies if the "Real. Gross Sales Price" on IN SLSRPT documents includes VAT.';
                     }
                     field("Realized Sales Price VAT %"; Rec."Realized Sales Price VAT %")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Realized Sales Price VAT %.';
+                        Tooltip = 'Specifies the VAT % included in "Real. Gross Sales Price" on IN SLSRPT documents.';
                     }
                     field("Return Order Mandatory"; Rec."Return Order Mandatory")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Return Order Mandatory.';
+                        Tooltip = 'Specifies if sales return orders are mandatory.';
                     }
                     field("SLSRPT Price Type"; Rec."SLSRPT Price Type")
                     {
@@ -297,16 +297,16 @@ page 5407751 "BET FN EDI Partner Card"
                 }
                 group("Verarbeitung IN INVRPT")
                 {
-                    Caption = 'Verarbeitung';
+                    Caption = 'Process';
                     field("Transit Location Code Branch"; Rec."Transit Location Code Branch")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Transit Location Code Branch.';
+                        Tooltip = 'Specifies the transit location code for the shop.';
                     }
                     field("Transit Location Code Central"; Rec."Transit Location Code Central")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Transit Location Code Central.';
+                        Tooltip = 'Specifies the transit location code for the central warehouse.';
                     }
                     field("Post INVRPT Returned Qty Imm."; Rec."Post INVRPT Returned Qty Imm.")
                     {
