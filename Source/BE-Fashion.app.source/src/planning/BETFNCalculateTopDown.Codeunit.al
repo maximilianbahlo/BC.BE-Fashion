@@ -45,6 +45,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanView2_LT: Record "BET FN Planning View";
+        BETFNPlanningType: Record "BET FN Planning Type";
         CalcPlanValues_LC: Codeunit "BET FN Calculate Planning Vals";
         datetime_L: DateTime;
         i_L: Integer;
@@ -128,14 +129,16 @@ codeunit 5138639 "BET FN Calculate Top Down"
         end;
 
 
-        //### BEDAV ASH 160108... Umsatzanteile aller Viewzeilen  neu berechnen
-        PlanView_RT.SetRange(Changed);
-        if PlanView_RT.FindSet(true) then
-            repeat
-                CalcPlanValues_LC.CalcTotalPlanSalesAmount(PlanView_RT, true);
-                PlanView_RT.Modify();
-            until PlanView_RT.Next() = 0;
-        //### ...BEDAV ASH 160108
+        //### Umsatzanteile aller Viewzeilen  neu berechnen
+        if BETFNPlanningType.Get(PlanDoc_LT."Planning Type") and
+            (BETFNPlanningType."Type of Calculation" = BETFNPlanningType."Type of Calculation"::SalesPlan) then begin
+            PlanView_RT.SetRange(Changed);
+            if PlanView_RT.FindSet(true) then
+                repeat
+                    CalcPlanValues_LC.CalcLinePercentage(PlanView_RT, PlanDoc_LT, true);
+                    PlanView_RT.Modify();
+                until PlanView_RT.Next() = 0;
+        end;
     end;
 
     procedure BreakTopDown(PlanView_PT: Record "BET FN Planning View"; PlanDoc_PT: Record "BET FN Planning Document"; datetime_P: DateTime; UseDateLevel_P: Boolean)

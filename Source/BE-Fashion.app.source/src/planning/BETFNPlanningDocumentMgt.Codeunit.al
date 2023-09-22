@@ -1630,6 +1630,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanStat_LT: Record "BET FN Planning Statistic";
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanLayoutTemplate_LT: Record "BET FN Planning Layout Tmplt";
         CalcPlanValues_LC: Codeunit "BET FN Calculate Planning Vals";
         i_L: Integer;
         Window_L: Dialog;
@@ -1660,6 +1661,16 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
             PlanDocLevel_LT.Reset();
             PlanDocLevel_LT.Get(PlanView1_LT."Planning Document No.", PlanView1_LT."Planning Document Level");
+
+            // wenn Umsatz-Anteil % angezeigt wird, dann diesen auch berechnen:
+            if PlanDocLevel_LT."Layout Template" <> '' then
+                PlanLayoutTemplate_LT.Get(PlanDocLevel_LT."Layout Template")
+            else
+                if PlanDoc_LT."Layout Template" <> '' then
+                    PlanLayoutTemplate_LT.Get(PlanDoc_LT."Layout Template")
+                else
+                    PlanLayoutTemplate_LT.Init();
+
             repeat
                 Window_L.Update(1, Round(i_L / total_L * 9999, 1));
                 i_L += 1;
@@ -1757,7 +1768,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
                 CalcPlanValues_LC.EnterFromViewTable(PlanView2_LT, 11111111, 0, PlanView2_LT);
 
-                CalcPlanValues_LC.CalcTotalPlanSalesAmount(PlanView2_LT, true);    //### BEDAV ASH 160108
+                CalcPlanValues_LC.CalcLinePercentage(PlanView2_LT, PlanDoc_LT, true);
 
                 PlanView2_LT.Modify();
             until PlanView1_LT.Next() = 0;

@@ -45,6 +45,7 @@ codeunit 5079353 "BET FN Init Planning Setup"
         PlanningType_LT.Level1 := 'FILIALE';
         PlanningType_LT."Use Date Level" := true;
         PlanningType_LT."Type of Calculation" := PlanningType_LT."Type of Calculation"::SalesPlan;
+        PlanningType_LT."Auto Filter On Level Changing" := true;
         PlanningType_LT.Insert();
 
         // Limitplanung auf Ebene Marke + HWG (mit Zuordnungstabelle):
