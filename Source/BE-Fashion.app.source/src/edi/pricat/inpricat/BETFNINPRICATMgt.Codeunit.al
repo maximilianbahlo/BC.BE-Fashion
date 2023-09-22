@@ -44,8 +44,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         Line_L: Text[1024];
         RecordKey_L: Text[6];
         PreviousRecordKey_L: Text[6];
-        ImportedFileName: Text;
-        ArchivedFileName: Text;
         LineIndex_L: Integer;
         NextLineNo_L: Integer;
         HeaderCreated_L: Boolean;

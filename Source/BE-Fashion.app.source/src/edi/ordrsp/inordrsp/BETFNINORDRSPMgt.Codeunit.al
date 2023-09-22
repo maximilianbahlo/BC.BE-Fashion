@@ -48,8 +48,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         ConstKeyInformation_L: Text[6];
         ConstKeyLine_L: Text[6];
         PreviousRecordKey_L: Text[6];
-        ImportedFileName: Text;
-        ArchivedFileName: Text;
         LineIndex_L: Integer;
         NextLineNo_L: Integer;
         CouldNotBeOpenedErr: Label 'Could not be opened.';

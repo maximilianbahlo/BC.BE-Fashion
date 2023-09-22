@@ -48,8 +48,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         ImportFileList: List of [Text];
         RecordKey_L: Text[6];
         PreviousRecordKey_L: Text[6];
-        ImportedFileName: Text;
-        ArchivedFileName: Text;
         ConstSeparator_L: Text[1];
         ConstKeyInformation_L: Text[6];
         ConstKeyHeader_L: Text[6];

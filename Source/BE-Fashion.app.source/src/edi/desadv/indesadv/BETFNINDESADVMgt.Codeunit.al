@@ -46,8 +46,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         Line_L: Text[1024];
         RecordKey_L: Text[6];
         PreviousRecordKey_L: Text[6];
-        ImportedFileName: Text;
-        ArchivedFileName: Text;
         ConstSeparator_L: Text[1];
         ConstKeyInformation_L: Text[6];
         ConstKeyLine_L: Text[6];

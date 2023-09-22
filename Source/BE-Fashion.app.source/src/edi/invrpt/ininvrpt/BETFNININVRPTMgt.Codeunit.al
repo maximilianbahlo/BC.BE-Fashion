@@ -44,8 +44,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         RecordKey_L: Text[6];
         NextLineNo_L: Integer;
         PreviousRecordKey_L: Text[6];
-        ImportedFileName: Text;
-        ArchivedFileName: Text;
         CouldNotBeOpenedErr: Label 'Could not be opened.';
         UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
         ImportFromFileTxt: Label 'Import from file';

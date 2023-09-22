@@ -39,6 +39,8 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
         ABSBlobClient2 := GetImportStorageContainerClient();
         ABSOperationResponse2 := ABSBlobClient2.DeleteBlob(Blob);
+        if not ABSOperationResponse2.IsSuccessful() then
+            Error(ABSOperationResponse2.GetError());
     end;
 
     /// <summary>

@@ -50,8 +50,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         RecordKey_L: Text[6];
         NextLineNo_L: Integer;
         PreviousRecordKey_L: Text[6];
-        ImportedFileName: Text;
-        ArchivedFileName: Text;
         ConstKeyHeaderExtension_L: Text[6];
         CouldNotBeOpenedErr: Label 'Could not be opened.';
         ImportFromFileLbl: Label 'Import from file';
