@@ -183,7 +183,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         field(5079350; "BET FN Allocated Transtloc"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Allocated Transitlocation';
+            Caption = 'Allocated Transit Location';
             TableRelation = Location;
         }
         #endregion [nos]
@@ -259,12 +259,12 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         field(5079396; "BET FN Chk PJ Exist Whse Rcpt"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Check Printjob Exists Whs.Rec.';
+            Caption = 'Check Printjob Exists Whs. Rec.';
         }
         field(5079397; "BET FN Chk PJ Exist Whse Shpt"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Check Printjob Exists Whs.Shp.';
+            Caption = 'Check Printjob Exists Whs. Shp.';
         }
         #region [advice]
         field(5079398; "BET FN Advice Def Target Loc"; Code[10])
@@ -312,7 +312,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
 
             CalcFormula = Count("BET FN GLN Participants" WHERE("Source Type" = FILTER(Location),
                                                           "Source No." = FIELD(Code)));
-            Caption = 'No. of GLN';
+            Caption = 'No. of GLNs';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -415,22 +415,22 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         field(5138635; "BET FN Allow SalesInv ItemShpt"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Allow Sales Inv. with ItemShip';
+            Caption = 'Allow Sales Inv. with Item Ship.';
         }
         field(5138636; "BET FN Allow SalesCrM ItemShpt"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Allow Sales CrM. with ItemShip';
+            Caption = 'Allow Sales Cr. Mem. with Item Ship.';
         }
         field(5138637; "BET FN Allow PurchInv ItemShpt"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Allow Purch Inv. with ItemShip';
+            Caption = 'Allow Purch Inv. with Item Ship.';
         }
         field(5138638; "BET FN Allow PurchCrM ItemShpt"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Allow Purch CrM. with ItemShip';
+            Caption = 'Allow Purch. Cr. Mem. with Item Ship.';
         }
         field(5232650; "BET FN Purchase Ret Bin Code"; Code[20])
         {
@@ -447,61 +447,61 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         field(5232684; "BET FN Avail Loc Gr Pos Trans"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Avail. Loc. Group Pos.Transf.';
+            Caption = 'Availabilty Location Group Positive Transfer';
             TableRelation = "BET FN Location Group";
         }
         field(5232685; "BET FN Avail Loc Gr Neg Trans"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Avail. Loc. Group Neg.Transf.';
+            Caption = 'Availabilty Location Group Negative Transfer';
             TableRelation = "BET FN Location Group";
         }
         field(5232686; "BET FN Avail Loc Gr Prod Model"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Avail. Loc. Group Prod.Model';
+            Caption = 'Availabilty Location Group Production Model';
             TableRelation = "BET FN Location Group";
         }
         field(5232687; "BET FN Avail LocGr Prod Ingred"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Avail. Loc. Group Prod.Ingred.';
+            Caption = 'Availabilty Location Group Production Ingredient';
             TableRelation = "BET FN Location Group";
         }
         field(5232688; "BET FN Available Loc Gr Mdl"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Avail. Loc. Group Ass. Model';
+            Caption = 'Availabilty Location Group Assigned Model';
             TableRelation = "BET FN Location Group";
         }
         field(5232689; "BET FN Avail Loc Gr Ingred"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Avail. Loc. Group Ass. Ingredient';
+            Caption = 'Availabilty Location Group Assigned Ingredient';
             TableRelation = "BET FN Location Group";
         }
         field(5232690; "BET FN Available Loc Gr Purch"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Avail. Loc. Group Purchase';
+            Caption = 'Availabilty Location Group Purchase';
             TableRelation = "BET FN Location Group";
         }
         field(5232691; "BET FN Available Loc Gr Sales"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Avail. Loc. Group Sales';
+            Caption = 'Availabilty Location Group Sales';
             TableRelation = "BET FN Location Group";
         }
         field(5232692; "BET FN Available Loc Gr Invt"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Avail. Loc. Group Inventory';
+            Caption = 'Availabilty Location Group Inventory';
             TableRelation = "BET FN Location Group";
         }
         field(5232693; "BET FN Available Invt Zn Gr"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Avail. Inventory Zone Group';
+            Caption = 'Availabilty Inventory Zone Group';
             TableRelation = "BET FN Zone Group";
         }
         field(5232694; "BET FN Allocation Zone Group"; Code[10])
@@ -612,12 +612,12 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         field(5232704; "BET FN Avail Loc Gr Sales Ord"; Code[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Avail. Loc. Group Sales Order';
+            Caption = 'Availability Location Group Sales Order';
             TableRelation = "BET FN Location Group";
         }
         field(5232705; "BET FN Loc Gr Fltr Ut Cst Calc"; Code[10])
         {
-            Caption = 'Loc.Group Filter Unit Cost Calculate';
+            Caption = 'Location Group Filter Unit Cost Calculate';
             DataClassification = CustomerContent;
             TableRelation = "BET FN Location Group";
         }
@@ -641,7 +641,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         }
         field(5594101; "BET FN Prepay. per Whse. Shpt."; Boolean)
         {
-            Caption = 'BET FN Prepayment per Whse. Shpt.';
+            Caption = 'Prepayment per Warehouse Shipment';
             DataClassification = CustomerContent;
         }
         field(5079200; "BET FN Location Category Code"; Code[20])

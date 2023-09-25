@@ -235,7 +235,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
 
             group("BET FN BE.Logistik")
             {
-                Caption = 'BE.Logistik';
+                Caption = 'Logistics';
                 field("BET FN Purchase Ret Bin Code"; Rec."BET FN Purchase Ret Bin Code")
                 {
                     ApplicationArea = All;
