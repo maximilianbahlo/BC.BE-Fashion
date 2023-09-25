@@ -170,12 +170,10 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
             TableRelation = "Transport Method";
         }
         #endregion [advice]
-        field(5079312; "BET FN Destination Type"; Option)
+        field(5079312; "BET FN Destination Type"; Enum "Warehouse Destination Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Destination Type';
-            OptionCaption = ' ,Customer,Vendor,Location';
-            OptionMembers = " ",Customer,Vendor,Location;
 
             trigger OnValidate()
             begin
