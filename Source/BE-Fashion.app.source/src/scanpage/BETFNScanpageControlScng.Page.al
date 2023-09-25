@@ -694,6 +694,8 @@ page 5407509 "BET FN Scanpage Control Scng"
 
         MultiplierIsEditable_G := false;   //BEDAV bf LT 03.03.16
         InputIsEditable_G := true;  //BEDAV bf LT 03.03.16
+
+        OnAfterOnOpenPage(TopMost_G);
     end;
 
     var
@@ -1651,6 +1653,11 @@ page 5407509 "BET FN Scanpage Control Scng"
 
     [IntegrationEvent(false, false)]
     local procedure OnEvaluateInputPrintPackageContentListLabelAndDocument(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterOnOpenPage(var TopMost: Boolean)
     begin
     end;
 }
