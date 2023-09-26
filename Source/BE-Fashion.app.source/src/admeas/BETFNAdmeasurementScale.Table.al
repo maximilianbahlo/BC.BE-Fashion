@@ -406,15 +406,27 @@ table 5138689 "BET FN Admeasurement Scale"
 
         AdmeasureTemplateLine_LT.Reset();
         AdmeasureTemplateLine_LT.SetRange("Template Name", AdmeasureHeader_PT."Template Name");
-        if not AdmeasureTemplateLine_LT.Find('-') then
+        if not AdmeasureTemplateLine_LT.Find('-') then begin
+            if Confirm(DeleteAndReplaceLinesQst) then begin
+                AdmeasureLine_LT.Reset();
+                AdmeasureLine_LT.SetRange("Document No.", AdmeasureHeader_PT."No.");
+                AdmeasureLine_LT.DeleteAll();
+            end;
             exit;
+        end;
 
         // ...beterna FD 23.06.17
         AdmeasureTemplateLineSize_LT.Reset();
         AdmeasureTemplateLineSize_LT.SetRange("Template Name", AdmeasureHeader_PT."Template Name");
         AdmeasureTemplateLineSize_LT.SetRange("Line Type", AdmeasureTemplateLineSize_LT."Line Type"::Size);
-        if not AdmeasureTemplateLineSize_LT.FindFirst() then
+        if not AdmeasureTemplateLineSize_LT.FindFirst() then begin
+            if Confirm(DeleteAndReplaceLinesQst) then begin
+                AdmeasureLine_LT.Reset();
+                AdmeasureLine_LT.SetRange("Document No.", AdmeasureHeader_PT."No.");
+                AdmeasureLine_LT.DeleteAll();
+            end;
             exit;
+        end;
 
         RecRefSize_LRR.GetTable(AdmeasureTemplateLineSize_LT);
         // ...beterna FD 23.06.17
