@@ -10,7 +10,7 @@ page 5079489 "BET FN IN INVOIC"
     // beterna BL 30.07.2018 : Layout
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
     Caption = 'IN INVOIC';
     DelayedInsert = true;
     DeleteAllowed = false;

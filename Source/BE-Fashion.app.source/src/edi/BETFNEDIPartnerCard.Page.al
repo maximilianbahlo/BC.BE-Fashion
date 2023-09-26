@@ -11,7 +11,7 @@ page 5407751 "BET FN EDI Partner Card"
     // beterna TSC 21.08.2017 : Felder "Create OUT INVRPT Adjustment","OUT INVRPT Adj. Document Type" eingeblendet
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'EDI Partner Card';
     SourceTable = "BET FN EDI Partner";
 
