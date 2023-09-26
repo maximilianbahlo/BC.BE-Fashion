@@ -15,12 +15,12 @@ codeunit 50540 "BET FN Create Vendor Colour"
     /// <param name="ColourCode"></param>
     /// <param name="EditStatisticColourCode"></param>
     local procedure CreateVendorColour(var BETFNVendorColour: Record "BET FN Vendor Colour"; VendorNo: Code[20];
-    VendorColourCode: Code[35]; VendorColourDescription: Text[30]; ColourCode: Code[35]; EditStatisticColourCode: Code[10])
+    VendorColourCode: Code[35]; VendorColourDescription: Text[50]; ColourCode: Code[35]; EditStatisticColourCode: Code[10])
     begin
         BETFNVendorColour.Init();
         BETFNVendorColour."Vendor No." := VendorNo;
         BETFNVendorColour.Validate("Vendor Colour Code", VendorColourCode);
-        BETFNVendorColour."Vendor Colour Description" := VendorColourDescription;
+        BETFNVendorColour."Vendor Colour Description 2" := VendorColourDescription;
         BETFNVendorColour.Validate("Colour Code", ColourCode);
         BETFNVendorColour."Edit Statistic Colour Code" := EditStatisticColourCode;
         BETFNVendorColour.Insert(true);
