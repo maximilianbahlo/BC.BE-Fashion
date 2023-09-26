@@ -35,9 +35,14 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         SalesLine_LT: Record "Sales Line";
         BOMComponent_LT: Record "BOM Component";
         NoExplodingCombinationExistingErr: Label 'Not exploded combination tem %1 existing in sales order line %2.', Comment = '%1 %2';
+        IsHandled: Boolean;
     begin
         // Fashion BEDAV USC 27.07.15
         // Prüfung auf nicht aufgelöste Kombiartikel
+        CheckExistsNotExplodeCombiItems(SalesHeader_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         SalesLine_LT.Reset();
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
@@ -205,6 +210,11 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckPriceExists_FN(SalesHeader_PT: Record "Sales Header"; var IsHandled: Boolean; SkipCheckReleaseRestriction: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure CheckExistsNotExplodeCombiItems(SalesHeader_PT: Record "Sales Header"; var IsHandled: Boolean)
     begin
     end;
 
