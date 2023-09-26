@@ -223,6 +223,7 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
         BETFNWhseRcptFreightL: Record "BET FN Whse. Rcpt. Freight L.";
         BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
         BETFNWhseReceiptPLine: Record "BET FN Whse. Receipt P. Line";
+        TempBETFNPackagePreVariant: Record "BET FN Package Pre. Variant" temporary;
         WhsePurchRelease: Codeunit "Whse.-Purch. Release";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         WhseCreateSourceDocument: Codeunit "Whse.-Create Source Document";
@@ -262,6 +263,11 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
             Error('');
         TempPurchaseLine2.Reset();
         TempPurchaseLine2.DeleteAll();
+
+        if not TempBETFNPackagePreVariant.IsTemporary then
+            Error('');
+        TempBETFNPackagePreVariant.Reset();
+        TempBETFNPackagePreVariant.DeleteAll();
 
         // Group Purchase Lines with needed quantity
         BETFNWhseRcptFreightL.Reset();
@@ -344,6 +350,19 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
                 BETFNWhseRcptFreightL.Status := BETFNWhseRcptFreightL.Status::Finished;
                 OnCreateWhseReceiptBeforeModifyFreightLine(BETFNWhseRcptFreightH, BETFNWhseRcptFreightL);
                 BETFNWhseRcptFreightL.Modify();
+
+                // Count packages for Whse. Rcpt. Doc.
+                if not TempBETFNPackagePreVariant.Get(BETFNWhseRcptFreightL."Document No.", BETFNWhseRcptFreightH."Vendor No.", TempPurchaseLine2."Location Code") then begin
+                    TempBETFNPackagePreVariant.Init();
+                    TempBETFNPackagePreVariant."Document No." := BETFNWhseRcptFreightL."Document No.";
+                    TempBETFNPackagePreVariant."Item No." := BETFNWhseRcptFreightH."Vendor No.";
+                    TempBETFNPackagePreVariant."Variant Code" := TempPurchaseLine2."Location Code";
+                    TempBETFNPackagePreVariant.Insert();
+                end;
+                TempBETFNPackagePreVariant."Quantity to Pack" += 1;  // No. of Packages
+                TempBETFNPackagePreVariant."Quantity Packed" += BETFNWhseReceiptPHeader."Gross Weight";  // Total Weight
+                TempBETFNPackagePreVariant."Purchase Order Quantity" += (BETFNWhseReceiptPHeader.Lenght / 100 * BETFNWhseReceiptPHeader.Width / 100 * BETFNWhseReceiptPHeader.Height / 100);  // Total Cubage
+                TempBETFNPackagePreVariant.Modify();
             until BETFNWhseRcptFreightL.Next() = 0;
 
         // Create Whse. Request if the purchase order is completely shipped (in case of overshipping)
@@ -371,6 +390,7 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
                 if not IsHandled then
                     FindOrCreateWhseReceiptHeader(WarehouseReceiptHeader, TempPurchaseLine2."Location Code", WorkDate(), BETFNWhseRcptFreightH."No.",
                                                   PurchaseLine."Buy-from Vendor No.", PurchaseHeader);
+                SetPackageInfoOnWhseRcptHeader(WarehouseReceiptHeader, TempBETFNPackagePreVariant);
 
                 WarehouseRequest.Get(WarehouseRequest.Type::Inbound, PurchaseLine."Location Code", Database::"Purchase Line", PurchaseLine."Document Type", PurchaseLine."Document No.");
                 WarehouseRequest.TestField("Document Status", WarehouseRequest."Document Status"::Released);
@@ -464,6 +484,21 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
             WarehouseReceiptHeader."BET FN Expected Receipt Date" := PurchaseHeader."Expected Receipt Date";
             OnFindOrCreateWhseReceiptHeaderBeforeModify(WarehouseReceiptHeader, PurchaseHeader);
             WarehouseReceiptHeader.Modify();
+        end;
+    end;
+
+    local procedure SetPackageInfoOnWhseRcptHeader(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var BETFNPackagePreVariant: Record "BET FN Package Pre. Variant")
+    begin
+        if BETFNPackagePreVariant.Get(WarehouseReceiptHeader."BET FN Whse. Rcpt. Freight No.", WarehouseReceiptHeader."BET FN Destination No", WarehouseReceiptHeader."Location Code") then begin
+            if WarehouseReceiptHeader."BET FN Type Of Shipment" in [WarehouseReceiptHeader."BET FN Type Of Shipment"::" ", WarehouseReceiptHeader."BET FN Type Of Shipment"::Package] then begin
+                if WarehouseReceiptHeader."BET FN Type Of Shipment" = WarehouseReceiptHeader."BET FN Type Of Shipment"::" " then
+                    WarehouseReceiptHeader."BET FN Type Of Shipment" := WarehouseReceiptHeader."BET FN Type Of Shipment"::Package;
+                WarehouseReceiptHeader."BET FN No Of Boxes" := BETFNPackagePreVariant."Quantity to Pack";
+                WarehouseReceiptHeader."BET FN Weight" := BETFNPackagePreVariant."Quantity Packed";
+                WarehouseReceiptHeader."BET FN Unit Volume" := BETFNPackagePreVariant."Purchase Order Quantity";
+                WarehouseReceiptHeader.Modify();
+            end;
+            BETFNPackagePreVariant.Delete();
         end;
     end;
 

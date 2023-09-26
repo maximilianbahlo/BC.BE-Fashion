@@ -39,6 +39,7 @@ page 5581062 "BET FN Package Preacquisition"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the type of quantity that should be packaged.';
+                    Visible = false;
                 }
                 field("Purchase Order No."; Rec."Purchase Order No.")
                 {
@@ -297,6 +298,7 @@ page 5581062 "BET FN Package Preacquisition"
                 Caption = 'Package Units per Lot';
                 ToolTip = 'Opens a list of all existing item lots of the assigned purchase orders to specify the no. of lots per package unit.';
                 Image = Lot;
+                Visible = false;
                 RunObject = page "BET FN Package Pre. Lots";
                 RunPageLink = "Document No." = field("No.");
             }

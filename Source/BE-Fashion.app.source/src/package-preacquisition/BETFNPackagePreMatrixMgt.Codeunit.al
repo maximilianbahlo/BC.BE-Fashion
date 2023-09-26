@@ -1130,17 +1130,24 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         BETFNPackagePreacquMatrix.SetFilter("Line Type", '%1|%2', BETFNPackagePreacquMatrix."Line Type"::"Quantity to Pack", BETFNPackagePreacquMatrix."Line Type"::"Outstanding Qty. to Pack");
         if BETFNPackagePreacquMatrix.FindSet(true) then
             repeat
-                BETFNPackagePreacquUnit.Reset();
-                BETFNPackagePreacquUnit.SetRange("Document No.", BETFNPackagePreacquMatrix."Package Preacquisition No.");
-                BETFNPackagePreacquUnit.SetRange("Item No.", BETFNPackagePreacquHeader."Item No.");
-                BETFNPackagePreacquUnit.SetRange("Size Run", BETFNPackagePreacquMatrix."Size Run");
-                BETFNPackagePreacquUnit.CalcSums("Quantity to Pack", "Quantity Packed");
+                // BETFNPackagePreacquUnit.Reset();
+                // BETFNPackagePreacquUnit.SetRange("Document No.", BETFNPackagePreacquMatrix."Package Preacquisition No.");
+                // BETFNPackagePreacquUnit.SetRange("Item No.", BETFNPackagePreacquHeader."Item No.");
+                // BETFNPackagePreacquUnit.SetRange("Size Run", BETFNPackagePreacquMatrix."Size Run");
+                // BETFNPackagePreacquUnit.CalcSums("Quantity to Pack", "Quantity Packed");
+
+                BETFNPackagePreVariant.Reset();
+                BETFNPackagePreVariant.SetRange("Document No.", BETFNPackagePreacquMatrix."Package Preacquisition No.");
+                BETFNPackagePreVariant.SetRange("Item No.", BETFNPackagePreacquHeader."Item No.");
+                BETFNPackagePreVariant.SetRange(Colour, BETFNPackagePreacquMatrix.Colour);
+                BETFNPackagePreVariant.SetRange("Size Run", BETFNPackagePreacquMatrix."Size Run");
+                BETFNPackagePreVariant.CalcSums("Quantity to Pack", "Quantity Packed");
 
                 case BETFNPackagePreacquMatrix."Line Type" of
                     BETFNPackagePreacquMatrix."Line Type"::"Quantity to Pack":
-                        BETFNPackagePreacquMatrix."Total Quantity" := BETFNPackagePreacquUnit."Quantity to Pack";
+                        BETFNPackagePreacquMatrix."Total Quantity" := BETFNPackagePreVariant."Quantity to Pack";
                     BETFNPackagePreacquMatrix."Line Type"::"Outstanding Qty. to Pack":
-                        BETFNPackagePreacquMatrix."Total Quantity" := BETFNPackagePreacquUnit."Quantity to Pack" - BETFNPackagePreacquUnit."Quantity Packed";
+                        BETFNPackagePreacquMatrix."Total Quantity" := BETFNPackagePreVariant."Quantity to Pack" - BETFNPackagePreVariant."Quantity Packed";
                 end;
                 BETFNPackagePreacquMatrix.Modify();
             until BETFNPackagePreacquMatrix.Next() = 0;

@@ -3,6 +3,7 @@ page 5581082 "BET FN Whse. Receipt Package"
     Caption = 'Whse. Receipt Package';
     PageType = Card;
     SourceTable = "BET FN Whse. Receipt P. Header";
+    InsertAllowed = false;
 
     layout
     {

@@ -74,11 +74,19 @@ page 5581076 "BET FN Supplier Activities"
     trigger OnOpenPage()
     var
         UserSetup: Record "User Setup";
+        Vendor: Record Vendor;
     begin
         if not Rec.Get() then
             Rec.Insert();
 
-        if UserSetup.Get(UserId) and (UserSetup."BET FN Vendor No." <> '') then
+        if UserSetup.Get(UserId) and (UserSetup."BET FN Vendor No." <> '') then begin
             Rec.SetFilter("Vendor No. Filter", UserSetup."BET FN Vendor No.");
+
+            // To set a global filter on the current vendor no.
+            Vendor.Reset();
+            Vendor.FilterGroup(1);
+            Vendor.SetFilter("No.", UserSetup."BET FN Vendor No.");
+            Vendor.FilterGroup(0);
+        end;
     end;
 }

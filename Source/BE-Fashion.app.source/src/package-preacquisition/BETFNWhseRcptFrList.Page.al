@@ -177,6 +177,7 @@ page 5581078 "BET FN Whse. Rcpt. Fr. List"
                 Caption = 'Warehouse Receipts';
                 ToolTip = 'Opens a list of all warehouse receipts created from the warehouse receipt freight list.';
                 ApplicationArea = All;
+                Visible = false;
                 Image = Receipt;
                 RunObject = Page "Warehouse Receipts";
                 RunPageLink = "BET FN Whse. Rcpt. Freight No." = field("No.");
