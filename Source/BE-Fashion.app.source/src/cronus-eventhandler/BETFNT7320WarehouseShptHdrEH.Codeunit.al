@@ -87,8 +87,10 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
-        // [cronus-object-functions]
-        WhseShpmtHeaderFunctions_LC.GetPickingZone_FN(Rec);
+        if RunTrigger and (not Rec.IsTemporary) then
+            // [cronus-object-functions]
+            WhseShpmtHeaderFunctions_LC.GetPickingZone_FN(Rec);
+
     end;
 
     [EventSubscriber(ObjectType::Table, 7320, "OnAfterValidateEvent", 'BET FN Picking Type', false, false)]

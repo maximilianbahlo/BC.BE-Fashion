@@ -2306,6 +2306,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
         TempReturnReceiptHeader_LTT: Record "Return Receipt Header" temporary;
         PurchaseLine_LT: Record "Purchase Line";
         TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
+        TempSalesShptHeaderByWhseShip: List of [Code[20]];
         NextEntryNo_L: Integer;
         LastAttachedToEntryNo_L: Integer;
         xLastAttachedToEntryNo_L: Integer;
@@ -2322,7 +2323,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
     begin
         NextEntryNo_L := LastEntry_P;
 
-        //zugehörige Bestellungen (Special)
+        // Purchase Orders (Special)
         TempPurchaseHeader_LTT.Reset();
         TempPurchaseHeader_LTT.DeleteAll();
 
@@ -2366,7 +2367,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 end;
             until PurchaseLine_LT.Next() = 0;
 
-        //zugehörige Bestellungen (Direkt)
+        // Purchase Orders (Direct)
         //TempPurchaseHeader_LTT.Reset();
         //TempPurchaseHeader_LTT.DeleteAll();
 
@@ -2410,7 +2411,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 end;
             until PurchaseLine_LT.Next() = 0;
 
-        //Lieferscheine pro Auftrag
+        // Warehouse Shipments per Sales Order
         TempWhseShptHeader_LTT.Reset();
         TempWhseShptHeader_LTT.DeleteAll();
 
@@ -2454,7 +2455,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 end;
             until WhseShptLine_LT.Next() = 0;
 
-        //Gebuchte WA
+        // Posted Warehouse Shipments
         PostedWhseShptLine_LT.Reset();
         PostedWhseShptLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.");
         PostedWhseShptLine_LT.SetRange("Source Type", Database::"Sales Line");
@@ -2538,12 +2539,16 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
                         until PackageHeaderArchive_LT.Next() = 0;
 
-                    //Lieferung
+                    // Sales Shipments
                     if SalesShptHeader_LT.Get(PostedWhseShptLine_LT."Posted Source No.") then
                         if not TempSalesShptHeader_LTT.Get(SalesShptHeader_LT."No.") then begin
                             TempSalesShptHeader_LTT.Init();
                             TempSalesShptHeader_LTT."No." := SalesShptHeader_LT."No.";
                             TempSalesShptHeader_LTT.Insert();
+
+                            // collect all sales shipment headers based on warehouse shipment. List is later used to exclude the already found sales shipments to not show them twice.
+                            if not TempSalesShptHeaderByWhseShip.Contains(SalesShptHeader_LT."No.") then
+                                TempSalesShptHeaderByWhseShip.Add(SalesShptHeader_LT."No.");
 
                             NextEntryNo_L += 1;
                             InsertDocumentSearch(RootDocNo_P,
@@ -2565,7 +2570,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
                                                  );
                             Found_L := true;
 
-                            //ungebuchte Rechnungen
+                            // unposted Sales Invoices
                             SalesLine_LT.Reset();
                             SalesLine_LT.SetCurrentKey("Document Type", "Shipment No.", "Shipment Line No.");
                             SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Invoice);
@@ -2603,9 +2608,10 @@ codeunit 5407520 "BET FN Document Search Mgt."
                                         Found_L := true;
                                     end;
                                 until SalesLine_LT.Next() = 0;
+
                         end;
 
-                    //Rechnungen je Lieferung
+                    // Posted Sales Invoices per Sales Shipment
                     SalesInvoiceLine_LT.Reset();
                     SalesInvoiceLine_LT.SetCurrentKey("Shipment No.", "Shipment Line No.");
                     SalesInvoiceLine_LT.SetRange("Shipment No.", SalesShptHeader_LT."No.");
@@ -2649,7 +2655,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
         // TODO: Muss angepasst werden
         /*
-        //Reklamationen
+        // Sales Return Orders
         SalesLine_LT.Reset();
         SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::"Return Order");
         SalesLine_LT.SetFilter(Type, '<>%1', SalesLine_LT.Type::" ");
@@ -2686,14 +2692,14 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
                     Found_L := true;
 
-                    // Wareneingänge & // Geb. Wareneingänge
+                    // Warehouse Receipts & // Posted Warehouse Receipts
                     WarehouseReceiptLine_LT.Reset();
                     WarehouseReceiptLine_LT.SetCurrentKey("No.", "Source Document", "Source No.");
                     WarehouseReceiptLine_LT.SetRange("Source Document", WarehouseReceiptLine_LT."Source Document"::"Sales Return Order");
                     WarehouseReceiptLine_LT.SetRange("Source No.", SalesLine_LT."Document No.");
                     if WarehouseReceiptLine_LT.FindSet() then
                         repeat
-                            // Wareneingänge
+                            // Warehouse Receipts
                             if not TempWarehouseReceiptHeader_LTT.Get(WarehouseReceiptLine_LT."No.") and WarehouseReceiptHeader_LT.Get(WarehouseReceiptLine_LT."No.") then begin
                                 TempWarehouseReceiptHeader_LTT.Init();
                                 TempWarehouseReceiptHeader_LTT."No." := WarehouseReceiptLine_LT."No.";
@@ -2726,7 +2732,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
                             end;
                         until WarehouseReceiptLine_LT.Next() = 0;
 
-                    // Geb. Wareneingänge
+                    // Posted Warehouse Receipts
                     PostedWhseReceiptLine_LT.Reset();
                     PostedWhseReceiptLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.", "Source Line No.", "Posted Source Document", "Posted Source No.");
                     PostedWhseReceiptLine_LT.SetRange("Source Document", PostedWhseReceiptLine_LT."Source Document"::"Sales Return Order");
@@ -2765,8 +2771,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
                         until PostedWhseReceiptLine_LT.Next() = 0;
                 end;
             until SalesLine_LT.Next() = 0;
-        
-        //geb. Reklamationen
+
+        // Posted Return Receipts
         ReturnReceiptLine_LT.Reset();
         ReturnReceiptLine_LT.SetFilter(Type, '<>%1', SalesCrMemoLine_LT.Type::" ");
         ReturnReceiptLine_LT.SetRange("BET FN Returned Sales Order No", SalesHeader_PT."No.");
@@ -2804,8 +2810,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 end;
 
             until ReturnReceiptLine_LT.Next() = 0;
-        
-        //Gutschriften
+
+        // Unposted Sales Credit Memos
         SalesLine_LT.Reset();
         SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::"Credit Memo");
         SalesLine_LT.SetFilter(Type, '<>%1', SalesLine_LT.Type::" ");
@@ -2844,7 +2850,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 end;
             until SalesLine_LT.Next() = 0;
 
-        //gebuchten Gutschriften
+        // Posted Sales Credit Memos
         SalesCrMemoLine_LT.Reset();
         SalesCrMemoLine_LT.SetFilter(Type, '<>%1', SalesCrMemoLine_LT.Type::" ");
         SalesCrMemoLine_LT.SetRange("BET FN Returned Sales Order No", SalesHeader_PT."No.");
@@ -2883,65 +2889,66 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
             until SalesCrMemoLine_LT.Next() = 0;
         */
+
         //if not POSTED BY WAREHOUSE SHIPMENT
-        if not Found_L then begin
-            //Shipment
-            SalesShptHeader_LT.Reset();
-            SalesShptHeader_LT.SetRange("Order No.", SalesHeader_PT."No.");
-            if SalesShptHeader_LT.Find('-') then
-                repeat
+        // Sales Shipments 
+        SalesShptHeader_LT.Reset();
+        SalesShptHeader_LT.SetRange("Order No.", SalesHeader_PT."No.");
+        if SalesShptHeader_LT.FindSet() then
+            repeat
+                if not TempSalesShptHeaderByWhseShip.Contains(SalesShptHeader_LT."No.") then begin // exclude sales shipments created b warehouse shipments
                     NextEntryNo_L += 1;
                     OriginalSearched_L := (RootDocNo_P = DocumentSearch_PT."Source No.") or
                                           (RootDocNo_P = SalesShptHeader_LT."Order No.");
 
                     InsertDocumentSearch(RootDocNo_P,
-                                         DocumentSearch_PT."Document Type"::"Sales Shipment",
-                                         NextEntryNo_L,
-                                         Indentation_P + 1,
-                                         Database::"Sales Shipment Header",
-                                         0,
-                                         SalesShptHeader_LT."No.",
-                                         CopyStr(StrSubstNo(ShipmentLbl, SalesShptHeader_LT."No."), 1, 80),
-                                         SalesShptHeader_LT."Order No.",
-                                         DocumentSearch_PT."Destination Type"::Customer,
-                                         SalesHeader_PT."Sell-to Customer No.",
-                                         SalesHeader_PT."Sell-to Customer Name",
-                                         OriginalSearched_L,
-                                         LastEntry_P,
-                                         SalesShptHeader_LT."Posting Date",
-                                         DocumentSearch_PT
-                                         );
-                until SalesShptHeader_LT.Next() = 0;
+                                          DocumentSearch_PT."Document Type"::"Sales Shipment",
+                                          NextEntryNo_L,
+                                          Indentation_P + 1,
+                                          Database::"Sales Shipment Header",
+                                          0,
+                                          SalesShptHeader_LT."No.",
+                                          CopyStr(StrSubstNo(ShipmentLbl, SalesShptHeader_LT."No."), 1, 80),
+                                          SalesShptHeader_LT."Order No.",
+                                          DocumentSearch_PT."Destination Type"::Customer,
+                                          SalesHeader_PT."Sell-to Customer No.",
+                                          SalesHeader_PT."Sell-to Customer Name",
+                                          OriginalSearched_L,
+                                          LastEntry_P,
+                                          SalesShptHeader_LT."Posting Date",
+                                          DocumentSearch_PT
+                                          );
+                end;
+            until SalesShptHeader_LT.Next() = 0;
 
-            //Invoice
-            SalesInvoiceHeader_LT.Reset();
-            SalesInvoiceHeader_LT.SetRange("Order No.", SalesHeader_PT."No.");
-            if SalesInvoiceHeader_LT.Find('-') then
-                repeat
-                    NextEntryNo_L += 1;
+        // Posted Sales Invoice
+        SalesInvoiceHeader_LT.Reset();
+        SalesInvoiceHeader_LT.SetRange("Order No.", SalesHeader_PT."No."); // posted sales invoices created by warehouse shipments do have an empty order no.
+        if SalesInvoiceHeader_LT.FindSet() then
+            repeat
+                NextEntryNo_L += 1;
 
-                    OriginalSearched_L := (RootDocNo_P = DocumentSearch_PT."Source No.") or
-                                          (RootDocNo_P = SalesInvoiceHeader_LT."Order No.");
+                OriginalSearched_L := (RootDocNo_P = DocumentSearch_PT."Source No.") or
+                                      (RootDocNo_P = SalesInvoiceHeader_LT."Order No.");
 
-                    InsertDocumentSearch(RootDocNo_P,
-                                         DocumentSearch_PT."Document Type"::"Posted Invoice",
-                                         NextEntryNo_L,
-                                         Indentation_P + 1,
-                                         Database::"Sales Invoice Header",
-                                         0,
-                                         SalesInvoiceHeader_LT."No.",
-                                         CopyStr(StrSubstNo(PostedInvoiceLbl, SalesInvoiceLine_LT."Document No."), 1, 80),
-                                         SalesInvoiceHeader_LT."Order No.",
-                                         DocumentSearch_PT."Destination Type"::Customer,
-                                         SalesHeader_PT."Sell-to Customer No.",
-                                         SalesHeader_PT."Sell-to Customer Name",
-                                         OriginalSearched_L,
-                                         LastEntry_P,
-                                         SalesInvoiceLine_LT."Posting Date",
-                                         DocumentSearch_PT
-                                         );
-                until SalesInvoiceHeader_LT.Next() = 0;
-        end;
+                InsertDocumentSearch(RootDocNo_P,
+                                     DocumentSearch_PT."Document Type"::"Posted Invoice",
+                                     NextEntryNo_L,
+                                     Indentation_P + 1,
+                                     Database::"Sales Invoice Header",
+                                     0,
+                                     SalesInvoiceHeader_LT."No.",
+                                     CopyStr(StrSubstNo(PostedInvoiceLbl, SalesInvoiceHeader_LT."No."), 1, 80),
+                                     SalesInvoiceHeader_LT."Order No.",
+                                     DocumentSearch_PT."Destination Type"::Customer,
+                                     SalesHeader_PT."Sell-to Customer No.",
+                                     SalesHeader_PT."Sell-to Customer Name",
+                                     OriginalSearched_L,
+                                     LastEntry_P,
+                                     SalesInvoiceLine_LT."Posting Date",
+                                     DocumentSearch_PT
+                                     );
+            until SalesInvoiceHeader_LT.Next() = 0;
     end;
 
     local procedure GetFilterString(FilterString_P: Text[1024]): Text[1024]
