@@ -413,7 +413,15 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 ApplicationArea = All;
                 Provider = WhseShptLines;
                 SubPageLink = "No." = FIELD("Item No.");
-                Visible = true;
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = WhseShptLines;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field("BET FN Colour");
             }
             part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
@@ -758,6 +766,17 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
         StatusAttention_G := Rec.Status = Rec.Status::Open;
     end;
 
+    trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
+    end;
+
     /// <summary>
     /// Check if BE-Fashion is licensed.
     /// </summary>
@@ -770,6 +789,8 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         DeliveryStatus_G: Decimal;
         StatusAttention_G: Boolean;
+        UseAssignedColours: Boolean;
 }

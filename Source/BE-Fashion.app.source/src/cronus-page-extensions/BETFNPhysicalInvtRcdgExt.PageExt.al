@@ -247,7 +247,15 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                 ApplicationArea = All;
                 Provider = Lines;
                 SubPageLink = "No." = FIELD("Item No.");
-                Visible = true;
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = Lines;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field("BET FN Colour");
             }
             part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
@@ -347,9 +355,16 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
     var
         UserSetup_LT: Record "User Setup";
         PhysInvtRecordHeaderFunc_LC: Codeunit "BET FN Phys Invt Rec Hdr Func";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         EnabledScanFactor_G := UserSetup_LT.Get(UserId()); //AND UserSetup_LT."Inv. Change Scan Qty. allowed";
         Factor_G := 1;
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
 
         // beterna CLI 01.08.19...
         PhysInvtRecordHeaderFunc_LC.ErrorIfUserIsNotWhseEmployee_FN();
@@ -357,6 +372,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
     end;
 
     var
+        BETFNFashionSetup: rECORD "BET FN Fashion Setup";
         Barcode_G: Code[20];
         Cancel_G: Boolean;
         Factor_G: Integer;
@@ -369,4 +385,5 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
         LastEAN_G: Code[20];
         QtyScannedLastSKU_G: Decimal;
         QtyTotalScanned_G: Decimal;
+        UseAssignedColours: Boolean;
 }

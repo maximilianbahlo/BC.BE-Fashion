@@ -181,13 +181,22 @@ page 5079261 "BET FN Order Correction"
                 ApplicationArea = All;
                 Provider = DocLines;
                 SubPageLink = "No." = FIELD("Item No.");
+                Visible = false;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = DocLines;
+                Visible = not UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field(Colour);
             }
             part(Control5079203; "BET FN Model Assgd Colrs FactB")
             {
                 ApplicationArea = All;
                 Provider = DocLines;
                 SubPageLink = "Item No." = FIELD("Item No.");
-                Visible = true;
+                Visible = UseAssignedColours;
             }
             part(Control5079202; "BET FN Model Variants FactB")
             {
@@ -325,11 +334,20 @@ page 5079261 "BET FN Order Correction"
     end;
 
     trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         EnableFields();
+        
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         CustomerFilter_G: Code[20];
         NewShipmentDateVISIBLE_G: Boolean;
         CancelReasonCodeVISIBLE_G: Boolean;
@@ -366,6 +384,9 @@ page 5079261 "BET FN Order Correction"
         Rec.SetFilter("Customer Filter", CustomerFilter_G);
         CurrPage.Update();
     end;
+
+    var
+        UseAssignedColours: Boolean;
 
 }
 

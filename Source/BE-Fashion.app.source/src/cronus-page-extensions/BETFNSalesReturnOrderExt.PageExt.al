@@ -256,7 +256,15 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                 ApplicationArea = All;
                 Provider = SalesLines;
                 SubPageLink = "No." = FIELD("No.");
-                Visible = false;
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = SalesLines;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("No."),
+                              "Colour Code" = Field("BET FN Colour");
             }
             part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
@@ -417,7 +425,19 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
         SetActionsVisible();
     end;
 
+    trigger OnOpenPage()
     var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
+    end;
+
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         ReturnReason_G: Code[10];
         LastScanItemNo_G: Code[20];
         LastScanItemDescription_G: Text[50];
@@ -432,6 +452,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
         ExtDocsVisible_G: Boolean;
         ReturnReasonText_G: Text[100];
         ItemNo2_G: Code[20];
+        UseAssignedColours: Boolean;
 
     local procedure FastEntry(ItemNo2: Code[20]; ItemNo: Code[20])
     var

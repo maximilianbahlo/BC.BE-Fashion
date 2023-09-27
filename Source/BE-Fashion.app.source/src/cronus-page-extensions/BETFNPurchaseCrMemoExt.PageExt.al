@@ -62,6 +62,15 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
                 ApplicationArea = All;
                 Provider = PurchLines;
                 SubPageLink = "No." = FIELD("No.");
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = PurchLines;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("No."),
+                              "Colour Code" = Field("BET FN Colour");
             }
             part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
@@ -148,7 +157,20 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
             Cancel_G := false;
     end;
 
+    trigger OnOpenPage()
     var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
+    end;
+
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Barcode_G: Code[20];
         Cancel_G: Boolean;
+        UseAssignedColours: Boolean;
 }

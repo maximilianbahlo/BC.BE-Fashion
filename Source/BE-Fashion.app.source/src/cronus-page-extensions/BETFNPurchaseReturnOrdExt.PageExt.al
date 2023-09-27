@@ -148,6 +148,15 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                 ApplicationArea = All;
                 Provider = PurchLines;
                 SubPageLink = "No." = FIELD("No.");
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = PurchLines;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("No."),
+                              "Colour Code" = Field("BET FN Colour");
             }
         }
     }
@@ -269,8 +278,16 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
     end;
 
     trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         SetPullBackVisible();
+        
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
     end;
 
     trigger OnAfterGetCurrRecord()
@@ -279,6 +296,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         [Obsolete('Pending removal - replaced by field "BET ADD ScanField"', '20.2')]
         Barcode_G: Code[20];
         Cancel_G: Boolean;
@@ -287,6 +305,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
         ReturnReason_G: Code[10];
         ReturnReasonText_G: Text[100];
         PullBackVisible_G: Boolean;
+        UseAssignedColours: Boolean;
 
     local procedure SetActionsVisible()
     var

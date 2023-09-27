@@ -159,7 +159,14 @@ page 5079310 "BET FN Item Distribution"
             {
                 ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
-                Visible = true;
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field(Colour);
             }
             part(Control5079202; "Item Replenishment FactBox")
             {
@@ -452,8 +459,14 @@ page 5079310 "BET FN Item Distribution"
     end;
 
     trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        FashionSetup_GT.Get();
+        BETFNHelpersSetup.GetFashionSetup(FashionSetup_GT);
+        if FashionSetup_GT."Item Picture Level" = FashionSetup_GT."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
         CurrPage.DistribSubform.Page.SetColumnVisible(FashionSetup_GT."Default Distribution Option");
     end;
 
@@ -464,6 +477,7 @@ page 5079310 "BET FN Item Distribution"
         DistrEnabled_G: Boolean;
         RestEnabled_G: Boolean;
         CreateTransfOrderVisible_G: Boolean;
+        UseAssignedColours: Boolean;
 
     local procedure DeleteLines()
     var

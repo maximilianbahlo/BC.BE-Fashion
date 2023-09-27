@@ -571,7 +571,14 @@ page 5232545 "BET FN Item Availability Mtx"
             {
                 ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
-                Visible = true;
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field(Colour);
             }
             part(Control5079202; "Item Replenishment FactBox")
             {
@@ -746,10 +753,15 @@ page 5232545 "BET FN Item Availability Mtx"
 
     trigger OnOpenPage()
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
+    BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        FashionSetup_LT.Get();
-        ShowAllColours_G := not FashionSetup_LT."Use Colour Seasons";
+        BETFNHelpersSetup.GetFashionSetup(FashionSetup_GT);
+        if FashionSetup_GT."Item Picture Level" = FashionSetup_GT."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
+
+        ShowAllColours_G := not FashionSetup_GT."Use Colour Seasons";
 
         SetFormFilters();
 
@@ -767,6 +779,7 @@ page 5232545 "BET FN Item Availability Mtx"
     end;
 
     var
+        FashionSetup_GT: Record "BET FN Fashion Setup";
         TempWholeSaleAvailability_GTT: Record "BET FN Whole Sale Availability" temporary;
         AvailabilityCalcMgt_GC: Codeunit "BET FN Availability Calc Mgt";
         SizeCaption_G: array[40] of Code[30];
@@ -820,6 +833,7 @@ page 5232545 "BET FN Item Availability Mtx"
         FieldAttention38_G: Boolean;
         FieldAttention39_G: Boolean;
         FieldAttention40_G: Boolean;
+        UseAssignedColours: Boolean;
 
     procedure ShowSize(WholeSaleAvail_PT: Record "BET FN Whole Sale Availability")
     begin

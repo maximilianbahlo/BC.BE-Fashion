@@ -203,6 +203,15 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                 ApplicationArea = All;
                 Provider = TransferLines;
                 SubPageLink = "No." = FIELD("Item No.");
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = TransferLines;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field("BET FN Colour");
             }
             part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
@@ -395,12 +404,21 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
     end;
 
     trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         // [item-request]
         ShowRejectItemRequestTransferOrder();
+        
+         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Cancel_G: Boolean;
         LastScanItemNo_G: Code[20];
         LastScanItemDescription_G: Text[50];
@@ -412,7 +430,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
         QtyTotalScanned_G: Decimal;
         ItemNo2_G: Code[20];
         RejectItemRequestTransferOrderVisible: Boolean;
-
+        UseAssignedColours: Boolean;
 
     /// <summary>
     /// Check if BE-Fashion is licensed.

@@ -724,6 +724,14 @@ page 5232687 "BET FN Item View Matrix"
             {
                 ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field("Colour Code");
             }
             part(InSeasonSubpage; "BET FN In Season Subpage")
             {
@@ -975,11 +983,18 @@ page 5232687 "BET FN Item View Matrix"
     trigger OnOpenPage()
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         InitPageParameters();   // beterna FD 04.09.18
         UpdateColumnsVisible();
         ShowWeekNosAndMonthCaption();
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Item View Matrix");
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
@@ -988,6 +1003,7 @@ page 5232687 "BET FN Item View Matrix"
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Item_GT: Record Item;
         InSeasonControllingMatrix_GT: Record "BET FN In Season Ctrlg Mtx";
         Company_GT: Record Company;
@@ -1027,6 +1043,7 @@ page 5232687 "BET FN Item View Matrix"
         CalcNoOfBranches_G: Boolean;
         CalcWithSwimmingLoc_G: Boolean;
         MainWaregroupVisible: Boolean;
+        UseAssignedColours: Boolean;
 
     local procedure CallMatrixCreation()
     begin

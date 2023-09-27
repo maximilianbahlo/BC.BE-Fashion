@@ -1274,6 +1274,11 @@ table 5079200 "BET FN Fashion Setup"
             DataClassification = CustomerContent;
             Caption = 'Consider Returns in Sales Entries to Replenish';
         }
+        field(5594115; "Item Picture Level"; Enum "BET FN Item Picture Level")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Item Picture Level';
+        }
     }
 
     keys

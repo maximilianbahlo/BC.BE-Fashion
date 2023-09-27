@@ -307,6 +307,14 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 ApplicationArea = All;
                 SubPageLink = "No." = field("BET FN Model No");
                 SubPageView = SORTING("No.");
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("No."),
+                              "Colour Code" = Field("BET FN Model Colour");
             }
             systempart(Control5079201; Links)
             {
@@ -430,6 +438,8 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
     end;
 
     trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if ProdBomHeader_GT."No." <> '' then begin
             Rec.FilterGroup(10);
@@ -438,9 +448,16 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
             Rec.FilterGroup(0);
             MATRIX_SetColumns(MATRIX_SetWanted::Initial);
         end;
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         ProdBomHeader_GT: Record "Production BOM Header";
         ProdBOMMgt_GC: Codeunit "BET FN Prod BOM Mgt";
         xColour_G: Code[35];
@@ -466,6 +483,7 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
         MATRIX_CellEditable10: Boolean;
         MATRIX_CellEditable11: Boolean;
         MATRIX_CellEditable12: Boolean;
+        UseAssignedColours: Boolean;
 
     procedure SetProdBom(var ProdHeader_PT: Record "Production BOM Header")
     begin

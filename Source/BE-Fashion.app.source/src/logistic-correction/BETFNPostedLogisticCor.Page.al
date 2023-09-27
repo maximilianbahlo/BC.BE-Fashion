@@ -154,6 +154,15 @@ page 5407661 "BET FN Posted Logistic Cor"
                 ApplicationArea = All;
                 Provider = Zeilen;
                 SubPageLink = "No." = FIELD("Item No.");
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = Zeilen;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field(Colour);
             }
             systempart(Control63003; Links)
             {
@@ -214,5 +223,19 @@ page 5407661 "BET FN Posted Logistic Cor"
             }
         }
     }
+    trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
+    end;
+
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        UseAssignedColours: Boolean;
 }
 

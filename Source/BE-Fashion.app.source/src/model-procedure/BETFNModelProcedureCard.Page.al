@@ -177,6 +177,14 @@ page 5138687 "BET FN Model Procedure Card"
             {
                 ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field(Colour);
             }
             part(Control1117300003; "BET FN Model Assgd Colrs FactB")
             {
@@ -288,11 +296,20 @@ page 5138687 "BET FN Model Procedure Card"
     end;
 
     trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashItem_GT.Init();
+        
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         FashItem_GT: Record Item;
         QtyType_G: Option "Eine Variante","Pro Farbe eine Variante","Alle Varianten";
         SourceShipDate_G: Date;
@@ -381,5 +398,8 @@ page 5138687 "BET FN Model Procedure Card"
             Error(NoValidSelectionErr, QtyType_G);
         AlleVariantenQtyTypeGOnAfterVa();
     end;
+
+    var
+        UseAssignedColours: Boolean;
 }
 

@@ -359,6 +359,15 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Provider = PurchLines;
                 SubPageLink = "No." = FIELD("No.");
                 SubPageView = SORTING("No.");
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = PurchLines;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("No."),
+                              "Colour Code" = Field("BET FN Colour");
             }
         }
     }
@@ -938,7 +947,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
     trigger OnOpenPage()
     var
         ProvidingSetup_LT: Record "BET FN Providing Setup";
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         ShowAllColours_G := true;
 
@@ -949,13 +958,17 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
         ProductionSubVisibile_G := ProvidingSetup_LT."Component Providing active";
         // ...beterna MTH 25.07.18
 
-        if BETFNFashionSetup.Get() then
-            ShowExpRecDateMandatory := BETFNFashionSetup."Check PO Exp. Rec. Date"
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        ShowExpRecDateMandatory := BETFNFashionSetup."Check PO Exp. Rec. Date";
+
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
         else
-            ShowExpRecDateMandatory := true;
+            UseAssignedColours := false;
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         IsCompleteDocument_G: Boolean;
         ProductionSubVisibile_G: Boolean;
         ShowAllColours_G: Boolean;
@@ -981,4 +994,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
         // [licensing]
         BETFNLicenseCheckMgt.CheckLicense();
     end;
+
+    var
+        UseAssignedColours: Boolean;
 }

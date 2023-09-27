@@ -138,6 +138,15 @@ page 5079257 "BET FN Retail Action"
                 ApplicationArea = All;
                 Provider = VerteilZei;
                 SubPageLink = "No." = FIELD("Item No.");
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = VerteilZei;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field("Colour Code");
             }
             systempart(Control1900383207; Links)
             {
@@ -454,13 +463,26 @@ page 5079257 "BET FN Retail Action"
         }
     }
 
+    trigger OnOpenPage()
     var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
+    end;
+
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Campaign_GT: Record Campaign;
         RetailActionMgt_GC: Codeunit "BET FN Retail Action Mgt";
         SalesPriceListsText: Text;
         PurchPriceListsText: Text;
         CreateNewTxt: Label 'Create New...';
         ViewExistingTxt: Label 'View Existing Prices and Discounts...';
+        UseAssignedColours: Boolean;
 
     local procedure UpdateSpecialPriceListsTxt(PriceType: Enum "Price Type")
     begin

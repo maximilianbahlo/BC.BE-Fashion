@@ -122,13 +122,13 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 ApplicationArea = All;
                 Provider = PurchLines;
                 SubPageLink = "No." = FIELD("No.");
-                Visible = false;
+                Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
                 ApplicationArea = All;
                 Provider = PurchLines;
-                Visible = true;
+                Visible = UseAssignedColours;
                 SubPageLink = "Item No." = FIELD("No."),
                               "Colour Code" = Field("BET FN Colour");
             }
@@ -280,4 +280,19 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
             }
         }
     }
+
+    trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
+    end;
+
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        UseAssignedColours: Boolean;
 }

@@ -270,6 +270,15 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                 Provider = MatrixSub;
                 SubPageLink = "No." = FIELD("Item No.");
                 SubPageView = SORTING("No.");
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = MatrixSub;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field(Colour);
             }
             part(Control5079240; "BET FN Fashion Item Dtl Part")
             {
@@ -542,13 +551,22 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
     end;
 
     trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         Restacking_Quantity := 1;
         CurrPage.MatrixSub.Page.SetRestacking(Restacking_Type, Restacking_Quantity);
         ShowInventory_G := true;
+        
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         FashionEntry: Record "Item Ledger Entry";
         PurchaseLine: Record "Purchase Line";
         FirstShippedQty: Decimal;
@@ -570,6 +588,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
         // ItemPosition_GT: Record Item;
         LinesExisting_G: Boolean;
         UpdateMatrix_G: Boolean;
+        UseAssignedColours: Boolean;
 
     procedure UpdateLinesExisting()
     var

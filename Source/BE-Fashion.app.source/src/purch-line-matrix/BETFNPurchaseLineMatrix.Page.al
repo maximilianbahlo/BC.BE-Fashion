@@ -836,7 +836,14 @@ page 5079330 "BET FN Purchase Line Matrix"
             {
                 ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
-                Visible = true;
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field(Colour);
             }
             part(Control1903326807; "Item Replenishment FactBox")
             {
@@ -1070,6 +1077,7 @@ page 5079330 "BET FN Purchase Line Matrix"
     trigger OnOpenPage()
     var
         PurchaseHeader_LT: Record "Purchase Header";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if OrderLine_GT."Document No." <> '' then begin
             Rec.SetRange("Document Class", Rec."Document Class"::Purchase);
@@ -1109,9 +1117,16 @@ page 5079330 "BET FN Purchase Line Matrix"
         PurchaseHeader_LT.Get(OrderLine_GT."Document Type", OrderLine_GT."Document No.");
         if PurchaseHeader_LT.Status = PurchaseHeader_LT.Status::Released then
             CurrPage.Editable(false);
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Matrix_GT: Record "BET FN Purchase Line Matrix";
         MatrixLine_GT: Record "BET FN Purchase Line Matrix";
         OrderLine_GT: Record "Purchase Line";
@@ -1172,6 +1187,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         ItemNo_G: Code[20];
         SizeCaption_G: array[40] of Code[30];
         ItemDescr_G: array[5] of Text[50];
+        UseAssignedColours: Boolean;
 
     procedure ShowSize(SizeRunLine_PT: Record "BET FN Purchase Line Matrix")
     begin

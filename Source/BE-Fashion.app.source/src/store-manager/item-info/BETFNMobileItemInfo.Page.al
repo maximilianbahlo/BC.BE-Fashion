@@ -220,6 +220,15 @@ page 5232693 "BET FN Mobile Item Info"
                 Caption = 'Picture';
                 SubPageLink = "No." = FIELD("Item No.");
                 SubPageView = SORTING("No.");
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Caption = 'Picture';
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field("Colour Code");
             }
             part(Control1117300018; "BET FN Assgd Wshg Lbls FactB")
             {
@@ -422,6 +431,8 @@ page 5232693 "BET FN Mobile Item Info"
     }
 
     trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
 
         CurrPage.ItemAttributesFactBox.Page.LoadItemAttributesData(Rec."Item No.");
@@ -445,9 +456,16 @@ page 5232693 "BET FN Mobile Item Info"
             FDim9Visible := true;
         if Rec."FDim10 Description" <> ' ' then
             FDim10Visible := true;
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         FDim1Visible: Boolean;
         FDim2Visible: Boolean;
         FDim3Visible: Boolean;
@@ -458,4 +476,5 @@ page 5232693 "BET FN Mobile Item Info"
         FDim8Visible: Boolean;
         FDim9Visible: Boolean;
         FDim10Visible: Boolean;
+        UseAssignedColours: Boolean;
 }

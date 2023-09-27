@@ -106,12 +106,12 @@ page 5407571 "BET FN Price Notif. Worksheet"
             {
                 ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
-                Visible = false;
+                Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
                 ApplicationArea = All;
-                Visible = true;
+                Visible = UseAssignedColours;
                 SubPageLink = "Item No." = FIELD("Item No."),
                               "Colour Code" = Field("Colour Code");
             }
@@ -318,13 +318,17 @@ page 5407571 "BET FN Price Notif. Worksheet"
 
     trigger OnOpenPage()
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         FeatureNotAvailableMsg: Label 'This feature is not activated. Please use Price Management Locations instead.';
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if not BETFNFashionSetup."Use Price Notif. Entry" then
             Error(FeatureNotAvailableMsg);
+
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
 
         LoadPage();
     end;
@@ -489,6 +493,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Style: Text;
         HideColorCode: Boolean;
         HideStatus: Boolean;
@@ -497,6 +502,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
         LocationFilter: Code[10];
         StatusFilter: Enum "BET FN Price Mgt Status";
         Filtered: Boolean;
+        UseAssignedColours: Boolean;
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterSetFilterOnBETFNPriceNotifEntry(var BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry")

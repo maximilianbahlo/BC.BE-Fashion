@@ -843,7 +843,14 @@ page 5079313 "BET FN Sales Line Matrix 2"
             {
                 ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
-                Visible = false;
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field(Colour);
             }
             part(Control1903326807; "Item Replenishment FactBox")
             {
@@ -1101,6 +1108,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
     trigger OnOpenPage()
     var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         IsHandled: Boolean;
     begin
         if IsCompleteDocument_G then
@@ -1118,9 +1126,16 @@ page 5079313 "BET FN Sales Line Matrix 2"
         OnBeforeSetSuspendAvailabilityCheck(SalesHeader_GT, SuspendAvailCheck_G, IsHandled);
         if not IsHandled then
             SuspendAvailCheck_G := IsWithoutAvailability();
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         TempMatrixBufferForProcesses_GTT: Record "BET FN Matrix Buffer" temporary;
         SalesHeader_GT: Record "Sales Header";
         SalesLine_GT: Record "Sales Line";
@@ -1223,6 +1238,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
         FieldVisible40_G: Boolean;
         MatrixDisbandedFromActionMenu: Boolean;
         MaxSizes_G: Integer;
+        UseAssignedColours: Boolean;
 
     procedure SetupMatrixForm()
     begin

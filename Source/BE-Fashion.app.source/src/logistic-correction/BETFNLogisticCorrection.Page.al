@@ -252,6 +252,15 @@ page 5407658 "BET FN Logistic Correction"
                 ApplicationArea = All;
                 Provider = Lines;
                 SubPageLink = "No." = FIELD("Item No.");
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = Lines;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field("Colour");
             }
             systempart(Control63015; Links)
             {
@@ -346,7 +355,19 @@ page 5407658 "BET FN Logistic Correction"
         }
     }
 
+    trigger OnOpenPage()
     var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
+    end;
+
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Cancel_G: Boolean;
         LastScanItemNo_G: Code[20];
         LastScanItemDescription_G: Text[50];
@@ -356,6 +377,7 @@ page 5407658 "BET FN Logistic Correction"
         LastEAN_G: Code[20];
         QtyScannedLastSKU_G: Decimal;
         QtyTotalScanned_G: Decimal;
+        UseAssignedColours: Boolean;
 
 }
 

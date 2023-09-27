@@ -170,6 +170,15 @@ page 5079363 "BET FN Replenishment"
                 ApplicationArea = All;
                 Provider = Control5079209;
                 SubPageLink = "No." = FIELD("Item No.");
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = Control5079209;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field(Colour);
             }
             part(Control5079233; "BET FN Model Assgd Colrs FactB")
             {
@@ -325,12 +334,22 @@ page 5079363 "BET FN Replenishment"
     }
 
     trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         SetFieldsForOrderEditable();
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         SetFieldsForOrderEditable_G: Boolean;
+        UseAssignedColours: Boolean;
 
     procedure SetFieldsForOrderEditable()
     begin

@@ -112,6 +112,15 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
                 ApplicationArea = All;
                 Provider = SalesLines;
                 SubPageLink = "No." = FIELD("No.");
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = SalesLines;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("No."),
+                              "Colour Code" = Field("BET FN Colour");
             }
         }
     }
@@ -197,9 +206,21 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
             }
         }
     }
+    trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
+    end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         ItemNo2_G: Code[20];
+        UseAssignedColours: Boolean;
 
     local procedure FastEntry(ItemNo2: Code[20]; ItemNo: Code[20])
     var

@@ -744,6 +744,14 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
             {
                 ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field("Colour Code");
             }
             part(InSeasonSubpage; "BET FN In Season Subpage")
             {
@@ -998,9 +1006,17 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
     end;
 
     trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         InitPageParameters();
         UpdateColumnsVisible();
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
@@ -1009,6 +1025,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         InSeasonControllingMatrix_GT: Record "BET FN In Season Ctrlg Mtx";
         Item_GT: Record Item;
         Season_GT: Record "BET FN Season";
@@ -1055,6 +1072,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
         CalcNoOfBranches_G: Boolean;
         CalcWithSwimmingLoc_G: Boolean;
         ExternalCall_G: Boolean;
+        UseAssignedColours: Boolean;
 
     procedure CallMatrixCreation()
     begin

@@ -213,6 +213,15 @@ page 5407574 "BET FN Mobile Transfer Order"
                 ApplicationArea = All;
                 Provider = TransferLines;
                 SubPageLink = "No." = FIELD("Item No.");
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = TransferLines;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field("BET FN Colour");
             }
             part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
@@ -704,11 +713,17 @@ page 5407574 "BET FN Mobile Transfer Order"
 
     trigger OnOpenPage()
     var
-        BETFNWMSMgtFunctions: Codeunit "BET FN WMS Mgt Functions";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         SetDocNoVisible();
         EnableTransferFields := not IsPartiallyShipped();
         ActivateFields();
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
     end;
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
@@ -723,6 +738,7 @@ page 5407574 "BET FN Mobile Transfer Order"
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         FormatAddress: Codeunit "Format Address";
         DocNoVisible: Boolean;
         IsFromCountyVisible: Boolean;
@@ -743,6 +759,7 @@ page 5407574 "BET FN Mobile Transfer Order"
         RejectItemRequestTransferOrderVisible: Boolean;
 
         Text000: Label 'Do you want to change %1 in all related records in the warehouse?';
+        UseAssignedColours: Boolean;
 
     protected var
         EnableTransferFields: Boolean;

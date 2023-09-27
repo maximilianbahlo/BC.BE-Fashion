@@ -272,7 +272,14 @@ page 5079307 "BET FN Whole Sale Availability"
             {
                 ApplicationArea = All;
                 SubPageLink = "No." = FIELD("Item No.");
-                Visible = false;
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field("Colour Code");
             }
             part(Control66003; "BET FN Fashion Doc Prevw Part")
             {
@@ -365,6 +372,8 @@ page 5079307 "BET FN Whole Sale Availability"
     end;
 
     trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         WithPlan_G := true;
 
@@ -374,7 +383,12 @@ page 5079307 "BET FN Whole Sale Availability"
         QtyLine_GT.DeleteAll();
         QtyLine_GT.Reset();
 
-        FashionSetup_GT.Get();
+        BETFNHelpersSetup.GetFashionSetup(FashionSetup_GT);
+        if FashionSetup_GT."Item Picture Level" = FashionSetup_GT."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
+
         CurrentSeason_G := FashionSetup_GT."Current Sales Season";
         if LocationFilter_G <> '' then
             CheckLocationCode_G := LocationFilter_G
@@ -2119,5 +2133,8 @@ page 5079307 "BET FN Whole Sale Availability"
     local procedure OnAfterWHSECalcSums(var IsHandled: Boolean)
     begin
     end;
+
+    var
+        UseAssignedColours: Boolean;
 }
 

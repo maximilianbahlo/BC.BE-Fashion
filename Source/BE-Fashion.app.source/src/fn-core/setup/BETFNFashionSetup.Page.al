@@ -532,6 +532,11 @@ page 5079200 "BET FN Fashion Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Item No. 2 is used instead of Item No. in Reports.';
                 }
+                field("Item Picture Level"; Rec."Item Picture Level")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies to which table the Item images are assigned. The corresponding factbox is displayed on the documents.';
+                }
                 group("Item Creation from Purchase Order")
                 {
                     Caption = 'Item Creation from Purchase Order';

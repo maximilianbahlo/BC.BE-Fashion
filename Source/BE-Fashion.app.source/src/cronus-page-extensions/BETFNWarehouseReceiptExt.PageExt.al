@@ -223,6 +223,15 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 ApplicationArea = All;
                 Provider = WhseReceiptLines;
                 SubPageLink = "No." = FIELD("Item No.");
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = WhseReceiptLines;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field("BET FN Colour");
             }
             part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
@@ -496,11 +505,19 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
     end;
 
     trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         IsBinMandatory(rec."Location Code");
         IsSourceAdvice();
         CurrPage.WhseReceiptLines.Page.BETFNSetQSQuantEditable(not IsSourceAdvice_G);
         SetCreateAdviceAllowed(rec."Location Code");
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
     end;
 
     local procedure IsBinMandatory(Location_P: Code[10])
@@ -557,10 +574,12 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         PurchOrder_G: Code[20];
         IsBinMandantory_G: Boolean;
         IsSourceAdvice_G: Boolean;
         CreateAdviceAllowed_G: Boolean;
         ExtDocsNewVisible_G: Boolean;
         ExtDocsVisible_G: Boolean;
+        UseAssignedColours: Boolean;
 }

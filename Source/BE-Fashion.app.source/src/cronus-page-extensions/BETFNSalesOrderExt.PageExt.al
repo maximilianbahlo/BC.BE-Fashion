@@ -518,6 +518,15 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 Provider = SalesLines;
                 SubPageLink = "No." = FIELD("No.");
                 SubPageView = SORTING("No.");
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = SalesLines;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("No."),
+                              "Colour Code" = Field("BET FN Colour");
             }
         }
 
@@ -1108,7 +1117,19 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         }
     }
 
+    trigger OnOpenPage()
     var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
+    end;
+
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         LastScanItemNo_G: Code[20];
         LastScanItemDescription_G: Text[50];
         LastScanSize_G: Code[10];
@@ -1120,6 +1141,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         QtyTotalScanned_G: Decimal;
         Cancel_G: Boolean;
         OpenMatrix_G: Boolean;
+        UseAssignedColours: Boolean;
 
     local procedure FastEntry(ItemNo2: Code[20]; ItemNo: Code[20])
     var

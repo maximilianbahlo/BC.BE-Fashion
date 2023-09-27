@@ -132,13 +132,13 @@ page 5079252 "BET FN Price Mgt"
                 ApplicationArea = All;
                 Provider = Subpage;
                 SubPageLink = "No." = FIELD("Item No.");
-                Visible = false;
+                Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
                 ApplicationArea = All;
                 Provider = Subpage;
-                Visible = true;
+                Visible = UseAssignedColours;
                 SubPageLink = "Item No." = FIELD("Item No."),
                               "Colour Code" = Field("Colour Code");
             }
@@ -348,17 +348,23 @@ page 5079252 "BET FN Price Mgt"
     trigger OnOpenPage()
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         UsePriceNotifEntry := BETFNFashionSetup."Use Price Notif. Entry";
+
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         PriceManagement_GT: Record "BET FN Price Mgt Header";
         PriceManagementMgt_GC: Codeunit "BET FN Price Mgt";
         PostPriceManagment_GC: Codeunit "BET FN Posting Price Mgt";
         Barcode_G: Code[30];
         UsePriceNotifEntry: Boolean;
+        UseAssignedColours: Boolean;
 }
 
