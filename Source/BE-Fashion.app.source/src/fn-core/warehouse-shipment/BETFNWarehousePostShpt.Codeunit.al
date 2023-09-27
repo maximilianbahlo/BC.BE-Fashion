@@ -1621,7 +1621,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         WhseFreightCostMgt_LC: Codeunit "BET FN Warehouse Frt Cst Mgt";
         IsHandled: Boolean;
     begin
-        OnBeforeBETFNCreatePostedWhseAdditionalCosts(WarehouseShipmentHeader, IsHandled);
+        OnBeforeBETFNCreatePostedWhseAdditionalCosts_v2(WarehouseShipmentHeader, IsHandled);
         If IsHandled then
             exit;
         // [freight-costs] Geb. WA Nebenkosten.
@@ -1862,7 +1862,14 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     begin
     end;
 
+    [Obsolete('Missing IntegrationEvent Tag', '22.3')]
     local procedure OnBeforeBETFNCreatePostedWhseAdditionalCosts(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandled: boolean)
+    begin
+
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeBETFNCreatePostedWhseAdditionalCosts_v2(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandled: boolean)
     begin
 
     end;

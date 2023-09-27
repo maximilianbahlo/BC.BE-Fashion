@@ -599,6 +599,7 @@ report 5079207 "BET FN Package Archive List"
                 Language_LC: Codeunit Language;
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                IsHandled: Boolean;
             begin
                 PostedWhseShipmentHeader_GT.Reset();
                 PostedWhseShipmentHeader_GT.SetFilter("Whse. Shipment No.", "Shipment No.");
@@ -614,7 +615,11 @@ report 5079207 "BET FN Package Archive List"
                 Clear(FormatAddressFunctions_LC);
                 FormatAddressFunctions_LC.PackageArchiveShipToAddr_FN(ShipToAddr, "Package Header Archive");
                 // ...beterna CLI 05.03.19
-                FormatAddr_LC.Company(CompanyAddr_G, CompanyInf_GT);
+
+                IsHandled := false;
+                OnBeforeGetCompanyAddress(PostedWhseShipmentHeader_GT, "Package Header Archive", CompanyAddr_G, CompanyInf_GT, IsHandled);
+                if not IsHandled then
+                    FormatAddr_LC.Company(CompanyAddr_G, CompanyInf_GT);
 
                 TotalQty_G := 0;
 
@@ -846,6 +851,11 @@ report 5079207 "BET FN Package Archive List"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetDestinationNo(PostedWhseShipmentHeader: record "Posted Whse. Shipment Header"; var DestNo: code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetCompanyAddress(PostedWhseShipmentHeader: record "Posted Whse. Shipment Header"; BETFNPackageHeaderArchive: record "BET FN Package Header Archive"; var CompanyAddr: array[8] of Text[50]; CompanyInformation: record "Company Information"; var IsHandled: Boolean)
     begin
     end;
 
