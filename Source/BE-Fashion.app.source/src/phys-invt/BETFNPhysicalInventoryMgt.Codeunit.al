@@ -912,6 +912,8 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     begin
         //FileManagement_LC.BLOBImportWithFilter(TempBlob_LC, '', '', FileName_P, '');
         FileName_L := BLOBImportWithFilter_FN(TempBlob_LC, '', '', FileName_P, 'csv,txt'); // beterna FD 16.07.2021
+        if FileName_L = '' then
+            exit;
         ReadPhysInventoryFile(FileName_L, CreateNewRecording_P, PhysInvtOrderHeader_PT, PhysInvtRecordingHeader_PT, TempBlob_LC); // beterna FD 16.07.2021 FileName_P
     end;
 
@@ -953,15 +955,16 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         Date_L: Date;
         Counter_L: Integer;
         NextLineNo_L: Integer;
-        StringRead_L: Text[1024];
+        StringRead_L: Text;
+        StringReadSmall: Text[1024];
         LocationCode_L: Code[10];
-        EAN_L: Code[30];
+        EAN_L: Code[20];
         QtyCount_L: Code[10];
         PhysInventoryDate_L: Code[10];
         PhysInventoryTime_L: Code[10];
         RespEmployee_L: Code[10];
         ShelfBinCode_L: Code[10];
-        ConstSeparator_L: Code[10];
+        ConstSeparator_L: Code[1];
         HeaderCreated_L: Boolean;
         ImportFileTxt: Label 'Import File.';
     begin
@@ -986,7 +989,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         if HeaderCreated_L then begin
             PhysInvtRecordingHeader_LT.Get(PhysInvtRecordingHeader_PT."Order No.", PhysInvtRecordingHeader_PT."Recording No.");
             PhysInvtRecordingHeader_LT."Allow Recording Without Order" := true;
-            PhysInvtRecordingHeader_LT."BET FN File Name" := FileName_P;
+            PhysInvtRecordingHeader_LT."BET FN File Name" := CopyStr(FileName_P, 1, 50);
             PhysInvtRecordingHeader_LT."BET FN Import From File" := true;
             NextLineNo_L := GetLastPhysInvtRecordLineNo(PhysInvtRecordingHeader_LT);
         end;
@@ -1007,16 +1010,17 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             InStream_L.ReadText(StringRead_L);
 
             if StringRead_L <> '' then begin
-
-                LocationCode_L := EDIMgt_LC.GetNextToken(StringRead_L, ConstSeparator_L);
-                EAN_L := EDIMgt_LC.GetNextToken(StringRead_L, ConstSeparator_L);
-                QtyCount_L := EDIMgt_LC.GetNextToken(StringRead_L, ConstSeparator_L);
-                PhysInventoryDate_L := EDIMgt_LC.GetNextToken(StringRead_L, ConstSeparator_L);
-                PhysInventoryTime_L := EDIMgt_LC.GetNextToken(StringRead_L, ConstSeparator_L);
-                RespEmployee_L := EDIMgt_LC.GetNextToken(StringRead_L, ConstSeparator_L);
-                ShelfBinCode_L := EDIMgt_LC.GetNextToken(StringRead_L, ConstSeparator_L);
+                StringReadSmall := CopyStr(StringRead_L, 1, 1024);
+                LocationCode_L := CopyStr(EDIMgt_LC.GetNextToken(StringReadSmall, ConstSeparator_L), 1, 10);
+                EAN_L := CopyStr(EDIMgt_LC.GetNextToken(StringReadSmall, ConstSeparator_L), 1, 10);
+                QtyCount_L := CopyStr(EDIMgt_LC.GetNextToken(StringReadSmall, ConstSeparator_L), 1, 10);
+                PhysInventoryDate_L := CopyStr(EDIMgt_LC.GetNextToken(StringReadSmall, ConstSeparator_L), 1, 10);
+                PhysInventoryTime_L := CopyStr(EDIMgt_LC.GetNextToken(StringReadSmall, ConstSeparator_L), 1, 10);
+                RespEmployee_L := CopyStr(EDIMgt_LC.GetNextToken(StringReadSmall, ConstSeparator_L), 1, 10);
+                ShelfBinCode_L := CopyStr(EDIMgt_LC.GetNextToken(StringReadSmall, ConstSeparator_L), 1, 10);
 
                 if not HeaderCreated_L then begin
+                    Date_L := 0D;
                     CreateNewPhysInvRecording(FileName_P, PhysInventoryOrderHeader_PT, PhysInvtRecordingHeader_LT, Date_L, ShelfBinCode_L, LocationCode_L);
                     HeaderCreated_L := true;
                 end;

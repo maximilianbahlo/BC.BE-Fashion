@@ -274,7 +274,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
             action("BET FN I&mport Recording Lines_FN")
             {
                 ApplicationArea = Warehouse;
-                Caption = 'Import Recording Lines';
+                Caption = 'Import Recording Lines (Fashion)';
                 Ellipsis = true;
                 Image = Import;
                 ToolTip = 'Import a list of counted inventory items from a file.';
@@ -286,6 +286,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                     // ImportPhysInvtRecording: XMLport "Import Phys. Invt. Recording";
                     PhysInventoryMgt_LC: Codeunit "BET FN Physical Inventory Mgt";
                 begin
+                    Rec.TestField("Order No.");
                     PhysInventoryOrderHeader_LT.Get(Rec."Order No.");
                     PhysInventoryMgt_LC.ImportPhysInventoryFile('', false, false, false, false, PhysInventoryOrderHeader_LT, Rec);
                     exit;
