@@ -1256,6 +1256,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
         BETFNPullBackScanRequest.Reset();
         BETFNPullBackScanRequest.SetRange("Document No.", TransferHeader."BET FN Source No");
+        BETFNPullBackScanRequest.SetRange("From Location Code", TransferHeader."Transfer-from Code");
         BETFNPullBackScanRequest.LockTable();
 
         if BETFNPullBackScanRequest.FindFirst() then begin
