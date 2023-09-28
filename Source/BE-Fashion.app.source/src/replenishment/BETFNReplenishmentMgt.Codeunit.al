@@ -948,7 +948,13 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     var
         PurchLine_LT: Record "Purchase Line";
         NextLine_L: Integer;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreatePurchaseLine(PurchHeader_PT, ReplenishmentLine_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         PurchLine_LT.Reset();
         PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
         PurchLine_LT.SetRange("Document Type", PurchHeader_PT."Document Type");
@@ -956,6 +962,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
         PurchLine_LT.SetRange("No.", ReplenishmentLine_PT."Item No.");
         PurchLine_LT.SetRange("Variant Code", ReplenishmentLine_PT."Variant Code");
+        
         if not PurchLine_LT.FindSet(true) then begin
             PurchLine_LT.Reset();
             PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
@@ -1523,6 +1530,11 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterModifySalesLine(BETFNReplenishmentLine: Record "BET FN Replenishment Line"; SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreatePurchaseLine(PurchaseHeader: Record "Purchase Header"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var IsHandled: Boolean)
     begin
     end;
 }
