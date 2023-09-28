@@ -18,7 +18,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         CurrentGlobalLanguage: Integer;
     begin
         CurrentGlobalLanguage := GlobalLanguage;
-        AssistedSetup.InsertAssistedSetup(SetupTxt, SetupTxt, SetupTxt, 1000, ObjectType::Page, Page::"BET FN Fashion Setup Wizard",
+        AssistedSetup.InsertAssistedSetup(SetupTxt, SetupTxt, SetupTxt, 5, ObjectType::Page, Page::"BET FN Fashion Setup Wizard",
         "Assisted Setup Group"::"BET FN Setup BEFashion", '', "Video Category"::Uncategorized, '');
         GlobalLanguage(Language.GetDefaultApplicationLanguageId());
         AssistedSetup.AddTranslationForSetupObjectDescription(Enum::"Guided Experience Type"::"Assisted Setup", ObjectType::Page, Page::"BET FN Fashion Setup Wizard", Language.GetDefaultApplicationLanguageId(), SetupTxt);
@@ -41,6 +41,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         end;
 
     end;
+
     /// <summary>
     /// OpenWizardNotif.
     /// </summary>
@@ -67,6 +68,48 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
     end;
 
     /// <summary>
+    /// CreateFNItemHierarchy.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    procedure CreateFNItemHierarchy(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+        BETFNFashionSetup."Division used" := Checkstatus;
+        BETFNFashionSetup."Main Waregroups used" := Checkstatus;
+        BETFNFashionSetup."Use Item Category" := Checkstatus;
+    end;
+
+    /// <summary>
+    /// SetUseFNItemVariant.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    procedure SetUseFNItemVariant(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+        BETFNFashionSetup."Use FN Item Variant" := Checkstatus;
+    end;
+
+    /// <summary>
+    /// SetUseBrands.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    procedure SetUseBrands(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+        BETFNFashionSetup."Brands used" := Checkstatus;
+    end;
+
+    /// <summary>
+    /// SetUseColourSeasons.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    procedure SetUseColourSeasons(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+        BETFNFashionSetup."Use Colour Seasons" := Checkstatus;
+    end;
+
+    /// <summary>
     /// StepTwoSettingsTurn.
     /// </summary>
     /// <param name="Checkstatus">Boolean.</param>
@@ -76,6 +119,46 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         BETFNFashionSetup."Use Order Type (Variable) Pur." := Checkstatus;
         BETFNFashionSetup."Check PO Exp. Rec. Date" := Checkstatus;
         BETFNFashionSetup."Check PO Order Date" := Checkstatus;
+        BETFNFashionSetup."Check Purch Doc. Ret. Reason" := Checkstatus;
+    end;
+
+    /// <summary>
+    /// SetUseOrderTypePurchase.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    procedure SetUseOrderTypePurchase(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+        BETFNFashionSetup."Use Order Type (Variable) Pur." := Checkstatus;
+    end;
+
+    /// <summary>
+    /// SetCheckPOExpRecDate.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    procedure SetCheckPOExpRecDate(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+        BETFNFashionSetup."Check PO Exp. Rec. Date" := Checkstatus;
+    end;
+
+    /// <summary>
+    /// SetCheckPOOrderDate.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    procedure SetCheckPOOrderDate(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+        BETFNFashionSetup."Check PO Order Date" := Checkstatus;
+    end;
+
+    /// <summary>
+    /// SetCheckPurchDocRetReason.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    procedure SetCheckPurchDocRetReason(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
         BETFNFashionSetup."Check Purch Doc. Ret. Reason" := Checkstatus;
     end;
 
@@ -94,9 +177,60 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
     end;
 
     /// <summary>
+    /// SetUseOrderTypeSales.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    procedure SetUseOrderTypeSales(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+        BETFNFashionSetup."Use Order Type (Variable) Sal." := Checkstatus;
+    end;
+
+    /// <summary>
+    /// SetCheckSalesDocRetReason.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    procedure SetCheckSalesDocRetReason(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+        BETFNFashionSetup."Check Sales Doc. Ret. Reason" := Checkstatus;
+    end;
+
+    /// <summary>
+    /// SetCheckSalesDocUnitPrice.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    procedure SetCheckSalesDocUnitPrice(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+        BETFNFashionSetup."Check Sales Doc. Unit Price" := Checkstatus;
+    end;
+
+    /// <summary>
+    /// SetCheckWhseShipStatus.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    procedure SetCheckWhseShipStatus(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+        BETFNFashionSetup."Check Whse. Ship. Status" := Checkstatus;
+    end;
+
+    /// <summary>
+    /// SetCheckWhseShipAgent.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    procedure SetCheckWhseShipAgent(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+        BETFNFashionSetup."Check Whse. Ship Ship. Agent" := Checkstatus;
+    end;
+
+    /// <summary>
     /// StepFourSettingsTurn.
     /// </summary>
     /// <param name="Checkstatus">Boolean.</param>
+    [Obsolete('#27531 Replaced with demo data module', '22.5')]
     procedure CreateOrderTypeSales(Checkstatus: Boolean)
     var
         BETFNOrderType: Record "BET FN Order Type";
@@ -115,6 +249,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
     /// CreateOrderTypePurchase.
     /// </summary>
     /// <param name="Checkstatus">Boolean.</param>
+    [Obsolete('#27531 Replaced with demo data module', '22.5')]
     procedure CreateOrderTypePurchase(Checkstatus: Boolean)
     var
         BETFNOrderType: Record "BET FN Order Type";
@@ -321,7 +456,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         Clear(NoSeries);
         CreateNoSeriesCode(NoSeries, 'UMSSCAN', 'Nummernserie UMSSCAN', true, false, 'UMSSCAN00001', '');
         BETFNFashionSetup."Restacking Scan Nos." := NoSeries.Code;
-        
+
         Clear(NoSeries);
         CreateNoSeriesCode(NoSeries, 'LAGBEW', 'Nummernserie Lagerbewertungen', true, false, 'LBW000001', '');
         BETFNFashionSetup."Inventory Valuation Nos." := NoSeries.Code;
@@ -332,7 +467,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
             BETFNCommissionSetup.Init();
             BETFNCommissionSetup.Insert();
         end;
-        
+
         Clear(NoSeries);
         CreateNoSeriesCode(NoSeries, 'PROV', 'Provision', true, false, 'P000001', '');
         BETFNCommissionSetup."Commission Nos." := 'PROV';
@@ -372,7 +507,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         Clear(NoSeries);
         CreateNoSeriesCode(NoSeries, 'DEFIC', 'Nummernserie Mängelliste', true, false, 'DEFIC00001', '');
         BETFNFashionSetup."Deficiency Nos." := NoSeries.Code;
-        
+
         Clear(NoSeries);
         CreateNoSeriesCode(NoSeries, 'DEFICTMPLT', 'Nummernserie Mängellisten Vorlagen', true, false, 'DEFICT0001', '');
         BETFNFashionSetup."Deficiency Tmplt Nos." := NoSeries.Code;
@@ -406,6 +541,78 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         WarehouseSetup."Receipt Posting Policy" := WarehouseSetup."Receipt Posting Policy"::"Stop and show the first posting error";
         WarehouseSetup."Shipment Posting Policy" := WarehouseSetup."Shipment Posting Policy"::"Stop and show the first posting error";
         WarehouseSetup.Modify();
+    end;
+
+    /// <summary>
+    /// CompleteWhseDocuments.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    procedure CompleteWhseDocuments(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+        BETFNFashionSetup."Complete Whse. Receipts" := Checkstatus;
+        BETFNFashionSetup."Complete Whse. Shipment" := Checkstatus;
+        BETFNFashionSetup."Complete Transfer Order" := Checkstatus;
+    end;
+
+    /// <summary>
+    /// SetInitWhseQtyToShip.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    procedure SetInitWhseQtyToShip(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+        BETFNFashionSetup."Init. Whse. Qty. to Ship" := Checkstatus;
+    end;
+
+    /// <summary>
+    /// SetNegativInventoryAllowed.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    procedure SetNegativInventoryAllowed(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+        BETFNFashionSetup."Negativ Inventory allowed" := Checkstatus;
+    end;
+
+    /// <summary>
+    /// SetPostDirectTransferWithFN.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    procedure SetPostDirectTransferWithFN(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+        BETFNFashionSetup."Post direct Transfer with FN" := Checkstatus;
+    end;
+
+    /// <summary>
+    /// SetReductionRealizedByTransfer.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    procedure SetReductionRealizedByTransfer(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+        BETFNFashionSetup."Reduction realized by transfer" := Checkstatus;
+    end;
+
+    /// <summary>
+    /// SetPostingPolicies.
+    /// </summary>
+    /// <param name="Checkstatus">Boolean.</param>
+    procedure SetPostingPolicies(Checkstatus: Boolean)
+    var
+        WarehouseSetup: Record "Warehouse Setup";
+    begin
+        if Checkstatus then begin
+            if not WarehouseSetup.Get() then begin
+                WarehouseSetup.Init();
+                WarehouseSetup.Insert();
+            end;
+
+            WarehouseSetup."Receipt Posting Policy" := WarehouseSetup."Receipt Posting Policy"::"Stop and show the first posting error";
+            WarehouseSetup."Shipment Posting Policy" := WarehouseSetup."Shipment Posting Policy"::"Stop and show the first posting error";
+            WarehouseSetup.Modify();
+        end;
     end;
 
     /// <summary>

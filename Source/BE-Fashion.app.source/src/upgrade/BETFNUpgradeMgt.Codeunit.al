@@ -90,6 +90,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpdatePropertyTextDescription();
             UpgradeTagMgt.SetUpgradeTag(GetUpdatePropertyTextDescriptionTag());
         end;
+
+        // Disable Checklist Setup
+        if not UpgradeTagMgt.HasUpgradeTag(GetDisableChecklistSetupTag()) then begin
+            DisableChecklistSetup();
+            UpgradeTagMgt.SetUpgradeTag(GetDisableChecklistSetupTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -555,6 +561,22 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion
 
+    #region Checklist Setup
+    procedure DisableChecklistSetup()
+    var
+        Checklist: Codeunit Checklist;
+    begin
+        Checklist.MarkChecklistSetupAsDone();
+    end;
+
+    local procedure GetDisableChecklistSetupTag(): Code[250]
+    begin
+        // #27531
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-27531-GuidedExperience-20230924');
+    end;
+    #endregion
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", "OnGetPerCompanyUpgradeTags", '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
@@ -573,6 +595,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetMoveAzBlobStorageKeysToIsolatedStorageTag());
         PerCompanyUpgradeTags.Add(GetUpdateVendorColourDescriptionTag());
         PerCompanyUpgradeTags.Add(GetUpdatePropertyTextDescriptionTag());
+        PerCompanyUpgradeTags.Add(GetDisableChecklistSetupTag());
     end;
 
 }

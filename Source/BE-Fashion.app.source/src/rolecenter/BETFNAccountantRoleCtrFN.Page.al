@@ -26,10 +26,6 @@ page 5232604 "BET FN Accountant Role Ctr FN"
                 {
                     ApplicationArea = All;
                 }
-            }
-            group(Control1900724708)
-            {
-                ShowCaption = false;
                 part(Control1907692008; "My Customers")
                 {
                     ApplicationArea = All;

@@ -161,11 +161,10 @@ codeunit 5079286 "BET FN License Check Mgt"
         ClientTypeManagement: Codeunit "Client Type Management";
     begin
         // Skip notification if a fashion setup is already existing
-        // if not EnvironmentInfo.IsSandbox() then // dev
         if FashionSetupExisting() then
             exit;
 
-        if not AreNotificationsSupported() then
+        if not GuiAllowed then
             exit(false);
 
         if ClientTypeManagement.GetCurrentClientType() in [ClientType::Tablet, ClientType::Phone] then
@@ -209,22 +208,6 @@ codeunit 5079286 "BET FN License Check Mgt"
         exit(RoleCenterNotifications."BET FN Evaluation Notif State"::Disabled);
     end;
 
-    local procedure AreNotificationsSupported(): Boolean
-    var
-        EnvironmentInfo: Codeunit "Environment Information";
-    begin
-        if not GuiAllowed then
-            exit(false);
-
-        if not EnvironmentInfo.IsSaaS() then
-            exit(false);
-
-        if EnvironmentInfo.IsSandbox() then
-            exit(false);
-
-        exit(true);
-    end;
-
     local procedure CreateAndSendEvaluationNotification()
     var
         EvaluationNotification: Notification;
@@ -237,6 +220,7 @@ codeunit 5079286 "BET FN License Check Mgt"
         EvaluationNotification.Scope := NotificationScope::LocalScope;
         EvaluationNotification.AddAction(
           EvaluationNotificationLinkTxt, Codeunit::"BET FN License Check Mgt", 'EvaluationNotificationAction');
+        EvaluationNotification.AddAction(DontShowThisAgainMsg, CODEUNIT::"Role Center Notification Mgt.", 'DisableSandboxNotification');
         EvaluationNotification.Send();
     end;
 
@@ -359,4 +343,5 @@ codeunit 5079286 "BET FN License Check Mgt"
         EvaluationNotificationLinkTxt: Label 'Set up a BE-Fashion company';
         EvaluationNotificationIdTxt: Label '307bc1ca-1cac-45d0-9db7-30ae73d3f8a1', Locked = true;
         PartnerAgreementNotAcceptedErr: Label 'Partner Agreement has not been accepted.';
+        DontShowThisAgainMsg: Label 'Don''t show this again.';
 }

@@ -40,11 +40,11 @@ codeunit 5079291 "BET FN Checklist Mgt"
 
         DocumentFooterSetupShortTitleTxt: Label 'Document Footer';
         DocumentFooterSetupTitleTxt: Label 'Document Footer Setup';
-        DocumentFooterSetupDescriptionTxt: Label 'Definde report footers.';
+        DocumentFooterSetupDescriptionTxt: Label 'Define report footers.';
         DocumentFooterSetupKeywordsTxt: Label 'Document Footer';
 
-        FashionSetupShortTitleTxt: Label 'BE-Fashion';
-        FashionSetupTitleTxt: Label 'BE-Fashion Setup';
+        FashionSetupShortTitleTxt: Label 'BE-Fashion Settings';
+        FashionSetupTitleTxt: Label 'BE-Fashion Manual Setup';
         FashionSetupDescriptionTxt: Label 'Make general BE-Fashion settings.';
         FashionSetupKeywordsTxt: Label 'BE-Fashion';
 
@@ -130,7 +130,7 @@ codeunit 5079291 "BET FN Checklist Mgt"
       Page::"BET FN Document Foo Setup Lt", ManualSetupCategory::"BET FN BE-Fashion", DocumentFooterSetupKeywordsTxt);
 
         // Fashion Setup
-        GuidedExperience.InsertManualSetup(FashionSetupTitleTxt, FashionSetupShortTitleTxt, FashionSetupDescriptionTxt, 3, ObjectType::Page,
+        GuidedExperience.InsertManualSetup(FashionSetupTitleTxt, FashionSetupShortTitleTxt, FashionSetupDescriptionTxt, 15, ObjectType::Page,
       Page::"BET FN Fashion Setup", ManualSetupCategory::"BET FN BE-Fashion", FashionSetupKeywordsTxt);
 
         // Print Container Setup
