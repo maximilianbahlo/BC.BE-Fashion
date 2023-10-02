@@ -4,6 +4,10 @@
 /// </summary>
 table 5079232 "BET FN Job Queue Stats Fld No"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#27632 - Job Queue Statistic will be removed.';
+    ObsoleteTag = '22.5';
+
     Caption = 'Job Queue Statistic';
     DataClassification = CustomerContent;
 

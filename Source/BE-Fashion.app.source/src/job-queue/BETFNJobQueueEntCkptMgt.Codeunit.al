@@ -4,6 +4,9 @@
 /// </summary>
 codeunit 5407710 "BET FN Job Queue Ent Ckpt Mgt"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#27632 - Job Queue Entries Cockpit will be removed.';
+    ObsoleteTag = '22.5';
 
     trigger OnRun()
     begin

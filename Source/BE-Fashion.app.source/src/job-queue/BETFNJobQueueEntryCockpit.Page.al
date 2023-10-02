@@ -4,12 +4,16 @@
 /// </summary>
 page 5079442 "BET FN Job Queue Entry Cockpit"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#27632 - Job Queue Entries Cockpit will be removed.';
+    ObsoleteTag = '22.5';
+
     ApplicationArea = All;
     Caption = 'Job Queue Entry Cockpit';
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Job Queue Entry Cockpit";
-    UsageCategory = Lists;
+    UsageCategory = None;
     SourceTableTemporary = true;
     SourceTableView = SORTING("Job Queue Category Code");
 

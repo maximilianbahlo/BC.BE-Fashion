@@ -100,6 +100,11 @@ page 5232705 "BET FN Control Lines Job Queue"
                 Tooltip = 'Job Queue Entries Cockpit';
                 Image = CollapseDepositLines;
                 RunObject = Page "BET FN Job Queue Entry Cockpit";
+                ObsoleteState = Pending;
+                ObsoleteReason = '#27632 - Job Queue Entries Cockpit will be removed.';
+                ObsoleteTag = '22.5';
+                Visible = false;
+                Enabled = false;
             }
         }
         area(navigation)

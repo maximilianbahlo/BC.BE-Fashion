@@ -4,10 +4,14 @@
 /// </summary>
 page 5407553 "BET FN Job Queue Statistic"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#27632 - Job Queue Statistic will be removed.';
+    ObsoleteTag = '22.5';
+
     // BEDAV CLI 29.08.16 Fkt. FieldLookUp auskommentiert -> TODO nach Merge 2017
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Job Queue Statistic';
     DeleteAllowed = false;
     Editable = false;

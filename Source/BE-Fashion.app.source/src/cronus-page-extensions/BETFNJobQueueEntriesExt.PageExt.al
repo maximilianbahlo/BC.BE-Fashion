@@ -14,6 +14,11 @@ pageextension 5079246 "BET FN Job Queue Entries Ext" extends "Job Queue Entries"
                 Caption = 'Job Queue Entries Cockpit';
                 Tooltip = 'Job Queue Entries Cockpit';
                 Image = CollapseDepositLines;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#27632 - Job Queue Entries Cockpit will be removed.';
+                ObsoleteTag = '22.5';
+                Visible = false;
+                Enabled = false;
 
                 trigger OnAction()
                 var
@@ -29,6 +34,9 @@ pageextension 5079246 "BET FN Job Queue Entries Ext" extends "Job Queue Entries"
         {
             actionref("BET FN Job Queue Entries Cockpit_Promoted"; "BET FN Job Queue Entries Cockpit")
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#27632 - Job Queue Entries Cockpit will be removed.';
+                ObsoleteTag = '22.5';
             }
         }
     }

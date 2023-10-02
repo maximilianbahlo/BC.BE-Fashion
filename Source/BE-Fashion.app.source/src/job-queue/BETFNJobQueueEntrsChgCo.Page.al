@@ -4,8 +4,12 @@
 /// </summary>
 page 5407552 "BET FN Job Queue Entrs Chg Co "
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#27632 - Job Queue Entries Change Company will be removed.';
+    ObsoleteTag = '22.5';
+
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     AutoSplitKey = false;
     Caption = 'Fashion Job Queue Entries';
     DataCaptionExpression = ThisCompany_G;
@@ -323,6 +327,14 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
     actions
     {
     }
+
+    trigger OnOpenPage()
+    var
+        JobQueueEntry: Record "Job Queue Entry";
+    begin
+        SetCompany(CompanyName());
+        SetRec(JobQueueEntry);
+    end;
 
     var
         ThisCompany_G: Text;

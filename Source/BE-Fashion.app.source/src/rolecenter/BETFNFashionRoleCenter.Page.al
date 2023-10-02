@@ -2951,6 +2951,11 @@ page 5232620 "BET FN Fashion Role Center"
                     Tooltip = 'Job Queue Statistic';
                     Image = Statistics;
                     RunObject = Page "BET FN Job Queue Statistic";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#27632 - Job Queue Statistic will be removed.';
+                    ObsoleteTag = '22.5';
+                    Visible = false;
+                    Enabled = false;
                 }
             }
             group("Control Lines")
