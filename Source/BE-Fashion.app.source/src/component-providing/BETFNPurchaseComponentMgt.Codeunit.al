@@ -898,7 +898,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
         BOMComponent.Reset();
         BOMComponent.SetRange("Parent Item No.", PurchaseLine."No.");
-        BOMComponent.SetRange("Variant Code", PurchaseLine."Variant Code");
+        BOMComponent.SetRange("BET FN Parent Variant Code", PurchaseLine."Variant Code");
         OnAfterFilterBomComponent(BOMComponent);
         if BOMComponent.IsEmpty() then
             exit;
