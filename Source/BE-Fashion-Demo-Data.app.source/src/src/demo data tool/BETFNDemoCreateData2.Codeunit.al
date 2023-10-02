@@ -68,6 +68,10 @@ codeunit 50501 "BET FN Demo Create Data 2"
 
         Codeunit.Run(Codeunit::"BET FN Create Country/Region");
 
+        Codeunit.Run(Codeunit::"BET FN Create Shipment Method");
+
+        Codeunit.Run(Codeunit::"BET FN Create SalesPn/Purch");
+
         Codeunit.Run(Codeunit::"BET FN Create Vendor");
 
         Codeunit.Run(Codeunit::"BET FN Create Agencies Assg");

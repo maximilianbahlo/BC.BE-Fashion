@@ -68,7 +68,7 @@ codeunit 50534 "BET FN Create Vendor"
         Vendor."Location Code" := LocationCode;
         Vendor."Address 2" := Address2;
         Vendor.County := County;
-        Vendor."BET FN Use Vendor Colours" := true;
+        // Vendor."BET FN Use Vendor Colours" := true;
 
         if PreviousCurrencyCode = CurrencyCode then
             Counter := Counter + 1

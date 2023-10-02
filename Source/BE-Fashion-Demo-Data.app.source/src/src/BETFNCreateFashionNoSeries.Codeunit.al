@@ -391,6 +391,6 @@ codeunit 50518 "BET FN Create Fashion NoSeries"
         Clear(NoSeries);
         CreateNoSeriesCode(NoSeries, 'WG290', 'OPTIK', true, true, '230-0000', '230-9999');
         Clear(NoSeries);
-        CreateNoSeriesCode(NoSeries, 'ARTIKEL', 'Fashion Artikel', true, true, '5000000', '');
+        CreateNoSeriesCode(NoSeries, 'FN-ARTIKEL', 'Fashion Artikel', true, true, '5000000', '');
     end;
 }

@@ -34,7 +34,6 @@ codeunit 92027 "BET FN Library - Freight Costs"
     begin
         ShipmentMethod.Init();
         ShipmentMethod.Code := LibraryUtility.GenerateRandomCode(ShipmentMethod.FieldNo(Code), Database::"Shipment Method");
-        ;
         ShipmentMethod."BET FN Calculate Freight" := true;
         ShipmentMethod.Insert();
     end;

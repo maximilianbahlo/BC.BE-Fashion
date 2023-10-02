@@ -283,7 +283,8 @@ codeunit 50516 "BET FN Create Fashion Document"
         Client.Get(URLText, Response);
         Response.Content().ReadAs(InStream);
         FashionDocument.Media.ImportStream(InStream, FileName);
-        FashionDocument.Validate("Show in Colours Assigned", ShowInColoursAssigned);
+        if ShowInColoursAssigned then
+            FashionDocument.Validate("Show in Colours Assigned", ShowInColoursAssigned);
         FashionDocument.Insert(true);
         FashionDocument.Validate("Default Picture", DefaultPicture);
         FashionDocument.Modify(true);
