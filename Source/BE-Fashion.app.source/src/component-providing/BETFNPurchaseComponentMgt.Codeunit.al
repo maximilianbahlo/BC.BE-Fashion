@@ -210,8 +210,10 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             exit;
 
         Item_LT.Get(PurchaseLine_PT."No.");
-        if Item_LT."Production BOM No." = '' then
-            exit;
+
+        if not ProvidingSetup_LT."Enable Standard Bom Component" then
+            if Item_LT."Production BOM No." = '' then
+                exit;
 
         IsHandled := false;
         OnAfterCheckBeforeStart(PurchaseLine_PT, IsHandled);
