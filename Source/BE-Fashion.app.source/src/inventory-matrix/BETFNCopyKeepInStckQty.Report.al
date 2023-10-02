@@ -299,6 +299,8 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
             BETFNKeepInStockQties.Init();
             BETFNKeepInStockQties.TransferFields(BETFNKeepInStockQtiesCopyFrom);
             BETFNKeepInStockQties.Validate("Location Code", LocationCode);
+
+            OnBeforeInsertKeepInStockQtyFromCopyLine(BETFNKeepInStockQties, BETFNKeepInStockQtiesCopyFrom, LocationCode);
             BETFNKeepInStockQties.Insert(true);
 
             SetEndingDateOnExistingKeepInStockQtyLines(BETFNKeepInStockQtiesCopyFrom)
@@ -326,5 +328,10 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
             BETFNKeepInStockQties2.Validate("Ending Date", CalcDate('<-1D>', BETFNKeepInStockQties."Starting Date"));
             BETFNKeepInStockQties2.Modify(true);
         until BETFNKeepInStockQties2.Next() = 0;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertKeepInStockQtyFromCopyLine(var BETFNKeepInStockQties: Record "BET FN Keep In Stock Qties"; BETFNKeepInStockQtiesCopyFrom: Record "BET FN Keep In Stock Qties"; LocationCode: Code[10])
+    begin
     end;
 }

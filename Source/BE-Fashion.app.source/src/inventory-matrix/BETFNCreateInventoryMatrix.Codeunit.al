@@ -1327,6 +1327,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
                                 if InventoryMatrixFilter_PT."Ending Date Keep in Stock Qty." <> 0D then
                                     KeepinStockQuantities_LT."Ending Date" := InventoryMatrixFilter_PT."Ending Date Keep in Stock Qty.";
+
+                                OnBeforeCreateKeepInStockQty(KeepinStockQuantities_LT, InventoryMatrix_PT, InventoryMatrixFilter_PT);
                                 KeepinStockQuantities_LT.Insert(true);
 
                                 SetEndingDateOnExistingKeepInStockQtyLines(KeepinStockQuantities_LT);
@@ -1362,6 +1364,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
                                 KeepinStockQuantities_LT."Item No." := InventoryMatrix_PT."Item No.";
                                 KeepinStockQuantities_LT."Variant Code" := '';
                                 KeepinStockQuantities_LT."Location Code" := InventoryMatrix_PT."Location Code";
+
+                                OnBeforeCreateKeepInStockQty2(KeepinStockQuantities_LT, InventoryMatrix_PT, InventoryMatrixFilter_PT);
                                 KeepinStockQuantities_LT.Insert(true);
                             end;
 
@@ -1864,6 +1868,16 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
     #region Events
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFieldKeepInStockQtyIsEditable(var InventoryMatrixRec_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; FieldNo_P: Integer; var IsEditable: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateKeepInStockQty(var BETFNKeepinStockQties: Record "BET FN Keep In Stock Qties"; InventoryMatrix: Record "BET FN Inventory Matrix"; InventoryMatrixFilter: Record "BET FN Inventory Matrix")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateKeepInStockQty2(var BETFNKeepinStockQties: Record "BET FN Keep In Stock Qties"; InventoryMatrix: Record "BET FN Inventory Matrix"; InventoryMatrixFilter: Record "BET FN Inventory Matrix")
     begin
     end;
     #endregion Events
