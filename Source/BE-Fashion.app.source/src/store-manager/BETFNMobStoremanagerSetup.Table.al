@@ -169,6 +169,11 @@ table 5079317 "BET FN Mob Storemanager Setup"
             DataClassification = CustomerContent;
         }
         #endregion Job Queues
+        field(32; "Price Notif. auto complete"; Boolean)
+        {
+            Caption = 'Price Notif. auto complete';
+            DataClassification = CustomerContent;
+        }
     }
 
     keys

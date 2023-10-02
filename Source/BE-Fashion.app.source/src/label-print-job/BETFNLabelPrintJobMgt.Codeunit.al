@@ -843,9 +843,11 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         LabelPrintJobHeader_PT.Status := LabelPrintJobHeader_PT.Status::Printed;
         LabelPrintJobHeader_PT.Modify();
 
+        // [price-management]
+        CompletePriceNotifications(LabelPrintJobHeader_PT);
+
         OnAfterPrintLabelPrintJob(LabelPrintJobHeader_PT, HideDialog_P);
     end;
-
 
     procedure Preview(var LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header")
     var
@@ -1415,11 +1417,13 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
         BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line";
         BETFNPostedPriceMgtHeader: Record "BET FN Posted Price Mgt Header";
+        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
         BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
         CustomerPriceGroup: Record "Customer Price Group";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         UserSetup: Record "User Setup";
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
         BETFNLabelPrintJob: Page "BET FN Label Print Job";
         CustPriceGroup: Code[10];
@@ -1441,13 +1445,20 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         UserSetup.Get(UserId);
         UserSetup.TestField("BET FN Default Printer Name");
 
+        //Use source fields from BET FN Price Notif. Entry (5079319)
+        BETFNPriceNotifEntry.Reset();
+        BETFNPriceNotifEntry.SetCurrentKey("Location Code", "Document No.", "Item No.", "Colour Code");
+        BETFNPriceNotifEntry.SetRange("Location Code", BETFNHelpersGeneral.GetDefaultLocation(CopyStr(UserId(), 1, 50), true));
+        BETFNPriceNotifEntry.SetRange("Entry No.", BETFNPriceNotifBuffer."Source Entry No.");
+        BETFNPriceNotifEntry.FindFirst(); // must exist
+
         BETFNLabelPrintJobHeader.Reset();
-        BETFNLabelPrintJobHeader.SetRange("Source Type", Database::"BET FN Price Notif. Buffer");
-        BETFNLabelPrintJobHeader.SetRange("Source No.", Format(BETFNPriceNotifBuffer."Entry No."));
+        BETFNLabelPrintJobHeader.SetRange("Source Type", Database::"BET FN Price Notif. Entry");
+        BETFNLabelPrintJobHeader.SetRange("Source No.", Format(BETFNPriceNotifEntry."Entry No."));
         BETFNLabelPrintJobHeader.LockTable();
         if BETFNLabelPrintJobHeader.IsEmpty() then begin
             Clear(BETFNLabelPrintJobHeader);
-            BETFNLabelPrintJobMgt.CreateLabelPrintJobHeader(BETFNLabelPrintJobHeader, Database::"BET FN Price Notif. Buffer", 0, Format(BETFNPriceNotifBuffer."Entry No."), Item."BET FN Label Type", UserSetup."BET FN Default Printer Name", BETFNPriceNotifBuffer."Location Code",
+            BETFNLabelPrintJobMgt.CreateLabelPrintJobHeader(BETFNLabelPrintJobHeader, Database::"BET FN Price Notif. Entry", 0, Format(BETFNPriceNotifEntry."Entry No."), Item."BET FN Label Type", UserSetup."BET FN Default Printer Name", BETFNPriceNotifBuffer."Location Code",
             CustomerPriceGroup."BET FN Currency Code", BETFNLabelPrintJobHeader."Sales Type"::"Customer Price Group", CustomerPriceGroup.Code, WorkDate());
 
             ItemVariant.Reset();
@@ -1455,7 +1466,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
             ItemVariant.SetRange("BET FN Colour", BETFNPriceNotifBuffer."Colour Code");
             if ItemVariant.FindSet(true) then
                 repeat
-                    BETFNLabelPrintJobMgt.CreateLabelPrintJobLine(BETFNLabelPrintJobHeader, BETFNLabelPrintJobLine, LineNo, Database::"BET FN Price Notif. Buffer", 0, Format(BETFNPriceNotifBuffer."Entry No."), 0, 0, BETFNPriceNotifBuffer."Item No.", ItemVariant.Code, '',
+                    BETFNLabelPrintJobMgt.CreateLabelPrintJobLine(BETFNLabelPrintJobHeader, BETFNLabelPrintJobLine, LineNo, Database::"BET FN Price Notif. Entry", 0, Format(BETFNPriceNotifEntry."Entry No."), 0, 0, BETFNPriceNotifBuffer."Item No.", ItemVariant.Code, '',
                      BETFNPriceNotifBuffer.Inventory, BETFNPriceNotifBuffer."Location Code", '', '', BETFNPriceNotifBuffer."New Gross Sales Price", BETFNPriceNotifBuffer."New Gross Sales Price", '');
                     LineNo += 10000;
                 until ItemVariant.Next() = 0;
@@ -1470,6 +1481,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     var
         BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
         BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line";
+        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
         BETFNPostedPriceMgtHeader: Record "BET FN Posted Price Mgt Header";
         BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
         CustomerPriceGroup: Record "Customer Price Group";
@@ -1501,13 +1513,17 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 UserSetup.Get(UserId);
                 UserSetup.TestField("BET FN Default Printer Name");
 
+                // Use Source Fields from "BET FN Price Notif. Entry", because is not an temporary table
+                BETFNPriceNotifEntry.Reset();
+                BETFNPriceNotifEntry.Get(BETFNPriceNotifBuffer."Source Entry No."); //must exist
+
                 BETFNLabelPrintJobHeader.Reset();
-                BETFNLabelPrintJobHeader.SetRange("Source Type", Database::"BET FN Price Notif. Buffer");
-                BETFNLabelPrintJobHeader.SetRange("Source No.", Format(BETFNPriceNotifBuffer."Entry No."));
+                BETFNLabelPrintJobHeader.SetRange("Source Type", Database::"BET FN Price Notif. Entry");
+                BETFNLabelPrintJobHeader.SetRange("Source No.", Format(BETFNPriceNotifEntry."Entry No."));
                 BETFNLabelPrintJobHeader.LockTable();
                 if BETFNLabelPrintJobHeader.IsEmpty() then begin
                     Clear(BETFNLabelPrintJobHeader);
-                    CreateLabelPrintJobHeader(BETFNLabelPrintJobHeader, Database::"BET FN Price Notif. Buffer", 0, Format(BETFNPriceNotifBuffer."Entry No."), Item."BET FN Label Type", UserSetup."BET FN Default Printer Name", BETFNPriceNotifBuffer."Location Code",
+                    CreateLabelPrintJobHeader(BETFNLabelPrintJobHeader, Database::"BET FN Price Notif. Entry", 0, Format(BETFNPriceNotifEntry."Entry No."), Item."BET FN Label Type", UserSetup."BET FN Default Printer Name", BETFNPriceNotifBuffer."Location Code",
                     CustomerPriceGroup."BET FN Currency Code", BETFNLabelPrintJobHeader."Sales Type"::"Customer Price Group", CustomerPriceGroup.Code, WorkDate());
 
                     ItemVariant.Reset();
@@ -1515,7 +1531,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                     ItemVariant.SetRange("BET FN Colour", BETFNPriceNotifBuffer."Colour Code");
                     if ItemVariant.FindSet(true) then
                         repeat
-                            CreateLabelPrintJobLine(BETFNLabelPrintJobHeader, BETFNLabelPrintJobLine, LineNo, Database::"BET FN Price Notif. Buffer", 0, Format(BETFNPriceNotifBuffer."Entry No."), 0, 0, BETFNPriceNotifBuffer."Item No.", ItemVariant.Code, '',
+                            CreateLabelPrintJobLine(BETFNLabelPrintJobHeader, BETFNLabelPrintJobLine, LineNo, Database::"BET FN Price Notif. Entry", 0, Format(BETFNPriceNotifEntry."Entry No."), 0, 0, BETFNPriceNotifBuffer."Item No.", ItemVariant.Code, '',
                             BETFNPriceNotifBuffer.Inventory, BETFNPriceNotifBuffer."Location Code", '', '', BETFNPriceNotifBuffer."New Gross Sales Price", BETFNPriceNotifBuffer."New Gross Sales Price", '');
                             LineNo += 10000;
                         until ItemVariant.Next() = 0;
@@ -1591,6 +1607,49 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         MyNotification.Message := StrSubstNo(DocCreatedMsg, BETFNLabelPrintJobHeader.TableCaption(), DocumentNo);
         MyNotification.Send();
     end;
+
+    /// <summary>
+    /// will Complete the Price Notification Entry automatically after printing the label if taht is specified in the Storemanager Setup.
+    /// [price-management]
+    /// </summary>
+    /// <param name="BETFNLabelPrintJobHeader"></param>
+    local procedure CompletePriceNotifications(BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header")
+    var
+        BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
+        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
+        BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line";
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+        SourceNoAsInteger: Integer;
+        LocationFilter: Text;
+        EvaluateErr: Label 'Could not evaluate the Source No. of the Label Print Job Line "%1"', Comment = '%1';
+    begin
+        BETFNMobStoremanagerSetup.Get();
+        if not BETFNMobStoremanagerSetup."Price Notif. auto complete" then
+            exit;
+
+        if BETFNLabelPrintJobHeader."Source Type" <> Database::"BET FN Price Notif. Entry" then
+            exit;
+
+        BETFNLabelPrintJobLine.Reset();
+        BETFNLabelPrintJobLine.SetRange("Document No.", BETFNLabelPrintJobHeader."No.");
+        BETFNLabelPrintJobLine.SetRange("Source Type", Database::"BET FN Price Notif. Entry");
+
+        if not BETFNLabelPrintJobLine.FindSet() then
+            exit;
+
+        BETFNPriceNotifEntry.LockTable();
+        LocationFilter := BETFNHelpersGeneral.GetDefaultLocation(CopyStr(UserId(), 1, 50), true);
+
+        repeat
+            BETFNPriceNotifEntry.Reset();
+            if not Evaluate(SourceNoAsInteger, BETFNLabelPrintJobLine."Source No.") then
+                Error(EvaluateErr);
+            BETFNPriceNotifEntry.Get(SourceNoAsInteger);
+            BETFNPriceNotifEntry.Validate(Status, BETFNPriceNotifEntry.Status::Completed);
+            BETFNPriceNotifEntry.Modify();
+        until BETFNLabelPrintJobLine.Next() = 0;
+    end;
+
 
     local procedure "#####Publisher Events#####"()
     begin

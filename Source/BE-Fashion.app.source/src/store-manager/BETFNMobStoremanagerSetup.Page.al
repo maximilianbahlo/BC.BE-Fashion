@@ -42,6 +42,10 @@ page 5407542 "BET FN Mob Storemanager Setup"
                     ObsoleteReason = '#26677 Pending - field will be reomved in future updates';
                     ObsoleteTag = '22.2';
                 }
+                field("Price Notif. auto complete"; Rec."Price Notif. auto complete")
+                {
+                    ToolTip = 'Specifies if a Price Notifications should automaticlly marked as "complete" after an Label Print Jobs was printed.';
+                }
             }
 
             group("Date formulas for cues")
