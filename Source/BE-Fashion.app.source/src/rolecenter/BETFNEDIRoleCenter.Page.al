@@ -31,6 +31,10 @@ page 5232615 "BET FN EDI Role Center"
                 {
                     ApplicationArea = All;
                 }
+            }
+            group(Control5079204)
+            {
+                ShowCaption = false;
                 part("<My Job Queue>"; "My Job Queue")
                 {
                     ApplicationArea = All;

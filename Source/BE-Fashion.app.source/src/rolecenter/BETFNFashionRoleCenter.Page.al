@@ -54,6 +54,10 @@ page 5232620 "BET FN Fashion Role Center"
                 {
                     ApplicationArea = All;
                 }
+            }
+            group(Control1900724708)
+            {
+                ShowCaption = false;
                 part(Control5079241; "Generic Chart")
                 {
                     ApplicationArea = All;

@@ -49,6 +49,10 @@ page 5407550 "BET FN IT Role Center"
                     Enabled = false;
                     Visible = false;
                 }
+            }
+            group(Control5079204)
+            {
+                ShowCaption = false;
                 part(Aufgabewarteschlangenposten; "My Job Queue")
                 {
                     ApplicationArea = All;
