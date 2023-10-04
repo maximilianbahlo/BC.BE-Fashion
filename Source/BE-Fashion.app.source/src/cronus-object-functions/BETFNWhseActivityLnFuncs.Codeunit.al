@@ -277,11 +277,18 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     end;
 
     local procedure SetValuesFromLineOnHeaders(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
+    var
+        Location: Record Location;
+        LocationCode: Code[10];
     begin
         //beterna SFI 14.04.20
         WarehouseActivityHeader_PT.FindSet();
         repeat
-            SetValuesFromLineOnHeader(WarehouseActivityHeader_PT);
+            LocationCode := WarehouseActivityHeader_PT."Location Code";
+            if LocationCode <> Location.Code then
+                Location.Get(LocationCode);
+            if Location."Directed Put-away and Pick" then
+                SetValuesFromLineOnHeader(WarehouseActivityHeader_PT);
         until WarehouseActivityHeader_PT.Next() = 0;
     end;
 
