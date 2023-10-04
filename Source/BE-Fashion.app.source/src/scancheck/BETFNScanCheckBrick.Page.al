@@ -98,11 +98,10 @@ page 5407685 "BET FN Scan Check Brick"
                     ApplicationArea = All;
                     Visible = VendorShipmentNoVis_G;
 
-                    // trigger OnValidate()
-                    // begin
-                    //     ScanCheckHeader_GT."Vendor Shipment No." := VendorShipmentNo_G;
-                    //     ScanCheckHeader_GT.Modify();
-                    // end;
+                    trigger OnValidate()
+                    begin
+                        ScanCheckHeader_GT.Modify();
+                    end;
                 }
                 field("Vendor Cr. Memo No."; ScanCheckHeader_GT."Vendor Cr. Memo No.")
                 {
@@ -111,11 +110,10 @@ page 5407685 "BET FN Scan Check Brick"
                     ApplicationArea = All;
                     Visible = VendorCrMemoNoVisible;
 
-                    // trigger OnValidate()
-                    // begin
-                    //     ScanCheckHeader_GT."Vendor Cr. Memo No." := VendorCrMemoNo;
-                    //     ScanCheckHeader_GT.Modify();
-                    // end;
+                    trigger OnValidate()
+                    begin
+                        ScanCheckHeader_GT.Modify();
+                    end;
                 }
             }
             group(Allgemein)
