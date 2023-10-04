@@ -852,6 +852,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         Item_LT.Get(SalesLine_PT."No.");
         GetWeights_FN(SalesLine_PT, Item_LT);
 
+        OnAfterVerifyFashionAttributes_FN(SalesLine_PT, CalledByFieldNo_P);
     end;
 
     procedure SetEANCode(var SalesLine_PT: Record "Sales Line"; xSalesLine_PT: Record "Sales Line")
@@ -1014,6 +1015,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckAvailabilityInSalesOrderLine_FN(SalesLine_PT: Record "Sales Line"; CurrFieldNo_P: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterVerifyFashionAttributes_FN(var SalesLine_PT: Record "Sales Line"; CalledByFieldNo_P: Integer)
     begin
     end;
 }
