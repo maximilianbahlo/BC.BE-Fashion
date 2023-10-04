@@ -27,6 +27,7 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
         CreateInvoice_L: Boolean;
         ReceiveReceiveAndCreateInvoiceLbl: Label '&Receive,Receive &and Create Invoice';
         PostReceiptQst: Label 'Do you want to post the receipt?';
+        LostVendorInvNoQst: Label 'Vendor Invoice No. will be lost if you post the Warehouse Receipt without creating an invoice. Do you want to continue anyway?';
     begin
         IsPosted_P := true;
 
@@ -51,6 +52,10 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
                 end;
                 if Selection_L = 0 then
                     exit;
+                if Selection_L = 1 then
+                    if not HideDialog_P then
+                        if not Confirm(LostVendorInvNoQst, false) then
+                            exit;
                 Receive_L := Selection_L in [1, 2];
                 CreateInvoice_L := Selection_L in [2];
             end;

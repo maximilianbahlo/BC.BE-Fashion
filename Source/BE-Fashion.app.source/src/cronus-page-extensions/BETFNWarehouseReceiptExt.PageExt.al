@@ -96,7 +96,8 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
             field("BET FN Vendor Invoice No"; Rec."BET FN Vendor Invoice No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Vendor Invoice No.';
+                Tooltip = 'Specifies the value that will be transfered as Vendor Invoice No. to the Purchase Invoice.';
+                ShowMandatory = true;
             }
             group("BET FN Advice")
             {
