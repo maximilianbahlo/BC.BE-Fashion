@@ -205,8 +205,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Page BE.Warehouse Setup")
                 {
                     ApplicationArea = All;
-                    Caption = 'Page BE.Warehouse Setup';
-                    Tooltip = 'Page BE.Warehouse Setup';
+                    Caption = 'BE-Warehouse Setup';
+                    Tooltip = 'BE-Warehouse Setup';
                     Image = InventorySetup;
                     RunObject = Page "BET FN BE Warehouse Setup";
                 }

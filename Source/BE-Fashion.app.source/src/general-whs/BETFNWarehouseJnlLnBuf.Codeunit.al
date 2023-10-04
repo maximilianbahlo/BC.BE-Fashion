@@ -377,7 +377,7 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
     local procedure GetBEWarehouseSetupSetup()
     begin
         // beterna SKe 06.06.2019
-        // BE.Warehouse Setup
+        // BE-Warehouse Setup
         if not GotBEWarehouseSetup_G then begin
             BEWarehouseSetup_GT.Get();
             GotBEWarehouseSetup_G := true;

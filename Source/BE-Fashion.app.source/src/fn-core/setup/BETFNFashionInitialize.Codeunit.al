@@ -558,7 +558,7 @@ codeunit 5079200 "BET FN Fashion Initialize"
         BETFNHelpersSetup.EnableOrderDateInPurchOrder();
         BETFNHelpersSetup.EnablePurchOrderReleaseChecks();
 
-        // BE.Warehouse Setup
+        // BE-Warehouse Setup
         // Vorgabelänge für Lagerplatzcode deaktivieren
         BETFNHelpersSetup.DisableDefaultBinLength();
 
