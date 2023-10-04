@@ -185,14 +185,11 @@ codeunit 92023 "BET FN Label Print Job"
     [ReportHandler]
     procedure ItemLabelReportHandler(var BETFNItemLabel: Report "BET FN Item Label")
     begin
-        ;
-        //ItemLabel_PR.
     end;
 
     [RequestPageHandler]
     procedure ItemLabelRequestPageHandler(var BETFNItemLabel: TestRequestPage "BET FN Item Label")
     begin
-        ;
     end;
 
     #endregion handler
