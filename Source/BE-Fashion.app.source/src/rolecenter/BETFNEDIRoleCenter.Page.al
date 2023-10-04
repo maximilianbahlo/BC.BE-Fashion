@@ -35,19 +35,20 @@ page 5232615 "BET FN EDI Role Center"
             group(Control5079204)
             {
                 ShowCaption = false;
-                part("<My Job Queue>"; "My Job Queue")
-                {
-                    ApplicationArea = All;
-                    Caption = 'My Job Cue';
-                }
-                systempart(Control5079206; MyNotes)
-                {
-                    ApplicationArea = All;
-                }
-                systempart(Control5079207; Outlook)
-                {
-                    ApplicationArea = All;
-                }
+                Visible = false;
+            }
+            part("<My Job Queue>"; "My Job Queue")
+            {
+                ApplicationArea = All;
+                Caption = 'My Job Cue';
+            }
+            systempart(Control5079206; MyNotes)
+            {
+                ApplicationArea = All;
+            }
+            systempart(Control5079207; Outlook)
+            {
+                ApplicationArea = All;
             }
         }
     }

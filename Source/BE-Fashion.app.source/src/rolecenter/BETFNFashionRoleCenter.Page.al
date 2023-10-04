@@ -58,43 +58,45 @@ page 5232620 "BET FN Fashion Role Center"
             group(Control1900724708)
             {
                 ShowCaption = false;
-                part(Control5079241; "Generic Chart")
-                {
-                    ApplicationArea = All;
-                    AccessByPermission = TableData "Acc. Schedule Name" = R;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by BusinessPerformance';
-                    Visible = false;
-                    ObsoleteTag = '22.5';
-                }
-                part(BusinessPerformance; "Help And Chart Wrapper")
-                {
-                    ApplicationArea = All;
-                }
-                part(PowerBIEmbeddedReportPart; "Power BI Embedded Report Part")
-                {
-                    ApplicationArea = Basic, Suite;
-                }
-                part(Control98; "Power BI Report Spinner Part")
-                {
-                    ApplicationArea = Basic, Suite;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by PowerBIEmbeddedReportPart';
-                    Visible = false;
-                    ObsoleteTag = '21.0';
-                }
-                part(Control1907692008; "My Customers")
-                {
-                    ApplicationArea = All;
-                }
-                part(Control1902476008; "My Vendors")
-                {
-                    ApplicationArea = All;
-                }
-                part(Control1905989608; "My Items")
-                {
-                    ApplicationArea = All;
-                }
+                Visible = false;
+
+            }
+            part(Control5079241; "Generic Chart")
+            {
+                ApplicationArea = All;
+                AccessByPermission = TableData "Acc. Schedule Name" = R;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Replaced by BusinessPerformance';
+                Visible = false;
+                ObsoleteTag = '22.5';
+            }
+            part(BusinessPerformance; "Help And Chart Wrapper")
+            {
+                ApplicationArea = All;
+            }
+            part(PowerBIEmbeddedReportPart; "Power BI Embedded Report Part")
+            {
+                ApplicationArea = Basic, Suite;
+            }
+            part(Control98; "Power BI Report Spinner Part")
+            {
+                ApplicationArea = Basic, Suite;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Replaced by PowerBIEmbeddedReportPart';
+                Visible = false;
+                ObsoleteTag = '21.0';
+            }
+            part(Control1907692008; "My Customers")
+            {
+                ApplicationArea = All;
+            }
+            part(Control1902476008; "My Vendors")
+            {
+                ApplicationArea = All;
+            }
+            part(Control1905989608; "My Items")
+            {
+                ApplicationArea = All;
             }
         }
     }

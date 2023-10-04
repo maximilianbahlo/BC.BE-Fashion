@@ -30,14 +30,15 @@ page 5232604 "BET FN Accountant Role Ctr FN"
             group(Control1900724708)
             {
                 ShowCaption = false;
-                part(Control1907692008; "My Customers")
-                {
-                    ApplicationArea = All;
-                }
-                part(Control1902476008; "My Vendors")
-                {
-                    ApplicationArea = All;
-                }
+                Visible = false;
+            }
+            part(Control1907692008; "My Customers")
+            {
+                ApplicationArea = All;
+            }
+            part(Control1902476008; "My Vendors")
+            {
+                ApplicationArea = All;
             }
         }
     }
