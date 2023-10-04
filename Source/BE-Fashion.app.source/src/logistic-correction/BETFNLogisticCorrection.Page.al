@@ -7,7 +7,7 @@ page 5407658 "BET FN Logistic Correction"
     // BEDAV FD 29.04.16  LastScanColour_G Code10 -> Code35
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Logistic Correction';
     PageType = Card;
     SourceTable = "BET FN Logistic Correction Hdr";
