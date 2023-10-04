@@ -23,9 +23,9 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
         WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt Ex";
         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
         Selection_L: Integer;
-        Ship_L: Boolean;
+        Receive_L: Boolean;
         CreateInvoice_L: Boolean;
-        ShipShipAndCreateInvoiceLbl: Label '&Ship,Ship &and Create Invoice';
+        ReceiveReceiveAndCreateInvoiceLbl: Label '&Receive,Receive &and Create Invoice';
         PostReceiptQst: Label 'Do you want to post the receipt?';
     begin
         IsPosted_P := true;
@@ -42,7 +42,7 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
                 if (WarehouseReceiptHeader_LT."BET FN Source Type" <> Database::"BET FN Advice Line") and
                    (WarehouseReceiptHeader_LT."BET FN Source Type" <> Database::"Transfer Line")
                 then
-                    Selection_L := StrMenu(ShipShipAndCreateInvoiceLbl, 1)
+                    Selection_L := StrMenu(ReceiveReceiveAndCreateInvoiceLbl, 1)
                 else begin
                     if not HideDialog_P then
                         if not Confirm(PostReceiptQst, false) then
@@ -51,7 +51,7 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
                 end;
                 if Selection_L = 0 then
                     exit;
-                Ship_L := Selection_L in [1, 2];
+                Receive_L := Selection_L in [1, 2];
                 CreateInvoice_L := Selection_L in [2];
             end;
 
