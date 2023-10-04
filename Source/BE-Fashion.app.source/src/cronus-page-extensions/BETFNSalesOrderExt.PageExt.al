@@ -98,7 +98,10 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         modify("Posting Date")
         {
             QuickEntry = false;
+            Visible = false;
         }
+
+        movebefore("Order Date"; "Shipment Date")
 
         addafter("Payment Terms Code")
         {
@@ -1121,7 +1124,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
             UseAssignedColours := true
         else
