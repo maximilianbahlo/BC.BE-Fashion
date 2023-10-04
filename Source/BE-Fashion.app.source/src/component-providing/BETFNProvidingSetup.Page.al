@@ -39,6 +39,11 @@ page 5407830 "BET FN Providing Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Component Providing number-series.';
                 }
+                field("Comp. Transfer GenB.Post. Grp."; Rec."Comp. Transfer GenB.Post. Grp.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Comp. Transfer GenB.Post. Grp.';
+                }
                 field("Comp. neg.Adj. GenB.Post. Grp."; Rec."Comp. neg.Adj. GenB.Post. Grp.")
                 {
                     ApplicationArea = All;

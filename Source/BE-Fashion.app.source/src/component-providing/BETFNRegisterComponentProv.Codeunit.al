@@ -109,6 +109,8 @@ codeunit 5407732 "BET FN Register Component Prov"
     end;
 
     procedure InsertTransferHeader(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; ComponentProvidingLine_PT: Record "BET FN Component Providing Ln"; var TransferHeader_PT: Record "Transfer Header")
+    var
+        BETFNProvidingSetup: Record "BET FN Providing Setup";
     begin
         TransferHeader_PT.Init();
         TransferHeader_PT."No." := '';
@@ -118,6 +120,13 @@ codeunit 5407732 "BET FN Register Component Prov"
         TransferHeader_PT.Validate("Shipment Date", ComponentProvidingHeader_PT."Shipment Date");
         TransferHeader_PT."BET FN Source Type" := Database::"BET FN Component Providing Hdr";
         TransferHeader_PT."BET FN Source No" := ComponentProvidingHeader_PT."No.";
+
+        BETFNProvidingSetup.Get();
+        BETFNProvidingSetup.TestField("Comp. Transfer GenB.Post. Grp.");
+        TransferHeader_PT.Validate("BET FN General Bus Post Gr", BETFNProvidingSetup."Comp. Transfer GenB.Post. Grp.");
+
+        OnBeforeInsertTransferHeader(TransferHeader_PT, ComponentProvidingHeader_PT);
+
         TransferHeader_PT.Modify();
     end;
 
@@ -140,6 +149,9 @@ codeunit 5407732 "BET FN Register Component Prov"
         TransferLine_LT."BET FN Source Type" := Database::"BET FN Component Providing Ln";
         TransferLine_LT."BET FN Source No" := ComponentProvidingLine_PT."Document No.";
         TransferLine_LT."BET FN Source Line No" := ComponentProvidingLine_PT."Line No.";
+
+        OnBeforeInsertTransferLine(TransferLine_LT, ComponentProvidingLine_PT);
+
         TransferLine_LT.Modify();
     end;
 
@@ -269,6 +281,16 @@ codeunit 5407732 "BET FN Register Component Prov"
         ComponentProvidingHeader_LT.Get(ComponentProvidingHeader_PT."No.");
         ComponentProvidingHeader_LT."Providing Registered" := false;
         ComponentProvidingHeader_LT.Modify();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTransferHeader(var TransferHeader: Record "Transfer Header"; BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTransferLine(var TransferLine: Record "Transfer Line"; BETFNComponentProvidingLn: Record "BET FN Component Providing Ln")
+    begin
     end;
 }
 

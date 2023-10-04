@@ -78,6 +78,12 @@ table 5407830 "BET FN Providing Setup"
             DataClassification = CustomerContent;
             Caption = 'Enable Standard Bom Component';
         }
+        field(54; "Comp. Transfer GenB.Post. Grp."; Code[20])
+        {
+            Caption = 'Component Transfer Gen. Business Posting Group';
+            DataClassification = CustomerContent;
+            TableRelation = "Gen. Business Posting Group";
+        }
     }
 
     keys
