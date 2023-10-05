@@ -52,6 +52,8 @@ codeunit 5079459 "BET FN EDI Mgt"
         Line := Format(CharBuffer) + Line;
     end;
 
+
+    [Obsolete('#24183 Pending removal - The procedure is no longer needed.', '22.5')]
     procedure Ansi2Ascii(_String: Text[250]): Text[250]
     begin
         // BEDAV USC 14.09.16 aus NAV 2016 übernommen
@@ -1272,7 +1274,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                 Line_P := '';
             end else
                 Token_L := ''; // für fehlender Inhalt
-        exit(Ansi2Ascii(Token_L));
+        exit(Token_L);
     end;
 
     procedure GetReceiverFromEdiPartnerCode(EdiPartnerCode_P: Code[10]; Parameter_P: Code[10]; var ErrorText_P: Text) GLN_RP: Code[13]
