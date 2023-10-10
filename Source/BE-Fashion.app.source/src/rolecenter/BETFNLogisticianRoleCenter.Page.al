@@ -182,10 +182,10 @@ page 5232603 "BET FN Logistician Role Center"
                 action("Document Search Fashion")
                 {
                     ApplicationArea = All;
-                    Caption = 'BE-Fashion Document Search';
+                    Caption = 'BE-terna Fashion Document Search';
                     Image = Item;
                     RunObject = Page "BET FN Document Search Fashion";
-                    ToolTip = 'BE-Fashion Document Search';
+                    ToolTip = 'BE-terna Fashion Document Search';
                 }
             }
             group(Administration)
@@ -202,10 +202,10 @@ page 5232603 "BET FN Logistician Role Center"
                 action("Fashion Setup")
                 {
                     ApplicationArea = All;
-                    Caption = 'BE-Fashion Setup';
+                    Caption = 'BE-terna Fashion Setup';
                     Image = Setup;
                     RunObject = Page "BET FN Fashion Setup";
-                    ToolTip = 'BE-Fashion Setup';
+                    ToolTip = 'BE-terna Fashion Setup';
                 }
                 action("BE Warehouse Setup")
                 {

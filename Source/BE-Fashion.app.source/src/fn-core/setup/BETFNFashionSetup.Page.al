@@ -32,7 +32,7 @@ page 5079200 "BET FN Fashion Setup"
     // beterna KWE 09.12.2019 - Fields "Allow Trans. Ship. Del. Before", "Allow Trans. Rcpt. Del. Before", "Allow Assembly Del. Before", "Allow Phys. Invt. Mod. Before", "Allow Phys. Invt. Del. Before" added
 
     ApplicationArea = All;
-    Caption = 'BE-Fashion Setup';
+    Caption = 'BE-terna Fashion Setup';
     DataCaptionFields = "Key";
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -104,7 +104,7 @@ page 5079200 "BET FN Fashion Setup"
                 field("Use Phys. Inventory Query"; Rec."Use Phys. Inventory Query")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the calculation in Physical Inventory Documents uses the Be-Fashion-query.';
+                    Tooltip = 'Specifies if the calculation in Physical Inventory Documents uses the BE-terna Fashion-query.';
                 }
             }
             #region [inventory-valuation]
@@ -191,7 +191,7 @@ page 5079200 "BET FN Fashion Setup"
                 field("Use FN Whse. Posting CODs"; Rec."Use FN Whse. Posting CODs")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the BE-Fashion posting codeunits will be used for warehouse receipt and shipment posting.';
+                    Tooltip = 'Specifies if the BE-terna Fashion posting codeunits will be used for warehouse receipt and shipment posting.';
                 }
                 field("Check Warehouse Employee"; Rec."Check Warehouse Employee")
                 {
@@ -249,7 +249,7 @@ page 5079200 "BET FN Fashion Setup"
                     field("Post direct Transfer with FN"; Rec."Post direct Transfer with FN")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies if direct transfers are posted using BE-Fashion posting methods.';
+                        Tooltip = 'Specifies if direct transfers are posted using BE-terna Fashion posting methods.';
                     }
                     field("Gen. Bus. Posting Group Tr."; Rec."Gen. Bus. Posting Group Tr.")
                     {
@@ -450,7 +450,7 @@ page 5079200 "BET FN Fashion Setup"
                 field("Use FN Item Variant"; Rec."Use FN Item Variant")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the Be-Fashion Item Variant is used. Each item variant represents a unique combination of a size run, size and colour';
+                    Tooltip = 'Specifies if the BE-terna Fashion Item Variant is used. Each item variant represents a unique combination of a size run, size and colour';
                 }
                 field("Division used"; Rec."Division used")
                 {
@@ -1080,8 +1080,8 @@ page 5079200 "BET FN Fashion Setup"
                 action("BE-Fashion Setup Guide")
                 {
                     ApplicationArea = All;
-                    Caption = 'BE-Fashion Setup Guide';
-                    Tooltip = 'BE-Fashion Setup Guide';
+                    Caption = 'BE-terna Fashion Setup Guide';
+                    Tooltip = 'BE-terna Fashion Setup Guide';
                     Image = Setup;
                     trigger OnAction()
                     var

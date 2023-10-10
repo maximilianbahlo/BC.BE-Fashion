@@ -1,6 +1,6 @@
 profile "BET FN Business Manager"
 {
-    Caption = 'BE-Fashion Business Manager';
+    Caption = 'BE-terna Fashion Business Manager';
     RoleCenter = "BET FN Bus Mgr Role Ctr FN";
-    ProfileDescription = 'BE-Fashion Business Manager';
+    ProfileDescription = 'BE-terna Fashion Business Manager';
 }

@@ -177,7 +177,7 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
             AssignItemChargePurch.CreateDocChargeAssgnt(ItemChargeAssgntPurch, PurchaseLine_PT."Receipt No.");
         Clear(AssignItemChargePurch);
 
-        // Skip for BE-Fashion:
+        // Skip for BE-terna Fashion:
         // ItemChargeAssgnts.Initialize(Rec,ItemChargeAssgntLineAmt);
         // ItemChargeAssgnts.RunModal();
         // CALCFIELDS("Qty. to Assign");

@@ -6,7 +6,7 @@ codeunit 50545 "BET FN Create Factories Assg"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo factories assigned
+    /// Creates BE-terna Fashion Demo factories assigned
     /// </summary>
     /// <param name="BETFNFactoriesAssigned"></param>
     /// <param name="Vendor No."></param>

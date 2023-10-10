@@ -8,7 +8,7 @@ page 5407525 "BET FN Document Search Fashion"
 
     ApplicationArea = All;
     UsageCategory = Lists;
-    Caption = 'BE-Fashion Document Search';
+    Caption = 'BE-terna Fashion Document Search';
     DataCaptionExpression = DocumentSearchLbl;
     DeleteAllowed = false;
     InsertAllowed = false;

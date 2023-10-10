@@ -7,7 +7,7 @@ codeunit 50506 "BET FN Create Colour"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo colours
+    /// Creates BE-terna Fashion Demo colours
     /// </summary>
     /// <param name="BETFNColour"></param>
     /// <param name="ColourCode"></param>
@@ -179,7 +179,7 @@ codeunit 50506 "BET FN Create Colour"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo statistic colours
+    /// Creates BE-terna Fashion Demo statistic colours
     /// </summary>
     /// <param name="BETFNStatisticColour"></param>
     /// <param name="ColourCode"></param>
@@ -226,7 +226,7 @@ codeunit 50506 "BET FN Create Colour"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo colours assigned
+    /// Creates BE-terna Fashion Demo colours assigned
     /// </summary>
     /// <param name="BETFNColoursAssigned"></param>
     /// <param name="ItemNo"></param>

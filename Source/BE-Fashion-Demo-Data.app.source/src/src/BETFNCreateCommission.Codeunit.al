@@ -6,7 +6,7 @@ codeunit 50507 "BET FN Create Commission"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo commissions
+    /// Creates BE-terna Fashion Demo commissions
     /// </summary>
     /// <param name="BETFNCommission"></param>
     /// <param name="CommissionCode"></param>
@@ -22,7 +22,7 @@ codeunit 50507 "BET FN Create Commission"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo commission lines
+    /// Creates BE-terna Fashion Demo commission lines
     /// </summary>
     /// <param name="BETFNCommissionLine"></param>
     /// <param name="CommissionCode"></param>

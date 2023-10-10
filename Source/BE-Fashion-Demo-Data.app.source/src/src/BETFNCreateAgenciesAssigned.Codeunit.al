@@ -6,7 +6,7 @@ codeunit 50544 "BET FN Create Agencies Assg"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo agencies assigned
+    /// Creates BE-terna Fashion Demo agencies assigned
     /// </summary>
     /// <param name="BETFNAgenciesAssigned"></param>
     /// <param name="VendorNo"></param>

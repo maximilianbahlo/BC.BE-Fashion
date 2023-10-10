@@ -9,7 +9,7 @@ codeunit 50516 "BET FN Create Fashion Document"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo fashion document source tables
+    /// Creates BE-terna Fashion Demo fashion document source tables
     /// </summary>
     /// <param name="BETFNFashionDocSrcTabs"></param>
     /// <param name="TableNo"></param>
@@ -67,7 +67,7 @@ codeunit 50516 "BET FN Create Fashion Document"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo attachment types
+    /// Creates BE-terna Fashion Demo attachment types
     /// </summary>
     /// <param name="BETFNAttachmentType"></param>
     /// <param name="AttachmentTypeCode"></param>
@@ -120,7 +120,7 @@ codeunit 50516 "BET FN Create Fashion Document"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo fashion document types assigned
+    /// Creates BE-terna Fashion Demo fashion document types assigned
     /// </summary>
     /// <param name="BETFNFashionDocTypAssgd"></param>
     /// <param name="TableNo"></param>
@@ -185,7 +185,7 @@ codeunit 50516 "BET FN Create Fashion Document"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo type of send document
+    /// Creates BE-terna Fashion Demo type of send document
     /// </summary>
     /// <param name="BETFNTypeOfSendDocument"></param>
     /// <param name="Code"></param>

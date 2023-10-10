@@ -132,7 +132,7 @@ codeunit 50517 "BET FN Create Fashion Item"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo items
+    /// Creates BE-terna Fashion Demo items
     /// </summary>
     local procedure CreateItems()
     var
@@ -918,7 +918,7 @@ codeunit 50517 "BET FN Create Fashion Item"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo item trackings
+    /// Creates BE-terna Fashion Demo item trackings
     /// </summary>
     /// <param name="ItemTrackingCode"></param>
     /// <param name="Code"></param>

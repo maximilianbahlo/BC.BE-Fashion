@@ -6,7 +6,7 @@ codeunit 50543 "BET FN Create Shipping Cost"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo shipping costs
+    /// Creates BE-terna Fashion Demo shipping costs
     /// </summary>
     /// <param name="BETFNShippingCost"></param>
     /// <param name="TypeOfCalculation"></param>

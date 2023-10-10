@@ -462,11 +462,11 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
     var
         IsOfficeAddin: Boolean;
 
-    // Be-Fashion ..
+    // BE-terna Fashion ..
     procedure GetSelectedRecords_FN(var SalesShipmentHeader_PT: Record "Sales Shipment Header" temporary)
     begin
         // Fashion BEDAV SF 19.02.16
         CurrPage.SetSelectionFilter(SalesShipmentHeader_PT);
     end;
-    // .. Be-Fashion 
+    // .. BE-terna Fashion 
 }

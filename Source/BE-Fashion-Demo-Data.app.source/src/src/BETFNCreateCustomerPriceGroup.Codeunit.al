@@ -6,7 +6,7 @@ codeunit 50511 "BET FN Create Cust. Price Gr."
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo customer price groups
+    /// Creates BE-terna Fashion Demo customer price groups
     /// </summary>
     /// <param name="CustomerPriceGroup"></param>
     /// <param name="Code"></param>
@@ -34,7 +34,7 @@ codeunit 50511 "BET FN Create Cust. Price Gr."
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo customer discount groups
+    /// Creates BE-terna Fashion Demo customer discount groups
     /// </summary>
     /// <param name="Code"></param>
     /// <param name="Description"></param>

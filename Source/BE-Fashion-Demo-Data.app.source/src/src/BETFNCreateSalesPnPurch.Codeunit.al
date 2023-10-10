@@ -6,7 +6,7 @@ codeunit 50548 "BET FN Create SalesPn/Purch"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo salespeople/purchasers
+    /// Creates BE-terna Fashion Demo salespeople/purchasers
     /// </summary>
     /// <param name="SalespersonPurchaser"></param>
     /// <param name="Code"></param>

@@ -89,7 +89,7 @@ page 5232546 "BET FN Location Group"
     end;
 
     /// <summary>
-    /// Check if BE-Fashion is licensed.
+    /// Check if BE-terna Fashion is licensed.
     /// </summary>
     local procedure CheckLicence(): Boolean;
     var

@@ -6,7 +6,7 @@ codeunit 50521 "BET FN Create Item Variant"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo item variants
+    /// Creates BE-terna Fashion Demo item variants
     /// </summary>
     /// <param name="Code"></param>
     /// <param name="ItemNo"></param>

@@ -7,7 +7,7 @@ codeunit 50527 "BET FN Create Price Class Rng"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo price classifications
+    /// Creates BE-terna Fashion Demo price classifications
     /// </summary>
     /// <param name="BETFNPriceClassification"></param>
     /// <param name="PriceClassCode"></param>
@@ -40,7 +40,7 @@ codeunit 50527 "BET FN Create Price Class Rng"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo price class ranges
+    /// Creates BE-terna Fashion Demo price class ranges
     /// </summary>
     /// <param name="BETFNPriceClassRngs"></param>
     /// <param name="PriceClassCode"></param>

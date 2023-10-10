@@ -423,7 +423,7 @@ codeunit 50509 "BET FN Create Customer"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo customer groups
+    /// Creates BE-terna Fashion Demo customer groups
     /// </summary>
     /// <param name="BETFNCustomerGroup"></param>
     /// <param name="Code"></param>

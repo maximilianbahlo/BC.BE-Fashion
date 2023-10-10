@@ -35,7 +35,7 @@ codeunit 50526 "BET FN Create Posting"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo inventory posting groups
+    /// Creates BE-terna Fashion Demo inventory posting groups
     /// </summary>
     /// <param name="InventoryPostingGroup"></param>
     /// <param name="InvPostGroupCode"></param>
@@ -64,7 +64,7 @@ codeunit 50526 "BET FN Create Posting"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo inventory posting setup
+    /// Creates BE-terna Fashion Demo inventory posting setup
     /// </summary>
     /// <param name="CustomerPostingGroup"></param>
     /// <param name="CustPostGrCode"></param>

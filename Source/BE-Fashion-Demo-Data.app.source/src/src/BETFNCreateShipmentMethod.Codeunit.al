@@ -6,7 +6,7 @@ codeunit 50547 "BET FN Create Shipment Method"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo shipment methods
+    /// Creates BE-terna Fashion Demo shipment methods
     /// </summary>
     /// <param name="ShipmentMethod"></param>
     /// <param name="Code"></param>

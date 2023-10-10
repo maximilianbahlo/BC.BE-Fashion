@@ -51,10 +51,10 @@ codeunit 92057 "BET FN Library - Warehouse"
           Bin."Location Code", Bin."Zone Code", Bin.Code,
           WarehouseJournalLine."Entry Type"::"Positive Adjmt.", ItemNo, Quantity);
 
-        // BE-Fashion ..
+        // BE-terna Fashion ..
         WarehouseJournalLine.Validate("Variant Code", VariantCode);
         WarehouseJournalLine.Modify(true);
-        // .. BE-Fashion
+        // .. BE-terna Fashion
 
         if WithItemTracking then
             WarehouseJournalLine.OpenItemTrackingLines();

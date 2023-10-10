@@ -129,7 +129,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
         {
             group("BET FN BeFashion")
             {
-                Caption = 'BE-Fashion';
+                Caption = 'BE-terna Fashion';
                 field("BET FN Agent No"; Rec."BET FN Agent No")
                 {
                     ApplicationArea = All;

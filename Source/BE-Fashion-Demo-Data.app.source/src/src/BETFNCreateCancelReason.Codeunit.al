@@ -6,7 +6,7 @@ codeunit 50505 "BET FN Create Cancel Reason"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo cancel reasons
+    /// Creates BE-terna Fashion Demo cancel reasons
     /// </summary>
     /// <param name="BETFNCancelReason"></param>
     /// <param name="CancelReasonCode"></param>

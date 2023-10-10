@@ -99,7 +99,7 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
     procedure ShowErrorForWrongPostingCodeunit()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        WrongCodeunitErr: Label 'Please use the BE-Fashion posting codeunit.';
+        WrongCodeunitErr: Label 'Please use the BE-terna Fashion posting codeunit.';
     begin
         if not BETFNFashionSetup.Get() then
             exit;
@@ -133,7 +133,7 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
     procedure CheckManualFNWhseRcptSubscriberPresent()
     var
         EventSubscription: Record "Event Subscription";
-        MissingManualEventSubscriberErr: Label 'There must be a manual BE-Fashion event subscriber active for the warehouse receipt posting codeunit.';
+        MissingManualEventSubscriberErr: Label 'There must be a manual BE-terna Fashion event subscriber active for the warehouse receipt posting codeunit.';
     begin
         EventSubscription.Reset();
         EventSubscription.SetRange("Publisher Object Type", EventSubscription."Publisher Object Type"::Codeunit);

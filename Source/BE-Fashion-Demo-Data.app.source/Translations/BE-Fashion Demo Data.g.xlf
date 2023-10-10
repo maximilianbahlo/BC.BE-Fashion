@@ -69,7 +69,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Create Fashion Data - Method CheckNewSalesPriceFeatureEnabled - NamedType FeatureSalesPriceNotEnabledErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 4054395314 - Method 1000643081 - NamedType 3489222166" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Creating BE-Fashion Demo Data...</source>
+          <source>Creating BE-terna Fashion Demo Data...</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Demo Create Data 2 - Method CreateFNDemoData - NamedType CreateFNDemoData_Lbl</note>
         </trans-unit>

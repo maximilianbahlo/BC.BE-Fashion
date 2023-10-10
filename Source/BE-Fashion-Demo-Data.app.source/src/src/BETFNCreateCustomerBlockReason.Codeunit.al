@@ -6,7 +6,7 @@ codeunit 50510 "BET FN Create Cust Block Rsn"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo customer block reasons
+    /// Creates BE-terna Fashion Demo customer block reasons
     /// </summary>
     /// <param name="BETFNCustomerBlockReason"></param>
     /// <param name="Code"></param>

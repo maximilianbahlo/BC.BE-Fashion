@@ -6,7 +6,7 @@ codeunit 50518 "BET FN Create Fashion NoSeries"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo no. series
+    /// Creates BE-terna Fashion Demo no. series
     /// </summary>
     /// <param name="NoSeries"></param>
     /// <param name="NoSeriesCode"></param>

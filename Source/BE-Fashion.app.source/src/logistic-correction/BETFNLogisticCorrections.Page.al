@@ -124,7 +124,7 @@ page 5407657 "BET FN Logistic Corrections"
     end;
 
     /// <summary>
-    /// Check if BE-Fashion is licensed.
+    /// Check if BE-terna Fashion is licensed.
     /// </summary>
     local procedure CheckLicence(): Boolean;
     var

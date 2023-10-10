@@ -181,7 +181,7 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
     end;
 
     /// <summary>
-    /// Check if BE-Fashion is licensed.
+    /// Check if BE-terna Fashion is licensed.
     /// </summary>
     local procedure CheckLicence(): Boolean;
     var

@@ -1595,7 +1595,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     procedure CheckConsignmentApplication(ItemLedgerEntry: Record "Item Ledger Entry")
     var
         EventSubscription: Record "Event Subscription";
-        ConsignmentApplicationNotInPlaceErr: Label 'This way of posting customer returns is not supported by BE-Fashion.';
+        ConsignmentApplicationNotInPlaceErr: Label 'This way of posting customer returns is not supported by BE-terna Fashion.';
     begin
         // nur Kundenrückgaben Konsi
         if (ItemLedgerEntry."BET FN Retail Consignment Type" <> ItemLedgerEntry."BET FN Retail Consignment Type"::"Consignment (Inventory)") or (ItemLedgerEntry."Entry Type" <> ItemLedgerEntry."Entry Type"::Sale) or (ItemLedgerEntry.Quantity <= 0) then

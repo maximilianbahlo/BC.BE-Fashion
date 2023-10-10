@@ -4,7 +4,7 @@
 /// </summary>
 permissionset 5079200 "BET FN Admin"
 {
-    Caption = 'BE-Fashion Admin';
+    Caption = 'BE-terna Fashion Admin';
     Assignable = true;
     Permissions =
                 tabledata "BET FN BE Warehouse Setup" = RIMD,

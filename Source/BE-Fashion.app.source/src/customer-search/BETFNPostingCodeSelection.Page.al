@@ -67,7 +67,7 @@ page 5079301 "BET FN Posting Code Selection"
         PostCode_LT: Record "Post Code";
         SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        // Be-Fashion BEDAV CLI 17.12.15
+        // BE-terna Fashion BEDAV CLI 17.12.15
         CurrPage.SetSelectionFilter(PostCode_LT);
         exit(SelectionFilterManagement_LC.GetSelectionFilterForPostCode_FN(PostCode_LT));
     end;
@@ -77,7 +77,7 @@ page 5079301 "BET FN Posting Code Selection"
         PostCode_LT: Record "Post Code";
         SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        // Be-Fashion BEDAV CLI 17.12.15
+        // BE-terna Fashion BEDAV CLI 17.12.15
         CurrPage.SetSelectionFilter(PostCode_LT);
         exit(SelectionFilterManagement_LC.GetSelectionFilterForCity_FN(PostCode_LT));
     end;

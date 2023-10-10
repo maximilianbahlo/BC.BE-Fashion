@@ -13,7 +13,7 @@ page 5079440 "BET FN EDI Setup"
     // beterna BL 16.03.2017 - Register "Löschen Archivierter Daten" IN ORDERS ergänzts
 
     ApplicationArea = All;
-    Caption = 'BE-Fashion EDI Setup';
+    Caption = 'BE-terna Fashion EDI Setup';
     PageType = Card;
     SourceTable = "BET FN EDI Setup";
     UsageCategory = Administration;

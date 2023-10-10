@@ -741,10 +741,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             GLSetup.Get();
             // .. temp
 
-            // BE-Fashion ..
+            // BE-terna Fashion ..
             BETFNKeyDataCalculateMgt.GetAverageUnitCostForItemJnlLine(ItemJournalLine, CalledByFieldNo, UnitCost);
             UnitCostValue := UnitCost;
-            // .. BE-Fashion
+            // .. BE-terna Fashion
 
             // Cronus
             ItemJournalLine."Unit Amount" :=

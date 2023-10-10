@@ -1,5 +1,5 @@
 /// <summary>
-/// Defines available BE-Fashion Shipping agents.
+/// Defines available BE-terna Fashion Shipping agents.
 /// 
 /// Modules: [shipping-agent-label]
 /// </summary>

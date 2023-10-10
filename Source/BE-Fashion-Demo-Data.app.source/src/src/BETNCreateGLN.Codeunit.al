@@ -6,7 +6,7 @@ codeunit 50535 "BET FN Create GLN"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo GLNs
+    /// Creates BE-terna Fashion Demo GLNs
     /// </summary>
     /// <param name="BETFNGLN"></param>
     /// <param name="GLN"></param>
@@ -19,7 +19,7 @@ codeunit 50535 "BET FN Create GLN"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo GLN participants
+    /// Creates BE-terna Fashion Demo GLN participants
     /// </summary>
     /// <param name="BETFNGLNParticipants"></param>
     /// <param name="GLN"></param>

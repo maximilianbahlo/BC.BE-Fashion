@@ -6,7 +6,7 @@ codeunit 50539 "BET FN Create Suppl. Condition"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo supplier conditions
+    /// Creates BE-terna Fashion Demo supplier conditions
     /// </summary>
     /// <param name="BETFNSupplierCondition"></param>
     /// <param name="Type"></param>

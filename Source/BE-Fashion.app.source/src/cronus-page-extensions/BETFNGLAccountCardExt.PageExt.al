@@ -10,7 +10,7 @@ pageextension 5407704 "BET FN GL Account Card Ext" extends "G/L Account Card"
         {
             group("BET FN Fashion")
             {
-                Caption = 'BE-Fashion';
+                Caption = 'BE-terna Fashion';
                 field("BET FN Create Credit Memo"; Rec."BET FN Create Credit Memo")
                 {
                     ApplicationArea = All;

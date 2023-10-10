@@ -415,7 +415,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     procedure ShowErrorForWrongPostingCodeunit()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        WrongCodeunitErr: Label 'Please use the BE-Fashion posting codeunit.';
+        WrongCodeunitErr: Label 'Please use the BE-terna Fashion posting codeunit.';
     begin
         if not BETFNFashionSetup.Get() then
             exit;

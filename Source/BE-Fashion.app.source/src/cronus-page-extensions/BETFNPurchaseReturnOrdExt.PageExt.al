@@ -282,7 +282,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         SetPullBackVisible();
-        
+
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
             UseAssignedColours := true
@@ -328,7 +328,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
     end;
 
     /// <summary>
-    /// Check if BE-Fashion is licensed.
+    /// Check if BE-terna Fashion is licensed.
     /// </summary>
     local procedure CheckLicence(): Boolean;
     var

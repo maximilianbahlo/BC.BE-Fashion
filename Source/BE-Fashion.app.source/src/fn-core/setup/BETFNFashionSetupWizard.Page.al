@@ -4,7 +4,7 @@
 /// </summary>
 page 5079276 "BET FN Fashion Setup Wizard"
 {
-    Caption = 'BE-Fashion Setup Guide';
+    Caption = 'BE-terna Fashion Setup Guide';
     PageType = NavigatePage;
     SourceTable = "BET FN Fashion Setup";
     SourceTableTemporary = true;
@@ -43,11 +43,11 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 Visible = StartVisible;
                 group("Welcome to Introduction")
                 {
-                    Caption = 'Welcome to the BE-Fashion Setup Guide';
+                    Caption = 'Welcome to the BE-terna Fashion Setup Guide';
                     group("Let's go!")
                     {
                         Caption = 'Let''s go!';
-                        InstructionalText = 'The setup guide helps you to setup the company for BE-Fashion.';
+                        InstructionalText = 'The setup guide helps you to setup the company for BE-terna Fashion.';
                     }
                 }
             }
@@ -60,7 +60,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                     Caption = 'Step 1: Master Data';
                     group("Master Data")
                     {
-                        Caption = 'Would you like to use the default settings for the BE-Fashion master data model?';
+                        Caption = 'Would you like to use the default settings for the BE-terna Fashion master data model?';
                         InstructionalText = 'This makes article variants and associated master data such as article hierarchy, brands and seasons mandatory.';
                         field("Master Data Default Settings"; CreateMasterdataDefaultSettings)
                         {
@@ -147,7 +147,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                     Caption = 'Step 2: Purchase';
                     group("Purchase")
                     {
-                        Caption = 'Would you like to use the default settings for the BE-Fashion purchase module?';
+                        Caption = 'Would you like to use the default settings for the BE-terna Fashion purchase module?';
                         InstructionalText = 'The default settings are recommended and help make setup a little easier.';
                         field("Purchase Default Settings"; CreatePurchaseDefaultSettings)
                         {
@@ -249,7 +249,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                     Caption = 'Step 3: Sales';
                     group("Sales")
                     {
-                        Caption = 'Would you like to use the default settings for the BE-Fashion sales module?';
+                        Caption = 'Would you like to use the default settings for the BE-terna Fashion sales module?';
                         InstructionalText = 'The default settings are recommended and help make setup a little easier.';
                         field("Sales Default Settings"; CreateSalesDefaultSettings)
                         {
@@ -357,7 +357,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                     Caption = 'Step 4: Logistics';
                     group(Log)
                     {
-                        Caption = 'Would you like to use the default settings for the BE-Fashion logistics module?';
+                        Caption = 'Would you like to use the default settings for the BE-terna Fashion logistics module?';
                         InstructionalText = 'The default settings are recommended and help make setup a little easier.';
 
                         field("Logistic"; CreateLogisticsDefaultSettings)
@@ -423,7 +423,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         {
                             Caption = 'Post direct Transfer with FN';
                             ApplicationArea = All;
-                            ToolTip = 'Specifies if direct transfers are posted using BE-Fashion posting methods.';
+                            ToolTip = 'Specifies if direct transfers are posted using BE-terna Fashion posting methods.';
 
                             trigger OnValidate()
                             begin
@@ -472,17 +472,17 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 ObsoleteTag = '22.4';
                 group("Demo Data")
                 {
-                    Caption = 'Step 5: BE-Fashion Demo Data';
+                    Caption = 'Step 5: BE-terna Fashion Demo Data';
                     group("DemoData")
                     {
-                        Caption = 'Would you like to create BE-Fashion demo data?';
-                        InstructionalText = 'Specific demo data required for the use of BE-Fashion is generated.';
+                        Caption = 'Would you like to create BE-terna Fashion demo data?';
+                        InstructionalText = 'Specific demo data required for the use of BE-terna Fashion is generated.';
 
                         field(CreateDemoData; CreateDemoData)
                         {
-                            Caption = 'Create BE-Fashion Demo Data';
+                            Caption = 'Create BE-terna Fashion Demo Data';
                             ApplicationArea = All;
-                            ToolTip = 'Specifies if BE-Fashion Demo Data will be created.';
+                            ToolTip = 'Specifies if BE-terna Fashion Demo Data will be created.';
                         }
                     }
                 }

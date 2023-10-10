@@ -1,5 +1,5 @@
 /// <summary>
-/// Diese Codeunit ersetzt Codeunit 5760 "Whse.-Post Receipt" aus Cronus. Anpassungen in den Cronusfunktionen sind mit 'BE-Fashion' gekennzeichnet.
+/// Diese Codeunit ersetzt Codeunit 5760 "Whse.-Post Receipt" aus Cronus. Anpassungen in den Cronusfunktionen sind mit 'BE-terna Fashion' gekennzeichnet.
 /// [warehouse-receipt]
 /// Modules: 
 /// </summary>
@@ -59,10 +59,10 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
         ShouldCreatePutAway: Boolean;
         IsHandled: Boolean;
     begin
-        // BE-Fashion ...
+        // BE-terna Fashion ...
         // Nachgelagerte Lagerplatzpostenbuchung
         BETFNClearWhseJnlBuffer();
-        // ... BE-Fashion
+        // ... BE-terna Fashion
         WhseRcptLine.SetCurrentKey(WhseRcptLine."No.");
         WhseRcptLine.SetRange(WhseRcptLine."No.", WhseRcptLine."No.");
         WhseRcptLine.SetFilter(WhseRcptLine."Qty. to Receive", '>0');
@@ -86,9 +86,9 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
         WhseRcptHeader.Get(WhseRcptLine."No.");
         OnCodeOnAfterGetWhseRcptHeader(WhseRcptHeader);
         WhseRcptHeader.TestField("Posting Date");
-        // BE-Fashion ...
+        // BE-terna Fashion ...
         BETFNFashionChecks();
-        // ... BE-Fashion
+        // ... BE-terna Fashion
         OnAfterCheckWhseRcptLines(WhseRcptHeader, WhseRcptLine);
         if WhseRcptHeader."Receiving No." = '' then begin
             WhseRcptHeader.TestField("Receiving No. Series");
@@ -99,11 +99,11 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
         WhseRcptHeader."Create Posted Header" := true;
         OnCodeOnBeforeWhseRcptHeaderModify(WhseRcptHeader, WhseRcptLine);
         WhseRcptHeader.Modify();
-        // BE-Fashion ...
+        // BE-terna Fashion ...
         // auskommentiert:
         // if not SuppressCommit then
         // Commit();
-        // ... BE-Fashion
+        // ... BE-terna Fashion
 
         OnCodeOnAfterWhseRcptHeaderModify(WhseRcptHeader);
         WhseRcptLine.SetCurrentKey(WhseRcptLine."No.", WhseRcptLine."Source Type", WhseRcptLine."Source Subtype", WhseRcptLine."Source No.", WhseRcptLine."Source Line No.");
@@ -112,19 +112,19 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
             WhseManagement.SetSourceFilterForWhseRcptLine(WhseRcptLine, WhseRcptLine."Source Type", WhseRcptLine."Source Subtype", WhseRcptLine."Source No.", -1, false);
             GetSourceDocument();
             MakePreliminaryChecks();
-            // BE-Fashion ...
+            // BE-terna Fashion ...
             // statt (Sperrreihenfolge):
             // InitSourceDocumentLines(WhseRcptLine);
             // InitSourceDocumentHeader;
             InitSourceDocumentHeader();
             InitSourceDocumentLines(WhseRcptLine);
-            // ... BE-Fashion
+            // ... BE-terna Fashion
 
-            // BE-Fashion ...
+            // BE-terna Fashion ...
             // auskommentiert:
             // if not SuppressCommit then
             // Commit();
-            // ... BE-Fashion
+            // ... BE-terna Fashion
             CounterSourceDocTotal := CounterSourceDocTotal + 1;
 
             IsHandled := false;
@@ -148,20 +148,20 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
         OnCodeOnAfterCalcShouldCreatePutAway(WhseRcptHeader, Location, PutAwayRequired, SuppressCommit, HideValidationDialog, ShouldCreatePutAway, CounterPutAways);
         if ShouldCreatePutAway then
             CreatePutAwayDoc(WhseRcptHeader);
-        // BE-Fashion ...
+        // BE-terna Fashion ...
         // auskommentiert:
         // if not SuppressCommit then
         // Commit();
-        // ... BE-Fashion
+        // ... BE-terna Fashion
 
         Clear(WMSMgt);
         Clear(WhseJnlRegisterLine);
 
         OnAfterCode(WhseRcptHeader);
 
-        // BE-Fashion ...
+        // BE-terna Fashion ...
         BETFNProcessAfterPosting();
-        // ... BE-Fashion
+        // ... BE-terna Fashion
     end;
 
     local procedure CheckUnitOfMeasureCode(WarehouseReceiptLine: Record "Warehouse Receipt Line")
@@ -197,36 +197,36 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
         case WhseRcptLine."Source Type" of
             Database::"Purchase Line":
                 begin
-                    // BE-Fashion ...
+                    // BE-terna Fashion ...
                     PurchHeader.LockTable();
-                    // ... BE-Fashion
+                    // ... BE-terna Fashion
                     PurchHeader.Get(WhseRcptLine."Source Subtype", WhseRcptLine."Source No.");
                     SourceHeader := PurchHeader;
                 end;
             Database::"Sales Line":
                 begin
                     // Return Order
-                    // BE-Fashion ...
+                    // BE-terna Fashion ...
                     SalesHeader.LockTable();
-                    // ... BE-Fashion
+                    // ... BE-terna Fashion
                     SalesHeader.Get(WhseRcptLine."Source Subtype", WhseRcptLine."Source No.");
                     SourceHeader := SalesHeader;
                 end;
             Database::"Transfer Line":
                 begin
-                    // BE-Fashion ...
+                    // BE-terna Fashion ...
                     TransHeader.LockTable();
-                    // ... BE-Fashion
+                    // ... BE-terna Fashion
                     TransHeader.Get(WhseRcptLine."Source No.");
                     SourceHeader := TransHeader;
                 end;
-            // BE-Fashion ...    
+            // BE-terna Fashion ...    
             Database::"BET FN Advice Line":
                 begin
                     AdviceHeader_GT.LockTable();
                     AdviceHeader_GT.Get(WhseRcptLine."Source No.");
                 end;
-            // ... BE-Fashion
+            // ... BE-terna Fashion
             else
                 OnGetSourceDocumentOnElseCase(SourceHeader);
         end;
@@ -246,9 +246,9 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
         SalesRelease: Codeunit "Release Sales Document";
         PurchRelease: Codeunit "Release Purchase Document";
         ModifyHeader: Boolean;
-        // BE-Fashion ...  
+        // BE-terna Fashion ...  
         ReRelease_L: Boolean;
-    // ... BE-Fashion
+    // ... BE-terna Fashion
     begin
         case WhseRcptLine."Source Type" of
             Database::"Purchase Line":
@@ -263,11 +263,11 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
                         PurchHeader.SetHideValidationDialog(true);
                         PurchHeader.SetCalledFromWhseDoc(true);
                         PurchHeader.Validate("Posting Date", WhseRcptHeader."Posting Date");
-                        // BE-Fashion ... 
+                        // BE-terna Fashion ... 
                         // statt: 
                         // PurchRelease.Run(PurchHeader);
                         ReRelease_L := true;
-                        // ... BE-Fashion
+                        // ... BE-terna Fashion
                         ModifyHeader := true;
                     end;
                     if WhseRcptHeader."Vendor Shipment No." <> '' then begin
@@ -277,10 +277,10 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
                     OnInitSourceDocumentHeaderOnBeforePurchHeaderModify(PurchHeader, WhseRcptHeader, ModifyHeader);
                     if ModifyHeader then begin
                         PurchHeader.Modify();
-                        // BE-Fashion ... 
+                        // BE-terna Fashion ... 
                         if ReRelease_L then
                             PurchRelease.Run(PurchHeader);
-                        // ... BE-Fashion
+                        // ... BE-terna Fashion
                     end;
                     OnInitSourceDocumentHeaderOnAfterPurchHeaderModify(PurchHeader, WhseRcptLine, ModifyHeader);
                 end;
@@ -350,17 +350,17 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
                 begin
                     PurchLine.SetRange("Document Type", WhseRcptLine2."Source Subtype");
                     PurchLine.SetRange("Document No.", WhseRcptLine2."Source No.");
-                    // BE-Fashion ...
+                    // BE-terna Fashion ...
                     PurchLine.LockTable();
-                    // ... BE-Fashion
+                    // ... BE-terna Fashion
                     if PurchLine.Find('-') then
                         repeat
                             WhseRcptLine2.SetRange(WhseRcptLine2."Source Line No.", PurchLine."Line No.");
 
-                            // BE-Fashion ...
+                            // BE-terna Fashion ...
                             if WhseRcptLine2.Find('-') and (WhseRcptLine2.Next() = 1) then
                                 Error(MoreThanOneXForOneYFoundErr, WarehouseReceiptLine.TableCaption(), PurchLine.TableCaption());
-                            // ... BE-Fashion
+                            // ... BE-terna Fashion
 
                             if WhseRcptLine2.FindFirst() then begin
                                 OnAfterFindWhseRcptLineForPurchLine(WhseRcptLine2, PurchLine);
@@ -392,9 +392,9 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
                 begin
                     SalesLine.SetRange("Document Type", WhseRcptLine2."Source Subtype");
                     SalesLine.SetRange("Document No.", WhseRcptLine2."Source No.");
-                    // BE-Fashion ...
+                    // BE-terna Fashion ...
                     SalesLine.LockTable();
-                    // ... BE-Fashion
+                    // ... BE-terna Fashion
                     if SalesLine.Find('-') then
                         repeat
                             WhseRcptLine2.SetRange(WhseRcptLine2."Source Line No.", SalesLine."Line No.");
@@ -424,9 +424,9 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
                 begin
                     TransLine.SetRange("Document No.", WhseRcptLine2."Source No.");
                     TransLine.SetRange("Derived From Line No.", 0);
-                    // BE-Fashion ...
+                    // BE-terna Fashion ...
                     TransLine.LockTable();
-                    // ... BE-Fashion
+                    // ... BE-terna Fashion
                     if TransLine.Find('-') then
                         repeat
                             WhseRcptLine2.SetRange(WhseRcptLine2."Source Line No.", TransLine."Line No.");
@@ -451,7 +451,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
                                 TransLine.Modify();
                         until TransLine.Next() = 0;
                 end;
-            // BE-Fashion ...    
+            // BE-terna Fashion ...    
             Database::"BET FN Advice Line":
                 begin
                     AdviceLine_LT.SetRange("Document No.", WhseRcptLine2."Source No.");
@@ -482,7 +482,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
                                 AdviceLine_LT.Modify();
                         until AdviceLine_LT.Next() = 0;
                 end;
-            // ... BE-Fashion
+            // ... BE-terna Fashion
             else
                 OnInitSourceDocumentLines(WhseRcptLine2);
         end;
@@ -589,9 +589,9 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
         PurchPost: Codeunit "Purch.-Post";
         SalesPost: Codeunit "Sales-Post";
         TransferPostReceipt: Codeunit "TransferOrder-Post Receipt";
-        // BE-Fashion ...
+        // BE-terna Fashion ...
         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
-    // ... BE-Fashion 
+    // ... BE-terna Fashion 
     begin
         WhseSetup.Get();
         WhseRcptHeader.Get(WarehouseReceiptLine."No.");
@@ -646,7 +646,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
                     end;
                     Clear(TransferPostReceipt);
                 end;
-            // BE-Fashion ...
+            // BE-terna Fashion ...
             Database::"BET FN Advice Line":
                 begin
                     AdviceMgt_LC.SetWhseReceiptHeader(WhseRcptHeader);
@@ -661,7 +661,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
                     CounterSourceDocOK := CounterSourceDocOK + 1;
                     Clear(AdviceMgt_LC);
                 end;
-            // ... BE-Fashion
+            // ... BE-terna Fashion
             else
                 OnPostSourceDocument(WhseRcptHeader, WarehouseReceiptLine);
         end;
@@ -678,10 +678,10 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
         if IsHandled then
             exit;
 
-        // BE-Fashion ...
+        // BE-terna Fashion ...
         BETFNShowErrorForWhseSetup();
         PurchPost.SetSuppressCommit(true);
-        // ... BE-Fashion 
+        // ... BE-terna Fashion 
 
         if PurchPost.Run(PurchHeader) then
             CounterSourceDocOK := CounterSourceDocOK + 1;
@@ -696,9 +696,9 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
         if IsHandled then
             exit;
 
-        // BE-Fashion ...
+        // BE-terna Fashion ...
         PurchPost.SetSuppressCommit(true);
-        // ... BE-Fashion 
+        // ... BE-terna Fashion 
 
         PurchPost.Run(PurchHeader);
         CounterSourceDocOK := CounterSourceDocOK + 1;
@@ -713,10 +713,10 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
         if IsHandled then
             exit;
 
-        // BE-Fashion ...
+        // BE-terna Fashion ...
         BETFNShowErrorForWhseSetup();
         SalesPost.SetSuppressCommit(true);
-        // ... BE-Fashion
+        // ... BE-terna Fashion
 
         if SalesPost.Run(SalesHeader) then
             CounterSourceDocOK := CounterSourceDocOK + 1;
@@ -731,9 +731,9 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
         if IsHandled then
             exit;
 
-        // BE-Fashion ...
+        // BE-terna Fashion ...
         SalesPost.SetSuppressCommit(true);
-        // ... BE-Fashion
+        // ... BE-terna Fashion
 
         SalesPost.Run(SalesHeader);
         CounterSourceDocOK := CounterSourceDocOK + 1;
@@ -748,10 +748,10 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
         if IsHandled then
             exit;
 
-        // BE-Fashion ...
+        // BE-terna Fashion ...
         BETFNShowErrorForWhseSetup();
         TransferPostReceipt.SetSuppressCommit(true);
-        // ... BE-Fashion
+        // ... BE-terna Fashion
 
         if TransferPostReceipt.Run(TransHeader) then
             CounterSourceDocOK := CounterSourceDocOK + 1;
@@ -1259,7 +1259,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
     begin
     end;
 
-    #region BE-Fashion
+    #region BE-terna Fashion
 
     procedure SetCreateInvoice_FN(CreateInvoice_P: Boolean)
     begin
@@ -1610,6 +1610,6 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
         end;
     end;
 
-    #endregion BE-Fashion
+    #endregion BE-terna Fashion
 }
 

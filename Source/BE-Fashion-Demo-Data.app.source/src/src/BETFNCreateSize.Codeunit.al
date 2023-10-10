@@ -10,7 +10,7 @@ codeunit 50532 "BET FN Create Size"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo sizes
+    /// Creates BE-terna Fashion Demo sizes
     /// </summary>
     /// <param name="BETFNSizesTotal"></param>
     /// <param name="SizeCode"></param>
@@ -337,7 +337,7 @@ codeunit 50532 "BET FN Create Size"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo size run groups
+    /// Creates BE-terna Fashion Demo size run groups
     /// </summary>
     /// <param name="BETFNSizeRunGroup"></param>
     /// <param name="SizeRunGroupCode"></param>
@@ -370,7 +370,7 @@ codeunit 50532 "BET FN Create Size"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo size runs
+    /// Creates BE-terna Fashion Demo size runs
     /// </summary>
     /// <param name="BETFNSizeRunsTotal"></param>
     /// <param name="SizeRunCode"></param>
@@ -490,7 +490,7 @@ codeunit 50532 "BET FN Create Size"
     end;
 
     /// <summary>
-    /// Assigns BE-Fashion Demo sizes to size run
+    /// Assigns BE-terna Fashion Demo sizes to size run
     /// </summary>
     /// <param name="BETFNSizesAssigned"></param>
     /// <param name="SizeRunCode"></param>
@@ -507,7 +507,7 @@ codeunit 50532 "BET FN Create Size"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo sizes assigned
+    /// Creates BE-terna Fashion Demo sizes assigned
     /// </summary>
     local procedure CreateSizesAssigned()
     var
@@ -1349,7 +1349,7 @@ codeunit 50532 "BET FN Create Size"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo country size translations
+    /// Creates BE-terna Fashion Demo country size translations
     /// </summary>
     /// <param name="BETFNCountrySizeTranln"></param>
     /// <param name="SizeRunCode"></param>
@@ -1433,7 +1433,7 @@ codeunit 50532 "BET FN Create Size"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo size runs assigned
+    /// Creates BE-terna Fashion Demo size runs assigned
     /// </summary>
     /// <param name="BETFNSizeRunsAssigned"></param>
     /// <param name="Size Run"></param>

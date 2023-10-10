@@ -202,7 +202,7 @@ pageextension 5079243 "BET FN Warehouse Shpt Subp Ext" extends "Whse. Shipment S
     }
 
     /// <summary>
-    /// Check if BE-Fashion is licensed.
+    /// Check if BE-terna Fashion is licensed.
     /// </summary>
     local procedure CheckLicence(): Boolean;
     var

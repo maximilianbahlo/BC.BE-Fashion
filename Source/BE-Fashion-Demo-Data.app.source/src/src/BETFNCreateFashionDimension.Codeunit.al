@@ -6,7 +6,7 @@ codeunit 50515 "BET FN Create Fashion Dim"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo dimensions
+    /// Creates BE-terna Fashion Demo dimensions
     /// </summary>
     /// <param name="BETFNFashionDimensions"></param>
     /// <param name="FNDimCode"></param>

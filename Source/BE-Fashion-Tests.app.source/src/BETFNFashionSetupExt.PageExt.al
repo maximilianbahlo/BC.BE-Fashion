@@ -8,7 +8,7 @@ pageextension 92000 "BET FN Fashion Setup Ext." extends "BET FN Fashion Setup"
             action("BET FN Restore Default Values")
             {
                 Caption = 'Activate Default Values';
-                ToolTip = 'Enables the default setup values for Be-Fashion';
+                ToolTip = 'Enables the default setup values for BE-terna Fashion';
                 Image = "Action";
 
                 trigger OnAction()
@@ -21,7 +21,7 @@ pageextension 92000 "BET FN Fashion Setup Ext." extends "BET FN Fashion Setup"
             action("BET FN Deactivate Default Values")
             {
                 Caption = 'Deactivate Default Values';
-                ToolTip = 'Disables the default setup values for Be-Fashion';
+                ToolTip = 'Disables the default setup values for BE-terna Fashion';
                 Image = "Action";
 
                 trigger OnAction()

@@ -6,7 +6,7 @@ codeunit 50536 "BET FN Create EDI Error Code"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo error codes
+    /// Creates BE-terna Fashion Demo error codes
     /// </summary>
     /// <param name="ErrorCode"></param>
     /// <param name="MessageType"></param>

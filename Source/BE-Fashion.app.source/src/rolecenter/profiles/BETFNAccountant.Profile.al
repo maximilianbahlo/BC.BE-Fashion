@@ -1,6 +1,6 @@
 profile "BET FN Accountant"
 {
-    Caption = 'BE-Fashion Accountant';
+    Caption = 'BE-terna Fashion Accountant';
     RoleCenter = "BET FN Accountant Role Ctr FN";
-    ProfileDescription = 'BE-Fashion Accountant';
+    ProfileDescription = 'BE-terna Fashion Accountant';
 }

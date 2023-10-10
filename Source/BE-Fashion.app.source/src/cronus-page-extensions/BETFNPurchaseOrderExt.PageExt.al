@@ -985,7 +985,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
     end;
 
     /// <summary>
-    /// Check if BE-Fashion is licensed.
+    /// Check if BE-terna Fashion is licensed.
     /// </summary>
     local procedure CheckLicence(): Boolean;
     var

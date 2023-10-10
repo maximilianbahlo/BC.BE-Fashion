@@ -35,7 +35,7 @@ codeunit 50531 "BET FN Create Season"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo seasons
+    /// Creates BE-terna Fashion Demo seasons
     /// </summary>
     /// <param name="BETFNSeason"></param>
     /// <param name="SeasonCode"></param>

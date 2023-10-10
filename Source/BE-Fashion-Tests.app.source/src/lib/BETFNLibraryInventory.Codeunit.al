@@ -106,7 +106,7 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create fashion item with item variant (be-fashion data model).
+    /// Create fashion item with item variant (BE-terna Fashion data model).
     /// </summary>
     /// <param name="Item">created item</param>
     /// <param name="ItemVariant">created item variant</param>
@@ -140,7 +140,7 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create fashion item with different item variants (be-fashion data model).
+    /// Create fashion item with different item variants (BE-terna Fashion data model).
     /// </summary>
     /// <param name="Item"></param>
     /// <param name="ItemVariant"></param>

@@ -1,7 +1,7 @@
 profile "BET FN Store Manager"
 {
-    Caption = 'BE-Fashion Store Manager';
+    Caption = 'BE-terna Fashion Store Manager';
     RoleCenter = "BET FN Store Manager Role Ctr";
-    ProfileDescription = 'BE-Fashion Store Manager';
+    ProfileDescription = 'BE-terna Fashion Store Manager';
     Promoted = true;
 }

@@ -18,16 +18,16 @@ codeunit 5079256 "BET FN Phys Invt Order-P P"
             exit;
 
         // Codeunit.Run(Codeunit::"Phys. Invt. Order-Post", PhysInvtOrderHeader);
-        // BE-Fashion ...
+        // BE-terna Fashion ...
         Clear(BETFNPhysInvtOrdPostFunc);
         BETFNPhysInvtOrdPostFunc.CallPhysInvtOrdPostWithSupressedCommit(PhysInvtOrderHeader);
-        // ... BE-Fashion
+        // ... BE-terna Fashion
 
         OnAfterPostPhysInvtOrder(PhysInvtOrderHeader);
 
-        // BE-Fashion ... TK 16.10.2016 FN-Ticket 559
+        // BE-terna Fashion ... TK 16.10.2016 FN-Ticket 559
         Commit();
-        // ... BE-Fashion
+        // ... BE-terna Fashion
 
         PstdPhysInvtOrderHdr.Init();
         PstdPhysInvtOrderHdr."No." := PhysInvtOrderHeader."Last Posting No.";

@@ -9,7 +9,7 @@ codeunit 5079284 "BET FN C1990GuidedExperienceEH"
     var
         BETFNFashionSetupWizard: Codeunit "BET FN Fashion Setup Wizard";
     begin
-        // [setup] BE-Fashion wizard
+        // [setup] BE-terna Fashion wizard
         BETFNFashionSetupWizard.RegistrySetupWizard();
     end;
 

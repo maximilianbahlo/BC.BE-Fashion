@@ -6,7 +6,7 @@ codeunit 50538 "BET FN Create Shipping Unit"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo shipping units
+    /// Creates BE-terna Fashion Demo shipping units
     /// </summary>
     /// <param name="BETFNShippingUnit"></param>
     /// <param name="Code"></param>

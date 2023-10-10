@@ -4,7 +4,7 @@
 /// </summary>
 page 5407577 "BET FN Sched Feature Data Upd"
 {
-    Caption = 'BE-Fashion Feature Data Update';
+    Caption = 'BE-terna Fashion Feature Data Update';
     DataCaptionExpression = Rec."Feature Key";
     DeleteAllowed = false;
     InsertAllowed = false;

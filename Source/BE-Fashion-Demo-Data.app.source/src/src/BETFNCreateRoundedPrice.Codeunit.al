@@ -6,7 +6,7 @@ codeunit 50529 "BET FN Create Rounded Price"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo rounded prices headers
+    /// Creates BE-terna Fashion Demo rounded prices headers
     /// </summary>
     /// <param name="BETFNRoundedPricesHeader"></param>
     /// <param name="RoundedPriceCode"></param>
@@ -24,7 +24,7 @@ codeunit 50529 "BET FN Create Rounded Price"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo rounded prices lines
+    /// Creates BE-terna Fashion Demo rounded prices lines
     /// </summary>
     /// <param name="BETFNRoundedPricesLine"></param>
     /// <param name="RoundedPriceCode"></param>

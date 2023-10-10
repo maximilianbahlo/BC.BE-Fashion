@@ -6,7 +6,7 @@ codeunit 50525 "BET FN Create Order Type"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo order types
+    /// Creates BE-terna Fashion Demo order types
     /// </summary>
     /// <param name="BETFNOrderType"></param>
     /// <param name="OrderTypeType"></param>

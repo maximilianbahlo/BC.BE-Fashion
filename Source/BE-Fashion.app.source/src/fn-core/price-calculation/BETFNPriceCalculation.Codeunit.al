@@ -46,14 +46,14 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
             exit;
         CurrLineWithPrice.Verify();
 
-        // BE-Fashion ..
+        // BE-terna Fashion ..
         // Set "whole discount" from header as line discount.
         if BETFNSalesPriceCalcFuncs.SetWholeDiscountOnSalesLineV16(TempPriceListLine, CurrLineWithPrice) then
             exit;
 
         if BETFNPurchPriceCalcFuncs.SetTotalDiscountOnPurchaseLineV16(TempPriceListLine, CurrLineWithPrice) then
             exit;
-        // .. BE-Fashion 
+        // .. BE-terna Fashion 
 
         if not CurrLineWithPrice.CopyToBuffer(PriceCalculationBufferMgt) then
             exit;
@@ -84,11 +84,11 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
             FoundPrice := CalcBestAmount(AmountType::Price, PriceCalculationBufferMgt, TempPriceListLine);
         if not FoundPrice then
             PriceCalculationBufferMgt.FillBestLine(AmountType::Price, TempPriceListLine);
-        // BE-Fashion ..
+        // BE-terna Fashion ..
         FoundSurcharge := BETFNPurchPriceCalcFuncs.VendorOversizeSurchargeV16(TempPriceListLine, CurrLineWithPrice);
         if FoundSurcharge then
             FoundPrice := true;
-        // .. BE-Fashion
+        // .. BE-terna Fashion
         if CurrLineWithPrice.IsPriceUpdateNeeded(AmountType::Price, FoundLines, CalledByFieldNo) then
             CurrLineWithPrice.SetPrice(AmountType::Price, TempPriceListLine);
         CurrLineWithPrice.Update(AmountType::Price);
@@ -231,11 +231,11 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
     local procedure AddSupportedSetup(var TempPriceCalculationSetup: Record "Price Calculation Setup" temporary)
     begin
         TempPriceCalculationSetup.Init();
-        // BE-Fashion
+        // BE-terna Fashion
         // statt:
         // TempPriceCalculationSetup.Validate(Implementation, TempPriceCalculationSetup.Implementation::"Business Central (Version 16.0)");
         TempPriceCalculationSetup.Validate(Implementation, TempPriceCalculationSetup.Implementation::"BET FN BE-Fashion");
-        // ... BE-Fashion
+        // ... BE-terna Fashion
         TempPriceCalculationSetup.Method := TempPriceCalculationSetup.Method::"Lowest Price";
         TempPriceCalculationSetup.Enabled := not IsDisabled();
         TempPriceCalculationSetup.Default := true;

@@ -197,7 +197,7 @@ codeunit 50534 "BET FN Create Vendor"
     end;
 
     /// <summary>
-    /// Adds BE-Fashion Demo vendor types
+    /// Adds BE-terna Fashion Demo vendor types
     /// </summary>
     /// <param name="Vendor"></param>
     /// <param name="VendorNo"></param>

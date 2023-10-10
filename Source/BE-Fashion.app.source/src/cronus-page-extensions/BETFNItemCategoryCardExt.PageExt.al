@@ -10,7 +10,7 @@ pageextension 5079410 "BET FN Item Category Card Ext" extends "Item Category Car
         {
             group("BET FN BeFashion")
             {
-                Caption = 'BE-Fashion General';
+                Caption = 'BE-terna Fashion General';
                 field("BET FN Def Label Type"; Rec."BET FN Def Label Type")
                 {
                     ApplicationArea = All;

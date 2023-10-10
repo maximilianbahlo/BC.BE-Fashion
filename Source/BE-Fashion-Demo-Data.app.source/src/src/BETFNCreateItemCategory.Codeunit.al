@@ -6,7 +6,7 @@ codeunit 50520 "BET FN Create Item Category"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo item categories
+    /// Creates BE-terna Fashion Demo item categories
     /// </summary>
     /// <param name="ItemCategory"></param>
     /// <param name="DivisionCode"></param>

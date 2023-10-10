@@ -10,7 +10,7 @@ page 5232584 "BET FN Fashion Item Dtl Part"
     //   Reduction (Actual)
     // beterna KWE 26.07.2019 - Control1119402016() ItemFunctions_GC verwendet
 
-    Caption = 'Item Details - BE-Fashion';
+    Caption = 'Item Details - BE-terna Fashion';
     PageType = CardPart;
     SourceTable = Item;
 

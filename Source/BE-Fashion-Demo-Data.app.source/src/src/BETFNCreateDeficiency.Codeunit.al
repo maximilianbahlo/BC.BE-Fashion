@@ -7,7 +7,7 @@ codeunit 50512 "BET FN Create Deficiency"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo deficiency tasks
+    /// Creates BE-terna Fashion Demo deficiency tasks
     /// </summary>
     /// <param name="BETFNDeficiencyTask"></param>
     /// <param name="DeficiencyCode"></param>
@@ -53,7 +53,7 @@ codeunit 50512 "BET FN Create Deficiency"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo deficiency template headers
+    /// Creates BE-terna Fashion Demo deficiency template headers
     /// </summary>
     /// <param name="BETFNDeficiencyTmpltHdr"></param>
     /// <param name="DeficiencyTmpltCode"></param>
@@ -67,7 +67,7 @@ codeunit 50512 "BET FN Create Deficiency"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo deficiency template lines
+    /// Creates BE-terna Fashion Demo deficiency template lines
     /// </summary>
     /// <param name="BETFNDeficiencyTmpltLine"></param>
     /// <param name="Type"></param>

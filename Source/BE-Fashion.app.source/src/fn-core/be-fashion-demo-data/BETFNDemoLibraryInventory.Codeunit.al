@@ -69,7 +69,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// Create fashion item with different item variants (be-fashion data model).
+    /// Create fashion item with different item variants (BE-terna Fashion data model).
     /// </summary>
     /// <param name="Item"></param>
     /// <param name="ItemVariant"></param>
@@ -80,7 +80,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// Create fashion item with different item variants (be-fashion data model).
+    /// Create fashion item with different item variants (BE-terna Fashion data model).
     /// </summary>
     /// <param name="Item"></param>
     /// <param name="ItemVariant"></param>
@@ -190,7 +190,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// set BE-Fashion Demo Fashion Dimensions for Item
+    /// set BE-terna Fashion Demo Fashion Dimensions for Item
     /// </summary>
     procedure SetFashionDimensionsFNDemo(var Item: Record Item; FNDimID: Integer; FNDimCode: Code[20])
     begin
@@ -214,7 +214,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// set BE-Fashion Demo Fashion Dimensions for Item
+    /// set BE-terna Fashion Demo Fashion Dimensions for Item
     /// </summary>
     procedure SetNOSPropertiesFNDemo(var Item: Record Item; IsNOSItem: Boolean; NOSStartingDate: Date; NOSEndingDate: Date; NOSOrderLimitQty: Decimal; NOSPickQty: Decimal)
     begin
@@ -230,7 +230,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// adds BE-Fashion Demo Item Pictures
+    /// adds BE-terna Fashion Demo Item Pictures
     /// </summary>
     procedure SetItemPictureFromTextFNDemo(var Item: Record Item; PicText: Text)
     var
@@ -251,7 +251,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo Sizes
+    /// creates BE-terna Fashion Demo Sizes
     /// </summary>
     procedure CreateSizesFNDemo(var BETFNSizesTotal: Record "BET FN Sizes Total"; SizeCode: Code[10]; SizeDescription: Text[30])
     begin
@@ -264,7 +264,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo Size Run Groups
+    /// creates BE-terna Fashion Demo Size Run Groups
     /// </summary>
     procedure CreateSizeRunGroupFNDemo(var BETFNSizeRunGroup: Record "BET FN Size Run Group"; SizeRunGroupCode: Code[10]; SizeRunGroupDescription: Text[30])
     begin
@@ -277,7 +277,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo Size Runs
+    /// creates BE-terna Fashion Demo Size Runs
     /// </summary>
     procedure CreateSizeRunsFNDemo(var BETFNSizeRunsTotal: Record "BET FN Size Runs Total"; SizeRunCode: Code[10]; SizeRunDescription: Text[30]; SizeRunGroup: Code[10]; SizeRunGroupSequence: Integer)
     begin
@@ -293,7 +293,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// Assigns BE-Fashion Demo Sizes to Size Run
+    /// Assigns BE-terna Fashion Demo Sizes to Size Run
     /// </summary>
     procedure AssignSizeToSizeRunFNDemo(var BETFNSizesAssigned: Record "BET FN Sizes Assigned"; SizeRunCode: Code[10]; SizeCode: Code[10]; Sequence: Integer)
     begin
@@ -308,7 +308,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo country size translations
+    /// creates BE-terna Fashion Demo country size translations
     /// </summary>
     procedure CreateCountrySizeTranlationsFNDemo(var BETFNCountrySizeTranln: Record "BET FN Country Size Tranln"; SizeRunCode: Code[10]; SizeCode: Code[10]; CountryCode: Code[10]; RefSizeCode: Code[10]; Description: Text[50])
     var
@@ -331,7 +331,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo Colours
+    /// creates BE-terna Fashion Demo Colours
     /// </summary>
     procedure CreateColoursFNDemo(var BETFNColour: Record "BET FN Colour"; ColourCode: Code[35]; ColourDescription: Text[50]; RGBValue: Integer)
     begin
@@ -345,7 +345,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo Colours
+    /// creates BE-terna Fashion Demo Colours
     /// </summary>
     procedure CreateColoursRGBFNDemo(var BETFNColour: Record "BET FN Colour"; ColourCode: Code[35]; ColourDescription: Text[50]; RGBValueRed: Integer; RGBValueGreen: Integer; RGBValueBlue: Integer)
     begin
@@ -361,7 +361,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo Statistic Colours
+    /// creates BE-terna Fashion Demo Statistic Colours
     /// </summary>
     /// <param name="BETFNStatisticColour"></param>
     procedure CreateStatisticColoursFNDemo(var BETFNStatisticColour: Record "BET FN Statistic Colour"; ColourCode: Code[10]; ColourDescription: Text[30])
@@ -399,7 +399,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo brands
+    /// creates BE-terna Fashion Demo brands
     /// </summary>
     procedure CreateBrandsFNDemo(var BETFNBrand: Record "BET FN Brand"; BrandCode: Code[10]; BrandDescription: Text[30])
     begin
@@ -412,7 +412,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// adds BE-Fashion Demo Item Pictures
+    /// adds BE-terna Fashion Demo Item Pictures
     /// </summary>
     procedure SetBrandPictureFromTextFNDemo(var BETFNBrand: Record "BET FN Brand"; PicText: Text)
     var
@@ -433,7 +433,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo Seasons
+    /// creates BE-terna Fashion Demo Seasons
     /// </summary>
     /// <param name="BETFNSeason"></param>
     procedure CreateSeasonsFNDemo(var BETFNSeason: Record "BET FN Season"; SeasonCode: Code[10]; SeasonDescription: Text[30]; StartDate: Date; EndDate: Date; SeasonType: Integer; SeasonToCompare: Code[10])
@@ -451,7 +451,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo Divisions
+    /// creates BE-terna Fashion Demo Divisions
     /// </summary>
     procedure CreateDivisionsFNDemo(var BETFNDivision: Record "BET FN Division"; DivisionCode: Code[10]; DivisionDescription: Text[30])
     begin
@@ -464,7 +464,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo Main Waregroups
+    /// creates BE-terna Fashion Demo Main Waregroups
     /// </summary>
     procedure CreateMainWaregroupsFNDemo(var BETFNMainWaregroup: Record "BET FN Main Waregroup"; MainWaregroupCode: Code[10]; DivisionCode: Code[10]; MainWaregroupDescription: Text[30])
     begin
@@ -478,7 +478,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo item categories
+    /// creates BE-terna Fashion Demo item categories
     /// </summary>
     procedure CreateItemCategoriesFNDemo(var ItemCategory: Record "Item Category"; DivisionCode: Code[10]; MainWaregroupCode: Code[10]; ItemCategoryCode: Code[20]; ItemCategoryDescription: Text[100]; DefGenProdPostGrp: Code[20]; DefInvtPostGrp: Code[20]; DefVATBusPostGrp: Code[20])
     begin
@@ -498,7 +498,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo price classifications
+    /// creates BE-terna Fashion Demo price classifications
     /// </summary>
     procedure CreatePriceClassificationFNDemo(var BETFNPriceClassification: Record "BET FN Price Classification"; PriceClassCode: Code[10]; PriceClassDesc: Text[30])
     begin
@@ -511,7 +511,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo price class ranges
+    /// creates BE-terna Fashion Demo price class ranges
     /// </summary>
     procedure CreatePriceClassRangesFNDemo(var BETFNPriceClassRngs: Record "BET FN Price Class Rngs"; PriceClassCode: Code[10]; PriceClassArea: Integer; FromPrice: Decimal; ToPrice: Decimal; PriceClassSign: Integer)
     begin
@@ -527,7 +527,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo rounded prices headers
+    /// creates BE-terna Fashion Demo rounded prices headers
     /// </summary>
     procedure CreateRoundedPricesHeaderFNDemo(var BETFNRoundedPricesHeader: Record "BET FN Rounded Prices Header"; RoundedPriceCode: Code[10]; RoundedPriceDescription: Text[30]; RoundedPriceDate: Date; RoundedPriceCurrencyCode: Code[10])
     begin
@@ -542,7 +542,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo rounded prices lines
+    /// creates BE-terna Fashion Demo rounded prices lines
     /// </summary>
     procedure CreateRoundedPricesLineFNDemo(var BETFNRoundedPricesLine: Record "BET FN Rounded Prices Line"; RoundedPriceCode: Code[10]; RoundedPriceLineNo: Integer; RoundedPriceTo: Decimal; RoundedPriceOnLabel: Decimal)
     begin
@@ -557,7 +557,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo sales bonus
+    /// creates BE-terna Fashion Demo sales bonus
     /// </summary>
     procedure CreateSalesBonusFNDemo(var BETFNSalesBonus: Record "BET FN Sales Bonus"; SalesBonusCode: Code[10]; SalesBonusDesc: Text[30]; SalesBonusAmount: Decimal; SalesBonusType: Integer)
     begin
@@ -572,7 +572,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo label types
+    /// creates BE-terna Fashion Demo label types
     /// </summary>
     procedure CreateLabelTypeFNDemo(var BETFNLabelType: Record "BET FN Label Type"; LabelTypeCode: Code[10]; LabelTypeDesc: Text[30]; LabelTypeProcess: Integer; LabelTypeWeightingBase: Decimal)
     begin
@@ -588,7 +588,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo label types
+    /// creates BE-terna Fashion Demo label types
     /// </summary>
     procedure CreateFashionDimensionsFNDemo(var BETFNFashionDimensions: Record "BET FN Fashion Dimensions"; FNDimCode: Code[20]; FNDimName: Text[30]; FNDimCodeCaption: Text[30]; LFNDimFilterCaption: Text[30])
     begin
@@ -603,7 +603,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo label types
+    /// creates BE-terna Fashion Demo label types
     /// </summary>
     procedure CreateFashionDimensionFNDemo(FNDimID: Integer; FNDimCode: Code[20]; FNDimDesc: Text[50])
     var
@@ -691,7 +691,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo branch rankings
+    /// creates BE-terna Fashion Demo branch rankings
     /// </summary>
     procedure CreateBranchRanking(var BETFNBranchRanking: Record "BET FN Branch Ranking"; BranchRankingCode: Code[10]; Desc: Text[30]; PurchaserCode: Code[20])
     begin
@@ -705,7 +705,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo branch ranking lines
+    /// creates BE-terna Fashion Demo branch ranking lines
     /// </summary>
     procedure CreateBranchRankingLines(var BETFNBranchRankingLines: Record "BET FN Branch Ranking Lines"; BranchRankingCode: Code[10]; LocationCode: Code[10]; Ranking: Decimal; CreateDate: Date; Sequence: Integer)
     begin
@@ -721,7 +721,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo transport methods
+    /// creates BE-terna Fashion Demo transport methods
     /// </summary>
     procedure CreateTransportMethod(var TransportMethod: Record "Transport Method"; TransportCode: Code[10]; Desc: Text[100])
     begin
@@ -734,7 +734,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo sanction tasks
+    /// creates BE-terna Fashion Demo sanction tasks
     /// </summary>
     [Obsolete('#18560 Pending removal - replaced by procedure CreateDeficiencyTasks', '20.2')]
     procedure CreateSanctionTasks(var BETFNSanctionTask: Record "BET FN Sanction Task"; SanctionCode: Code[10]; Description: Text[80]; Description2: Text[80]; BaseQuantity: Decimal; Price: Decimal)
@@ -751,7 +751,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo deficiency tasks
+    /// creates BE-terna Fashion Demo deficiency tasks
     /// </summary>
     procedure CreateDeficiencyTasks(var BETFNDeficiencyTask: Record "BET FN Deficiency Task"; DeficiencyCode: Code[10]; Description: Text[80]; Description2: Text[80]; BaseQuantity: Decimal; Price: Decimal)
     begin
@@ -767,7 +767,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo sanction template headers
+    /// creates BE-terna Fashion Demo sanction template headers
     /// </summary>
     [Obsolete('#18560 Pending removal - replaced by procedure CreateDeficiencyTmpltHeaders', '20.2')]
     procedure CreateSanctionTemplateHeaders(var BETFNSanctionTemplateHdr: Record "BET FN Sanction Template Hdr"; SanctionTemplateCode: Code[20]; Description: Text[50])
@@ -781,7 +781,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo deficiency template headers
+    /// creates BE-terna Fashion Demo deficiency template headers
     /// </summary>
     procedure CreateDeficiencyTmpltHeaders(var BETFNDeficiencyTmpltHdr: Record "BET FN Deficiency Tmplt Header"; DeficiencyTmpltCode: Code[20]; Description: Text[50])
     begin
@@ -794,7 +794,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo sanction template lines
+    /// creates BE-terna Fashion Demo sanction template lines
     /// </summary>
     [Obsolete('#18560 Pending removal - replaced by procedure CreateDeficiencyTmpltHeaders', '20.2')]
     procedure CreateSanctionTemplateLines(var BETFNSanctionTemplateLine: Record "BET FN Sanction Template Line"; Type: Option; TaskNo: Code[10]; SanctionTemplateCode: Code[20]; LineNo: Integer; Description: Text[50])
@@ -814,7 +814,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo deficiency template lines
+    /// creates BE-terna Fashion Demo deficiency template lines
     /// </summary>
     procedure CreateDeficiencyTmpltLines(var BETFNDeficiencyTmpltLine: Record "BET FN Deficiency Tmplt Line"; Type: Option; TaskNo: Code[10]; DeficiencyTmpltCode: Code[20]; LineNo: Integer; Description: Text[50])
     begin
@@ -833,7 +833,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo agents
+    /// creates BE-terna Fashion Demo agents
     /// </summary>
     procedure CreateAgent(var BETFNAgent: Record "BET FN Agent"; AgentCode: Code[20]; CommissionPctg: Decimal; CommissionCode: Code[20]; Description: Text[50]; AccountingType: Option; AssignedNo: Code[20]; AccountCommission: Code[20])
     begin
@@ -855,7 +855,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// assigns BE-Fashion Demo agents
+    /// assigns BE-terna Fashion Demo agents
     /// </summary>
     procedure AssignAgents(var BETFNAgentsAssigned: Record "BET FN Agents Assigned"; MainAgentCodeCode: Code[20]; SubAgentCodeCode: Code[20])
     begin
@@ -868,7 +868,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo commissions
+    /// creates BE-terna Fashion Demo commissions
     /// </summary>
     procedure CreateCommission(var BETFNCommission: Record "BET FN Commission"; CommissionCode: Code[20]; Description: Text[50]; CommissionType: Option)
     begin
@@ -882,7 +882,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo commission lines
+    /// creates BE-terna Fashion Demo commission lines
     /// </summary>
     procedure CreateCommissionLine(var BETFNCommissionLine: Record "BET FN Commission Line"; CommissionCode: Code[10]; MinAmount: Decimal; MaxAmount: Decimal; CommissionPctg: Decimal)
     begin
@@ -897,7 +897,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-Fashion Demo cancel reasons
+    /// creates BE-terna Fashion Demo cancel reasons
     /// </summary>
     procedure CreateCancelReason(var BETFNCancelReason: Record "BET FN Cancel Reason"; CancelReasonCode: Code[10]; Description: Text[50])
     begin

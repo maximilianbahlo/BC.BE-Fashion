@@ -6,7 +6,7 @@ codeunit 50530 "BET FN Create Sales Bonus"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo sales bonus
+    /// Creates BE-terna Fashion Demo sales bonus
     /// </summary>
     /// <param name="BETFNSalesBonus"></param>
     /// <param name="SalesBonusCode"></param>

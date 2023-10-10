@@ -53,7 +53,7 @@ table 5079200 "BET FN Fashion Setup"
     // beterna KWE 06.12.2019 - Field 5407853..5407854
     // beterna KWE 09.12.2019 - Field 5407855..5407859
 
-    Caption = 'BE-Fashion Setup';
+    Caption = 'BE-terna Fashion Setup';
     DataCaptionFields = "Key";
     DataClassification = CustomerContent;
 
@@ -1204,7 +1204,7 @@ table 5079200 "BET FN Fashion Setup"
         #endregion [restacking and pullback]
         field(5594104; "Use FN Whse. Posting CODs"; Boolean)
         {
-            Caption = 'Use BE-Fashion Posting';
+            Caption = 'Use BE-terna Fashion Posting';
             DataClassification = CustomerContent;
             InitValue = true;
         }

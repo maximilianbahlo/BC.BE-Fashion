@@ -1,6 +1,6 @@
 /// <summary>
 /// [fn-core] [install]
-/// This codeunit initializes BE-Fashion when the extensions is installed. 
+/// This codeunit initializes BE-terna Fashion when the extensions is installed. 
 /// Modules: [be-code] [be-warehouse] [commission] [component-providing] [file-transfer] [fn-core] 
 ///          [helper] [pdm] [quality-check] [shipping-agent-label] [storemanager] [item-request]
 /// </summary>

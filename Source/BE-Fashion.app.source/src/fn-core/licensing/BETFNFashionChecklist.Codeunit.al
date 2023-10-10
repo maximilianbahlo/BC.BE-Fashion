@@ -26,7 +26,7 @@ codeunit 5079369 "BET FN Fashion Checklist"
     begin
         // all roles
         GetAllRoles(TempAllProfiles);
-        GuidedExperience.InsertLearnLink('Introduction', 'Introduction', 'Introduction to BE-Fashion.', 10, 'https://fashion.help.be-terna.com/');
+        GuidedExperience.InsertLearnLink('Introduction', 'Introduction', 'Introduction to BE-terna Fashion.', 10, 'https://fashion.help.be-terna.com/');
         Checklist.Insert(GuidedExperienceType::Learn, 'https://fashion.help.be-terna.com/', 1000, TempAllProfiles, true);
         Checklist.Insert(GuidedExperienceType::"Assisted Setup", ObjectType::Page, Page::"BET FN Fashion Setup Wizard", 2000, TempAllProfiles, true);
         Checklist.Insert(GuidedExperienceType::"Manual Setup", ObjectType::Page, Page::"BET FN Fashion Setup", 3000, TempAllProfiles, true);
@@ -41,7 +41,7 @@ codeunit 5079369 "BET FN Fashion Checklist"
     begin
         // all roles
         GetAllRoles(TempAllProfiles);
-        GuidedExperience.InsertLearnLink('Introduction', 'Introduction', 'Introduction to BE-Fashion.', 10, 'https://fashion.help.be-terna.com/');
+        GuidedExperience.InsertLearnLink('Introduction', 'Introduction', 'Introduction to BE-terna Fashion.', 10, 'https://fashion.help.be-terna.com/');
         Checklist.Insert(GuidedExperienceType::Learn, 'https://fashion.help.be-terna.com/', 1000, TempAllProfiles, true);
         Checklist.Insert(GuidedExperienceType::"Assisted Setup", ObjectType::Page, Page::"BET FN Fashion Setup Wizard", 2000, TempAllProfiles, true);
         Checklist.Insert(GuidedExperienceType::"Manual Setup", ObjectType::Page, Page::"BET FN Fashion Setup", 3000, TempAllProfiles, true);

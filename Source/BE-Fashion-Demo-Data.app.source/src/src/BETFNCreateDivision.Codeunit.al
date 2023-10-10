@@ -6,7 +6,7 @@ codeunit 50513 "BET FN Create Division"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo divisions
+    /// Creates BE-terna Fashion Demo divisions
     /// </summary>
     /// <param name="BETFNDivision"></param>
     /// <param name="DivisionCode"></param>

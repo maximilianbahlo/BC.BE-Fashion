@@ -11,7 +11,7 @@ pageextension 5079253 "BET FN Warehouse Pick Ext" extends "Warehouse Pick"
         {
             group("BET FN BEFashion")
             {
-                Caption = 'BE-Fashion';
+                Caption = 'BE-terna Fashion';
                 field("BET FN Picking Type"; Rec."BET FN Picking Type")
                 {
                     Editable = false;

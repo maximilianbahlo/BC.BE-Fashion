@@ -11,10 +11,10 @@ codeunit 5079257 "BET FN Phys Invt Order-P YN"
 
         if Confirm(ConfirmPostQst, false) then begin
             // Codeunit.Run(Codeunit::"Phys. Invt. Order-Post", PhysInvtOrderHeader);
-            // BE-Fashion ...
+            // BE-terna Fashion ...
             Clear(BETFNPhysInvtOrdPostFunc);
             BETFNPhysInvtOrdPostFunc.CallPhysInvtOrdPostWithSupressedCommit(PhysInvtOrderHeader);
-            // ... BE-Fashion
+            // ... BE-terna Fashion
         end;
 
         Rec := PhysInvtOrderHeader;

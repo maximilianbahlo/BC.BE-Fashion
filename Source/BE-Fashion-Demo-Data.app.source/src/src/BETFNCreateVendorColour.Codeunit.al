@@ -6,7 +6,7 @@ codeunit 50540 "BET FN Create Vendor Colour"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo vendor colours
+    /// Creates BE-terna Fashion Demo vendor colours
     /// </summary>
     /// <param name="BETFNVendorColour"></param>
     /// <param name="VendorNo"></param>

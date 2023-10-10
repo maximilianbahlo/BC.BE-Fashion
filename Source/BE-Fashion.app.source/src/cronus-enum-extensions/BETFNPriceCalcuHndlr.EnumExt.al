@@ -6,7 +6,7 @@ enumextension 5079205 "BET FN Price Calcu Hndlr" extends "Price Calculation Hand
 {
     value(5079200; "BET FN BE-Fashion")
     {
-        Caption = 'BE-Fashion';
+        Caption = 'BE-terna Fashion';
         Implementation = "Price Calculation" = "BET FN Price Calculation";
     }
 }

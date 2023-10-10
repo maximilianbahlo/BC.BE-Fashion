@@ -246,7 +246,7 @@ codeunit 5079286 "BET FN License Check Mgt"
     end;
 
     /// <summary>
-    /// Redirect user to be-fashion rolecenter
+    /// Redirect user to BE-terna Fashion rolecenter
     /// </summary>
     local procedure StartTrialFromCronusRC()
     var
@@ -285,7 +285,7 @@ codeunit 5079286 "BET FN License Check Mgt"
     end;
 
     /// <summary>
-    /// Redirect user to be-fashion role center if trial is started.
+    /// Redirect user to BE-terna Fashion role center if trial is started.
     /// </summary>
     /// <param name="SessionSettings"></param>
     local procedure SetProfileForNewSession(var SessionSettings: SessionSettings)
@@ -338,9 +338,9 @@ codeunit 5079286 "BET FN License Check Mgt"
 
 
     var
-        // NoPermissionToEnterTrialErr: Label 'In order to open %1, your company must start a BE-Fashion trial. You must be an administrator to enter the trial period.', Comment = '%1 = Company Name';
-        EvaluationNotificationMsg: Label 'Ready to try BE-Fashion for Business Central with your own company data? We’ll walk you through the setup.';
-        EvaluationNotificationLinkTxt: Label 'Set up a BE-Fashion company';
+        // NoPermissionToEnterTrialErr: Label 'In order to open %1, your company must start a BE-terna Fashion trial. You must be an administrator to enter the trial period.', Comment = '%1 = Company Name';
+        EvaluationNotificationMsg: Label 'Ready to try BE-terna Fashion for Business Central with your own company data? We’ll walk you through the setup.';
+        EvaluationNotificationLinkTxt: Label 'Set up a BE-terna Fashion company';
         EvaluationNotificationIdTxt: Label '307bc1ca-1cac-45d0-9db7-30ae73d3f8a1', Locked = true;
         PartnerAgreementNotAcceptedErr: Label 'Partner Agreement has not been accepted.';
         DontShowThisAgainMsg: Label 'Don''t show this again.';

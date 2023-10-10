@@ -1,7 +1,7 @@
 profile "BET FN PDM"
 {
-    Caption = 'BE-Fashion PDM';
+    Caption = 'BE-terna Fashion PDM';
     RoleCenter = "BET FN PDM Role Center";
-    ProfileDescription = 'BE-Fashion PDM';
+    ProfileDescription = 'BE-terna Fashion PDM';
     Promoted = true;
 }

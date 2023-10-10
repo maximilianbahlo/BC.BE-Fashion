@@ -9,7 +9,7 @@ codeunit 50501 "BET FN Demo Create Data 2"
     procedure CreateFNDemoData(CheckStatus: Boolean)
     var
         Dialog: Dialog;
-        CreateFNDemoData_Lbl: label 'Creating BE-Fashion Demo Data...';
+        CreateFNDemoData_Lbl: label 'Creating BE-terna Fashion Demo Data...';
     begin
         if not CheckStatus then
             exit;

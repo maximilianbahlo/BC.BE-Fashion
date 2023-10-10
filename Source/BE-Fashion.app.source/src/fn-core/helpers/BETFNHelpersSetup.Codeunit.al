@@ -808,12 +808,12 @@ codeunit 5079260 "BET FN Helpers - Setup"
     #endregion [edi]    
 
     /// <summary>
-    /// Returns the current BE-Fashion Setup.
+    /// Returns the current BE-terna Fashion Setup.
     /// </summary>
-    /// <param name="BETFNFashionSetup">current BE-Fashion Setup</param>
+    /// <param name="BETFNFashionSetup">current BE-terna Fashion Setup</param>
     procedure GetFashionSetup(var BETFNFashionSetup: Record "BET FN Fashion Setup")
     var
-        NoSetupFoundErr: Label 'No setup found for BE-Fashion. Please open Page "Fashion Setup" to configure BE-Fashion.';
+        NoSetupFoundErr: Label 'No setup found for BE-terna Fashion. Please open Page "Fashion Setup" to configure BE-terna Fashion.';
     begin
         // beterna SKe 26.07.2019
         if not BETFNFashionSetup.Get() then

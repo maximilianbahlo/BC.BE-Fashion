@@ -12,7 +12,7 @@ codeunit 5407710 "BET FN Job Queue Ent Ckpt Mgt"
     begin
     end;
 
-    //  MDM module does not exist for Be-Fashion 15.00
+    //  MDM module does not exist for BE-terna Fashion 15.00
     procedure CalculateCockpitList(var JobQueueEntryCockpit_PT: Record "BET FN Job Queue Entry Cockpit"; GUIDFilter_P: Text)
     var
     // JobQueueEntry_LT: Record "Job Queue Entry";
@@ -128,7 +128,7 @@ codeunit 5407710 "BET FN Job Queue Ent Ckpt Mgt"
         JobQueueEntry_PT.Status := NewStatus;
     end;
 
-    //  MDM module does not exist for Be-Fashion 15.00
+    //  MDM module does not exist for BE-terna Fashion 15.00
     procedure CheckIfRelationExist(TableID_P: Integer; ToCompanyName_P: Text): Boolean
     var
     // MasterDataRelationHead_LT: Record "Master Data Relation Head";

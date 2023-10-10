@@ -8,7 +8,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo locations
+    /// Creates BE-terna Fashion Demo locations
     /// </summary>
     /// <param name="Location"></param>
     /// <param name="LocCode"></param>
@@ -36,7 +36,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo location info
+    /// Creates BE-terna Fashion Demo location info
     /// </summary>
     /// <param name="Location"></param>
     /// <param name="Adress"></param>
@@ -58,7 +58,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo location fashion info
+    /// Creates BE-terna Fashion Demo location fashion info
     /// </summary>
     /// <param name="Location"></param>
     /// <param name="LocationType"></param>
@@ -79,7 +79,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo zones
+    /// Creates BE-terna Fashion Demo zones
     /// </summary>
     /// <param name="Zone"></param>
     /// <param name="ZoneCode"></param>
@@ -137,7 +137,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo bin types
+    /// Creates BE-terna Fashion Demo bin types
     /// </summary>
     /// <param name="BinType"></param>
     /// <param name="BinTypeCode"></param>
@@ -230,7 +230,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo put away template headers
+    /// Creates BE-terna Fashion Demo put away template headers
     /// </summary>
     /// <param name="PutAwayTemplateHeader"></param>
     local procedure CreatePutAwayTemplateHeader(var PutAwayTemplateHeader: Record "Put-away Template Header")
@@ -244,7 +244,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo put away template lines
+    /// Creates BE-terna Fashion Demo put away template lines
     /// </summary>
     /// <param name="PutAwayTemplateHeader"></param>
     /// <param name="PutAwayTemplateLine"></param>
@@ -529,7 +529,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo transit locations
+    /// Creates BE-terna Fashion Demo transit locations
     /// </summary>
     /// <param name="Location"></param>
     local procedure CreateTransitLocations(var Location: Record Location)
@@ -548,7 +548,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo location groups
+    /// Creates BE-terna Fashion Demo location groups
     /// </summary>
     /// <param name="BETFNLocationGroup"></param>
     /// <param name="LocationCode"></param>
@@ -622,7 +622,7 @@ codeunit 50523 "BET FN Create Location"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo transit locations
+    /// Creates BE-terna Fashion Demo transit locations
     /// </summary>
     /// <param name="Location"></param>
     local procedure CreateTransitLocation(Location: Record Location)

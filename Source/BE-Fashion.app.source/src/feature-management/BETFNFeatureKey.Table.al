@@ -3,7 +3,7 @@
 /// </summary>
 table 5079372 "BET FN Feature Key"
 {
-    Caption = 'BE-Fashion Feature Key';
+    Caption = 'BE-terna Fashion Feature Key';
     DataPerCompany = false;
 
     fields

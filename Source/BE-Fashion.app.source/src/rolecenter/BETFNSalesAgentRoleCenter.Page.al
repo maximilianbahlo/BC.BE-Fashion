@@ -220,10 +220,10 @@ page 5232601 "BET FN Sales Agent Role Center"
                 action("Fashion Setup")
                 {
                     ApplicationArea = All;
-                    Caption = 'BE-Fashion Setup';
+                    Caption = 'BE-terna Fashion Setup';
                     Image = Setup;
                     RunObject = Page "BET FN Fashion Setup";
-                    ToolTip = 'BE-Fashion Setup';
+                    ToolTip = 'BE-terna Fashion Setup';
                 }
             }
             group(History)

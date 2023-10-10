@@ -1,12 +1,12 @@
 /// <summary>
-/// Codeunit BE-Fashion Wizard (ID 5079275).
+/// Codeunit BE-terna Fashion Wizard (ID 5079275).
 /// [setup]
 /// </summary>
 codeunit 5079275 "BET FN Fashion Setup Wizard"
 {
     var
         BETFNWizardNotif: Notification;
-        SetupTxt: Label 'Set up BE-Fashion';
+        SetupTxt: Label 'Set up BE-terna Fashion';
 
     /// <summary>
     /// RegistrySetupWizard.
@@ -35,7 +35,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
             Page.RunModal(Page::"BET FN Fashion Setup Wizard")
         else begin
             //BETFNWizardNotif.Id('BET FN Fashion Setup Wizard Notification ID');
-            BETFNWizardNotif.Message('Do you need help setting up BE-Fashion?');
+            BETFNWizardNotif.Message('Do you need help setting up BE-terna Fashion?');
             BETFNWizardNotif.AddAction('Go to setup wizard', Codeunit::"BET FN Fashion Setup Wizard", 'OpenWizardNotif');
             BETFNWizardNotif.Send();
         end;

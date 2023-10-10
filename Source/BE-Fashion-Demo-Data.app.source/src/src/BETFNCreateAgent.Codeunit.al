@@ -6,7 +6,7 @@ codeunit 50502 "BET FN Create Agent"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo agents
+    /// Creates BE-terna Fashion Demo agents
     /// </summary>
     /// <param name="BETFNAgent"></param>
     /// <param name="AgentCode"></param>
@@ -36,7 +36,7 @@ codeunit 50502 "BET FN Create Agent"
     end;
 
     /// <summary>
-    /// Assigns BE-Fashion Demo agents
+    /// Assigns BE-terna Fashion Demo agents
     /// </summary>
     /// <param name="BETFNAgentsAssigned"></param>
     /// <param name="MainAgentCodeCode"></param>

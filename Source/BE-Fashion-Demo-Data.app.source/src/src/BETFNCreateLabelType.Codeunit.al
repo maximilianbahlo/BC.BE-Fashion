@@ -6,7 +6,7 @@ codeunit 50522 "BET FN Create Label Type"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo label types
+    /// Creates BE-terna Fashion Demo label types
     /// </summary>
     /// <param name="BETFNLabelType"></param>
     /// <param name="LabelTypeCode"></param>

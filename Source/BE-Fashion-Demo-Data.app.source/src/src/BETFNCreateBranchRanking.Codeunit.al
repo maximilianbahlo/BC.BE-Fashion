@@ -6,7 +6,7 @@ codeunit 50503 "BET FN Create Branch Ranking"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo branch rankings
+    /// Creates BE-terna Fashion Demo branch rankings
     /// </summary>
     /// <param name="BETFNBranchRanking"></param>
     /// <param name="BranchRankingCode"></param>
@@ -22,7 +22,7 @@ codeunit 50503 "BET FN Create Branch Ranking"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo branch ranking lines
+    /// Creates BE-terna Fashion Demo branch ranking lines
     /// </summary>
     /// <param name="BETFNBranchRankingLines"></param>
     /// <param name="BranchRankingCode"></param>

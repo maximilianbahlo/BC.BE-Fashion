@@ -6,7 +6,7 @@ codeunit 50514 "BET FN Create EDI Partner"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo EDI partners
+    /// Creates BE-terna Fashion Demo EDI partners
     /// </summary>
     /// <param name="BETFNEDIPartner"></param>
     /// <param name="Code"></param>

@@ -409,8 +409,8 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
     begin
         // [item-request]
         ShowRejectItemRequestTransferOrder();
-        
-         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
             UseAssignedColours := true
         else
@@ -433,7 +433,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
         UseAssignedColours: Boolean;
 
     /// <summary>
-    /// Check if BE-Fashion is licensed.
+    /// Check if BE-terna Fashion is licensed.
     /// </summary>
     local procedure CheckLicence(): Boolean;
     var

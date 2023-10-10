@@ -7,7 +7,7 @@ page 5232645 "BET FN Intercompany Setup FN"
     // BEDAV THK 28.02.17 - "Post Purchase Credit Memo" hinzugefügt
 
     ApplicationArea = All;
-    Caption = 'BE-Fashion Intercompany Setup';
+    Caption = 'BE-terna Fashion Intercompany Setup';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Card;
@@ -23,7 +23,7 @@ page 5232645 "BET FN Intercompany Setup FN"
                 field("Use Fashion IC"; Rec."Use Fashion IC")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if BE-Fashion IC is used instead of default Business Central IC.';
+                    Tooltip = 'Specifies if BE-terna Fashion IC is used instead of default Business Central IC.';
                 }
                 field("Post Whse. Receipts"; Rec."Post Whse. Receipts")
                 {
@@ -84,7 +84,7 @@ page 5232645 "BET FN Intercompany Setup FN"
     end;
 
     /// <summary>
-    /// Check if BE-Fashion is licensed.
+    /// Check if BE-terna Fashion is licensed.
     /// </summary>
     local procedure CheckLicence(): Boolean;
     var

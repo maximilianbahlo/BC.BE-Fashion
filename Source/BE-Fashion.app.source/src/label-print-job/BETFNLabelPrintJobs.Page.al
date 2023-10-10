@@ -113,7 +113,7 @@ page 5079320 "BET FN Label Print Jobs"
         TabletActionVisible: Boolean;
 
     /// <summary>
-    /// Check if BE-Fashion is licensed.
+    /// Check if BE-terna Fashion is licensed.
     /// </summary>
     local procedure CheckLicence(): Boolean;
     var

@@ -6,7 +6,7 @@ codeunit 50542 "BET FN Create Vendor Oversize"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo vendor oversizes
+    /// Creates BE-terna Fashion Demo vendor oversizes
     /// </summary>
     /// <param name="BETFNVendorOversizes"></param>
     /// <param name="VendorNo"></param>

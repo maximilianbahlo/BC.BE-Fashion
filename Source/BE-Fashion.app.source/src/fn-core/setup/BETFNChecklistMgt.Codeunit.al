@@ -43,10 +43,10 @@ codeunit 5079291 "BET FN Checklist Mgt"
         DocumentFooterSetupDescriptionTxt: Label 'Define report footers.';
         DocumentFooterSetupKeywordsTxt: Label 'Document Footer';
 
-        FashionSetupShortTitleTxt: Label 'BE-Fashion Settings';
-        FashionSetupTitleTxt: Label 'BE-Fashion Manual Setup';
-        FashionSetupDescriptionTxt: Label 'Make general BE-Fashion settings.';
-        FashionSetupKeywordsTxt: Label 'BE-Fashion';
+        FashionSetupShortTitleTxt: Label 'BE-terna Fashion Settings';
+        FashionSetupTitleTxt: Label 'BE-terna Fashion Manual Setup';
+        FashionSetupDescriptionTxt: Label 'Make general BE-terna Fashion settings.';
+        FashionSetupKeywordsTxt: Label 'BE-terna Fashion';
 
         PrintContainerSetupShortTitleTxt: Label 'Print Container';
         PrintContainerSetupTitleTxt: Label 'Print Container Setup';

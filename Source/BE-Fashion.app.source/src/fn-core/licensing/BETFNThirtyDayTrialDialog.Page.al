@@ -4,7 +4,7 @@
 /// </summary>
 page 5079302 "BET FN Thirty Day Trial Dialog"
 {
-    Caption = 'Set up a BE-Fashion company';
+    Caption = 'Set up a BE-terna Fashion company';
     PageType = NavigatePage;
 
     layout
@@ -17,8 +17,8 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
                 Visible = FirstStepVisible;
                 group("Get started with a free 30-day trial")
                 {
-                    Caption = 'Try BE-Fashion with your own data';
-                    InstructionalText = 'Explore the benefits of BE-Fashion with your own company data for 30 days.';
+                    Caption = 'Try BE-terna Fashion with your own data';
+                    InstructionalText = 'Explore the benefits of BE-terna Fashion with your own company data for 30 days.';
                 }
                 field(Content1Lbl; Content1Lbl)
                 {
@@ -164,7 +164,7 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
         CreateDemoDataCheckBoxValue: Boolean;
         IsPreview: Boolean;
         LinkLbl: Label 'View terms & conditions';
-        UrlTxt: Label 'https://www.be-terna.com/be-fashion/manual/', Locked = true;
+        UrlTxt: Label 'https://fashion.help.be-terna.com/', Locked = true;
         Content1Lbl: Label 'Use the setups that we provide, and import or create items, customers, and vendors to do things like post invoices or use graphs and reports to analyze your finances.';
         Content2Lbl: Label 'If you decide to subscribe to Business Central, you can continue using the data and setup you create during the trial.';
         Content3Lbl: Label 'Choose Next to learn more about how to get started.';

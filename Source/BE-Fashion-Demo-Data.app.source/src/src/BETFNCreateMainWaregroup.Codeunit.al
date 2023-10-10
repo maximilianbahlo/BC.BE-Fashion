@@ -6,7 +6,7 @@ codeunit 50524 "BET FN Create Main Waregroup"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo main waregroups
+    /// Creates BE-terna Fashion Demo main waregroups
     /// </summary>
     /// <param name="BETFNMainWaregroup"></param>
     /// <param name="MainWaregroupCode"></param>

@@ -6,7 +6,7 @@ codeunit 50533 "BET FN Create Unit of Measure"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo units of measure
+    /// Creates BE-terna Fashion Demo units of measure
     /// </summary>
     /// <param name="UnitOfMeasure"></param>
     /// <param name="UOMCode"></param>

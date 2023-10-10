@@ -169,7 +169,7 @@ page 5079221 "BET FN EAN List"
     begin
         // [licensing]
         CheckLicence();
-        
+
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
             UseAssignedColours := true
@@ -183,7 +183,7 @@ page 5079221 "BET FN EAN List"
         UseAssignedColours: Boolean;
 
     /// <summary>
-    /// Check if BE-Fashion is licensed.
+    /// Check if BE-terna Fashion is licensed.
     /// </summary>
     local procedure CheckLicence(): Boolean;
     var

@@ -1,7 +1,7 @@
 profile "BET FN Purchaser"
 {
-    Caption = 'BE-Fashion Purchaser';
+    Caption = 'BE-terna Fashion Purchaser';
     RoleCenter = "BET FN Purchaser Role Center";
-    ProfileDescription = 'BE-Fashion Purchaser';
+    ProfileDescription = 'BE-terna Fashion Purchaser';
     Promoted = true;
 }

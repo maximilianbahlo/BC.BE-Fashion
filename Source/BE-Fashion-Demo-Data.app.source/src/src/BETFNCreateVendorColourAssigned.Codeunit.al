@@ -6,7 +6,7 @@ codeunit 50541 "BET FN Crt Vend Colour Assign"
     end;
 
     /// <summary>
-    /// Creates BE-Fashion Demo vendor colours assigned
+    /// Creates BE-terna Fashion Demo vendor colours assigned
     /// </summary>
     /// <param name="BETFNVendorColoursAssigned"></param>
     /// <param name="ItemNo"></param>

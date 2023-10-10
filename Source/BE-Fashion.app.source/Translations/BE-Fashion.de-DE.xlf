@@ -20629,8 +20629,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Document - Field Use for Factbox Scrolling - Method OnValidate - NamedType OnlyAllowedForTypeErr</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup</source>
-          <target state="translated">BE-Fashion Einrichtung</target>
+          <source>BE-terna Fashion Setup</source>
+          <target state="translated">BE-terna Fashion Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Property Caption</note>
         </trans-unit>
@@ -21703,8 +21703,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Use FN Item Variant - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1397223153 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Use BE-Fashion Posting</source>
-          <target state="translated">BE-Fashion-Buchung verwenden</target>
+          <source>Use BE-terna Fashion Posting</source>
+          <target state="translated">BE-terna Fashion-Buchung verwenden</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Use FN Whse. Posting CODs - Property Caption</note>
         </trans-unit>
@@ -22165,8 +22165,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Data Update Sts - Field Task Id - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 104955548 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Feature Key</source>
-          <target state="translated">BE-Fashion Funktionsschlüssel</target>
+          <source>BE-terna Fashion Feature Key</source>
+          <target state="translated">BE-terna Fashion Funktionsschlüssel</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Key - Property Caption</note>
         </trans-unit>
@@ -98100,26 +98100,26 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType EDISetupTitleTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 78768483 - NamedType 852584207" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Make general BE-Fashion settings.</source>
-          <target state="translated">Nehmen Sie allgemeine BE-Fashion-Einstellungen vor.</target>
+          <source>Make general BE-terna Fashion settings.</source>
+          <target state="translated">Nehmen Sie allgemeine BE-terna Fashion-Einstellungen vor.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType FashionSetupDescriptionTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 78768483 - NamedType 3803406643" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion</source>
-          <target state="translated">BE-Fashion</target>
+          <source>BE-terna Fashion</source>
+          <target state="translated">BE-terna Fashion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType FashionSetupKeywordsTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 78768483 - NamedType 3966730683" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion</source>
-          <target state="translated">BE-Fashion</target>
+          <source>BE-terna Fashion</source>
+          <target state="translated">BE-terna Fashion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType FashionSetupShortTitleTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 78768483 - NamedType 926240861" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup</source>
-          <target state="translated">BE-Fashion Einrichtung</target>
+          <source>BE-terna Fashion Setup</source>
+          <target state="translated">BE-terna Fashion Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Checklist Mgt - NamedType FashionSetupTitleTxt</note>
         </trans-unit>
@@ -98670,8 +98670,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Consignment Mgt - Method CheckApplToItemLedgEntry - NamedType Text004</note>
         </trans-unit>
         <trans-unit id="Codeunit 2487948186 - Method 4017049705 - NamedType 1904527007" size-unit="char" translate="yes" xml:space="preserve">
-          <source>This way of posting customer returns is not supported by BE-Fashion.</source>
-          <target state="translated">Diese Art der Buchung von Kundenretouren wird von BE-Fashion nicht unterstützt.</target>
+          <source>This way of posting customer returns is not supported by BE-terna Fashion.</source>
+          <target state="translated">Diese Art der Buchung von Kundenretouren wird von BE-terna Fashion nicht unterstützt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Consignment Mgt - Method CheckConsignmentApplication - NamedType ConsignmentApplicationNotInPlaceErr</note>
         </trans-unit>
@@ -99301,13 +99301,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 1277632512 - Method 1692373295 - NamedType 2837793888" size-unit="char" translate="yes" xml:space="preserve">
           <source>The function "%1" is not activated. In order to be able to create fashion demo data, you must activate the function on the page "%2".</source>
-          <target state="translated">Die Funktion "%1" ist nicht aktiviert. Um BE-Fashion Demodaten anlegen zu können, muss die Funktion auf der Seite "%2" aktiviert werden.</target>
+          <target state="translated">Die Funktion "%1" ist nicht aktiviert. Um BE-terna Fashion Demodaten anlegen zu können, muss die Funktion auf der Seite "%2" aktiviert werden.</target>
           <note from="Developer" annotates="general" priority="2">%1 = FeatureKey.ID, %2 = FeatureManagement.Caption</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Demo Create Data - Method CheckNewSalePriceFeatureEnabled - NamedType FeatureSalesPriceNotEnabledErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1277632512 - Method 1000643081 - NamedType 3489222166" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create BE-Fashion Demo Data</source>
-          <target state="translated">BE-Fashion Demodaten erstellen</target>
+          <source>Create BE-terna Fashion Demo Data</source>
+          <target state="translated">BE-terna Fashion Demodaten erstellen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Demo Create Data - Method CreateFNDemoData - NamedType CreateFNDemoData_Lbl</note>
         </trans-unit>
@@ -100602,8 +100602,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Layout Mgt - NamedType TotalTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1325618869 - NamedType 1430526505" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Set up BE-Fashion</source>
-          <target state="translated">BE-Fashion einrichten</target>
+          <source>Set up BE-terna Fashion</source>
+          <target state="translated">BE-terna Fashion einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Fashion Setup Wizard - NamedType SetupTxt</note>
         </trans-unit>
@@ -101220,8 +101220,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Helpers - Price Calc - Method SalesTypeToPriceSourceType - NamedType PriceListMissingErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 282602744 - Method 2699884247 - NamedType 3860189983" size-unit="char" translate="yes" xml:space="preserve">
-          <source>No setup found for BE-Fashion. Please open Page "Fashion Setup" to configure BE-Fashion.</source>
-          <target state="translated">Keine BE-Fashion Einrichtung gefunden. Bitte öffnen Sie "Fashion Setup" um BE-Fashion zu konfigurieren.</target>
+          <source>No setup found for BE-terna Fashion. Please open Page "Fashion Setup" to configure BE-terna Fashion.</source>
+          <target state="translated">Keine BE-terna Fashion Einrichtung gefunden. Bitte öffnen Sie "Fashion Setup" um BE-terna Fashion zu konfigurieren.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Helpers - Setup - Method GetFashionSetup - NamedType NoSetupFoundErr</note>
         </trans-unit>
@@ -103386,14 +103386,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Lib. Utility - NamedType KeyNotFoundErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3458123748 - NamedType 2300894749" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Set up a BE-Fashion company</source>
-          <target state="translated">Einen BE-Fashion-Mandant einrichten</target>
+          <source>Set up a BE-terna Fashion company</source>
+          <target state="translated">Einen BE-terna Fashion-Mandant einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN License Check Mgt - NamedType EvaluationNotificationLinkTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3458123748 - NamedType 647376398" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ready to try BE-Fashion for Business Central with your own company data? We’ll walk you through the setup.</source>
-          <target state="translated">Sind Sie bereit, BE-Fashion for Business Central mit Ihren eigenen Unternehmensdaten auszuprobieren? Wir führen Sie durch die Einrichtung.</target>
+          <source>Ready to try BE-terna Fashion for Business Central with your own company data? We’ll walk you through the setup.</source>
+          <target state="translated">Sind Sie bereit, BE-terna Fashion for Business Central mit Ihren eigenen Unternehmensdaten auszuprobieren? Wir führen Sie durch die Einrichtung.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN License Check Mgt - NamedType EvaluationNotificationMsg</note>
         </trans-unit>
@@ -110101,7 +110101,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Whse Post Rcpt Funcs - Method BETFNShowErrorForWhseSetup - NamedType OptionNotSupportedErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 81045390 - Method 402764387 - NamedType 2177307575" size-unit="char" translate="yes" xml:space="preserve">
-          <source>There must be a manual BE-Fashion event subscriber active for the warehouse receipt posting codeunit.</source>
+          <source>There must be a manual BE-terna Fashion event subscriber active for the warehouse receipt posting codeunit.</source>
           <target state="translated">Es muss ein manuelles Fashion Subscriber-Event für die Wareneingangsbuchungs-Codeunit aktiv sein.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Whse Post Rcpt Funcs - Method CheckManualFNWhseRcptSubscriberPresent - NamedType MissingManualEventSubscriberErr</note>
@@ -110113,8 +110113,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Whse Post Rcpt Funcs - Method LockPurchaseLine - NamedType MoreThanOneXForOneYFoundErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 81045390 - Method 1274501948 - NamedType 3736592535" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Please use the BE-Fashion posting codeunit.</source>
-          <target state="translated">Bitte verwenden Sie die Buchungscodeunit von BE-Fashion.</target>
+          <source>Please use the BE-terna Fashion posting codeunit.</source>
+          <target state="translated">Bitte verwenden Sie die Buchungscodeunit von BE-terna Fashion.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Whse Post Rcpt Funcs - Method ShowErrorForWrongPostingCodeunit - NamedType WrongCodeunitErr</note>
         </trans-unit>
@@ -110185,8 +110185,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Whse Post Shpt Funcs - Method CheckQty_FN - NamedType CancelledByUserErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2776323964 - Method 1274501948 - NamedType 3736592535" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Please use the BE-Fashion posting codeunit.</source>
-          <target state="translated">Bitte verwenden Sie die Buchungscodeunit von BE-Fashion.</target>
+          <source>Please use the BE-terna Fashion posting codeunit.</source>
+          <target state="translated">Bitte verwenden Sie die Buchungscodeunit von BE-terna Fashion.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Whse Post Shpt Funcs - Method ShowErrorForWrongPostingCodeunit - NamedType WrongCodeunitErr</note>
         </trans-unit>
@@ -118009,8 +118009,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE Warehouse Setup - Control Weight Shipment No Weight Che. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 463509775 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Contact Information</source>
-          <target state="translated">BE-Fashion Kontaktinformation</target>
+          <source>BE-terna Fashion Contact Information</source>
+          <target state="translated">BE-terna Fashion Kontaktinformation</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - Property Caption</note>
         </trans-unit>
@@ -136909,8 +136909,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Document Foo Setup Lt - Control Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 860547258 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Document Search</source>
-          <target state="translated">BE-Fashion Belegsuche</target>
+          <source>BE-terna Fashion Document Search</source>
+          <target state="translated">BE-terna Fashion Belegsuche</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Document Search Fashion - Property Caption</note>
         </trans-unit>
@@ -141974,8 +141974,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Season Conversion - Control Vendor Season - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion EDI Setup</source>
-          <target state="translated">BE-Fashion EDI Einrichtung</target>
+          <source>BE-terna Fashion EDI Setup</source>
+          <target state="translated">BE-terna Fashion EDI Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Property Caption</note>
         </trans-unit>
@@ -145796,8 +145796,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Documents Setup - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3840779123 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Item Details - BE-Fashion</source>
-          <target state="translated">Artikeldetails - BE-Fashion</target>
+          <source>Item Details - BE-terna Fashion</source>
+          <target state="translated">Artikeldetails - BE-terna Fashion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Item Dtl Part - Property Caption</note>
         </trans-unit>
@@ -146204,14 +146204,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Fashion Dimensions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 639432981 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup</source>
-          <target state="translated">BE-Fashion Einrichtung</target>
+          <source>BE-terna Fashion Setup</source>
+          <target state="translated">BE-terna Fashion Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Fashion Setup - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4178348180 - Action 639432981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup</source>
-          <target state="translated">BE-Fashion Einrichtung</target>
+          <source>BE-terna Fashion Setup</source>
+          <target state="translated">BE-terna Fashion Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Fashion Setup - Property Caption</note>
         </trans-unit>
@@ -150272,8 +150272,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Role Center - Action Whse. Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3778302012 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup</source>
-          <target state="translated">BE-Fashion Einrichtung</target>
+          <source>BE-terna Fashion Setup</source>
+          <target state="translated">BE-terna Fashion Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Property Caption</note>
         </trans-unit>
@@ -150776,8 +150776,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Gen. Bus. Posting Group Tr. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 2695795576 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if direct transfers are posted using BE-Fashion posting methods.</source>
-          <target state="translated">Gibt an, ob direkte Umlagerungen mithilfe von BE-Fashion Buchungsmethoden gebucht werden.</target>
+          <source>Specifies if direct transfers are posted using BE-terna Fashion posting methods.</source>
+          <target state="translated">Gibt an, ob direkte Umlagerungen mithilfe von BE-terna Fashion Buchungsmethoden gebucht werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Post direct Transfer with FN - Property ToolTip</note>
         </trans-unit>
@@ -150788,8 +150788,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Reduction realized by transfer - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 1397223153 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if the BE-Fashion posting codeunits will be used for warehouse receipt and shipment posting.</source>
-          <target state="translated">Gibt an, ob die BE-Fashion-Buchungscodeunits für Lagereingangs- und Lagerausgangsbuchungen verwendet werden.</target>
+          <source>Specifies if the BE-terna Fashion posting codeunits will be used for warehouse receipt and shipment posting.</source>
+          <target state="translated">Gibt an, ob die BE-terna Fashion-Buchungscodeunits für Lagereingangs- und Lagerausgangsbuchungen verwendet werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Use FN Whse. Posting CODs - Property ToolTip</note>
         </trans-unit>
@@ -150890,8 +150890,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Use Colour Seasons - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 3777096467 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if the Be-Fashion Item Variant is used. Each item variant represents a unique combination of a size run, size and colour</source>
-          <target state="translated">Gibt an, ob die Be-Fashion Artikelvariante verwendet wird. Jede Artikelvariante stellt eine einzigartige Kombination aus Größengang, Größe und Farbe dar.</target>
+          <source>Specifies if the BE-terna Fashion Item Variant is used. Each item variant represents a unique combination of a size run, size and colour</source>
+          <target state="translated">Gibt an, ob die BE-terna Fashion Artikelvariante verwendet wird. Jede Artikelvariante stellt eine einzigartige Kombination aus Größengang, Größe und Farbe dar.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Use FN Item Variant - Property ToolTip</note>
         </trans-unit>
@@ -151178,8 +151178,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Gen. Bus. Posting Gr. P. Inv. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 2015290665 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if the calculation in Physical Inventory Documents uses the Be-Fashion-query.</source>
-          <target state="translated">Gibt an, ob die Berechnung in Inventuraufträgen das Be-Fashion-Query verwendet.</target>
+          <source>Specifies if the calculation in Physical Inventory Documents uses the BE-terna Fashion-query.</source>
+          <target state="translated">Gibt an, ob die Berechnung in Inventuraufträgen das BE-terna Fashion-Query verwendet.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Use Phys. Inventory Query - Property ToolTip</note>
         </trans-unit>
@@ -151484,14 +151484,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Action F&amp;unctions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3778302012 - Action 3654395293 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup Guide</source>
-          <target state="translated">BE-Fashion Unterstützte Einrichtung</target>
+          <source>BE-terna Fashion Setup Guide</source>
+          <target state="translated">BE-terna Fashion Unterstützte Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Action BE-Fashion Setup Guide - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3778302012 - Action 3654395293 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup Guide</source>
-          <target state="translated">BE-Fashion Unterstützte Einrichtung</target>
+          <source>BE-terna Fashion Setup Guide</source>
+          <target state="translated">BE-terna Fashion Unterstützte Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Action BE-Fashion Setup Guide - Property Caption</note>
         </trans-unit>
@@ -151526,8 +151526,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup Guide</source>
-          <target state="translated">BE-Fashion Unterstützte Einrichtung</target>
+          <source>BE-terna Fashion Setup Guide</source>
+          <target state="translated">BE-terna Fashion Unterstützte Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Property Caption</note>
         </trans-unit>
@@ -151550,14 +151550,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control That''s it! - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 450829411 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Welcome to the BE-Fashion Setup Guide</source>
-          <target state="translated">Willkommen bei der unterstützen Einrichtung für BE-Fashion.</target>
+          <source>Welcome to the BE-terna Fashion Setup Guide</source>
+          <target state="translated">Willkommen bei der unterstützen Einrichtung für BE-terna Fashion.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Welcome to Introduction - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 3647570164 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The setup guide helps you to setup the company for BE-Fashion.</source>
-          <target state="translated">Die unterstützte Einrichtung hilft Ihnen, den Mandanten für BE-Fashion einzurichten.</target>
+          <source>The setup guide helps you to setup the company for BE-terna Fashion.</source>
+          <target state="translated">Die unterstützte Einrichtung hilft Ihnen, den Mandanten für BE-terna Fashion einzurichten.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Let's go! - Property InstructionalText</note>
         </trans-unit>
@@ -151580,8 +151580,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Master Data - Property InstructionalText</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 138642376 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Would you like to use the default settings for the BE-Fashion master data model?</source>
-          <target state="translated">Möchten Sie die Standardeinstellungen für das Stammdatenmodell BE-Fashion nutzen?</target>
+          <source>Would you like to use the default settings for the BE-terna Fashion master data model?</source>
+          <target state="translated">Möchten Sie die Standardeinstellungen für das Stammdatenmodell BE-terna Fashion nutzen?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Master Data - Property Caption</note>
         </trans-unit>
@@ -151610,8 +151610,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Purchase - Property InstructionalText</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 395510365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Would you like to use the default settings for the BE-Fashion purchase module?</source>
-          <target state="translated">Möchten Sie die Standardeinstellungen für das BE-Fashion Einkaufsmodul nutzen?</target>
+          <source>Would you like to use the default settings for the BE-terna Fashion purchase module?</source>
+          <target state="translated">Möchten Sie die Standardeinstellungen für das BE-terna Fashion Einkaufsmodul nutzen?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Purchase - Property Caption</note>
         </trans-unit>
@@ -151652,8 +151652,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Sales - Property InstructionalText</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 1406942772 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Would you like to use the default settings for the BE-Fashion sales module?</source>
-          <target state="translated">Möchten Sie die Standardeinstellungen für das Verkaufsmodul BE-Fashion nutzen?</target>
+          <source>Would you like to use the default settings for the BE-terna Fashion sales module?</source>
+          <target state="translated">Möchten Sie die Standardeinstellungen für das Verkaufsmodul BE-terna Fashion nutzen?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Sales - Property Caption</note>
         </trans-unit>
@@ -151694,8 +151694,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Log - Property InstructionalText</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 1979318928 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Would you like to use the default settings for the BE-Fashion logistics module?</source>
-          <target state="translated">Möchten Sie die Standardeinstellungen für das Logistikmodul BE-Fashion nutzen?</target>
+          <source>Would you like to use the default settings for the BE-terna Fashion logistics module?</source>
+          <target state="translated">Möchten Sie die Standardeinstellungen für das Logistikmodul BE-terna Fashion nutzen?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Log - Property Caption</note>
         </trans-unit>
@@ -151712,32 +151712,32 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Logistic - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 3446166469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Step 5: BE-Fashion Demo Data</source>
-          <target state="translated">Schritt 5: BE-Fashion Demodaten</target>
+          <source>Step 5: BE-terna Fashion Demo Data</source>
+          <target state="translated">Schritt 5: BE-terna Fashion Demodaten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Demo Data - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 4012215381 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specific demo data required for the use of BE-Fashion is generated.</source>
-          <target state="translated">Es werden spezifische Demodaten generiert, die für die Nutzung von BE-Fashion erforderlich sind.</target>
+          <source>Specific demo data required for the use of BE-terna Fashion is generated.</source>
+          <target state="translated">Es werden spezifische Demodaten generiert, die für die Nutzung von BE-terna Fashion erforderlich sind.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control DemoData - Property InstructionalText</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 4012215381 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Would you like to create BE-Fashion demo data?</source>
-          <target state="translated">Möchten Sie BE-Fashion Demodaten erstellen?</target>
+          <source>Would you like to create BE-terna Fashion demo data?</source>
+          <target state="translated">Möchten Sie BE-terna Fashion Demodaten erstellen?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control DemoData - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 3029919729 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if BE-Fashion Demo Data will be created.</source>
-          <target state="translated">Gibt an, ob BE-Fashion Demodaten erstellt werden sollen.</target>
+          <source>Specifies if BE-terna Fashion Demo Data will be created.</source>
+          <target state="translated">Gibt an, ob BE-terna Fashion Demodaten erstellt werden sollen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control CreateDemoData - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 3029919729 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create BE-Fashion Demo Data</source>
-          <target state="translated">BE-Fashion Demodaten erstellen</target>
+          <source>Create BE-terna Fashion Demo Data</source>
+          <target state="translated">BE-terna Fashion Demodaten erstellen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control CreateDemoData - Property Caption</note>
         </trans-unit>
@@ -151755,7 +151755,7 @@
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 2295453870 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Would you like to create default number series?</source>
-          <target state="translated">Möchten Sie alle Nummernserien erstellen, die für BE-Fashion benötigt werden?</target>
+          <target state="translated">Möchten Sie alle Nummernserien erstellen, die für BE-terna Fashion benötigt werden?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control NoSeries - Property Caption</note>
         </trans-unit>
@@ -152012,8 +152012,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Statistic Entrs - Action Functions - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3463907208 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Feature Management</source>
-          <target state="translated">BE-Fashion Funktionsverwaltung</target>
+          <source>BE-terna Fashion Feature Management</source>
+          <target state="translated">BE-terna Fashion Funktionsverwaltung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Property Caption</note>
         </trans-unit>
@@ -178768,8 +178768,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient List - Action Category_Report - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2716415785 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Intercompany Setup</source>
-          <target state="translated">BE-Fashion Intercompany Einrichtung</target>
+          <source>BE-terna Fashion Intercompany Setup</source>
+          <target state="translated">BE-terna Fashion Intercompany Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Intercompany Setup FN - Property Caption</note>
         </trans-unit>
@@ -178804,8 +178804,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Intercompany Setup FN - Control Post Whse. Receipts - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2716415785 - Control 1622035671 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if BE-Fashion IC is used instead of default Business Central IC.</source>
-          <target state="translated">Gibt an, ob Be-Fashion IC anstelle von Standard Business Central IC verwendet wird.</target>
+          <source>Specifies if BE-terna Fashion IC is used instead of default Business Central IC.</source>
+          <target state="translated">Gibt an, ob BE-terna Fashion IC anstelle von Standard Business Central IC verwendet wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Intercompany Setup FN - Control Use Fashion IC - Property ToolTip</note>
         </trans-unit>
@@ -182092,14 +182092,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IT Role Center - Action Controll Line Company Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2155822443 - Action 639432981 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup</source>
-          <target state="translated">BE-Fashion Einrichtung</target>
+          <source>BE-terna Fashion Setup</source>
+          <target state="translated">BE-terna Fashion Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IT Role Center - Action Fashion Setup - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2155822443 - Action 639432981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup</source>
-          <target state="translated">BE-Fashion Einrichtung</target>
+          <source>BE-terna Fashion Setup</source>
+          <target state="translated">BE-terna Fashion Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IT Role Center - Action Fashion Setup - Property Caption</note>
         </trans-unit>
@@ -192442,14 +192442,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action BE Warehouse Setup - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 161601526 - Action 639432981 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup</source>
-          <target state="translated">BE-Fashion Einrichtung</target>
+          <source>BE-terna Fashion Setup</source>
+          <target state="translated">BE-terna Fashion Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Fashion Setup - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 161601526 - Action 639432981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup</source>
-          <target state="translated">BE-Fashion Einrichtung</target>
+          <source>BE-terna Fashion Setup</source>
+          <target state="translated">BE-terna Fashion Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Fashion Setup - Property Caption</note>
         </trans-unit>
@@ -192556,14 +192556,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Control Scanning Shipment - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 161601526 - Action 249035215 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Document Search</source>
-          <target state="translated">BE-Fashion Belegsuche</target>
+          <source>BE-terna Fashion Document Search</source>
+          <target state="translated">BE-terna Fashion Belegsuche</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Document Search Fashion - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 161601526 - Action 249035215 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Document Search</source>
-          <target state="translated">BE-Fashion Belegsuche</target>
+          <source>BE-terna Fashion Document Search</source>
+          <target state="translated">BE-terna Fashion Belegsuche</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Logistician Role Center - Action Document Search Fashion - Property Caption</note>
         </trans-unit>
@@ -223087,14 +223087,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Role Center - Action Administration - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 216400383 - Action 639432981 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup</source>
-          <target state="translated">BE-Fashion Einrichtung</target>
+          <source>BE-terna Fashion Setup</source>
+          <target state="translated">BE-terna Fashion Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Role Center - Action Fashion Setup - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 216400383 - Action 639432981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup</source>
-          <target state="translated">BE-Fashion Einrichtung</target>
+          <source>BE-terna Fashion Setup</source>
+          <target state="translated">BE-terna Fashion Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN PDM Role Center - Action Fashion Setup - Property Caption</note>
         </trans-unit>
@@ -249727,14 +249727,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchaser Role Center - Action Administration - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 314141807 - Action 639432981 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup</source>
-          <target state="translated">BE-Fashion Einrichtung</target>
+          <source>BE-terna Fashion Setup</source>
+          <target state="translated">BE-terna Fashion Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchaser Role Center - Action Fashion Setup - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 314141807 - Action 639432981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup</source>
-          <target state="translated">BE-Fashion Einrichtung</target>
+          <source>BE-terna Fashion Setup</source>
+          <target state="translated">BE-terna Fashion Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Purchaser Role Center - Action Fashion Setup - Property Caption</note>
         </trans-unit>
@@ -258571,14 +258571,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Agent Role Center - Action Administration - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2749891631 - Action 639432981 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup</source>
-          <target state="translated">BE-Fashion Einrichtung</target>
+          <source>BE-terna Fashion Setup</source>
+          <target state="translated">BE-terna Fashion Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Agent Role Center - Action Fashion Setup - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2749891631 - Action 639432981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup</source>
-          <target state="translated">BE-Fashion Einrichtung</target>
+          <source>BE-terna Fashion Setup</source>
+          <target state="translated">BE-terna Fashion Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Agent Role Center - Action Fashion Setup - Property Caption</note>
         </trans-unit>
@@ -259663,14 +259663,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Area Mgt Role Ctr - Action Administration - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 918853509 - Action 639432981 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup</source>
-          <target state="translated">BE-Fashion Einrichtung</target>
+          <source>BE-terna Fashion Setup</source>
+          <target state="translated">BE-terna Fashion Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Area Mgt Role Ctr - Action Fashion Setup - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 918853509 - Action 639432981 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Setup</source>
-          <target state="translated">BE-Fashion Einrichtung</target>
+          <source>BE-terna Fashion Setup</source>
+          <target state="translated">BE-terna Fashion Einrichtung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Area Mgt Role Ctr - Action Fashion Setup - Property Caption</note>
         </trans-unit>
@@ -268501,8 +268501,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scenario Dimension Line - Action Category_Process - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4153933273 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Feature Data Update</source>
-          <target state="translated">BE-Fashion Funktionsdatenaktualisierung</target>
+          <source>BE-terna Fashion Feature Data Update</source>
+          <target state="translated">BE-terna Fashion Funktionsdatenaktualisierung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sched Feature Data Upd - Property Caption</note>
         </trans-unit>
@@ -275851,8 +275851,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Test Database Activs - Action Aufträge erstellen - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3168606625 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Set up a BE-Fashion company</source>
-          <target state="translated">Einen BE-Fashion-Mandant einrichten</target>
+          <source>Set up a BE-terna Fashion company</source>
+          <target state="translated">Einen BE-terna Fashion-Mandant einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - Property Caption</note>
         </trans-unit>
@@ -275893,14 +275893,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - NamedType LinkLbl</note>
         </trans-unit>
         <trans-unit id="Page 3168606625 - Control 1167155820 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Explore the benefits of BE-Fashion with your own company data for 30 days.</source>
-          <target state="translated">Entdecken Sie 30 Tage lang die Vorteile von BE-Fashion mit Ihren eigenen Unternehmensdaten.</target>
+          <source>Explore the benefits of BE-terna Fashion with your own company data for 30 days.</source>
+          <target state="translated">Entdecken Sie 30 Tage lang die Vorteile von BE-terna Fashion mit Ihren eigenen Unternehmensdaten.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - Control Get started with a free 30-day trial - Property InstructionalText</note>
         </trans-unit>
         <trans-unit id="Page 3168606625 - Control 1167155820 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Try BE-Fashion with your own data</source>
-          <target state="translated">Probieren Sie BE-Fashion mit Ihren eigenen Daten aus</target>
+          <source>Try BE-terna Fashion with your own data</source>
+          <target state="translated">Probieren Sie BE-terna Fashion mit Ihren eigenen Daten aus</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Thirty Day Trial Dialog - Control Get started with a free 30-day trial - Property Caption</note>
         </trans-unit>
@@ -300943,8 +300943,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Control BET FN Next Combine Doc. Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3206764238 - Control 1806265124 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
-          <source>BE-Fashion</source>
-          <target state="translated">BE-Fashion</target>
+          <source>BE-terna Fashion</source>
+          <target state="translated">BE-terna Fashion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Control BET FN BeFashion - Property Caption</note>
         </trans-unit>
@@ -301411,8 +301411,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Get Shipment Lines Ext - Control BET FN Size Run - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3341571432 - Control 1916296465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4219821699">
-          <source>BE-Fashion</source>
-          <target state="translated">BE-Fashion</target>
+          <source>BE-terna Fashion</source>
+          <target state="translated">BE-terna Fashion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN GL Account Card Ext - Control BET FN Fashion - Property Caption</note>
         </trans-unit>
@@ -302635,8 +302635,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Category Card Ext - Action BET FN Vendors - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2379263765 - Control 1806265124 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 964092419">
-          <source>BE-Fashion General</source>
-          <target state="translated">BE-Fashion Allgemein</target>
+          <source>BE-terna Fashion General</source>
+          <target state="translated">BE-terna Fashion Allgemein</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Category Card Ext - Control BET FN BeFashion - Property Caption</note>
         </trans-unit>
@@ -304021,8 +304021,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Sales Return Bin Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 117673333 - Control 1806265124 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
-          <source>BE-Fashion</source>
-          <target state="translated">BE-Fashion</target>
+          <source>BE-terna Fashion</source>
+          <target state="translated">BE-terna Fashion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN BeFashion - Property Caption</note>
         </trans-unit>
@@ -310231,8 +310231,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Invoice Ext - Control BET FN Shipment Method Desc - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2617542629 - Control 1806265124 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4034894651">
-          <source>BE-Fashion</source>
-          <target state="translated">BE-Fashion</target>
+          <source>BE-terna Fashion</source>
+          <target state="translated">BE-terna Fashion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Invoice Ext - Control BET FN BeFashion - Property Caption</note>
         </trans-unit>
@@ -313809,8 +313809,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Vendor Card Ext - Control BET FN Retail Consignment Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 15040694 - Control 1916296465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4055858012">
-          <source>BE-Fashion</source>
-          <target state="translated">BE-Fashion</target>
+          <source>BE-terna Fashion</source>
+          <target state="translated">BE-terna Fashion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Vendor Card Ext - Control BET FN Fashion - Property Caption</note>
         </trans-unit>
@@ -314499,8 +314499,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Mvmt Subp Ext - Control BET FN Create Time - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 497093058 - Control 2824834436 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3547390336">
-          <source>BE-Fashion</source>
-          <target state="translated">BE-Fashion</target>
+          <source>BE-terna Fashion</source>
+          <target state="translated">BE-terna Fashion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Pick Ext - Control BET FN BEFashion - Property Caption</note>
         </trans-unit>
@@ -328071,8 +328071,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Rmdr Fin Chrg Ent Ext - Field BET FN Canceling Date - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 693655641 - Field 3883555732 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2290872251">
-          <source>BE-Fashion Evaluation Notification State</source>
-          <target state="translated">BE-Fashion Bewertung Benachrichtigungsstatus</target>
+          <source>BE-terna Fashion Evaluation Notification State</source>
+          <target state="translated">BE-terna Fashion Bewertung Benachrichtigungsstatus</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Role Center Notif Ext - Field BET FN Evaluation Notif State - Property Caption</note>
         </trans-unit>
@@ -328083,8 +328083,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Role Center Notif Ext - Field BET FN Evaluation Notif State - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="TableExtension 693655641 - Field 1808298987 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2290872251">
-          <source>BE-Fashion Buy Notification State</source>
-          <target state="translated">BE-Fashion Buy Benachrichtigungsstatus</target>
+          <source>BE-terna Fashion Buy Notification State</source>
+          <target state="translated">BE-terna Fashion Buy Benachrichtigungsstatus</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Role Center Notif Ext - Field BET FN Notification State - Property Caption</note>
         </trans-unit>
@@ -336111,152 +336111,152 @@
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Zone Ext - Field BET FN Short Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 904832675 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Accountant</source>
-          <target state="translated">BE-Fashion Buchhaltung</target>
+          <source>BE-terna Fashion Accountant</source>
+          <target state="translated">BE-terna Fashion Buchhaltung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Accountant - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 904832675 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Accountant</source>
-          <target state="translated">BE-Fashion Buchhaltung</target>
+          <source>BE-terna Fashion Accountant</source>
+          <target state="translated">BE-terna Fashion Buchhaltung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Accountant - Property ProfileDescription</note>
         </trans-unit>
         <trans-unit id="Profile 3431415522 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Business Manager</source>
-          <target state="translated">BE-Fashion Business Manager</target>
+          <source>BE-terna Fashion Business Manager</source>
+          <target state="translated">BE-terna Fashion Business Manager</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Business Manager - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 3431415522 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Business Manager</source>
-          <target state="translated">BE-Fashion Business Manager</target>
+          <source>BE-terna Fashion Business Manager</source>
+          <target state="translated">BE-terna Fashion Business Manager</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Business Manager - Property ProfileDescription</note>
         </trans-unit>
         <trans-unit id="Profile 1007428180 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Controlling</source>
-          <target state="translated">BE-Fashion Controlling</target>
+          <source>BE-terna Fashion Controlling</source>
+          <target state="translated">BE-terna Fashion Controlling</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Controlling - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 1007428180 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Controlling</source>
-          <target state="translated">BE-Fashion Controlling</target>
+          <source>BE-terna Fashion Controlling</source>
+          <target state="translated">BE-terna Fashion Controlling</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Controlling - Property ProfileDescription</note>
         </trans-unit>
         <trans-unit id="Profile 206675837 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion EDI</source>
-          <target state="translated">BE-Fashion EDI</target>
+          <source>BE-terna Fashion EDI</source>
+          <target state="translated">BE-terna Fashion EDI</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN EDI - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 206675837 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion EDI</source>
-          <target state="translated">BE-Fashion EDI</target>
+          <source>BE-terna Fashion EDI</source>
+          <target state="translated">BE-terna Fashion EDI</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN EDI - Property ProfileDescription</note>
         </trans-unit>
         <trans-unit id="Profile 1916296465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion</source>
-          <target state="translated">BE-Fashion</target>
+          <source>BE-terna Fashion</source>
+          <target state="translated">BE-terna Fashion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Fashion - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 1916296465 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion</source>
-          <target state="translated">BE-Fashion</target>
+          <source>BE-terna Fashion</source>
+          <target state="translated">BE-terna Fashion</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Fashion - Property ProfileDescription</note>
         </trans-unit>
         <trans-unit id="Profile 959955578 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion IT</source>
-          <target state="translated">BE-Fashion IT</target>
+          <source>BE-terna Fashion IT</source>
+          <target state="translated">BE-terna Fashion IT</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN IT - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 959955578 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion IT</source>
-          <target state="translated">BE-Fashion IT</target>
+          <source>BE-terna Fashion IT</source>
+          <target state="translated">BE-terna Fashion IT</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN IT - Property ProfileDescription</note>
         </trans-unit>
         <trans-unit id="Profile 1907020495 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Logistician</source>
-          <target state="translated">BE-Fashion Logistik</target>
+          <source>BE-terna Fashion Logistician</source>
+          <target state="translated">BE-terna Fashion Logistik</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Logistician - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 1907020495 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Logistician</source>
-          <target state="translated">BE-Fashion Logistik</target>
+          <source>BE-terna Fashion Logistician</source>
+          <target state="translated">BE-terna Fashion Logistik</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Logistician - Property ProfileDescription</note>
         </trans-unit>
         <trans-unit id="Profile 1715096033 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Mobile Store Manager</source>
-          <target state="translated">BE-Fashion Mobile Store Manager</target>
+          <source>BE-terna Fashion Mobile Store Manager</source>
+          <target state="translated">BE-terna Fashion Mobile Store Manager</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Mobile Storemanager - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 2269393094 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion PDM</source>
-          <target state="translated">BE-Fashion PDM</target>
+          <source>BE-terna Fashion PDM</source>
+          <target state="translated">BE-terna Fashion PDM</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN PDM - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 2269393094 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion PDM</source>
-          <target state="translated">BE-Fashion PDM</target>
+          <source>BE-terna Fashion PDM</source>
+          <target state="translated">BE-terna Fashion PDM</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN PDM - Property ProfileDescription</note>
         </trans-unit>
         <trans-unit id="Profile 3271335062 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Purchaser</source>
-          <target state="translated">BE-Fashion Einkauf</target>
+          <source>BE-terna Fashion Purchaser</source>
+          <target state="translated">BE-terna Fashion Einkauf</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Purchaser - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 3271335062 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Purchaser</source>
-          <target state="translated">BE-Fashion Einkauf</target>
+          <source>BE-terna Fashion Purchaser</source>
+          <target state="translated">BE-terna Fashion Einkauf</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Purchaser - Property ProfileDescription</note>
         </trans-unit>
         <trans-unit id="Profile 420145238 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Sales Agent</source>
-          <target state="translated">BE-Fashion Verkaufsagent</target>
+          <source>BE-terna Fashion Sales Agent</source>
+          <target state="translated">BE-terna Fashion Verkaufsagent</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Sales Agent - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 420145238 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Sales Agent</source>
-          <target state="translated">BE-Fashion Verkaufsagent</target>
+          <source>BE-terna Fashion Sales Agent</source>
+          <target state="translated">BE-terna Fashion Verkaufsagent</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Sales Agent - Property ProfileDescription</note>
         </trans-unit>
         <trans-unit id="Profile 2165240182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Sales Area Mgt</source>
-          <target state="translated">BE-Fashion Flächenmanagement</target>
+          <source>BE-terna Fashion Sales Area Mgt</source>
+          <target state="translated">BE-terna Fashion Flächenmanagement</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Sales Area Mgt - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 2165240182 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Sales Area Mgt</source>
-          <target state="translated">BE-Fashion Flächenmanagement</target>
+          <source>BE-terna Fashion Sales Area Mgt</source>
+          <target state="translated">BE-terna Fashion Flächenmanagement</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Sales Area Mgt - Property ProfileDescription</note>
         </trans-unit>
         <trans-unit id="Profile 3024033377 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Store Manager</source>
-          <target state="translated">BE-Fashion Filialleitung</target>
+          <source>BE-terna Fashion Store Manager</source>
+          <target state="translated">BE-terna Fashion Filialleitung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Store Manager - Property Caption</note>
         </trans-unit>
         <trans-unit id="Profile 3024033377 - Property 4111922599" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Store Manager</source>
-          <target state="translated">BE-Fashion Filialleitung</target>
+          <source>BE-terna Fashion Store Manager</source>
+          <target state="translated">BE-terna Fashion Filialleitung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Profile BET FN Store Manager - Property ProfileDescription</note>
         </trans-unit>
@@ -336357,14 +336357,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Brief Inf Dyn Param - EnumValue Waregroup - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2928234851 - EnumValue 3247567823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Default</source>
-          <target state="translated">BE-Fashion Standard</target>
+          <source>BE-terna Fashion Default</source>
+          <target state="translated">BE-terna Fashion Standard</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Consignment Calculation - EnumValue BE-Fashion Default - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 1339544456 - EnumValue 3247567823 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Default</source>
-          <target state="translated">BE-Fashion Standard</target>
+          <source>BE-terna Fashion Default</source>
+          <target state="translated">BE-terna Fashion Standard</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BET FN Consignment Invoicing - EnumValue BE-Fashion Default - Property Caption</note>
         </trans-unit>
@@ -338181,8 +338181,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Assist Set Group Ext - EnumValue BET FN Setup BE OLAP - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 25146220 - EnumValue 649469881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1150498218">
-          <source>Set up BE-Fashion</source>
-          <target state="translated">BE-Fashion einrichten</target>
+          <source>Set up BE-terna Fashion</source>
+          <target state="translated">BE-terna Fashion einrichten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Assist Set Group Ext - EnumValue BET FN Setup BEFashion - Property Caption</note>
         </trans-unit>
@@ -338199,16 +338199,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN IC Transac Doc Type Ext - EnumValue BET FN Posted Shipment/Receipt - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 4158251193 - EnumValue 111378111 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 4244706559">
-          <source>BE-Fashion</source>
-          <target state="translated">BE-Fashion</target>
+          <source>BE-terna Fashion</source>
+          <target state="translated">BE-terna Fashion</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Man Setup Category Ext - EnumValue BET FN BE-Fashion - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Man Setup Category Ext - EnumValue BET FN BE-terna Fashion - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 3651000670 - EnumValue 111378111 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 685620016">
-          <source>BE-Fashion</source>
-          <target state="translated">BE-Fashion</target>
+          <source>BE-terna Fashion</source>
+          <target state="translated">BE-terna Fashion</target>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Price Calcu Hndlr - EnumValue BET FN BE-Fashion - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Price Calcu Hndlr - EnumValue BET FN BE-terna Fashion - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 2291185193 - EnumValue 3027568259 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 977722840">
           <source>Item Group</source>
@@ -338301,8 +338301,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BET FN Whse ShptPstdSrcDoc Ext - EnumValue BET FN Posted Advice - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 4087272936 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>BE-Fashion Admin</source>
-          <target state="translated">BE-Fashion Admin</target>
+          <source>BE-terna Fashion Admin</source>
+          <target state="translated">BE-terna Fashion Admin</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BET FN Admin - Property Caption</note>
         </trans-unit>
