@@ -88,11 +88,12 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
     begin
         // beterna KWE 16.08.2019
         // Übernommen aus TAB5406 Variant Code - OnValidate().
-        ItemVariant_LT.Get(ProdOrderLine_PT."Item No.", ProdOrderLine_PT."Variant Code");
-        ProdOrderLine_PT.Validate(ProdOrderLine_PT."BET FN Colour", ItemVariant_LT."BET FN Colour");
-        ProdOrderLine_PT.Validate(ProdOrderLine_PT."BET FN Size Run", ItemVariant_LT."BET FN Size Run");
-        ProdOrderLine_PT.Validate(ProdOrderLine_PT."BET FN Size", ItemVariant_LT."BET FN Size");
-
+        if ProdOrderLine_PT."Variant Code" <> '' then begin
+            ItemVariant_LT.Get(ProdOrderLine_PT."Item No.", ProdOrderLine_PT."Variant Code");
+            ProdOrderLine_PT.Validate(ProdOrderLine_PT."BET FN Colour", ItemVariant_LT."BET FN Colour");
+            ProdOrderLine_PT.Validate(ProdOrderLine_PT."BET FN Size Run", ItemVariant_LT."BET FN Size Run");
+            ProdOrderLine_PT.Validate(ProdOrderLine_PT."BET FN Size", ItemVariant_LT."BET FN Size");
+        end;
     end;
 
     procedure OnAfterCopyFromItem_FN(var ProdOrderLine_PT: Record "Prod. Order Line"; var Item_PT: Record Item; var xProdOrderLine_PT: Record "Prod. Order Line")
