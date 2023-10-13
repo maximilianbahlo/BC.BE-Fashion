@@ -606,17 +606,18 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
+    [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreateDIMOfLocation(var SalesLine_PT: Record "Sales Line")
     var
-        DimMgt_LC: Codeunit DimensionManagement;
+        DimensionManagement: Codeunit DimensionManagement;
+        DimSource: List of [Dictionary of [Integer, Code[20]]];
     begin
         // beterna SKe 11.09.2019
         // DIM of Location
-        SalesLine_PT.CreateDim(
-              DimMgt_LC.TypeToTableID3(SalesLine_PT.Type.AsInteger()), SalesLine_PT."No.",
-              Database::Job, SalesLine_PT."Job No.",
-              Database::"Responsibility Center", SalesLine_PT."Responsibility Center");
-
+        DimensionManagement.AddDimSource(DimSource, DimensionManagement.SalesLineTypeToTableID(SalesLine_PT.Type), SalesLine_PT."No.", true);
+        DimensionManagement.AddDimSource(DimSource, Database::Job, SalesLine_PT."Job No.");
+        DimensionManagement.AddDimSource(DimSource, Database::"Responsibility Center", SalesLine_PT."Responsibility Center");
+        SalesLine_PT.CreateDim(DimSource);
     end;
 
     procedure ResetAmountLCY(var SalesLine_PT: Record "Sales Line")
@@ -988,6 +989,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         exit(true);
     end;
 
+    [Obsolete('#27354 Pending removal - Replaced by procedure OnAfterInitDefaultDimensionSources_FN() in codeunit Sales Line Functions', '22.5')]
     procedure OnAfterCreateDimTableIDs_FN(var SalesLine: Record "Sales Line"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
     begin
         // beterna KWE 24.01.2020

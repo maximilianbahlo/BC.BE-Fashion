@@ -382,11 +382,11 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             ItemJournalLine_PT.Validate(ItemJournalLine_PT."BET FN New Gross Sales Pr LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code", ItemJournalLine_PT."New Location Code", ItemJournalLine_PT."Posting Date"));
     end;
 
+    [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreateNewDim_FN(var ItemJournalLine_PT: Record "Item Journal Line"; Type1: Integer; No1: Code[20]; Type2: Integer; No2: Code[20]; Type3: Integer; No3: Code[20]; Type4: Integer; No4: Code[20])
     var
         DimensionManagement_LC: Codeunit DimensionManagement;
-        TableID: array[10] of Integer;
-        No: array[10] of Code[20];
+        DimSource: List of [Dictionary of [Integer, Code[20]]];
     begin
         // beterna KWE 05.08.2019
         // Übernommen aus TAB83
@@ -395,20 +395,16 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."New Dimension Set ID" := 0;
 
         if ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer then begin
-            TableID[1] := Type1;
-            No[1] := No1;
-            TableID[2] := Type2;
-            No[2] := No2;
-            TableID[3] := Type3;
-            No[3] := No3;
+            DimensionManagement_LC.AddDimSource(DimSource, Type1, No1, true);
+            DimensionManagement_LC.AddDimSource(DimSource, Type2, No2);
+            DimensionManagement_LC.AddDimSource(DimSource, Type3, No3);
+
             // Für DIM vom Lagerort
-            TableID[4] := Type4;
-            No[4] := No4;
+            DimensionManagement_LC.AddDimSource(DimSource, Type4, No4);
 
             ItemJournalLine_PT."New Dimension Set ID" :=
-              DimensionManagement_LC.GetDefaultDimID(
-                TableID, No, ItemJournalLine_PT."Source Code",
-                ItemJournalLine_PT."New Shortcut Dimension 1 Code", ItemJournalLine_PT."New Shortcut Dimension 2 Code", 0, 0);
+                DimensionManagement_LC.GetDefaultDimID(
+                    DimSource, ItemJournalLine_PT."Source Code", ItemJournalLine_PT."New Shortcut Dimension 1 Code", ItemJournalLine_PT."New Shortcut Dimension 2 Code", 0, 0);
         end;
 
     end;
@@ -486,6 +482,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         end;
     end;
 
+    [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreateFNDimForItemNo(var ItemJnlLine_PT: Record "Item Journal Line");
     begin
         // beterna SKe 28.01.2020
@@ -592,6 +589,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             ItemJnlLine_PT."BET FN Discount Amount Gs LCY" := 0;
     end;
 
+    [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreateDimensionsForLocation(var ItemJournalLine_PT: Record "Item Journal Line")
     var
         DefaultDimSource: List of [Dictionary of [Integer, Code[20]]];
@@ -610,6 +608,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     end;
 
+    [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreateDimensionsForSalespersPurchCode(var ItemJournalLine_PT: Record "Item Journal Line")
     begin
         // beterna SKe 28.01.2020
@@ -621,6 +620,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
               Database::Location, ItemJournalLine_PT."New Location Code");
     end;
 
+    [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreateDimensionsForNewLocation(var ItemJournalLine_PT: Record "Item Journal Line")
     var
         DefaultDimSource: List of [Dictionary of [Integer, Code[20]]];
@@ -678,6 +678,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             ItemJournalLine_PT."BET FN New Zone Code" := '';
     end;
 
+    [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreateDimensionsForNo(var ItemJournalLine_PT: Record "Item Journal Line")
     begin
         // beterna SKe 28.01.2020

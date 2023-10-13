@@ -85,6 +85,9 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         if CurrFieldNo = Rec.FieldNo(Rec."Item No.") then
             GetSingleFashionAttributes_FN(Rec);
 
+        CreateDim_FN(Rec, TransferHeader_LT, Database::Item, Rec."Item No.", Database::Location, Rec."Transfer-from Code");
+        DimMgt_LC.UpdateGlobalDimFromDimSetID(Rec."Dimension Set ID", Rec."Shortcut Dimension 1 Code", Rec."Shortcut Dimension 2 Code");
+        
         CreateNewDim_FN(Rec, TransferHeader_LT, Database::Item, Rec."Item No.", Database::Location, Rec."Transfer-to Code");
         DimMgt_LC.UpdateGlobalDimFromDimSetID(Rec."BET FN New Dim Set ID", Rec."BET FN New Shortcut Dim 1 Code", Rec."BET FN New Shortcut Dim 2 Code");
         // BEDAV AxS 29.10.15 Ticket 534
@@ -123,14 +126,17 @@ codeunit 5079406 "BET FN Transfer Line Functions"
     procedure OnAfterValidateInTransitCode_FN(var Rec: Record "Transfer Line")
     var
         TransferHeader_LT: Record "Transfer Header";
+        DimensionManagement: Codeunit DimensionManagement;
+        DimSource: List of [Dictionary of [Integer, Code[20]]];
     begin
         // beterna KWE 02.01.2020
         // Übernommen aus TAB5741 "Transfer Line" - In-Transit Code - OnValidate().
         TransferHeader_LT.Get(Rec."Document No.");
 
-        Rec.CreateDim(Database::Item, Rec."Item No.");
-        CreateNewDim_FN(Rec, TransferHeader_LT, Database::Location, Rec."Transfer-to Code", Database::Item, Rec."Item No.");
-        CreateTransitDim_FN(Rec, TransferHeader_LT, Database::Location, Rec."In-Transit Code", Database::Item, Rec."Item No.");
+        DimensionManagement.AddDimSource(DimSource, Database::Location, Rec."Transfer-from Code", true);
+        Rec.CreateDim(DimSource);
+        CreateNewDim_FN(Rec, TransferHeader_LT, Database::Location, Rec."Transfer-to Code", Database::Location, Rec."Transfer-to Code");
+        CreateTransitDim_FN(Rec, TransferHeader_LT, Database::Location, Rec."In-Transit Code", Database::Location, Rec."In-Transit Code");
         CalcGrossSalesPrices_FN(Rec);
 
     end;
@@ -138,12 +144,15 @@ codeunit 5079406 "BET FN Transfer Line Functions"
     procedure OnAfterValidateTransferFromCode_FN(var Rec: Record "Transfer Line")
     var
         TransferHeader_LT: Record "Transfer Header";
+        DimensionManagement: Codeunit DimensionManagement;
+        DimSource: List of [Dictionary of [Integer, Code[20]]];
     begin
         // beterna KWE 02.01.2020
         // Übernommen aus TAB5741 "Transfer Line" - Transfer-from Code - OnValidate().
         TransferHeader_LT.Get(Rec."Document No.");
 
-        Rec.CreateDim(Database::Item, Rec."Item No.");
+        DimensionManagement.AddDimSource(DimSource, Database::Item, Rec."Item No.", true);
+        Rec.CreateDim(DimSource);
         CreateNewDim_FN(Rec, TransferHeader_LT, Database::Location, Rec."Transfer-to Code", Database::Item, Rec."Item No.");
         CreateTransitDim_FN(Rec, TransferHeader_LT, Database::Location, Rec."In-Transit Code", Database::Item, Rec."Item No.");
 
@@ -152,12 +161,15 @@ codeunit 5079406 "BET FN Transfer Line Functions"
     procedure OnAfterValidateTransferToCode_FN(var Rec: Record "Transfer Line")
     var
         TransferHeader_LT: Record "Transfer Header";
+        DimensionManagement: Codeunit DimensionManagement;
+        DimSource: List of [Dictionary of [Integer, Code[20]]];
     begin
         // beterna KWE 02.01.2020
         // Übernommen aus TAB5741 "Transfer Line" - Transfer-to Code - OnValidate().
         TransferHeader_LT.Get(Rec."Document No.");
 
-        Rec.CreateDim(Database::Item, Rec."Item No.");
+        DimensionManagement.AddDimSource(DimSource, Database::Item, Rec."Item No.", true);
+        Rec.CreateDim(DimSource);
         CreateNewDim_FN(Rec, TransferHeader_LT, Database::Location, Rec."Transfer-to Code", Database::Item, Rec."Item No.");
         CreateTransitDim_FN(Rec, TransferHeader_LT, Database::Location, Rec."In-Transit Code", Database::Item, Rec."Item No.");
         CalcGrossSalesPrices_FN(Rec);
@@ -349,52 +361,65 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         exit(FashionSetup_LT.CheckIfReservationIsDisabled());
     end;
 
+    procedure CreateDim_FN(var TransferLine_PT: Record "Transfer Line"; TransHeader_PT: Record "Transfer Header"; Type1: Integer; No1: Code[20]; Type2: Integer; No2: Code[20])
+    var
+        SourceCodeSetup: Record "Source Code Setup";
+        DimensionManagement: Codeunit DimensionManagement;
+        DimSource: List of [Dictionary of [Integer, Code[20]]];
+    begin
+        SourceCodeSetup.Get();
+        DimensionManagement.AddDimSource(DimSource, Type1, No1, true);
+        TransferLine_PT."Shortcut Dimension 1 Code" := '';
+        TransferLine_PT."Shortcut Dimension 2 Code" := '';
+
+        // Für DIM vom Lagerort
+        DimensionManagement.AddDimSource(DimSource, Type2, No2);
+
+        TransferLine_PT."Dimension Set ID" :=
+            DimensionManagement.GetDefaultDimID(
+                DimSource, SourceCodeSetup.Transfer, TransferLine_PT."Shortcut Dimension 1 Code", TransferLine_PT."Shortcut Dimension 2 Code", TransHeader_PT."Dimension Set ID", Database::Item
+            );
+    end;
+    
     procedure CreateNewDim_FN(var TransferLine_PT: Record "Transfer Line"; TransHeader_PT: Record "Transfer Header"; Type1: Integer; No1: Code[20]; Type2: Integer; No2: Code[20])
     var
         SourceCodeSetup: Record "Source Code Setup";
-        DimMgt_LC: Codeunit DimensionManagement;
-        TableID: array[10] of Integer;
-        No: array[10] of Code[20];
+        DimensionManagement: Codeunit DimensionManagement;
+        DimSource: List of [Dictionary of [Integer, Code[20]]];
     begin
         // beterna CLI 02.08.19 aus TAB5741 Transfer Line
         SourceCodeSetup.Get();
-        TableID[1] := Type1;
-        No[1] := No1;
+        DimensionManagement.AddDimSource(DimSource, Type1, No1, true);
         TransferLine_PT."BET FN New Shortcut Dim 1 Code" := '';
         TransferLine_PT."BET FN New Shortcut Dim 2 Code" := '';
 
         // Für DIM vom Lagerort
-        TableID[2] := Type2;
-        No[2] := No2;
+        DimensionManagement.AddDimSource(DimSource, Type2, No2);
 
         TransferLine_PT."BET FN New Dim Set ID" :=
-          DimMgt_LC.GetDefaultDimID(
-            TableID, No, SourceCodeSetup.Transfer,
-            TransferLine_PT."BET FN New Shortcut Dim 1 Code", TransferLine_PT."BET FN New Shortcut Dim 2 Code", TransHeader_PT."Dimension Set ID", Database::Item);
+            DimensionManagement.GetDefaultDimID(
+                DimSource, SourceCodeSetup.Transfer, TransferLine_PT."BET FN New Shortcut Dim 1 Code", TransferLine_PT."BET FN New Shortcut Dim 2 Code", TransHeader_PT."Dimension Set ID", Database::Item
+            );
     end;
 
     procedure CreateTransitDim_FN(var TransferLine_PT: Record "Transfer Line"; TransHeader_PT: Record "Transfer Header"; Type1: Integer; No1: Code[20]; Type2: Integer; No2: Code[20])
     var
         SourceCodeSetup: Record "Source Code Setup";
         DimMgt_LC: Codeunit DimensionManagement;
-        TableID: array[10] of Integer;
-        No: array[10] of Code[20];
+        DimSource: List of [Dictionary of [Integer, Code[20]]];
     begin
         // beterna CLI 02.08.19 aus TAB5741 Transfer Line
         SourceCodeSetup.Get();
-        TableID[1] := Type1;
-        No[1] := No1;
+        DimMgt_LC.AddDimSource(DimSource, Type1, No1, true);
         TransferLine_PT."BET FN Transit Shc Dim 1 Code" := '';
         TransferLine_PT."BET FN Transit Shc Dim 2 Code" := '';
 
         // Für DIM vom Lagerort
-        TableID[2] := Type2;
-        No[2] := No2;
+        DimMgt_LC.AddDimSource(DimSource, Type2, No2);
 
         TransferLine_PT."BET FN Transit Dim Set ID" :=
-          DimMgt_LC.GetDefaultDimID(
-            TableID, No, SourceCodeSetup.Transfer,
-            TransferLine_PT."BET FN Transit Shc Dim 1 Code", TransferLine_PT."BET FN Transit Shc Dim 2 Code", TransHeader_PT."Dimension Set ID", Database::Item);
+            DimMgt_LC.GetDefaultDimID(
+            DimSource, SourceCodeSetup.Transfer, TransferLine_PT."BET FN Transit Shc Dim 1 Code", TransferLine_PT."BET FN Transit Shc Dim 2 Code", TransHeader_PT."Dimension Set ID", Database::Item);
     end;
 
     procedure ShowNewDimensions_FN(var TransferLine_PT: Record "Transfer Line"; xTransferLine_PT: Record "Transfer Line")

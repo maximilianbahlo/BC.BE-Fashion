@@ -256,9 +256,6 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
 
             // [cronus-object-functions] Get() Gross Sales Price for Location.
             PurchaseLineFunctions_LC.CalcGrossSalesPriceForLocationCode(Rec, xRec);
-
-            // [cronus-object-functions] Create FN dimension for location.
-            DimensionMgtFunctions_LC.CreatePurchaseLineDimForLocation(Rec);
         end;
     end;
 
@@ -390,15 +387,6 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         if not PurchaseLine.IsTemporary() then
             // [cronus-object-functions] Calc "Qty. To Overship".
             PurchaseLineFunctions_LC.CalcQtyToOvership(PurchaseLine, CallingFieldNo);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", "OnAfterCreateDimTableIDs", '', false, false)]
-    local procedure OnAfterCreateDimTableIDs_FN(var PurchLine: Record "Purchase Line"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
-    var
-        DimensionMgtFunctions_LC: Codeunit "BET FN Dimension Mgt Funcs";
-    begin
-        // [cronus-object-functions] Create FN dimension.
-        DimensionMgtFunctions_LC.CreatePurchaseLineDim(PurchLine, CallingFieldNo, TableID, No);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", "OnAfterValidateEvent", 'Vendor Item No.', false, false)]

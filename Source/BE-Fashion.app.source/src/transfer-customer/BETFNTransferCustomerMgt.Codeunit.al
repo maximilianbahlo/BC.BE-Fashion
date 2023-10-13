@@ -466,9 +466,8 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
 
     local procedure CreateNewTransferDim_FN(var ItemJournalLine_PT: Record "Item Journal Line"; ForNewLocation_P: Boolean; Type1: Integer; No1: Code[20]; Type2: Integer; No2: Code[20]; Type3: Integer; No3: Code[20]; Type4: Integer; No4: Code[20])
     var
-        DimMgt: Codeunit DimensionManagement;
-        TableID: array[10] of Integer;
-        No: array[10] of Code[20];
+        DimensionManagement: Codeunit DimensionManagement;
+        DimSource: List of [Dictionary of [Integer, Code[20]]];
     begin
         if not (ItemJournalLine_PT."Entry Type" in [ItemJournalLine_PT."Entry Type"::Transfer, ItemJournalLine_PT."Entry Type"::"Positive Adjmt.", ItemJournalLine_PT."Entry Type"::"Negative Adjmt."]) then
             exit;
@@ -483,26 +482,22 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
             ItemJournalLine_PT."Dimension Set ID" := 0;
         end;
 
-        TableID[1] := Type1;
-        No[1] := No1;
-        TableID[2] := Type2;
-        No[2] := No2;
-        TableID[3] := Type3;
-        No[3] := No3;
+        DimensionManagement.AddDimSource(DimSource, Type1, No1, true);
+        DimensionManagement.AddDimSource(DimSource, Type2, No2);
+        DimensionManagement.AddDimSource(DimSource, Type3, No3);
 
         // Für DIM vom Lagerort
-        TableID[4] := Type4;
-        No[4] := No4;
+        DimensionManagement.AddDimSource(DimSource, Type4, No4);
 
         if ForNewLocation_P then
             ItemJournalLine_PT."New Dimension Set ID" :=
-              DimMgt.GetDefaultDimID(
-                TableID, No, ItemJournalLine_PT."Source Code",
+              DimensionManagement.GetDefaultDimID(
+                DimSource, ItemJournalLine_PT."Source Code",
                 ItemJournalLine_PT."New Shortcut Dimension 1 Code", ItemJournalLine_PT."New Shortcut Dimension 2 Code", 0, 0)
         else
             ItemJournalLine_PT."Dimension Set ID" :=
-              DimMgt.GetDefaultDimID(
-                TableID, No, ItemJournalLine_PT."Source Code",
+              DimensionManagement.GetDefaultDimID(
+                DimSource, ItemJournalLine_PT."Source Code",
                 ItemJournalLine_PT."Shortcut Dimension 1 Code", ItemJournalLine_PT."Shortcut Dimension 2 Code", 0, 0);
     end;
 

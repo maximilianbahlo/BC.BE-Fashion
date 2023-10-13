@@ -67,9 +67,6 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         // Bei Ergänzungen in diesem Subscriber muss geprüft werden, ob diese in codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH" 
         // OnBeforeItemJnlPostLine_FN() nachgezogen werden müssen.
 
-        // [cronus-object-functions] Create FN dimensions for item no.
-        ItemJournalLineFunctions_LC.CreateFNDimForItemNo(Rec);
-
         // [cronus-object-functions] Get EAN.
         ItemJournalLineFunctions_LC.GetEAN_FN(Rec);
 
@@ -100,9 +97,6 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
     begin
         // [cronus-object-functions] Get Gross Sales Price for location.
         ItemJournalLineFunctions_LC.CalcGrossSalesPricesForLocationCode(Rec, xRec);
-
-        // [cronus-object-functions] Create Dimension for location.
-        ItemJournalLineFunctions_LC.CreateDimensionsForLocation(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", "OnAfterValidateEvent", 'New Location Code', false, false)]
@@ -112,9 +106,6 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
     begin
         // [cronus-object-functions] Get Gross Sales Price for New Location.
         ItemJournalLineFunctions_LC.CalcGrossSalesPricesForNewLocationCode(Rec, xRec);
-
-        // [cronus-object-functions] Create Dimension for New Location.
-        ItemJournalLineFunctions_LC.CreateDimensionsForNewLocation(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", "OnAfterValidateEvent", 'Variant Code', false, false)]
@@ -148,15 +139,6 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         SalesBonusMgt_LC.GetSalesBonus_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", "OnAfterValidateEvent", 'Salespers./Purch. Code', false, false)]
-    local procedure OnAfterValidateSalespersPurchCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
-    var
-        ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
-    begin
-        // [cronus-object-functions] Create Dimension For Salesperson/Purchaser.
-        ItemJournalLineFunctions_LC.CreateDimensionsForSalespersPurchCode(Rec);
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", "OnAfterValidateEvent", 'Bin Code', false, false)]
     local procedure OnAfterValidateBinCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
@@ -173,15 +155,6 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
     begin
         // [cronus-object-functions] Get New Zone Code For New Bin.
         ItemJournalLineFunctions_LC.GetNewZoneCodeForNewBin(Rec);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", "OnAfterCreateDimTableIDs", '', false, false)]
-    local procedure OnAfterCreateDimTableIDs_FN(var ItemJournalLine: Record "Item Journal Line"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
-    var
-        DimensionMgtFunctions_LC: Codeunit "BET FN Dimension Mgt Funcs";
-    begin
-        // [cronus-object-functions] Create FN dimension.
-        DimensionMgtFunctions_LC.CreateItemJnlLineDim(ItemJournalLine, CallingFieldNo, TableID, No);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", "OnBeforeRetrieveCosts", '', false, false)]

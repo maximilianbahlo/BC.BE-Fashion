@@ -760,12 +760,39 @@ codeunit 5079400 "BET FN Sales Header Functions"
     end;
 
     /// <summary>
+    /// Adds additional Dimension source table(s) on a Sales Header, called by Subscriber OnAfterInitDefaultDimensionSources.
+    /// </summary>
+    /// <param name="SalesHeader">Sales Header to create the Dimension Set ID for.</param>
+    /// <param name="DefaultDimSource">Default Dimension Source.</param>
+    /// <param name="FieldNo">FieldNo.</param>
+    procedure OnAfterInitDefaultDimensionSources_FN(var SalesHeader: Record "Sales Header"; var DefaultDimSource: List of [Dictionary of [Integer, Code[20]]]; FieldNo: Integer)
+    var
+        i: Integer;
+        TableIDs: List of [Integer];
+        TableID: Integer;
+        DimSource: Dictionary of [Integer, Code[20]];
+    begin
+        for i := 1 to DefaultDimSource.Count do begin
+            DimSource := DefaultDimSource.Get(i);
+            TableIDs := DimSource.Keys();
+            TableID := TableIDs.Get(1);
+
+            if TableID = 0 then begin
+                DimSource.Set(Database::"BET FN Sales Channel", SalesHeader."BET FN Sales Channel Code");
+                DefaultDimSource.Set(i, DimSource);
+                break;
+            end;
+        end;
+    end;
+
+    /// <summary>
     /// Adds additional Dimension source table(s) on a Sales Header, called by Subscriber OnAfterCreateDimTableIDs.
     /// </summary>
     /// <param name="SalesHeader">Sales Header to create the Dimension Set ID for.</param>
     /// <param name="CallingFieldNo">CurrFieldNo.</param>
     /// <param name="TableID">Integer array of relevant table numbers.</param>
     /// <param name="No">Code array of relevant field values.</param>
+    [Obsolete('#27354 Pending removal - Replaced by procedure OnAfterInitDefaultDimensionSources_FN() in codeunit Sales Header Functions', '22.5')]
     procedure OnAfterCreateDimTableIDs_FN(var SalesHeader: Record "Sales Header"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
     var
         i: Integer;
@@ -776,13 +803,14 @@ codeunit 5079400 "BET FN Sales Header Functions"
             if TableID[i] = 0 then begin
                 TableID[i] := Database::"BET FN Sales Channel";
                 No[i] := SalesHeader."BET FN Sales Channel Code";
-
                 StopLoop := true;
             end;
 
             i += 1;
+
         until (i > ArrayLen(TableID)) or StopLoop;
     end;
+
 
     /// <summary>
     /// Checks the location of a Sales Header based on the setup of the specified Sales Channel.

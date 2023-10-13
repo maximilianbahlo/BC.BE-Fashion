@@ -34,9 +34,6 @@ codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
         // Daher werden alle Funktionen, die nach Validierung der Variante ausgeführt werden, hier manuell ausgeführt.
         // [cronus-object-functions] Create FN dimensions for item no.
 
-        // analog codeunit 5407850 "BET FN T83ItemJournalLineEH" OnAfterValidateItemNo()
-        BETFNItemJnlLineFuncs.CreateFNDimForItemNo(ItemJournalLine);
-
         // [cronus-object-functions] Get EAN.
         BETFNItemJnlLineFuncs.GetEAN_FN(ItemJournalLine);
 

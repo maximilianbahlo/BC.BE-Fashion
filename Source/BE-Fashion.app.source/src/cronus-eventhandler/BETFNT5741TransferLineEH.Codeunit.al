@@ -89,15 +89,5 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
         // [cronus-object-functions]
         TransferLineFunctions_LC.OnAfterValidateTransferToBinCode_FN(Rec, xRec);
     end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Transfer Line", "OnAfterCreateDimTableIDs", '', false, false)]
-    local procedure OnAfterCreateDimTableIDs_FN(var TransferLine: Record "Transfer Line"; FieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
-    var
-        DimensionMgtFunctions_LC: Codeunit "BET FN Dimension Mgt Funcs";
-    begin
-        // [cronus-object-functions] Create FN dimensions.
-        DimensionMgtFunctions_LC.CreateTransferLineDim(TransferLine, FieldNo, TableID, No);
-    end;
-
 }
 

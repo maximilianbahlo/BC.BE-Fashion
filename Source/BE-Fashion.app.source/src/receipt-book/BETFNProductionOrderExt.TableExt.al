@@ -41,6 +41,8 @@ tableextension 5079207 "BET FN Production Order Ext" extends "Production Order"
                 Item_LT: Record Item;
                 Family_LT: Record Family;
                 SalesHeader_LT: Record "Sales Header";
+                DimensionManagement: Codeunit DimensionManagement;
+                DimSource: List of [Dictionary of [Integer, Code[20]]];
             begin
                 // Fashion..
                 if "Source No." <> xRec."Source No." then
@@ -60,7 +62,8 @@ tableextension 5079207 "BET FN Production Order Ext" extends "Production Order"
                             "Inventory Posting Group" := Item_LT."Inventory Posting Group";
                             "Gen. Prod. Posting Group" := Item_LT."Gen. Prod. Posting Group";
                             "Unit Cost" := Item_LT."Unit Cost";
-                            CreateDim(Database::Item, "Source No.");
+                            DimensionManagement.AddDimSource(DimSource, Database::Item, "Source No.", true);
+                            CreateDim(DimSource);
                         end;
                     "Source Type"::Family:
                         begin

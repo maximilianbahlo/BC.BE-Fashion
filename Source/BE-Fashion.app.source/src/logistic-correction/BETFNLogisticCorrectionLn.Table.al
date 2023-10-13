@@ -538,27 +538,22 @@ table 5407654 "BET FN Logistic Correction Ln"
 
     local procedure CreateDim(Type1: Integer; No1: Code[20]; Type2: Integer; No2: Code[20])
     var
-        SourceCodeSetup_LT: Record "Source Code Setup";
-        DimMgt_LC: Codeunit DimensionManagement;
-        TableID: array[10] of Integer;
-        No: array[10] of Code[20];
+        SourceCodeSetup: Record "Source Code Setup";
+        DimensionManagement: Codeunit DimensionManagement;
+        DimSource: List of [Dictionary of [Integer, Code[20]]];
     begin
         GetHeader();
-        SourceCodeSetup_LT.Get();
-        TableID[1] := Type1;
-        No[1] := No1;
-        TableID[2] := Type2;
-        No[2] := No2;
+        SourceCodeSetup.Get();
+        DimensionManagement.AddDimSource(DimSource, Type1, No1, true);
+        DimensionManagement.AddDimSource(DimSource, Type2, No2);
 
         "Shortcut Dimension 1 Code" := '';
         "Shortcut Dimension 2 Code" := '';
 
-        "Dimension Set ID" := DimMgt_LC.GetDefaultDimID(TableID, No,
-                                                        SourceCodeSetup_LT."Item Journal",
-                                                        "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code",
-                                                        LogisticCorrectionHeader_GT."Dimension Set ID", Database::Item);
+        "Dimension Set ID" := DimensionManagement.GetDefaultDimID(
+            DimSource, SourceCodeSetup."Item Journal", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code", LogisticCorrectionHeader_GT."Dimension Set ID", Database::Item);
 
-        DimMgt_LC.UpdateGlobalDimFromDimSetID("Dimension Set ID", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code");
+        DimensionManagement.UpdateGlobalDimFromDimSetID("Dimension Set ID", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code");
     end;
 
     procedure CalcCosts(var LogisticCorrectionLine_PT: Record "BET FN Logistic Correction Ln")

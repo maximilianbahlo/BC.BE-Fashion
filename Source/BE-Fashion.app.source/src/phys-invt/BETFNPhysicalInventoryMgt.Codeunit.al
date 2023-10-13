@@ -1394,6 +1394,8 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     procedure CreateNewPhysInvtOrderLine(PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInventoryItemLocation_PQ: Query "BET FN Phys Invt Item Location"; var NextLineNo_P: Integer)
     var
         PhysInvtOrderLine_LT: Record "Phys. Invt. Order Line";
+        DimensionManagement: Codeunit DimensionManagement;
+        DimSource: List of [Dictionary of [Integer, Code[20]]];
     begin
         PhysInvtOrderLine_LT.Init();
         PhysInvtOrderLine_LT."Document No." := PhysInventoryOrderHeader_PT."No.";
@@ -1425,7 +1427,8 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
         PhysInvtOrderLine_LT."Qty. Exp. Calculated" := true;
         PhysInvtOrderLine_LT.CalcCosts();
-        PhysInvtOrderLine_LT.CreateDim(Database::Item, PhysInvtOrderLine_LT."Item No.");
+        DimensionManagement.AddDimSource(DimSource, Database::Item, PhysInvtOrderLine_LT."Item No.", true);
+        PhysInvtOrderLine_LT.CreateDim(DimSource);
         PhysInvtOrderLine_LT.Insert(true);
         NextLineNo_P := NextLineNo_P + 100;
     end;

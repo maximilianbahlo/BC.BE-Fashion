@@ -75,6 +75,7 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
         IsHandled_P := true;
     end;
 
+    [Obsolete('#27354 Pending removal - Replaced by procedure OnAfterInitDefaultDimensionSources_FN() in codeunit Item Journal Line Functions', '22.5')]
     procedure CreateItemJnlLineDim(var ItemJournalLine_PT: Record "Item Journal Line"; CallingFieldNo_P: Integer; var TableID_P: array[10] of Integer; var No_P: array[10] of Code[20])
     begin
         // beterna SKe 12.02.2020
@@ -99,6 +100,7 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
         end;
     end;
 
+    [Obsolete('#27354 Pending removal - Replaced by procedure OnAfterInitDefaultDimensionSources_FN() in codeunit Purchase Line Functions', '22.5')]
     procedure CreatePurchaseLineDim(var PurchLine_PT: Record "Purchase Line"; CallingFieldNo_P: Integer; var TableID_P: array[10] of Integer; var No_P: array[10] of Code[20])
     begin
         // beterna SKe 12.02.2020
@@ -108,19 +110,22 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
 
     end;
 
+    [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreatePurchaseLineDimForLocation(var PurchLine_PT: Record "Purchase Line")
     var
-        DimMgt_LC: Codeunit DimensionManagement;
+        DimensionManagement: Codeunit DimensionManagement;
+        DimSource: List of [Dictionary of [Integer, Code[20]]];
     begin
         // beterna SKe 12.02.2020
-        // Create DIM from Location       
-        PurchLine_PT.CreateDim(
-                  DimMgt_LC.TypeToTableID3(PurchLine_PT.Type.AsInteger()), PurchLine_PT."No.",
-                  Database::Job, PurchLine_PT."Job No.",
-                  Database::"Responsibility Center", PurchLine_PT."Responsibility Center",
-                  Database::"Work Center", PurchLine_PT."Work Center No.");
+        // Create DIM from Location
+        DimensionManagement.AddDimSource(DimSource, DimensionManagement.PurchLineTypeToTableID(PurchLine_PT.Type), PurchLine_PT."No.", true);
+        DimensionManagement.AddDimSource(DimSource, Database::Job, PurchLine_PT."Job No.");
+        DimensionManagement.AddDimSource(DimSource, Database::"Responsibility Center", PurchLine_PT."Responsibility Center");
+        DimensionManagement.AddDimSource(DimSource, Database::"Work Center", PurchLine_PT."Work Center No.");
+        PurchLine_PT.CreateDim(DimSource);
     end;
 
+    [Obsolete('#27354 Pending removal - Replaced by procedure OnAfterInitDefaultDimensionSources_FN() in codeunit Transfer Line Functions', '22.5')]
     procedure CreateTransferLineDim(var TransferLine_PT: Record "Transfer Line"; FieldNo_P: Integer; var TableID_P: array[10] of Integer; var No_P: array[10] of Code[20])
     begin
         // beterna SKe 12.02.2020
@@ -129,6 +134,7 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
         No_P[2] := TransferLine_PT."Transfer-from Code";
 
     end;
+
 
 }
 

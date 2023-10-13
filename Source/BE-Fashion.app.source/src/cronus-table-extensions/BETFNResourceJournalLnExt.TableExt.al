@@ -52,11 +52,14 @@ tableextension 5232693 "BET FN Resource Journal Ln Ext" extends "Res. Journal Li
             TableRelation = "Salesperson/Purchaser";
 
             trigger OnValidate()
+            var
+                DimensionManagement: Codeunit DimensionManagement;
+                DimSource: List of [Dictionary of [Integer, Code[20]]];
             begin
-                CreateDim(
-                  Database::"Salesperson/Purchaser", "BET FN Salesperson Purchr Code",
-                  Database::Resource, "Resource No.",
-                  Database::"Resource Group", "Resource Group No.");
+                DimensionManagement.AddDimSource(DimSource, Database::"Salesperson/Purchaser", "BET FN Salesperson Purchr Code", true);
+                DimensionManagement.AddDimSource(DimSource, Database::Resource, "Resource No.");
+                DimensionManagement.AddDimSource(DimSource, Database::"Resource Group", "Resource Group No.");
+                CreateDim(DimSource);
             end;
         }
         field(5079335; "BET FN Sale Time"; Time)

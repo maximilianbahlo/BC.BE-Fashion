@@ -491,16 +491,18 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             trigger OnValidate()
             var
                 BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+                DimensionManagement: Codeunit DimensionManagement;
+                DimSource: List of [Dictionary of [Integer, Code[20]]];
             begin
                 BETFNSalesHeaderFunctions.CheckLocationForSalesChannel(Rec, true);
                 BETFNSalesHeaderFunctions.SetSalesChannelValues(Rec);
 
-                CreateDim(
-                    Database::Customer, "Bill-to Customer No.",
-                    Database::"Salesperson/Purchaser", "Salesperson Code",
-                    Database::Campaign, "Campaign No.",
-                    Database::"Responsibility Center", "Responsibility Center",
-                    Database::"Customer Templ.", "Bill-to Customer Templ. Code");
+                DimensionManagement.AddDimSource(DimSource, Database::Customer, "Bill-to Customer No.", true);
+                DimensionManagement.AddDimSource(DimSource, Database::"Salesperson/Purchaser", "Salesperson Code");
+                DimensionManagement.AddDimSource(DimSource, Database::Campaign, "Campaign No.");
+                DimensionManagement.AddDimSource(DimSource, Database::"Responsibility Center", "Responsibility Center");
+                DimensionManagement.AddDimSource(DimSource, Database::"Customer Templ.", "Bill-to Customer Templ. Code");
+                CreateDim(DimSource);
             end;
         }
         field(5079291; "BET FN Create WS on Release"; Boolean)

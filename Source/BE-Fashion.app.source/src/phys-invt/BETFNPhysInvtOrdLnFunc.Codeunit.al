@@ -180,8 +180,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         PhysInvtOrderHeader_LT.Get(PhysInvtOrderLine_PT."Document No.");
         PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", PhysInvtOrderLine_PT."Location Code", PhysInvtOrderHeader_LT."Order Date"));
         //--> für Standardartikel
-        // DIM vom Lagerort
-        PhysInvtOrderLine_PT.CreateDim(Database::Location, PhysInvtOrderLine_PT."Location Code"); // beterna KWE 06.09.2019
     end;
 
     procedure OnAfterValidateUnitCost(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
@@ -202,11 +200,11 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         OnAfterValidateUnitCost(PhysInvtOrderLine_PT);
     end;
 
+    [Obsolete('#27354 Pending removal - Replaced by procedure OnAfterInitDefaultDimensionSources_FN() in codeunit Phys. Invt. Order Line Functions', '22.5')]
     procedure OnAfterCreateDimTableIDs(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line"; CurrentFieldID_P: Integer; var TableID_P: array[10] of Integer; var No_P: array[10] of Code[20])
     begin
         // beterna KWE 05.09.2019
         // Übernommen aus TAB5876 "Phys. Invt. Order Line" CreateDim().
-
         case TableID_P[1] of
             Database::Item:
                 begin

@@ -57,14 +57,5 @@ codeunit 5232613 "BET FN T5876PhysInvtOrderLnEH"
         // [cronus-object-functions] Calculate "Cost Amount".
         PhysInvtOrderLineFunct_LC.CalcCostAmount_FN(Rec);
     end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Line", "OnAfterCreateDimTableIDs", '', false, false)]
-    local procedure OnAfterCreateDimTableIDs(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; CurrentFieldID: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
-    var
-        PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
-    begin
-        // [cronus-object-functions]
-        PhysInvtOrderLineFunct_LC.OnAfterCreateDimTableIDs(PhysInvtOrderLine, CurrentFieldID, TableID, No);
-    end;
 }
 

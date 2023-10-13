@@ -191,19 +191,14 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     local procedure OnAfterValidateLocationCode_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
-        SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         // [price-calculation] Gross Sale Price.
         BETFNSalesPriceCalcFuncs.CalcGrossSalesPriceForLocationCode(Rec, xRec);
 
-        if not Rec.IsTemporary() then begin
+        if not Rec.IsTemporary() then
             // [intercompany] Check if action is allowed for linked IC document.
             ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
-
-            // [cronus-object-functions]  DIM of Location.
-            SalesLineFunctions_LC.CreateDIMOfLocation(Rec);
-        end;
     end;
 
 
@@ -350,15 +345,6 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     begin
         // [cronus-object-functions] Skip date updates in sales order.
         SalesLineFunctions_LC.SkipUpdateDates(IsHandled);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterCreateDimTableIDs", '', false, false)]
-    local procedure OnAfterCreateDimTableIDs_FN(var SalesLine: Record "Sales Line"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
-    var
-        SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
-    begin
-        // [cronus-object-functions]
-        SalesLineFunctions_LC.OnAfterCreateDimTableIDs_FN(SalesLine, CallingFieldNo, TableID, No);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnBeforeCheckItemAvailable", '', false, false)]
