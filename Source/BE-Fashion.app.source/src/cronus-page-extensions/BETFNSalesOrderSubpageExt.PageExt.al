@@ -155,7 +155,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             action("BET FN InsertAdvancedTexts")
             {
                 ApplicationArea = All;
-                Caption = 'Insert Advanced Texts';
+                Caption = 'Insert Advanced Texts (Fashion)';
                 Tooltip = 'Insert Advanced Texts';
                 Image = Text;
 
