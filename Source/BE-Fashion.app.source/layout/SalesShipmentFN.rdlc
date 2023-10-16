@@ -872,7 +872,7 @@
                                             </Paragraphs>
                                             <ZIndex>33</ZIndex>
                                             <Visibility>
-                                              <Hidden>=IIF((Fields!Type_SalesShptLine.Value = "1") AND (NOT Fields!ShowInternalInfo.Value),True,False)</Hidden>
+                                              <Hidden>=IIF((Fields!Type_SalesShptLine.Value = "1") AND (NOT Fields!ShowInternalInformation.Value),True,False)</Hidden>
                                             </Visibility>
                                             <DataElementOutput>NoOutput</DataElementOutput>
                                             <Style>
@@ -2463,7 +2463,7 @@
                                               </TablixMember>
                                               <TablixMember>
                                                 <Visibility>
-                                                  <Hidden>=IIF((Fields!AsmHeaderExists.Value="True") AND (Fields!PostedAsmLineDescription2.Value&lt;&gt;""),false,true)</Hidden>
+                                                  <Hidden>=IIF((Fields!PostedAsmLineDescription2.Value&lt;&gt;""),false,true)</Hidden>
                                                 </Visibility>
                                               </TablixMember>
                                               <TablixMember>
@@ -3692,7 +3692,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!TrackingSpecBufferNo.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!TempTrackingSpecBuffer_GTTNo.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -3723,7 +3723,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!TrackingSpecBufferDesc.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!TempTrackingSpecBuffer_GTTDesc.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -3757,7 +3757,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!TrackingSpecBufferLotNo.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!TempTrackingSpecBuffer_GTTLotNo.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -3787,7 +3787,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!TrackingSpecBufferSerNo.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!TempTrackingSpecBuffer_GTTSerNo.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -3818,12 +3818,12 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!TrackingSpecBufferQty.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!TempTrackingSpecBuffer_GTTQty.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
-                                                      <Format>=Fields!TrackingSpecBufferQtyFormat.Value</Format>
+                                                      <Format>=Fields!TempTrackingSpecBuffer_GTTQtyFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -3853,7 +3853,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!TrackingSpecBufferNo.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!TempTrackingSpecBuffer_GTTNo.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -3884,7 +3884,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!TrackingSpecBufferDesc.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!TempTrackingSpecBuffer_GTTDesc.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -3918,7 +3918,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!TrackingSpecBufferLotNo.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!TempTrackingSpecBuffer_GTTLotNo.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -3948,7 +3948,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!TrackingSpecBufferSerNo.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!TempTrackingSpecBuffer_GTTSerNo.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -3979,12 +3979,12 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!TrackingSpecBufferQty.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!TempTrackingSpecBuffer_GTTQty.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
-                                                      <Format>=Fields!TrackingSpecBufferQtyFormat.Value</Format>
+                                                      <Format>=Fields!TempTrackingSpecBuffer_GTTQtyFormat.Value</Format>
                                                     </Style>
                                                   </TextRun>
                                                 </TextRuns>
@@ -4472,7 +4472,7 @@
                                               </Paragraph>
                                             </Paragraphs>
                                             <Visibility>
-                                              <Hidden>=IIF(Fields!TrackingSpecBufferNo.Value &lt;&gt; "",False,True)</Hidden>
+                                              <Hidden>=IIF(Fields!TempTrackingSpecBuffer_GTTNo.Value &lt;&gt; "",False,True)</Hidden>
                                             </Visibility>
                                             <DataElementOutput>NoOutput</DataElementOutput>
                                             <Style>
@@ -4524,7 +4524,7 @@
                                   <TablixMember>
                                     <Group Name="table8_Group1">
                                       <GroupExpressions>
-                                        <GroupExpression>=Fields!TrackingSpecBufferNo.Value</GroupExpression>
+                                        <GroupExpression>=Fields!TempTrackingSpecBuffer_GTTNo.Value</GroupExpression>
                                       </GroupExpressions>
                                     </Group>
                                     <TablixMembers>
@@ -4567,7 +4567,7 @@
                               <DataSetName>DataSet_Result</DataSetName>
                               <Filters>
                                 <Filter>
-                                  <FilterExpression>=Fields!TrackingSpecBufferNo.Value</FilterExpression>
+                                  <FilterExpression>=Fields!TempTrackingSpecBuffer_GTTNo.Value</FilterExpression>
                                   <Operator>GreaterThanOrEqual</Operator>
                                   <FilterValues>
                                     <FilterValue>""</FilterValue>
@@ -4579,7 +4579,7 @@
                               <Width>17.99cm</Width>
                               <ZIndex>3</ZIndex>
                               <Visibility>
-                                <Hidden>=IIF(Fields!TrackingSpecBufferNo.Value&lt;&gt;"",False,True)</Hidden>
+                                <Hidden>=IIF(Fields!TempTrackingSpecBuffer_GTTNo.Value&lt;&gt;"",False,True)</Hidden>
                               </Visibility>
                               <DataElementOutput>NoOutput</DataElementOutput>
                               <Style />
