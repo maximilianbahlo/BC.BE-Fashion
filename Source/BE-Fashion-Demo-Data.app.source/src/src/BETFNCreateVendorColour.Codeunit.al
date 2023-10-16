@@ -34,6 +34,24 @@ codeunit 50540 "BET FN Create Vendor Colour"
         BETFNVendorColour: Record "BET FN Vendor Colour";
     begin
         Clear(BETFNVendorColour);
+        CreateVendorColour(BETFNVendorColour, '70014', '003', 'beige', '', '');
+        Clear(BETFNVendorColour);
+        CreateVendorColour(BETFNVendorColour, '70014', '004', 'lindgrün', '', '');
+        Clear(BETFNVendorColour);
+        CreateVendorColour(BETFNVendorColour, '70014', '009', 'rot', '', '');
+        Clear(BETFNVendorColour);
+        CreateVendorColour(BETFNVendorColour, '70014', '010', 'weinrot', '', '');
+        Clear(BETFNVendorColour);
+        CreateVendorColour(BETFNVendorColour, '70014', '012', 'grün', '', '');
+        Clear(BETFNVendorColour);
+        CreateVendorColour(BETFNVendorColour, '70014', '014', 'kakao', '', '');
+        Clear(BETFNVendorColour);
+        CreateVendorColour(BETFNVendorColour, '70014', '017', 'grau', '', '');
+        Clear(BETFNVendorColour);
+        CreateVendorColour(BETFNVendorColour, '70014', '026', 'erbse', '', '');
+        Clear(BETFNVendorColour);
+        CreateVendorColour(BETFNVendorColour, '70014', '039', 'marine', '', '');
+        Clear(BETFNVendorColour);
         CreateVendorColour(BETFNVendorColour, '70001', 'K-123', '', 'K-123', '');
         Clear(BETFNVendorColour);
         CreateVendorColour(BETFNVendorColour, '70001', 'K-1254', 'yellow', '002', '');

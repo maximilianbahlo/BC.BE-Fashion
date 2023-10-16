@@ -74,6 +74,8 @@ codeunit 50501 "BET FN Demo Create Data 2"
 
         Codeunit.Run(Codeunit::"BET FN Create Vendor");
 
+        Codeunit.Run(Codeunit::"BET FN Create Vendor Colour");
+
         Codeunit.Run(Codeunit::"BET FN Create Agencies Assg");
 
         Codeunit.Run(Codeunit::"BET FN Create Factories Assg");
@@ -92,8 +94,6 @@ codeunit 50501 "BET FN Demo Create Data 2"
 
         Codeunit.Run(Codeunit::"BET FN Create Item Variant");
 
-        Codeunit.Run(Codeunit::"BET FN Create Vendor Colour");
-
         Codeunit.Run(Codeunit::"BET FN Crt Vend Colour Assign");
 
         Codeunit.Run(Codeunit::"BET FN Create Vendor Oversize");
@@ -105,6 +105,8 @@ codeunit 50501 "BET FN Demo Create Data 2"
         Codeunit.Run(Codeunit::"BET FN Create Shipping Cost");
 
         Codeunit.Run(Codeunit::"BET FN Create GLN");
+
+        Codeunit.Run(Codeunit::"BET FN Create EAN");
 
         Dialog.Close();
     end;

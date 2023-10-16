@@ -4,6 +4,7 @@ codeunit 50534 "BET FN Create Vendor"
     begin
         CreateVendors();
         AddVendorTypes();
+        AddUseVendorColours();
     end;
 
     var
@@ -68,7 +69,6 @@ codeunit 50534 "BET FN Create Vendor"
         Vendor."Location Code" := LocationCode;
         Vendor."Address 2" := Address2;
         Vendor.County := County;
-        // Vendor."BET FN Use Vendor Colours" := true;
 
         if PreviousCurrencyCode = CurrencyCode then
             Counter := Counter + 1
@@ -218,5 +218,28 @@ codeunit 50534 "BET FN Create Vendor"
     begin
         Clear(Vendor);
         AddVendorType(Vendor, '70313', Vendor."BET FN Vendor Type"::Factory);
+    end;
+
+    /// <summary>
+    /// Adds BE-Fashion Demo use vendor colours
+    /// </summary>
+    /// <param name="Vendor"></param>
+    /// <param name="VendorNo"></param>
+    local procedure AddUseVendorColours(var Vendor: Record Vendor; VendorNo: Code[20])
+    begin
+        Vendor.Get(VendorNo);
+        Vendor."BET FN Use Vendor Colours" := true;
+        Vendor.Modify(true);
+    end;
+
+    /// <summary>
+    /// Adds use vendor colours
+    /// </summary>
+    local procedure AddUseVendorColours()
+    var
+        Vendor: Record Vendor;
+    begin
+        Clear(Vendor);
+        AddUseVendorColours(Vendor, '70014');
     end;
 }
