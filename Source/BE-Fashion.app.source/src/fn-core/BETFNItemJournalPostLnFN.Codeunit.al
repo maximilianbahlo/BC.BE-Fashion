@@ -84,7 +84,7 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
         end;
 
         if Location_LT."Bin Mandatory" then begin
-            // and (NOT ItemJnlLine_PT."Phys. Inventory")
+            // and (not ItemJnlLine_PT."Phys. Inventory")
             Clear(WhseJournalLine_LT);
             WhseJournalLine_LT.Init();
 

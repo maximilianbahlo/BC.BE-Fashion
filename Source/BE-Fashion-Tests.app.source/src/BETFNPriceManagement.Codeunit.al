@@ -774,7 +774,7 @@ codeunit 92022 "BET FN Price Management"
         ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Positive Adjmt.");
         ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
         ItemJournalLine.Modify();
-        CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
+        Codeunit.Run(Codeunit::"Item Jnl.-Post Batch", ItemJournalLine);
     end;
 
     local procedure FinishAndReleasePriceMgt(var BETFNPriceMgtHeader: Record "BET FN Price Mgt Header")
@@ -960,7 +960,7 @@ codeunit 92022 "BET FN Price Management"
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
 
-        if isInitialized THEN
+        if isInitialized then
             exit;
 
         // Create FN Demo Data

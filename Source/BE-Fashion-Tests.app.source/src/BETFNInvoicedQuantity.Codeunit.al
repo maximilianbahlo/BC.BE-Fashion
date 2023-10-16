@@ -482,7 +482,7 @@ codeunit 92039 "BET FN Invoiced Quantity"
         SalesGetShipment.SetSalesHeader(SalesHeader2);
         SalesShipmentLine.Reset();
         SalesShipmentLine.SetRange("Document No.", PostedSaleShipmentNo);
-        if not SalesShipmentLine.ISEMPTY THEN
+        if not SalesShipmentLine.IsEmpty() then
             SalesGetShipment.CreateInvLines(SalesShipmentLine);
 
         // [THEN] Sales shipment line is complete in invoice.
@@ -823,7 +823,7 @@ codeunit 92039 "BET FN Invoiced Quantity"
         PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyPayToVendorAddressNotificationId());
 
         // Lazy Setup.
-        if isInitialized THEN
+        if isInitialized then
             exit;
 
         // use v16 price calculation

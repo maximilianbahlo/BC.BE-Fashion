@@ -39,7 +39,7 @@ codeunit 5079296 "BET FN Release Item Request"
         BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeaderGlobal."No.");
         BETFNItemRequestLine.SetFilter("Transfer-from Code", '=%1', '');
-        if not BETFNItemRequestLine.IsEmpty then begin
+        if not BETFNItemRequestLine.IsEmpty() then begin
             // calculate transfer-from location
             if not CheckItemRequestFields(BETFNItemRequestHeaderGlobal, true) then
                 exit;

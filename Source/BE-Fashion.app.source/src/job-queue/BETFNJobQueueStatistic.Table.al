@@ -371,11 +371,11 @@ table 5079231 "BET FN Job Queue Statistic"
         
             JobQueueEntry_LT.SetRange(Status,JobQueueEntry_LT.Status::Ready);
             FieldRef_L := RecRef_L.Field(100 + ThisFieldNo_L);  // Entry Count
-            FieldRef_L.Value(JobQueueEntry_LT.COUNT);
+            FieldRef_L.Value(JobQueueEntry_LT.Count());
         
             JobQueueEntry_LT.SetRange(Status,JobQueueEntry_LT.Status::Error);
             FieldRef_L := RecRef_L.Field(200 + ThisFieldNo_L);  // Error Count
-            FieldRef_L.Value(JobQueueEntry_LT.COUNT);
+            FieldRef_L.Value(JobQueueEntry_LT.Count());
         
             FieldRef_L := RecRef_L.Field(300 + ThisFieldNo_L);  // Started
             FieldRef_L.Value(JobQueue_LT.Started);

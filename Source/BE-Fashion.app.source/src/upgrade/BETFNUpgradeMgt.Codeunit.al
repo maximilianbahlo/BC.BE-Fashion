@@ -221,12 +221,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     begin
         BETFNSalesBonus.Reset();
         BETFNSalesBonus.SetRange(Type, BETFNSalesBonus.Type::Amount);
-        if not BETFNSalesBonus.IsEmpty then
+        if not BETFNSalesBonus.IsEmpty() then
             BETFNSalesBonus.ModifyAll("Sales Bonus Type", BETFNSalesBonus."Sales Bonus Type"::Amount);
 
         BETFNSalesBonus.Reset();
         BETFNSalesBonus.SetRange(Type, BETFNSalesBonus.Type::Percent);
-        if not BETFNSalesBonus.IsEmpty then
+        if not BETFNSalesBonus.IsEmpty() then
             BETFNSalesBonus.ModifyAll("Sales Bonus Type", BETFNSalesBonus."Sales Bonus Type"::Percent);
     end;
 
@@ -245,22 +245,22 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     begin
         BETFNPriceClassRngs.Reset();
         BETFNPriceClassRngs.SetRange("Price Class Sign", BETFNPriceClassRngs."Price Class Sign"::low);
-        if not BETFNPriceClassRngs.IsEmpty then
+        if not BETFNPriceClassRngs.IsEmpty() then
             BETFNPriceClassRngs.ModifyAll("Price Class Range Sign", BETFNPriceClassRngs."Price Class Range Sign"::low);
 
         BETFNPriceClassRngs.Reset();
         BETFNPriceClassRngs.SetRange("Price Class Sign", BETFNPriceClassRngs."Price Class Sign"::middle);
-        if not BETFNPriceClassRngs.IsEmpty then
+        if not BETFNPriceClassRngs.IsEmpty() then
             BETFNPriceClassRngs.ModifyAll("Price Class Range Sign", BETFNPriceClassRngs."Price Class Range Sign"::middle);
 
         BETFNPriceClassRngs.Reset();
         BETFNPriceClassRngs.SetRange("Price Class Sign", BETFNPriceClassRngs."Price Class Sign"::high);
-        if not BETFNPriceClassRngs.IsEmpty then
+        if not BETFNPriceClassRngs.IsEmpty() then
             BETFNPriceClassRngs.ModifyAll("Price Class Range Sign", BETFNPriceClassRngs."Price Class Range Sign"::high);
 
         BETFNPriceClassRngs.Reset();
         BETFNPriceClassRngs.SetRange("Price Class Sign", BETFNPriceClassRngs."Price Class Sign"::exclusive);
-        if not BETFNPriceClassRngs.IsEmpty then
+        if not BETFNPriceClassRngs.IsEmpty() then
             BETFNPriceClassRngs.ModifyAll("Price Class Range Sign", BETFNPriceClassRngs."Price Class Range Sign"::exclusive);
     end;
 
@@ -279,12 +279,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     begin
         BETFNLabelType.Reset();
         BETFNLabelType.SetRange(Process, BETFNLabelType.Process::"Self printing");
-        if not BETFNLabelType.IsEmpty then
+        if not BETFNLabelType.IsEmpty() then
             BETFNLabelType.ModifyAll("Label Type Process", BETFNLabelType."Label Type Process"::"Self printing");
 
         BETFNLabelType.Reset();
         BETFNLabelType.SetRange(Process, BETFNLabelType.Process::"Text output");
-        if not BETFNLabelType.IsEmpty then
+        if not BETFNLabelType.IsEmpty() then
             BETFNLabelType.ModifyAll("Label Type Process", BETFNLabelType."Label Type Process"::"Text output");
     end;
 
@@ -301,7 +301,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     begin
         BETFNLabelType.Reset();
         BETFNLabelType.SetFilter("Report ID", '');
-        if not BETFNLabelType.IsEmpty then
+        if not BETFNLabelType.IsEmpty() then
             BETFNLabelType.ModifyAll("Report ID", Report::"BET FN Item Label");
     end;
 

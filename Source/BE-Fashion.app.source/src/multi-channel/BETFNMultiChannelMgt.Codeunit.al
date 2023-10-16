@@ -134,12 +134,12 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
         BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
         BETFNItemRequestLine.SetRange(Canceled, true);
-        if not BETFNItemRequestLine.IsEmpty then
+        if not BETFNItemRequestLine.IsEmpty() then
             exit(true);
 
         BETFNItemRequestLine.SetRange(Canceled);
         BETFNItemRequestLine.SetRange("Transfer-from Code", '');
-        if not BETFNItemRequestLine.IsEmpty then
+        if not BETFNItemRequestLine.IsEmpty() then
             exit(true);
 
         exit(false);
@@ -206,8 +206,8 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
     var
         BETFNPackageScanLineArch: Record "BET FN Package Scan Line Arch";
         PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
-        SalesInvoiceLine: Record "Sales Line";
-        SalesInvoiceHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesHeader: Record "Sales Header";
         BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
         WithPrintQst: Label 'Print the invoice(s)?';
         WithPrint: Boolean;
@@ -216,26 +216,26 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
         BETFNPackageScanLineArch.Reset();
         BETFNPackageScanLineArch.SetRange("Document No.", BETFNPackageScanHdrArch."No.");
         BETFNPackageScanLineArch.SetRange("Document Type", BETFNPackageScanHdrArch."Document Type");
-        if BETFNPackageScanLineArch.FindSet(false, false) then
+        if BETFNPackageScanLineArch.FindSet(false) then
             repeat
                 PostedWhseShipmentHeader.SetRange("Whse. Shipment No.", BETFNPackageScanLineArch."Shipment No.");
                 PostedWhseShipmentHeader.SetRange("BET FN In-house Collection", true);
                 PostedWhseShipmentHeader.FindFirst();
 
-                SalesInvoiceLine.Reset();
-                SalesInvoiceLine.SetRange("Document Type", SalesInvoiceLine."Document Type"::Invoice);
-                SalesInvoiceLine.SetRange("BET FN Posted Whse Shpt No", PostedWhseShipmentHeader."No.");
-                if SalesInvoiceLine.FindFirst() then begin
+                SalesLine.Reset();
+                SalesLine.SetRange("Document Type", SalesLine."Document Type"::Invoice);
+                SalesLine.SetRange("BET FN Posted Whse Shpt No", PostedWhseShipmentHeader."No.");
+                if SalesLine.FindFirst() then begin
                     if GuiAllowed() and not Confirmed then begin
                         WithPrint := Confirm(WithPrintQst, true);
                         Confirmed := true;
                     end;
 
-                    SalesInvoiceHeader.Reset();
-                    SalesInvoiceHeader.SetRange("Document Type", SalesInvoiceLine."Document Type");
-                    SalesInvoiceHeader.SetRange("No.", SalesInvoiceLine."Document No.");
+                    SalesHeader.Reset();
+                    SalesHeader.SetRange("Document Type", SalesLine."Document Type");
+                    SalesHeader.SetRange("No.", SalesLine."Document No.");
 
-                    BETFNSalesHeaderFunctions.PostMarkedDocuments_FN(SalesInvoiceHeader, WithPrint, false);  //contains commits!
+                    BETFNSalesHeaderFunctions.PostMarkedDocuments_FN(SalesHeader, WithPrint, false);  //contains commits!
                 end;
             until BETFNPackageScanLineArch.Next() = 0;
     end;
@@ -268,14 +268,14 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
             exit;
 
         BETFNSalesChannel.Get(SalesHeader."BET FN Sales Channel Code");
-        IF NOT BETFNSalesChannel."Require Availability Check" then
+        if not BETFNSalesChannel."Require Availability Check" then
             exit;
 
         SalesLine.Reset();
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange(Type, SalesLine.Type::Item);
-        if SalesLine.FindSet(true, false) then begin
+        if SalesLine.FindSet(true) then begin
             repeat
                 if (SalesLine."Shipment Date" <> 0D) and (SalesLine."Outstanding Quantity" <> 0) then begin
                     ItemVariant.Get(SalesLine."No.", SalesLine."Variant Code");

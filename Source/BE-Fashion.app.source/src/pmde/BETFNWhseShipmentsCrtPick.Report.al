@@ -79,7 +79,7 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
                 var
                     CreatePickParameters: Record "Create Pick Parameters";
                 begin
-                    //Error('Anzahl WAs: '+FORMAT("Warehouse Shipment Header".COUNT));
+                    //Error('Anzahl WAs: '+Format("Warehouse Shipment Header".Count()));
                     CreatePickParameters."Assigned ID" := AssignedIDGlobal;
                     CreatePickParameters."Whse. Document" := 1;
                     CreatePickParameters."Sorting Method" := SortActivity;

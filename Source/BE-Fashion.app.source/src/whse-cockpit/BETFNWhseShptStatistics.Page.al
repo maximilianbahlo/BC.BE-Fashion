@@ -81,7 +81,7 @@ page 5594064 "BET FN Whse. Shpt. Statistics"
                 WhseShptLine_LT.Reset();
                 WhseShptLine_LT.SetCurrentKey("No.", "Qty. Outstanding (Base)", "BET FN Amount LCY");
                 WhseShptLine_LT.SetRange("No.", WhseShptHeader_LT."No.");
-                if not WhseShptLine_LT.IsEmpty then begin
+                if not WhseShptLine_LT.IsEmpty() then begin
                     WhseShptLine_LT.CalcSums("Qty. Outstanding (Base)", "BET FN Amount LCY");
                     TotalQty_G += WhseShptLine_LT."Qty. Outstanding (Base)";
                     TotalAmount_G += WhseShptLine_LT."BET FN Amount LCY";

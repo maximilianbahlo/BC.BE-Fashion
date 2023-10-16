@@ -587,7 +587,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         until WarehouseShipmentHeader_PTT.Next() = 0;
 
         WarehouseShipmentHeader_LT.MarkedOnly(true);
-        // Error('Anzahl WAs: '+FORMAT(WarehouseShipmentHeader_LT.COUNT));
+        // Error('Anzahl WAs: '+Format(WarehouseShipmentHeader_LT.Count()));
         Clear(WhseShipmentsCreatePick_LR);
         WhseShipmentsCreatePick_LR.SetTableView(WarehouseShipmentHeader_LT);
         WhseShipmentsCreatePick_LR.UseRequestPage(false);
@@ -672,7 +672,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         RegisteredWhseActivityHdr.Reset();
         RegisteredWhseActivityHdr.SetCurrentKey("Whse. Activity No.");
         RegisteredWhseActivityHdr.SetRange("Whse. Activity No.", WarehouseActivityHeader_PT."No.");
-        if not RegisteredWhseActivityHdr.IsEmpty then
+        if not RegisteredWhseActivityHdr.IsEmpty() then
             exit;
 
         PickingCarriageHeader_LT.Get(WarehouseActivityHeader_PT."BET FN Picking Carriage No");
@@ -732,7 +732,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                 //    WAPackageLine_LT."Picked at Time" := KLTPackageLine_LT."Create at Time";
                 WhseShipPackageLine_LT."Create from User" := UserId();
                 WhseShipPackageLine_LT."Create at Date" := WorkDate();
-                WhseShipPackageLine_LT."Create at Time" := Time;
+                WhseShipPackageLine_LT."Create at Time" := Time();
                 WhseShipPackageLine_LT.Insert();
 
                 ContainerPackageLine_LT.Delete();

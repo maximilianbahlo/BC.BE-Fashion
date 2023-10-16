@@ -186,7 +186,7 @@ table 5138697 "BET FN Admeasurement Template"
         SizesAssigned_LT.Reset();
         SizesAssigned_LT.SetRange("Size Run", BETFNAdmeasurementTemplate."Gradin Size Run");
         SizesAssigned_LT.SetRange(Size, BETFNAdmeasurementTemplate."Gradin Reference Size");
-        if SizesAssigned_LT.IsEmpty then
+        if SizesAssigned_LT.IsEmpty() then
             BETFNAdmeasurementTemplate."Gradin Reference Size" := '';
     end;
 }

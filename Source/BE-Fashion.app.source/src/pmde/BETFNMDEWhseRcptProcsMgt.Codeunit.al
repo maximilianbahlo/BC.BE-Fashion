@@ -42,9 +42,9 @@ codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
         //Durch Einrichtung Steuerbar?
         /*
         if not KeyDataMgtDS_LC.IsBeternaUser then begin
-          Exit(0);
+          exit(0);
         end else begin
-          Exit(1);
+          exit(1);
         end;
         */
 

@@ -94,7 +94,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                             TempOUTORDERSHeaderTemp_LTT.DeleteAll();
                         end;
 
-                        if not TempOUTORDERSHeaderTemp_LTT.get(TempOUTORDERSHeaderTemp_GTT."No.") then begin
+                        if not TempOUTORDERSHeaderTemp_LTT.Get(TempOUTORDERSHeaderTemp_GTT."No.") then begin
                             TempOUTORDERSHeaderTemp_LTT.Init();
                             TempOUTORDERSHeaderTemp_LTT."No." := TempOUTORDERSHeaderTemp_GTT."No.";
                             TempOUTORDERSHeaderTemp_LTT."ID Receiver" := TempOUTORDERSHeaderTemp_GTT."ID Receiver";

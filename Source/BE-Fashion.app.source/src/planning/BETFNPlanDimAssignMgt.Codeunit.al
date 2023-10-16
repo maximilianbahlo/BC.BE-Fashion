@@ -176,9 +176,9 @@ codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
 
         EntryNo_L := 0;
 
-        CLEAR(PlanDimAss_LQ);
+        Clear(PlanDimAss_LQ);
         PlanDimAss_LQ.SetRange(SourceTypeFilter, SourceType::Vendor);
-        // PlanDimAss_LQ.SETFILTER(PostingDateFilter, ...??);
+        // PlanDimAss_LQ.SetFilter(PostingDateFilter, ...??);
 
         // erster Durchlauf zum Ermitteln der Anzahl (für Laufbalken):
         PlanDimAss_LQ.Open();
@@ -230,21 +230,21 @@ codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
                 case PlanningLevel_LT."Index Table No." of
                     Database::Vendor:
                         begin
-                            IF PlanDimAss_PQ.SourceNo = '' then
+                            if PlanDimAss_PQ.SourceNo = '' then
                                 exit(false);
                             PlanDimAss_PT.SetRange("Vendor No.", PlanDimAss_PQ.SourceNo);
                             PlanDimAss2_PT."Vendor No." := PlanDimAss_PQ.SourceNo;
                         end;
                     Database::"BET FN Brand":
                         begin
-                            IF PlanDimAss_PQ.Brand = '' then
+                            if PlanDimAss_PQ.Brand = '' then
                                 exit(false);
                             PlanDimAss_PT.SetRange(Brand, PlanDimAss_PQ.Brand);
                             PlanDimAss2_PT.Brand := PlanDimAss_PQ.Brand;
                         end;
                     Database::"BET FN Main Waregroup":
                         begin
-                            IF PlanDimAss_PQ.MainWareGroup = '' then
+                            if PlanDimAss_PQ.MainWareGroup = '' then
                                 exit(false);
                             PlanDimAss_PT.SetRange("Main Waregroup", PlanDimAss_PQ.MainWareGroup);
                             PlanDimAss2_PT."Main Waregroup" := PlanDimAss_PQ.MainWareGroup;

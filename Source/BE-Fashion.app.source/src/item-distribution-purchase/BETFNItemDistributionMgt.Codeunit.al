@@ -2699,7 +2699,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                   FR2_G := RR2_GTR.Field(Field_GT."No.");
                   OrderLine_LT.CalcSums(Quantity);
                   if OrderLine_LT.Quantity <> 0 then
-                    FR2_G.Value(FORMAT(OrderLine_LT.Quantity));
+                    FR2_G.Value(Format(OrderLine_LT.Quantity));
                 end;
               until Field_GT.Next() = 0;
               RR2_GTR.Modify();
@@ -2983,149 +2983,149 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
               Item2_LT.SetRange("Colour Filter",DistributionHeader_PT.Colour);
               Item2_LT.SetRange("Location Filter",DistributionHeader_PT."Distribute from Location Code");
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 1");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 1" := Format(Item2_LT.Inventory);
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 2");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 2" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 3");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 3" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 4");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 4" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 5");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 5" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 6");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 6" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 7");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 7" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 8");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 8" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 9");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 9" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 10");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 10" := Format(Item2_LT.Inventory);
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 11");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 11" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 12");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 12" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 13");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 13" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 14");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 14" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 15");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 15" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 16");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 16" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 17");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 17" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 18");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 18" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 19");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 19" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 20");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 20" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 21");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 21" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 22");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 22" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 23");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 23" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 24");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 24" := Format(Item2_LT.Inventory);
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 25");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 25" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 26");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 26" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 27");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 27" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 28");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 28" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 29");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 29" := Format(Item2_LT.Inventory);
         
               Item2_LT.SetRange("Sizes Filter",DistribLine2_LT."Field 30");
-              Item2_LT.CALCFIELDS(Inventory);
+              Item2_LT.CalcFields(Inventory);
               if Item2_LT.Inventory <> 0 then
                 DistributionLine_LT."Field 30" := Format(Item2_LT.Inventory);
               DistributionLine_LT.Colour := DistributionHeader_PT.Colour;
@@ -4573,152 +4573,152 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         end;
         
         if (SizeLine_LT."Field 1" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 1")) then begin
-          Evaluate(DistributionLine_PT."Field 1",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 1",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 1");
         
         if (SizeLine_LT."Field 2" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 2")) then begin
-          Evaluate(DistributionLine_PT."Field 2",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 2",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 2");
         
         if (SizeLine_LT."Field 3" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 3")) then begin
-          Evaluate(DistributionLine_PT."Field 3",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 3",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 3");
         
         if (SizeLine_LT."Field 4" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 4")) then begin
-          Evaluate(DistributionLine_PT."Field 4",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 4",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 4");
         
         if (SizeLine_LT."Field 5" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 5")) then begin
-          Evaluate(DistributionLine_PT."Field 5",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 5",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 5");
         
         if (SizeLine_LT."Field 6" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 6")) then begin
-          Evaluate(DistributionLine_PT."Field 6",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 6",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 6");
         
         if (SizeLine_LT."Field 7" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 7")) then begin
-          Evaluate(DistributionLine_PT."Field 7",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 7",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 7");
         
         if (SizeLine_LT."Field 8" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 8")) then begin
-          Evaluate(DistributionLine_PT."Field 8",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 8",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 8");
         
         if (SizeLine_LT."Field 9" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 9")) then begin
-          Evaluate(DistributionLine_PT."Field 9",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 9",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 9");
         
         if (SizeLine_LT."Field 10" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 10")) then begin
-          Evaluate(DistributionLine_PT."Field 10",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 10",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 10");
         
         if (SizeLine_LT."Field 11" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 11")) then begin
-          Evaluate(DistributionLine_PT."Field 11",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 11",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 11");
         
         if (SizeLine_LT."Field 12" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 12")) then begin
-          Evaluate(DistributionLine_PT."Field 12",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 12",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 12");
         
         if (SizeLine_LT."Field 13" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 13")) then begin
-          Evaluate(DistributionLine_PT."Field 13",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 13",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 13");
         
         if (SizeLine_LT."Field 14" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 14")) then begin
-          Evaluate(DistributionLine_PT."Field 14",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 14",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 14");
         
         if (SizeLine_LT."Field 15" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 15")) then begin
-          Evaluate(DistributionLine_PT."Field 15",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 15",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 15");
         
         if (SizeLine_LT."Field 16" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 16")) then begin
-          Evaluate(DistributionLine_PT."Field 16",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 16",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 16");
         
         if (SizeLine_LT."Field 17" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 17")) then begin
-          Evaluate(DistributionLine_PT."Field 17",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 17",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 17");
         
         if (SizeLine_LT."Field 18" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 18")) then begin
-          Evaluate(DistributionLine_PT."Field 18",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 18",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 18");
         
         if (SizeLine_LT."Field 19" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 19")) then begin
-          Evaluate(DistributionLine_PT."Field 19",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 19",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 19");
         
         if (SizeLine_LT."Field 20" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 20")) then begin
-          Evaluate(DistributionLine_PT."Field 20",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 20",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 20");
         
         if (SizeLine_LT."Field 21" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 21")) then begin
-          Evaluate(DistributionLine_PT."Field 21",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 21",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 21");
         
         if (SizeLine_LT."Field 22" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 22")) then begin
-          Evaluate(DistributionLine_PT."Field 22",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 22",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 22");
         
         if (SizeLine_LT."Field 23" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 23")) then begin
-          Evaluate(DistributionLine_PT."Field 23",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 23",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 23");
         
         if (SizeLine_LT."Field 24" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 24")) then begin
-          Evaluate(DistributionLine_PT."Field 24",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 24",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 24");
         
         if (SizeLine_LT."Field 25" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 25")) then begin
-          Evaluate(DistributionLine_PT."Field 25",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 25",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 25");
         
         if (SizeLine_LT."Field 26" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 26")) then begin
-          Evaluate(DistributionLine_PT."Field 26",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 26",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 26");
         
         if (SizeLine_LT."Field 27" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 27")) then begin
-          Evaluate(DistributionLine_PT."Field 27",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 27",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 27");
         
         if (SizeLine_LT."Field 28" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 28")) then begin
-          Evaluate(DistributionLine_PT."Field 28",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 28",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 28");
         
         if (SizeLine_LT."Field 29" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 29")) then begin
-          Evaluate(DistributionLine_PT."Field 29",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 29",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 29");
         
         if (SizeLine_LT."Field 30" <> '') and (Evaluate(MV_L,QtyPurposeLine_LT."Field 30")) then begin
-          Evaluate(DistributionLine_PT."Field 30",FORMAT(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
+          Evaluate(DistributionLine_PT."Field 30",Format(MV_L * DistributionLine_PT."Numbers Of Qty. Proposal"));
         end else
           Clear(DistributionLine_PT."Field 30");
         
@@ -5880,11 +5880,11 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                       if temp3_G <> '' then
                         if not Evaluate(temp6_G,temp3_G) then
                           Error(Text5079209_G,temp3_G);
-                      FR3_G.Value(FORMAT(temp6_G - temp5_G));
+                      FR3_G.Value(Format(temp6_G - temp5_G));
                       if temp4_G <> '' then
                         if not Evaluate(temp7_G,temp4_G) then
                           Error(Text5079210_G,temp4_G);
-                      FR4_G.Value(FORMAT(temp7_G - temp5_G));
+                      FR4_G.Value(Format(temp7_G - temp5_G));
                     end else
                       Error(Text5079211_G,temp1_G);
                 end;
@@ -5913,7 +5913,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
         /*
         // Speichern Verteilung
-        DistribHeadPurch2_LT.LOCKTABLE;
+        DistribHeadPurch2_LT.LockTable();
         DistribHeadPurch2_LT.Get(DistribHeadPurch_PT."Allocation Type",DistribHeadPurch_PT."No.");
         RR1_GTR.Open(Database::"Distribution Line Purchase");
         RR2_GTR.Open(Database::"Distribution Line Purchase");
@@ -5946,8 +5946,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             Temp1_G := FR1_G.Value();
             FR2_G := RR2_GTR.Field(Field_GT."No.");
             Temp2_G := FR2_G.Value();
-            if Evaluate(QtyToDistribute_L,Temp1_G) AND
-              (QtyToDistribute_L > 0) AND
+            if Evaluate(QtyToDistribute_L,Temp1_G) and
+              (QtyToDistribute_L > 0) and
               (Temp2_G <> '')
             then
               CreateOrder(Temp2_G,Temp1_G,DistribLineSize_LT,SourcePurchHead_LT,DistribLinePurch_LT,DistribHeadPurch_PT);
@@ -5986,8 +5986,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
           RR1_GTR.GetTable(DistribLinePurch_LT);
           RR2_GTR.GetTable(DistribLineSize_LT);
           Field_GT.SetRange("No.",200,299);
-          if (Field_GT.Find('-')) AND
-            (NOT DistribLinePurch_LT."Direct Shipment")
+          if (Field_GT.Find('-')) and
+            (not DistribLinePurch_LT."Direct Shipment")
           then repeat
             FR1_G := RR1_GTR.Field(Field_GT."No.");
             Temp1_G := FR1_G.Value();

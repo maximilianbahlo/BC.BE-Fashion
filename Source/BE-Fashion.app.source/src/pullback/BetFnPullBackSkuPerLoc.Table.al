@@ -275,9 +275,9 @@ table 5594103 "BET FN Pull Back SKU per Loc."
             PullBackHeader_PT."Document Type"::"Pull back-to Vendor":
                 begin
                     PullBackHeader_PT.TestField("Pullback to Vendor No.");
-                    Vendor.GET(PullBackHeader_PT."Pullback to Vendor No.");
+                    Vendor.Get(PullBackHeader_PT."Pullback to Vendor No.");
                     if Vendor.Blocked = Vendor.Blocked::All then
-                        error(VendorBlocked_Err, Vendor."No.");
+                        Error(VendorBlocked_Err, Vendor."No.");
                 end;
         end;
     end;

@@ -192,7 +192,7 @@ page 5407563 "BET FN Mobile Contact List"
                         begin
                             Rec.CheckContactType(Rec.Type::Person);
                             ContJobResp.SetRange("Contact No.", Rec."No.");
-                            PAGE.RunModal(PAGE::"Contact Job Responsibilities", ContJobResp);
+                            Page.RunModal(Page::"Contact Job Responsibilities", ContJobResp);
                         end;
                     }
                 }
@@ -741,7 +741,7 @@ page 5407563 "BET FN Mobile Contact List"
                     var
                         TAPIManagement: Codeunit TAPIManagement;
                     begin
-                        TAPIManagement.DialContCustVendBank(DATABASE::Contact, Rec."No.", Rec.GetDefaultPhoneNo(), '');
+                        TAPIManagement.DialContCustVendBank(Database::Contact, Rec."No.", Rec.GetDefaultPhoneNo(), '');
                     end;
                 }
                 action("Launch &Web Source")
@@ -756,7 +756,7 @@ page 5407563 "BET FN Mobile Contact List"
                         ContactWebSource: Record "Contact Web Source";
                     begin
                         ContactWebSource.SetRange("Contact No.", Rec."Company No.");
-                        if PAGE.RunModal(PAGE::"Web Source Launch", ContactWebSource) = ACTION::LookupOK then
+                        if Page.RunModal(Page::"Web Source Launch", ContactWebSource) = Action::LookupOK then
                             ContactWebSource.Launch();
                     end;
                 }

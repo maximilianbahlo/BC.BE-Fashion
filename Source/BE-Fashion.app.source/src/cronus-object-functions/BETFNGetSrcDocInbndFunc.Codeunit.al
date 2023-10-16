@@ -27,7 +27,7 @@ codeunit 5138703 "BET FN Get Src Doc Inbnd Func"
         WhseRqst_LT.FilterGroup(2);
         WhseRqst_LT.SetRange(Type, WhseRqst_LT.Type::Inbound);
         WhseRqst_LT.SetRange("Location Code", WhseReceiptHeader_PT."Location Code");
-        // Fashion : WhseRqst.FILTERGROUP(0);
+        // Fashion : WhseRqst.FilterGroup(0);
         WhseRqst_LT.SetRange("Document Status", WhseRqst_LT."Document Status"::Released);
         WhseRqst_LT.SetRange("Completely Handled", false);
 

@@ -1656,7 +1656,7 @@ page 5232667 "BET FN Generic Matrix"
         TempBETFNGenericMatrixSaveSelection.DeleteAll();
         TempBETFNGenericMatrixSaveSelection.Reset();
 
-        if TempBETFNGenericMatrixSaveSelection.IsEmpty then
+        if TempBETFNGenericMatrixSaveSelection.IsEmpty() then
             Error(NothingSelectErr);
 
         BETFNItemRequestLine.Reset();

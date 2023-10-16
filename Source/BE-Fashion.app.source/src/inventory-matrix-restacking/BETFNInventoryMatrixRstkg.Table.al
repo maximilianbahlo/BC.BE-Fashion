@@ -1344,14 +1344,14 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
             Message('Ausdruck für PDF-Versand als E-Mail überarbeiten');
         //.. beterna CLI 02.11.17
         /*
-          Count1_L := InvRestackingLines_LT.COUNT;
+          Count1_L := InvRestackingLines_LT.Count();
           Window.Open(Text50006);
         
           PDFSetup_LT.Get();
         
-          if not PrinterSelection_LT.Get(USERID,65500) then begin
+          if not PrinterSelection_LT.Get(UserId(),65500) then begin
             PrinterSelection_LT.Reset();
-            PrinterSelection_LT."User ID" := USERID;
+            PrinterSelection_LT."User ID" := UserId();
             PrinterSelection_LT."Report ID" := 65500;
             PrinterSelection_LT."Printer Name" := PDFSetup_LT."PDF Printer";
             PrinterSelection_LT.Insert();
@@ -1363,7 +1363,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         
           InvRestackingLines_LT.Reset();
           InvRestackingLines_LT.SetCurrentKey("From Location","To Location");
-          InvRestackingLines_LT.SetRange("User ID",USERID);
+          InvRestackingLines_LT.SetRange("User ID",UserId());
           if InvRestackingLines_LT.Find('-') then begin
             repeat
               i := i + 1;
@@ -1380,7 +1380,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
                 Clear(PrintItemInfomatrix_LR);
                 PrintItemInfomatrix_LR.SetPDF(true, InvRestackingLines2_LT."From Location");
                 PrintItemInfomatrix_LR.SetTableView(InvRestackingLines2_LT);
-                PrintItemInfomatrix_LR.USEREQUESTFORM(false);
+                PrintItemInfomatrix_LR.UseRequestForm(false);
                 PrintItemInfomatrix_LR.RunModal();
                 Sleep(2000);
                 PrintItemInfomatrix_LR.SendAsMail(InvRestackingLines2_LT."From Location", '');

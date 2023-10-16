@@ -244,7 +244,7 @@ codeunit 92031 "BET FN Email"
     local procedure CreateTypeofSendDocument(var BETFNTypeOfSendDocument: Record "BET FN Type Of Send Document"; DocumentType: Enum "BET FN Document Delivery Types"; Email: Boolean)
     begin
         BETFNTypeOfSendDocument.Init();
-        BETFNTypeOfSendDocument.Code := LibraryUtility.GenerateRandomCode(BETFNTypeOfSendDocument.FIELDNO(Code), Database::"BET FN Type Of Send Document");
+        BETFNTypeOfSendDocument.Code := LibraryUtility.GenerateRandomCode(BETFNTypeOfSendDocument.FieldNo(Code), Database::"BET FN Type Of Send Document");
         BETFNTypeOfSendDocument.Validate(Type, DocumentType);
         BETFNTypeOfSendDocument."E-Mail" := Email;
         BETFNTypeOfSendDocument.Insert();
@@ -276,7 +276,7 @@ codeunit 92031 "BET FN Email"
         PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyPayToVendorAddressNotificationId());
 
         // Lazy Setup.
-        if isInitialized THEN
+        if isInitialized then
             exit;
 
         // use v16 price calculation

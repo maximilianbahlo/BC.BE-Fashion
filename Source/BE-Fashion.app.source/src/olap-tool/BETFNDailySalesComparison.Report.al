@@ -154,7 +154,7 @@ report 5407618 "BET FN Daily Sales Comparison"
                 trigger OnPreDataItem()
                 begin
                     Reset();
-                    //SETRANGE("Request ID",ParamDailySalesComparison."Request ID"); //TEST --> Uncomment again!!!!!!!!!!!!!!!!!!!!!!!!!!
+                    //SetRange("Request ID",ParamDailySalesComparison."Request ID"); //TEST --> Uncomment again!!!!!!!!!!!!!!!!!!!!!!!!!!
                     SetRange("Request ID", 1); //TEST --> Comment out again!!!!!!!!!!!!!!!!!!!!!!!!!!
                 end;
             }
@@ -162,7 +162,7 @@ report 5407618 "BET FN Daily Sales Comparison"
             trigger OnPreDataItem()
             begin
                 Reset();
-                //SETRANGE("Request ID",ParamDailySalesComparison."Request ID"); //TEST --> Uncomment again!!!!!!!!!!!!!!!!!!!!!!!!!!
+                //SetRange("Request ID",ParamDailySalesComparison."Request ID"); //TEST --> Uncomment again!!!!!!!!!!!!!!!!!!!!!!!!!!
                 SetRange("Request ID", 1); //TEST --> Comment out again!!!!!!!!!!!!!!!!!!!!!!!!!!
             end;
         }

@@ -860,7 +860,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         IntCustomerOrderNo_L := INDESADVLine_PT."Customer Order No.";
 
         //1. Suchen mit Vendor Order No. + Customer Order No.
-        IF (IntCustomerOrderNo_L <> '') AND (INDESADVLine_PT."Vendor Order No. (int.)" <> '') THEN
+        if (IntCustomerOrderNo_L <> '') and (INDESADVLine_PT."Vendor Order No. (int.)" <> '') then
             if EDIMgt_LC.FindPurchaseOrderByQuery(INDESADVLine_PT."Purchase Order No. (int.)",          //EK-Bestellnr.
                                                     INDESADVLine_PT."Purchase Order Line No. (int.)",     //EK-Bestellzeilennr.
                                                     1,                                                    //EK-Belegartfilter
@@ -876,7 +876,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                 exit(true);
 
         //2. Suchen mit Vendor Order No.
-        IF (INDESADVLine_PT."Vendor Order No. (int.)" <> '') THEN
+        if (INDESADVLine_PT."Vendor Order No. (int.)" <> '') then
             if EDIMgt_LC.FindPurchaseOrderByQuery(INDESADVLine_PT."Purchase Order No. (int.)",          //EK-Bestellnr.
                                                     INDESADVLine_PT."Purchase Order Line No. (int.)",     //EK-Bestellzeilennr.
                                                     1,                                                    //EK-Belegartfilter
@@ -892,7 +892,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                 exit(true);
 
         //3. Suchen mit Customer Order No.
-        IF (IntCustomerOrderNo_L <> '') THEN
+        if (IntCustomerOrderNo_L <> '') then
             if EDIMgt_LC.FindPurchaseOrderByQuery(INDESADVLine_PT."Purchase Order No. (int.)",          //EK-Bestellnr.
                                                     INDESADVLine_PT."Purchase Order Line No. (int.)",     //EK-Bestellzeilennr.
                                                     1,                                                    //EK-Belegartfilter
@@ -992,7 +992,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
             exit(true);
 
         //2. Suchen mit Customer Order No.
-        //wenn IntCustomerOrderNo_L leer, dann Exit(False)
+        //wenn IntCustomerOrderNo_L leer, dann exit(false)
         //sonst würde die erste EK-Bestellung des Lieferanten gefunden werden
         if IntCustomerOrderNo_L = '' then
             exit(false);

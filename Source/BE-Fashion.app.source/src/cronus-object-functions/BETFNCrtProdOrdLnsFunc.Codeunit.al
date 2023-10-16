@@ -114,7 +114,7 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
             ErrorOccured := true;
         CheckMultiLevelStructure(Direction_P, true, LetDueDateDecrease_P);
         // beterna CLI 26.07.19...
-        // exit(NOT ErrorOccured);
+        // exit(not ErrorOccured);
         ErrorOccured_P := not ErrorOccured;
         IsHandled_P := true;
         // ...beterna CLI 26.07.19

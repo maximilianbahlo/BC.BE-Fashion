@@ -50,7 +50,7 @@ codeunit 92009 "BET FN Intercompany"
 
         // [THEN] IC Inbox Transaktionmuss existieren
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", SalesHeader."No.") THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", SalesHeader."No.") then
             Error('IC Inbox nicht gefunden');
 
         // [THEN] IC Status muss "Pending" sein
@@ -104,7 +104,7 @@ codeunit 92009 "BET FN Intercompany"
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
         // [THEN] Handled IC Inbox Transaktion finden
-        if not FindHandledInboxTransaction(HandledICInboxTrans, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.") THEN
+        if not FindHandledInboxTransaction(HandledICInboxTrans, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.") then
             Error('Handled IC Inbox nicht gefunden');
 
         // [THEN] Erstellte Einkaufsbestellung prüfen
@@ -116,7 +116,7 @@ codeunit 92009 "BET FN Intercompany"
         SalesLine.Reset();
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
-        if SalesLine.FindSet() THEN
+        if SalesLine.FindSet() then
             repeat
                 PurchaseLine.Reset();
                 PurchaseLine.SetRange("BET FN Intercompany Dest Subt", SalesLine."Document Type");
@@ -171,7 +171,7 @@ codeunit 92009 "BET FN Intercompany"
         SalesHeader.TestField("IC Status", SalesHeader."IC Status"::Pending);
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
         // [GIVEN] IC Inbox verarbeiten
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.") THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.") then
             Error('IC Inbox nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -183,11 +183,11 @@ codeunit 92009 "BET FN Intercompany"
         SalesLine.Reset();
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
-        if SalesLine.FindSet() THEN
+        if SalesLine.FindSet() then
             repeat
                 // Mengen verdoppeln und Preise halbieren
                 SalesLine.Validate(Quantity, SalesLine.Quantity * 2);
-                SalesLine.Validate("Unit Price", ROUND(SalesLine."Unit Price" / 2));
+                SalesLine.Validate("Unit Price", Round(SalesLine."Unit Price" / 2));
                 SalesLine.Modify();
             until SalesLine.Next() = 0;
 
@@ -198,7 +198,7 @@ codeunit 92009 "BET FN Intercompany"
         // [WHEN] Verkaufsauftrag erneut freigeben und IC Inbox Transaktion verarbeiten
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.") THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.") then
             Error('IC Inbox nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -206,7 +206,7 @@ codeunit 92009 "BET FN Intercompany"
         SalesLine.Reset();
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
-        if SalesLine.FindSet() THEN
+        if SalesLine.FindSet() then
             repeat
                 PurchaseLine.Reset();
                 PurchaseLine.SetRange("BET FN Intercompany Dest Subt", SalesLine."Document Type");
@@ -261,7 +261,7 @@ codeunit 92009 "BET FN Intercompany"
 
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, ICPartner."Customer No.");
         LibrarySales.ReleaseSalesDocument(SalesHeader); // erstellt IC Outbox und kopiert diese in Zielmandanten als IC Inbox
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.") THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.") then
             Error('IC Inbox Auftragsfreigabe nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -278,8 +278,8 @@ codeunit 92009 "BET FN Intercompany"
 
         // [THEN] Auftrag darf sich nicht buchen lassen
 
-        ASSERTERROR LibrarySales.PostSalesDocument(SalesHeader, true, true);
-        //if copystr(GETLASTERRORTEXT, 1, 20) <> copystr(Text001Msg, 1, 20) THEN
+        asserterror LibrarySales.PostSalesDocument(SalesHeader, true, true);
+        //if copystr(GETLASTERRORTEXT, 1, 20) <> copystr(Text001Msg, 1, 20) then
         //    Error('IC wird für direkte Verkaufsauftragsbuchun', copystr(GETLASTERRORTEXT, 1, 20), copystr(Text001, 1, 20));
 
         // teardown
@@ -321,7 +321,7 @@ codeunit 92009 "BET FN Intercompany"
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, ICPartner."Customer No.");
         LibrarySales.ReleaseSalesDocument(SalesHeader); // erstellt IC Outbox und kopiert diese in Zielmandanten als IC Inbox
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.") THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.") then
             Error('IC Inbox nicht gefunden (VK-Auftrag)');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -340,7 +340,7 @@ codeunit 92009 "BET FN Intercompany"
 
         // [WHEN] IC Inboxtransaktion für WA verarbeiten
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"BET FN Posted Shipment/Receipt", GetSalesShipmentNo(SalesHeader)) THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"BET FN Posted Shipment/Receipt", GetSalesShipmentNo(SalesHeader)) then
             Error('IC Inbox nicht gefunden (WA)');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -348,7 +348,7 @@ codeunit 92009 "BET FN Intercompany"
         SalesLine.Reset();
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
-        if SalesLine.FindSet() THEN
+        if SalesLine.FindSet() then
             repeat
                 PurchaseLine.Reset();
                 PurchaseLine.SetRange("BET FN Intercompany Dest Subt", SalesLine."Document Type");
@@ -413,7 +413,7 @@ codeunit 92009 "BET FN Intercompany"
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, ICPartner."Customer No.");
         LibrarySales.ReleaseSalesDocument(SalesHeader); // erstellt IC Outbox und kopiert diese in Zielmandanten als IC Inbox
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.") THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.") then
             Error('IC Inbox nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -439,13 +439,13 @@ codeunit 92009 "BET FN Intercompany"
 
         // [GIVEN] 1. Eingangstransaktion für WA finden & verarbeiten
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"BET FN Posted Shipment/Receipt", GetSalesShipmentNo(SalesHeader)) THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"BET FN Posted Shipment/Receipt", GetSalesShipmentNo(SalesHeader)) then
             Error('IC Inbox nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
         // [WHEN] 2. Eingangstransaktion für EK-Rechnung finden & verarbeiten
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Invoice", GetSalesInvoiceNo(SalesHeader)) THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Invoice", GetSalesInvoiceNo(SalesHeader)) then
             Error('IC Inbox nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -453,7 +453,7 @@ codeunit 92009 "BET FN Intercompany"
         SalesLine.Reset();
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
-        if SalesLine.FindSet() THEN
+        if SalesLine.FindSet() then
             repeat
                 // [THEN] Prüfung zug. Geb. Verkaufsrechnungszeile
                 SalesInvoiceLine.Reset();
@@ -473,9 +473,9 @@ codeunit 92009 "BET FN Intercompany"
             until SalesLine.Next() = 0;
 
         // [THEN] Es dürfen keine weiteren IC Inbox/Outbox Transaktionen bestehen, die ggf. erzeugt wurden (durch CRONUS-Standard IC).
-        if NoOfICInboxTransactions <> GetNoOfICInboxTransactions() THEN
+        if NoOfICInboxTransactions <> GetNoOfICInboxTransactions() then
             Error('Zusätzliche IC Inbox Transaktion');
-        if NoOfICOutboxTransactions <> GetNoOfICOutboxTransactions() THEN
+        if NoOfICOutboxTransactions <> GetNoOfICOutboxTransactions() then
             Error('Zusätzliche IC Outbox Transaktion');
 
         // teardown
@@ -519,7 +519,7 @@ codeunit 92009 "BET FN Intercompany"
 
         // IC Inbox verarbeiten
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", SalesHeader."No.") THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", SalesHeader."No.") then
             Error('IC Inbox nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -535,7 +535,7 @@ codeunit 92009 "BET FN Intercompany"
         SalesHeader.Delete(true);
 
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", SalesHeader."No.") THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", SalesHeader."No.") then
             Error('IC Inbox nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -557,7 +557,7 @@ codeunit 92009 "BET FN Intercompany"
         PurchaseHeader.Reset();
         PurchaseHeader.SetRange("BET FN Intercompany Dest Subt", SalesHeader."Document Type");
         PurchaseHeader.SetRange("BET FN Intercompany Dest No", SalesHeader."No.");
-        // if PurchaseHeader.FindFirst() THEN
+        // if PurchaseHeader.FindFirst() then
         //     Error('Einkaufsbestellung nicht gelöscht');
         Assert.RecordIsEmpty(PurchaseHeader);
 
@@ -599,7 +599,7 @@ codeunit 92009 "BET FN Intercompany"
 
         // [THEN] IC Inbox Transaktion finden
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") then
             Error('IC Inbox EK-Bestellung nicht gefunden');
 
         PurchaseHeader.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
@@ -644,7 +644,7 @@ codeunit 92009 "BET FN Intercompany"
 
         // [WHEN] IC Inbox verarbeiten
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") then
             Error('IC Inbox EK-Bestellung nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -723,7 +723,7 @@ codeunit 92009 "BET FN Intercompany"
         SetReOrderType(PurchaseHeader);
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") then
             Error('IC Inbox EK-Bestellung nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -739,7 +739,7 @@ codeunit 92009 "BET FN Intercompany"
         repeat
             // Mengen verdoppeln und Preise halbieren
             PurchaseLine.Validate(Quantity, PurchaseLine.Quantity * 2);
-            PurchaseLine.Validate("Unit Cost", ROUND(PurchaseLine."Unit Cost" / 2));
+            PurchaseLine.Validate("Unit Cost", Round(PurchaseLine."Unit Cost" / 2));
             PurchaseLine.Modify();
         until PurchaseLine.Next() = 0;
 
@@ -753,7 +753,7 @@ codeunit 92009 "BET FN Intercompany"
 
         // [WHEN] Verarbeiten der IC Inbox
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") then
             Error('IC Inbox nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -782,7 +782,7 @@ codeunit 92009 "BET FN Intercompany"
         SalesLine.SetRange("BET FN Intercompany Source No", SalesLine."Document No.");
         SalesLine.SetRange("BET FN Intercompany Src Ln No", LastLineNo);
         SalesLine.SetRange("BET FN Intercompany Source Co", PurchaseHeader."BET FN Intercompany Dest Co");
-        // if SalesLine.FindFirst() THEN
+        // if SalesLine.FindFirst() then
         //     Error('Auftragszeile nicht gelöscht');
         Assert.RecordIsEmpty(SalesLine);
 
@@ -826,7 +826,7 @@ codeunit 92009 "BET FN Intercompany"
         SetReOrderType(PurchaseHeader);
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") then
             Error('IC Inbox EK-Bestellung nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -850,7 +850,7 @@ codeunit 92009 "BET FN Intercompany"
         SalesShipmentHeader.SetRange("Order No.", SalesHeader."No.");
         SalesShipmentHeader.FindFirst();
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner2.Code, Enum::"IC Transaction Document Type"::"BET FN Posted Shipment/Receipt", SalesShipmentHeader."No.") THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner2.Code, Enum::"IC Transaction Document Type"::"BET FN Posted Shipment/Receipt", SalesShipmentHeader."No.") then
             Error('IC Inbox Wareneingang nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -919,7 +919,7 @@ codeunit 92009 "BET FN Intercompany"
         SetReOrderType(PurchaseHeader);
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") then
             Error('IC Inbox EK-Bestellung nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -941,12 +941,12 @@ codeunit 92009 "BET FN Intercompany"
         // [GIVEN] IC Eingangstransaktion für WA finden und verarbeiten
         //  ,Payment,Invoice,Credit Memo,Refund,Order,Return Order,Posted Shipment/Receipt,Posted Return Shipment/Receipt
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner2.Code, Enum::"IC Transaction Document Type"::"BET FN Posted Shipment/Receipt", GetSalesShipmentNo(SalesHeader)) THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner2.Code, Enum::"IC Transaction Document Type"::"BET FN Posted Shipment/Receipt", GetSalesShipmentNo(SalesHeader)) then
             Error('IC Inbox Wareneingang nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
         // [WHEN] IC Eingangstransaktion für EK-Rechnung finden und verarbeiten
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner2.Code, Enum::"IC Transaction Document Type"::"Invoice", GetSalesInvoiceNo(SalesHeader)) THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner2.Code, Enum::"IC Transaction Document Type"::"Invoice", GetSalesInvoiceNo(SalesHeader)) then
             Error('IC Inbox für EK-Rechnung nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -969,7 +969,7 @@ codeunit 92009 "BET FN Intercompany"
         SalesLine.Reset();
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
-        if SalesLine.FindSet() THEN
+        if SalesLine.FindSet() then
             repeat
                 // Zug. Geb. Verkaufsrechnung
                 SalesInvoiceLine.Reset();
@@ -1027,7 +1027,7 @@ codeunit 92009 "BET FN Intercompany"
 
         // IC Inbox verarbeiten
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") then
             Error('IC Inbox EK-Bestellung nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -1045,7 +1045,7 @@ codeunit 92009 "BET FN Intercompany"
 
         // [WHEN] IC Inbox verarbeiten
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
-        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") THEN
+        if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") then
             Error('IC Inbox nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
@@ -1203,7 +1203,7 @@ codeunit 92009 "BET FN Intercompany"
     //     ICOutboxTransaction.SetRange("IC Partner Code", ICPartnerCode);
     //     ICOutboxTransaction.SetRange("Document Type", DocumentType);
     //     ICOutboxTransaction.SetRange("Document No.", DocumentNo);
-    //     EXIT(ICOutboxTransaction.FindFirst());
+    //     exit(ICOutboxTransaction.FindFirst());
     // end;
 
     local procedure FindICInboxTransaction(var ICInboxTransaction: Record "IC Inbox Transaction"; ICPartnerCode: Code[20]; DocumentType: Enum "IC Transaction Document Type"; DocumentNo: Code[20]): Boolean
@@ -1218,7 +1218,7 @@ codeunit 92009 "BET FN Intercompany"
         else
             ICInboxTransaction.SetRange("Document Type", DocumentType);
         ICInboxTransaction.SetRange("Document No.", DocumentNo);
-        EXIT(ICInboxTransaction.FindFirst());
+        exit(ICInboxTransaction.FindFirst());
     end;
 
     local procedure FindHandledInboxTransaction(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; ICPartnerCode: Code[20]; DocumentType: Enum "IC Transaction Document Type"; DocumentNo: Code[20]): Boolean
@@ -1229,7 +1229,7 @@ codeunit 92009 "BET FN Intercompany"
         HandledICInboxTrans.SetRange("IC Partner Code", ICPartnerCode);
         HandledICInboxTrans.SetRange("Document Type", DocumentType);
         HandledICInboxTrans.SetRange("Document No.", DocumentNo);
-        EXIT(HandledICInboxTrans.FindFirst());
+        exit(HandledICInboxTrans.FindFirst());
     end;
 
     local procedure ShipWarehouseShipmentDocument(DocumentNo: Code[20]; LineNo: Integer; CreateInvoice: Boolean)
@@ -1243,7 +1243,7 @@ codeunit 92009 "BET FN Intercompany"
         // beterna SKe 20.06.2019
         // Warenausgang buchen
         WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
-        if LineNo > 0 THEN
+        if LineNo > 0 then
             WarehouseShipmentLine.SetRange("Source Line No.", LineNo);
         WarehouseShipmentLine.FindFirst();
 
@@ -1273,10 +1273,10 @@ codeunit 92009 "BET FN Intercompany"
         // Verkaufslieferungsnr. für VK-Auftrag
         SalesShipmentHeader.Reset();
         SalesShipmentHeader.SetRange("Order No.", SalesHeader."No.");
-        if SalesShipmentHeader.FindFirst() THEN
-            EXIT(SalesShipmentHeader."No.");
+        if SalesShipmentHeader.FindFirst() then
+            exit(SalesShipmentHeader."No.");
 
-        EXIT('');
+        exit('');
     end;
 
     local procedure GetSalesInvoiceNo(SalesHeader: Record "Sales Header"): Code[20]
@@ -1287,10 +1287,10 @@ codeunit 92009 "BET FN Intercompany"
         // Verkaufsrechnungsnr. für VK-Auftrag
         SalesInvoiceLine.Reset();
         SalesInvoiceLine.SetRange("Order No.", SalesHeader."No.");
-        if SalesInvoiceLine.FindFirst() THEN
-            EXIT(SalesInvoiceLine."Document No.");
+        if SalesInvoiceLine.FindFirst() then
+            exit(SalesInvoiceLine."Document No.");
 
-        EXIT('');
+        exit('');
     end;
 
     local procedure GetNoOfICInboxTransactions(): Integer
@@ -1299,7 +1299,7 @@ codeunit 92009 "BET FN Intercompany"
     begin
         // beterna SKe 27.06.2019
         ICInboxTransaction.Reset();
-        EXIT(ICInboxTransaction.COUNT);
+        exit(ICInboxTransaction.Count());
     end;
 
     local procedure GetNoOfICOutboxTransactions(): Integer
@@ -1308,7 +1308,7 @@ codeunit 92009 "BET FN Intercompany"
     begin
         // beterna SKe 27.06.2019
         ICOutboxTransaction.Reset();
-        EXIT(ICOutboxTransaction.COUNT);
+        exit(ICOutboxTransaction.Count());
     end;
 
     local procedure SetReOrderType(var PurchaseHeader: Record "Purchase Header")
@@ -1334,7 +1334,7 @@ codeunit 92009 "BET FN Intercompany"
     begin
         // beterna SKe 17.06.2019
         //ClearGlobalVariables;
-        if IsInitialized THEN
+        if IsInitialized then
             exit;
 
         // Create FN Demo Data

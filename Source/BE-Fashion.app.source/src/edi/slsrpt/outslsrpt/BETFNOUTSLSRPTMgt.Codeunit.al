@@ -95,7 +95,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
                             TempOUTSLSRPTHeaderTemp_LTT.DeleteAll();
                         end;
 
-                        if not TempOUTSLSRPTHeaderTemp_LTT.get(TempOUTSLSRPTHeader_GTT."No.") then begin
+                        if not TempOUTSLSRPTHeaderTemp_LTT.Get(TempOUTSLSRPTHeader_GTT."No.") then begin
                             TempOUTSLSRPTHeaderTemp_LTT.Init();
                             TempOUTSLSRPTHeaderTemp_LTT."No." := TempOUTSLSRPTHeader_GTT."No.";
                             TempOUTSLSRPTHeaderTemp_LTT."ID Receiver" := TempOUTSLSRPTHeader_GTT."ID Receiver";
@@ -714,7 +714,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
                     EDIExportHandler_PT."Has Error" := true;
                     ErrorText_L := Text004_L;
                     EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FIELDCAPTION(EAN));
+                                                        EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FieldCaption(EAN));
                     end;
                     */
 
@@ -730,9 +730,9 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
                 /*
                 if EDIExportLine_LT."Realized Gross Sales Price" = 0 then begin
                 EDIExportHandler_PT."Has Error" := true;
-                ErrorText_L := StrSubstNo(Text003_L,EDIExportLine_LT."Document No.",EDIExportLine_LT."Line No.",EDIExportLine_LT.FIELDCAPTION("Realized Gross Sales Price"));
+                ErrorText_L := StrSubstNo(Text003_L,EDIExportLine_LT."Document No.",EDIExportLine_LT."Line No.",EDIExportLine_LT.FieldCaption("Realized Gross Sales Price"));
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
-                                                    EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FIELDCAPTION("Realized Gross Sales Price"));
+                                                    EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FieldCaption("Realized Gross Sales Price"));
                 end;
                 */
 

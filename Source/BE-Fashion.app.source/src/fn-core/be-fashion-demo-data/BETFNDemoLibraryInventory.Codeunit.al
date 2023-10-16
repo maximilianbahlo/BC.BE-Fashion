@@ -989,7 +989,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
 
         BETFNAdvancedTextMgtLn.Init();
         BETFNAdvancedTextMgtLn."Advanced Text Mgt. No." := BETFNAdvancedTextMgtHdr."Entry No.";
-        BETFNAdvancedTextMgtLn.Text := copystr(LibraryRandom.RandText(MAXSTRLEN(BETFNAdvancedTextMgtLn.Text)), 1, MaxStrLen(BETFNAdvancedTextMgtLn.Text));
+        BETFNAdvancedTextMgtLn.Text := CopyStr(LibraryRandom.RandText(MaxStrLen(BETFNAdvancedTextMgtLn.Text)), 1, MaxStrLen(BETFNAdvancedTextMgtLn.Text));
         BETFNAdvancedTextMgtLn.Insert(true);
     end;
 
@@ -1010,14 +1010,14 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         LibraryRandom.Init();
 
         if ItemVariant."BET FN Sequence" < 10 then begin
-            StrNumber := '200' + COPYSTR(ItemVariant."Item No.", 8, 3); // last 3 digits of item no.
-            StrNumber := StrNumber + COPYSTR(ItemVariant.Code, 1, 1); // first digit of variant code
+            StrNumber := '200' + CopyStr(ItemVariant."Item No.", 8, 3); // last 3 digits of item no.
+            StrNumber := StrNumber + CopyStr(ItemVariant.Code, 1, 1); // first digit of variant code
         end else begin
-            StrNumber := '200' + COPYSTR(ItemVariant."Item No.", 9, 2); // last 2 digits of item no.
-            StrNumber := StrNumber + COPYSTR(ItemVariant.Code, 1, 2); // first 2 digit of variant code
+            StrNumber := '200' + CopyStr(ItemVariant."Item No.", 9, 2); // last 2 digits of item no.
+            StrNumber := StrNumber + CopyStr(ItemVariant.Code, 1, 2); // first 2 digit of variant code
         end;
-        FOR i := 0 TO 4 DO
-            StrNumber := StrNumber + FORMAT(LibraryRandom.RandIntInRange(0, 9));
+        for i := 0 to 4 do
+            StrNumber := StrNumber + Format(LibraryRandom.RandIntInRange(0, 9));
 
         BETFNEAN.Init();
         BETFNEAN.Validate(Code, StrNumber);
@@ -1310,8 +1310,8 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     procedure CreateZoneGroup(var BETFNZoneGroup: Record "BET FN Zone Group")
     begin
         BETFNZoneGroup.Init();
-        BETFNZoneGroup.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNZoneGroup.FIELDNO(Code), Database::"BET FN Zone Group"));
-        BETFNZoneGroup.Description := CopyStr(LibraryRandom.RandText(MAXSTRLEN(BETFNZoneGroup.Description)), 1, MaxStrLen(BETFNZoneGroup.Description));
+        BETFNZoneGroup.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNZoneGroup.FieldNo(Code), Database::"BET FN Zone Group"));
+        BETFNZoneGroup.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(BETFNZoneGroup.Description)), 1, MaxStrLen(BETFNZoneGroup.Description));
         BETFNZoneGroup.Insert();
     end;
 

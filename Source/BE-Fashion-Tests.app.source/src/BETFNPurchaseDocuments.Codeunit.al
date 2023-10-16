@@ -187,7 +187,7 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
-        PurchaseLineCount := PurchaseLine.Count;
+        PurchaseLineCount := PurchaseLine.Count();
 
         // [WHEN] Einkaufsbestellung buchen (liefern)
         PostedDocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader, true, false);
@@ -196,7 +196,7 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchRcptLine.Reset();
         PurchRcptLine.SetRange("Document No.", PostedDocumentNo);
         Assert.AreEqual(
-          PurchaseLineCount, PurchRcptLine.COUNT, STRSUBSTNO(FieldErr, PurchaseLine.TABLECAPTION, PurchRcptLine.TABLECAPTION));
+          PurchaseLineCount, PurchRcptLine.Count(), StrSubstNo(FieldErr, PurchaseLine.TableCaption(), PurchRcptLine.TableCaption()));
     end;
 
     [Test]
@@ -228,7 +228,7 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [THEN] Prüfe GL Entry, Vendor Ledger Entry, Value Entry and VAT Entry.
         PurchInvHeader.Get(PostedDocumentNo);
-        PurchInvHeader.CALCFIELDS(Amount, "Amount Including VAT");
+        PurchInvHeader.CalcFields(Amount, "Amount Including VAT");
         VerifyGLEntry(PostedDocumentNo, PurchInvHeader."Amount Including VAT");
         VerifyVendorLedgerEntry(PostedDocumentNo, PurchInvHeader."Amount Including VAT");
         VerifyVATEntry(PostedDocumentNo, PurchInvHeader."Amount Including VAT");
@@ -283,8 +283,8 @@ codeunit 92005 "BET FN Purchase Documents"
             PurchRcptLine.SetRange("Order Line No.", PurchaseLine."Line No.");
             PurchRcptLine.FindFirst();
             Assert.AreEqual(
-            PurchaseLine."Quantity Received", PurchRcptLine.Quantity, STRSUBSTNO(FieldErr, PurchaseLine.TABLECAPTION,
-              PurchRcptLine.TABLECAPTION));
+            PurchaseLine."Quantity Received", PurchRcptLine.Quantity, StrSubstNo(FieldErr, PurchaseLine.TableCaption(),
+              PurchRcptLine.TableCaption()));
             PurchRcptLine.TestField("No.", PurchaseLine."No.");
             PurchRcptLine.TestField("Variant Code", PurchaseLine."Variant Code");
             PurchRcptLine.TestField("Item Category Code", PurchaseLine."Item Category Code");
@@ -309,8 +309,8 @@ codeunit 92005 "BET FN Purchase Documents"
             PostedWhseReceiptLine.SetRange("Source Line No.", PurchaseLine."Line No.");
             PostedWhseReceiptLine.FindFirst();
             Assert.AreEqual(
-            PurchaseLine."Quantity Received", PostedWhseReceiptLine.Quantity, STRSUBSTNO(FieldErr, PostedWhseReceiptLine.TABLECAPTION,
-              PostedWhseReceiptLine.TABLECAPTION));
+            PurchaseLine."Quantity Received", PostedWhseReceiptLine.Quantity, StrSubstNo(FieldErr, PostedWhseReceiptLine.TableCaption(),
+              PostedWhseReceiptLine.TableCaption()));
             PostedWhseReceiptLine.TestField("Item No.", PurchaseLine."No.");
             PostedWhseReceiptLine.TestField("BET FN Item No 2", PurchaseLine."BET FN No 2");
             PostedWhseReceiptLine.TestField("Variant Code", PurchaseLine."Variant Code");
@@ -375,7 +375,7 @@ codeunit 92005 "BET FN Purchase Documents"
 
         WarehouseReceiptHeader.Reset();
         WarehouseReceiptHeader.FindLast();
-        WarehouseReceiptHeader.Validate("BET FN Vendor Invoice No", LibraryUtility.GenerateRandomCode(WarehouseReceiptHeader.FIELDNO("BET FN Vendor Invoice No"), Database::"Warehouse Receipt Header"));
+        WarehouseReceiptHeader.Validate("BET FN Vendor Invoice No", LibraryUtility.GenerateRandomCode(WarehouseReceiptHeader.FieldNo("BET FN Vendor Invoice No"), Database::"Warehouse Receipt Header"));
         WarehouseReceiptHeader.Modify();
 
         // [WHEN] Wareneingang buchen
@@ -397,8 +397,8 @@ codeunit 92005 "BET FN Purchase Documents"
             PurchRcptLine.SetRange("Order Line No.", PurchaseLine."Line No.");
             PurchRcptLine.FindFirst();
             Assert.AreEqual(
-            PurchaseLine."Quantity Received", PurchRcptLine.Quantity, STRSUBSTNO(FieldErr, PurchaseLine.TABLECAPTION,
-              PurchRcptLine.TABLECAPTION));
+            PurchaseLine."Quantity Received", PurchRcptLine.Quantity, StrSubstNo(FieldErr, PurchaseLine.TableCaption(),
+              PurchRcptLine.TableCaption()));
 
             // [THEN] Prüfe Geb. WE-Zeilen (Artikel, Mengen etc.)
             PostedWhseReceiptLine.Reset();
@@ -408,8 +408,8 @@ codeunit 92005 "BET FN Purchase Documents"
             PostedWhseReceiptLine.SetRange("Source Line No.", PurchaseLine."Line No.");
             PostedWhseReceiptLine.FindFirst();
             Assert.AreEqual(
-            PurchaseLine."Quantity Received", PostedWhseReceiptLine.Quantity, STRSUBSTNO(FieldErr, PostedWhseReceiptLine.TABLECAPTION,
-              PostedWhseReceiptLine.TABLECAPTION));
+            PurchaseLine."Quantity Received", PostedWhseReceiptLine.Quantity, StrSubstNo(FieldErr, PostedWhseReceiptLine.TableCaption(),
+              PostedWhseReceiptLine.TableCaption()));
 
             // [THEN] Prüfe ob Einkaufsrechnung erstellt ist
             PurchaseHeader2.Reset();
@@ -462,7 +462,7 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
-        LibraryWarehouse.CreateNumberOfBins(Location.Code, '', '', PurchaseLine.COUNT + 1, false); // min 2 bins
+        LibraryWarehouse.CreateNumberOfBins(Location.Code, '', '', PurchaseLine.Count() + 1, false); // min 2 bins
 
         // [GIVEN] Wareneingang erstellen
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
@@ -472,7 +472,7 @@ codeunit 92005 "BET FN Purchase Documents"
 
         WarehouseReceiptHeader.Reset();
         WarehouseReceiptHeader.FindLast();
-        WarehouseReceiptHeader.Validate("BET FN Vendor Invoice No", LibraryUtility.GenerateRandomCode(WarehouseReceiptHeader.FIELDNO("BET FN Vendor Invoice No"), Database::"Warehouse Receipt Header"));
+        WarehouseReceiptHeader.Validate("BET FN Vendor Invoice No", LibraryUtility.GenerateRandomCode(WarehouseReceiptHeader.FieldNo("BET FN Vendor Invoice No"), Database::"Warehouse Receipt Header"));
         WarehouseReceiptHeader.Modify();
 
         // [GIVEN] Lagerplätze auf WE-Zeilen zuweisen
@@ -513,8 +513,8 @@ codeunit 92005 "BET FN Purchase Documents"
             PurchRcptLine.SetRange("Order Line No.", PurchaseLine."Line No.");
             PurchRcptLine.FindFirst();
             Assert.AreEqual(
-            PurchaseLine."Quantity Received", PurchRcptLine.Quantity, STRSUBSTNO(FieldErr, PurchaseLine.TABLECAPTION,
-              PurchRcptLine.TABLECAPTION));
+            PurchaseLine."Quantity Received", PurchRcptLine.Quantity, StrSubstNo(FieldErr, PurchaseLine.TableCaption(),
+              PurchRcptLine.TableCaption()));
             PurchRcptLine.TestField("No.", PurchaseLine."No.");
             PurchRcptLine.TestField("Variant Code", PurchaseLine."Variant Code");
             PurchRcptLine.TestField("Item Category Code", PurchaseLine."Item Category Code");
@@ -539,8 +539,8 @@ codeunit 92005 "BET FN Purchase Documents"
             PostedWhseReceiptLine.SetRange("Source Line No.", PurchaseLine."Line No.");
             PostedWhseReceiptLine.FindFirst();
             Assert.AreEqual(
-            PurchaseLine."Quantity Received", PostedWhseReceiptLine.Quantity, STRSUBSTNO(FieldErr, PostedWhseReceiptLine.TABLECAPTION,
-              PostedWhseReceiptLine.TABLECAPTION));
+            PurchaseLine."Quantity Received", PostedWhseReceiptLine.Quantity, StrSubstNo(FieldErr, PostedWhseReceiptLine.TableCaption(),
+              PostedWhseReceiptLine.TableCaption()));
             PostedWhseReceiptLine.TestField("Item No.", PurchaseLine."No.");
             PostedWhseReceiptLine.TestField("BET FN Item No 2", PurchaseLine."BET FN No 2");
             PostedWhseReceiptLine.TestField("Variant Code", PurchaseLine."Variant Code");
@@ -594,11 +594,11 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [THEN] Die globalen Buffer der Single Instance Buffer CODs müssen korrekt geleert werden. Es dürfen daher nicht mehr Posten gebucht werden als es Belegzeilen gibt.
         ItemLedgerEntry.Reset();
-        if not Assert.Compare(ILECountBeforePosting + PurchaseLine.COUNT, ItemLedgerEntry.COUNT) THEN
+        if not Assert.Compare(ILECountBeforePosting + PurchaseLine.Count(), ItemLedgerEntry.Count()) then
             Error('Anzahl Posten abweichend');
 
         WarehouseEntry.Reset();
-        if not Assert.Compare(WhseEntryCountBeforePosting + PurchaseLine.COUNT, WarehouseEntry.COUNT) THEN
+        if not Assert.Compare(WhseEntryCountBeforePosting + PurchaseLine.Count(), WarehouseEntry.Count()) then
             Error('Anzahl Posten abweichend');
     end;
 
@@ -687,8 +687,8 @@ codeunit 92005 "BET FN Purchase Documents"
             PurchRcptLine.SetRange("Order Line No.", PurchaseLine."Line No.");
             PurchRcptLine.FindFirst();
             Assert.AreEqual(
-            PurchaseLine."Quantity Received", PurchRcptLine.Quantity, StrSubstNo(FieldErr, PurchaseLine.TableCaption,
-              PurchRcptLine.TableCaption));
+            PurchaseLine."Quantity Received", PurchRcptLine.Quantity, StrSubstNo(FieldErr, PurchaseLine.TableCaption(),
+              PurchRcptLine.TableCaption()));
             PurchRcptLine.TestField("No.", PurchaseLine."No.");
             PurchRcptLine.TestField("Variant Code", PurchaseLine."Variant Code");
             PurchRcptLine.TestField("Item Category Code", PurchaseLine."Item Category Code");
@@ -713,8 +713,8 @@ codeunit 92005 "BET FN Purchase Documents"
             PostedWhseReceiptLine.SetRange("Source Line No.", PurchaseLine."Line No.");
             PostedWhseReceiptLine.FindFirst();
             Assert.AreEqual(
-            PurchaseLine."Quantity Received", PostedWhseReceiptLine.Quantity, StrSubstNo(FieldErr, PostedWhseReceiptLine.TableCaption,
-              PostedWhseReceiptLine.TableCaption));
+            PurchaseLine."Quantity Received", PostedWhseReceiptLine.Quantity, StrSubstNo(FieldErr, PostedWhseReceiptLine.TableCaption(),
+              PostedWhseReceiptLine.TableCaption()));
             PostedWhseReceiptLine.TestField("Item No.", PurchaseLine."No.");
             PostedWhseReceiptLine.TestField("BET FN Item No 2", PurchaseLine."BET FN No 2");
             PostedWhseReceiptLine.TestField("Variant Code", PurchaseLine."Variant Code");
@@ -768,7 +768,7 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [THEN] Es düfen daher nicht mehr Posten gebucht werden als es Belegzeilen gibt.
         WarehouseEntry.Reset();
-        if not Assert.Compare(WhseEntryCountBeforePosting + PurchaseLine.Count, WarehouseEntry.Count) then
+        if not Assert.Compare(WhseEntryCountBeforePosting + PurchaseLine.Count(), WarehouseEntry.Count()) then
             Error('Anzahl Posten abweichend');
     end;
 
@@ -858,7 +858,7 @@ codeunit 92005 "BET FN Purchase Documents"
         BETFNEDIPartnerOrderType.Insert();
 
         // [GIVEN] Einkaufsbestellung mit "Send as EDI" = false markieren
-        PurchaseHeader."BET FN Send as EDI" := FALSE;
+        PurchaseHeader."BET FN Send as EDI" := false;
         PurchaseHeader.Modify();
 
         // [WHEN] Freigabe der Einkaufsbestellung
@@ -897,7 +897,7 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
-        PurchaseLineCount := PurchaseLine.Count;
+        PurchaseLineCount := PurchaseLine.Count();
 
         // [GIVEN] Einkaufsbestellung buchen (liefern)
         PostedDocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader, true, false);
@@ -914,7 +914,7 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchRcptLine.Reset();
         PurchRcptLine.SetRange("Document No.", PostedDocumentNo);
         Assert.AreEqual(
-          PurchaseLineCount, PurchRcptLine.COUNT / 2, STRSUBSTNO(FieldErr, PurchaseLine.TABLECAPTION, PurchRcptLine.TABLECAPTION));
+          PurchaseLineCount, PurchRcptLine.Count() / 2, StrSubstNo(FieldErr, PurchaseLine.TableCaption(), PurchRcptLine.TableCaption()));
 
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
@@ -1004,7 +1004,7 @@ codeunit 92005 "BET FN Purchase Documents"
             BETFNAdvancedTextMgtHdr.Reset();
             BETFNAdvancedTextMgtHdr.SetRange("Source Field 1", '1');
             BETFNAdvancedTextMgtHdr.SetRange("Source Field 2", PurchaseLine."Document No.");
-            BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", FORMAT(PurchaseLine."Line No."));
+            BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", Format(PurchaseLine."Line No."));
             Assert.RecordIsNotEmpty(BETFNAdvancedTextMgtHdr);
         until PurchaseLine.Next() = 0;
     end;
@@ -1036,7 +1036,7 @@ codeunit 92005 "BET FN Purchase Documents"
             BETFNAdvancedTextMgtHdr.Reset();
             BETFNAdvancedTextMgtHdr.SetRange("Source Field 1", '1');
             BETFNAdvancedTextMgtHdr.SetRange("Source Field 2", PurchaseLine."Document No.");
-            BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", FORMAT(PurchaseLine."Line No."));
+            BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", Format(PurchaseLine."Line No."));
             BETFNAdvancedTextMgtHdr.FindFirst();
         until PurchaseLine.Next() = 0;
 
@@ -1050,7 +1050,7 @@ codeunit 92005 "BET FN Purchase Documents"
         BETFNAdvancedTextMgtHdr.Reset();
         BETFNAdvancedTextMgtHdr.SetRange("Source Field 1", '1');
         BETFNAdvancedTextMgtHdr.SetRange("Source Field 2", PurchaseLine."Document No.");
-        BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", FORMAT(PurchaseLine."Line No."));
+        BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", Format(PurchaseLine."Line No."));
         Assert.RecordIsEmpty(BETFNAdvancedTextMgtHdr);
     end;
 
@@ -1089,7 +1089,7 @@ codeunit 92005 "BET FN Purchase Documents"
         BETFNAdvancedTextMgtHdr.Reset();
         BETFNAdvancedTextMgtHdr.SetRange("Source Field 1", '1');
         BETFNAdvancedTextMgtHdr.SetRange("Source Field 2", PurchaseLine."Document No.");
-        BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", FORMAT(PurchaseLine."Line No."));
+        BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", Format(PurchaseLine."Line No."));
         Assert.RecordIsEmpty(BETFNAdvancedTextMgtHdr);
     end;
 
@@ -1372,7 +1372,7 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.FindFirst();
-        CLEAR(BETFNAgent);
+        Clear(BETFNAgent);
         BETFNLibrarySales.CreateAgent(BETFNAgent);
         PurchaseLine.Validate("BET FN Agent No", BETFNAgent.Code);
         PurchaseLine.Modify();
@@ -1650,7 +1650,7 @@ codeunit 92005 "BET FN Purchase Documents"
         until GLEntry.Next() = 0;
         Assert.AreNearlyEqual(
           Amount, TotalGLAmount, GeneralLedgerSetup."Amount Rounding Precision",
-          STRSUBSTNO(AmountErr, GLEntry.FIELDCAPTION(Amount), Amount, GLEntry.TABLECAPTION));
+          StrSubstNo(AmountErr, GLEntry.FieldCaption(Amount), Amount, GLEntry.TableCaption()));
     end;
 
     local procedure VerifyVendorLedgerEntry(DocumentNo: Code[20]; Amount: Decimal)
@@ -1662,10 +1662,10 @@ codeunit 92005 "BET FN Purchase Documents"
         VendorLedgerEntry.SetRange("Document No.", DocumentNo);
         VendorLedgerEntry.SetRange("Document Type", VendorLedgerEntry."Document Type"::Invoice);
         VendorLedgerEntry.FindFirst();
-        VendorLedgerEntry.CALCFIELDS("Amount (LCY)");
+        VendorLedgerEntry.CalcFields("Amount (LCY)");
         Assert.AreNearlyEqual(
-          Amount, ABS(VendorLedgerEntry."Amount (LCY)"), GeneralLedgerSetup."Amount Rounding Precision",
-          STRSUBSTNO(AmountErr, VendorLedgerEntry.FIELDCAPTION("Amount (LCY)"), Amount, VendorLedgerEntry.TABLECAPTION));
+          Amount, Abs(VendorLedgerEntry."Amount (LCY)"), GeneralLedgerSetup."Amount Rounding Precision",
+          StrSubstNo(AmountErr, VendorLedgerEntry.FieldCaption("Amount (LCY)"), Amount, VendorLedgerEntry.TableCaption()));
     end;
 
     local procedure VerifyValueEntry(DocumentNo: Code[20]; Amount: Decimal)
@@ -1682,7 +1682,7 @@ codeunit 92005 "BET FN Purchase Documents"
         until ValueEntry.Next() = 0;
         Assert.AreNearlyEqual(
           Amount, PurchaseAmount, GeneralLedgerSetup."Amount Rounding Precision",
-          STRSUBSTNO(AmountErr, ValueEntry.FIELDCAPTION("Purchase Amount (Actual)"), Amount, ValueEntry.TABLECAPTION));
+          StrSubstNo(AmountErr, ValueEntry.FieldCaption("Purchase Amount (Actual)"), Amount, ValueEntry.TableCaption()));
     end;
 
     local procedure VerifyVATEntry(DocumentNo: Code[20]; Amount: Decimal)
@@ -1695,8 +1695,8 @@ codeunit 92005 "BET FN Purchase Documents"
         VATEntry.SetRange("Document Type", VATEntry."Document Type"::Invoice);
         VATEntry.FindFirst();
         Assert.AreNearlyEqual(
-          Amount, ABS(VATEntry.Base + VATEntry.Amount), GeneralLedgerSetup."Amount Rounding Precision",
-          STRSUBSTNO(AmountErr, VATEntry.FIELDCAPTION(Amount), Amount, VATEntry.TABLECAPTION));
+          Amount, Abs(VATEntry.Base + VATEntry.Amount), GeneralLedgerSetup."Amount Rounding Precision",
+          StrSubstNo(AmountErr, VATEntry.FieldCaption(Amount), Amount, VATEntry.TableCaption()));
     end;
 
     #endregion helpers
@@ -1715,7 +1715,7 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyPayToVendorAddressNotificationId());
 
         // Lazy Setup.
-        if isInitialized THEN
+        if isInitialized then
             exit;
 
         // Create FN Demo Data

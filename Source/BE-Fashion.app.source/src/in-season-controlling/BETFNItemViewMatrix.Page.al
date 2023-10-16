@@ -868,7 +868,7 @@ page 5232687 "BET FN Item View Matrix"
                 //          end;
                 //          //...ML CZ 30.08.12
                 //          Clear(ControllingMatrixMgt_GC);
-                //          ControllingMatrix_LTT.COPY(Rec,true);
+                //          ControllingMatrix_LTT.Copy(Rec,true);
                 //          ControllingMatrix_LTT.Get("Entry No.");
                 //          ControllingMatrixMgt_GC.CallCreateRestacking(Rec,InSeasonControllingMatrix_GT."Compression Type");
 

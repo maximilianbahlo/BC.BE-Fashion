@@ -127,7 +127,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         IsHandled: Boolean;
     begin
         InvValualtionIndividualLevel_LT.Reset();
-        if not InvValualtionIndividualLevel_LT.IsEmpty then begin
+        if not InvValualtionIndividualLevel_LT.IsEmpty() then begin
             IndividualLevelFound_L := GetIndividualReductionLevel(InvValuation_PT,
                                                                                                                         InvValualtionIndividualLevel_LT."Reference Type"::"Item Colour",
                                                                                                                         InvValualtionIndividualLevel_LT,
@@ -219,9 +219,9 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
             if InvValuation_PT."Initial Depreciation" then
                 exit(InvValualtionIndividualLevel_PT.FindLast())
             else begin
-                LevelExistsWithoutReduction_P := not InvValualtionIndividualLevel_PT.IsEmpty;
+                LevelExistsWithoutReduction_P := not InvValualtionIndividualLevel_PT.IsEmpty();
                 InvValualtionIndividualLevel_PT.SetRange(Level);
-                exit(not InvValualtionIndividualLevel_PT.IsEmpty);
+                exit(not InvValualtionIndividualLevel_PT.IsEmpty());
             end;
         end else
             exit(true);
@@ -251,13 +251,13 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         if InvValuation_PT."Location Filter" = '' then begin
             //InvValuation_PT.TestField("Location Group Code");
             if InvValuation_PT."Location Group Code" <> '' then
-                LocationFilter_L := LocationGroup_LT.GetLocationFilter(InvValuation_PT."Location Group Code", CompanyName);
+                LocationFilter_L := LocationGroup_LT.GetLocationFilter(InvValuation_PT."Location Group Code", CompanyName());
         end else
             LocationFilter_L := InvValuation_PT."Location Filter";
 
         InvValLine_LT.Reset();
         InvValLine_LT.SetRange("Document No.", InvValuation_PT."No.");
-        if not InvValLine_LT.IsEmpty then
+        if not InvValLine_LT.IsEmpty() then
             InvValLine_LT.DeleteAll();
 
         NextLineNo_L := 1;
@@ -293,7 +293,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                     InvValLine_LT.Init();
                     InvValLine_LT."Document No." := InvValuation_PT."No.";
                     InvValLine_LT."Line No." := NextLineNo_L;
-                    InvValLine_LT.Company := CompanyName;
+                    InvValLine_LT.Company := CompanyName();
                     InvValLine_LT.Validate("Item No.", ItemRevaluationInventory_LQ.ItemNo);
                     if InventorySetup_LT."Average Cost Calc. Type" = InventorySetup_LT."Average Cost Calc. Type"::"Item & Location & Variant" then begin
                         InvValLine_LT.Validate("Variant Code", ItemRevaluationInventory_LQ.VariantCode);
@@ -369,7 +369,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
             exit;
 
         ValueEntry_LT.Reset();
-        //ValueEntry_LT.SETCURRENTKEY("Item No.",Colour,"Location Code","Item Ledger Entry Type","Posting Date");
+        //ValueEntry_LT.SetCurrentKey("Item No.",Colour,"Location Code","Item Ledger Entry Type","Posting Date");
         ValueEntry_LT.SetCurrentKey("Item No.", "Posting Date");
         ValueEntry_LT.SetRange("Item No.", InvValuationLine_PT."Item No.");
         ValueEntry_LT.SetFilter("BET FN Colour", InvValuationLine_PT.Colour);
@@ -451,7 +451,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         ItemLedgerEntry_LT.SetFilter("Location Code", InventoryValuationLine_PT.Location);
         ItemLedgerEntry_LT.SetRange(Open, true);
         ItemLedgerEntry_LT.SetRange(Positive, false);
-        if not ItemLedgerEntry_LT.IsEmpty then begin
+        if not ItemLedgerEntry_LT.IsEmpty() then begin
             InventoryValuationLine_PT."Open Negative Entries" := true;
             InventoryValuationLine_PT."Has Error" := true;
         end;
@@ -504,7 +504,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
             AvgCostAdjmt_LT.SetFilter("Item No.", Item_PT."No.");
             AvgCostAdjmt_LT.SetRange("Cost Is Adjusted", false);
             AvgCostAdjmt_LT.SetRange("Valuation Date", 0D, PostingDate_P);
-            if not AvgCostAdjmt_LT.IsEmpty then
+            if not AvgCostAdjmt_LT.IsEmpty() then
                 exit(false);
         end;
 
@@ -554,7 +554,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         InventoryValuationLine_LT.SetCurrentKey("To Reduce");
         InventoryValuationLine_LT.SetRange("Document No.", InventoryValuation_LT."No.");
         InventoryValuationLine_LT.SetRange("To Reduce", true);
-        if InventoryValuationLine_LT.IsEmpty then begin
+        if InventoryValuationLine_LT.IsEmpty() then begin
             if not HideValidationDialog_G then
                 Message(NothingToCreate_Msg);
             exit;
@@ -585,7 +585,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         ItemJnlLine_LT.Reset();
         ItemJnlLine_LT.SetRange("Journal Template Name", ItemJournalBatch_LT."Journal Template Name");
         ItemJnlLine_LT.SetRange("Journal Batch Name", ItemJournalBatch_LT.Name);
-        if not ItemJnlLine_LT.IsEmpty then
+        if not ItemJnlLine_LT.IsEmpty() then
             Error(JournalNotEmpty_Lbl, BatchName_L);
 
         TempItemJnlLine_LTT.Reset();
@@ -603,7 +603,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         RevaluationBySKU_L := InventorySetup_LT."Average Cost Calc. Type" = InventorySetup_LT."Average Cost Calc. Type"::"Item & Location & Variant";
 
         if InventoryValuationLine_LT.Find('-') then begin
-            DialogMgt_LC.OpenDialog(InventoryValuationLine_LT.Count, CreatingJournal_Lbl);
+            DialogMgt_LC.OpenDialog(InventoryValuationLine_LT.Count(), CreatingJournal_Lbl);
             repeat
                 Clear(CalcInventory_LR);
                 Item_LT.Reset();
@@ -647,7 +647,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         ItemJnlLine_LT.Reset();
         ItemJnlLine_LT.SetRange("Journal Template Name", ItemJournalBatch_LT."Journal Template Name");
         ItemJnlLine_LT.SetRange("Journal Batch Name", ItemJournalBatch_LT.Name);
-        if not ItemJnlLine_LT.IsEmpty then begin
+        if not ItemJnlLine_LT.IsEmpty() then begin
             InventoryValuation_LT.Get(InventoryValuation_PT."No.");
             InventoryValuation_LT."Journal Batch Name" := BatchName_L;
             InventoryValuation_LT."Journal Created" := true;
@@ -700,7 +700,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         InventoryValuationLine_LT.Reset();
         InventoryValuationLine_LT.SetRange("Document No.", InventoryValuation_PT."No.");
         if InventoryValuationLine_LT.FindSet(true) then begin
-            DialogMgt_LC.OpenDialog(InventoryValuationLine_LT.Count, UpdateDocumentLines_Lbl);
+            DialogMgt_LC.OpenDialog(InventoryValuationLine_LT.Count(), UpdateDocumentLines_Lbl);
 
             ValueEntry_LT.Reset();
             ValueEntry_LT.SetCurrentKey("Item No.", "Variant Code", "Location Code", "Item Ledger Entry Type",
@@ -713,7 +713,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                 ValueEntry_LT.SetRange("Item No.", InventoryValuationLine_LT."Item No.");
                 ValueEntry_LT.SetFilter("Variant Code", InventoryValuationLine_LT."Variant Code");
                 ValueEntry_LT.SetFilter("Location Code", InventoryValuationLine_LT.Location);
-                if not ValueEntry_LT.IsEmpty then begin
+                if not ValueEntry_LT.IsEmpty() then begin
                     ValueEntry_LT.CalcSums("BET FN Cost Amount LCY", "Valued Quantity");
 
                     InventoryValuationLine_LT."Revaluation Amount" := -ValueEntry_LT."BET FN Cost Amount LCY"; //gebuchte Neubewertung

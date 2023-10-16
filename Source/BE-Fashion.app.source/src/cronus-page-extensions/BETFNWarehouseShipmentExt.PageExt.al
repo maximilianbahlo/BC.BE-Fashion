@@ -46,7 +46,7 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Customer Block Reason Description.';
             }
-            field("BET FN Shipping Agent Code"; rec."Shipping Agent Code")
+            field("BET FN Shipping Agent Code"; Rec."Shipping Agent Code")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the code for the shipping agent who is transporting the items.';

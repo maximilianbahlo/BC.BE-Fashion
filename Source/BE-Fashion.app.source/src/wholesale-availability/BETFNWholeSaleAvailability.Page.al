@@ -2041,7 +2041,7 @@ page 5079307 "BET FN Whole Sale Availability"
         if (ItemColour_G <> '') and (ItemNoFilter <> '') then
             Calculate();
 
-        //CurrPage.SAVERECORD;
+        //CurrPage.SaveRecord();
     end;
 
     local procedure ItemNo2FilterOnAfterValidate()
@@ -2068,7 +2068,7 @@ page 5079307 "BET FN Whole Sale Availability"
         if (ItemColour_G <> '') and (ItemNoFilter <> '') then
             Calculate();
 
-        //CurrPage.SAVERECORD;
+        //CurrPage.SaveRecord();
     end;
 
     local procedure ItemColourFilterOnAfterValidate()

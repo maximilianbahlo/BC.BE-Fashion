@@ -1303,12 +1303,12 @@ table 5138678 "BET FN Model Procedure Line"
     begin
         //ML FD 20.04.12
         /*
-        PurchHeader_LT.LOCKTABLE;
+        PurchHeader_LT.LockTable();
         if PurchHeader_LT.Get("Document Type","Document No.") then begin
           if OrderStatus_LT.Get(PurchHeader_LT."Order Status (Variable)") then begin
-            if OrderStatus_LT."Arrived Status" OR
-               OrderStatus_LT."Canceled Status" OR
-               OrderStatus_LT."Finished Status" OR
+            if OrderStatus_LT."Arrived Status" or
+               OrderStatus_LT."Canceled Status" or
+               OrderStatus_LT."Finished Status" or
                OrderStatus_LT."Posted Status"
              then begin
                if (ProcLine_PT."Linked To var. Order Status" <> '') then begin
@@ -1336,7 +1336,7 @@ table 5138678 "BET FN Model Procedure Line"
                                                               /*
                                                               if ProcLine_PT."Linked To var. Order Status" <> '' then begin
                                                                 if ProcLine_PT."Linked To var. Order Status" <> PurchHeader_LT."Order Status (Variable)" then begin
-                                                                  PurchHeader_LT.LOCKTABLE;
+                                                                  PurchHeader_LT.LockTable();
                                                                   PurchHeader_LT.Find();
                                                                   PurchHeader_LT.Validate("Order Status (Variable)",ProcLine_PT."Linked To var. Order Status");
                                                                   PurchHeader_LT.Modify();
@@ -1358,7 +1358,7 @@ table 5138678 "BET FN Model Procedure Line"
                     UpdatePurchOrderDates(PurchHeader_LT."No.");  //Datum auf Order übertragen
                                                                   /*
                                                                   if ModProcLine_LT."Linked To var. Order Status" <> PurchHeader_LT."Order Status (Variable)" then begin
-                                                                    PurchHeader_LT.LOCKTABLE;
+                                                                    PurchHeader_LT.LockTable();
                                                                     PurchHeader_LT.Find();
                                                                     PurchHeader_LT.Validate("Order Status (Variable)",ModProcLine_LT."Linked To var. Order Status");
                                                                     PurchHeader_LT.Modify();
@@ -1369,7 +1369,7 @@ table 5138678 "BET FN Model Procedure Line"
                 if PurchHeader_LT.Get(ProcLine_PT."Document Type", ProcLine_PT."Document No.") then
                     UpdatePurchOrderDates(PurchHeader_LT."No.");  //Datum auf Order übertragen
                                                                   /*
-                                                                  PurchHeader_LT.LOCKTABLE;
+                                                                  PurchHeader_LT.LockTable();
                                                                   PurchHeader_LT.Find();
                                                                   PurchHeader_LT.Validate("Order Status (Variable)",'');
                                                                   PurchHeader_LT.Modify();
@@ -1543,7 +1543,7 @@ table 5138678 "BET FN Model Procedure Line"
         then
             exit;
         /*
-        if (NOT OrderStatus_LT.Get(OrderStatus_PT.Code)) OR
+        if (not OrderStatus_LT.Get(OrderStatus_PT.Code)) or
           (PurchHeader_LT."Order Status (Variable)" <> OrderStatus_LT.Code)
         then begin
           if not SkipConfirmation_G then //ML FD 25.11.12
@@ -1571,7 +1571,7 @@ table 5138678 "BET FN Model Procedure Line"
             OrderStatus_LT."Placed Status",
             OrderStatus_LT."Shipped Status",
             OrderStatus_LT."Arrived Status":
-              BEGIN
+              begin
                 ProcLine_LT.SetRange("Linked To var. Order Status",OrderStatus_LT.Code);
                 if OrderStatus_LT."Placed Status" then begin
                   ProcLine_LT.SetRange("Table ID",Database::"Purchase Header");
@@ -1583,7 +1583,7 @@ table 5138678 "BET FN Model Procedure Line"
                 end;
               end;
             OrderStatus_LT."Adviced Status":
-              BEGIN
+              begin
                 OrderStatus2_LT.Reset();
                 OrderStatus2_LT.SetRange("Arrived Status",true);
                 OrderStatus2_LT.FindFirst();
@@ -1602,7 +1602,7 @@ table 5138678 "BET FN Model Procedure Line"
           if ProcLine_LT.FindSet(true,false) then begin
             ProcLine_LT.Validate("Confirmed Date",Date_P);
             if OrderStatus_LT."Adviced Status"
-               OR SkipConfirmation_G //ML FD 25.11.12
+               or SkipConfirmation_G //ML FD 25.11.12
             then
               ProcLine_LT."Confirmed Date" := 0D
             else

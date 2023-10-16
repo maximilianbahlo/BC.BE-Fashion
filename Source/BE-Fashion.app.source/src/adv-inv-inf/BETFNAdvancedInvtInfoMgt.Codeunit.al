@@ -495,7 +495,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         //  FashionStat_LT.SetRange(SizeRunFT, ItemVariant_LT."Size Run");
         //  FashionStat_LT.SetRange(SizeFT, ItemVariant_LT.Size);
         //  FashionStat_LT.SetRange(ColourFT, ItemVariant_LT.Colour);
-        //  FashionStat_LT.CALCFIELDS("Inventory Quantity");
+        //  FashionStat_LT.CalcFields("Inventory Quantity");
         //  Quantity_R := FashionStat_LT."Inventory Quantity";
         // end else begin
         //  Quantity_R := 0;

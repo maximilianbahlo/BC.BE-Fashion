@@ -95,7 +95,7 @@ codeunit 50523 "BET FN Create Location"
         Zone.Init();
 
         if ZoneCode = '' then
-            Zone.Code := LibraryUtility.GenerateRandomCode(Zone.FieldNo(Code), DATABASE::Zone)
+            Zone.Code := LibraryUtility.GenerateRandomCode(Zone.FieldNo(Code), Database::Zone)
         else
             Zone.Code := ZoneCode;
 
@@ -202,7 +202,7 @@ codeunit 50523 "BET FN Create Location"
         Bin.Init();
         Bin."Location Code" := LocationCode;
         if BinCode = '' then
-            BinCode := LibraryUtility.GenerateRandomCode(Bin.FieldNo(Code), DATABASE::Bin);
+            BinCode := LibraryUtility.GenerateRandomCode(Bin.FieldNo(Code), Database::Bin);
         Bin.Code := BinCode;
         Bin.Validate("Zone Code", ZoneCode);
         Bin.Validate("Bin Type Code", BinTypeCode);
@@ -238,7 +238,7 @@ codeunit 50523 "BET FN Create Location"
         Clear(PutAwayTemplateHeader);
         PutAwayTemplateHeader.Init();
 
-        PutAwayTemplateHeader.Code := LibraryUtility.GenerateRandomCode(PutAwayTemplateHeader.FieldNo(Code), DATABASE::"Put-away Template Header");
+        PutAwayTemplateHeader.Code := LibraryUtility.GenerateRandomCode(PutAwayTemplateHeader.FieldNo(Code), Database::"Put-away Template Header");
         PutAwayTemplateHeader.Description := PutAwayTemplateHeader.Code;
         PutAwayTemplateHeader.Insert(true);
     end;

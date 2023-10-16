@@ -254,7 +254,7 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
                 if "Item No." <> '' then begin
                     Item_LT.Reset();
                     Item_LT.Get("Item No.");
-                    //TODO Item_LT.Validate("In-Season Show Item Tracking",NOT "Ignore Item");
+                    //TODO Item_LT.Validate("In-Season Show Item Tracking",not "Ignore Item");
                     Item_LT.Modify();
                 end;
             end;

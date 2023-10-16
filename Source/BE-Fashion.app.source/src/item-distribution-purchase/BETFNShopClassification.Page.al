@@ -36,9 +36,9 @@ page 5079266 "BET FN Shop Classification"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Default Turnover Distrib. %.';
-                    Editable = (NOT ShareVisible_G);
-                    Enabled = (NOT ShareVisible_G);
-                    Visible = (NOT ShareVisible_G);
+                    Editable = (not ShareVisible_G);
+                    Enabled = (not ShareVisible_G);
+                    Visible = (not ShareVisible_G);
                 }
                 field("Share of Branches %"; Rec."Share of Branches %")
                 {

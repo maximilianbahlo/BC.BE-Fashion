@@ -507,7 +507,7 @@ page 5407704 "BET FN Scnp Repack Multi Order"
             CommentLine_LT.SetRange("Table Name", CommentLine_LT."Table Name"::Customer);
             CommentLine_LT.SetRange("No.", Customer_GT."No.");
             CommentLine_LT.SetRange("BET FN Picking Document", true);
-            ShowCustShipComments_G := not CommentLine_LT.IsEmpty;
+            ShowCustShipComments_G := not CommentLine_LT.IsEmpty();
         end;
     end;
 

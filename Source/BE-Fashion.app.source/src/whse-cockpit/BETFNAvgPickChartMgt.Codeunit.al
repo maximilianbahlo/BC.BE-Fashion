@@ -90,7 +90,7 @@ codeunit 5594063 "BET FN Avg. Pick Chart Mgt."
 
         WarehouseShipmentHeader_LT.Reset();
         WarehouseShipmentHeader_LT.SetFilter("Location Code", LocationFilter_L);
-        if WarehouseShipmentHeader_LT.IsEmpty and PostedWhseShipmentHeader_LT.IsEmpty then begin
+        if WarehouseShipmentHeader_LT.IsEmpty() and PostedWhseShipmentHeader_LT.IsEmpty() then begin
             BusChartBuf_PT.SetXAxis('Empty', BusChartBuf_PT."Data Type"::String);
             exit;
         end;

@@ -1625,7 +1625,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                 // if "Applies-to Doc. No." = '' then
                 //  AppliedToText := ''
                 // else
-                //  AppliedToText := Format(StrSubstNo(AppliesToLbl,FORMAT("Applies-to Doc. Type"),"Applies-to Doc. No."));
+                //  AppliedToText := Format(StrSubstNo(AppliesToLbl,Format("Applies-to Doc. Type"),"Applies-to Doc. No."));
                 //
                 // FormatAddr.PurchCrMemoShipTo(ShipToAddr,"Purch. Cr. Memo Hdr.");
 

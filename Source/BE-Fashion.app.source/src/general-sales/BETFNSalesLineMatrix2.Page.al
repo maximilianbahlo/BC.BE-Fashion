@@ -913,7 +913,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
                             
                             MatrixBufferTemp_GTT.Reset();
                             MatrixBufferTemp_GTT.DeleteAll();
-                            CurrPage.EDITABLE(false);
+                            CurrPage.Editable(false);
                             */
                             CurrPage.Close();
                         end;

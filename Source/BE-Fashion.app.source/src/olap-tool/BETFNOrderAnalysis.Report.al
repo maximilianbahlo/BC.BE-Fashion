@@ -171,7 +171,7 @@ report 5407617 "BET FN Order Analysis"
                 begin
                     Reset();
                     SetRange("Request ID", BETFNParameterOrderAnaly."Request ID");  //wieder einkommentieren!!!!!!!!!!!!!!!!!!!!!!!!!!!
-                    //SETRANGE("Request ID",1);  //nur für Test, wieder auskommentieren!!!!!!!!!!!!!!!!!!!!!!!!!
+                    //SetRange("Request ID",1);  //nur für Test, wieder auskommentieren!!!!!!!!!!!!!!!!!!!!!!!!!
                 end;
             }
 
@@ -200,7 +200,7 @@ report 5407617 "BET FN Order Analysis"
             begin
                 Reset();
                 SetRange("Request ID", BETFNParameterOrderAnaly."Request ID");  //wieder einkommentieren!!!!!!!!!!!!!!!!!!!!!!!!!!!
-                //SETRANGE("Request ID",1);  //nur für Test, wieder auskommentieren!!!!!!!!!!!!!!!!!!!!!!!!!
+                //SetRange("Request ID",1);  //nur für Test, wieder auskommentieren!!!!!!!!!!!!!!!!!!!!!!!!!
             end;
         }
     }

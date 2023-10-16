@@ -237,7 +237,7 @@ codeunit 92037 "BET FN Supplier Portal"
         PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyPayToVendorAddressNotificationId());
 
         // Lazy Setup.
-        if isInitialized THEN
+        if isInitialized then
             exit;
 
         // Create FN Demo Data

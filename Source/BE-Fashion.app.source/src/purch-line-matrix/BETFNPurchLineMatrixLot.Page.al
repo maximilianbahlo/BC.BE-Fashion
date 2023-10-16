@@ -1024,7 +1024,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                         */
                         //MatrixBufferTemp_GTT.Reset(); //ML FD 16.01.13
                         //MatrixBufferTemp_GTT.DeleteAll(); //ML FD 16.01.13
-                        //CurrPage.EDITABLE(false); //ML FD 16.01.13
+                        //CurrPage.Editable(false); //ML FD 16.01.13
                         CurrPage.Close();
 
                     end;

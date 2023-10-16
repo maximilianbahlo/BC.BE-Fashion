@@ -1332,7 +1332,7 @@ page 5138672 "BET FN Ingredient Card"
     begin
         PriceAssetList.Add(AssetType::Item, Rec."No.");
         PriceUXManagement.SetPriceListLineFilters(PriceListLine, PriceAssetList, PriceType, AmountType::Any);
-        if PriceListLine.IsEmpty then
+        if PriceListLine.IsEmpty() then
             exit(CreateNewTxt);
         exit(ViewExistingTxt);
     end;

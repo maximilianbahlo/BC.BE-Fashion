@@ -66,7 +66,7 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
                 ApplicationArea = All;
                 ToolTip = 'Specifies if the washing labels will be copied.';
             }
-            field("BET FN Copy Model Property"; rec."BET FN Copy Model Property")
+            field("BET FN Copy Model Property"; Rec."BET FN Copy Model Property")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies if the model properties will be copied.';

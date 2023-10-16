@@ -192,14 +192,14 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
                     until PurchaseLine.Next() = 0;
 
             TempBETFNPackagePreacquLine.Reset();
-            NoOfItems := TempBETFNPackagePreacquLine.Count;
+            NoOfItems := TempBETFNPackagePreacquLine.Count();
             case true of
                 NoOfItems = 0:
-                    error(NoItemFoundErr, BETFNPackagePreacquHeader."Purchase Order No.");
+                    Error(NoItemFoundErr, BETFNPackagePreacquHeader."Purchase Order No.");
                 NoOfItems > 1:
                     begin
                         TempBETFNPackagePreacquLine.Reset();
-                        if not (PAGE.RunModal(PAGE::"BET FN Package Pre. Items", TempBETFNPackagePreacquLine) = ACTION::LookupOK) then
+                        if not (Page.RunModal(Page::"BET FN Package Pre. Items", TempBETFNPackagePreacquLine) = Action::LookupOK) then
                             Error('');
                     end;
             end;
@@ -271,22 +271,22 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
 
                     BETFNPackagePrePurchO.Reset();
                     BETFNPackagePrePurchO.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-                    if not BETFNPackagePrePurchO.IsEmpty then
+                    if not BETFNPackagePrePurchO.IsEmpty() then
                         BETFNPackagePrePurchO.DeleteAll(false);
 
                     BETFNPackagePreacquUnit.Reset();
                     BETFNPackagePreacquUnit.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-                    if not BETFNPackagePreacquUnit.IsEmpty then
+                    if not BETFNPackagePreacquUnit.IsEmpty() then
                         BETFNPackagePreacquUnit.DeleteAll(false);
 
                     BETFNPackagePreacquLot.Reset();
                     BETFNPackagePreacquLot.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-                    if not BETFNPackagePreacquLot.IsEmpty then
+                    if not BETFNPackagePreacquLot.IsEmpty() then
                         BETFNPackagePreacquLot.DeleteAll(false);
 
                     BETFNPackagePreVariant.Reset();
                     BETFNPackagePreVariant.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-                    if not BETFNPackagePreVariant.IsEmpty then
+                    if not BETFNPackagePreVariant.IsEmpty() then
                         BETFNPackagePreVariant.DeleteAll(false);
 
                     BETFNPackagePreacquHeader.Status := BETFNPackagePreacquHeader.Status::Open;
@@ -303,27 +303,27 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
 
                     BETFNPackagePreacquLine.Reset();
                     BETFNPackagePreacquLine.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-                    if not BETFNPackagePreacquLine.IsEmpty then
+                    if not BETFNPackagePreacquLine.IsEmpty() then
                         BETFNPackagePreacquLine.DeleteAll(false);
 
                     BETFNPackagePreIntP.Reset();
                     BETFNPackagePreIntP.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-                    if not BETFNPackagePreIntP.IsEmpty then
+                    if not BETFNPackagePreIntP.IsEmpty() then
                         BETFNPackagePreIntP.DeleteAll(false);
 
                     BETFNPackagePreacquUnit.Reset();
                     BETFNPackagePreacquUnit.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-                    if not BETFNPackagePreacquUnit.IsEmpty then
+                    if not BETFNPackagePreacquUnit.IsEmpty() then
                         BETFNPackagePreacquUnit.ModifyAll("Quantity Packed", 0);
 
                     BETFNPackagePreacquLot.Reset();
                     BETFNPackagePreacquLot.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-                    if not BETFNPackagePreacquLot.IsEmpty then
+                    if not BETFNPackagePreacquLot.IsEmpty() then
                         BETFNPackagePreacquLot.ModifyAll("Quantity Packed", 0);
 
                     BETFNPackagePreVariant.Reset();
                     BETFNPackagePreVariant.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-                    if not BETFNPackagePreVariant.IsEmpty then
+                    if not BETFNPackagePreVariant.IsEmpty() then
                         BETFNPackagePreVariant.ModifyAll("Quantity Packed", 0);
 
                     BETFNPackagePreacquHeader.Status := BETFNPackagePreacquHeader.Status::"Purchase Orders Assigned";
@@ -331,7 +331,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
                 end;
 
             BETFNPackagePreacquHeader.Status::Finished:
-                error(StatusFinishedErr);
+                Error(StatusFinishedErr);
         end;
 
         OnAfterReOpen(BETFNPackagePreacquHeader);
@@ -345,7 +345,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
         BETFNPackagePreacquHeader.Status := BETFNPackagePreacquHeader.Status::Finished;
         BETFNPackagePreacquHeader."Finished From" := CopyStr(UserId(), 1, 50);
         BETFNPackagePreacquHeader."Finished Date" := WorkDate();
-        BETFNPackagePreacquHeader."Finished Time" := Time;
+        BETFNPackagePreacquHeader."Finished Time" := Time();
         BETFNPackagePreacquHeader.Modify();
 
         OnAfterFinishDocument(BETFNPackagePreacquHeader);
@@ -365,7 +365,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
         if BETFNPackagePreacquHeader.Status = BETFNPackagePreacquHeader.Status::Finished then
             Error(StatusErr);
 
-        if (BETFNPackagePreacquHeader."Allow Overship" <> xBETFNPackagePreacquHeader."Allow Overship") and (NOT BETFNPackagePreacquHeader."Allow Overship") then begin
+        if (BETFNPackagePreacquHeader."Allow Overship" <> xBETFNPackagePreacquHeader."Allow Overship") and (not BETFNPackagePreacquHeader."Allow Overship") then begin
             BETFNPackagePreacquUnit.Reset();
             BETFNPackagePreacquUnit.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
             if BETFNPackagePreacquUnit.FindSet(false) then
@@ -384,7 +384,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
         BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
         BETFNSizesAssigned: Record "BET FN Sizes Assigned";
     begin
-        if not BETFNPackagePreVariant.get(BETFNPackagePreacquHeader."No.", PurchaseLine."No.", PurchaseLine."Variant Code") then begin
+        if not BETFNPackagePreVariant.Get(BETFNPackagePreacquHeader."No.", PurchaseLine."No.", PurchaseLine."Variant Code") then begin
             BETFNPackagePreVariant.Init();
             BETFNPackagePreVariant."Document No." := BETFNPackagePreacquHeader."No.";
             BETFNPackagePreVariant."Item No." := PurchaseLine."No.";
@@ -410,7 +410,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
         if PurchaseLine."BET FN Lot Code" = '' then begin
             BETFNPackagePreacquUnit.Reset();
             BETFNPackagePreacquUnit.LockTable();
-            if not BETFNPackagePreacquUnit.get(BETFNPackagePreacquHeader."No.", BETFNPackagePreacquHeader."Item No.", PurchaseLine."BET FN Size Run", PurchaseLine."BET FN Size") then begin
+            if not BETFNPackagePreacquUnit.Get(BETFNPackagePreacquHeader."No.", BETFNPackagePreacquHeader."Item No.", PurchaseLine."BET FN Size Run", PurchaseLine."BET FN Size") then begin
                 BETFNPackagePreacquUnit.Init();
                 BETFNPackagePreacquUnit."Document No." := BETFNPackagePreacquHeader."No.";
                 BETFNPackagePreacquUnit."Item No." := BETFNPackagePreacquHeader."Item No.";
@@ -427,7 +427,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
         end else begin
             BETFNPackagePreacquLot.Reset();
             BETFNPackagePreacquLot.LockTable();
-            if not BETFNPackagePreacquLot.get(BETFNPackagePreacquHeader."No.", BETFNPackagePreacquHeader."Item No.", PurchaseLine."BET FN Lot Code") then begin
+            if not BETFNPackagePreacquLot.Get(BETFNPackagePreacquHeader."No.", BETFNPackagePreacquHeader."Item No.", PurchaseLine."BET FN Lot Code") then begin
                 BETFNPackagePreacquLot.Init();
                 BETFNPackagePreacquLot."Document No." := BETFNPackagePreacquHeader."No.";
                 BETFNPackagePreacquLot."Item No." := BETFNPackagePreacquHeader."Item No.";
@@ -587,7 +587,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
         BETFNPackagePreacquHeader.Status := BETFNPackagePreacquHeader.Status::Finished;
         BETFNPackagePreacquHeader."Finished From" := CopyStr(UserId(), 1, 50);
         BETFNPackagePreacquHeader."Finished Date" := WorkDate();
-        BETFNPackagePreacquHeader."Finished Time" := Time;
+        BETFNPackagePreacquHeader."Finished Time" := Time();
         BETFNPackagePreacquHeader.Modify();
 
         OnAfterCreateWhseReceiptPackages(BETFNPackagePreacquHeader);
@@ -620,7 +620,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
 
         BETFNWhseReceiptPHeader."Created From" := CopyStr(UserId(), 1, 50);
         BETFNWhseReceiptPHeader."Created Date" := WorkDate();
-        BETFNWhseReceiptPHeader."Created Time" := Time;
+        BETFNWhseReceiptPHeader."Created Time" := Time();
         BETFNWhseReceiptPHeader.Insert();
     end;
 

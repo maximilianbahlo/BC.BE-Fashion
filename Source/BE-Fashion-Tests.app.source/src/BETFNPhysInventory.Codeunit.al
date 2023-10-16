@@ -112,7 +112,7 @@ codeunit 92035 "BET FN Phys. Inventory"
         SalesHeader.DontNotifyCurrentUserAgain(SalesHeader.GetModifyBillToCustomerAddressNotificationId());
         SalesHeader.DontNotifyCurrentUserAgain(SalesHeader.GetModifyCustomerAddressNotificationId());
 
-        if isInitialized THEN
+        if isInitialized then
             exit;
 
         // Create FN Demo Data

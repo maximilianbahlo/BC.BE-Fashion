@@ -315,7 +315,7 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
                 WarehouseActivityLine_LT.Reset();
                 WarehouseActivityLine_LT.SetRange("Activity Type", TempWarehouseActivityHeader_LTT.Type);
                 WarehouseActivityLine_LT.SetRange("No.", TempWarehouseActivityHeader_LTT."No.");
-                if WarehouseActivityLine_LT.IsEmpty then begin
+                if WarehouseActivityLine_LT.IsEmpty() then begin
                     WarehouseActivityHeader_LT.Get(TempWarehouseActivityHeader_LTT.Type, TempWarehouseActivityHeader_LTT."No.");
                     WarehouseActivityHeader_LT.Delete(true);
                 end;
@@ -332,7 +332,7 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         WarehouseActivityLine_LT.Reset();
         WarehouseActivityLine_LT.SetRange("Whse. Document Type", WarehouseActivityLine_LT."Whse. Document Type"::Shipment);
         WarehouseActivityLine_LT.SetRange("Whse. Document No.", Rec."No.");
-        if not WarehouseActivityLine_LT.IsEmpty then
+        if not WarehouseActivityLine_LT.IsEmpty() then
             Error(StrSubstNo(PickingDocumentAlreadyExistsErr, Rec."No."));
     end;
     #endregion [pmde]

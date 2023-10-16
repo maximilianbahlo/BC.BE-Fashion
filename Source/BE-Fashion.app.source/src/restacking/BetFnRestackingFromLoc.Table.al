@@ -175,7 +175,7 @@ table 5594113 "BET FN Restacking From-Loc."
         if "From-Location Code" <> '' then begin
             RestackingOutboundQuantity_LT.SetRange("Document No.", "Document No.");
             RestackingOutboundQuantity_LT.SetRange("From-Location Code", "From-Location Code");
-            if not RestackingOutboundQuantity_LT.IsEmpty then
+            if not RestackingOutboundQuantity_LT.IsEmpty() then
                 Error(OutBoundLocation_Err, "From-Location Code");
         end;
     end;

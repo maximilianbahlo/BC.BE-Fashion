@@ -83,14 +83,14 @@ codeunit 5594062 "BET FN Pick Per Day Chart Mgt."
     begin
         BusChartBuf_PT.SetPeriodXAxis();
 
-        LocationFilter_L := WMSManagementFunctions_LC.GetLocationFilterFromWhseEmployee_FN(UserId);
+        LocationFilter_L := WMSManagementFunctions_LC.GetLocationFilterFromWhseEmployee_FN(UserId());
 
         PostedWhseShipmentHeader_LT.Reset();
         PostedWhseShipmentHeader_LT.SetFilter("Location Code", LocationFilter_L);
 
         WarehouseShipmentHeader_LT.Reset();
         WarehouseShipmentHeader_LT.SetFilter("Location Code", LocationFilter_L);
-        if WarehouseShipmentHeader_LT.IsEmpty and PostedWhseShipmentHeader_LT.IsEmpty then begin
+        if WarehouseShipmentHeader_LT.IsEmpty() and PostedWhseShipmentHeader_LT.IsEmpty() then begin
             BusChartBuf_PT.SetXAxis('Empty', BusChartBuf_PT."Data Type"::String);
             exit;
         end;

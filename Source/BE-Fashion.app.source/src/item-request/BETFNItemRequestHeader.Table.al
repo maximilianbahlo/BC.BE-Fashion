@@ -428,7 +428,7 @@ table 5079283 "BET FN Item Request Header"
         // Delete Lines
         BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", "No.");
-        if BETFNItemRequestLine.FindSet(true, false) then
+        if BETFNItemRequestLine.FindSet(true) then
             repeat
                 BETFNItemRequestLine.Delete(true);
             until BETFNItemRequestLine.Next() = 0;

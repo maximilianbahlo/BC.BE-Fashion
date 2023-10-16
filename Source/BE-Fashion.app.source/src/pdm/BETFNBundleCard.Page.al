@@ -2036,7 +2036,7 @@ page 5079217 "BET FN Bundle Card"
     begin
         PriceAssetList.Add(AssetType::Item, Rec."No.");
         PriceUXManagement.SetPriceListLineFilters(PriceListLine, PriceAssetList, PriceType, AmountType::Any);
-        if PriceListLine.IsEmpty then
+        if PriceListLine.IsEmpty() then
             exit(CreateNewTxt);
         exit(ViewExistingTxt);
     end;

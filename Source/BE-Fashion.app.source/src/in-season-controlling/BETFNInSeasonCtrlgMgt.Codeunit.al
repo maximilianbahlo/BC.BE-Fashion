@@ -1027,7 +1027,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         ColoursAssigned_LT.Reset();
         ColoursAssigned_LT.SetRange("Item No.",ItemNo_P);
         ColoursAssigned_LT.SetRange("Released on Commission",true);
-        exit(NOT ColoursAssigned_LT.IsEmpty());
+        exit(not ColoursAssigned_LT.IsEmpty());
         */
     end;
 
@@ -2286,7 +2286,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         if ColourCode_P <> '' then
           RegInvRestackingLine_LT.SetRange(Colour,ColourCode_P);
         RegInvRestackingLine_LT.SetRange("Registration Date",FromDate_P,ToDate_P);
-        exit(NOT RegInvRestackingLine_LT.IsEmpty());
+        exit(not RegInvRestackingLine_LT.IsEmpty());
         }
         */
 

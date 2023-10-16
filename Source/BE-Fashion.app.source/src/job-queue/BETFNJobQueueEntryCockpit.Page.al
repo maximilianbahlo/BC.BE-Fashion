@@ -218,9 +218,9 @@ page 5079442 "BET FN Job Queue Entry Cockpit"
             //         // JobQueueEntryCockpit2_LTT: Record "Job Queue Entry Cockpit" temporary;
             //     begin
             //         // Clear(JobQueueEntryCockpitMgt_GC);
-            //         // JobQueueEntryCockpit_LTT.COPY(Rec,true);
+            //         // JobQueueEntryCockpit_LTT.Copy(Rec,true);
             //         // CurrPage.SetSelectionFilter(JobQueueEntryCockpit_LTT);
-            //         // JobQueueEntryCockpit2_LTT.COPYFILTERS(Rec);
+            //         // JobQueueEntryCockpit2_LTT.CopyFilters(Rec);
             //         // JobQueueEntryCockpitMgt_GC.StartSetStatus(JobQueueEntryCockpit_LTT,JobQueueEntryCockpit2_LTT,JobQueueEntryCockpit_LTT.Status::Ready,GUIDFilter_G);
             //     end;
             // }
@@ -239,9 +239,9 @@ page 5079442 "BET FN Job Queue Entry Cockpit"
             //         // JobQueueEntryCockpit2_LTT: Record "Job Queue Entry Cockpit" temporary;
             //     begin
             //         // Clear(JobQueueEntryCockpitMgt_GC);
-            //         // JobQueueEntryCockpit_LTT.COPY(Rec,true);
+            //         // JobQueueEntryCockpit_LTT.Copy(Rec,true);
             //         // CurrPage.SetSelectionFilter(JobQueueEntryCockpit_LTT);
-            //         // JobQueueEntryCockpit2_LTT.COPYFILTERS(Rec);
+            //         // JobQueueEntryCockpit2_LTT.CopyFilters(Rec);
             //         // JobQueueEntryCockpitMgt_GC.StartSetStatus(JobQueueEntryCockpit_LTT,JobQueueEntryCockpit2_LTT,JobQueueEntryCockpit_LTT.Status::"On Hold",GUIDFilter_G);
             //     end;
             // }
@@ -259,9 +259,9 @@ page 5079442 "BET FN Job Queue Entry Cockpit"
             //         // JobQueueEntry_LT: Record "Job Queue Entry";
             //     begin
             //         // JobQueueEntryCockpit_LTT.Reset();
-            //         // JobQueueEntryCockpit_LTT.COPY(Rec,true);
+            //         // JobQueueEntryCockpit_LTT.Copy(Rec,true);
             //         // CurrPage.SetSelectionFilter(JobQueueEntryCockpit_LTT);
-            //         // JobQueueEntryCockpit2_LTT.COPYFILTERS(Rec);
+            //         // JobQueueEntryCockpit2_LTT.CopyFilters(Rec);
             //         //
             //         // if not JobQueueEntryCockpit_LTT.FindSet() then
             //         //  exit;

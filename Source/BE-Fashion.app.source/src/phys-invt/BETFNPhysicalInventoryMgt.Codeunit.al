@@ -186,11 +186,11 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             end else begin
               if CreateSinglePhysInventory_P then
                 Message(StrSubstNo(Text004_L,PhysInventoryMgtLine_LT."Location Code",
-                                             PhysInventoryMgtLine_LT.FIELDCAPTION("Journal Template Name"),
+                                             PhysInventoryMgtLine_LT.FieldCaption("Journal Template Name"),
                                              PhysInventoryMgtLine_LT."Journal Template Name",
-                                             PhysInventoryMgtLine_LT.FIELDCAPTION("Journal Batch Name"),
+                                             PhysInventoryMgtLine_LT.FieldCaption("Journal Batch Name"),
                                              BatchNamePhysInvCreated_L,
-                                             PhysInventoryMgtLine_LT.FIELDCAPTION("Phys. Inventory Date"),
+                                             PhysInventoryMgtLine_LT.FieldCaption("Phys. Inventory Date"),
                                              PostingDatePhysInvCreated_L) + Text005_L);
             end;
           until PhysInventoryMgtLine_LT.Next() = 0;
@@ -401,7 +401,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
           FashionSetup_LT.Get();
         
           Window_L.Open(Text001_L + ' @1@@@@@@@@@@');
-          Total_L := ItemJnlLine_LT.COUNT;
+          Total_L := ItemJnlLine_LT.Count();
           repeat
             if ItemJnlLine_LT."Transfer Order No." <> '' then begin
               if TransferHeader_LT.Get(ItemJnlLine_LT."Transfer Order No.") then
@@ -443,7 +443,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
             }
         
             Counter_L += 1;
-            Window_L.Update(1,ROUND(Counter_L / Total_L * 10000,1));
+            Window_L.Update(1,Round(Counter_L / Total_L * 10000,1));
           until ItemJnlLine_LT.Next() = 0;
         
           PhysInventoryMgt_LT := PhysInventoryMgt_PT;
@@ -1380,10 +1380,10 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
         /*
         if not First_L then begin
-          DateTime1_L := CURRENTDATETIME;
+          DateTime1_L := CurrentDateTime();
           First_L := true;
         end;
-        DateTime2_L := CURRENTDATETIME;
+        DateTime2_L := CurrentDateTime();
         xTime := (DateTime2_L - DateTime1_L)/1000;
         Message('%1',xTime);
         Error('Test');

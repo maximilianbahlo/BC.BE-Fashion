@@ -74,7 +74,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                 {
                     ApplicationArea = Location;
                     Editable = EnableTransferFields;
-                    Enabled = (NOT rec."Direct Transfer") AND (Rec.Status = Rec.Status::Open);
+                    Enabled = (not Rec."Direct Transfer") and (Rec.Status = Rec.Status::Open);
                     ToolTip = 'Specifies the in-transit code for the transfer order, such as a shipping agent.';
                 }
                 field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")

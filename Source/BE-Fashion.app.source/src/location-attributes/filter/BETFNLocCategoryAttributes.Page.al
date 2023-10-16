@@ -310,7 +310,7 @@ page 5079407 "BET FN Loc Category Attributes"
 
     procedure GetLocationCategoryCode(): Code[20];
     begin
-        Exit(LocationCategoryCode);
+        exit(LocationCategoryCode);
     end;
 
     [IntegrationEvent(false, false)]

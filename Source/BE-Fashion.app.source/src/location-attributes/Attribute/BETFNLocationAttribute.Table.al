@@ -125,7 +125,7 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
 
     procedure GetNameInCurrentLanguage(): Text[250]
     begin
-        exit(GetTranslatedName(GlobalLanguage));
+        exit(GetTranslatedName(GlobalLanguage()));
     end;
 
     local procedure GetAttributeTranslation(LanguageCode: Code[10])

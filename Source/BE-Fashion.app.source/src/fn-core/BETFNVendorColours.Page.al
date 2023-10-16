@@ -53,7 +53,7 @@ page 5079214 "BET FN Vendor Colours"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Statistic Colour Code.';
-                    Visible = (NOT UseVendorColourInternal_G);
+                    Visible = (not UseVendorColourInternal_G);
                 }
                 field("Edit Statistic Colour Code"; Rec."Edit Statistic Colour Code")
                 {

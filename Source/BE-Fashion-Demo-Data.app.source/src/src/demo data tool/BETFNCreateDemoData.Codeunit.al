@@ -4,12 +4,12 @@ codeunit 50500 "BET FN Create Demo Data"
     var
         PreRunLanguage: Integer;
     begin
-        StartTime := Time;
+        StartTime := Time();
 
         if DemoDataSetup.FindSet() then
             repeat
                 DemoDataSetup.Get();
-                PreRunLanguage := GlobalLanguage;
+                PreRunLanguage := GlobalLanguage();
                 if DemoDataSetup."Data Language ID" <> PreRunLanguage then
                     GlobalLanguage(DemoDataSetup."Data Language ID");
             until DemoDataSetup.Next() = 0;
@@ -24,10 +24,10 @@ codeunit 50500 "BET FN Create Demo Data"
                 end;
         end;
 
-        if GlobalLanguage <> PreRunLanguage then
+        if GlobalLanguage() <> PreRunLanguage then
             GlobalLanguage(PreRunLanguage);
 
-        Message(StrSubstNo(DemoDataCreatedMsg, (Time - StartTime) / 1000));
+        Message(StrSubstNo(DemoDataCreatedMsg, (Time() - StartTime) / 1000));
     end;
 
     var

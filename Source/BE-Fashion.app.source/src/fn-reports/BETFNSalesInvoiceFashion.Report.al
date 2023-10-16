@@ -2534,17 +2534,17 @@ report 5079401 "BET FN Sales Invoice Fashion"
         //    SalesSetup."Logo Position on Documents"::Left:
         //      BEGIN
         //        CompanyInfo3.Get();
-        //        CompanyInfo3.CALCFIELDS(Picture);
+        //        CompanyInfo3.CalcFields(Picture);
         //      end;
         //    SalesSetup."Logo Position on Documents"::Center:
         //      BEGIN
         //        CompanyInfo1.Get();
-        //        CompanyInfo1.CALCFIELDS(Picture);
+        //        CompanyInfo1.CalcFields(Picture);
         //      end;
         //    SalesSetup."Logo Position on Documents"::Right:
         //      BEGIN
         //        CompanyInfo2.Get();
-        //        CompanyInfo2.CALCFIELDS(Picture);
+        //        CompanyInfo2.CalcFields(Picture);
         //      end;
         //  end;
         // ... FN TB 02.06.14

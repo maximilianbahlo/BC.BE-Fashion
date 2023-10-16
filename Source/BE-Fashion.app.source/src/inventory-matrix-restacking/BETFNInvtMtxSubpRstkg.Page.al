@@ -2287,7 +2287,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
           TransferLine_LT.SetRange("Item No.",ItemNo_P);
           TransferLine_LT.SetRange("Created from Restacking",true);
           if TransferLine_LT.FindFirst() then
-            Error(Text001_L,TransferLine_LT.TableCaption(),TransferLine_LT.FIELDCAPTION("Item No."),ItemNo_P,
+            Error(Text001_L,TransferLine_LT.TableCaption(),TransferLine_LT.FieldCaption("Item No."),ItemNo_P,
               TransferHeader_LT.TableCaption(),TransferLine_LT."Document No.");
         
           InvRestackingLines_LT.Reset();

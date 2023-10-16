@@ -275,7 +275,7 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
         ItemLedgerEntry_LT.Reset();
         ItemLedgerEntry_LT.SetCurrentKey("Item No.");
         ItemLedgerEntry_LT.SetRange("Item No.", Item_PT."No.");
-        ItemLedgerEntry_LT.SetFilter("BET FN Size Run", Item_PT.GetFilter("BET FN Size Run Filter")); //BEDAV LOS 31.03.10 SETRANGE -> SETFILTER
+        ItemLedgerEntry_LT.SetFilter("BET FN Size Run", Item_PT.GetFilter("BET FN Size Run Filter")); //BEDAV LOS 31.03.10 SetRange -> SetFilter
         ItemLedgerEntry_LT.SetRange("BET FN Colour", Item_PT.GetFilter("BET FN Colour Filter"));
         ItemLedgerEntry_LT.SetRange(Open, true);
         ItemLedgerEntry_LT.SetRange(Positive, true);

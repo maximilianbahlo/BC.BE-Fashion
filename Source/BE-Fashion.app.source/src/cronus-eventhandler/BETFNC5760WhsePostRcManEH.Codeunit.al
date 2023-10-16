@@ -253,7 +253,7 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
 
                     PurchaseHeader.Modify();
 
-                    CLEAR(TempPurchaseHeaderCreated);
+                    Clear(TempPurchaseHeaderCreated);
                     TempPurchaseHeaderCreated := PurchaseHeader;
                     TempPurchaseHeaderCreated.Insert();
                 end else

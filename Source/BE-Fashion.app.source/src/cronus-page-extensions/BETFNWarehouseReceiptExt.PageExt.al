@@ -21,8 +21,8 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
             trigger OnAfterValidate()
             begin
                 CurrPage.SaveRecord();
-                IsBinMandatory(rec."Location Code");
-                SetCreateAdviceAllowed(rec."Location Code");
+                IsBinMandatory(Rec."Location Code");
+                SetCreateAdviceAllowed(Rec."Location Code");
             end;
         }
 
@@ -499,20 +499,20 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
 
     trigger OnAfterGetCurrRecord()
     begin
-        IsBinMandatory(rec."Location Code");
+        IsBinMandatory(Rec."Location Code");
         IsSourceAdvice();
         CurrPage.WhseReceiptLines.Page.BETFNSetQSQuantEditable(not IsSourceAdvice_G);
-        SetCreateAdviceAllowed(rec."Location Code");
+        SetCreateAdviceAllowed(Rec."Location Code");
     end;
 
     trigger OnOpenPage()
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        IsBinMandatory(rec."Location Code");
+        IsBinMandatory(Rec."Location Code");
         IsSourceAdvice();
         CurrPage.WhseReceiptLines.Page.BETFNSetQSQuantEditable(not IsSourceAdvice_G);
-        SetCreateAdviceAllowed(rec."Location Code");
+        SetCreateAdviceAllowed(Rec."Location Code");
 
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
@@ -534,7 +534,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
     local procedure IsSourceAdvice()
     var
     begin
-        IsSourceAdvice_G := rec."BET FN Source Type" = 5079407;
+        IsSourceAdvice_G := Rec."BET FN Source Type" = 5079407;
     end;
 
     local procedure SetCreateAdviceAllowed(Location_P: Code[10])

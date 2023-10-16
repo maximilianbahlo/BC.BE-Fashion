@@ -523,7 +523,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         if EDISetup_LT."Create Prices" = EDISetup_LT."Create Prices"::" " then begin
           INPRICATLine_PT."Has Error" := true;
           EDIMgt_LC.CreateAssignedErrorCode(Database::"IN PRICAT Line",INPRICATLine_PT."Document No.",INPRICATLine_PT."Line No.",
-                                              EDIErrorCodesSetup_LT."Default Error Code",StrSubstNo(Text005_L,EDISetup_LT.FIELDCAPTION("Create Prices"),EDISetup_LT.TableCaption()),EDISetup_LT.FIELDCAPTION("Create Prices"));
+                                              EDIErrorCodesSetup_LT."Default Error Code",StrSubstNo(Text005_L,EDISetup_LT.FieldCaption("Create Prices"),EDISetup_LT.TableCaption()),EDISetup_LT.FieldCaption("Create Prices"));
         end else begin
         
           // ! ToDo
@@ -1345,7 +1345,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             FillAssocTables(INPRICATLine_PT, Item_LT);
             INPRICATLine_PT.Modify();
 
-            Item_LT.get(Item_LT."No.");
+            Item_LT.Get(Item_LT."No.");
             Item_LT.Validate("BET FN Model Status", Item_LT."BET FN Model Status"::Preparation);
             Item_LT.Modify();
             OnAfterProcessINPricatLineForItem(INPRICATLine_PT, Item_LT);
@@ -1851,7 +1851,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         if SuggestedRetailPrice <= 0 then
             SuggestedRetailPrice := GrSalesPrice;
 
-        if CustomerPriceGroup.get(SourceNo) then;       // Init!
+        if CustomerPriceGroup.Get(SourceNo) then;       // Init!
 
         BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine,
                                     NextLineNo, // LineNo = 0

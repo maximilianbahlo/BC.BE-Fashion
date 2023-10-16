@@ -704,7 +704,7 @@ table 5079415 "BET FN Package Header"
         if PackageHeader."No." = '' then
             exit;
 
-        CLEAR(BETSALShipAgServSetup);
+        Clear(BETSALShipAgServSetup);
 
         BETSALShipAgServSetup.Reset();
         BETSALShipAgServSetup.SetRange("Shipping Agent Code", PackageHeader."Shipping Agent Code");

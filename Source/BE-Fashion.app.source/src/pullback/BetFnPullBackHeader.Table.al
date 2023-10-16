@@ -367,10 +367,10 @@ table 5594100 "BET FN Pull Back Header"
         end;
 
         "Created Date" := WorkDate();
-        "Created Time" := Time;
+        "Created Time" := Time();
         "Created by user" := UserId();
 
-        if not UserSetup_LT.Get(UserId) then
+        if not UserSetup_LT.Get(UserId()) then
             Clear(UserSetup_LT);
 
         if UserSetup_LT."Salespers./Purch. Code" <> '' then

@@ -176,7 +176,7 @@ codeunit 92030 "BET FN Item Journal Line"
         ItemJournalLine.Validate("Variant Code", VariantCode);
         ItemJournalLine.Validate("Bin Code", Bin);
         ItemJournalLine.Modify();
-        CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
+        Codeunit.Run(Codeunit::"Item Jnl.-Post Batch", ItemJournalLine);
     end;
 
     #endregion helper
@@ -194,7 +194,7 @@ codeunit 92030 "BET FN Item Journal Line"
         SalesHeader.DontNotifyCurrentUserAgain(SalesHeader.GetModifyBillToCustomerAddressNotificationId());
         SalesHeader.DontNotifyCurrentUserAgain(SalesHeader.GetModifyCustomerAddressNotificationId());
 
-        if isInitialized THEN
+        if isInitialized then
             exit;
 
         // Create FN Demo Data

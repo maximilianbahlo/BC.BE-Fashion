@@ -102,20 +102,20 @@ table 5079274 "BET FN Location Attr Category"
         TestField(Code);
         UpdateIndentation();
         LocationCategoryManagement.CalcPresentationOrder(Rec);
-        "Last Modified Date Time" := CurrentDateTime;
+        "Last Modified Date Time" := CurrentDateTime();
     end;
 
     trigger OnModify()
     begin
         UpdateIndentation();
         LocationCategoryManagement.CalcPresentationOrder(Rec);
-        "Last Modified Date Time" := CurrentDateTime;
+        "Last Modified Date Time" := CurrentDateTime();
     end;
 
     trigger OnRename()
     begin
         "Presentation Order" := 0;
-        "Last Modified Date Time" := CurrentDateTime;
+        "Last Modified Date Time" := CurrentDateTime();
     end;
 
     var
@@ -129,7 +129,7 @@ table 5079274 "BET FN Location Attr Category"
         LocationCategory: Record "BET FN Location Attr Category";
     begin
         LocationCategory.SetRange("Parent Category", Code);
-        exit(not LocationCategory.IsEmpty)
+        exit(not LocationCategory.IsEmpty())
     end;
 
     procedure GetStyleText(): Text

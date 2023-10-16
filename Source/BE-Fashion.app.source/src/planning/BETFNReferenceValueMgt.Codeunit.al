@@ -1465,7 +1465,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         PlanStat_LT.SetFilter("Index 5", GetFilter("Index 5"));
         PlanStat_LT.SetFilter("Index 6", GetFilter("Index 6"));
         
-        PlanStat_LT.CALCFIELDS("Plan VK Umsatz"
+        PlanStat_LT.CalcFields("Plan VK Umsatz"
                               ,"Plan VK Rabatt"
                               ,"Plan VK Abschrift"
                               ,"Plan VK WE (Limit)"
@@ -1517,7 +1517,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
           PlanStat_LT.SetFilter(DateFilter, DateFilter_L);
         end;
         
-        PlanStat_LT.CALCFIELDS("Plan VK Umsatz"
+        PlanStat_LT.CalcFields("Plan VK Umsatz"
                               ,"Plan VK Rabatt"
                               ,"Plan VK Abschrift"
                               ,"Plan VK WE (Limit)"

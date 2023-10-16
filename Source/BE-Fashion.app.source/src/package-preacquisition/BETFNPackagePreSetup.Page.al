@@ -44,7 +44,7 @@ page 5581064 "BET FN Package Pre. Setup"
 
     trigger OnOpenPage()
     begin
-        if not Rec.get() then
+        if not Rec.Get() then
             Rec.insert();
     end;
 

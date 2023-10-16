@@ -1697,7 +1697,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         if LocationCode_P <> '' then
           ItemLedgerEntry_LT.SetRange("Location Code",LocationCode_P);
         
-        exit(NOT ItemLedgerEntry_LT.IsEmpty());
+        exit(not ItemLedgerEntry_LT.IsEmpty());
         */
         // ... BEDAV FN BSF 09.07.2015
 

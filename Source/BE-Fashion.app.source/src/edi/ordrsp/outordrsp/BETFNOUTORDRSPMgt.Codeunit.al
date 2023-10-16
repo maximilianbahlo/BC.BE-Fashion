@@ -96,7 +96,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                         TempOUTORDRSPHeaderTemp_LTT.DeleteAll();
                     end;
 
-                    if not TempOUTORDRSPHeaderTemp_LTT.get(TempOUTORDRSPHeader_GTT."No.") then begin
+                    if not TempOUTORDRSPHeaderTemp_LTT.Get(TempOUTORDRSPHeader_GTT."No.") then begin
                         TempOUTORDRSPHeaderTemp_LTT.Init();
                         TempOUTORDRSPHeaderTemp_LTT."No." := TempOUTORDRSPHeader_GTT."No.";
                         TempOUTORDRSPHeaderTemp_LTT."ID Receiver" := TempOUTORDRSPHeader_GTT."ID Receiver";

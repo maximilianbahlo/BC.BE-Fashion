@@ -5,7 +5,7 @@
 codeunit 5138639 "BET FN Calculate Top Down"
 {
     // 070731 : Warnmeldung bei Verteilung <> Planwerte detailiert
-    // 070802 : Ersetzung SETFILTER durch SETRANGE
+    // 070802 : Ersetzung SetFilter durch SetRange
     // 070921 : Top-Down-Verteilung bei Berechnung ohne Beständen muß anders vorgenommen werden!
     // 071214 : verwendeter Schlüssel abhängig von Tiefe des Beleges (Performance+)
     // 071217 : bei VJ alles nach Umsatz EK verteilen

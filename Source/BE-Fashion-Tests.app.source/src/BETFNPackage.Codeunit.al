@@ -149,7 +149,7 @@ codeunit 92018 "BET FN Package"
         PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyPayToVendorAddressNotificationId());
 
         // Lazy Setup.
-        if isInitialized THEN
+        if isInitialized then
             exit;
 
         // use v16 price calculation

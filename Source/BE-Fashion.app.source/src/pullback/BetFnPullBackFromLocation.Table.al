@@ -110,9 +110,9 @@ table 5594102 "BET FN Pull Back From Location"
             PullBackHeader_LT."Document Type"::"Pull back-to Vendor":
                 begin
                     PullBackHeader_LT.TestField("Pullback to Vendor No.");
-                    Vendor.GET(PullBackHeader_LT."Pullback to Vendor No.");
+                    Vendor.Get(PullBackHeader_LT."Pullback to Vendor No.");
                     if Vendor.Blocked = Vendor.Blocked::All then
-                        error(VendorBlocked_Err, Vendor."No.");
+                        Error(VendorBlocked_Err, Vendor."No.");
                 end;
         end;
     end;

@@ -1766,7 +1766,7 @@ codeunit 5079252 "BET FN Price Mgt"
             BETFNPriceNotifBuffer.SetRange(Status, BETFNPriceNotifBuffer.Status::Open)
         else
             BETFNPriceNotifBuffer.SetRange(Status, BETFNPriceNotifBuffer.Status::Completed);
-        if BETFNPriceNotifBuffer.IsEmpty then begin
+        if BETFNPriceNotifBuffer.IsEmpty() then begin
             BETFNPriceNotifBuffer.SetRange("Line Type", BETFNPriceNotifBuffer."Line Type"::"Price Management");
             if BETFNPriceNotifBuffer.FindLast() then begin
                 if Complete then

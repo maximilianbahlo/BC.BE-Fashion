@@ -13,7 +13,7 @@ codeunit 92012 "BET FN Library - EDI"
     procedure CreateEDIPartner(var BETFNEDIPartner: Record "BET FN EDI Partner")
     begin
         BETFNEDIPartner.Init();
-        BETFNEDIPartner.Code := LibraryUtility.GenerateRandomCode(BETFNEDIPartner.FIELDNO(Code), Database::"BET FN EDI Partner");
+        BETFNEDIPartner.Code := LibraryUtility.GenerateRandomCode(BETFNEDIPartner.FieldNo(Code), Database::"BET FN EDI Partner");
         BETFNEDIPartner.Insert(true);
     end;
 
@@ -145,7 +145,7 @@ codeunit 92012 "BET FN Library - EDI"
     procedure CreateEDIErrorCode(var BETFNEDIErrorCodes: Record "BET FN EDI Error Codes"; MessageType: Option; Description: Text[250])
     begin
         BETFNEDIErrorCodes.Init();
-        BETFNEDIErrorCodes."Error Code" := LibraryUtility.GenerateRandomCode(BETFNEDIErrorCodes.FIELDNO("Error Code"), Database::"BET FN EDI Error Codes");
+        BETFNEDIErrorCodes."Error Code" := LibraryUtility.GenerateRandomCode(BETFNEDIErrorCodes.FieldNo("Error Code"), Database::"BET FN EDI Error Codes");
         BETFNEDIErrorCodes."Message Type" := MessageType;
         BETFNEDIErrorCodes."Error Description" := Description;
         BETFNEDIErrorCodes.Insert();

@@ -220,7 +220,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         if IsHandled then
             exit;
 
-        IF ProvidingSetup_LT."Enable Standard Bom Component" then
+        if ProvidingSetup_LT."Enable Standard Bom Component" then
             CreatePurchCompFromBomComponent(BomComponent, PurchaseLine_PT, xPurchaseLine_PT, Item_LT)
         else
             CreatePurchCompFromProductionBOMHeader(ProductionBOMHeader_LT, ProductionBOMLine_LT, PurchaseLine_PT, xPurchaseLine_PT, Item_LT)

@@ -35,8 +35,8 @@ codeunit 92006 "BET FN Library - Purchase"
         PurchaseHeader."BET FN Order Type Variable" := BETFNOrderType.Code;
         PurchaseHeader.Validate("Location Code", LocationCode);
         PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
-        PurchaseHeader.Validate("Vendor Shipment No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FIELDNO("Vendor Shipment No."), Database::"Purchase Header"));
-        PurchaseHeader.Validate("Vendor Invoice No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FIELDNO("Vendor Invoice No."), Database::"Purchase Header"));
+        PurchaseHeader.Validate("Vendor Shipment No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FieldNo("Vendor Shipment No."), Database::"Purchase Header"));
+        PurchaseHeader.Validate("Vendor Invoice No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FieldNo("Vendor Invoice No."), Database::"Purchase Header"));
         PurchaseHeader.Modify();
 
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
@@ -96,7 +96,7 @@ codeunit 92006 "BET FN Library - Purchase"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         BETFNOrderType.Init();
-        BETFNOrderType.Code := LibraryUtility.GenerateRandomCode(BETFNOrderType.FIELDNO(Code), Database::"BET FN Order Type");
+        BETFNOrderType.Code := LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo(Code), Database::"BET FN Order Type");
         BETFNOrderType.Type := BETFNOrderType.Type::Purchase;
         BETFNOrderType.Insert();
 

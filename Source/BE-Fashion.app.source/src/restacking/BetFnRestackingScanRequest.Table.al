@@ -58,7 +58,7 @@ table 5594115 "BET FN Restacking Scan Request"
                 if "Scan started" then begin
                     "Scan started from User" := UserId();
                     "Scan started Date" := WorkDate();
-                    "Scan started Time" := Time;
+                    "Scan started Time" := Time();
                 end else begin
                     "Scan started from User" := '';
                     "Scan started Date" := 0D;
@@ -92,7 +92,7 @@ table 5594115 "BET FN Restacking Scan Request"
                 if "Scan finished" then begin
                     "Scan finished from User" := UserId();
                     "Scan finished Date" := WorkDate();
-                    "Scan finished Time" := Time;
+                    "Scan finished Time" := Time();
                 end else begin
                     "Scan finished from User" := '';
                     "Scan finished Date" := 0D;

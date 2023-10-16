@@ -685,9 +685,9 @@ codeunit 5407666 "BET FN MDE General Mgt"
             Clear(WarehouseReceiptHeader);
             if LocationCode_P <> '' then
                 WarehouseReceiptHeader.SetRange("Location Code", LocationCode_P);
-            //  CLEAR(BETFNMDEWarehouseReceipts);
+            //  Clear(BETFNMDEWarehouseReceipts);
             //  BETFNMDEWarehouseReceipts.SetTableView(WarehouseReceiptHeader_PT);
-            //  BETFNMDEWarehouseReceipts.EDITABLE(false);
+            //  BETFNMDEWarehouseReceipts.Editable(false);
             //  if BETFNMDEWarehouseReceipts.RunModal() = Action::LookupOK then begin
             if not (Page.RunModal(Page::"BET FN MDE Warehouse Receipts", WarehouseReceiptHeader) = Action::LookupOK) then begin
                 Clear(WarehouseReceiptHeader);
@@ -835,7 +835,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         // ggf. muss / kann hier eine eigene Maske anstatt der Fkt. Error ergänzt werden...
         //GetBEWarehouseSetup(false);
         //if BEWarehouseSetup_GT."Show Message or Error in Page" then
-        //  Exit(ShowMessageOrErrorInPage(Message_P,MessageState_L::warning))
+        //  exit(ShowMessageOrErrorInPage(Message_P,MessageState_L::warning))
         //else
         BETFNBEWarehouseSetup.Get();
         if BETFNBEWarehouseSetup."MDE Error as Confirm" then begin

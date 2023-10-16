@@ -33,7 +33,7 @@ table 5581070 "BET FN Package Preacqu. Header"
             begin
                 TestField(Status, Status::Open);
                 if "Vendor No." <> xRec."Vendor No." then
-                    if Vendor.get("Vendor No.") then
+                    if Vendor.Get("Vendor No.") then
                         "Vendor Name" := Vendor.Name
                     else
                         "Vendor Name" := '';
@@ -57,7 +57,7 @@ table 5581070 "BET FN Package Preacqu. Header"
             begin
                 TestField(Status, Status::Open);
                 if "Item No." <> xRec."Item No." then
-                    if Item.get("Item No.") then begin
+                    if Item.Get("Item No.") then begin
                         "Item No. 2" := Item."No. 2";
                         "Item Description" := Item.Description;
                         if Item."Purch. Unit of Measure" <> '' then
@@ -118,7 +118,7 @@ table 5581070 "BET FN Package Preacqu. Header"
             DataClassification = CustomerContent;
             trigger OnValidate()
             begin
-                TESTFIELD(Status, Status::Open);
+                TestField(Status, Status::Open);
             end;
         }
 
@@ -128,7 +128,7 @@ table 5581070 "BET FN Package Preacqu. Header"
             DataClassification = CustomerContent;
             trigger OnValidate()
             begin
-                TESTFIELD(Status, Status::Open);
+                TestField(Status, Status::Open);
             end;
         }
 
@@ -138,7 +138,7 @@ table 5581070 "BET FN Package Preacqu. Header"
             DataClassification = CustomerContent;
             trigger OnValidate()
             begin
-                TESTFIELD(Status, Status::Open);
+                TestField(Status, Status::Open);
             end;
         }
 
@@ -255,19 +255,19 @@ table 5581070 "BET FN Package Preacqu. Header"
         NoSeriesManagement: Codeunit NoSeriesManagement;
         IsHandled: Boolean;
     begin
-        IF "No." = '' then begin
+        if "No." = '' then begin
             TestNoSeries();
             NoSeriesManagement.InitSeries(GetNoSeriesCode(), xRec."No. Series", WorkDate(), "No.", "No. Series");
         end;
 
         "Created From" := CopyStr(UserId, 1, 50);
         "Created Date" := WorkDate();
-        "Created Time" := Time;
+        "Created Time" := Time();
 
         OnInsertPackagePreHeaderBeforeUserSetup(Rec, IsHandled);
 
         if not IsHandled then begin
-            UserSetup.get(CopyStr(UserId, 1, 50));
+            UserSetup.Get(CopyStr(UserId(), 1, 50));
             UserSetup.TestField("BET FN Vendor No.");
             Validate("Vendor No.", UserSetup."BET FN Vendor No.");
         end;
@@ -284,32 +284,32 @@ table 5581070 "BET FN Package Preacqu. Header"
     begin
         BETFNPackagePreacquLine.Reset();
         BETFNPackagePreacquLine.SetRange("Document No.", "No.");
-        if not BETFNPackagePreacquLine.IsEmpty then
+        if not BETFNPackagePreacquLine.IsEmpty() then
             BETFNPackagePreacquLine.DeleteAll(false);
 
         BETFNPackagePrePurchO.Reset();
         BETFNPackagePrePurchO.SetRange("Document No.", "No.");
-        if not BETFNPackagePrePurchO.IsEmpty then
+        if not BETFNPackagePrePurchO.IsEmpty() then
             BETFNPackagePrePurchO.DeleteAll(false);
 
         BETFNPackagePreacquUnit.Reset();
         BETFNPackagePreacquUnit.SetRange("Document No.", "No.");
-        if not BETFNPackagePreacquUnit.IsEmpty then
+        if not BETFNPackagePreacquUnit.IsEmpty() then
             BETFNPackagePreacquUnit.DeleteAll(false);
 
         BETFNPackagePreacquLot.Reset();
         BETFNPackagePreacquLot.SetRange("Document No.", "No.");
-        if not BETFNPackagePreacquLot.IsEmpty then
+        if not BETFNPackagePreacquLot.IsEmpty() then
             BETFNPackagePreacquLot.DeleteAll(false);
 
         BETFNPackagePreIntP.Reset();
         BETFNPackagePreIntP.SetRange("Document No.", "No.");
-        if not BETFNPackagePreIntP.IsEmpty then
+        if not BETFNPackagePreIntP.IsEmpty() then
             BETFNPackagePreIntP.DeleteAll(false);
 
         BETFNPackagePreVariant.Reset();
         BETFNPackagePreVariant.SetRange("Document No.", "No.");
-        if not BETFNPackagePreVariant.IsEmpty then
+        if not BETFNPackagePreVariant.IsEmpty() then
             BETFNPackagePreVariant.DeleteAll(false);
     end;
 

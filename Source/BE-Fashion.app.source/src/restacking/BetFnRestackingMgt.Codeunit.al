@@ -36,7 +36,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         RestackingItemColour_LT.Reset();
         RestackingItemColour_LT.SetRange("Document No.", RestackingHeader_PT."No.");
-        if not RestackingItemColour_LT.IsEmpty then
+        if not RestackingItemColour_LT.IsEmpty() then
             if not Confirm(GetItemColoursForDoc_Qst) then
                 exit;
 
@@ -56,13 +56,13 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         RestackingItemColour_LT.Reset();
         RestackingItemColour_LT.SetRange("Document No.", RestackingHeader_PT."No.");
-        if not RestackingItemColour_LT.IsEmpty then begin
+        if not RestackingItemColour_LT.IsEmpty() then begin
             if not Confirm(DeleteExistingValues_Qst) then
                 Error(CanceledByUser_Err);
             RestackingItemColour_LT.DeleteAll(true);
         end;
 
-        Dialog_LC.OpenDialog(Item_LT.Count, GetItemColours_Lbl);
+        Dialog_LC.OpenDialog(Item_LT.Count(), GetItemColours_Lbl);
         Item_LT.SetRange(Blocked, false);
         if Item_LT.FindSet() then
             repeat
@@ -91,7 +91,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                                 ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
                                 ItemVariant_LT.SetRange("Item No.", ColourAssigned_LT."Item No.");
                                 ItemVariant_LT.SetRange("BET FN Colour", ColourAssigned_LT."Colour Code");
-                                if not ItemVariant_LT.IsEmpty then begin
+                                if not ItemVariant_LT.IsEmpty() then begin
                                     RestackingItemColour_LT.Init();
                                     RestackingItemColour_LT."Document No." := RestackingHeader_PT."No.";
                                     RestackingItemColour_LT.Validate("Item No.", ColourAssigned_LT."Item No.");
@@ -136,7 +136,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         FromLocation_LT.Reset();
         FromLocation_LT.SetRange("Document No.", RestackingHeader_PT."No.");
-        if not FromLocation_LT.IsEmpty then
+        if not FromLocation_LT.IsEmpty() then
             if not Confirm(GetFromLocationsForDoc_Qst) then
                 exit;
 
@@ -154,7 +154,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         FromLocation_LT.Reset();
         FromLocation_LT.SetRange("Document No.", RestackingHeader_PT."No.");
-        if not FromLocation_LT.IsEmpty then begin
+        if not FromLocation_LT.IsEmpty() then begin
             if not Confirm(DeleteExistingValues_Qst) then
                 Error(CanceledByUser_Err);
             FromLocation_LT.DeleteAll(true);
@@ -212,7 +212,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         RestackingLocation_LT.Reset();
         RestackingLocation_LT.SetRange("Document No.", RestackingHeader_PT."No.");
-        if not RestackingLocation_LT.IsEmpty then
+        if not RestackingLocation_LT.IsEmpty() then
             if not Confirm(GetFromLocationsForDoc_Qst) then
                 exit;
 
@@ -230,7 +230,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         RestackingLocation_LT.Reset();
         RestackingLocation_LT.SetRange("Document No.", RestackingHeader_PT."No.");
-        if not RestackingLocation_LT.IsEmpty then begin
+        if not RestackingLocation_LT.IsEmpty() then begin
             if not Confirm(DeleteExistingValues_Qst) then
                 Error(CanceledByUser_Err);
             RestackingLocation_LT.DeleteAll(true);
@@ -248,7 +248,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
             Location_LT.SetRange("BET FN Shop");
 
         Location_LT.FindSet();
-        Dialog_LC.OpenDialog(Location_LT.Count, GetToLocations_Lbl);
+        Dialog_LC.OpenDialog(Location_LT.Count(), GetToLocations_Lbl);
         repeat
             RestackingLocation_LT.Init();
             RestackingLocation_LT."Document No." := RestackingHeader_PT."No.";
@@ -299,7 +299,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         OutboundQuantity_LT.Reset();
         OutboundQuantity_LT.SetRange("Document No.", RestackingHeader_PT."No.");
-        if not OutboundQuantity_LT.IsEmpty then
+        if not OutboundQuantity_LT.IsEmpty() then
             OutboundQuantity_LT.DeleteAll(true);
 
         RestackingItemColour_LT.Reset();
@@ -378,7 +378,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         if OutboundQuantity_LT.FindSet(true) then begin
             LineNo_L := 10;
             Clear(DialogMgt_LC);
-            DialogMgt_LC.OpenDialog(OutboundQuantity_LT.Count, CalcSortingSequence_Lbl);
+            DialogMgt_LC.OpenDialog(OutboundQuantity_LT.Count(), CalcSortingSequence_Lbl);
             repeat
                 if OutboundQuantity_LT."From-Location Code" <> FromLocation_LT."From-Location Code" then
                     FromLocation_LT.Get(RestackingHeader_PT."No.", OutboundQuantity_LT."From-Location Code");
@@ -1245,7 +1245,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         RestackToLocation_LT.SetRange("Document No.", RestackingHeader_PT."No.");
         if RestackToLocation_LT.IsEmpty() then
-            Error(NoLinesExisting_Err, RestackToLocation_LT.TableCaption);
+            Error(NoLinesExisting_Err, RestackToLocation_LT.TableCaption());
 
         OutboundQuantity_LT.Reset();
         // Von-Artikelfarben
@@ -1253,7 +1253,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         OutboundQuantity_LT.Ascending(false);
         OutboundQuantity_LT.SetRange("Document No.", RestackingHeader_PT."No.");
         if OutboundQuantity_LT.IsEmpty() then
-            Error(NoLinesExisting_Err, OutboundQuantity_LT.TableCaption);
+            Error(NoLinesExisting_Err, OutboundQuantity_LT.TableCaption());
 
         OutboundQuantity_LT.SetRange("To Ignore", false);
         OutboundQuantity_LT.SetRange("To distribute", true);
@@ -1262,10 +1262,10 @@ codeunit 5594111 "BET FN Restacking Mgt."
         if OutboundQuantity_LT.FindSet() then begin
             InboundQuantity_LT.Reset();
             InboundQuantity_LT.SetRange("Document No.", RestackingHeader_PT."No.");
-            if not InboundQuantity_LT.IsEmpty then
+            if not InboundQuantity_LT.IsEmpty() then
                 InboundQuantity_LT.DeleteAll(true);
             // alte Umlagerungsmengen löschen
-            DialogMgt_LC.OpenDialog(OutboundQuantity_LT.Count, CalcRestacking_Lbl);
+            DialogMgt_LC.OpenDialog(OutboundQuantity_LT.Count(), CalcRestacking_Lbl);
             repeat
                 UpdateToSeq_OutQty(RestackingHeader_PT, OutboundQuantity_LT);
 
@@ -1396,7 +1396,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         RestackingHeader_PT.TestField(RestackingHeader_PT.Status, RestackingHeader_PT.Status::"Inbound Qty. calc.");
 
         ScanRequest_LT.SetRange("Document No.", RestackingHeader_PT."No.");
-        if not ScanRequest_LT.IsEmpty then
+        if not ScanRequest_LT.IsEmpty() then
             Error(ScanRequestsExist_Err);
 
         FashionSetup_LT.Get();
@@ -1408,7 +1408,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         TransferQty_LT.SetFilter("Variant Code", '');    // only sizes
         TransferQty_LT.FindSet();
 
-        DialogMgt_LC.OpenDialog(TransferQty_LT.Count, CreateScanRequests_Lbl);
+        DialogMgt_LC.OpenDialog(TransferQty_LT.Count(), CreateScanRequests_Lbl);
 
         repeat
             // da hier verschiedene Lagerorte an verschiedene Lagerorte schicken können
@@ -1574,7 +1574,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Sale);
         ValueEntry_LT.SetRange("Posting Date", StartDate_P, EndDate_P);
         ValueEntry_LT.SetRange("BET FN Is Intercompany Sale", false);
-        if not ValueEntry_LT.IsEmpty then begin
+        if not ValueEntry_LT.IsEmpty() then begin
             ValueEntry_LT.FindSet();
             repeat
                 SalesValue_P += ValueEntry_LT."Sales Amount (Expected)" + ValueEntry_LT."Sales Amount (Actual)";
@@ -1588,7 +1588,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Purchase);
         ValueEntry_LT.SetRange("Posting Date", StartDate_P, EndDate_P);
         ValueEntry_LT.SetRange("BET FN Is Intercompany Sale", false);
-        if not ValueEntry_LT.IsEmpty then begin
+        if not ValueEntry_LT.IsEmpty() then begin
             ValueEntry_LT.CalcSums("Cost Amount (Actual)", "Cost Amount (Expected)");
             PurchValue_P := ValueEntry_LT."Cost Amount (Actual)" + ValueEntry_LT."Cost Amount (Expected)";
         end;
@@ -1622,8 +1622,8 @@ codeunit 5594111 "BET FN Restacking Mgt."
             exit;
 
         RestackingScanRequest_LT.SetRange("Document No.", RestackingInboundQuantity_PT."Document No.");
-        if not RestackingScanRequest_LT.IsEmpty then
-            Error(ChangeNotAllowed_Err, RestackingInboundQuantity_PT.TableCaption, RestackingInboundQuantity_PT.GetPosition(), RestackingScanRequest_LT.TableCaption);
+        if not RestackingScanRequest_LT.IsEmpty() then
+            Error(ChangeNotAllowed_Err, RestackingInboundQuantity_PT.TableCaption(), RestackingInboundQuantity_PT.GetPosition(), RestackingScanRequest_LT.TableCaption);
 
         RestackingInboundQuantity_LT.Reset();
         RestackingInboundQuantity_LT.SetRange("Document No.", RestackingInboundQuantity_PT."Document No.");
@@ -1715,8 +1715,8 @@ codeunit 5594111 "BET FN Restacking Mgt."
         RestackingScanRequest_LT.Reset();
         RestackingScanRequest_LT.SetRange("Document No.", RestackingInboundQuantity_PT."Document No.");
 
-        if not RestackingScanRequest_LT.IsEmpty then
-            Error(ChangeNotAllowed_Err, RestackingInboundQuantity_PT.TableCaption, RestackingInboundQuantity_PT.GetPosition(), RestackingScanRequest_LT.TableCaption);
+        if not RestackingScanRequest_LT.IsEmpty() then
+            Error(ChangeNotAllowed_Err, RestackingInboundQuantity_PT.TableCaption(), RestackingInboundQuantity_PT.GetPosition(), RestackingScanRequest_LT.TableCaption);
 
         RestackingInboundQuantity_LT.Reset();
         RestackingInboundQuantity_LT.SetRange("Document No.", RestackingInboundQuantity_PT."Document No.");
@@ -1852,7 +1852,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         ColourToLocation_LT.SetRange(ColourToLocation_LT."Document No.", RestackingHeader_PT."No.");
         if ColourToLocation_LT.FindSet() then begin
             if ShowDialog_P then begin
-                Count_L := ColourToLocation_LT.Count;
+                Count_L := ColourToLocation_LT.Count();
                 Dialog_LC.OpenDialog(Count_L, CalcSalesQuote_Lbl);
             end;
             repeat
@@ -1914,9 +1914,8 @@ codeunit 5594111 "BET FN Restacking Mgt."
         ValueEntry_LT: Record "Value Entry";
         InventoryPerLocation_LQ: Query "BET FN Inventory per Location";
     begin
-        if Company_P in ['', CompanyName] then
+        if Company_P in ['', CompanyName()] then begin
             // Query um Bestand aus diesem Mandanten rechnen zu können
-            begin
             Clear(InventoryPerLocation_LQ);
 
             InventoryPerLocation_LQ.SetRange(Item_No_QF, ItemNo_P);
@@ -1947,10 +1946,8 @@ codeunit 5594111 "BET FN Restacking Mgt."
                 Quantity_RP += InventoryPerLocation_LQ.InventoryQty_Sum;
 
             InventoryPerLocation_LQ.Close();
-        end
-        else
+        end else begin
             // Wertposten u. keine Query u. Bestand aus anderen Mandanten rechnen zu können
-            begin
             ValueEntry_LT.Reset();
             ValueEntry_LT.ChangeCompany(Company_P);
             ValueEntry_LT.SetRange(ValueEntry_LT."Item No.", ItemNo_P);
@@ -1980,7 +1977,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                     ValueEntry_LT.SetFilter(ValueEntry_LT."Posting Date", '%1..', StartDate_P);
             end;
 
-            if not ValueEntry_LT.IsEmpty then
+            if not ValueEntry_LT.IsEmpty() then
                 ValueEntry_LT.CalcSums(ValueEntry_LT."Item Ledger Entry Quantity");
 
             Quantity_RP := ValueEntry_LT."Item Ledger Entry Quantity";
@@ -2135,7 +2132,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                     RestackingScanRequest_LT.Reset();
                     RestackingScanRequest_LT.SetRange("Document No.", RestackingHeader_PT."No.");
                     RestackingScanRequest_LT.SetRange("Requestlist Printed", true);
-                    if not RestackingScanRequest_LT.IsEmpty then
+                    if not RestackingScanRequest_LT.IsEmpty() then
                         Error(ResetStatusNotAllowed_Err);
 
                     RestackingScanRequest_LT.SetRange("Requestlist Printed");
@@ -2179,9 +2176,9 @@ codeunit 5594111 "BET FN Restacking Mgt."
                     RestackingItemColour_LT.SetRange("Document No.", RestackingHeader_PT."No.");
                     RestackingFromLocation_LT.SetRange("Document No.", RestackingHeader_PT."No.");
                     RestackingToLocation_LT.SetRange("Document No.", RestackingHeader_PT."No.");
-                    if (not RestackingItemColour_LT.IsEmpty) and
-                          (not RestackingFromLocation_LT.IsEmpty) and
-                          (not RestackingToLocation_LT.IsEmpty)
+                    if (not RestackingItemColour_LT.IsEmpty()) and
+                          (not RestackingFromLocation_LT.IsEmpty()) and
+                          (not RestackingToLocation_LT.IsEmpty())
                     then begin
                         RestackingHeader_PT.Validate(RestackingHeader_PT.Status, RestackingHeader_PT.Status::Prepared);
                         exit(true);
@@ -2192,9 +2189,9 @@ codeunit 5594111 "BET FN Restacking Mgt."
                     RestackingItemColour_LT.SetRange("Document No.", RestackingHeader_PT."No.");
                     RestackingFromLocation_LT.SetRange("Document No.", RestackingHeader_PT."No.");
                     RestackingToLocation_LT.SetRange("Document No.", RestackingHeader_PT."No.");
-                    if (RestackingItemColour_LT.IsEmpty) or
-                          (RestackingFromLocation_LT.IsEmpty) or
-                          (RestackingToLocation_LT.IsEmpty)
+                    if (RestackingItemColour_LT.IsEmpty()) or
+                          (RestackingFromLocation_LT.IsEmpty()) or
+                          (RestackingToLocation_LT.IsEmpty())
                     then begin
                         RestackingHeader_PT.Validate(RestackingHeader_PT.Status, RestackingHeader_PT.Status::Open);
                         exit(true);
@@ -2299,7 +2296,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         TransferLine.LockTable();
 
         if not TransferLine.FindFirst() then
-            error(LineDoesNotExistErr, ItemNo, VariantCode, TransferHeader."No.");
+            Error(LineDoesNotExistErr, ItemNo, VariantCode, TransferHeader."No.");
 
         if IsCancel then begin
             if TransferLine."Qty. to Ship" <= 0 then

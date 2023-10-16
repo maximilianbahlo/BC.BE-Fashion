@@ -577,10 +577,10 @@ page 5407534 "BET FN Physical Inventory Devs"
             Rec.SetRange(Level, LevelFilter_G);
             if DifferenceValue_G <> '' then
                 Rec.SetFilter("Purchase Amount", DifferenceValue_G);
-            // SetFilter("Purchase Amount",'>%1|<%2',ABS(DifferenceValue_G),-ABS(DifferenceValue_G));
+            // SetFilter("Purchase Amount",'>%1|<%2',Abs(DifferenceValue_G),-Abs(DifferenceValue_G));
             if DifferenceQuantity_G <> '' then
                 Rec.SetFilter(Deviance, DifferenceQuantity_G);
-            // SetFilter(Deviance,'>%1|<%2',ABS(DifferenceQuantity_G),-ABS(DifferenceQuantity_G));
+            // SetFilter(Deviance,'>%1|<%2',Abs(DifferenceQuantity_G),-Abs(DifferenceQuantity_G));
         end else begin
             Rec.SetRange(Level);
             Rec.SetRange("Purchase Amount");

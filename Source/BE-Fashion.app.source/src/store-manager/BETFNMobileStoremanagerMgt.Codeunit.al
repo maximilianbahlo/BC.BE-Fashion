@@ -32,7 +32,7 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
 
         FilterEntries(ValueEntry, Database::Contact, SourceType, ContactNo, DateFrom, DateTo);
 
-        if not ValueEntry.IsEmpty then begin
+        if not ValueEntry.IsEmpty() then begin
             ValueEntry.CalcSums("Item Ledger Entry Quantity", "Sales Amount (Actual)", "Sales Amount (Expected)");
             Qty := ValueEntry."Item Ledger Entry Quantity" * -1;
             Amount := ValueEntry."Sales Amount (Actual)" + ValueEntry."Sales Amount (Expected)";
@@ -135,7 +135,7 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
                             BETFNContactStatisticView."Brick View 6" := ColoursAssigned."Colour Description";
                     BETFNContactStatisticView.Modify();
                 end;
-            //IF CheckStoreStatisticEntry(BETFNContactStatisticView,DATABASE::"POS Receipt",FORMAT(ValueEntry."Receipt No."),FORMAT(ValueEntry."POS Process No."),Qty,Amount,LastEntry) THEN BEGIN
+            //if CheckStoreStatisticEntry(BETFNContactStatisticView,Database::"POS Receipt",Format(ValueEntry."Receipt No."),Format(ValueEntry."POS Process No."),Qty,Amount,LastEntry) then begin
             // if CheckStoreStatisticEntry(BETFNContactStatisticView, Database::"POS Receipt", Format(ValueEntry."Document No."), Format(ValueEntry."External Document No."), Qty, Amount, LastEntry) then begin
             //     BETFNContactStatisticView."Posting Date" := ValueEntry."Posting Date";
             //     BETFNContactStatisticView."Location Code" := ValueEntry."Location Code";

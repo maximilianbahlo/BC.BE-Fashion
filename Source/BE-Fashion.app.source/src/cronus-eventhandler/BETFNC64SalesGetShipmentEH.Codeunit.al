@@ -9,7 +9,7 @@ codeunit 5407738 "BET FN C64SalesGetShipmentEH"
     var
         SalesGetShipmentFunctions_LC: Codeunit "BET FN Sales Get Shpt Funcs";
     begin
-        // [cronus-object-functions] Set SETCURRENTKEY on shipment lines to be fetched (performance).
+        // [cronus-object-functions] Set SetCurrentKey() on shipment lines to be fetched (performance).
         SalesGetShipmentFunctions_LC.SetSalesShpLineFilters_FN(SalesShptLine);
     end;
 

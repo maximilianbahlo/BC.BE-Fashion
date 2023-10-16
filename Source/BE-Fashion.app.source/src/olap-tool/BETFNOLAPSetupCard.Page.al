@@ -104,7 +104,7 @@ page 5407614 "BET FN OLAP Setup Card"
         JObject: JsonObject;
         ResponseText: Text;
     begin
-        if Client.get('https://api.ipify.org?format=json', Response) then
+        if Client.Get('https://api.ipify.org?format=json', Response) then
             if Response.IsSuccessStatusCode() then begin
                 Response.Content.ReadAs(ResponseText);
                 JObject.ReadFrom(ResponseText);

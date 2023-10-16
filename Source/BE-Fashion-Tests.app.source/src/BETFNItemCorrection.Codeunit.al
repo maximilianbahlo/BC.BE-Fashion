@@ -41,8 +41,8 @@ codeunit 92029 "BET FN Item Correction"
         PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
         PurchaseLine.FindFirst();
         ItemVariant.Get(PurchaseLine."No.", PurchaseLine."Variant Code");
-        ItemVariant.Validate(Description, copystr(LibraryRandom.RandText(MAXSTRLEN(ItemVariant.Description)), 1, MaxStrLen(ItemVariant.Description)));
-        ItemVariant.Validate("Description 2", copystr(LibraryRandom.RandText(MAXSTRLEN(ItemVariant."Description 2")), 1, MaxStrLen(ItemVariant."Description 2")));
+        ItemVariant.Validate(Description, CopyStr(LibraryRandom.RandText(MaxStrLen(ItemVariant.Description)), 1, MaxStrLen(ItemVariant.Description)));
+        ItemVariant.Validate("Description 2", CopyStr(LibraryRandom.RandText(MaxStrLen(ItemVariant."Description 2")), 1, MaxStrLen(ItemVariant."Description 2")));
         ItemVariant.Modify();
 
         // [WHEN] Process entry
@@ -76,7 +76,7 @@ codeunit 92029 "BET FN Item Correction"
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
 
-        if isInitialized THEN
+        if isInitialized then
             exit;
 
         // Create FN Demo Data

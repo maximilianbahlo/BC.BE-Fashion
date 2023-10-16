@@ -452,7 +452,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         // if Item_LT."Model Status" <> Item_LT."Model Status"::Preparation then begin
         // !! INORDRSPLine_PT."Has Error" := true;
         // !! EDIMgt_LC.CreateAssignedErrorCode(Database::"IN ORDRSP Line",INORDRSPLine_PT."Document No.",INORDRSPLine_PT."Line No.",
-        // !!                                    EDIErrorCodesSetup_LT."Model Status",'',Item_LT.FIELDCAPTION("Model Status"));
+        // !!                                    EDIErrorCodesSetup_LT."Model Status",'',Item_LT.FieldCaption("Model Status"));
         // end;
         // end;
 
@@ -1071,7 +1071,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
             exit(true);
 
         //2. Suchen mit Customer Order No.
-        //wenn IntCustomerOrderNo_L leer, dann Exit(False)
+        //wenn IntCustomerOrderNo_L leer, dann exit(false)
         //sonst würde die erste EK-Bestellung des Lieferanten gefunden werden
         //und in der weiteren Verarbeitung gelöscht
         if IntCustomerOrderNo_L = '' then

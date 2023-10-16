@@ -1283,7 +1283,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
 
         Rec.Reset();
         TempProdBOMMatrixSize_GT.Copy(Rec, true);
-        Rec.SetFilter("Line Type", '<>%1', rec."Line Type"::Size);
+        Rec.SetFilter("Line Type", '<>%1', Rec."Line Type"::Size);
 
     end;
 

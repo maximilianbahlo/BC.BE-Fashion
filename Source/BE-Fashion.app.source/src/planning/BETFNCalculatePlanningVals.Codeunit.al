@@ -21,8 +21,8 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
         BETFNPlanningDocument.Get(BETFNPlanningView."Planning Document No.");
 
-        IF CurrFieldNo IN [BETFNPlanningView.FIELDNO("Plan Limit 1 %"), BETFNPlanningView.FIELDNO("Plan Limit 2 %"),
-                            BETFNPlanningView.FIELDNO("Plan Limit 3 %"), BETFNPlanningView.FIELDNO("Plan Limit 4 %")] THEN
+        if CurrFieldNo in [BETFNPlanningView.FieldNo("Plan Limit 1 %"), BETFNPlanningView.FieldNo("Plan Limit 2 %"),
+                            BETFNPlanningView.FieldNo("Plan Limit 3 %"), BETFNPlanningView.FieldNo("Plan Limit 4 %")] then
             CheckTotalLimitPercentage(BETFNPlanningView);
 
         ProcessCalculation(BETFNPlanningDocument, BETFNPlanningView, xBETFNPlanningView, CurrFieldNo);

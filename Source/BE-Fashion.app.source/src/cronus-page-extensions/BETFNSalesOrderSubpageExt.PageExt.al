@@ -429,7 +429,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         Clear(BETFNStandardDialog);
         BETFNStandardDialog.LookupMode(true);
         BETFNStandardDialog.SetUpTextValue(true, LabelCaption, '');
-        IF not (BETFNStandardDialog.RunModal() = Action::LookupOK) then
+        if not (BETFNStandardDialog.RunModal() = Action::LookupOK) then
             exit;
 
         RetVal := BETFNStandardDialog.GetValueText();

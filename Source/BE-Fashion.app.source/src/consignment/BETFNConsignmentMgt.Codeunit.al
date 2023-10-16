@@ -1695,7 +1695,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         TempPurchaseLine."Line No." := LineNo;
         TempPurchaseLine.Type := TempPurchaseLine.Type::Item;
 
-        TempPurchaseLine."BET FN Source Type" := DATABASE::"Phys. Invt. Order Line";
+        TempPurchaseLine."BET FN Source Type" := Database::"Phys. Invt. Order Line";
         TempPurchaseLine."BET FN Source Subtype" := 0;
         TempPurchaseLine."BET FN Source No" := PhysInvtOrderLine."Document No.";
         TempPurchaseLine."BET FN Source Line No" := PhysInvtOrderLine."Line No.";
@@ -1828,7 +1828,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
             PurchaseHeader.Receive := true;
             PurchaseHeader.Invoice := false;
 
-            CLEAR(BETFNPurchasePostingFuncs);
+            Clear(BETFNPurchasePostingFuncs);
             BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader);
         until TempPurchaseHeader.Next() = 0;
     end;

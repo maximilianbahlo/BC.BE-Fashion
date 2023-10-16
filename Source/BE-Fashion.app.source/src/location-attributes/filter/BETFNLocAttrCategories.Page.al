@@ -210,9 +210,9 @@ page 5079403 "BET FN Loc Attr Categories"
 
     procedure ReplaceString(String: Text; FindWhat: Text; ReplaceWith: Text) NewString: Text
     begin
-        while STRPOS(String, FindWhat) > 0 do begin
-            NewString := NewString + DELSTR(String, STRPOS(String, FindWhat)) + ReplaceWith;
-            String := COPYSTR(String, STRPOS(String, FindWhat) + STRLEN(FindWhat));
+        while StrPos(String, FindWhat) > 0 do begin
+            NewString := NewString + DelStr(String, StrPos(String, FindWhat)) + ReplaceWith;
+            String := CopyStr(String, StrPos(String, FindWhat) + StrLen(FindWhat));
         end;
         NewString := NewString + String;
     end;

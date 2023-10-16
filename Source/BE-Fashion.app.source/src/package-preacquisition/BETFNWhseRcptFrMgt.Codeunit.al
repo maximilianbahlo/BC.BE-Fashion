@@ -126,7 +126,7 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
 
         BETFNWhseRcptFreightL.Reset();
         BETFNWhseRcptFreightL.SetRange("Document No.", BETFNWhseRcptFreightH."No.");
-        if BETFNWhseRcptFreightL.IsEmpty then begin
+        if BETFNWhseRcptFreightL.IsEmpty() then begin
             Message(NothingToReleaseErr);
             exit;
         end;
@@ -163,13 +163,13 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
                 begin
                     WarehouseReceiptHeader.Reset();
                     WarehouseReceiptHeader.SetRange("BET FN Whse. Rcpt. Freight No.", BETFNWhseRcptFreightH."No.");
-                    if not WarehouseReceiptHeader.IsEmpty then
+                    if not WarehouseReceiptHeader.IsEmpty() then
                         Error(WhseRcptsExistsErr);
 
                     PostedWhseReceiptHeader.Reset();
                     PostedWhseReceiptHeader.SetCurrentKey("BET FN Whse. Rcpt. Freight No.");
                     PostedWhseReceiptHeader.SetRange("BET FN Whse. Rcpt. Freight No.", BETFNWhseRcptFreightH."No.");
-                    if not PostedWhseReceiptHeader.IsEmpty then
+                    if not PostedWhseReceiptHeader.IsEmpty() then
                         Error(PostedWhseRcptsExistsErr);
 
                     BETFNWhseReceiptPStatus := BETFNWhseReceiptPStatus::Released;
@@ -447,15 +447,15 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
         end;
 
         BETFNWhseRcptFreightH.Status := BETFNWhseRcptFreightH.Status::Finished;
-        BETFNWhseRcptFreightH."Finished From" := CopyStr(UserId, 1, 50);
+        BETFNWhseRcptFreightH."Finished From" := CopyStr(UserId(), 1, 50);
         BETFNWhseRcptFreightH."Finished Date" := WorkDate();
-        BETFNWhseRcptFreightH."Finished Time" := Time;
+        BETFNWhseRcptFreightH."Finished Time" := Time();
         BETFNWhseRcptFreightH.Modify();
 
         if ShowWhseReceipt then begin
             WarehouseReceiptHeader.Reset();
             WarehouseReceiptHeader.SetRange("BET FN Whse. Rcpt. Freight No.", BETFNWhseRcptFreightH."No.");
-            PAGE.RUN(Page::"Warehouse Receipt", WarehouseReceiptHeader);
+            Page.Run(Page::"Warehouse Receipt", WarehouseReceiptHeader);
         end;
 
         OnAfterCreateWhseReceipt(BETFNWhseRcptFreightH);

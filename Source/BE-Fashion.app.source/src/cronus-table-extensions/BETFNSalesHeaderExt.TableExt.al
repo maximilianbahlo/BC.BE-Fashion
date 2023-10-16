@@ -540,7 +540,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
                     BETFNDocumentCommissionLn.Reset();
                     BETFNDocumentCommissionLn.SetRange("Document Type", Rec."Document Type");
                     BETFNDocumentCommissionLn.SetRange("Document No.", Rec."No.");
-                    if BETFNDocumentCommissionLn.IsEmpty then
+                    if BETFNDocumentCommissionLn.IsEmpty() then
                         UpdateSalesLines := true
                     else
                         if GetHideValidationDialog() then

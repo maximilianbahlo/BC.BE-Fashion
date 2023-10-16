@@ -148,7 +148,7 @@ codeunit 92014 "BET FN Advice"
         // [WHEN] 2. Wareneingang erstellen (Avis Vorgabe Ziellagerort), Avis als Herkunftsbeleg eintragen und WE buchen
         Location.Get(PurchaseHeader."Location Code");
 
-        CLEAR(WarehouseReceiptHeader);
+        Clear(WarehouseReceiptHeader);
         LibraryWarehouse.CreateWarehouseReceiptHeader(WarehouseReceiptHeader);
         WarehouseReceiptHeader.Validate("BET FN Destination Type", WarehouseReceiptHeader."BET FN Destination Type"::Vendor);
         WarehouseReceiptHeader.Validate("BET FN Destination No", PurchaseHeader."Buy-from Vendor No.");
@@ -167,9 +167,9 @@ codeunit 92014 "BET FN Advice"
 
         // Simulate Button on Whse Receipt Card
         // GetSourceDocuments.SetOneCreatedReceiptHeader(WarehouseReceiptHeader);
-        // GetSourceDocuments.USEREQUESTPAGE(false);
-        // GetSourceDocuments.SETTABLEVIEW(WarehouseRequest);
-        // GetSourceDocuments.RUNMODAL;
+        // GetSourceDocuments.UseRequestPage(false);
+        // GetSourceDocuments.SetTableView(WarehouseRequest);
+        // GetSourceDocuments.RunModal();
 
         BETFNGetSourceAdvices.SetOneCreatedReceiptHeader(WarehouseReceiptHeader);
         BETFNGetSourceAdvices.UseRequestPage(false);
@@ -728,7 +728,7 @@ codeunit 92014 "BET FN Advice"
         // 2. Wareneingang erstellen (Avis Vorgabe Ziellagerort), Avis als Herkunftsbeleg eintragen und WE buchen
         Location.Get(PurchaseHeader."Location Code");
 
-        CLEAR(WarehouseReceiptHeader);
+        Clear(WarehouseReceiptHeader);
         LibraryWarehouse.CreateWarehouseReceiptHeader(WarehouseReceiptHeader);
         WarehouseReceiptHeader.Validate("BET FN Destination Type", WarehouseReceiptHeader."BET FN Destination Type"::Vendor);
         WarehouseReceiptHeader.Validate("BET FN Destination No", PurchaseHeader."Buy-from Vendor No.");
@@ -840,7 +840,7 @@ codeunit 92014 "BET FN Advice"
         PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyPayToVendorAddressNotificationId());
 
         // Lazy Setup.
-        if isInitialized THEN
+        if isInitialized then
             exit;
 
         // Create FN Demo Data

@@ -324,7 +324,7 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                 WarehouseActivityLine_LT.SetRange("Activity Type", WarehouseActivityLine_LT."Activity Type"::Pick);
                 WarehouseActivityLine_LT.SetRange("Whse. Document Type", WarehouseActivityLine_LT."Whse. Document Type"::Shipment);
                 WarehouseActivityLine_LT.SetRange("Whse. Document No.", Rec."No.");
-                if WarehouseActivityLine_LT.IsEmpty then
+                if WarehouseActivityLine_LT.IsEmpty() then
                     LineStyle_G := 'Attention'
                 else begin
                     RegisteredWhseActivityLine_LT.Reset();
@@ -332,7 +332,7 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                     RegisteredWhseActivityLine_LT.SetRange("Activity Type", RegisteredWhseActivityLine_LT."Activity Type"::Pick);
                     RegisteredWhseActivityLine_LT.SetRange("Whse. Document Type", RegisteredWhseActivityLine_LT."Whse. Document Type"::Shipment);
                     RegisteredWhseActivityLine_LT.SetRange("Whse. Document No.", Rec."No.");
-                    if not RegisteredWhseActivityLine_LT.IsEmpty then
+                    if not RegisteredWhseActivityLine_LT.IsEmpty() then
                         LineStyle_G := 'Favorable'
                     else
                         LineStyle_G := 'StandardAccent';

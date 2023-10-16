@@ -305,7 +305,7 @@ codeunit 92017 "BET FN Warehouse"
         // [WHEN] Post warehouse shipment.
         // [THEN] Throw error because codeunit is not allowed.
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        ASSERTERROR BETFNLibrarySales.ShipWarehouseDocumentCronus(SalesHeader."No.", 0, false);
+        asserterror BETFNLibrarySales.ShipWarehouseDocumentCronus(SalesHeader."No.", 0, false);
 
         // teardown
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
@@ -335,7 +335,7 @@ codeunit 92017 "BET FN Warehouse"
 
         // [WHEN] Post warehouse receipt.
         // [THEN] Throw error because codeunit is not allowed.
-        ASSERTERROR BETFNLibraryPurchase.ReceiveWarehouseDocumentCronus(PurchaseHeader."No.", 0, false);
+        asserterror BETFNLibraryPurchase.ReceiveWarehouseDocumentCronus(PurchaseHeader."No.", 0, false);
     end;
 
     [Test]
@@ -391,7 +391,7 @@ codeunit 92017 "BET FN Warehouse"
         ItemJournalLine.Validate("Variant Code", VariantCode);
         ItemJournalLine.Validate("Bin Code", Bin);
         ItemJournalLine.Modify();
-        CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
+        Codeunit.Run(Codeunit::"Item Jnl.-Post Batch", ItemJournalLine);
     end;
 
     local procedure CreateAndPostItemJournalLine2(EntryType: Option; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; Bin: Code[20]; Quantity: Decimal)
@@ -405,7 +405,7 @@ codeunit 92017 "BET FN Warehouse"
         ItemJournalLine.Validate("Variant Code", VariantCode);
         ItemJournalLine.Validate("Bin Code", Bin);
         ItemJournalLine.Modify();
-        CODEUNIT.Run(CODEUNIT::"BET FN Item Journal Post Ln FN", ItemJournalLine);
+        Codeunit.Run(Codeunit::"BET FN Item Journal Post Ln FN", ItemJournalLine);
     end;
 
     #endregion helpers
@@ -431,7 +431,7 @@ codeunit 92017 "BET FN Warehouse"
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
 
-        if isInitialized THEN
+        if isInitialized then
             exit;
 
         // use v16 price calculation

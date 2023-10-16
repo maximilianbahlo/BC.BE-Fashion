@@ -48,7 +48,7 @@ codeunit 92011 "BET FN Transfer Documents"
         TransferHeader.TestField("BET FN Creation Date");
         TransferHeader.TestField("BET FN Creation Time");
         BETFNFashionSetup.Get();
-        if BETFNFashionSetup."Gen. Bus. Posting Group Tr." <> '' THEN
+        if BETFNFashionSetup."Gen. Bus. Posting Group Tr." <> '' then
             TransferHeader.TestField("BET FN General Bus Post Gr");
 
         TransferLine.Reset();
@@ -243,7 +243,7 @@ codeunit 92011 "BET FN Transfer Documents"
         FromLocation."Country/Region Code" := CountryRegion.Code;
         FromLocation.Modify();
 
-        CLEAR(CountryRegion);
+        Clear(CountryRegion);
         LibraryERM.CreateCountryRegion(CountryRegion);
         ToLocation."Country/Region Code" := CountryRegion.Code;
         ToLocation."BET FN Trans With Inv Cr Memo" := true;
@@ -362,7 +362,7 @@ codeunit 92011 "BET FN Transfer Documents"
             ItemJournalLine.Validate("Variant Code", TransferLine."Variant Code");
             ItemJournalLine.Validate("Bin Code", Bin.Code);
             ItemJournalLine.Modify();
-            CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
+            Codeunit.Run(Codeunit::"Item Jnl.-Post Batch", ItemJournalLine);
 
             // add bin to line
             TransferLine.Validate("Transfer-from Bin Code", Bin.Code);
@@ -483,7 +483,7 @@ codeunit 92011 "BET FN Transfer Documents"
             ItemJournalLine.Validate("Variant Code", TransferLine."Variant Code");
             ItemJournalLine.Validate("Bin Code", Bin.Code);
             ItemJournalLine.Modify();
-            CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
+            Codeunit.Run(Codeunit::"Item Jnl.-Post Batch", ItemJournalLine);
 
             // add bin to line
             TransferLine.Validate("Transfer-from Bin Code", Bin.Code);
@@ -602,7 +602,7 @@ codeunit 92011 "BET FN Transfer Documents"
             LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, TransferLine."Item No.", FromLocation.Code, '', TransferLine.Quantity);
             ItemJournalLine.Validate("Variant Code", TransferLine."Variant Code");
             ItemJournalLine.Modify();
-            CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
+            Codeunit.Run(Codeunit::"Item Jnl.-Post Batch", ItemJournalLine);
 
             // add bin to line
             TransferLine.Validate("Transfer-To Bin Code", Bin.Code);
@@ -726,7 +726,7 @@ codeunit 92011 "BET FN Transfer Documents"
             LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, TransferLine."Item No.", FromLocation.Code, '', TransferLine.Quantity);
             ItemJournalLine.Validate("Variant Code", TransferLine."Variant Code");
             ItemJournalLine.Modify();
-            CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
+            Codeunit.Run(Codeunit::"Item Jnl.-Post Batch", ItemJournalLine);
 
             // add bin to line
             TransferLine.Validate("Transfer-To Bin Code", Bin.Code);
@@ -825,11 +825,11 @@ codeunit 92011 "BET FN Transfer Documents"
 
         // [THEN] Es dürfen nur Posten für die 1. Transfer Line gebucht sein
         ItemLedgerEntry.Reset();
-        if not Assert.Compare(ILECountBeforePosting + 2, ILECountAfterPosting) THEN // 1 transfer line -> 2 Posten (Ausgang/Eingang)
+        if not Assert.Compare(ILECountBeforePosting + 2, ILECountAfterPosting) then // 1 transfer line -> 2 Posten (Ausgang/Eingang)
             Error('Anzahl Posten abweichend');
 
         WarehouseEntry.Reset();
-        if not Assert.Compare(WhseEntryCountBeforePosting + 1, WhseEntryCountAfterPosting) THEN // 1 transfer line -> 1 Posten (nur Eingang)
+        if not Assert.Compare(WhseEntryCountBeforePosting + 1, WhseEntryCountAfterPosting) then // 1 transfer line -> 1 Posten (nur Eingang)
             Error('Anzahl Posten abweichend');
     end;
 
@@ -869,7 +869,7 @@ codeunit 92011 "BET FN Transfer Documents"
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
 
-        if IsInitialized_G THEN
+        if IsInitialized_G then
             exit;
 
         // Create FN Demo Data

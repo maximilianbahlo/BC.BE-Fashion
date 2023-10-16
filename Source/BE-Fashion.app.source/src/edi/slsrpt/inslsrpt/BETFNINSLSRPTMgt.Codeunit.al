@@ -638,7 +638,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, EDIPartner_LT.FieldCaption("SLSRPT Invoice Posting Date"));
                 /* statt:
                 INSLSRPTHeader_PT."Has Error" := true;
-                INSLSRPTHeader_PT."Error Text" := StrSubstNo(Text006_L,EDIPartner_LT.FIELDCAPTION("SLSRPT Invoice Posting Date"));
+                INSLSRPTHeader_PT."Error Text" := StrSubstNo(Text006_L,EDIPartner_LT.FieldCaption("SLSRPT Invoice Posting Date"));
                 exit(false);
                 */
                 // ... beterna BL 30.07.2018

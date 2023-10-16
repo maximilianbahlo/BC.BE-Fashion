@@ -227,7 +227,7 @@ table 5594117 "BET FN Restacking Inbound"
                     RestackingInboundQuantity_LT.SetRange("To-Location Code", "Add. To-Location Code");
                     RestackingInboundQuantity_LT.SetRange("Item No.", "Item No.");
                     RestackingInboundQuantity_LT.SetRange(Colour, Colour);
-                    if not RestackingInboundQuantity_LT.IsEmpty then
+                    if not RestackingInboundQuantity_LT.IsEmpty() then
                         Error(InboundLocationExists_Err, "Add. To-Location Code", "Item No.", Colour, "From-Location Code");
                 end;
             end;
@@ -326,8 +326,8 @@ table 5594117 "BET FN Restacking Inbound"
         RestackingScanRequest_LT.SetRange("Document No.", "Document No.");
         RestackingScanRequest_LT.SetRange("From Location Code", "From-Location Code");
         RestackingScanRequest_LT.SetRange("To Location Code", "To-Location Code");
-        if not RestackingScanRequest_LT.IsEmpty then
-            Error(DeleteNotAllowed_Err, TableCaption, GetPosition(), RestackingScanRequest_LT.TableCaption);
+        if not RestackingScanRequest_LT.IsEmpty() then
+            Error(DeleteNotAllowed_Err, TableCaption(), GetPosition(), RestackingScanRequest_LT.TableCaption());
 
         Validate("To Ignore", true); // für Update der Splitmengen
 

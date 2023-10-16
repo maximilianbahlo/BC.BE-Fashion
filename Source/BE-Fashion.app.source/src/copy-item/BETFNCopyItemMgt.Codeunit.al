@@ -129,7 +129,7 @@ codeunit 5079222 "BET FN Copy Item Mgt"
                 ItemVariant2.Reset();
                 ItemVariant2.SetRange("Item No.", ToItemNo);
                 ItemVariant2.SetRange("Code", ItemVariant."Code");
-                if ItemVariant2.IsEmpty then begin
+                if ItemVariant2.IsEmpty() then begin
                     PriceListLine.Reset();
                     PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
                     PriceListLine.SetRange("Asset No.", ToItemNo);

@@ -189,7 +189,7 @@ codeunit 92000 "BET FN Library - Sales"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         BETFNOrderType.Init();
-        BETFNOrderType.Code := LibraryUtility.GenerateRandomCode(BETFNOrderType.FIELDNO(Code), Database::"BET FN Order Type");
+        BETFNOrderType.Code := LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo(Code), Database::"BET FN Order Type");
         BETFNOrderType.Type := BETFNOrderType.Type::Sale;
         BETFNOrderType.Insert();
 
@@ -208,7 +208,7 @@ codeunit 92000 "BET FN Library - Sales"
     procedure CreateTypeOfSendDocument_FN(var BETFNTypeofSendDocument: Record "BET FN Type Of Send Document"; Type: Option Invoice,"Cr.Memo"; InPackage: Boolean; Letter: Boolean; EMail: Boolean; EDI: Boolean)
     begin
         BETFNTypeofSendDocument.Init();
-        BETFNTypeofSendDocument.Code := LibraryUtility.GenerateRandomCode(BETFNTypeofSendDocument.FIELDNO(Code), Database::"BET FN Type Of Send Document");
+        BETFNTypeofSendDocument.Code := LibraryUtility.GenerateRandomCode(BETFNTypeofSendDocument.FieldNo(Code), Database::"BET FN Type Of Send Document");
         BETFNTypeofSendDocument.Type := Type;
         BETFNTypeofSendDocument."In Package" := InPackage;
         BETFNTypeofSendDocument.Letter := Letter;
@@ -223,7 +223,7 @@ codeunit 92000 "BET FN Library - Sales"
     procedure CreateCustomerBlockReason(var BETFNCustomerBlockReason: Record "BET FN Customer Block Reason"; BlockOrder: Boolean; BlockAllocation_P: Boolean; BlockShipment_P: Boolean; CustomerBlock_P: Integer)
     begin
         BETFNCustomerBlockReason.Init();
-        BETFNCustomerBlockReason.Code := LibraryUtility.GenerateRandomCode(BETFNCustomerBlockReason.FIELDNO(Code), Database::"BET FN Customer Block Reason");
+        BETFNCustomerBlockReason.Code := LibraryUtility.GenerateRandomCode(BETFNCustomerBlockReason.FieldNo(Code), Database::"BET FN Customer Block Reason");
         BETFNCustomerBlockReason."Block Order" := BlockOrder;
         BETFNCustomerBlockReason."Block Allocation" := BlockAllocation_P;
         BETFNCustomerBlockReason."Block Shipment" := BlockShipment_P;
@@ -240,7 +240,7 @@ codeunit 92000 "BET FN Library - Sales"
         BETFNCommission: Record "BET FN Commission";
     begin
         BETFNAgent.Init();
-        BETFNAgent.Code := LibraryUtility.GenerateRandomCode(BETFNAgent.FIELDNO(Code), Database::"BET FN Agent");
+        BETFNAgent.Code := LibraryUtility.GenerateRandomCode(BETFNAgent.FieldNo(Code), Database::"BET FN Agent");
         BETFNAgent.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(BETFNAgent.Description)), 1, MaxStrLen(BETFNAgent.Description));
         BETFNAgent."Commission %" := LibraryRandom.RandInt(99); // 1% - 99%
         BETFNAgent."Commission Code" := BETFNCommission.Code;
@@ -257,8 +257,8 @@ codeunit 92000 "BET FN Library - Sales"
     procedure CreateCommission(var BETFNCommission: Record "BET FN Commission")
     begin
         BETFNCommission.Init();
-        BETFNCommission.Code := LibraryUtility.GenerateRandomCode(BETFNCommission.FIELDNO(Code), Database::"BET FN Commission");
-        BETFNCommission.Description := CopyStr(LibraryRandom.RandText(MAXSTRLEN(BETFNCommission.Description)), 1, MaxStrLen(BETFNCommission.Description));
+        BETFNCommission.Code := LibraryUtility.GenerateRandomCode(BETFNCommission.FieldNo(Code), Database::"BET FN Commission");
+        BETFNCommission.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(BETFNCommission.Description)), 1, MaxStrLen(BETFNCommission.Description));
         BETFNCommission.Insert();
     end;
 
@@ -429,7 +429,7 @@ codeunit 92000 "BET FN Library - Sales"
                     ItemJournalLine.Validate("Bin Code", Bin.Code);
                 end;
                 ItemJournalLine.Modify();
-                CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
+                Codeunit.Run(Codeunit::"Item Jnl.-Post Batch", ItemJournalLine);
             end;
             CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, Quantity, 0);
         end;
@@ -494,7 +494,7 @@ codeunit 92000 "BET FN Library - Sales"
             LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, Item."No.", SalesHeader."BET FN Transfer Cust Loc Code", '', Quantity);
             ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
             ItemJournalLine.Modify();
-            CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
+            Codeunit.Run(Codeunit::"Item Jnl.-Post Batch", ItemJournalLine);
 
             CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, Quantity, 0);
             SalesLine.Validate("Return Reason Code", ReturnReason.Code);

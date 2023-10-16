@@ -178,7 +178,7 @@ codeunit 5232723 "BET FN Shpg Agt Lbl PCH"
             //      SalLine_GTT.SetRange("Entry No.",SalHeader_GTT."Entry No.");
             //      SalLine_GTT.SetFilter("Shipment Number",'<>%1',' ');
             //      if SalLine_GTT.IsEmpty() then
-            //        Error(Text001_L,MsgType_P,SalLine_GTT.FIELDCAPTION(SalLine_GTT."Shipment Number"));
+            //        Error(Text001_L,MsgType_P,SalLine_GTT.FieldCaption(SalLine_GTT."Shipment Number"));
             // end;
             'ReadBasicServices':
                 TempSalHeader_GTT.TestField("Shipping Agent Code");

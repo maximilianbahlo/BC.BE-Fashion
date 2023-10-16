@@ -378,7 +378,7 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
             EDIExportLine_LT.EAN := EDIExportEntry_LT.EAN;
 
             //beterna TSC 22.08.2017...
-            //EDIExportLine_LT.Quantity := ABS(EDIExportEntry_LT.Quantity);
+            //EDIExportLine_LT.Quantity := Abs(EDIExportEntry_LT.Quantity);
 
             case EDIExportHeader_PT."OUT INVRPT Type" of
                 EDIExportHeader_PT."OUT INVRPT Type"::Transfer:

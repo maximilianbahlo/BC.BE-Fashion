@@ -274,7 +274,7 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
             OUTRECADVLine_LT.Reset();
             OUTRECADVLine_LT.SetRange("Document No.",TempOUTRECADVHeader_GTT."No.");
             if OUTRECADVLine_LT.Find('-') then begin
-              Count_L := OUTRECADVLine_LT.COUNT;
+              Count_L := OUTRECADVLine_LT.Count();
               Index_L := 0;
               repeat
                 Line_L := '';
@@ -294,7 +294,7 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
                 File_L.Write(Line_L);
         
                 Index_L := Index_L + 1;
-                Window_L.Update(1,ROUND(Index_L / Count_L * 10000,1));
+                Window_L.Update(1,Round(Index_L / Count_L * 10000,1));
               until OUTRECADVLine_LT.Next() = 0;
             end;
         

@@ -474,7 +474,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
         TransferLine.SetFilter("Outstanding Quantity", '>0');
         TransferLine.SetRange("Derived From Line No.", 0);
         TransferLine.LockTable();
-        if TransferLine.IsEmpty then
+        if TransferLine.IsEmpty() then
             Error(NoRejectionMsg, TransferHeader."No.");
 
         exit(false)

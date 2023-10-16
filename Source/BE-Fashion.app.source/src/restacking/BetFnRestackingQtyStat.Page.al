@@ -206,13 +206,13 @@ page 5594121 "BET FN Restacking Qty. Stat."
 
         if RestackingInboundQuantity_LT.FindSet() then begin
             Dia_L.Open(CalcValues_Lbl);
-            TotalCount_L := RestackingInboundQuantity_LT.Count;
-            LastUpdate_L := CurrentDateTime;
+            TotalCount_L := RestackingInboundQuantity_LT.Count();
+            LastUpdate_L := CurrentDateTime();
             repeat
                 ActCount_L += 1;
                 if (CurrentDateTime - LastUpdate_L) > 150 then begin
                     Dia_L.Update(1, Round((ActCount_L * TotalCount_L) / 10000, 1));
-                    LastUpdate_L := CurrentDateTime;
+                    LastUpdate_L := CurrentDateTime();
                 end;
                 WriteEntry(RestackingInboundQuantity_LT, FromLocation_P);
             until RestackingInboundQuantity_LT.Next() = 0;
@@ -297,7 +297,7 @@ page 5594121 "BET FN Restacking Qty. Stat."
             OutQty_LT.SetRange("From-Location Code", InQty_PT."From-Location Code");
             OutQty_LT.SetRange("Variant Code", '');
 
-            if not OutQty_LT.IsEmpty then begin
+            if not OutQty_LT.IsEmpty() then begin
                 OutQty_LT.CalcSums(Inventory);
                 Inv_L[1] := OutQty_LT.Inventory;
                 /*

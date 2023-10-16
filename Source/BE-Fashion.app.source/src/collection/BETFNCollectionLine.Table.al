@@ -574,7 +574,7 @@ table 5138709 "BET FN Collection Line"
     begin
         // BEDAV USC 29.08.13...
         // statt:
-        // CollLine_PT.CALCFIELDS(CollLine_PT."Nos. of Items");
+        // CollLine_PT.CalcFields(CollLine_PT."Nos. of Items");
         // if (CollLine_PT."Nos. Styles" > 0 ) and (CollLine_PT."Nos. Styles" > CollLine_PT."Nos. of Items") then
         // i := CollLine_PT."Nos. Items planned" - CollLine_PT."Nos. of Items";
         NosItemsCreated_L := 0;

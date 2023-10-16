@@ -454,7 +454,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                     /*
                     // BEDAV USC 17.11.14...
                     // statt:
-                    // CALCFIELDS("Outst. Qty. in Warehouse");
+                    // CalcFields("Outst. Qty. in Warehouse");
                     // Validate("Canceled Quantity","Canceled Quantity" + "Outstanding Quantity" - "Outst. Qty. in Warehouse");
 
                     // wenn WA vorhanden, dann darf keine Stornierung möglich sein

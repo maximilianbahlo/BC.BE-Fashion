@@ -75,7 +75,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
         addafter("Order Date")
         {
-            field("BET FN Shipment Date"; rec."Shipment Date")
+            field("BET FN Shipment Date"; Rec."Shipment Date")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Last Shipment Date.';

@@ -57,8 +57,8 @@ codeunit 92028 "BET FN Item Desc Sync"
         BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 5);
 
         // [WHEN] Change item description
-        Description := copystr(LibraryRandom.RandText(MAXSTRLEN(Item.Description)), 1, MaxStrLen(Item.Description));
-        Description2 := copystr(LibraryRandom.RandText(MAXSTRLEN(Item."Description 2")), 1, MaxStrLen(Item."Description 2"));
+        Description := CopyStr(LibraryRandom.RandText(MaxStrLen(Item.Description)), 1, MaxStrLen(Item.Description));
+        Description2 := CopyStr(LibraryRandom.RandText(MaxStrLen(Item."Description 2")), 1, MaxStrLen(Item."Description 2"));
         Item.Validate(Description, Description);
         Item.Validate("Description 2", Description2);
         Item.Modify();
@@ -100,8 +100,8 @@ codeunit 92028 "BET FN Item Desc Sync"
         // [WHEN] Change item description
         OriginDescription := Item.Description;
         OriginDescription2 := Item."Description 2";
-        Item.Validate(Description, copystr(LibraryRandom.RandText(MAXSTRLEN(Item.Description)), 1, MaxStrLen(Item.Description)));
-        Item.Validate("Description 2", copystr(LibraryRandom.RandText(MAXSTRLEN(Item."Description 2")), 1, MaxStrLen(Item."Description 2")));
+        Item.Validate(Description, CopyStr(LibraryRandom.RandText(MaxStrLen(Item.Description)), 1, MaxStrLen(Item.Description)));
+        Item.Validate("Description 2", CopyStr(LibraryRandom.RandText(MaxStrLen(Item."Description 2")), 1, MaxStrLen(Item."Description 2")));
         Item.Modify();
 
         // [THEN] description must be synced to item variant description
@@ -137,8 +137,8 @@ codeunit 92028 "BET FN Item Desc Sync"
 
         // [WHEN] Change description on first item variant
         ItemVariant.Get(Item."No.", '1');
-        ItemVariant.Validate(Description, copystr(LibraryRandom.RandText(MAXSTRLEN(ItemVariant.Description)), 1, MaxStrLen(ItemVariant.Description)));
-        ItemVariant.Validate("Description 2", copystr(LibraryRandom.RandText(MAXSTRLEN(ItemVariant."Description 2")), 1, MaxStrLen(ItemVariant."Description 2")));
+        ItemVariant.Validate(Description, CopyStr(LibraryRandom.RandText(MaxStrLen(ItemVariant.Description)), 1, MaxStrLen(ItemVariant.Description)));
+        ItemVariant.Validate("Description 2", CopyStr(LibraryRandom.RandText(MaxStrLen(ItemVariant."Description 2")), 1, MaxStrLen(ItemVariant."Description 2")));
         ItemVariant.Modify();
 
         // [THEN] Two Correction Entry Item must exist
@@ -165,7 +165,7 @@ codeunit 92028 "BET FN Item Desc Sync"
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
 
-        if isInitialized THEN
+        if isInitialized then
             exit;
 
         // Create FN Demo Data

@@ -437,7 +437,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
         BETFNDialogMgt.CloseDialog();
 
         Rec.Reset();
-        if not Rec.IsEmpty then // Necessary check for the tile, if the number of Open/Closed entries is 0, the page should open but show nothing
+        if not Rec.IsEmpty() then // Necessary check for the tile, if the number of Open/Closed entries is 0, the page should open but show nothing
             Rec.FindSet();
     end;
 

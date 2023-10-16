@@ -96,7 +96,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                         TempOUTPRICATHeaderTemp_LTT.DeleteAll();
                     end;
 
-                    if not TempOUTPRICATHeaderTemp_LTT.get(TempOUTPRICATHeaderTemp_GTT."No.") then begin
+                    if not TempOUTPRICATHeaderTemp_LTT.Get(TempOUTPRICATHeaderTemp_GTT."No.") then begin
                         TempOUTPRICATHeaderTemp_LTT.Init();
                         TempOUTPRICATHeaderTemp_LTT."No." := TempOUTPRICATHeaderTemp_GTT."No.";
                         TempOUTPRICATHeaderTemp_LTT."ID Receiver" := TempOUTPRICATHeaderTemp_GTT."ID Receiver";

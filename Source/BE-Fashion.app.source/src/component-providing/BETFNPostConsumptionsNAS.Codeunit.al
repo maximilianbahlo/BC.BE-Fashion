@@ -23,7 +23,7 @@ codeunit 5079391 "BET FN Post Consumptions NAS"
             BETFNPostConsumptions.SetRange("Purch. Rcpt. No.", ReceiptNoGlobal);
         if BETFNPostConsumptions.FindSet(false) then
             repeat
-                //BETFNPostConsumptions2.LOCKTABLE;
+                //BETFNPostConsumptions2.LockTable();
                 BETFNPostConsumptions2.Get(BETFNPostConsumptions."Purch. Rcpt. No.");
                 Clear(BETFNPostingCompProvMgt);
                 if not Codeunit.Run(Codeunit::"BET FN Posting Comp Prov Mgt", BETFNPostConsumptions2) then begin

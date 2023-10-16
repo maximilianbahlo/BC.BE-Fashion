@@ -113,7 +113,7 @@ codeunit 5079283 "BET FN Combine Documents Mgt."
     /// <param name="BETFNCombineDocumentsPlan">Record to be updated.</param>
     local procedure UpdateAfterExecution(var BETFNCombineDocumentsPlan: Record "BET FN Combine Documents Plan.")
     begin
-        BETFNCombineDocumentsPlan."Last Execution" := CurrentDateTime;
+        BETFNCombineDocumentsPlan."Last Execution" := CurrentDateTime();
         if BETFNCombineDocumentsPlan."Next Execution Date" < WorkDate() then
             BETFNCombineDocumentsPlan."Next Execution Date" := WorkDate();
 

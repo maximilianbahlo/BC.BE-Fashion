@@ -391,7 +391,7 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
     begin
         NewDateTime := InitDateTime;
         DateTimeDialog.SetDateTime(RoundDateTime(InitDateTime, 1000));
-        if DateTimeDialog.RunModal() = ACTION::OK then
+        if DateTimeDialog.RunModal() = Action::OK then
             NewDateTime := DateTimeDialog.GetDateTime();
         exit(NewDateTime);
     end;

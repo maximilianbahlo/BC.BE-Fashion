@@ -251,7 +251,7 @@ page 5138656 "BET FN Scenario Dimension Line"
         CurrPage.SetSelectionFilter(ScenarioDimensionLine_LT);
         ScenarioDimensionLine_LT.CopyFilters(Rec);
         ScenarioDimensionLine_LT.MarkedOnly(true);
-        //Message('markiert: \%1', ScenarioDimensionLine_LT.COUNT);
+        //Message('markiert: \%1', ScenarioDimensionLine_LT.Count());
 
         ScenarioDimensionLine_LT.SetRange(Active, false);
         if ScenarioDimensionLine_LT.IsEmpty() then begin

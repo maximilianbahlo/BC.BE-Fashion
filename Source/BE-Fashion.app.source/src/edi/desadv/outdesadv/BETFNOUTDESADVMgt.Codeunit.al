@@ -100,7 +100,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                         TempOUTDESADVHeaderTemp_LTT.DeleteAll();
                     end;
 
-                    if not TempOUTDESADVHeaderTemp_LTT.get(TempOUTDESADVHeader_GTT."No.") then begin
+                    if not TempOUTDESADVHeaderTemp_LTT.Get(TempOUTDESADVHeader_GTT."No.") then begin
                         TempOUTDESADVHeaderTemp_LTT.Init();
                         TempOUTDESADVHeaderTemp_LTT."No." := TempOUTDESADVHeader_GTT."No.";
                         TempOUTDESADVHeaderTemp_LTT."ID Receiver" := TempOUTDESADVHeader_GTT."ID Receiver";

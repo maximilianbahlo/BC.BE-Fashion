@@ -218,7 +218,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         Bin_LT.LockTable();
         Bin_LT.Get(MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code");
         Bin_LT."BET FN Last Physical Invt Date" := WorkDate();
-        Bin_LT."BET FN Last Physical Invt Time" := Time;
+        Bin_LT."BET FN Last Physical Invt Time" := Time();
         Bin_LT."BET FN Last Physical Invt User" := UserId();
         Bin_LT.Modify();
 
@@ -384,7 +384,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         PhysInvtRecordHeader_LT."Recording No." := 0;
         PhysInvtRecordHeader_LT."BET FN User Recorded" := UserId();
         PhysInvtRecordHeader_LT."Date Recorded" := WorkDate();
-        PhysInvtRecordHeader_LT."Time Recorded" := Time;
+        PhysInvtRecordHeader_LT."Time Recorded" := Time();
         PhysInvtRecordHeader_LT."Allow Recording Without Order" := true;
         PhysInvtRecordHeader_LT.Insert(true);
         MDEProcess_PT."Phys. Inventory Recording No." := PhysInvtRecordHeader_LT."Recording No.";

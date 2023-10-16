@@ -110,7 +110,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader."Document Location Code" := TransferHeader."Transfer-from Code";
         ScanCheckHeader."New Document Location Code" := TransferHeader."Transfer-to Code";
         ScanCheckHeader."Store Location Code" := TransferHeader."Transfer-from Code";
-        ScanCheckHeader."Only Qty. Recorded avail." := TransferLine.IsEmpty;
+        ScanCheckHeader."Only Qty. Recorded avail." := TransferLine.IsEmpty();
         ScanCheckHeader."Origin Source Type" := TransferHeader."BET FN Source Type";
         ScanCheckHeader."Origin Source Type2" := TransferHeader."BET FN Source Type2";
         ScanCheckHeader."Origin Source No." := TransferHeader."BET FN Source No";
@@ -201,7 +201,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader."Document Location Code" := TransferReceiptHeader."Transfer-from Code";
         ScanCheckHeader."New Document Location Code" := TransferReceiptHeader."Transfer-to Code";
         ScanCheckHeader."Store Location Code" := TransferReceiptHeader."Transfer-to Code";
-        ScanCheckHeader."Only Qty. Recorded avail." := TransferReceiptLine.IsEmpty;
+        ScanCheckHeader."Only Qty. Recorded avail." := TransferReceiptLine.IsEmpty();
         ScanCheckHeader.Modify();
 
         if TransferReceiptLine.FindSet() then
@@ -261,7 +261,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         ScanCheckHeader."Document Location Code" := WarehouseReceiptHeader."Location Code";
         ScanCheckHeader."Store Location Code" := WarehouseReceiptHeader."Location Code";
-        ScanCheckHeader."Only Qty. Recorded avail." := WarehouseReceiptLine.IsEmpty;
+        ScanCheckHeader."Only Qty. Recorded avail." := WarehouseReceiptLine.IsEmpty();
         if WarehouseReceiptHeader."BET FN Source Type" = Database::"Purchase Line" then
             ScanCheckHeader."Vendor Shipment No." := WarehouseReceiptHeader."Vendor Shipment No.";
         ScanCheckHeader."Origin Source Type" := WarehouseReceiptHeader."BET FN Source Type";
@@ -357,7 +357,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         ScanCheckHeader."Document Location Code" := PhysInvtRecordHeader."Location Code";
         ScanCheckHeader."Store Location Code" := PhysInvtRecordHeader."Location Code";
-        ScanCheckHeader."Only Qty. Recorded avail." := PhysInvtRecordLine.IsEmpty;
+        ScanCheckHeader."Only Qty. Recorded avail." := PhysInvtRecordLine.IsEmpty();
         ScanCheckHeader.Modify();
 
         if PhysInvtRecordLine.FindSet() then
@@ -1511,7 +1511,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         if not ScanCheckLine.FindSet(true) then
             Error(NotScannedErr);
 
-        if (ScanCheckHeader."Vendor Shipment No." <> '') AND WarehouseReceiptHeader.get(ScanCheckHeader."Source No.") AND
+        if (ScanCheckHeader."Vendor Shipment No." <> '') AND WarehouseReceiptHeader.Get(ScanCheckHeader."Source No.") AND
            (ScanCheckHeader."Vendor Shipment No." <> WarehouseReceiptHeader."Vendor Shipment No.") and
            (WarehouseReceiptHeader."BET FN Source Type" = Database::"Purchase Line") then begin
             WarehouseReceiptHeader.Validate("Vendor Shipment No.", ScanCheckHeader."Vendor Shipment No.");
@@ -1594,8 +1594,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         // ScanCheckLine_LT.SetFilter("Qty. Recorded",'<>%1',0);
         // ScanCheckLine_LT.SetRange("Line processed",false);
         // if ScanCheckLine_LT.FindSet(true,false) then begin
-        //  CLEAR(DialogMgt_LC);
-        //  DialogMgt_LC.OpenDialog(ScanCheckLine_LT.COUNT,Text002_L);
+        //  Clear(DialogMgt_LC);
+        //  DialogMgt_LC.OpenDialog(ScanCheckLine_LT.Count(),Text002_L);
         //  repeat
         //    CreatePrintjob_LC.InsertItemToPrintjob(Printjob_LT,ScanCheckLine_LT."Item No.",ScanCheckHeader_PT."Store Location Code",ScanCheckLine_LT.Colour,ScanCheckLine_LT."Size Run",
         //                                           ScanCheckLine_LT.Size,1,ScanCheckLine_LT."Qty. Recorded");

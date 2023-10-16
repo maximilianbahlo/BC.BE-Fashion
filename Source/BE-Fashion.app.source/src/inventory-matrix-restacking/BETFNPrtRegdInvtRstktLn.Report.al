@@ -219,14 +219,14 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
           PDFSetup_LT.TestField("PDF Max Trial");
           File_Name_L := StrSubstNo(PDFSetup_LT."PDF String Print Reg. Restack",
                                     (FromLocation_GT.Code + USERID),  // + DELCHR(Format(Time()),'=',':')) Wunsch Jarsinski JH 070909
-                                    DELCHR(FORMAT(WORKDATE),'=','.'));
+                                    DELCHR(Format(WORKDATE),'=','.'));
           SingelFileName_L := File_Name_L;
           while StrPos(SingelFileName_L,'\') > 0 do
             SingelFileName_L := CopyStr(SingelFileName_L,StrPos(SingelFileName_L,'\')+1);
         
           SingelFileNameArch_L := 'Umschichtung_' + FromLocation_GT.Code + USERID + '_'
                                                   + DELCHR(Format(Time()),'=',':') + '_'
-                                                  + DELCHR(FORMAT(WORKDATE),'=','.')
+                                                  + DELCHR(Format(WORKDATE),'=','.')
                                                   + '.pdf';
           MaxTrials_L := PDFSetup_LT."PDF Max Trial";
           Time1_L := TIME;
@@ -243,36 +243,36 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
             CR := 13;
         
             Mail_LC.AddBodyline(Text70099D);
-            Mail_LC.AddBodyline(FORMAT(CR));
-            Mail_LC.AddBodyline(FORMAT(CR));
+            Mail_LC.AddBodyline(Format(CR));
+            Mail_LC.AddBodyline(Format(CR));
             Mail_LC.AddBodyline(Text70100D + USERID);
-            Mail_LC.AddBodyline(FORMAT(CR));
-            Mail_LC.AddBodyline(FORMAT(CR));
+            Mail_LC.AddBodyline(Format(CR));
+            Mail_LC.AddBodyline(Format(CR));
             Mail_LC.AddBodyline(Text70101D);
             //Mail_LC.AddBodyline(Text70102D);
-            Mail_LC.AddBodyline(FORMAT(CR));
-            Mail_LC.AddBodyline(FORMAT(CR));
+            Mail_LC.AddBodyline(Format(CR));
+            Mail_LC.AddBodyline(Format(CR));
             CompanyInfoLoc.Get();
             Mail_LC.AddBodyline('       ' + FromLocation_GT.Name +'       (' + FromLocation_GT.Code+')');
-            Mail_LC.AddBodyline(FORMAT(CR));
-            Mail_LC.AddBodyline(FORMAT(CR));
+            Mail_LC.AddBodyline(Format(CR));
+            Mail_LC.AddBodyline(Format(CR));
             Mail_LC.AddBodyline('       ' + FromLocation_GT.Address);
-            Mail_LC.AddBodyline(FORMAT(CR));
+            Mail_LC.AddBodyline(Format(CR));
             Mail_LC.AddBodyline('       ' + FromLocation_GT.City + ' ' + FromLocation_GT."Post Code");
-            Mail_LC.AddBodyline(FORMAT(CR));
+            Mail_LC.AddBodyline(Format(CR));
             CountryLoc.Get(CompanyInfoLoc."Country/Region Code");
             Mail_LC.AddBodyline('       ' + CountryLoc.Name);
-            Mail_LC.AddBodyline(FORMAT(CR));
-            Mail_LC.AddBodyline(FORMAT(CR));
-            Mail_LC.AddBodyline(FORMAT(CR));
+            Mail_LC.AddBodyline(Format(CR));
+            Mail_LC.AddBodyline(Format(CR));
+            Mail_LC.AddBodyline(Format(CR));
            //Mail_LC.AddBodyline(Text70103D);    // Wunsch Jarsinski JH 070909
            // Mail_LC.AddBodyline(Text70104D);
            // Mail_LC.AddBodyline(Text70105D);
-            Mail_LC.AddBodyline(FORMAT(CR));
-            Mail_LC.AddBodyline(FORMAT(CR));
-            Mail_LC.AddBodyline(FORMAT(CR));
+            Mail_LC.AddBodyline(Format(CR));
+            Mail_LC.AddBodyline(Format(CR));
+            Mail_LC.AddBodyline(Format(CR));
             Mail_LC.AddBodyline(Text70106D + '   ' + USERID);
-            Mail_LC.AddBodyline(FORMAT(CR));
+            Mail_LC.AddBodyline(Format(CR));
         
             if Mail_LC.NewMessage(FromLocation_GT."E-Mail",
                                   '',

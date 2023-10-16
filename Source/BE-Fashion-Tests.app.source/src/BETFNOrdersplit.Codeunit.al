@@ -401,7 +401,7 @@ codeunit 92043 "BET FN Order Split"
         PurchaseHeader.DontNotifyCurrentUserAgain(PurchaseHeader.GetModifyPayToVendorAddressNotificationId());
 
         // Lazy Setup.
-        if isInitialized THEN
+        if isInitialized then
             exit;
 
         // Create FN Demo Data

@@ -17,7 +17,7 @@ codeunit 5232699 "BET FN OLAP Setup Wizard"
         Language: Codeunit Language;
         CurrentGlobalLanguage: Integer;
     begin
-        CurrentGlobalLanguage := GlobalLanguage;
+        CurrentGlobalLanguage := GlobalLanguage();
         GuidedExperienceAssistedSetup.InsertAssistedSetup(SetupTxt, SetupTxt, SetupTxt, 1000, ObjectType::Page, Page::"BET FN OLAP Setup Wizard",
         "Assisted Setup Group"::"BET FN Setup BE OLAP", '', "Video Category"::Uncategorized, '');
         GlobalLanguage(Language.GetDefaultApplicationLanguageId());

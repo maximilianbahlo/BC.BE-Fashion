@@ -1420,7 +1420,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
             TempBETFNMDEProcess."Next Container Pic. For Pick" := BETFNPickingCarriageLine.Picture; // reicht das?
                                                                                                     //  if not MDEProcess_GTT.Insert then
                                                                                                     //    MDEProcess_GTT.Modify();
-                                                                                                    //MDEProcess_PTT.CALCFIELDS("Next Container Pic. For Pick");
+                                                                                                    //MDEProcess_PTT.CalcFields("Next Container Pic. For Pick");
     end;
 
     #region Statistic

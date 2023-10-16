@@ -953,14 +953,14 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
         // Prüfen, ob ein gütliger Brutto EK-Preis enthalten ist
         /*
-        if Evaluate(DecimalBuffer_L,EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Gross Price")) AND
-           ((DecimalBuffer_L > 0) OR  (NOT Vendor_LT."Prices Including VAT"))
+        if Evaluate(DecimalBuffer_L,EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Gross Price")) and
+           ((DecimalBuffer_L > 0) or (not Vendor_LT."Prices Including VAT"))
         then
           ININVOICLine_PT."Gross Price (internal)" := DecimalBuffer_L
         else begin
           ININVOICLine_PT."Has Error" := true;
           EDIMgt_LC.CreateAssignedErrorCode(Database::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
-                                              EDIErrorCodesSetup_LT."Error in Lines",StrSubstNo(Text002_L,ININVOICLine_PT.FIELDCAPTION("Gross Price"),ININVOICLine_PT."Gross Price"),ININVOICLine_PT.FIELDCAPTION("Gross Price"));
+                                              EDIErrorCodesSetup_LT."Error in Lines",StrSubstNo(Text002_L,ININVOICLine_PT.FieldCaption("Gross Price"),ININVOICLine_PT."Gross Price"),ININVOICLine_PT.FieldCaption("Gross Price"));
         end;
         */
 

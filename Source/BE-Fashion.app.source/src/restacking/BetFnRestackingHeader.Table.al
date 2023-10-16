@@ -109,43 +109,43 @@ table 5594111 "BET FN Restacking Header"
                     Status::"Outbound Qty. calc.":
                         begin
                             "Update outbound Qty. Date" := WorkDate();
-                            "Update outbound Qty. Time" := Time;
+                            "Update outbound Qty. Time" := Time();
                             "Update outbound by user" := UserId();
                         end;
                     Status::"Inbound Qty. calc.":
                         begin
                             "Update inbound Qty. Date" := WorkDate();
-                            "Update inbound Qty. Time" := Time;
+                            "Update inbound Qty. Time" := Time();
                             "Update inbound by user" := UserId();
                         end;
                     Status::Released:
                         begin
                             "Released Date" := WorkDate();
-                            "Released Time" := Time;
+                            "Released Time" := Time();
                             "Released by user" := UserId();
 
                             RestackingScanRequest_LT.Reset();
                             RestackingScanRequest_LT.SetRange("Document No.", "No.");
                             RestackingScanRequest_LT.SetRange("Automatic Doc. finished", true);
-                            if not RestackingScanRequest_LT.IsEmpty then
+                            if not RestackingScanRequest_LT.IsEmpty() then
                                 RestackingScanRequest_LT.ModifyAll("Document finished", false);
                             RestackingScanRequest_LT.SetRange("Automatic Doc. finished");
-                            if not RestackingScanRequest_LT.IsEmpty then
+                            if not RestackingScanRequest_LT.IsEmpty() then
                                 RestackingScanRequest_LT.ModifyAll("Automatic Doc. finished", false);
                         end;
                     Status::Finished:
                         begin
                             "Finished Date" := WorkDate();
-                            "Finished Time" := Time;
+                            "Finished Time" := Time();
                             "Finished by user" := UserId();
 
                             RestackingScanRequest_LT.Reset();
                             RestackingScanRequest_LT.SetRange("Document No.", "No.");
                             RestackingScanRequest_LT.SetRange("Document finished", false);
-                            if not RestackingScanRequest_LT.IsEmpty then
+                            if not RestackingScanRequest_LT.IsEmpty() then
                                 RestackingScanRequest_LT.ModifyAll("Automatic Doc. finished", true);
                             RestackingScanRequest_LT.SetRange("Document finished");
-                            if not RestackingScanRequest_LT.IsEmpty then
+                            if not RestackingScanRequest_LT.IsEmpty() then
                                 RestackingScanRequest_LT.ModifyAll("Document finished", true);
                         end;
                     else
@@ -460,7 +460,7 @@ table 5594111 "BET FN Restacking Header"
             "Ending Date Sales Rate" := WorkDate();
 
         "Created Date" := WorkDate();
-        "Created Time" := Time;
+        "Created Time" := Time();
         "Created by user" := UserId();
 
         if not UserSetup_LT.Get(UserId()) then

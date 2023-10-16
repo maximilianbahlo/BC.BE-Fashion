@@ -75,12 +75,12 @@ codeunit 92023 "BET FN Label Print Job"
 
         BETFNLabelPrintJobLine.Reset();
         BETFNLabelPrintJobLine.SetRange("Document No.", BETFNLabelPrintJobHeader2."No.");
-        if not BETFNLabelPrintJobLine.IsEmpty then
+        if not BETFNLabelPrintJobLine.IsEmpty() then
             Error(DelIncompleteErr);
 
         BETFNLabelPrintJobTrkgLn.Reset();
         BETFNLabelPrintJobTrkgLn.SetRange("Document No.", BETFNLabelPrintJobHeader2."No.");
-        if not BETFNLabelPrintJobTrkgLn.IsEmpty then
+        if not BETFNLabelPrintJobTrkgLn.IsEmpty() then
             Error(DelIncompleteErr);
     end;
 

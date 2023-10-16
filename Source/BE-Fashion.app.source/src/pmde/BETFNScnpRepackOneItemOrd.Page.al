@@ -670,11 +670,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                 end;
             //WA wird über EAN Scan und Paket ermittelt, da N WAs drin stecken
             //      if not CheckWhseShipment then
-            //        Exit(false);
+            //        exit(false);
             //      if not CheckPackageType then
-            //        Exit(false);
+            //        exit(false);
             //      if not CheckPackage then
-            //        Exit(false);
+            //        exit(false);
             4: // Gewicht
                 begin
                     if EAN_GT.Code = '' then begin
@@ -825,7 +825,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             CommentLine_LT.SetRange("Table Name", CommentLine_LT."Table Name"::Customer);
             CommentLine_LT.SetRange("No.", Customer_GT."No.");
             CommentLine_LT.SetRange("BET FN Picking Document", true);
-            ShowCustShipComments_G := not CommentLine_LT.IsEmpty;
+            ShowCustShipComments_G := not CommentLine_LT.IsEmpty();
         end;
     end;
 
@@ -910,13 +910,13 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     Clear(WarehouseShipmentHeader_GT);
                     Clear(Customer_GT);
                     Clear(ShippingUnit_GT);
-                    //CLEAR(PackageHeader_GT);
+                    //Clear(PackageHeader_GT);
                     Clear(Item_GT);
                     Clear(Colour_GT);
                     Clear(Size_GT);
                     Clear(EAN_GT);
-                    // CLEAR(PickingCarriageLine_GT);
-                    // CLEAR(PackageLine_GT);
+                    // Clear(PickingCarriageLine_GT);
+                    // Clear(PackageLine_GT);
                     //Multiplier_G := 1;
                     ModeWeight_G := false;
                     QtyTotalToPack_G := 0;
@@ -926,8 +926,8 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             1: // Warenausgang
                 begin
                     Clear(ShippingUnit_GT);
-                    //CLEAR(PackageHeader_GT);
-                    //CLEAR(PackageLine_GT);
+                    //Clear(PackageHeader_GT);
+                    //Clear(PackageLine_GT);
                     Clear(Item_GT);
                     Clear(Colour_GT);
                     Clear(Size_GT);
@@ -955,8 +955,8 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             4: // Gewichtseingabe
                 begin
                     Clear(ShippingUnit_GT);
-                    //CLEAR(PackageHeader_GT);
-                    //CLEAR(PackageLine_GT);
+                    //Clear(PackageHeader_GT);
+                    //Clear(PackageLine_GT);
                     Clear(EAN_GT);
                     Clear(Item_GT);
                     Clear(Colour_GT);

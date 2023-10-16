@@ -196,7 +196,7 @@ report 5407802 "BET FN Prt Item Info Mtx Rstkg"
           FashionSetup_LT.TestField(FashionSetup_LT."PDF Restacking Archive Path");
         
           File_Name_L := StrSubstNo(FashionSetup_LT."PDF String Print Restacking",
-                                    {FromLocation_GT.Code,}FromLocation_GT.Code,DELCHR(FORMAT(WORKDATE),'=','.'));
+                                    {FromLocation_GT.Code,}FromLocation_GT.Code,DELCHR(Format(WORKDATE),'=','.'));
         
           SingelFileName_L :=File_Name_L;
           while StrPos(SingelFileName_L,'\') > 0 do

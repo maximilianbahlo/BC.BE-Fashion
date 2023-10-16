@@ -174,7 +174,7 @@ table 5079225 "BET FN Loc Attr Value"
         if LocationAttribute.Get("Attribute ID") then
             case LocationAttribute.Type of
                 LocationAttribute.Type::Option:
-                    exit(GetTranslatedName(GlobalLanguage));
+                    exit(GetTranslatedName(GlobalLanguage()));
                 LocationAttribute.Type::Text:
                     exit(Value);
                 LocationAttribute.Type::Integer:

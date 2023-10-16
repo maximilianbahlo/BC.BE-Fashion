@@ -36,7 +36,7 @@ codeunit 5079298 "BET FN Item Request Process"
             TransferLine.SetRange("BET FN Source Type", Database::"BET FN Item Request Line");
             TransferLine.SetRange("BET FN Source No", BETFNItemRequestLine."Document No.");
             TransferLine.SetRange("BET FN Source Line No", BETFNItemRequestLine."Line No.");
-            if not TransferLine.IsEmpty then begin
+            if not TransferLine.IsEmpty() then begin
                 TransferLine.FindFirst();
                 Error(QutstQtyCantCanceledErr, TransferLine."Document No.", TransferLine."Line No.");
             end;

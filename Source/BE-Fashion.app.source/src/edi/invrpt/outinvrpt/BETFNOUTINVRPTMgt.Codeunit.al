@@ -96,7 +96,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                             TempOUTINVRPTHeaderTemp_LTT.DeleteAll();
                         end;
 
-                        if not TempOUTINVRPTHeaderTemp_LTT.get(TempOUTINVRPTHeaderTemp_GTT."No.") then begin
+                        if not TempOUTINVRPTHeaderTemp_LTT.Get(TempOUTINVRPTHeaderTemp_GTT."No.") then begin
                             TempOUTINVRPTHeaderTemp_LTT.Init();
                             TempOUTINVRPTHeaderTemp_LTT."No." := TempOUTINVRPTHeaderTemp_GTT."No.";
                             TempOUTINVRPTHeaderTemp_LTT."ID Receiver" := TempOUTINVRPTHeaderTemp_GTT."ID Receiver";
@@ -865,7 +865,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
               if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
-                                                    EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,OUTINVRPTHeader_LT.FIELDCAPTION("GLN Sender Location"));
+                                                    EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,OUTINVRPTHeader_LT.FieldCaption("GLN Sender Location"));
               end;
 
               // GLN Umlagerung nach überprüfen !!
@@ -873,7 +873,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
               if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
-                                                    EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,OUTINVRPTHeader_LT.FIELDCAPTION("GLN Receiver Location"));
+                                                    EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,OUTINVRPTHeader_LT.FieldCaption("GLN Receiver Location"));
               end;
 
             end else if EDIExportHeader_PT."OUT INVRPT Type" = EDIExportHeader_PT."OUT INVRPT Type"::Inventory then begin
@@ -882,7 +882,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
               if ErrorText_L <> '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
-                                                    EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,OUTINVRPTHeader_LT.FIELDCAPTION("GLN Location"));
+                                                    EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,OUTINVRPTHeader_LT.FieldCaption("GLN Location"));
               end;
             end;
             */

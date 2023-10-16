@@ -246,41 +246,41 @@ table 5407803 "BET FN Inventory Rstkg Lns"
         CR := 13;
         
         MailCULoc.AddBodyline(Text70099D);
-        MailCULoc.AddBodyline(FORMAT(CR));
-        MailCULoc.AddBodyline(FORMAT(CR));
+        MailCULoc.AddBodyline(Format(CR));
+        MailCULoc.AddBodyline(Format(CR));
         MailCULoc.AddBodyline(Text70100D + USERID);
-        MailCULoc.AddBodyline(FORMAT(CR));
-        MailCULoc.AddBodyline(FORMAT(CR));
+        MailCULoc.AddBodyline(Format(CR));
+        MailCULoc.AddBodyline(Format(CR));
         MailCULoc.AddBodyline(Text70101D);
         MailCULoc.AddBodyline(Text70102D);
-        MailCULoc.AddBodyline(FORMAT(CR));
-        MailCULoc.AddBodyline(FORMAT(CR));
+        MailCULoc.AddBodyline(Format(CR));
+        MailCULoc.AddBodyline(Format(CR));
         CompanyInfoLoc.Get();
         MailCULoc.AddBodyline('       ' + recPar.Name +'       (' + recPar.Code+')');
-        MailCULoc.AddBodyline(FORMAT(CR));
-        MailCULoc.AddBodyline(FORMAT(CR));
+        MailCULoc.AddBodyline(Format(CR));
+        MailCULoc.AddBodyline(Format(CR));
         MailCULoc.AddBodyline('       ' + recPar.Address);
-        MailCULoc.AddBodyline(FORMAT(CR));
+        MailCULoc.AddBodyline(Format(CR));
         MailCULoc.AddBodyline('       ' + recPar.City + ' ' + recPar."Post Code");
-        MailCULoc.AddBodyline(FORMAT(CR));
+        MailCULoc.AddBodyline(Format(CR));
         CountryLoc.Get(CompanyInfoLoc."Country/Region Code");
         MailCULoc.AddBodyline('       ' + CountryLoc.Name);
-        MailCULoc.AddBodyline(FORMAT(CR));
-        MailCULoc.AddBodyline(FORMAT(CR));
-        MailCULoc.AddBodyline(FORMAT(CR));
+        MailCULoc.AddBodyline(Format(CR));
+        MailCULoc.AddBodyline(Format(CR));
+        MailCULoc.AddBodyline(Format(CR));
         MailCULoc.AddBodyline(Text70103D);
         MailCULoc.AddBodyline(Text70104D);
         MailCULoc.AddBodyline(Text70105D);
-        MailCULoc.AddBodyline(FORMAT(CR));
-        MailCULoc.AddBodyline(FORMAT(CR));
-        MailCULoc.AddBodyline(FORMAT(CR));
+        MailCULoc.AddBodyline(Format(CR));
+        MailCULoc.AddBodyline(Format(CR));
+        MailCULoc.AddBodyline(Format(CR));
         MailCULoc.AddBodyline(Text70106D);
-        MailCULoc.AddBodyline(FORMAT(CR));
+        MailCULoc.AddBodyline(Format(CR));
         
         //MailCULoc.AddBodyline(PurchaserLoc.Name);
         
         MailCULoc.NewMessage(recPar."E-Mail",'','Umschichtung','',PurchAndPaySetupLoc."PDF String Create Reg. Restack" +
-                             Format(recPar.Code + USERID + DELCHR(FORMAT(WORKDATE),'=','.')) + '.pdf',false);
+                             Format(recPar.Code + USERID + DELCHR(Format(WORKDATE),'=','.')) + '.pdf',false);
         
         
         Window_L.Close();

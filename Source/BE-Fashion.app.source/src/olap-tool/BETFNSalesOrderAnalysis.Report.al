@@ -168,7 +168,7 @@ report 5407615 "BET FN Sales Order Analysis"
                 begin
                     Reset();
                     SetRange("Request ID", BETFNParamSalesOrdAnaly."Request ID");    //einkommentieren!!!!!!!!!!!!!!
-                    //SETRANGE("Request ID",1);  //auskommentieren!!!!!!!!!!!!!!
+                    //SetRange("Request ID",1);  //auskommentieren!!!!!!!!!!!!!!
                 end;
             }
 
@@ -176,7 +176,7 @@ report 5407615 "BET FN Sales Order Analysis"
             begin
                 Reset();
                 SetRange("Request ID", BETFNParamSalesOrdAnaly."Request ID");  //einkommentieren!!!!!!!!!!!!!!
-                //SETRANGE("Request ID",1);  //auskommentieren!!!!!!!!!!!!!!
+                //SetRange("Request ID",1);  //auskommentieren!!!!!!!!!!!!!!
             end;
         }
     }

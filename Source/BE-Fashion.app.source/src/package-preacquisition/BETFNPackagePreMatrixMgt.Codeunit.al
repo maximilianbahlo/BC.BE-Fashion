@@ -1040,7 +1040,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
     begin
         BETFNPackagePreIntP.Reset();
         BETFNPackagePreIntP.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-        if not BETFNPackagePreIntP.IsEmpty then
+        if not BETFNPackagePreIntP.IsEmpty() then
             Error(NotToInitErr);
 
         Clear(InitQtyToPack);
@@ -1048,7 +1048,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         BETFNPackagePreacquUnit.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
         BETFNPackagePreacquUnit.SetRange("Item No.", BETFNPackagePreacquHeader."Item No.");
         BETFNPackagePreacquUnit.SetFilter("Quantity to Pack", '<>%1', 0);
-        InitQtyToPack := BETFNPackagePreacquUnit.IsEmpty;
+        InitQtyToPack := BETFNPackagePreacquUnit.IsEmpty();
 
         BETFNPackagePreacquUnit2.Reset();
         BETFNPackagePreacquUnit2.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
@@ -1070,7 +1070,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
                             BETFNPackagePreVariant."Quantity to Pack" := BETFNPackagePreVariant."Purchase Order Quantity";
                             BETFNPackagePreVariant.Modify();
                         end;
-                        NoOfPackageUnits := ROUND((BETFNPackagePreVariant."Quantity to Pack" - BETFNPackagePreVariant."Quantity Packed") /
+                        NoOfPackageUnits := Round((BETFNPackagePreVariant."Quantity to Pack" - BETFNPackagePreVariant."Quantity Packed") /
                                                    BETFNPackagePreacquUnit."Qty. per Package Unit", 1, '<');
 
                         if NoOfPackageUnits > 0 then begin

@@ -98,7 +98,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                         TempOUTINVOICHeaderTemp_LTT.DeleteAll();
                     end;
 
-                    if not TempOUTINVOICHeaderTemp_LTT.get(TempOUTINVOICHeader_GTT."No.") then begin
+                    if not TempOUTINVOICHeaderTemp_LTT.Get(TempOUTINVOICHeader_GTT."No.") then begin
                         TempOUTINVOICHeaderTemp_LTT.Init();
                         TempOUTINVOICHeaderTemp_LTT."No." := TempOUTINVOICHeader_GTT."No.";
                         TempOUTINVOICHeaderTemp_LTT."ID Receiver" := TempOUTINVOICHeader_GTT."ID Receiver";

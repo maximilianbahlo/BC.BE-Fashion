@@ -8,7 +8,7 @@ codeunit 5079347 "BET FN Feature Data Upd. Mgt."
         JobQueueLogEntry: Record "Job Queue Log Entry";
     begin
         JobQueueLogEntry.SetRange(ID, BETFNFeatureDataUpdateSts."Task ID");
-        PAGE.RunModal(PAGE::"Job Queue Log Entries", JobQueueLogEntry);
+        Page.RunModal(Page::"Job Queue Log Entries", JobQueueLogEntry);
     end;
 
     local procedure LogError(BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts")
@@ -19,14 +19,14 @@ codeunit 5079347 "BET FN Feature Data Upd. Mgt."
         JobQueueLogEntry."Entry No." := 0;
         JobQueueLogEntry.ID := BETFNFeatureDataUpdateSts."Task ID";
         JobQueueLogEntry."Object Type to Run" := JobQueueLogEntry."Object Type to Run"::Codeunit;
-        JobQueueLogEntry."Object ID to Run" := CODEUNIT::"Update Feature Data";
+        JobQueueLogEntry."Object ID to Run" := Codeunit::"Update Feature Data";
         JobQueueLogEntry.Description := BETFNFeatureDataUpdateSts."Feature Key";
         JobQueueLogEntry.Status := JobQueueLogEntry.Status::Error;
         JobQueueLogEntry."Error Message" := CopyStr(GetLastErrorText(), 1, MaxStrLen(JobQueueLogEntry."Error Message"));
         JobQueueLogEntry.SetErrorCallStack(GetLastErrorCallstack());
         JobQueueLogEntry."Start Date/Time" := BETFNFeatureDataUpdateSts."Start Date/Time";
-        JobQueueLogEntry."End Date/Time" := CurrentDateTime;
-        JobQueueLogEntry."User ID" := CopyStr(UserId, 1, MaxStrLen(JobQueueLogEntry."User ID"));
+        JobQueueLogEntry."End Date/Time" := CurrentDateTime();
+        JobQueueLogEntry."User ID" := CopyStr(UserId(), 1, MaxStrLen(JobQueueLogEntry."User ID"));
 
         JobQueueLogEntry.Insert(true);
     end;
@@ -39,7 +39,7 @@ codeunit 5079347 "BET FN Feature Data Upd. Mgt."
         JobQueueLogEntry."Entry No." := 0;
         JobQueueLogEntry.ID := BETFNFeatureDataUpdateSts."Task ID";
         JobQueueLogEntry."Object Type to Run" := JobQueueLogEntry."Object Type to Run"::Codeunit;
-        JobQueueLogEntry."Object ID to Run" := CODEUNIT::"Update Feature Data";
+        JobQueueLogEntry."Object ID to Run" := Codeunit::"Update Feature Data";
         if Description = '' then
             JobQueueLogEntry.Description := BETFNFeatureDataUpdateSts."Feature Key"
         else
@@ -47,7 +47,7 @@ codeunit 5079347 "BET FN Feature Data Upd. Mgt."
         JobQueueLogEntry.Status := JobQueueLogEntry.Status::Success;
         JobQueueLogEntry."Start Date/Time" := StartDateTime;
         JobQueueLogEntry."End Date/Time" := CurrentDateTime();
-        JobQueueLogEntry."User ID" := CopyStr(UserId, 1, MaxStrLen(JobQueueLogEntry."User ID"));
+        JobQueueLogEntry."User ID" := CopyStr(UserId(), 1, MaxStrLen(JobQueueLogEntry."User ID"));
 
         JobQueueLogEntry.Insert(true);
     end;

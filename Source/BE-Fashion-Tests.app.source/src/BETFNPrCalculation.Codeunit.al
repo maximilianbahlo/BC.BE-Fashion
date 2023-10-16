@@ -73,7 +73,7 @@ codeunit 92058 "BET FN Pr Calculation"
         // [WHEN] Change currency code on price list header
         // [THEN] Expect error 
         LibraryERM.CreateCurrency(Currency2);
-        ASSERTERROR PriceListHeader.Validate("Currency Code", Currency2.Code);
+        asserterror PriceListHeader.Validate("Currency Code", Currency2.Code);
     end;
 
     #endregion price list
@@ -1162,7 +1162,7 @@ codeunit 92058 "BET FN Pr Calculation"
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
 
-        if isInitialized THEN
+        if isInitialized then
             exit;
 
         // Create FN Demo Data

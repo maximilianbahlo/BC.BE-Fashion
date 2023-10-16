@@ -34,7 +34,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
         PullBackItemColour_LT.Reset();
         PullBackItemColour_LT.SetRange("Document No.", PullBackHeader_PT."No.");
-        if not PullBackItemColour_LT.IsEmpty then begin
+        if not PullBackItemColour_LT.IsEmpty() then begin
             if not Confirm(DeleteExistingValues_Qst) then
                 Error('');
             PullBackItemColour_LT.DeleteAll(true);
@@ -50,7 +50,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         if Item_LT.GetFilters = '' then
             Error(InsertFilter_Err);
 
-        Dialog_LC.OpenDialog(Item_LT.Count, GetItems_Lbl);
+        Dialog_LC.OpenDialog(Item_LT.Count(), GetItems_Lbl);
         if Item_LT.FindSet() then
             repeat
                 Dialog_LC.UpdateDialog(0);
@@ -64,7 +64,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
                         ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
                         ItemVariant_LT.SetRange("Item No.", ColourAssigned_LT."Item No.");
                         ItemVariant_LT.SetRange("BET FN Colour", ColourAssigned_LT."Colour Code");
-                        if not ItemVariant_LT.IsEmpty then begin
+                        if not ItemVariant_LT.IsEmpty() then begin
                             PullBackItemColour_LT.Init();
                             PullBackItemColour_LT."Document No." := PullBackHeader_PT."No.";
                             PullBackItemColour_LT.Validate("Item No.", ColourAssigned_LT."Item No.");
@@ -109,26 +109,26 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PullBackGetItemColour_LR.SetTableView(ColoursAssigned_LT);
         PullBackGetItemColour_LR.RunModal();
         PullBackGetItemColour_LR.GetItemColourFilter(ColoursAssigned_LT);
-        if ColoursAssigned_LT.GetFilters = '' then
+        if ColoursAssigned_LT.GetFilters() = '' then
             Error(InsertFilter_Err);
 
         PullBackItemColour_LT.Reset();
         PullBackItemColour_LT.SetRange("Document No.", PullBackHeader_PT."No.");
-        if not PullBackItemColour_LT.IsEmpty then begin
+        if not PullBackItemColour_LT.IsEmpty() then begin
             if not Confirm(DeleteExistingValues_Qst) then
                 Error('');
             PullBackItemColour_LT.DeleteAll(true);
         end;
 
         ColoursAssigned_LT.Find('-');
-        Dialog_LC.OpenDialog(ColoursAssigned_LT.Count, GetItemColours_Lbl);
+        Dialog_LC.OpenDialog(ColoursAssigned_LT.Count(), GetItemColours_Lbl);
         repeat
             Dialog_LC.UpdateDialog(0);
             ItemVariant_LT.Reset();
             ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
             ItemVariant_LT.SetRange("Item No.", ColoursAssigned_LT."Item No.");
             ItemVariant_LT.SetRange("BET FN Colour", ColoursAssigned_LT."Colour Code");
-            if not ItemVariant_LT.IsEmpty then begin
+            if not ItemVariant_LT.IsEmpty() then begin
                 PullBackItemColour_LT.Init();
                 PullBackItemColour_LT."Document No." := PullBackHeader_PT."No.";
                 PullBackItemColour_LT.Validate("Item No.", ColoursAssigned_LT."Item No.");
@@ -141,7 +141,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
         PullBackHeader_PT.Get(PullBackHeader_PT."No.");
         PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Prepared);
-        PullBackHeader_PT."Item Colour Filtertext" := CopyStr(ColoursAssigned_LT.GetFilters, 1,
+        PullBackHeader_PT."Item Colour Filtertext" := CopyStr(ColoursAssigned_LT.GetFilters(), 1,
                                                                                                                     MaxStrLen(PullBackHeader_PT."Item Colour Filtertext"));
         PullBackHeader_PT.Modify();
     end;
@@ -173,12 +173,12 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         GetFilters_LR.SetTableView(TempAllFilters_LT);
         GetFilters_LR.RunModal();
         GetFilters_LR.GetLocationFilter(TempAllFilters_LT);
-        if TempAllFilters_LT.GetFilters = '' then
+        if TempAllFilters_LT.GetFilters() = '' then
             Error(InsertLocationFilter_Err);
 
         PullBackFromLocation_LT.Reset();
         PullBackFromLocation_LT.SetRange("Document No.", PullBackHeader_PT."No.");
-        if not PullBackFromLocation_LT.IsEmpty then begin
+        if not PullBackFromLocation_LT.IsEmpty() then begin
             if not Confirm(DeleteExistingValues_Qst) then
                 Error('');
             PullBackFromLocation_LT.DeleteAll(true);
@@ -257,7 +257,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
         PullBackFromLocation_LT.Reset();
         PullBackFromLocation_LT.SetRange("Document No.", PullBackHeader_PT."No.");
-        if not PullBackFromLocation_LT.IsEmpty then begin
+        if not PullBackFromLocation_LT.IsEmpty() then begin
             if not Confirm(DeleteExistingValues_Qst) then
                 Error('');
             PullBackFromLocation_LT.DeleteAll(true);
@@ -272,7 +272,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         end;
 
         Location_LT.Find('-');
-        Dialog_LC.OpenDialog(Location_LT.Count, GetLocations_Lbl);
+        Dialog_LC.OpenDialog(Location_LT.Count(), GetLocations_Lbl);
         repeat
             Dialog_LC.UpdateDialog(0);
             PullBackFromLocation_LT.Init();
@@ -284,7 +284,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
         PullBackHeader_PT.Get(PullBackHeader_PT."No.");
         PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::Prepared);
-        PullBackHeader_PT."Location Filtertext" := CopyStr(Location_LT.GetFilters, 1, MaxStrLen(PullBackHeader_PT."Location Filtertext"));
+        PullBackHeader_PT."Location Filtertext" := CopyStr(Location_LT.GetFilters(), 1, MaxStrLen(PullBackHeader_PT."Location Filtertext"));
         PullBackHeader_PT."Locationgroup Filter" := LocationGroupFilter_L;
         PullBackHeader_PT.Modify();
     end;
@@ -297,7 +297,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         // end else begin
         //     //!!Location_LT.Get(FromLocation_P);
         //     //!!Location_LT.TestField("Allocated Blocked Location");
-        //     //!!EXIT(Location_LT."Allocated Blocked Location");
+        //     //!!exit(Location_LT."Allocated Blocked Location");
         // end;
     end;
 
@@ -407,7 +407,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
         PullBackSKUperLocation_LT.Reset();
         PullBackSKUperLocation_LT.SetRange("Document No.", PullBackHeader_PT."No.");
-        if not PullBackSKUperLocation_LT.IsEmpty then
+        if not PullBackSKUperLocation_LT.IsEmpty() then
             PullBackSKUperLocation_LT.DeleteAll(true);
 
         NextLineNo_L := 0;
@@ -415,7 +415,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PullBackItemColour_LT.Reset();
         PullBackItemColour_LT.SetRange("Document No.", PullBackHeader_PT."No.");
         PullBackItemColour_LT.Find('-');
-        DialogMgt_LC.OpenDialog(PullBackItemColour_LT.Count, CalcSKUPerLocation_Lbl);
+        DialogMgt_LC.OpenDialog(PullBackItemColour_LT.Count(), CalcSKUPerLocation_Lbl);
         repeat
             DialogMgt_LC.UpdateDialog(0);
 
@@ -431,7 +431,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
                 if Location_LT."BET FN Attached to Company" <> '' then
                     Company_LT.Get(Location_LT."BET FN Attached to Company")
                 else
-                    Company_LT.Get(CompanyName);
+                    Company_LT.Get(CompanyName());
                 Company_LT.SetRecFilter();
 
                 // One line for each size
@@ -476,7 +476,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PullBackHeader_PT.Get(PullBackHeader_PT."No.");
         PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::"SKU per Location calculated");
         PullBackHeader_PT."Update SKU per Location Date" := WorkDate();
-        PullBackHeader_PT."Update SKU per Location Time" := Time;
+        PullBackHeader_PT."Update SKU per Location Time" := Time();
         PullBackHeader_PT.Modify();
     end;
 
@@ -496,14 +496,14 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
         PullBackScanRequest_LT.Reset();
         PullBackScanRequest_LT.SetRange("Document No.", PullBackHeader_PT."No.");
-        if not PullBackScanRequest_LT.IsEmpty then
+        if not PullBackScanRequest_LT.IsEmpty() then
             PullBackScanRequest_LT.DeleteAll(true);
 
 
         PullBackFromLocation_LT.Reset();
         PullBackFromLocation_LT.SetRange("Document No.", PullBackHeader_PT."No.");
         PullBackFromLocation_LT.Find('-');
-        DialogMgt_LC.OpenDialog(PullBackFromLocation_LT.Count, CreteScanRequests_Lbl);
+        DialogMgt_LC.OpenDialog(PullBackFromLocation_LT.Count(), CreteScanRequests_Lbl);
         repeat
             DialogMgt_LC.UpdateDialog(0);
 
@@ -511,7 +511,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             PullBackSKUperLocation_LT.SetRange("Document No.", PullBackFromLocation_LT."Document No.");
             PullBackSKUperLocation_LT.SetRange("From Location Code", PullBackFromLocation_LT."From Location Code");
             PullBackSKUperLocation_LT.SetRange("Ignore Size", false);
-            if not PullBackSKUperLocation_LT.IsEmpty then begin
+            if not PullBackSKUperLocation_LT.IsEmpty() then begin
                 Clear(PullBackScanRequest_LT);
                 PullBackScanRequest_LT.Init();
                 PullBackScanRequest_LT."Document No." := PullBackHeader_PT."No.";
@@ -584,13 +584,13 @@ codeunit 5594100 "BET FN Pull Back Mgt."
                     PullBackScanRequest_LT.Reset();
                     PullBackScanRequest_LT.SetRange("Document No.", PullBackHeader_PT."No.");
                     PullBackScanRequest_LT.SetRange("Requestlist Printed", true);
-                    if not PullBackScanRequest_LT.IsEmpty then
+                    if not PullBackScanRequest_LT.IsEmpty() then
                         Error(ActionNotAllowed_Err);
 
                     PullBackScanRequest_LT.Reset();
                     PullBackScanRequest_LT.SetRange("Document No.", PullBackHeader_PT."No.");
                     PullBackScanRequest_LT.SetRange("Scan Started", true);
-                    if not PullBackScanRequest_LT.IsEmpty then
+                    if not PullBackScanRequest_LT.IsEmpty() then
                         Error(ActionNotAllowedErr);
 
                     if not Confirm(DeleteExistingValues_Qst) then
@@ -626,7 +626,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
     begin
         PullBackScanRequest_PT.Reset();
         if PullBackScanRequest_PT.Find('-') then begin
-            DialogMgt_LC.OpenDialog(PullBackScanRequest_PT.Count, CalcInventory_Lbl);
+            DialogMgt_LC.OpenDialog(PullBackScanRequest_PT.Count(), CalcInventory_Lbl);
             repeat
                 DialogMgt_LC.UpdateDialog(1);
                 PullBackSKUPerLocation_LT.Reset();
@@ -998,7 +998,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
                     TransferHeader.SetRange("BET FN Source No", SourceDocumentNo);
                     TransferHeader.SetRange("Transfer-from Code", FromLocationCode);
                     TransferHeader.SetRange("Transfer-to Code", ToLocationCode_P);
-                    if not TransferHeader.IsEmpty then
+                    if not TransferHeader.IsEmpty() then
                         exit(true);
 
                     // Check if Purchase Header exists
@@ -1006,7 +1006,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
                     PurchaseHeader.SetRange("BET FN Source Type", SourceType);
                     PurchaseHeader.SetRange("BET FN Source No", SourceDocumentNo);
                     PurchaseHeader.SetRange("Location Code", FromLocationCode);
-                    if not PurchaseHeader.IsEmpty then
+                    if not PurchaseHeader.IsEmpty() then
                         exit(true);
                 end;
             SourceDocumentType::"Restacking Document":
@@ -1019,7 +1019,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
                     TransferHeader.SetRange("BET FN Source No", SourceDocumentNo);
                     TransferHeader.SetRange("Transfer-from Code", FromLocationCode);
                     TransferHeader.SetRange("Transfer-to Code", ToLocationCode_P);
-                    if not TransferHeader.IsEmpty then
+                    if not TransferHeader.IsEmpty() then
                         exit(true);
                 end;
             // SourceDocumentType::"Price Labeling":
@@ -1045,7 +1045,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
                     TransferShipmentHeader.SetRange("BET FN Source No", SourceDocumentNo);
                     TransferShipmentHeader.SetRange("Transfer-from Code", FromLocationCode);
                     TransferShipmentHeader.SetRange("Transfer-to Code", ToLocationCode_P);
-                    if not TransferShipmentHeader.IsEmpty then
+                    if not TransferShipmentHeader.IsEmpty() then
                         exit(true);
 
                     // Check if Return Shipment Header exists
@@ -1053,7 +1053,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
                     ReturnShipmentHeader.SetRange("BET FN Source Type", Database::"BET FN Restacking Scan Request");
                     ReturnShipmentHeader.SetRange("BET FN Source No", SourceDocumentNo);
                     ReturnShipmentHeader.SetRange("Location Code", FromLocationCode);
-                    if not ReturnShipmentHeader.IsEmpty then
+                    if not ReturnShipmentHeader.IsEmpty() then
                         exit(true);
                 end;
             SourceDocumentType::"Restacking Document":
@@ -1065,7 +1065,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
                     TransferShipmentHeader.SetRange("BET FN Source No", SourceDocumentNo);
                     TransferShipmentHeader.SetRange("Transfer-from Code", FromLocationCode);
                     TransferShipmentHeader.SetRange("Transfer-to Code", ToLocationCode_P);
-                    if not TransferShipmentHeader.IsEmpty then
+                    if not TransferShipmentHeader.IsEmpty() then
                         exit(true);
                 end;
         // SourceDocumentType::"Price Labeling":
@@ -1116,7 +1116,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         // ReturnShipmentHeader.SetRange("BET FN Source Subtype",0);
         // ReturnShipmentHeader.SetRange("BET FN Source No",SourceDocumentNo_P);
         // ReturnShipmentHeader.SetRange("Location Code",FromLocationCode_P);
-        // if not ReturnShipmentHeader.IsEmpty then
+        // if not ReturnShipmentHeader.IsEmpty() then
         //     exit(true);
         // ...BEDAV FL / MS 11.03.16 es kann mehr als eine Rücksendung zu einem Rückzugsbeleg geben
         exit(false);
@@ -1151,7 +1151,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PullBackSKUperLocation_LT.SetRange("Item No.", ItemNo_P);
         PullBackSKUperLocation_LT.SetRange(Colour, ItemVariant_LT."BET FN Colour");
         PullBackSKUperLocation_LT.SetRange("Ignore Size", false);
-        if PullBackSKUperLocation_LT.IsEmpty then
+        if PullBackSKUperLocation_LT.IsEmpty() then
             Error(ItemNotRequestedForPullBack_Err, ItemVariant_LT."Item No.", ItemVariant_LT."BET FN Colour");
     end;
 

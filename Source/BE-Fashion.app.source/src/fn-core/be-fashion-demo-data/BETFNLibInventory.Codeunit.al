@@ -58,7 +58,7 @@ codeunit 5079289 "BET FN Lib. Inventory"
         ItemUnitOfMeasure.Init();
         ItemUnitOfMeasure.Validate("Item No.", ItemNo);
 
-        // The IF condition is important because it grants flexibility to the function.
+        // The if condition is important because it grants flexibility to the function.
         if UnitOfMeasureCode = '' then begin
             UnitOfMeasure.SetFilter(Code, '<>%1', UnitOfMeasureCode);
             UnitOfMeasure.FindFirst();

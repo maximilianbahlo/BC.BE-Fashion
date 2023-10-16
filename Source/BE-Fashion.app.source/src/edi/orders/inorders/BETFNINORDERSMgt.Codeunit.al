@@ -437,7 +437,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
         //Wenn Umlagerungsdebitor dann muss auf Customer der Lagerort hinterlegt sein
         // beterna BL 10.05.2017 ...
-        //statt: if INORDERSHeader_PT."Transfer Customer" and (NOT Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.")) OR (Customer_LT."Transfer Cust. Location Code" = '') then begin
+        //statt: if INORDERSHeader_PT."Transfer Customer" and (not Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.")) or (Customer_LT."Transfer Cust. Location Code" = '') then begin
         if INORDERSHeader_PT."Transfer Customer" then
             if not Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.") or (Customer_LT."BET FN Transfer Cust Loc Code" = '') then begin
                 // ... beterna BL 10.05.2017

@@ -127,7 +127,7 @@ page 50500 "BET FN Demo Data Tool"
             Rec."Working Date" := DMY2Date(1, 1, Rec."Starting Year");
             Rec.Insert(true);
         end;
-        Rec.Validate("Data Language ID", GlobalLanguage);
+        Rec.Validate("Data Language ID", GlobalLanguage());
         Rec.Modify(true);
     end;
 }

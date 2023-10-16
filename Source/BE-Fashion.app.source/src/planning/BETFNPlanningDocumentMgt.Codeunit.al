@@ -79,7 +79,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanDocLevelBuffer_LT.SetRange("Planning Document No.", PlanningDocumentNo_P);
 
         PlanDoc_LT.Get(PlanningDocumentNo_P);
-        IF PlanType_LT.Get(PlanDoc_LT."Planning Type") then;
+        if PlanType_LT.Get(PlanDoc_LT."Planning Type") then;
 
         if PlanDocLevel_LT.FindSet(true) then
             repeat
@@ -166,7 +166,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         case PlanLevel_PT."Index Table No." of
             Database::Location:
                 // nur aktive Filialen und kein Zentrallager  
-                if Location_LT.GET(Index_P) then
+                if Location_LT.Get(Index_P) then
                     if (not Location_LT."BET FN Active") or (Location_LT."BET FN Main Warehouse") or (not Location_LT."BET FN Shop") then
                         IndexOK_P := false;
         end;
@@ -981,7 +981,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                                     until Date_LT.Next() = 0;
                                             end;
                                             //### Wenn Pfadende erreicht, dann Cube-Tabelle aufbauen
-                                            //if (PlanDocLevel_LT."Path End") OR ((NOT PlanDocLevel_LT."Path End") and PlanDocLevel_LT."Activate Date Level") then
+                                            //if (PlanDocLevel_LT."Path End") or ((not PlanDocLevel_LT."Path End") and PlanDocLevel_LT."Activate Date Level") then
                                             if (PlanDocLevel_LT."Path End") then
                                                 if PlanDocLevel_LT."Activate Date Level" then begin
                                                     Date_LT.Reset();
@@ -2563,7 +2563,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
     begin
         if PlanDoc_PT."Planning Document Created" = 0DT then begin
             if ShowError_P then
-                error(DocumentNotCreatedErr)
+                Error(DocumentNotCreatedErr)
             else
                 exit(false);
         end else
@@ -2603,13 +2603,13 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             PlanDocLevel_LT.Reset();
             PlanDocLevel_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
             PlanDocLevel_LT.SetRange("Index Code", PlanDoc_PT."Starting Level");
-            IF PlanDocLevel_LT.FindFirst() then
+            if PlanDocLevel_LT.FindFirst() then
                 PlanView_LT.SetRange("Planning Document Level", PlanDocLevel_LT."Planning Document Level Index");
 
             IsHandled := false;
             OnBeforeRunPagePlanningView(PlanDoc_PT, PlanView_LT, IsHandled);
             if not IsHandled then
-                Page.Run(5138653, PlanView_LT);
+                Page.Run(Page::"BET FN Planning View", PlanView_LT);
         end;
     end;
 
@@ -2651,8 +2651,8 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             //### Endedatum für PlanCube und RefCube ermitteln:
             PlanDocDateRef_LT.Reset();
             PlanDocDateRef_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
-            CLEAR(LastDatePlan_L);
-            CLEAR(LastDateRef_L);
+            Clear(LastDatePlan_L);
+            Clear(LastDateRef_L);
             if PlanDocDateRef_LT.FindLast() then begin
                 LastDatePlan_L := PlanDocDateRef_LT.Date;
                 LastDateRef_L := PlanDocDateRef_LT."Reference Date";
@@ -2698,12 +2698,12 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                     if PlanDocLevel_LT."Planning Document Level Index" > 0 then begin
 
                         //### hole Elternelemente um Views aufzubauen
-                        ParentLevel_LT.GET(PlanDocLevel_LT."Planning Document No.", PlanDocLevel_LT."Planning Document Level Index" - 1);
+                        ParentLevel_LT.Get(PlanDocLevel_LT."Planning Document No.", PlanDocLevel_LT."Planning Document Level Index" - 1);
 
                         if PlanView_LT.FindSet(true) then begin
                             DialogMgt_LC.UpdateCountArray(2, PlanView_LT.Count, false);
                             repeat
-                                if PlanDocLevelBuffer_LT.FINDSET() then
+                                if PlanDocLevelBuffer_LT.FindSet() then
                                     repeat
                                         //### für jeden Puffereintrag prüfen, ob eine gültige Kombination mit den anderen
                                         //### Buffer-Ebenen erfolgt; wenn nicht: Bufferelement überspringen
@@ -2775,7 +2775,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                     //### Cubezeilen für Gesamt nur anlegen, wenn keine weiteren Ebenen vorhanden:
                                     if TotalLevels_L = 1 then begin
                                         InsertIntoPlanningValueCube(PlanView_LT, PlanDocLevelBuffer_LT, Date_LT."Period Start", firstmonth_L, LastDatePlan_L, PlanCubeEntryNo_L);
-                                        PlanDocDateRef_LT.GET(PlanDoc_PT."No.", Date_LT."Period Start");
+                                        PlanDocDateRef_LT.Get(PlanDoc_PT."No.", Date_LT."Period Start");
                                         InsertIntoReferenceValueCube(PlanView_LT, PlanDocLevelBuffer_LT, PlanDocDateRef_LT."Reference Date",
                                                                     firstmonth_L, LastDateRef_L, PlanCubeEntryNo_L);
                                     end;

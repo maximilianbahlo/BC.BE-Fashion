@@ -619,7 +619,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
             SalesCrMemoLine.SetCurrentKey("Document No.", "Line No.");
             SalesCrMemoLine.SetRange("Document No.", SalesCreditMemoHeaderNo);
             SalesCrMemoLine.SetFilter("Order No.", '<>%1', ''); // Nur fakturieren in Reklamation
-            if SalesCrMemoLine.IsEmpty then begin
+            if SalesCrMemoLine.IsEmpty() then begin
                 // Aus Gutschrift
                 SalesCrMemoLine.SetCurrentKey("Order No.", "Order Line No.");
                 SalesCrMemoLine.SetRange("Order No.");
@@ -633,7 +633,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
                     Error('TempReturnReceiptHeader nicht temporär');
 
                 repeat
-                    ReturnReceiptHeader.reset();
+                    ReturnReceiptHeader.Reset();
                     ReturnReceiptHeader.SetCurrentKey("Return Order No.");
                     if IsFromCreditMemo then
                         ReturnReceiptHeader.SetRange("No.", SalesCrMemoLine."Return Receipt No.")
@@ -658,16 +658,16 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SalesCrMemoLine: Record "Sales Cr.Memo Line";
         ReturnedNotCredited: Boolean;
     begin
-        TempReturnReceiptHeader.reset();
+        TempReturnReceiptHeader.Reset();
         if TempReturnReceiptHeader.FindSet() then
             repeat
-                ReturnReceiptLine.reset();
+                ReturnReceiptLine.Reset();
                 ReturnReceiptLine.SetCurrentKey("Document No.", "Line No.");
                 ReturnReceiptLine.SetRange("Document No.", TempReturnReceiptHeader."No.");
                 if ReturnReceiptLine.FindSet() then
                     repeat
                         ReturnedNotCredited := true;
-                        SalesCrMemoLine.reset();
+                        SalesCrMemoLine.Reset();
                         if IsFromCreditMemo then begin
                             SalesCrMemoLine.SetCurrentKey("Return Receipt No.", "Return Receipt Line No.");
                             SalesCrMemoLine.SetRange("Return Receipt No.", ReturnReceiptLine."Document No.");
@@ -679,9 +679,9 @@ codeunit 5079437 "BET FN Sales Posting Functions"
                             SalesCrMemoLine.SetRange("Order Line No.", ReturnReceiptLine."Return Order Line No.");
                             SalesCrMemoLine.SetRange(Quantity, ReturnReceiptLine.Quantity);
                         end;
-                        if not SalesCrMemoLine.IsEmpty then
+                        if not SalesCrMemoLine.IsEmpty() then
                             ReturnedNotCredited := false;
-                    until (ReturnReceiptLine.Next() = 0) OR (ReturnedNotCredited = true);
+                    until (ReturnReceiptLine.Next() = 0) or (ReturnedNotCredited = true);
                 SetReturnedNotCredited(TempReturnReceiptHeader."No.", ReturnedNotCredited);
             until TempReturnReceiptHeader.Next() = 0;
     end;

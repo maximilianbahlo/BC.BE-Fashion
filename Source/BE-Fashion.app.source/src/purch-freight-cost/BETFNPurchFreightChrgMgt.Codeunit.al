@@ -180,7 +180,7 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
         // Skip for BE-terna Fashion:
         // ItemChargeAssgnts.Initialize(Rec,ItemChargeAssgntLineAmt);
         // ItemChargeAssgnts.RunModal();
-        // CALCFIELDS("Qty. to Assign");
+        // CalcFields("Qty. to Assign");
     end;
 
     local procedure StartSuggestAssgnt(PurchaseLine_PT: Record "Purchase Line"; TotalQtyToAssign_P: Decimal; TotalAmtToAssign_P: Decimal; Selection_P: Integer)

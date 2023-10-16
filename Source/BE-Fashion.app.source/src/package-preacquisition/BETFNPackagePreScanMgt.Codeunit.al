@@ -32,7 +32,7 @@ codeunit 5581064 "BET FN Package Pre. Scan Mgt."
         if not BETFNPackagePreacquHeader."Input by Scanning" then begin
             BETFNPackagePreIntP.Reset();
             BETFNPackagePreIntP.SetRange("Document No.", BETFNPackagePreacquHeader."No.");
-            if not BETFNPackagePreIntP.IsEmpty then
+            if not BETFNPackagePreIntP.IsEmpty() then
                 Error(PackageExistErr);
         end;
 

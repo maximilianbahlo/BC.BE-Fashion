@@ -17,7 +17,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         Language: Codeunit Language;
         CurrentGlobalLanguage: Integer;
     begin
-        CurrentGlobalLanguage := GlobalLanguage;
+        CurrentGlobalLanguage := GlobalLanguage();
         AssistedSetup.InsertAssistedSetup(SetupTxt, SetupTxt, SetupTxt, 5, ObjectType::Page, Page::"BET FN Fashion Setup Wizard",
         "Assisted Setup Group"::"BET FN Setup BEFashion", '', "Video Category"::Uncategorized, '');
         GlobalLanguage(Language.GetDefaultApplicationLanguageId());

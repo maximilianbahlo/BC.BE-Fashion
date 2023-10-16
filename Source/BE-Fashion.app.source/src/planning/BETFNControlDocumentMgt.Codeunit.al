@@ -1375,7 +1375,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
                 PlanView_LT."Proj. Sales Amount" := PlanStat_LT."Proj. Sales Amount";
 
                 //### Planvorgaben:
-                //PlanStat_LT.CALCFIELDS("Plan Target Sales Amount", "Plan Target Discount", "Plan Target G.S.P. Reduction", "Plan Target Sal. Am. Purch.", "Plan Target Sales Init. Inv.");
+                //PlanStat_LT.CalcFields("Plan Target Sales Amount", "Plan Target Discount", "Plan Target G.S.P. Reduction", "Plan Target Sal. Am. Purch.", "Plan Target Sales Init. Inv.");
                 // --> werden beim Aktualisieren der Planzahlen mit neu geladen!
 
 
@@ -1540,7 +1540,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
 
         /*
         //### zum Testen: Ausgabe der temp. Tabelle
-        if not CONFIRM ('TempLine_GTT.count: %1', true, OTBStatLine_GTT.COUNT) then begin
+        if not CONFIRM ('TempLine_GTT.count: %1', true, OTBStatLine_GTT.Count()) then begin
           msg := '';
           if OTBStatLine_GTT.Find('-') then repeat
             msg := msg + '\' + OTBStatLine_GTT.Level1 + ' ' + OTBStatLine_GTT.Level2 + ' ';

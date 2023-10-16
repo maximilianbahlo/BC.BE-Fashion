@@ -1642,9 +1642,9 @@ codeunit 5407671 "BET FN MDE Post Documents"
         //Durch Einrichtung Steuerbar?
         /*
         if not KeyDataMgtDS_LC.IsBeternaUser then begin
-          Exit(0);
+          exit(0);
         end else begin
-          Exit(1);
+          exit(1);
         end;
         */
 

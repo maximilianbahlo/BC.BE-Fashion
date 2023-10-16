@@ -220,7 +220,7 @@ codeunit 5079286 "BET FN License Check Mgt"
         EvaluationNotification.Scope := NotificationScope::LocalScope;
         EvaluationNotification.AddAction(
           EvaluationNotificationLinkTxt, Codeunit::"BET FN License Check Mgt", 'EvaluationNotificationAction');
-        EvaluationNotification.AddAction(DontShowThisAgainMsg, CODEUNIT::"Role Center Notification Mgt.", 'DisableSandboxNotification');
+        EvaluationNotification.AddAction(DontShowThisAgainMsg, Codeunit::"Role Center Notification Mgt.", 'DisableSandboxNotification');
         EvaluationNotification.Send();
     end;
 

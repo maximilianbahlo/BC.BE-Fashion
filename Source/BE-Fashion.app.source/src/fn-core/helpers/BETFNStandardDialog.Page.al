@@ -28,7 +28,7 @@ page 5407579 "BET FN Standard Dialog"
     procedure GetValueText(): Text
     var
     begin
-        Exit(ValueText);
+        exit(ValueText);
     end;
 
     var

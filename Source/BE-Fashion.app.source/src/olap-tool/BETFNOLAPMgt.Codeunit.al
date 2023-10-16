@@ -283,10 +283,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
 
         //FN CLI 27.01.16 ..
         //Abfrage BI --> Füllen der BI-Felder in Ergebnistabelle
-        //IF Confirm(Text001) then begin
+        //if Confirm(Text001) then begin
 
         //  //Setuptabelle auf Pflichtfelder prüfen
-        //  OLAPSetup.GET;
+        //  OLAPSetup.Get();
         //  OLAPSetup.TestField("OLEDB User");
         //  OLAPSetup.TestField("OLEDB PW");
         //  OLAPSetup.TestField("Connection Timeout");
@@ -294,10 +294,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
 
         //  //ConnectionString erstellen
         //  ConnectionString := '';
-        //  ConnectionString := CreateConnectionString;
+        //  ConnectionString := CreateConnectionString();
 
         //  //SQL Aufruf starten
-        //  CREATE(ODBCConnection,false,TRUE);
+        //  CREATE(ODBCConnection,false,true);
         //  ODBCConnection.ConnectionTimeout := OLAPSetup."Connection Timeout";
         //  ODBCConnection.CommandTimeout := OLAPSetup."Command Timeout";
         //  ODBCConnection.Open(ConnectionString,OLAPSetup."OLEDB User",OLAPSetup."OLEDB PW");
@@ -935,7 +935,7 @@ codeunit 5407609 "BET FN OLAP Mgt"
                                 I := I + 1;
                                 FieldRef := RecordRef.Field(I);
                                 FieldRef.Value(BETFNSizesAssigned.Size);
-                            //RecRef.sETTABLE(ResultsChiefExecutiveInfo);
+                            //RecRef.SetTable(ResultsChiefExecutiveInfo);
                             until BETFNSizesAssigned.Next() = 0;
                             RecordRef.SetTable(BETFNRsltsChiefExectvInfo);
 
@@ -951,7 +951,7 @@ codeunit 5407609 "BET FN OLAP Mgt"
                                 Quantity := Random(30);
                                 FieldRef.Value(Quantity);
                                 TotalQuantity := TotalQuantity + Quantity;
-                                //RecRef.sETTABLE(ResultsChiefExecutiveInfo);
+                                //RecRef.SetTable(ResultsChiefExecutiveInfo);
                             end;
                             RecordRef.SetTable(BETFNRsltsChiefExectvInfo);
                             BETFNRsltsChiefExectvInfo."Quantity Total" := TotalQuantity;
@@ -999,7 +999,7 @@ codeunit 5407609 "BET FN OLAP Mgt"
                                 I := I + 1;
                                 FieldRef := RecordRef.Field(I);
                                 FieldRef.Value(BETFNSizesAssigned.Size);
-                            //RecRef.sETTABLE(ResultsChiefExecutiveInfo);
+                            //RecRef.SetTable(ResultsChiefExecutiveInfo);
                             until BETFNSizesAssigned.Next() = 0;
                             RecordRef.SetTable(BETFNRsltsChiefExectvInfo);
 
@@ -1015,7 +1015,7 @@ codeunit 5407609 "BET FN OLAP Mgt"
                                 Quantity := Random(60);
                                 FieldRef.Value(Quantity);
                                 TotalQuantity := TotalQuantity + Quantity;
-                                //RecRef.sETTABLE(ResultsChiefExecutiveInfo);
+                                //RecRef.SetTable(ResultsChiefExecutiveInfo);
                             end;
                             RecordRef.SetTable(BETFNRsltsChiefExectvInfo);
                             BETFNRsltsChiefExectvInfo."Quantity Total" := TotalQuantity;
@@ -1063,7 +1063,7 @@ codeunit 5407609 "BET FN OLAP Mgt"
                                 I := I + 1;
                                 FieldRef := RecordRef.Field(I);
                                 FieldRef.Value(BETFNSizesAssigned.Size);
-                            //RecRef.sETTABLE(ResultsChiefExecutiveInfo);
+                            //RecRef.SetTable(ResultsChiefExecutiveInfo);
                             until BETFNSizesAssigned.Next() = 0;
                             RecordRef.SetTable(BETFNRsltsChiefExectvInfo);
 
@@ -1079,7 +1079,7 @@ codeunit 5407609 "BET FN OLAP Mgt"
                                 Quantity := Random(100);
                                 FieldRef.Value(Quantity);
                                 TotalQuantity := TotalQuantity + Quantity;
-                                //RecRef.sETTABLE(ResultsChiefExecutiveInfo);
+                                //RecRef.SetTable(ResultsChiefExecutiveInfo);
                             end;
                             RecordRef.SetTable(BETFNRsltsChiefExectvInfo);
                             BETFNRsltsChiefExectvInfo."Quantity Total" := TotalQuantity;
@@ -1127,7 +1127,7 @@ codeunit 5407609 "BET FN OLAP Mgt"
                                 I := I + 1;
                                 FieldRef := RecordRef.Field(I);
                                 FieldRef.Value(BETFNSizesAssigned.Size);
-                            //RecRef.sETTABLE(ResultsChiefExecutiveInfo);
+                            //RecRef.SetTable(ResultsChiefExecutiveInfo);
                             until BETFNSizesAssigned.Next() = 0;
                             RecordRef.SetTable(BETFNRsltsChiefExectvInfo);
 
@@ -1143,7 +1143,7 @@ codeunit 5407609 "BET FN OLAP Mgt"
                                 Quantity := Random(50);
                                 FieldRef.Value(Quantity);
                                 TotalQuantity := TotalQuantity + Quantity;
-                                //RecRef.sETTABLE(ResultsChiefExecutiveInfo);
+                                //RecRef.SetTable(ResultsChiefExecutiveInfo);
                             end;
                             RecordRef.SetTable(BETFNRsltsChiefExectvInfo);
                             BETFNRsltsChiefExectvInfo."Quantity Total" := TotalQuantity;

@@ -156,7 +156,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange("Document Type", SalesHeader."Document Type"::Order);
-        SalesLineCount := SalesLine.Count;
+        SalesLineCount := SalesLine.Count();
 
         // [WHEN] Ship sales order (post).
         PostedSaleShipmentNo := LibrarySales.PostSalesDocument(SalesHeader, true, false);
@@ -164,8 +164,8 @@ codeunit 92003 "BET FN Sales Documents"
         // [THEN] No. of Sales shipment lines must be equal with No. of sales lines.
         SalesShipmentHeader.Get(PostedSaleShipmentNo);
         SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
-        Assert.AreEqual(SalesLineCount, SalesShipmentLine.COUNT, STRSUBSTNO(FieldErr, SalesLine.TABLECAPTION,
-            SalesShipmentLine.TABLECAPTION));
+        Assert.AreEqual(SalesLineCount, SalesShipmentLine.Count(), StrSubstNo(FieldErr, SalesLine.TableCaption(),
+            SalesShipmentLine.TableCaption()));
     end;
 
     [Test]
@@ -195,7 +195,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [THEN] Verify posted GL Entries, VAT Entries, Value Entries and Customer Ledger Entries.
         SalesInvoiceHeader.Get(PostedSaleInvoiceNo);
-        SalesInvoiceHeader.CALCFIELDS(Amount, "Amount Including VAT");
+        SalesInvoiceHeader.CalcFields(Amount, "Amount Including VAT");
         VerifyGLEntry(PostedSaleInvoiceNo, SalesInvoiceHeader."Amount Including VAT");
         VerifyCustomerLedgerEntry(PostedSaleInvoiceNo, SalesInvoiceHeader."Amount Including VAT");
         VerifyVATEntry(PostedSaleInvoiceNo, SalesInvoiceHeader."Amount Including VAT");
@@ -251,8 +251,8 @@ codeunit 92003 "BET FN Sales Documents"
             PostedWhseShipmentLine.SetRange("Source No.", SalesHeader."No.");
             PostedWhseShipmentLine.SetRange("Source Line No.", SalesLine."Line No.");
             PostedWhseShipmentLine.FindFirst();
-            Assert.AreEqual(SalesLine."Quantity Shipped", PostedWhseShipmentLine.Quantity, STRSUBSTNO(FieldErr, SalesLine.TABLECAPTION,
-                SalesShipmentLine.TABLECAPTION));
+            Assert.AreEqual(SalesLine."Quantity Shipped", PostedWhseShipmentLine.Quantity, StrSubstNo(FieldErr, SalesLine.TableCaption(),
+                SalesShipmentLine.TableCaption()));
         until SalesLine.Next() = 0;
     end;
 
@@ -305,16 +305,16 @@ codeunit 92003 "BET FN Sales Documents"
             PostedWhseShipmentLine.SetRange("Source No.", SalesHeader."No.");
             PostedWhseShipmentLine.SetRange("Source Line No.", SalesLine."Line No.");
             PostedWhseShipmentLine.FindFirst();
-            Assert.AreEqual(SalesLine."Quantity Shipped", PostedWhseShipmentLine.Quantity, STRSUBSTNO(FieldErr, SalesLine.TABLECAPTION,
-                SalesShipmentLine.TABLECAPTION));
+            Assert.AreEqual(SalesLine."Quantity Shipped", PostedWhseShipmentLine.Quantity, StrSubstNo(FieldErr, SalesLine.TableCaption(),
+                SalesShipmentLine.TableCaption()));
             // [THEN] Check sales invoice line exists.
             SalesLine2.Reset();
             SalesLine2.SetRange("BET FN Posted Whse Shpt No", PostedWhseShipmentLine."No."); // ToDo wird nicht gefüllt in FN
             SalesLine2.SetRange("BET FN Posted Whse Shpt Ln No", PostedWhseShipmentLine."Line No.");
             SalesLine2.FindFirst();
             // [THEN] Compare "qty. in invoice" and shipped qty.
-            Assert.AreEqual(SalesLine2.Quantity, PostedWhseShipmentLine.Quantity, STRSUBSTNO(FieldErr, SalesLine2.TABLECAPTION,
-                PostedWhseShipmentLine.TABLECAPTION));
+            Assert.AreEqual(SalesLine2.Quantity, PostedWhseShipmentLine.Quantity, StrSubstNo(FieldErr, SalesLine2.TableCaption(),
+                PostedWhseShipmentLine.TableCaption()));
         until SalesLine.Next() = 0;
 
         // [WHEN] Post sales invoice
@@ -323,7 +323,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [THEN] Verify: GL Entry, VAT Entry, Value Entry and Customer Ledger Entry.
         SalesInvoiceHeader.Get(PostedSaleInvoiceNo);
-        SalesInvoiceHeader.CALCFIELDS(Amount, "Amount Including VAT");
+        SalesInvoiceHeader.CalcFields(Amount, "Amount Including VAT");
         VerifyGLEntry(PostedSaleInvoiceNo, SalesInvoiceHeader."Amount Including VAT");
         VerifyCustomerLedgerEntry(PostedSaleInvoiceNo, SalesInvoiceHeader."Amount Including VAT");
         VerifyVATEntry(PostedSaleInvoiceNo, SalesInvoiceHeader."Amount Including VAT");
@@ -442,10 +442,10 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange("Document Type", SalesHeader."Document Type"::Order);
-        SalesLineCount := SalesLine.Count;
+        SalesLineCount := SalesLine.Count();
 
-        WhseEntryCountBeforePosting := WarehouseEntry.Count;
-        ILECountBeforePosting := ItemLedgerEntry.Count;
+        WhseEntryCountBeforePosting := WarehouseEntry.Count();
+        ILECountBeforePosting := ItemLedgerEntry.Count();
 
         // [WHEN] Verkaufsauftrag liefern
         PostedSaleShipmentNo := LibrarySales.PostSalesDocument(SalesHeader, true, false);
@@ -453,8 +453,8 @@ codeunit 92003 "BET FN Sales Documents"
         // [THEN] Anzahl Verkaufsauftragszeilen muss gleich der Verkaufslieferzeilen sein
         SalesShipmentHeader.Get(PostedSaleShipmentNo);
         SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
-        Assert.AreEqual(SalesLineCount, SalesShipmentLine.COUNT, STRSUBSTNO(FieldErr, SalesLine.TABLECAPTION,
-            SalesShipmentLine.TABLECAPTION));
+        Assert.AreEqual(SalesLineCount, SalesShipmentLine.Count(), StrSubstNo(FieldErr, SalesLine.TableCaption(),
+            SalesShipmentLine.TableCaption()));
 
         SalesShipmentLine.Reset();
         SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
@@ -485,10 +485,10 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [THEN] Die globalen Buffer der Single Instance Buffer CODs müssen korrekt geleert werden. Es dürfen daher nicht mehr Posten gebucht werden als es Belegzeilen gibt.
         ItemLedgerEntry.Reset();
-        Assert.AreEqual(ILECountBeforePosting + SalesLineCount, ItemLedgerEntry.COUNT, 'Abweichung in Posten');
+        Assert.AreEqual(ILECountBeforePosting + SalesLineCount, ItemLedgerEntry.Count(), 'Abweichung in Posten');
 
         WarehouseEntry.Reset();
-        Assert.AreEqual(WhseEntryCountBeforePosting + SalesLineCount, WarehouseEntry.COUNT, 'Abweichung in Posten');
+        Assert.AreEqual(WhseEntryCountBeforePosting + SalesLineCount, WarehouseEntry.Count(), 'Abweichung in Posten');
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(true);
@@ -528,10 +528,10 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange("Document Type", SalesHeader."Document Type"::Order);
-        SalesLineCount := SalesLine.Count;
+        SalesLineCount := SalesLine.Count();
 
-        WhseEntryCountBeforePosting := WarehouseEntry.Count;
-        ILECountBeforePosting := ItemLedgerEntry.Count;
+        WhseEntryCountBeforePosting := WarehouseEntry.Count();
+        ILECountBeforePosting := ItemLedgerEntry.Count();
 
         // [WHEN] Post Sales Order with Warehouse Shipment.
         PostedSaleShipmentNo := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
@@ -546,8 +546,8 @@ codeunit 92003 "BET FN Sales Documents"
         // [THEN] Verify Sales Shipment Line Count with Sales Line Count.
         SalesShipmentHeader.Get(PostedSaleShipmentNo);
         SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
-        Assert.AreEqual(SalesLineCount, SalesShipmentLine.COUNT, STRSUBSTNO(FieldErr, SalesLine.TABLECAPTION,
-            SalesShipmentLine.TABLECAPTION));
+        Assert.AreEqual(SalesLineCount, SalesShipmentLine.Count(), StrSubstNo(FieldErr, SalesLine.TableCaption(),
+            SalesShipmentLine.TableCaption()));
 
         SalesShipmentLine.Reset();
         SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
@@ -578,10 +578,10 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [THEN] Die globalen Buffer der Single Instance Buffer CODs müssen korrekt geleert werden. Es dürfen daher nicht mehr Posten gebucht werden als es Belegzeilen gibt.
         ItemLedgerEntry.Reset();
-        Assert.AreEqual(ILECountBeforePosting + SalesLineCount, ItemLedgerEntry.COUNT, 'Abweichung in Posten');
+        Assert.AreEqual(ILECountBeforePosting + SalesLineCount, ItemLedgerEntry.Count(), 'Abweichung in Posten');
 
         WarehouseEntry.Reset();
-        Assert.AreEqual(WhseEntryCountBeforePosting + SalesLineCount, WarehouseEntry.COUNT, 'Abweichung in Posten');
+        Assert.AreEqual(WhseEntryCountBeforePosting + SalesLineCount, WarehouseEntry.Count(), 'Abweichung in Posten');
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(true);
@@ -630,7 +630,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange("Document Type", SalesHeader."Document Type"::Order);
-        SalesLineCount := SalesLine.Count;
+        SalesLineCount := SalesLine.Count();
 
         // 2nd Sales Order
         SalesHeader3.SetHideValidationDialog(true);
@@ -639,20 +639,20 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader2."No.");
         SalesLine.SetRange("Document Type", SalesHeader2."Document Type"::Order);
-        SalesLineCount2 := SalesLine.Count;
+        SalesLineCount2 := SalesLine.Count();
 
         // 3rd Sales Order
-        CLEAR(BETFNLibrarySales);
+        Clear(BETFNLibrarySales);
         SalesHeader3.SetHideValidationDialog(true);
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader3, Location.Code, true, ''); // Use Bins
         LibrarySales.ReleaseSalesDocument(SalesHeader3);
         SalesLine.Reset();
         SalesLine.SetRange("Document No.", SalesHeader3."No.");
         SalesLine.SetRange("Document Type", SalesHeader3."Document Type"::Order);
-        SalesLineCount3 := SalesLine.Count;
+        SalesLineCount3 := SalesLine.Count();
 
-        WhseEntryCountBeforePosting := WarehouseEntry.Count;
-        ILECountBeforePosting := ItemLedgerEntry.Count;
+        WhseEntryCountBeforePosting := WarehouseEntry.Count();
+        ILECountBeforePosting := ItemLedgerEntry.Count();
 
         // [WHEN] Create and Post Warehouse Shipment for multiple Sales Orders
         BETFNLibrarySales.CreateWarehouseShipmentHeader_FN(WarehouseShipmentHeader, SalesHeader."Location Code");
@@ -680,13 +680,13 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [THEN] Global Buffer is empty after posting
         BETFNWarehouseJnlLnBuf.GetWhseJnlLinesFromBuffer_FN(WarehouseJournalLine);
-        Assert.Compare(WarehouseJournalLine.COUNT, 0);
+        Assert.Compare(WarehouseJournalLine.Count(), 0);
 
         // [THEN] Find 3 Sales Shipments
         SalesShipmentHeader.Reset();
         SalesShipmentHeader.SetFilter("Order No.", SalesHeader."No." + '|' + SalesHeader2."No." + '|' + SalesHeader3."No.");
         SalesShipmentHeader.FindSet();
-        Assert.Compare(SalesShipmentHeader.COUNT, 3);
+        Assert.Compare(SalesShipmentHeader.Count(), 3);
         repeat
             SalesShipmentLine.Reset();
             SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
@@ -718,10 +718,10 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [THEN] die globalen Buffer der Single Instance Buffer CODs müssen korrekt geleert werden. Es düfen daher nicht mehr Posten gebucht werden als es Belegzeilen gibt.
         ItemLedgerEntry.Reset();
-        Assert.AreEqual(ILECountBeforePosting + SalesLineCount + SalesLineCount2 + SalesLineCount3, ItemLedgerEntry.COUNT, 'Abweichung in Posten');
+        Assert.AreEqual(ILECountBeforePosting + SalesLineCount + SalesLineCount2 + SalesLineCount3, ItemLedgerEntry.Count(), 'Abweichung in Posten');
 
         WarehouseEntry.Reset();
-        Assert.AreEqual(WhseEntryCountBeforePosting + SalesLineCount + SalesLineCount2 + SalesLineCount3, WarehouseEntry.COUNT, 'Abweichung in Posten');
+        Assert.AreEqual(WhseEntryCountBeforePosting + SalesLineCount + SalesLineCount2 + SalesLineCount3, WarehouseEntry.Count(), 'Abweichung in Posten');
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(true);
@@ -806,15 +806,15 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [WHEN] WA freigeben/buchen
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        ASSERTERROR BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        asserterror BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Fehlermeldung verhindert Freigabe
         if System.GlobalLanguage() = 1031 then begin // support de-de error message
-            if COPYSTR(GETLASTERRORTEXT, 1, 5) <> COPYSTR(ExpErrorMsgDELbl, 1, 5) THEN
-                Error('Unexpected error: %1', GETLASTERRORTEXT);
+            if CopyStr(GetLastErrorText(), 1, 5) <> CopyStr(ExpErrorMsgDELbl, 1, 5) then
+                Error('Unexpected error: %1', GetLastErrorText());
         end else
-            if COPYSTR(GETLASTERRORTEXT, 1, 5) <> COPYSTR(ExpErrorMsgENLbl, 1, 5) THEN
-                Error('Unexpected error: %1', GETLASTERRORTEXT);
+            if CopyStr(GetLastErrorText(), 1, 5) <> CopyStr(ExpErrorMsgENLbl, 1, 5) then
+                Error('Unexpected error: %1', GetLastErrorText());
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(true);
@@ -1231,7 +1231,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.FindFirst();
-        CLEAR(BETFNAgent);
+        Clear(BETFNAgent);
         BETFNLibrarySales.CreateAgent(BETFNAgent);
         SalesLine.Validate("BET FN Agent No", BETFNAgent.Code);
         SalesLine.Modify();
@@ -1666,7 +1666,7 @@ codeunit 92003 "BET FN Sales Documents"
             BETFNAdvancedTextMgtHdr.Reset();
             BETFNAdvancedTextMgtHdr.SetRange("Source Field 1", '1');
             BETFNAdvancedTextMgtHdr.SetRange("Source Field 2", SalesLine."Document No.");
-            BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", FORMAT(SalesLine."Line No."));
+            BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", Format(SalesLine."Line No."));
             Assert.RecordIsNotEmpty(BETFNAdvancedTextMgtHdr);
         until SalesLine.Next() = 0;
     end;
@@ -1698,7 +1698,7 @@ codeunit 92003 "BET FN Sales Documents"
             BETFNAdvancedTextMgtHdr.Reset();
             BETFNAdvancedTextMgtHdr.SetRange("Source Field 1", '1');
             BETFNAdvancedTextMgtHdr.SetRange("Source Field 2", SalesLine."Document No.");
-            BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", FORMAT(SalesLine."Line No."));
+            BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", Format(SalesLine."Line No."));
             BETFNAdvancedTextMgtHdr.FindFirst();
         until SalesLine.Next() = 0;
 
@@ -1712,7 +1712,7 @@ codeunit 92003 "BET FN Sales Documents"
         BETFNAdvancedTextMgtHdr.Reset();
         BETFNAdvancedTextMgtHdr.SetRange("Source Field 1", '1');
         BETFNAdvancedTextMgtHdr.SetRange("Source Field 2", SalesLine."Document No.");
-        BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", FORMAT(SalesLine."Line No."));
+        BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", Format(SalesLine."Line No."));
         Assert.RecordIsEmpty(BETFNAdvancedTextMgtHdr);
     end;
 
@@ -1750,7 +1750,7 @@ codeunit 92003 "BET FN Sales Documents"
         BETFNAdvancedTextMgtHdr.Reset();
         BETFNAdvancedTextMgtHdr.SetRange("Source Field 1", '1');
         BETFNAdvancedTextMgtHdr.SetRange("Source Field 2", SalesLine."Document No.");
-        BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", FORMAT(SalesLine."Line No."));
+        BETFNAdvancedTextMgtHdr.SetRange("Source Field 3", Format(SalesLine."Line No."));
         Assert.RecordIsEmpty(BETFNAdvancedTextMgtHdr);
     end;
 
@@ -1816,10 +1816,10 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine.FindSet();
         repeat
             Assert.AreNearlyEqual(SalesLine."BET FN Net Outstanding Amount",
-              (SalesLine.Amount * SalesLine."Outstanding Quantity" / SalesLine.Quantity), 0.1, SalesLine.FIELDCAPTION("BET FN Net Outstanding Amount"));
+              (SalesLine.Amount * SalesLine."Outstanding Quantity" / SalesLine.Quantity), 0.1, SalesLine.FieldCaption("BET FN Net Outstanding Amount"));
 
             Assert.AreNearlyEqual(SalesLine."BET FN Net Outstanding Amt LCY",
-              (SalesLine.Amount * SalesLine."Outstanding Quantity" / SalesLine.Quantity), 0.1, SalesLine.FIELDCAPTION("BET FN Net Outstanding Amt LCY"));
+              (SalesLine.Amount * SalesLine."Outstanding Quantity" / SalesLine.Quantity), 0.1, SalesLine.FieldCaption("BET FN Net Outstanding Amt LCY"));
         until SalesLine.Next() = 0;
 
         // [WHEN] Set quantity to zero.
@@ -2703,7 +2703,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         WhseShipmentRelease.Release(WarehouseShipmentHeader);
 
-        EXIT(WarehouseShipmentHeader."No.");
+        exit(WarehouseShipmentHeader."No.");
     end;
 
     procedure PostWarehouseShipment(DocumentNo: Code[20]; CreateInvoice_P: Boolean)
@@ -2742,11 +2742,11 @@ codeunit 92003 "BET FN Sales Documents"
         GeneralLedgerSetup.Get();
         GLEntry.SetRange("Document No.", DocumentNo);
         GLEntry.SetFilter(Amount, '>0');
-        GLEntry.CALCSUMS(Amount);
+        GLEntry.CalcSums(Amount);
         TotalGLAmount += GLEntry.Amount;
         Assert.AreNearlyEqual(
           Amount, TotalGLAmount, GeneralLedgerSetup."Amount Rounding Precision",
-          STRSUBSTNO(AmountErr, GLEntry.FIELDCAPTION(Amount), Amount, GLEntry.TABLECAPTION));
+          StrSubstNo(AmountErr, GLEntry.FieldCaption(Amount), Amount, GLEntry.TableCaption()));
     end;
 
     local procedure VerifyCustomerLedgerEntry(DocumentNo: Code[20]; Amount: Decimal)
@@ -2757,10 +2757,10 @@ codeunit 92003 "BET FN Sales Documents"
         GeneralLedgerSetup.Get();
         CustLedgerEntry.SetRange("Document No.", DocumentNo);
         CustLedgerEntry.FindFirst();
-        CustLedgerEntry.CALCFIELDS("Amount (LCY)");
+        CustLedgerEntry.CalcFields("Amount (LCY)");
         Assert.AreNearlyEqual(
           Amount, CustLedgerEntry."Amount (LCY)", GeneralLedgerSetup."Amount Rounding Precision",
-          STRSUBSTNO(AmountErr, CustLedgerEntry.FIELDCAPTION("Amount (LCY)"), Amount, CustLedgerEntry.TABLECAPTION));
+          StrSubstNo(AmountErr, CustLedgerEntry.FieldCaption("Amount (LCY)"), Amount, CustLedgerEntry.TableCaption()));
     end;
 
     local procedure VerifyVATEntry(DocumentNo: Code[20]; Amount: Decimal)
@@ -2771,11 +2771,11 @@ codeunit 92003 "BET FN Sales Documents"
     begin
         GeneralLedgerSetup.Get();
         VATEntry.SetRange("Document No.", DocumentNo);
-        VATEntry.CALCSUMS(Base, Amount);
-        TotalVATAmount += ABS(VATEntry.Base + VATEntry.Amount);
+        VATEntry.CalcSums(Base, Amount);
+        TotalVATAmount += Abs(VATEntry.Base + VATEntry.Amount);
         Assert.AreNearlyEqual(
           Amount, TotalVATAmount, GeneralLedgerSetup."Amount Rounding Precision",
-          STRSUBSTNO(AmountErr, VATEntry.FIELDCAPTION(Amount), Amount, VATEntry.TABLECAPTION));
+          StrSubstNo(AmountErr, VATEntry.FieldCaption(Amount), Amount, VATEntry.TableCaption()));
     end;
 
     local procedure VerifyValueEntry(DocumentNo: Code[20]; Amount: Decimal)
@@ -2786,11 +2786,11 @@ codeunit 92003 "BET FN Sales Documents"
     begin
         GeneralLedgerSetup.Get();
         ValueEntry.SetRange("Document No.", DocumentNo);
-        ValueEntry.CALCSUMS("Sales Amount (Actual)");
+        ValueEntry.CalcSums("Sales Amount (Actual)");
         SalesAmount += ValueEntry."Sales Amount (Actual)";
         Assert.AreNearlyEqual(
           Amount, SalesAmount, GeneralLedgerSetup."Amount Rounding Precision",
-          STRSUBSTNO(AmountErr, ValueEntry.FIELDCAPTION("Sales Amount (Actual)"), Amount, ValueEntry.TABLECAPTION));
+          StrSubstNo(AmountErr, ValueEntry.FieldCaption("Sales Amount (Actual)"), Amount, ValueEntry.TableCaption()));
     end;
 
     #endregion helpers
@@ -2833,7 +2833,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesHeader.DontNotifyCurrentUserAgain(SalesHeader.GetModifyBillToCustomerAddressNotificationId());
         SalesHeader.DontNotifyCurrentUserAgain(SalesHeader.GetModifyCustomerAddressNotificationId());
 
-        if isInitialized THEN
+        if isInitialized then
             exit;
 
         // use v16 price calculation

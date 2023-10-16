@@ -91,7 +91,7 @@ codeunit 5079300 "BET FN Create Items From Order"
         PurchaseLine.TestField("BET FN Label Price LCY");
         ItemCategory.Get(PurchaseLine."Item Category Code");
         // beterna CLI 09.12.2018...
-        // ItemCat_GT.CALCFIELDS("Manage Product Groups");
+        // ItemCat_GT.CalcFields("Manage Product Groups");
         // if ItemCat_GT."Manage Product Groups" then begin
         //  PurchaseLine_PT.TestField("Product Group Code");  //BEDAV FG 30.06.15
         //  ProductGroup_GT.Get(PurchaseLine_PT."Item Category Code",PurchaseLine_PT."Product Group Code");

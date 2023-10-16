@@ -268,7 +268,7 @@ report 5407621 "BET FN Net Sales Daily Analy"
                 begin
                     Reset();
                     SetRange("Request ID", BETFNParameterNetSalesDly."Request ID");  //TEST -> Uncomment again
-                    //SETRANGE("Request ID",1);
+                    //SetRange("Request ID",1);
 
                     Counter := 0;
                     NoOfLines := Results.Count();
@@ -279,7 +279,7 @@ report 5407621 "BET FN Net Sales Daily Analy"
             begin
                 Reset();
                 SetRange("Request ID", BETFNParameterNetSalesDly."Request ID");  //TEST -> Uncomment again
-                //SETRANGE("Request ID",1);
+                //SetRange("Request ID",1);
             end;
         }
     }

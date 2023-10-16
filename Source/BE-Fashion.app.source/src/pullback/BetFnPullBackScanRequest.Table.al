@@ -54,7 +54,7 @@ table 5594104 "BET FN Pull Back Scan Request"
                 if "Scan Started" then begin
                     "Scan Started from User" := UserId();
                     "Scan Started Date" := WorkDate();
-                    "Scan Started Time" := Time;
+                    "Scan Started Time" := Time();
                 end else begin
                     "Scan Started from User" := '';
                     "Scan Started Date" := 0D;
@@ -88,7 +88,7 @@ table 5594104 "BET FN Pull Back Scan Request"
                 if "Scan Finished" then begin
                     "Scan Finished from User" := UserId();
                     "Scan Finished Date" := WorkDate();
-                    "Scan Finished Time" := Time;
+                    "Scan Finished Time" := Time();
                 end else begin
                     "Scan Finished from User" := '';
                     "Scan Finished Date" := 0D;
@@ -195,7 +195,7 @@ table 5594104 "BET FN Pull Back Scan Request"
     begin
         "Request Created User" := UserId();
         "Request Created Date" := WorkDate();
-        "Request Created Time" := Time;
+        "Request Created Time" := Time();
     end;
 }
 

@@ -154,13 +154,13 @@ table 5594118 "BET FN Restacking To-Loc."
         if "To-Location Code" <> '' then begin
             RestackingInboundQuantity_LT.SetRange("Document No.", "Document No.");
             RestackingInboundQuantity_LT.SetRange("To-Location Code", "To-Location Code");
-            if not RestackingInboundQuantity_LT.IsEmpty then
+            if not RestackingInboundQuantity_LT.IsEmpty() then
                 Error(InboundLocationCanNotBeDeleted_Err, "To-Location Code");
 
             RestackingColourToLocation_LT.SetCurrentKey("To-Location Code");
             RestackingColourToLocation_LT.SetRange("Document No.", "Document No.");
             RestackingColourToLocation_LT.SetRange("To-Location Code", "To-Location Code");
-            if not RestackingColourToLocation_LT.IsEmpty then
+            if not RestackingColourToLocation_LT.IsEmpty() then
                 RestackingColourToLocation_LT.DeleteAll();
         end;
     end;

@@ -237,8 +237,8 @@ codeunit 92002 "BET FN Core Data Creation"
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
 
-        VendorItemNo := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FIELDNO("Vendor Item No."), Database::"Purchase Line");
-        ItemDescription := CopyStr(LibraryRandom.RandText(MAXSTRLEN(TempPurchaseLine.Description)), 1, MaxStrLen(TempPurchaseLine.Description));
+        VendorItemNo := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FieldNo("Vendor Item No."), Database::"Purchase Line");
+        ItemDescription := CopyStr(LibraryRandom.RandText(MaxStrLen(TempPurchaseLine.Description)), 1, MaxStrLen(TempPurchaseLine.Description));
         DirectUnitCost := LibraryRandom.RandDecInRange(1, 50, 2);
         UnitCostLCY := LibraryRandom.RandDecInRange(1, 50, 2);
         BETFNGrossSalesPriceLCY := LibraryRandom.RandDecInRange(1, 50, 2);
@@ -356,8 +356,8 @@ codeunit 92002 "BET FN Core Data Creation"
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
 
-        VendorItemNo := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FIELDNO("Vendor Item No."), Database::"Purchase Line");
-        ItemDescription := CopyStr(LibraryRandom.RandText(MAXSTRLEN(TempPurchaseLine.Description)), 1, MaxStrLen(TempPurchaseLine.Description));
+        VendorItemNo := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FieldNo("Vendor Item No."), Database::"Purchase Line");
+        ItemDescription := CopyStr(LibraryRandom.RandText(MaxStrLen(TempPurchaseLine.Description)), 1, MaxStrLen(TempPurchaseLine.Description));
         DirectUnitCost := LibraryRandom.RandDecInRange(1, 50, 2);
         UnitCostLCY := LibraryRandom.RandDecInRange(1, 50, 2);
         BETFNGrossSalesPriceLCY := LibraryRandom.RandDecInRange(1, 50, 2);
@@ -461,8 +461,8 @@ codeunit 92002 "BET FN Core Data Creation"
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
 
-        VendorItemNo := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FIELDNO("Vendor Item No."), Database::"Purchase Line");
-        ItemDescription := CopyStr(LibraryRandom.RandText(MAXSTRLEN(TempPurchaseLine.Description)), 1, MaxStrLen(TempPurchaseLine.Description));
+        VendorItemNo := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FieldNo("Vendor Item No."), Database::"Purchase Line");
+        ItemDescription := CopyStr(LibraryRandom.RandText(MaxStrLen(TempPurchaseLine.Description)), 1, MaxStrLen(TempPurchaseLine.Description));
         DirectUnitCost := LibraryRandom.RandDecInRange(1, 50, 2);
         UnitCostLCY := LibraryRandom.RandDecInRange(1, 50, 2);
         BETFNGrossSalesPriceLCY := LibraryRandom.RandDecInRange(1, 50, 2);
@@ -585,8 +585,8 @@ codeunit 92002 "BET FN Core Data Creation"
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
 
-        VendorItemNo := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FIELDNO("Vendor Item No."), Database::"Purchase Line");
-        ItemDescription := CopyStr(LibraryRandom.RandText(MAXSTRLEN(TempPurchaseLine.Description)), 1, MaxStrLen(TempPurchaseLine.Description));
+        VendorItemNo := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FieldNo("Vendor Item No."), Database::"Purchase Line");
+        ItemDescription := CopyStr(LibraryRandom.RandText(MaxStrLen(TempPurchaseLine.Description)), 1, MaxStrLen(TempPurchaseLine.Description));
         DirectUnitCost := LibraryRandom.RandDecInRange(1, 50, 2);
         UnitCostLCY := LibraryRandom.RandDecInRange(1, 50, 2);
         BETFNGrossSalesPriceLCY := LibraryRandom.RandDecInRange(1, 50, 2);
@@ -686,8 +686,8 @@ codeunit 92002 "BET FN Core Data Creation"
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
 
-        VendorItemNo := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FIELDNO("Vendor Item No."), Database::"Purchase Line");
-        ItemDescription := CopyStr(LibraryRandom.RandText(MAXSTRLEN(TempPurchaseLine.Description)), 1, MaxStrLen(TempPurchaseLine.Description));
+        VendorItemNo := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FieldNo("Vendor Item No."), Database::"Purchase Line");
+        ItemDescription := CopyStr(LibraryRandom.RandText(MaxStrLen(TempPurchaseLine.Description)), 1, MaxStrLen(TempPurchaseLine.Description));
         DirectUnitCost := LibraryRandom.RandDecInRange(1, 50, 2);
         UnitCostLCY := LibraryRandom.RandDecInRange(1, 50, 2);
         BETFNGrossSalesPriceLCY := LibraryRandom.RandDecInRange(1, 50, 2);
@@ -802,8 +802,8 @@ codeunit 92002 "BET FN Core Data Creation"
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
 
-        VendorItemNo := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FIELDNO("Vendor Item No."), Database::"Purchase Line");
-        ItemDescription := CopyStr(LibraryRandom.RandText(MAXSTRLEN(TempPurchaseLine.Description)), 1, MaxStrLen(TempPurchaseLine.Description));
+        VendorItemNo := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FieldNo("Vendor Item No."), Database::"Purchase Line");
+        ItemDescription := CopyStr(LibraryRandom.RandText(MaxStrLen(TempPurchaseLine.Description)), 1, MaxStrLen(TempPurchaseLine.Description));
         DirectUnitCost := LibraryRandom.RandDecInRange(1, 50, 2);
         UnitCostLCY := LibraryRandom.RandDecInRange(1, 50, 2);
         BETFNGrossSalesPriceLCY := LibraryRandom.RandDecInRange(1, 50, 2);
@@ -897,8 +897,8 @@ codeunit 92002 "BET FN Core Data Creation"
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
 
-        VendorItemNo := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FIELDNO("Vendor Item No."), Database::"Purchase Line");
-        ItemDescription := CopyStr(LibraryRandom.RandText(MAXSTRLEN(TempPurchaseLine.Description)), 1, MaxStrLen(TempPurchaseLine.Description));
+        VendorItemNo := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FieldNo("Vendor Item No."), Database::"Purchase Line");
+        ItemDescription := CopyStr(LibraryRandom.RandText(MaxStrLen(TempPurchaseLine.Description)), 1, MaxStrLen(TempPurchaseLine.Description));
         DirectUnitCost := LibraryRandom.RandDecInRange(1, 50, 2);
         UnitCostLCY := LibraryRandom.RandDecInRange(1, 50, 2);
         BETFNGrossSalesPriceLCY := LibraryRandom.RandDecInRange(1, 50, 2);
@@ -1001,8 +1001,8 @@ codeunit 92002 "BET FN Core Data Creation"
         // [GIVEN] Create core data (item cagetory, size run and sizes, colour)
         CreateItemCoreData(ItemCategory, BETFNSizesTotal, BETFNSizeRunsTotal, BETFNColour, BETFNSeason, BETFNBrand);
 
-        VendorItemNo := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FIELDNO("Vendor Item No."), Database::"Purchase Line");
-        ItemDescription := CopyStr(LibraryRandom.RandText(MAXSTRLEN(TempPurchaseLine.Description)), 1, MaxStrLen(TempPurchaseLine.Description));
+        VendorItemNo := LibraryUtility.GenerateRandomCode(TempPurchaseLine.FieldNo("Vendor Item No."), Database::"Purchase Line");
+        ItemDescription := CopyStr(LibraryRandom.RandText(MaxStrLen(TempPurchaseLine.Description)), 1, MaxStrLen(TempPurchaseLine.Description));
         DirectUnitCost := LibraryRandom.RandDecInRange(1, 50, 2);
         UnitCostLCY := LibraryRandom.RandDecInRange(1, 50, 2);
         BETFNGrossSalesPriceLCY := LibraryRandom.RandDecInRange(1, 50, 2);
@@ -1130,7 +1130,7 @@ codeunit 92002 "BET FN Core Data Creation"
         // beterna SKe 23.05.2019
         // Lazy Setup.
         LibraryVariableStorage.Clear();
-        if isInitialized_G THEN
+        if isInitialized_G then
             exit;
 
         // Create default price lists

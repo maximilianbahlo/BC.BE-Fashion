@@ -30,8 +30,8 @@ codeunit 92001 "BET FN Library - Inventory"
         IsHandled := false;
         OnBeforeValidateFashionProperties(Item, IsHandled);
         if not IsHandled then begin
-            Item.Description := copystr(LibraryRandom.RandText(MAXSTRLEN(Item.Description)), 1, MaxStrLen(Item.Description));
-            Item."Description 2" := copystr(LibraryRandom.RandText(MAXSTRLEN(Item."Description 2")), 1, MaxStrLen(Item."Description 2"));
+            Item.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(Item.Description)), 1, MaxStrLen(Item.Description));
+            Item."Description 2" := CopyStr(LibraryRandom.RandText(MaxStrLen(Item."Description 2")), 1, MaxStrLen(Item."Description 2"));
 
             // Fashion AG Buchungsgruppen
             Item.Validate("Gen. Prod. Posting Group", 'BET FN HANDEL');
@@ -183,7 +183,7 @@ codeunit 92001 "BET FN Library - Inventory"
     procedure CreateSize(var BETFNSizesTotal: Record "BET FN Sizes Total")
     begin
         BETFNSizesTotal.Init();
-        BETFNSizesTotal.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNSizesTotal.FIELDNO(Code), Database::"BET FN Sizes Total"));
+        BETFNSizesTotal.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNSizesTotal.FieldNo(Code), Database::"BET FN Sizes Total"));
         BETFNSizesTotal.Insert(true);
     end;
 
@@ -193,7 +193,7 @@ codeunit 92001 "BET FN Library - Inventory"
     procedure CreateSizeRun(var BETFNSizeRunsTotal: Record "BET FN Size Runs Total")
     begin
         BETFNSizeRunsTotal.Init();
-        BETFNSizeRunsTotal.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNSizeRunsTotal.FIELDNO(Code), Database::"BET FN Size Runs Total"));
+        BETFNSizeRunsTotal.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNSizeRunsTotal.FieldNo(Code), Database::"BET FN Size Runs Total"));
         BETFNSizeRunsTotal.Insert(true);
     end;
 
@@ -226,7 +226,7 @@ codeunit 92001 "BET FN Library - Inventory"
     procedure CreateColour(var BETFNColour: Record "BET FN Colour")
     begin
         BETFNColour.Init();
-        BETFNColour.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNColour.FIELDNO(Code), Database::"BET FN Colour"));
+        BETFNColour.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNColour.FieldNo(Code), Database::"BET FN Colour"));
         BETFNColour.Insert(true);
     end;
 
@@ -237,7 +237,7 @@ codeunit 92001 "BET FN Library - Inventory"
     procedure CreateStatisticColour(var BETFNStatisticColour: Record "BET FN Statistic Colour")
     begin
         BETFNStatisticColour.Init();
-        BETFNStatisticColour.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNStatisticColour.FIELDNO(Code), Database::"BET FN Statistic Colour"));
+        BETFNStatisticColour.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNStatisticColour.FieldNo(Code), Database::"BET FN Statistic Colour"));
         BETFNStatisticColour.Insert();
     end;
 
@@ -262,7 +262,7 @@ codeunit 92001 "BET FN Library - Inventory"
     procedure CreateBrand(var BETFNBrand: Record "BET FN Brand")
     begin
         BETFNBrand.Init();
-        BETFNBrand.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNBrand.FIELDNO(Code), Database::"BET FN Brand"));
+        BETFNBrand.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNBrand.FieldNo(Code), Database::"BET FN Brand"));
         BETFNBrand.Insert(true);
     end;
 
@@ -273,7 +273,7 @@ codeunit 92001 "BET FN Library - Inventory"
     procedure CreateSeason(var BETFNSeason: Record "BET FN Season")
     begin
         BETFNSeason.Init();
-        BETFNSeason.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNSeason.FIELDNO(Code), Database::"BET FN Season"));
+        BETFNSeason.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNSeason.FieldNo(Code), Database::"BET FN Season"));
         BETFNSeason.Insert(true);
     end;
 
@@ -283,7 +283,7 @@ codeunit 92001 "BET FN Library - Inventory"
     procedure CreateDivision(var BETFNDivision: Record "BET FN Division")
     begin
         BETFNDivision.Init();
-        BETFNDivision.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNDivision.FIELDNO(Code), Database::"BET FN Division"));
+        BETFNDivision.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNDivision.FieldNo(Code), Database::"BET FN Division"));
         BETFNDivision.Insert(true);
     end;
 
@@ -297,7 +297,7 @@ codeunit 92001 "BET FN Library - Inventory"
     begin
         CreateDivision(BETFNDivision);
         BETFNMainWaregroup.Init();
-        BETFNMainWaregroup.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNMainWaregroup.FIELDNO(Code), Database::"BET FN Main Waregroup"));
+        BETFNMainWaregroup.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNMainWaregroup.FieldNo(Code), Database::"BET FN Main Waregroup"));
         BETFNMainWaregroup.Validate(Division, BETFNDivision.Code);
         BETFNMainWaregroup.Insert();
     end;
@@ -343,7 +343,7 @@ codeunit 92001 "BET FN Library - Inventory"
         ItemCategory.Init();
         ItemCategory.Validate("BET FN Division", BETFNMainWaregroup.Division);
         ItemCategory.Validate("BET FN Main Waregroup", BETFNMainWaregroup.Code);
-        ItemCategory.Validate(Code, LibraryUtility.GenerateRandomCode(ItemCategory.FIELDNO(Code), Database::"Item Category"));
+        ItemCategory.Validate(Code, LibraryUtility.GenerateRandomCode(ItemCategory.FieldNo(Code), Database::"Item Category"));
         ItemCategory.Insert(true);
     end;
 
@@ -431,7 +431,7 @@ codeunit 92001 "BET FN Library - Inventory"
 
         BETFNAdvancedTextMgtLn.Init();
         BETFNAdvancedTextMgtLn."Advanced Text Mgt. No." := BETFNAdvancedTextMgtHdr."Entry No.";
-        BETFNAdvancedTextMgtLn.Text := copystr(LibraryRandom.RandText(MAXSTRLEN(BETFNAdvancedTextMgtLn.Text)), 1, MaxStrLen(BETFNAdvancedTextMgtLn.Text));
+        BETFNAdvancedTextMgtLn.Text := CopyStr(LibraryRandom.RandText(MaxStrLen(BETFNAdvancedTextMgtLn.Text)), 1, MaxStrLen(BETFNAdvancedTextMgtLn.Text));
         BETFNAdvancedTextMgtLn.Insert(true);
     end;
 
@@ -452,14 +452,14 @@ codeunit 92001 "BET FN Library - Inventory"
         LibraryRandom.Init();
 
         if ItemVariant."BET FN Sequence" < 10 then begin
-            StrNumber := '200' + COPYSTR(ItemVariant."Item No.", 8, 3); // last 3 digits of item no.
-            StrNumber := StrNumber + COPYSTR(ItemVariant.Code, 1, 1); // first digit of variant code
+            StrNumber := '200' + CopyStr(ItemVariant."Item No.", 8, 3); // last 3 digits of item no.
+            StrNumber := StrNumber + CopyStr(ItemVariant.Code, 1, 1); // first digit of variant code
         end else begin
-            StrNumber := '200' + COPYSTR(ItemVariant."Item No.", 9, 2); // last 2 digits of item no.
-            StrNumber := StrNumber + COPYSTR(ItemVariant.Code, 1, 2); // first 2 digit of variant code
+            StrNumber := '200' + CopyStr(ItemVariant."Item No.", 9, 2); // last 2 digits of item no.
+            StrNumber := StrNumber + CopyStr(ItemVariant.Code, 1, 2); // first 2 digit of variant code
         end;
-        FOR i := 0 TO 4 DO
-            StrNumber := StrNumber + FORMAT(LibraryRandom.RandIntInRange(0, 9));
+        for i := 0 to 4 do
+            StrNumber := StrNumber + Format(LibraryRandom.RandIntInRange(0, 9));
 
         // FakeEAN[1] := '0557993286992';
         // FakeEAN[2] := '5035838306616';
@@ -802,8 +802,8 @@ codeunit 92001 "BET FN Library - Inventory"
     procedure CreateZoneGroup(var BETFNZoneGroup: Record "BET FN Zone Group")
     begin
         BETFNZoneGroup.Init();
-        BETFNZoneGroup.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNZoneGroup.FIELDNO(Code), Database::"BET FN Zone Group"));
-        BETFNZoneGroup.Description := CopyStr(LibraryRandom.RandText(MAXSTRLEN(BETFNZoneGroup.Description)), 1, MaxStrLen(BETFNZoneGroup.Description));
+        BETFNZoneGroup.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNZoneGroup.FieldNo(Code), Database::"BET FN Zone Group"));
+        BETFNZoneGroup.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(BETFNZoneGroup.Description)), 1, MaxStrLen(BETFNZoneGroup.Description));
         BETFNZoneGroup.Insert();
     end;
 

@@ -43,8 +43,8 @@ table 5079376 "BET FN Feature Data Update Sts"
 
             trigger OnValidate()
             begin
-                if ("Start Date/Time" <> 0DT) and ("Start Date/Time" < CurrentDateTime) then
-                    "Start Date/Time" := CurrentDateTime;
+                if ("Start Date/Time" <> 0DT) and ("Start Date/Time" < CurrentDateTime()) then
+                    "Start Date/Time" := CurrentDateTime();
             end;
         }
         field(6; Confirmed; Boolean)
@@ -75,7 +75,7 @@ table 5079376 "BET FN Feature Data Update Sts"
             trigger OnValidate()
             begin
                 if "Background Task" then
-                    Rec."Start Date/Time" := CurrentDateTime
+                    Rec."Start Date/Time" := CurrentDateTime()
                 else
                     Clear(Rec."Start Date/Time");
             end;

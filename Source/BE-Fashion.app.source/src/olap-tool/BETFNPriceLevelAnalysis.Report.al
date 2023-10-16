@@ -159,7 +159,7 @@ report 5407619 "BET FN Price Level Analysis"
                 begin
                     Reset();
                     SetRange("Request ID", BETFNParameterPrLvlAnaly."Request ID");  //TEST -> wieder einkommentieren!!!!!!!!!!!!!!!!!!!!!!!!!
-                    //SETRANGE("Request ID",1);  //TEST -> wieder auskommentieren!!!!!!!!!!!!!!!!!!!!!!!!!
+                    //SetRange("Request ID",1);  //TEST -> wieder auskommentieren!!!!!!!!!!!!!!!!!!!!!!!!!
                 end;
             }
 
@@ -167,7 +167,7 @@ report 5407619 "BET FN Price Level Analysis"
             begin
                 Reset();
                 SetRange("Request ID", BETFNParameterPrLvlAnaly."Request ID");  //TEST -> wieder einkommentieren!!!!!!!!!!!!!!!!!!!!!!!!!
-                //SETRANGE("Request ID",1);  //TEST -> wieder auskommentieren!!!!!!!!!!!!!!!!!!!!!!!!!
+                //SetRange("Request ID",1);  //TEST -> wieder auskommentieren!!!!!!!!!!!!!!!!!!!!!!!!!
             end;
         }
     }

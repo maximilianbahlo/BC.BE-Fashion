@@ -33,7 +33,7 @@ table 5581074 "BET FN Whse. Rcpt. Freight H."
             begin
                 TestField(Status, Status::Open);
                 if "Vendor No." <> xRec."Vendor No." then
-                    if Vendor.get("Vendor No.") then
+                    if Vendor.Get("Vendor No.") then
                         "Vendor Name" := Vendor.Name
                     else
                         "Vendor Name" := '';
@@ -110,19 +110,19 @@ table 5581074 "BET FN Whse. Rcpt. Freight H."
         NoSeriesManagement: Codeunit NoSeriesManagement;
         IsHandled: Boolean;
     begin
-        IF "No." = '' then begin
+        if "No." = '' then begin
             TestNoSeries();
             NoSeriesManagement.InitSeries(GetNoSeriesCode(), xRec."No. Series", WorkDate(), "No.", "No. Series");
         end;
 
-        "Created From" := CopyStr(UserId, 1, 50);
+        "Created From" := CopyStr(UserId(), 1, 50);
         "Created Date" := WorkDate();
-        "Created Time" := Time;
+        "Created Time" := Time();
 
         OnInsertFreightListHeaderBeforeUserSetup(Rec, IsHandled);
 
         if not IsHandled then begin
-            UserSetup.get(CopyStr(UserId, 1, 50));
+            UserSetup.Get(CopyStr(UserId(), 1, 50));
             UserSetup.TestField("BET FN Vendor No.");
             Validate("Vendor No.", UserSetup."BET FN Vendor No.");
         end;
@@ -134,7 +134,7 @@ table 5581074 "BET FN Whse. Rcpt. Freight H."
     begin
         BETFNWhseRcptFreightL.Reset();
         BETFNWhseRcptFreightL.SetRange("Document No.", "No.");
-        if not BETFNWhseRcptFreightL.IsEmpty then
+        if not BETFNWhseRcptFreightL.IsEmpty() then
             BETFNWhseRcptFreightL.DeleteAll();
     end;
 

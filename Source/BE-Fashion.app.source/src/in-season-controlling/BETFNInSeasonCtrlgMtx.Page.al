@@ -908,8 +908,8 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
 
                 //         Clear(ControllingMatrixMgt_GC);
                 //         ControllingMatrixFilter_LTT.Reset();
-                //         ControllingMatrixFilter_LTT.COPYFILTERS(Rec);
-                //         ControllingMatrix_LTT.COPY(Rec,true);
+                //         ControllingMatrixFilter_LTT.CopyFilters(Rec);
+                //         ControllingMatrix_LTT.Copy(Rec,true);
                 //         ControllingMatrix_LTT.Get("Entry No.");
                 //         ControllingMatrixMgt_GC.CallCreateRestacking(Rec,InSeasonControllingMatrix_GT."Compression Type");
 

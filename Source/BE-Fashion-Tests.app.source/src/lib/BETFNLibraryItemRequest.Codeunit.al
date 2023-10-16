@@ -136,7 +136,7 @@ codeunit 92033 "BET FN Library - Item Request"
                 ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
                 ItemJournalLine.Validate("BET FN Valuation Price", 1);
                 ItemJournalLine.Modify();
-                CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
+                Codeunit.Run(Codeunit::"Item Jnl.-Post Batch", ItemJournalLine);
             until BETFNLocationAssigned.Next() = 0;
 
             // Fill the Lines on the item request
@@ -377,7 +377,7 @@ codeunit 92033 "BET FN Library - Item Request"
         TransferLine.CalcSums("Quantity Received");
 
         // Compare Qty. 
-        if not TransferLine.IsEmpty then begin
+        if not TransferLine.IsEmpty() then begin
             if not isSubset then
                 LibraryAssert.AreEqual(BETFNItemRequestLine.Quantity, TransferLine.Quantity,
                 StrSubstNo(QuantityNotEqualErr, BETFNItemRequestHeader."No.", TransferLine."Document No."));
@@ -418,7 +418,7 @@ codeunit 92033 "BET FN Library - Item Request"
         if isDefinitively then
             BETFNItemRequestLine.TestField("Canceled Quantity")
         else begin
-            if TransferLine.IsEmpty then
+            if TransferLine.IsEmpty() then
                 Error(NoTransferOrderErr, BETFNItemRequestHeader."No.");
 
             BETFNItemRequestLine.TestField("Canceled Quantity", 0);

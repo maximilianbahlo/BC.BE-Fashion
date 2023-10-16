@@ -292,7 +292,7 @@ table 5079321 "BET FN Label Print Job Line"
         LabelPrintJobTrackingLine_LT.Reset();
         LabelPrintJobTrackingLine_LT.SetRange("Document No.", LabelPrintJobLine_PT."Document No.");
         LabelPrintJobTrackingLine_LT.SetRange("Document Line No.", LabelPrintJobLine_PT."Line No.");
-        if not LabelPrintJobTrackingLine_LT.IsEmpty then
+        if not LabelPrintJobTrackingLine_LT.IsEmpty() then
             Error(CantModifyErr, FieldCaption_P);
     end;
 
@@ -304,7 +304,7 @@ table 5079321 "BET FN Label Print Job Line"
         LabelPrintJobTrackingLine_LT.Reset();
         LabelPrintJobTrackingLine_LT.SetRange("Document No.", LabelPrintJobLine_PT."Document No.");
         LabelPrintJobTrackingLine_LT.SetRange("Document Line No.", LabelPrintJobLine_PT."Line No.");
-        if not LabelPrintJobTrackingLine_LT.IsEmpty then begin
+        if not LabelPrintJobTrackingLine_LT.IsEmpty() then begin
             LabelPrintJobTrackingLine_LT.CalcSums(Quantity);
             if LabelPrintJobLine_PT.Quantity < LabelPrintJobTrackingLine_LT.Quantity then
                 Error(QuantityErr);

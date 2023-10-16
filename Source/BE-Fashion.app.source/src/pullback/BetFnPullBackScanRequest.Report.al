@@ -364,7 +364,7 @@ report 5594102 "BET FN Pull Back Scan Request"
 
                         if PullBackHeader_GT."Document Type" = PullBackHeader_GT."Document Type"::"Pull back-to Vendor" then begin
                             ToLocCaption_Txt := ToVendor_Lbl;
-                            PullBackHeader_GT.CALCFIELDS("Pullback to Vendor Name");
+                            PullBackHeader_GT.CalcFields("Pullback to Vendor Name");
                             ToLocation_Txt := PullBackHeader_GT."Pullback to Vendor No." + ' ' + PullBackHeader_GT."Pullback to Vendor Name";
                         end else begin
                             ToLocCaption_Txt := ToLocation_Lbl;

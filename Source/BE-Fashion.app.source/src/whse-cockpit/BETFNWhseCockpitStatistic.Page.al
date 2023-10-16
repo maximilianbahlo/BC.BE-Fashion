@@ -11,7 +11,7 @@ page 5594063 "BET FN Whse. Cockpit Statistic"
             group(Login)
             {
                 Caption = 'Login';
-                field(USERID; UserId)
+                field(USERID; UserId())
                 {
                     ApplicationArea = All;
                     Caption = 'User';
@@ -27,7 +27,7 @@ page 5594063 "BET FN Whse. Cockpit Statistic"
                     ToolTip = 'Specifies the Date.';
                     Editable = false;
                 }
-                field(TIME; Time)
+                field(TIME; Time())
                 {
                     ApplicationArea = All;
                     Caption = 'Time';
