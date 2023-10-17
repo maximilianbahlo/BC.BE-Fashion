@@ -1423,7 +1423,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         SalesCreditMemo_LP: Page "Sales Credit Memo";
         NextNo_L: Integer;
         CommissionFromTxt: Label 'Commission from ';
-        CreatePurchaseLinesTxt: Label 'Create Purchase Lines ...';
+        CreateSalesCrMemoLinesTxt: Label 'Create Sales Credit Memo Lines ...';
     begin
         CheckCommissionHeader(CommCalculationHeader_PT);
 
@@ -1440,7 +1440,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommissionLine_LT.FindSet(true);
 
         Clear(DialogManagement_LC);
-        DialogManagement_LC.OpenDialog(CommissionLine_LT.Count(), CreatePurchaseLinesTxt);
+        DialogManagement_LC.OpenDialog(CommissionLine_LT.Count(), CreateSalesCrMemoLinesTxt);
 
         SalesHeader_LT.Init();
         SalesHeader_LT."No." := '';
@@ -1597,8 +1597,8 @@ codeunit 5079326 "BET FN Commission Mgt"
     var
         CommissionLine_LT: Record "BET FN Commission Calcu Ln";
         Agent_LT: Record "BET FN Agent";
-        CreateSalesCreditMemoQst: Label 'Would you like to creat a sale credit memo from commission document?';
-        CreatePurchaseInvoiceQst: Label 'Would you like to creat a purchase invoice from commission document?';
+        CreateSalesCreditMemoQst: Label 'Would you like to create a sale credit memo from commission document?';
+        CreatePurchaseInvoiceQst: Label 'Would you like to create a purchase invoice from commission document?';
         AccountDocumentCreatedErr: Label 'Account Document (%1 %2) created, yet.', Comment = '%1 %2';
         InvoiceAmountZeroErr: Label 'Amount for invoice has to be more than zero.';
         NoCommissionLinesCapturedErr: Label 'There are no commission lines captured.';
