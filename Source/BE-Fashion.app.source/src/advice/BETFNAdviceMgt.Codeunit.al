@@ -1080,7 +1080,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         ValueEntry_LT: Record "Value Entry";
         ItemVariant_LT: Record "Item Variant";
         UnitCostLCY_L: Decimal;
-        NoPurchasePriceFoundErr: Label 'No purchase price found for item %1, colour %2, size run %3, size %4 order %5 %6.', Comment = '%1, %2, %3, %4, %5, %6';
+        NoPurchaseLineFoundErr: Label 'No purchase line found for item %1, colour %2, size run %3, size %4 order %5 %6.', Comment = '%1: item, %2: colour, %3: size run, %4: size, %5: order, %6: order';
     begin
         //BEDAV FD 15.03.16 Umstellung von Einzelattributen auf Variante
         ItemVariant_LT.Get(ItemNo_P, VariantCode_P); //BEDAV FD 15.03.16
@@ -1093,7 +1093,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         PurchaseLine_LT.SetRange("No.", ItemNo_P);
         PurchaseLine_LT.SetRange("Variant Code", VariantCode_P);
         PurchaseLine_LT.SetFilter("Quantity Received", '>%1', 0);
-        if PurchaseLine_LT.Find('-') then begin
+        if PurchaseLine_LT.FindFirst() then begin
             PurchRcptLine_LT.Reset();
             PurchRcptLine_LT.SetCurrentKey("Order No.", "Order Line No.");
             PurchRcptLine_LT.SetRange("Order No.", PurchaseLine_LT."Document No.");
@@ -1106,14 +1106,12 @@ codeunit 5079203 "BET FN Advice Mgt"
                 ValueEntry_LT.SetRange("Entry Type", ValueEntry_LT."Entry Type"::"Direct Cost");  //keine zusätzlichen Kosten etc.!
                 ValueEntry_LT.CalcSums("Cost Amount (Actual)", "Cost Amount (Expected)");
                 UnitCostLCY_L := ((ValueEntry_LT."Cost Amount (Actual)" + ValueEntry_LT."Cost Amount (Expected)") / PurchRcptLine_LT.Quantity);
-                if UnitCostLCY_L = 0 then
-                    Error(NoPurchasePriceFoundErr, ItemNo_P, ItemVariant_LT."BET FN Colour", ItemVariant_LT."BET FN Size Run", ItemVariant_LT."BET FN Size", ItemVariant_LT.Code, Orderno_P);
             end else
                 UnitCostLCY_L := PurchaseLine_LT."BET FN Amount LCY" / PurchaseLine_LT.Quantity;
 
             exit(UnitCostLCY_L);
         end else
-            Error(NoPurchasePriceFoundErr, ItemNo_P, ItemVariant_LT."BET FN Colour", ItemVariant_LT."BET FN Size Run", ItemVariant_LT."BET FN Size", ItemVariant_LT.Code, Orderno_P);
+            Error(NoPurchaseLineFoundErr, ItemNo_P, ItemVariant_LT."BET FN Colour", ItemVariant_LT."BET FN Size Run", ItemVariant_LT."BET FN Size", ItemVariant_LT.Code, Orderno_P);
         exit(UnitCostLCY_L);
     end;
 
