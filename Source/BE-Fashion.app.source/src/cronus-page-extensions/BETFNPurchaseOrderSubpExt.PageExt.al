@@ -324,18 +324,32 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Cancel Date.';
+                Visible = false;
+                Editable = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#18647 Pending removal - Duplicate field.';
+                ObsoleteTag = '22.5';
             }
             field("BET FN Canceled Quantity2"; Rec."BET FN Canceled Quantity")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the canceled quantity.';
                 BlankZero = true;
+                Visible = false;
+                Editable = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#18647 Pending removal - Duplicate field.';
+                ObsoleteTag = '22.5';
             }
             field("BET FN Canceled2"; Rec."BET FN Canceled")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the record is canceled.';
                 Visible = false;
+                Editable = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#18647 Pending removal - Duplicate field.';
+                ObsoleteTag = '22.5';
             }
             field("BET FN Cancel Date"; Rec."BET FN Cancel Date")
             {
