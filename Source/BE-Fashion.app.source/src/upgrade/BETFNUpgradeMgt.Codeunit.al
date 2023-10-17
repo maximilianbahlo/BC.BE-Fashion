@@ -96,6 +96,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             DisableChecklistSetup();
             UpgradeTagMgt.SetUpgradeTag(GetDisableChecklistSetupTag());
         end;
+
+        // Remove Value Entry No. from OutSlsrpt Entries created from Item Ledger Entries
+        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveValueEntryNoFromOutSlsrptTag()) then begin
+            RemoveValueEntryNoFromOutSlsrpt();
+            UpgradeTagMgt.SetUpgradeTag(GetRemoveValueEntryNoFromOutSlsrptTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -577,6 +583,24 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion
 
+    #region edi
+    local procedure RemoveValueEntryNoFromOutSlsrpt()
+    var
+        EDIExportEntry: Record "BET FN EDI Export Entry";
+    begin
+        EDIExportEntry.SetRange("EDI Export Entry Type", EDIExportEntry."EDI Export Entry Type"::"OUT SLSRPT");
+        EDIExportEntry.SetRange("Source Type", Database::"Item Ledger Entry");
+        EDIExportEntry.ModifyAll("Value Entry No.", 0);
+    end;
+
+    local procedure GetRemoveValueEntryNoFromOutSlsrptTag(): Code[250]
+    begin
+        // #27992
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-27992-RemoveValueEntryNoFromOutSlsrpt-20231017');
+    end;
+    #endregion edi
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", "OnGetPerCompanyUpgradeTags", '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
@@ -596,6 +620,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetUpdateVendorColourDescriptionTag());
         PerCompanyUpgradeTags.Add(GetUpdatePropertyTextDescriptionTag());
         PerCompanyUpgradeTags.Add(GetDisableChecklistSetupTag());
+        PerCompanyUpgradeTags.Add(GetRemoveValueEntryNoFromOutSlsrptTag());
     end;
 
 }

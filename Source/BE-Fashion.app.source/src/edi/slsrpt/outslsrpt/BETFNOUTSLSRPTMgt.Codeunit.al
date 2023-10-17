@@ -280,7 +280,6 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         EDIExportEntry_LT."Entry No." := NextEntryNo_L;
         EDIExportEntry_LT."EDI Export Entry Type" := EDIExportEntry_LT."EDI Export Entry Type"::"OUT SLSRPT";
         EDIExportEntry_LT."Source Type" := Database::"Item Ledger Entry";
-        EDIExportEntry_LT."Value Entry No." := ItemLedgerEntry_PT."Entry No.";
         EDIExportEntry_LT."Item Ledger Entry Type" := ItemLedgerEntry_PT."Entry Type";
         EDIExportEntry_LT."Item No." := ItemLedgerEntry_PT."Item No.";
         EDIExportEntry_LT."Vendor Item No." := Item_LT."Vendor Item No.";
