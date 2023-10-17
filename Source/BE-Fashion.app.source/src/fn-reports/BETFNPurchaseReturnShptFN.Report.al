@@ -1186,7 +1186,7 @@ report 5079407 "BET FN Purchase Return Shpt FN"
 
         trigger OnOpenPage()
         begin
-            LogInteraction := SegManagement.FindInteractTmplCode(21) <> '';
+            LogInteraction := SegManagement.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Purch. Return Shipment") <> '';
             LogInteractionEnable := LogInteraction;
         end;
     }

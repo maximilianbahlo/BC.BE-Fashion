@@ -2472,7 +2472,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         trigger OnOpenPage()
         begin
             ArchiveDocument := SalesSetup."Archive Orders";
-            LogInteraction := SegManagement.FindInteractTmplCode(3) <> '';
+            LogInteraction := SegManagement.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Sales Ord. Cnfrmn.") <> '';
 
             LogInteractionEnable := LogInteraction;
 

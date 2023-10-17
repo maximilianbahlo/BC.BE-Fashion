@@ -1777,7 +1777,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
 
         trigger OnOpenPage()
         begin
-            LogInteraction := SegManagement.FindInteractTmplCode(16) <> '';
+            LogInteraction := SegManagement.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Purch. Cr. Memo") <> '';
             LogInteractionEnable := LogInteraction;
 
             //beterna LS 22.06.2018
@@ -1931,7 +1931,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
 
     procedure InitLogInteraction()
     begin
-        LogInteraction := SegManagement.FindInteractTmplCode(16) <> '';
+        LogInteraction := SegManagement.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Purch. Cr. Memo") <> '';
     end;
 
     local procedure DocumentCaption(): Text[250]

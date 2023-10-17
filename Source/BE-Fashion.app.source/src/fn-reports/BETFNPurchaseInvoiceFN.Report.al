@@ -1079,7 +1079,7 @@ report 5079405 "BET FN Purchase Invoice FN"
 
         trigger OnOpenPage()
         begin
-            LogInteraction_G := SegManagement_GC.FindInteractTmplCode(14) <> '';
+            LogInteraction_G := SegManagement_GC.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Purch. Inv.") <> '';
             LogInteractionEnable_G := LogInteraction_G;
             PrintReferenceSize_G := true;//FN ROP 29.06.18
         end;

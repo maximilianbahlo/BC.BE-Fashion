@@ -2193,7 +2193,7 @@ report 5079320 "BET FN Purchase Order Fashion"
         trigger OnOpenPage()
         begin
             ArchiveDocument := PurchSetup."Archive Orders";
-            LogInteraction := SegManagement.FindInteractTmplCode(13) <> '';
+            LogInteraction := SegManagement.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Purch. Ord.") <> '';
 
             LogInteractionEnable := LogInteraction;
 

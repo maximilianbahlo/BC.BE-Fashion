@@ -1928,7 +1928,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
 
         trigger OnOpenPage()
         begin
-            LogInteraction := SegManagement.FindInteractTmplCode(6) <> '';
+            LogInteraction := SegManagement.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Sales Cr. Memo") <> '';
             LogInteractionEnable := LogInteraction;
             PrintReferenceSize_G := true;//FN ROP 03.07.18
         end;
@@ -2141,7 +2141,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
 
     procedure InitLogInteraction()
     begin
-        LogInteraction := SegManagement.FindInteractTmplCode(6) <> '';
+        LogInteraction := SegManagement.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Sales Cr. Memo") <> '';
     end;
 
     procedure FindPostedShipmentDate(): Date

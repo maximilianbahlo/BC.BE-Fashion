@@ -1217,7 +1217,7 @@ report 5079231 "BET FN Sales Return Receipt FN"
 
     procedure InitLogInteraction()
     begin
-        LogInteraction := SegManagement.FindInteractTmplCode(20) <> '';
+        LogInteraction := SegManagement.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Sales Return Receipt") <> '';
     end;
 
     procedure GetReportNo(ItemNo_P: Code[20]): Code[20]

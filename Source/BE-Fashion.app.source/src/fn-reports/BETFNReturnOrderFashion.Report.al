@@ -1601,7 +1601,7 @@ report 5079321 "BET FN Return Order Fashion"
 
         trigger OnOpenPage()
         begin
-            LogInteraction := SegManagement.FindInteractTmplCode(22) <> '';
+            LogInteraction := SegManagement.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Purch. Return Ord. Cnfrmn.") <> '';
             LogInteractionEnable := LogInteraction;
         end;
     }
