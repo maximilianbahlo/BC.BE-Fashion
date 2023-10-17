@@ -28,8 +28,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
     //                             - "Current Gr. Sales PriceVisible" -> CurrentGrSalesPriceVisible_G
     //                             - "Realized CalculationVisible" -> RealizedCalculationVisible_G
     //                             - "Ignore ItemEditable" -> IgnoreItemEditable_G
-
-    ApplicationArea = All;
     Caption = 'In-Season Controlling Matrix';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -37,7 +35,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
     PageType = List;
     ShowFilter = true;
     SourceTable = "BET FN In Season Ctrlg Mtx";
-    UsageCategory = ReportsAndAnalysis;
+    UsageCategory = None;
     SourceTableTemporary = true;
     ObsoleteState = Pending;
     ObsoleteReason = '#26179 - Pending removal - page will be replaced by new page BET FN In Season Ctrlg Mtx 2';
