@@ -54,4 +54,28 @@ pageextension 5407721 "BET FN Assembly Order Subp Ext" extends "Physical Invento
             }
         }
     }
+    actions
+    {
+        addlast("F&unctions")
+        {
+            action("BET FN Reset On Recording Lines")
+            {
+                ApplicationArea = All;
+                Caption = 'Reset On Recording Lines';
+                Tooltip = 'Reset On Recording Lines';
+                Image = ResetStatus;
+                Visible = Rec."No. Finished Rec.-Lines" = 0;
+                Enabled = Rec."No. Finished Rec.-Lines" = 0;
+
+                trigger OnAction()
+                var
+                    BETFNPhysInvtOrdLnFunc: Codeunit "BET FN Phys Invt Ord Ln Func";
+                begin
+                    CurrPage.SetSelectionFilter(Rec);
+                    BETFNPhysInvtOrdLnFunc.ResetOnRecordingLinesSelection(Rec);
+                    CurrPage.Update(false);
+                end;
+            }
+        }
+    }
 }
