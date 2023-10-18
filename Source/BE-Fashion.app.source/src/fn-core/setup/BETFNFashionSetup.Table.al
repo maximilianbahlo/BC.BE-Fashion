@@ -583,23 +583,23 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Default Sanction Acount';
             Description = 'SM, BEDAV FD 17.12.15';
             TableRelation = "G/L Account" WHERE("Direct Posting" = CONST(true));
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal - replaced by field Default Deficiency Account';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
 
-            trigger OnValidate()
-            var
-                GLAccount_LT: Record "G/L Account";
-                GLAccountDoesNotExistErr: Label 'GL Account %1 does not exist.', Comment = '%1';
-                GLAccountIsNotDirectAccountErr: Label 'GL Account %1 is not a direct account.', Comment = '%1';
-            begin
-                GLAccount_LT.Reset();
-                if not GLAccount_LT.Get("Default Sanction Account") then
-                    Error(GLAccountDoesNotExistErr, "Default Sanction Account");
+            // trigger OnValidate()
+            // var
+            //     GLAccount_LT: Record "G/L Account";
+            //     GLAccountDoesNotExistErr: Label 'GL Account %1 does not exist.', Comment = '%1';
+            //     GLAccountIsNotDirectAccountErr: Label 'GL Account %1 is not a direct account.', Comment = '%1';
+            // begin
+            //     GLAccount_LT.Reset();
+            //     if not GLAccount_LT.Get("Default Sanction Account") then
+            //         Error(GLAccountDoesNotExistErr, "Default Sanction Account");
 
-                if not GLAccount_LT."Direct Posting" then
-                    Error(GLAccountIsNotDirectAccountErr, "Default Sanction Account");
-            end;
+            //     if not GLAccount_LT."Direct Posting" then
+            //         Error(GLAccountIsNotDirectAccountErr, "Default Sanction Account");
+            // end;
         }
         field(103; "Sanction Nos."; Code[20])
         {
@@ -607,9 +607,9 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Sanction Nos.';
             Description = 'SM, BEDAV FD 17.12.15';
             TableRelation = "No. Series";
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal - replaced by field Deficiency Nos.';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(104; "Sanction Templ. Nos."; Code[20])
         {
@@ -617,9 +617,9 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Sanction Templ. Nos.';
             Description = 'SM, BEDAV FD 17.12.15';
             TableRelation = "No. Series";
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal - replaced by field Deficiency Templ. Nos.';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(105; "Default Reduction Level"; Option)
         {
@@ -766,9 +766,9 @@ table 5079200 "BET FN Fashion Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'EDI EAN Items allowed';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#18559 Pending removal - field will be removed in future updates';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(600; "Process Chain Nos."; Code[20])
         {

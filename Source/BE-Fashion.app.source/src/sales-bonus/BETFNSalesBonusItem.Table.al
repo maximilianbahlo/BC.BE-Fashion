@@ -150,15 +150,15 @@ table 5079348 "BET FN Sales Bonus Item"
         }
         field(16; "Bonus Type"; Option)
         {
-            CalcFormula = Lookup("BET FN Sales Bonus".Type WHERE(Code = FIELD("Bonus Code")));
+            // CalcFormula = Lookup("BET FN Sales Bonus".Type WHERE(Code = FIELD("Bonus Code")));
             Caption = 'Bonus Type';
             Editable = false;
             FieldClass = FlowField;
             OptionCaption = 'Amount,Percent';
             OptionMembers = Amount,Percent;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'v20 #18473 field will be replaced by new field Sales Bonus Type';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(17; "Sales Bonus Type"; Enum "BET FN Sales Bonus Type")
         {

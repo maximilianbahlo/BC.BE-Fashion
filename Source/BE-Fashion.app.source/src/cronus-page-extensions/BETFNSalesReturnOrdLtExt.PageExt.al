@@ -77,15 +77,6 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Payment Terms Description.';
             }
-            field("BET FN Last Tracking ID"; Rec."BET FN Last Tracking ID")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Last Tracking ID.';
-                Editable = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Pending Removal';
-                ObsoleteTag = '20.2';
-            }
         }
 
         modify(Amount)
@@ -106,27 +97,12 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
             group("BET FN Print")
             {
                 Caption = 'Print';
-                action("BET FN Create Shipping Label")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Create Shipping Label';
-                    Tooltip = 'Create Shipping Label';
-                    Image = BarCode;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Pending removal';
-                    ObsoleteTag = '20.2';
-
-                    trigger OnAction()
-                    var
-                        SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-                    begin
-                        SalMgt_LC.CreateShipment_SalesHeader(Rec, true);
-                    end;
-                }
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Pending removal';
+                ObsoleteTag = '23.0';
             }
         }
-
-        moveafter("BET FN Create Shipping Label"; "Delete Invoiced Orders")
 
         addlast("&Return Order")
         {
@@ -163,15 +139,6 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
-            }
-        }
-        addfirst(Category_Process)
-        {
-            actionref("BET FN Create Shipping Label_Promoted"; "BET FN Create Shipping Label")
-            {
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Pending removal';
-                ObsoleteTag = '20.2';
             }
         }
         addlast(Category_Category8)

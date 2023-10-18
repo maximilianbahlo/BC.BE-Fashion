@@ -826,23 +826,6 @@ page 5079200 "BET FN Fashion Setup"
             group("Additional Modules")
             {
                 Caption = 'Additional Modules';
-                group(EDI)
-                {
-                    Caption = 'EDI';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#18559 Pending removal - group will be removed in future updates';
-                    ObsoleteTag = '20.2';
-                    Visible = false;
-                    field("EDI EAN Items allowed"; Rec."EDI EAN Items allowed")
-                    {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if EDI EAN Items are allowed.';
-                        Visible = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#18559 Pending removal - field will be removed in future updates';
-                        ObsoleteTag = '20.2';
-                    }
-                }
                 group("Advice / Ship Difference")
                 {
                     Caption = 'Advice / Ship Difference';
@@ -865,41 +848,6 @@ page 5079200 "BET FN Fashion Setup"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies how differences from advices should be posted.';
-                    }
-                }
-                group("Sanction Management")
-                {
-                    Caption = 'Sanction Management';
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#18560 Pending removal - group will be replaced by new group Deficiency Management';
-                    ObsoleteTag = '20.2';
-                    field("Sanction Nos."; Rec."Sanction Nos.")
-                    {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the number-series for Sanctions .';
-                        Visible = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#18560 Pending removal - field will be replaced by new field Deficiency Nos.';
-                        ObsoleteTag = '20.2';
-                    }
-                    field("Sanction Templ. Nos."; Rec."Sanction Templ. Nos.")
-                    {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the number-series for Sanction Templates.';
-                        Visible = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#18560 Pending removal - field will be replaced by new field Deficiency Tmplt Nos.';
-                        ObsoleteTag = '20.2';
-                    }
-                    field("Default Sanction Account"; Rec."Default Sanction Account")
-                    {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the default Sanction Account.';
-                        Visible = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#18560 Pending removal - field will be replaced by new field Default Deficiency Account';
-                        ObsoleteTag = '20.2';
                     }
                 }
                 group("Deficiency Management")
@@ -947,16 +895,9 @@ page 5079200 "BET FN Fashion Setup"
                     Caption = 'Migration';
                     Visible = false;
                     Editable = false;
-                    field("Company Start ID No. Series"; Rec."Company Start ID No. Series")
-                    {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Company Start ID No. Series.';
-                        Visible = false;
-                        Editable = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = 'Pending removal - table field unused';
-                        ObsoleteTag = '20.2';
-                    }
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Pending removal - group unused';
+                    ObsoleteTag = '23.0';
                 }
                 group("BE-Code")
                 {

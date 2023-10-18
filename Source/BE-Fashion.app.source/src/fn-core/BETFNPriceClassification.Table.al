@@ -38,9 +38,9 @@ table 5079241 "BET FN Price Classification"
             Caption = 'No. of Low';
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'v20 #18474 field wil be replaced by new field Price Class Range Sign';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(22; "No. of Normal"; Integer)
         {
@@ -50,9 +50,9 @@ table 5079241 "BET FN Price Classification"
             Caption = 'No. of Normal';
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'v20 #18474 field wil be replaced by new field Price Class Range Sign';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(23; "No. of High"; Integer)
         {
@@ -62,9 +62,9 @@ table 5079241 "BET FN Price Classification"
             Caption = 'No. of High';
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'v20 #18474 field wil be replaced by new field Price Class Range Sign';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(24; "No. of Exclusiv"; Integer)
         {
@@ -74,9 +74,9 @@ table 5079241 "BET FN Price Classification"
             Caption = 'No. of Exclusiv';
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'v20 #18474 field wil be replaced by new field Price Class Range Sign';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(25; "No. of Low Signs"; Integer)
         {

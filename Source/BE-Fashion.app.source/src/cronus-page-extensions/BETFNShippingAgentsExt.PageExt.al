@@ -13,14 +13,6 @@ pageextension 5079213 "BET FN Shipping Agents Ext" extends "Shipping Agents"
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Resource No.';
             }
-            field("BET FN Interface Type"; Rec."BET FN Interface Type")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Interface Type.';
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Pending removal';
-                ObsoleteTag = '20.2';
-            }
         }
     }
 }

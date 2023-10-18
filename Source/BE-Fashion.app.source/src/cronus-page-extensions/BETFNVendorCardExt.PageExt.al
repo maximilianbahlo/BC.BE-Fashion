@@ -13,15 +13,6 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 ApplicationArea = All;
                 Tooltip = 'Specifies the default Condition.';
             }
-            field("BET FN Sanction Template No"; Rec."BET FN Sanction Template No")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Sanction Template No.';
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Pending removal - replaced by field BET FN Deficiency Tmplt No';
-                ObsoleteTag = '20.2';
-            }
             field("BET FN Deficiency Tmplt No"; Rec."BET FN Deficiency Tmplt No")
             {
                 ApplicationArea = All;

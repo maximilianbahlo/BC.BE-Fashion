@@ -6,9 +6,9 @@ table 5232666 "BET FN Assigned Incoterm"
 {
     Caption = 'Assigned International Commercial Term';
     DataClassification = CustomerContent;
-    ObsoleteState = Pending;
-    ObsoleteReason = 'Pending removal';
-    ObsoleteTag = '20.2';
+    ObsoleteState = Removed;
+    ObsoleteReason = 'Removed';
+    ObsoleteTag = '23.0';
 
     fields
     {

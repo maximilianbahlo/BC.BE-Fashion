@@ -810,29 +810,6 @@ table 5079415 "BET FN Package Header"
             until PackageHeader_LT.Next() = 0;
     end;
 
-    [Obsolete('Pending Removal', '20.2')]
-    procedure GetShippingAgentPackageType(PackageHeader_PT: Record "BET FN Package Header"; var InterfaceType_P: Enum "BET FN Shipping Agent")
-    var
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        ShippingAgent_LT: Record "Shipping Agent";
-        ShippingAgentServices_LT: Record "Shipping Agent Services";
-    begin
-        if PackageHeader_PT."No." = '' then
-            exit;
-
-        if not WarehouseShipmentHeader_LT.Get(PackageHeader_PT."Shipment No.") then
-            Clear(WarehouseShipmentHeader_LT);
-
-        if not ShippingAgent_LT.Get(WarehouseShipmentHeader_LT."Shipping Agent Code") then
-            Clear(ShippingAgent_LT);
-
-        if not ShippingAgentServices_LT.Get(WarehouseShipmentHeader_LT."Shipping Agent Service Code") then
-            Clear(ShippingAgentServices_LT);
-
-        InterfaceType_P := ShippingAgent_LT."BET FN Interface Type";
-    end;
-
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforePrintPackageContentList(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean)
     begin

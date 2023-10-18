@@ -28,15 +28,6 @@ page 5079245 "BET FN Label Type"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
-                field(Process; Rec.Process)
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Process.';
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'v20 #18475 field will be replaced by new field Label Type Process';
-                    ObsoleteTag = '20.2';
-                }
                 field("Weighting Base"; Rec."Weighting Base")
                 {
                     ApplicationArea = All;

@@ -5,11 +5,11 @@
 table 5407667 "BET FN Sanction Template Hdr"
 {
     Caption = 'Sanction Template Header';
-    DrillDownPageID = "BET FN Sanction Template List";
-    LookupPageID = "BET FN Sanction Template List";
-    ObsoleteState = Pending;
-    ObsoleteReason = '#18560 Pending removal - table will be replaced by new table BET FN Deficiency Tmplt Header';
-    ObsoleteTag = '20.2';
+    // DrillDownPageID = "BET FN Sanction Template List";
+    // LookupPageID = "BET FN Sanction Template List";
+    ObsoleteState = Removed;
+    ObsoleteReason = 'Removed';
+    ObsoleteTag = '23.0';
     DataClassification = CustomerContent;
 
     fields
@@ -44,19 +44,19 @@ table 5407667 "BET FN Sanction Template Hdr"
             DataClassification = CustomerContent;
             Caption = 'Default Template';
 
-            trigger OnValidate()
-            var
-                SanctionTemplateHeader_LT: Record "BET FN Sanction Template Hdr";
-                DefaultTemplateAlreadyDefinedErr: Label 'Es wurde bereits eine Standardvorlage definiert.';
-            begin
-                if "Default Template" then begin
-                    SanctionTemplateHeader_LT.Reset();
-                    SanctionTemplateHeader_LT.SetRange("Default Template", true);
-                    SanctionTemplateHeader_LT.SetFilter("No.", '<>%1', "No.");
-                    if not SanctionTemplateHeader_LT.IsEmpty() then
-                        Error(DefaultTemplateAlreadyDefinedErr);
-                end;
-            end;
+            // trigger OnValidate()
+            // var
+            //     SanctionTemplateHeader_LT: Record "BET FN Sanction Template Hdr";
+            //     DefaultTemplateAlreadyDefinedErr: Label 'Es wurde bereits eine Standardvorlage definiert.';
+            // begin
+            //     if "Default Template" then begin
+            //         SanctionTemplateHeader_LT.Reset();
+            //         SanctionTemplateHeader_LT.SetRange("Default Template", true);
+            //         SanctionTemplateHeader_LT.SetFilter("No.", '<>%1', "No.");
+            //         if not SanctionTemplateHeader_LT.IsEmpty() then
+            //             Error(DefaultTemplateAlreadyDefinedErr);
+            //     end;
+            // end;
         }
     }
 

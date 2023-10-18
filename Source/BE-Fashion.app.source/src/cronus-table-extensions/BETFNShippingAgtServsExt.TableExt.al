@@ -48,9 +48,9 @@ tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent S
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Label';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         #endregion [shipping-agent-label]
         field(5079208; "BET FN Country Region Code"; Code[10])
@@ -76,153 +76,153 @@ tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent S
         {
             DataClassification = CustomerContent;
             Caption = 'DHL ProductCode';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(5079301; "BET FN DHL Allowance Part Dlvy"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'DHL allow partially delivery';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(5079302; "BET FN DHL Multipack"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'DHL Multipack';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(5079303; "BET FN DHL Participation"; Code[2])
         {
             DataClassification = CustomerContent;
             Caption = 'DHL Teilnahme';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(5079304; "BET FN DHL Go Green"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'DHL Go Green';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(5079305; "BET FN DHL Notification"; Enum "BET FN Shpg Agt Lbl Notif")
         {
             DataClassification = CustomerContent;
             Caption = 'DHL Notification';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(5079306; "BET FN DHL Return Label"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'DHL Return Label';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(5079307; "BET FN DHL Export Document"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'DHL Export Document';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(5079308; "BET FN DHL Notice Of Non Dlvby"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'DHL Notice of non Deliverability';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(5079309; "BET FN DHL Additional Insur"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'DHL Add. Insurance';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(5079310; "BET FN Insurance Amount"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Insurance Amount';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(5079332; "BET FN UPS Multipack"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'UPS Multipack';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(5079333; "BET FN UPS Service Code"; Code[2])
         {
             DataClassification = CustomerContent;
             Caption = 'UPS Service Code';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(5079334; "BET FN UPS Return Shipment"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'UPS Return Shipment';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(5079335; "BET FN UPS Return Shpt Code"; Code[2])
         {
             DataClassification = CustomerContent;
             Caption = 'UPS Return Shipment Code';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(5079350; "BET FN DPD Shipping Service"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Ship. Service';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(5079351; "BET FN PCH Service Group ID"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'PCH ServiceGroupID';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(5079353; "BET FN PCH Basic Service Code"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'PCH Basic Sevice Code';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(5079354; "BET FN PCH Return"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'PCH Retoure';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         #endregion [shipping-agent-label]
     }

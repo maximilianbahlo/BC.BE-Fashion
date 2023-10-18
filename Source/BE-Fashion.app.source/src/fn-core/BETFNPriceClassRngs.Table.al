@@ -41,9 +41,9 @@ table 5079240 "BET FN Price Class Rngs"
             Caption = 'Price Class Sign';
             OptionCaption = 'low,middle,high,exclusive';
             OptionMembers = low,middle,high,exclusive;
-            ObsoleteState = Pending;
-            ObsoleteReason = 'v20 #18474 field wil be replaced by new field Price Class Range Sign';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(6; "Price Class Range Sign"; Enum "BET FN Price Class Rngs Sign")
         {
@@ -60,9 +60,9 @@ table 5079240 "BET FN Price Class Rngs"
         }
         key(Key2; "Price Class Sign")
         {
-            ObsoleteState = Pending;
-            ObsoleteReason = 'v20 #18474 field wil be replaced by new field Price Class Range Sign';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         key(Key3; "Price Class Range Sign")
         {

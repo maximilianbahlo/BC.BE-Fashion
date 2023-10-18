@@ -552,9 +552,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteTag = '20.2';
-            ObsoleteReason = 'replaced with cronus field #19783';
-            ObsoleteState = Pending;
+            ObsoleteTag = '23.0';
+            ObsoleteReason = 'Removed';
+            ObsoleteState = Removed;
         }
         field(5079384; "BET FN Outstd Qty In Whse Base"; Decimal)
         {

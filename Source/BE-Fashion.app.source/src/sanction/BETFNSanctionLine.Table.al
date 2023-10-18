@@ -5,9 +5,9 @@
 table 5407666 "BET FN Sanction Line"
 {
     Caption = 'Sanction Line';
-    ObsoleteState = Pending;
-    ObsoleteReason = '#18560 Pending removal - table will be replaced by new table BET FN Deficiency Line';
-    ObsoleteTag = '20.2';
+    ObsoleteState = Removed;
+    ObsoleteReason = 'Removed';
+    ObsoleteTag = '23.0';
     DataClassification = CustomerContent;
 
     fields

@@ -6,13 +6,13 @@
 table 5079233 "BET FN Shipping Agt Lbl Entry"
 {
     Caption = 'Shipping Agent Label Entry';
-    DrillDownPageID = "BET FN Shipping Agt Lbl Entry";
-    LookupPageID = "BET FN Shipping Agt Lbl Entry";
+    // DrillDownPageID = "BET FN Shipping Agt Lbl Entry";
+    // LookupPageID = "BET FN Shipping Agt Lbl Entry";
     DataPerCompany = true;
     DataClassification = CustomerContent;
-    ObsoleteState = Pending;
-    ObsoleteReason = 'Pending removal';
-    ObsoleteTag = '20.2';
+    ObsoleteState = Removed;
+    ObsoleteReason = 'Removed';
+    ObsoleteTag = '23.0';
 
     fields
     {

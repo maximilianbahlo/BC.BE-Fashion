@@ -22,15 +22,6 @@ page 5079347 "BET FN Sales Bonus"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(Type; Rec.Type)
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'v20 #18473 field wil be replaced by new field Sales Bonus Type';
-                    ObsoleteTag = '20.2';
-                }
                 field("Sales Bonus Type"; Rec."Sales Bonus Type")
                 {
                     ApplicationArea = All;

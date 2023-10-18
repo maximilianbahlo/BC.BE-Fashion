@@ -91,7 +91,7 @@ codeunit 92024 "BET FN Library - Lbl Prnt Job"
         BETFNLabelType.Init();
         BETFNLabelType.Code := LibraryUtility.GenerateRandomCode(BETFNLabelType.FieldNo(Code), Database::"BET FN Label Type");
         BETFNLabelType.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(BETFNLabelType.Description)), 1, 30);
-        BETFNLabelType.Process := BETFNLabelType.Process::"Self printing";
+        BETFNLabelType."Label Type Process" := Enum::"BET FN Label Type Process"::"Self printing";
         BETFNLabelType.Insert();
     end;
 }

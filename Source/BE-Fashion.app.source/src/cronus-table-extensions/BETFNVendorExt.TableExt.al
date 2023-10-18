@@ -111,9 +111,9 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             DataClassification = CustomerContent;
             Caption = 'Sanction Template No.';
             TableRelation = "BET FN Sanction Template Hdr";
-            ObsoleteState = Pending;
-            ObsoleteReason = '#18560 Pending removal - field will be replaced by new field BET FN Deficiency Tmplt No';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         #region [edi]
         field(5407700; "BET FN EDI Partner Code"; Code[10])

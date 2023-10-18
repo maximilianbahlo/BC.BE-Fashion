@@ -36,7 +36,6 @@ page 5138707 "BET FN Fashion Documents"
                     begin
                         CurrPage.SaveRecord();
                         Rec.CalcFields("Attachment Type Description");
-                        SetStoragePointEditable();
                         SetStoragePointEditableEx();
                     end;
                 }
@@ -78,16 +77,6 @@ page 5138707 "BET FN Fashion Documents"
                     Visible = OutputSequenceVisible;
                     ToolTip = 'Specifies the output seqeuence of the picture, e.g. on reports.';
                 }
-                field("Storage Type"; Rec."Storage Type")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                    Visible = false;
-                    ToolTip = 'Specifies the storage type of the file.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by field Storage Type Ex';
-                    ObsoleteTag = '20.4';
-                }
                 field("Storage Type Ex"; Rec."Storage Type Ex")
                 {
                     ApplicationArea = All;
@@ -97,7 +86,7 @@ page 5138707 "BET FN Fashion Documents"
                 field("Storage Pointer"; Rec."Storage Pointer")
                 {
                     ApplicationArea = All;
-                    Editable = StoragePointerVisible Or StoragePointerVisibleEx;
+                    Editable = StoragePointerVisibleEx;
                     ToolTip = 'Specifies the storage pointer of the file.';
 
                     trigger OnValidate()
@@ -213,26 +202,6 @@ page 5138707 "BET FN Fashion Documents"
                     BETFNFashionDocumentMgt.CreateDocument(SourceRef);
                 end;
             }
-            action("Upload File")
-            {
-                ApplicationArea = All;
-                Caption = 'Upload';
-                Ellipsis = true;
-                Image = Import;
-                ToolTip = 'Upload a file.';
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Replaced by action Upload File Ex';
-                ObsoleteTag = '20.4';
-
-                trigger OnAction()
-                var
-                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-                begin
-                    BETFNFashionDocumentMgt.UploadFile(Rec);
-                    CurrPage.Update();
-                end;
-            }
             action("Upload File Ex")
             {
                 ApplicationArea = All;
@@ -250,26 +219,6 @@ page 5138707 "BET FN Fashion Documents"
                     CurrPage.Update();
                 end;
             }
-            action(Open)
-            {
-                ApplicationArea = All;
-                Caption = 'Open';
-                Ellipsis = true;
-                Image = Export;
-                ShortCutKey = 'Shift+Ctrl+L';
-                ToolTip = 'Open file.';
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Replaced by action Open Ex';
-                ObsoleteTag = '20.4';
-
-                trigger OnAction()
-                var
-                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-                begin
-                    BETFNFashionDocumentMgt.OpenFile(Rec);
-                end;
-            }
             action(OpenEx)
             {
                 ApplicationArea = All;
@@ -284,25 +233,6 @@ page 5138707 "BET FN Fashion Documents"
                     BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 begin
                     BETFNFashionDocumentMgt.OpenFileEx(Rec);
-                end;
-            }
-            action("Delete")
-            {
-                ApplicationArea = All;
-                Caption = 'Delete';
-                Ellipsis = true;
-                Image = Delete;
-                ToolTip = 'Delete external document.';
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Replaced by action Delete Ex';
-                ObsoleteTag = '20.4';
-
-                trigger OnAction()
-                var
-                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-                begin
-                    BETFNFashionDocumentMgt.RemoveDocument(Rec, true);
                 end;
             }
             action("Delete Ex")
@@ -340,7 +270,6 @@ page 5138707 "BET FN Fashion Documents"
 
     trigger OnAfterGetCurrRecord()
     begin
-        SetStoragePointEditable();
         SetStoragePointEditableEx();
     end;
 
@@ -359,8 +288,6 @@ page 5138707 "BET FN Fashion Documents"
         ColourVisible: Boolean;
         OutputSequenceVisible: Boolean;
         SourceRefInitialized: Boolean;
-        [Obsolete('Replaced by StoragePointerVisibleEx', '20.4')]
-        StoragePointerVisible: Boolean;
         StoragePointerVisibleEx: Boolean;
 
 
@@ -388,17 +315,6 @@ page 5138707 "BET FN Fashion Documents"
     procedure EditFashionDocuments(RecRef: RecordRef)
     begin
         Rec.SetRange("Source SystemId", RecRef.Field(RecRef.SystemIdNo()).Value());
-    end;
-
-    [Obsolete('Repalced by procedure SetStoragePointEditableEx', '20.4')]
-    local procedure SetStoragePointEditable()
-    begin
-        case Rec."Storage Type" of
-            Rec."Storage Type"::Database:
-                StoragePointerVisible := false;
-            else
-                OnElseStoragePointerVisible(Rec, StoragePointerVisible);
-        end;
     end;
 
     local procedure SetStoragePointEditableEx()

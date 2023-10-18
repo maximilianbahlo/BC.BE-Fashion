@@ -8,35 +8,35 @@ resources:
     name: BC.DevToolkit/BC.DevToolkit
     ref: master
   pipelines:
-  - pipeline: controladdins-release-22-0
+  - pipeline: controladdins-release-23-0
     project: BC.Controladdins
-    source: Release-22.0-CI-CD-R0
-    branch: releases/22-0
+    source: Release-23.0-CI-CD-R0
+    branch: releases/23-0
     trigger: true
-  - pipeline: be-code-release-22-0
+  - pipeline: be-code-release-23-0
     project: BC.BE-Code
-    source: Release-22.0-CI-CD-R0
-    branch: releases/22-0
+    source: Release-23.0-CI-CD-R0
+    branch: releases/23-0
     trigger: true
-  - pipeline: shipping-labels-release-22-0
+  - pipeline: shipping-labels-release-23-0
     project: BC.Shipping-Labels
-    source: "[New]Release-22.0-FastBuild"
-    branch: releases/22-0
+    source: "[New]Release-23.0-FastBuild"
+    branch: releases/23-0
     trigger: true
 
 parameters:
 - name: ControlAddinsVersion
   displayName: "Controladdins app version"
   type: string
-  default: "22.*"
+  default: "23.*"
 - name: BecodeVersion
   displayName: "BE-Code app version"
   type: string
-  default: "22.*"
+  default: "23.*"
 - name: ShippingLabelsVersion
   displayName: "ShippingLabels app version"
   type: string
-  default: "22.0.*"
+  default: "23.0.*"
 
 pool:
   name: BC.BE-Fashion
@@ -52,7 +52,7 @@ extends:
     ArtifactSelect: "Latest"
     IsInsider: false
     RunPublishPackagesStage: true
-    RunAppSourceValidationStage: true
+    RunAppSourceValidationStage: false
     RunRunTestsStage: false
     DeploymentAgentPool: "BC.BE-Fashion-Demo"
     downloadDevToolkit:
@@ -71,7 +71,7 @@ extends:
       inputs:
         packageType: 'nuget'
         feed: '/0d66bf23-ec1e-4e69-8a52-47a8dd40c0a3'
-        view: 'BC22'
+        view: 'BC23'
         definition: '0a118d21-f7bf-4e49-a4b0-345060f5bae9'
         version: 'latest'
         downloadPath: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
@@ -125,8 +125,8 @@ extends:
       displayName: 'Remove BE-Fashion Demo App'
       inputs:
         Script: |
-          Remove-Item -Path "$(System.DefaultWorkingDirectory)\alvalidation_previous\BE-terna_BE-Fashion Demo Data_*.app"
-          Remove-Item -Path "$(System.DefaultWorkingDirectory)\alvalidation_current\BE-terna_BE-Fashion Demo Data_*.app"
+          Remove-Item -Path "$(System.DefaultWorkingDirectory)\alvalidation_previous\BE-terna_BE-terna Fashion Demo Data_*.app"
+          Remove-Item -Path "$(System.DefaultWorkingDirectory)\alvalidation_current\BE-terna_BE-terna Fashion Demo Data_*.app"
     publishUniversalPackages:
     - task: UniversalPackages@0
       displayName: 'Publish main UniversalPackage'

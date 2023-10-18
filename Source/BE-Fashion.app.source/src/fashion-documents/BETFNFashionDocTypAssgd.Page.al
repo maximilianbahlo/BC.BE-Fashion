@@ -39,14 +39,6 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the description. Can be used for additional description of the assignment.';
                 }
-                field("Storage Type"; Rec."Storage Type")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the storage type of the file.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'replaced by field "Storage Type Ex"';
-                    ObsoleteTag = '20.4';
-                }
                 field("Storage Type Ex"; Rec."Storage Type Ex")
                 {
                     ApplicationArea = All;

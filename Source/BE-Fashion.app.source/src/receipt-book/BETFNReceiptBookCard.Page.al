@@ -198,26 +198,6 @@ page 5079393 "BET FN Receipt Book Card"
                         Rec.CreateWhseReceipt(Rec); //BEDAV FD 17.12.15
                     end;
                 }
-                action("Create &Sanction List")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Create Sanction List';
-                    ToolTip = 'Create Sanction List';
-                    Image = NewToDo;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#18560 Pending removal - action will be replaced by new action Create Deficiency Lists';
-                    ObsoleteTag = '20.2';
-
-                    trigger OnAction()
-                    var
-                        SanctionMgt_LC: Codeunit "BET FN Sanction Mgt";
-                        CreateSanctionsListsQst: Label 'Do you really want to create sanction lists?';
-                    begin
-                        if Confirm(CreateSanctionsListsQst, true) then
-                            SanctionMgt_LC.CreateSanctionFromReceiptBook(Rec);
-                    end;
-                }
                 action("Create &Deficiency List")
                 {
                     ApplicationArea = All;
@@ -259,20 +239,6 @@ page 5079393 "BET FN Receipt Book Card"
         }
         area(navigation)
         {
-            action("Sanction &Lists")
-            {
-                ApplicationArea = All;
-                Caption = 'Sanction Lists';
-                ToolTip = 'Sanction Lists';
-                Image = CheckList;
-                RunObject = Page "BET FN Sanction List";
-                RunPageLink = "Source Type" = CONST(5079390),
-                              "Source No." = FIELD("No.");
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#18560 Pending removal - action will be replaced by new action Deficiency Lists';
-                ObsoleteTag = '20.2';
-            }
             action("Deficiency &Lists")
             {
                 ApplicationArea = All;
@@ -301,12 +267,6 @@ page 5079393 "BET FN Receipt Book Card"
                 }
                 actionref("Create Whse. Receipt_Promoted"; "Create Whse. Receipt")
                 {
-                }
-                actionref("Create &Sanction List_Promoted"; "Create &Sanction List")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#18560 Pending removal - action will be replaced by new action Create Deficiency Lists';
-                    ObsoleteTag = '20.2';
                 }
                 actionref("Create &Deficiency List_Promoted"; "Create &Deficiency List")
                 {

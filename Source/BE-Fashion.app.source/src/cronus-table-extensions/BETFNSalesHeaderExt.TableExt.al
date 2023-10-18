@@ -835,16 +835,6 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Caption = 'Transfer Order No.';
             TableRelation = "Transfer Header";
         }
-        #region [shipping-agent-label]
-        field(5232720; "BET FN Last Tracking ID"; Code[20])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Last Tracking ID';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending Removal';
-            ObsoleteTag = '20.2';
-        }
-        #endregion [shipping-agent-label]
         field(5407680; "BET FN Prepmt For Whse Shpt"; Code[20])
         {
             DataClassification = CustomerContent;

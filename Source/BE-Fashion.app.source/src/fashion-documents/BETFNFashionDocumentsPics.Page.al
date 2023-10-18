@@ -45,16 +45,6 @@ page 5079201 "BET FN Fashion Documents Pics"
                     Tooltip = 'Specifies the Colour Code.';
                     Visible = ColourVisible;
                 }
-                field("Storage Type"; Rec."Storage Type")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Storage Type.';
-                    Editable = false;
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by field Storage Type Ex';
-                    ObsoleteTag = '20.4';
-                }
                 field("Storage Type Ex"; Rec."Storage Type Ex")
                 {
                     ApplicationArea = All;
@@ -158,26 +148,6 @@ page 5079201 "BET FN Fashion Documents Pics"
                     BETFNFashionDocumentMgt.EditDocuments(RecRef);
                 end;
             }
-            action(Open)
-            {
-                ApplicationArea = All;
-                Caption = 'Open';
-                Ellipsis = true;
-                Image = Export;
-                ShortCutKey = 'Shift+Ctrl+L';
-                ToolTip = 'Open file.';
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Replaced by action Open Ex';
-                ObsoleteTag = '20.4';
-
-                trigger OnAction()
-                var
-                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-                begin
-                    BETFNFashionDocumentMgt.OpenFile(Rec);
-                end;
-            }
             action("Open Ex")
             {
                 ApplicationArea = All;
@@ -202,12 +172,6 @@ page 5079201 "BET FN Fashion Documents Pics"
             {
                 Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
 
-                actionref(Open_Promoted; Open)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by action Open Ex';
-                    ObsoleteTag = '20.4';
-                }
                 actionref("Open Ex_Promoted"; "Open Ex")
                 {
                 }

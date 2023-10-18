@@ -734,23 +734,6 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-terna Fashion Demo sanction tasks
-    /// </summary>
-    [Obsolete('#18560 Pending removal - replaced by procedure CreateDeficiencyTasks', '20.2')]
-    procedure CreateSanctionTasks(var BETFNSanctionTask: Record "BET FN Sanction Task"; SanctionCode: Code[10]; Description: Text[80]; Description2: Text[80]; BaseQuantity: Decimal; Price: Decimal)
-    begin
-        if not BETFNSanctionTask.Get(SanctionCode) then begin
-            BETFNSanctionTask.Init();
-            BETFNSanctionTask.Validate(Code, SanctionCode);
-            BETFNSanctionTask.Validate(Description, Description);
-            BETFNSanctionTask.Validate("Description 2", Description2);
-            BETFNSanctionTask.Validate("Base Quantity", BaseQuantity);
-            BETFNSanctionTask.Validate("Price (LCY)", Price);
-            BETFNSanctionTask.Insert();
-        end;
-    end;
-
-    /// <summary>
     /// creates BE-terna Fashion Demo deficiency tasks
     /// </summary>
     procedure CreateDeficiencyTasks(var BETFNDeficiencyTask: Record "BET FN Deficiency Task"; DeficiencyCode: Code[10]; Description: Text[80]; Description2: Text[80]; BaseQuantity: Decimal; Price: Decimal)
@@ -767,20 +750,6 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     end;
 
     /// <summary>
-    /// creates BE-terna Fashion Demo sanction template headers
-    /// </summary>
-    [Obsolete('#18560 Pending removal - replaced by procedure CreateDeficiencyTmpltHeaders', '20.2')]
-    procedure CreateSanctionTemplateHeaders(var BETFNSanctionTemplateHdr: Record "BET FN Sanction Template Hdr"; SanctionTemplateCode: Code[20]; Description: Text[50])
-    begin
-        if not BETFNSanctionTemplateHdr.Get(SanctionTemplateCode) then begin
-            BETFNSanctionTemplateHdr.Init();
-            BETFNSanctionTemplateHdr.Validate("No.", SanctionTemplateCode);
-            BETFNSanctionTemplateHdr.Validate(Description, Description);
-            BETFNSanctionTemplateHdr.Insert(true);
-        end;
-    end;
-
-    /// <summary>
     /// creates BE-terna Fashion Demo deficiency template headers
     /// </summary>
     procedure CreateDeficiencyTmpltHeaders(var BETFNDeficiencyTmpltHdr: Record "BET FN Deficiency Tmplt Header"; DeficiencyTmpltCode: Code[20]; Description: Text[50])
@@ -790,26 +759,6 @@ codeunit 5079288 "BET FN Demo Library Inventory"
             BETFNDeficiencyTmpltHdr.Validate("No.", DeficiencyTmpltCode);
             BETFNDeficiencyTmpltHdr.Validate(Description, Description);
             BETFNDeficiencyTmpltHdr.Insert(true);
-        end;
-    end;
-
-    /// <summary>
-    /// creates BE-terna Fashion Demo sanction template lines
-    /// </summary>
-    [Obsolete('#18560 Pending removal - replaced by procedure CreateDeficiencyTmpltHeaders', '20.2')]
-    procedure CreateSanctionTemplateLines(var BETFNSanctionTemplateLine: Record "BET FN Sanction Template Line"; Type: Option; TaskNo: Code[10]; SanctionTemplateCode: Code[20]; LineNo: Integer; Description: Text[50])
-    begin
-        if not BETFNSanctionTemplateLine.Get(SanctionTemplateCode, LineNo) then begin
-            BETFNSanctionTemplateLine.Init();
-            BETFNSanctionTemplateLine.Type := Type;
-            BETFNSanctionTemplateLine.Validate("Document No.", SanctionTemplateCode);
-            BETFNSanctionTemplateLine.Validate("Line No.", LineNo);
-
-            if Type = BETFNSanctionTemplateLine.Type::Task then
-                BETFNSanctionTemplateLine.Validate("Task No.", TaskNo);
-            if Type = BETFNSanctionTemplateLine.Type::Headline then
-                BETFNSanctionTemplateLine.Validate(Description, Description);
-            BETFNSanctionTemplateLine.Insert(true);
         end;
     end;
 

@@ -25,9 +25,9 @@ table 5232722 "BET FN Fashion Document"
         {
             DataClassification = CustomerContent;
             Caption = 'Storage Type';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'replaced by field "Storage Type Ex"';
-            ObsoleteTag = '20.4';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         field(29; "Storage Type Ex"; Enum "BET FN FN Doc Stg Provider Ex")
         {

@@ -583,17 +583,6 @@ page 5232603 "BET FN Logistician Role Center"
                     RunObject = Page "BET FN Quality Check Ratings";
                     ToolTip = 'Quality Check Ratings';
                 }
-                action("Shipping Agt Serv Opts")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Shipping Agent Service Options';
-                    Image = Setup;
-                    RunObject = Page "BET FN Shipping Agt Serv Opts";
-                    ToolTip = 'Shipping Agent Service Options';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Pending removal';
-                    ObsoleteTag = '20.2';
-                }
                 action("Picking Proposal Batch Setups")
                 {
                     ApplicationArea = All;

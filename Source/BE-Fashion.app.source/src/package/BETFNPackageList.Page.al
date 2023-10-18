@@ -233,90 +233,6 @@ page 5232552 "BET FN Package List"
                         Rec.PrintShippingAgentLabel(Rec, true);
                     end;
                 }
-                action(Action5079225)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Create Shipping Label';
-                    Tooltip = 'Create Shipping Label';
-                    Image = BarCode;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Pending removal';
-                    ObsoleteTag = '20.2';
-
-                    trigger OnAction()
-                    var
-                        SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-                    begin
-                        SalMgt_LC.GetLabel_Package(Rec, true); // ... BEDAV BSF 31.03.16 ...
-                    end;
-                }
-                action(Action5079228)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Create Shipping Label';
-                    Tooltip = 'Create Shipping Label';
-                    Image = BarCode;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Pending removal';
-                    ObsoleteTag = '20.2';
-
-                    trigger OnAction()
-                    var
-                        SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-                    begin
-                        //SalMgt_LC.GetLabel_Package(Rec,true); // ... BEDAV BSF 31.03.16 ...
-                        SalMgt_LC.GetLabelFromExternalDocuments_Package(Rec);
-                    end;
-                }
-                action("Cancel Shipping Label")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Cancel Shipping Label';
-                    Tooltip = 'Cancel Shipping Label';
-                    Image = CancelFALedgerEntries;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Pending removal';
-                    ObsoleteTag = '20.2';
-
-                    trigger OnAction()
-                    var
-                        SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-                    begin
-                        SalMgt_LC.DeleteShipment_Package(Rec); // ... BEDAV BSF 31.03.16 ...
-                    end;
-                }
-                action("Update Tracking Status")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Update Tracking Status';
-                    Tooltip = 'Update Tracking Status';
-                    Image = ItemTracking;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Pending removal';
-                    ObsoleteTag = '20.2';
-
-                    trigger OnAction()
-                    var
-                        ShipAgLabelMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-                    begin
-                        ShipAgLabelMgt_LC.TrackParcel_Package(Rec); // ... beterna bsf 24.10.2018 ...
-                    end;
-                }
-                action("Show Tracking Status")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Show Tracking Status';
-                    Tooltip = 'Show Tracking Status';
-                    Image = ItemTracking;
-                    RunObject = Page "BET FN Shipping Agent Trkg Nos";
-                    RunPageLink = "Tracking-ID" = FIELD("Tracking ID"),
-                                  "Source Document" = CONST(Package),
-                                  "Source No." = FIELD("No.");
-                    RunPageView = SORTING("Tracking-ID", "Source No.", "Shipping Agent Code", "Source Document");
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Pending removal';
-                    ObsoleteTag = '20.2';
-                }
             }
         }
         area(Promoted)
@@ -327,24 +243,6 @@ page 5232552 "BET FN Package List"
 
                 actionref("Create Shipping Label_Promoted"; "Create Shipping Label")
                 {
-                }
-                actionref(Action5079225_Promoted; Action5079225)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Pending removal';
-                    ObsoleteTag = '20.2';
-                }
-                actionref(Action5079228_Promoted; Action5079228)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Pending removal';
-                    ObsoleteTag = '20.2';
-                }
-                actionref("Cancel Shipping Label_Promoted"; "Cancel Shipping Label")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Pending removal';
-                    ObsoleteTag = '20.2';
                 }
                 actionref(BETFNExtDocs_Promoted; BETFNExtDocs)
                 {

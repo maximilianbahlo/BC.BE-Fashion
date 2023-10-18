@@ -85,14 +85,6 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             Caption = 'Sequence for distribution';
         }
         #endregion [nos]
-        field(5079244; "BET FN Ranking Base"; Integer)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Ranking Base';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#19270 Pending removal - field will be removed in future updates';
-            ObsoleteTag = '20.4';
-        }
         field(5079245; "BET FN Ranking"; Integer)
         {
             DataClassification = CustomerContent;
@@ -510,72 +502,6 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             Caption = 'Allocation Zone Group';
             TableRelation = "BET FN Zone Group";
         }
-        #region FN WHS Multipicking 2 Step
-        field(5232695; "BET FN 2MP Allowed"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = '2 Step Multipicking allowed';
-            ObsoleteState = Pending;
-            ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
-            ObsoleteTag = '20.4';
-
-            trigger OnValidate()
-            begin
-                if not "BET FN 2MP Allowed" then begin
-                    "BET FN 2MP Sales Ord Max Lns" := 0;
-                    "BET FN 2MP Sales Ord Max Qty" := 0;
-                    "BET FN 2MP Sales Ord Max SKU" := 0;
-                    "BET FN 2MP Max No Of Sales Ord" := 0;
-                    "BET FN 2MP Pick From Zone" := '';
-                end;
-            end;
-        }
-        field(5232696; "BET FN 2MP Sales Ord Max Lns"; Integer)
-        {
-            DataClassification = CustomerContent;
-            Caption = '2 St. Multip. S. O. max. Lines';
-            MinValue = 0;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
-            ObsoleteTag = '20.4';
-        }
-        field(5232697; "BET FN 2MP Sales Ord Max Qty"; Integer)
-        {
-            DataClassification = CustomerContent;
-            Caption = '2 St. Multip. S. O. max. Qty';
-            MinValue = 0;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
-            ObsoleteTag = '20.4';
-        }
-        field(5232698; "BET FN 2MP Sales Ord Max SKU"; Integer)
-        {
-            DataClassification = CustomerContent;
-            Caption = '2 St. Multip. S. O. max. SKU Q';
-            MinValue = 0;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
-            ObsoleteTag = '20.4';
-        }
-        field(5232699; "BET FN 2MP Max No Of Sales Ord"; Integer)
-        {
-            DataClassification = CustomerContent;
-            Caption = '2 St. Multip. max. No. of S. O';
-            MinValue = 0;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
-            ObsoleteTag = '20.4';
-        }
-        field(5232700; "BET FN 2MP Pick From Zone"; Code[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = '2 St. Multip. Pick from Zone';
-            TableRelation = Zone.Code WHERE("Location Code" = FIELD(Code));
-            ObsoleteState = Pending;
-            ObsoleteReason = '#19865 Pending removal - field will be removed in future updates';
-            ObsoleteTag = '20.4';
-        }
-        #endregion FN WHS Multipicking 2 Step
         field(5232701; "BET FN Trans With Inv Cr Memo"; Boolean)
         {
             DataClassification = CustomerContent;

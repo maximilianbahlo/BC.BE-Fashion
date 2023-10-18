@@ -77,10 +77,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         IsHandled: Boolean;
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
     begin
-        OnBeforeHandleScanFieldValidatePickWhseActivity(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, Value, ErrorText, IsHandled);
-        if IsHandled then
-            exit(ErrorText = '');
-
         OnBeforeHandleScanFieldValidatePickWhseActivity_v2(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, Value, ErrorText, IsHandled);
         if IsHandled then
             exit(ErrorText = '');
@@ -1637,12 +1633,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterInitMDEProcessFromPick(BETFNPackageHeader: Record "BET FN Package Header"; var BETFNMDEProcess: Record "BET FN MDE Process"; WarehouseActivityHeader: Record "Warehouse Activity Header"; WarehouseDocumentNo: Code[20])
-    begin
-    end;
-
-    [Obsolete('Wrong Parameterlenght Value', '20.1')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeHandleScanFieldValidatePickWhseActivity(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; var Value: Text; var ErrorText: Text; var IsHandled: Boolean)
     begin
     end;
 

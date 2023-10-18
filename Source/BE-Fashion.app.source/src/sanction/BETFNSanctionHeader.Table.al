@@ -7,11 +7,11 @@ table 5407665 "BET FN Sanction Header"
     // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
 
     Caption = 'Sanction Header';
-    DrillDownPageID = "BET FN Sanction List";
-    LookupPageID = "BET FN Sanction List";
-    ObsoleteState = Pending;
-    ObsoleteReason = '#18560 Pending removal - table will be replaced by new table BET FN Deficiency Header';
-    ObsoleteTag = '20.2';
+    // DrillDownPageID = "BET FN Sanction List";
+    // LookupPageID = "BET FN Sanction List";
+    ObsoleteState = Removed;
+    ObsoleteReason = 'Removed';
+    ObsoleteTag = '23.0';
     DataClassification = CustomerContent;
 
     fields
@@ -96,17 +96,17 @@ table 5407665 "BET FN Sanction Header"
             Description = 'beterna USC 06.04.18 Code10 => Code20';
             TableRelation = "BET FN Sanction Template Hdr";
 
-            trigger OnValidate()
-            var
-                SanctTemplHeader_LT: Record "BET FN Sanction Template Hdr";
-            begin
-                TestField(Status, Status::Open);
-                if "Sanction Template No." <> '' then
-                    SanctionMgt_GC.GetTemplate("Sanction Template No.", Rec);
+            // trigger OnValidate()
+            // var
+            //     SanctTemplHeader_LT: Record "BET FN Sanction Template Hdr";
+            // begin
+            //     TestField(Status, Status::Open);
+            //     if "Sanction Template No." <> '' then
+            //         SanctionMgt_GC.GetTemplate("Sanction Template No.", Rec);
 
-                if SanctTemplHeader_LT.Get("Sanction Template No.") then
-                    Description := SanctTemplHeader_LT.Description;
-            end;
+            //     if SanctTemplHeader_LT.Get("Sanction Template No.") then
+            //         Description := SanctTemplHeader_LT.Description;
+            // end;
         }
         field(9; "Credit Memo created"; Boolean)
         {
@@ -219,7 +219,7 @@ table 5407665 "BET FN Sanction Header"
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
-        SanctionMgt_GC: Codeunit "BET FN Sanction Mgt";
+        // SanctionMgt_GC: Codeunit "BET FN Sanction Mgt";
 
     procedure AssistEdit(): Boolean
     begin

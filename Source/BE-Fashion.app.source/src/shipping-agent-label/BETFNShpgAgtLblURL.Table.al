@@ -5,12 +5,12 @@
 table 5079266 "BET FN Shpg Agt Lbl URL"
 {
     Caption = 'Shipping Agent Label URL';
-    DrillDownPageID = "BET FN Shpg Agt Lbl URL";
-    LookupPageID = "BET FN Shpg Agt Lbl URL";
+    // DrillDownPageID = "BET FN Shpg Agt Lbl URL";
+    // LookupPageID = "BET FN Shpg Agt Lbl URL";
     DataClassification = CustomerContent;
-    ObsoleteState = Pending;
-    ObsoleteReason = 'Pending removal';
-    ObsoleteTag = '20.2';
+    ObsoleteState = Removed;
+    ObsoleteReason = 'Removed';
+    ObsoleteTag = '23.0';
 
     fields
     {

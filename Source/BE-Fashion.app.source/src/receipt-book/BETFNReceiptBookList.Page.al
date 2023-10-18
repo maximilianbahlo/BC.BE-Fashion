@@ -163,20 +163,6 @@ page 5079394 "BET FN Receipt Book List"
         }
         area(navigation)
         {
-            action("Sanction &Lists")
-            {
-                ApplicationArea = All;
-                Caption = 'Sanction Lists';
-                ToolTip = 'Sanction Lists';
-                Image = CheckList;
-                RunObject = Page "BET FN Sanction List";
-                RunPageLink = "Source Type" = CONST(5079390),
-                              "Source No." = FIELD("No.");
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#18560 Pending removal - action will be replaced by new action Deficiency Lists';
-                ObsoleteTag = '20.2';
-            }
             action("Deficiency &Lists")
             {
                 ApplicationArea = All;

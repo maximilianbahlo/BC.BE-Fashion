@@ -5,12 +5,12 @@
 table 5232667 "BET FN Shipping Agent Serv Opt"
 {
     Caption = 'Shipping Agent Service Option';
-    DrillDownPageID = "BET FN Shipping Agt Serv Opts";
-    LookupPageID = "BET FN Shipping Agt Serv Opts";
+    // DrillDownPageID = "BET FN Shipping Agt Serv Opts";
+    // LookupPageID = "BET FN Shipping Agt Serv Opts";
     DataClassification = CustomerContent;
-    ObsoleteState = Pending;
-    ObsoleteReason = 'Pending removal';
-    ObsoleteTag = '20.2';
+    ObsoleteState = Removed;
+    ObsoleteReason = 'Removed';
+    ObsoleteTag = '23.0';
 
     fields
     {
@@ -46,7 +46,7 @@ table 5232667 "BET FN Shipping Agent Serv Opt"
         {
             Caption = 'Return Label Code';
             DataClassification = CustomerContent;
-            TableRelation = "BET FN Shipping Agent Serv Opt".Code WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"));
+            // TableRelation = "BET FN Shipping Agent Serv Opt".Code WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"));
         }
         field(21; "Is Return Label"; Boolean)
         {

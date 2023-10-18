@@ -497,17 +497,6 @@ page 5232602 "BET FN Purchaser Role Center"
                     ToolTip = 'Quality Check Ratings';
                 }
 
-                action("Shipping Agt Serv Opts")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Shipping Agent Service Options';
-                    Image = Setup;
-                    RunObject = Page "BET FN Shipping Agt Serv Opts";
-                    ToolTip = 'Shipping Agent Service Options';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Pending removal';
-                    ObsoleteTag = '20.2';
-                }
             }
             group("Control Lines")
             {

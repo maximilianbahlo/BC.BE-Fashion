@@ -7,12 +7,12 @@ table 5232721 "BET FN Shipping Agt Own Authn"
     // beterna bsf 01.10.2018 - neue Option "Interface Type"::"DHL Express"
 
     Caption = 'Shipping Agent Label Own Authentication';
-    DrillDownPageID = "BET FN Shpg Agt Own Authn";
-    LookupPageID = "BET FN Shpg Agt Own Authn";
+    // DrillDownPageID = "BET FN Shpg Agt Own Authn";
+    // LookupPageID = "BET FN Shpg Agt Own Authn";
     DataClassification = CustomerContent;
-    ObsoleteState = Pending;
-    ObsoleteReason = 'Pending removal';
-    ObsoleteTag = '20.2';
+    ObsoleteState = Removed;
+    ObsoleteReason = 'Removed';
+    ObsoleteTag = '23.0';
 
     fields
     {

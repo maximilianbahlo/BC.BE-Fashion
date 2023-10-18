@@ -13,11 +13,11 @@
     },
     {
         "Id":  "ad3767a6-5022-4d44-86a1-31fde3ad90d1",
-        "Name":  "BE-Code",
+        "Name":  "BE-terna Barcode Service",
         "Publisher":  "BE-terna",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
-        "AppFile":  "C:\\Source\\BE-terna_BE-Code_*.app",
+        "AppFile":  "C:\\Source\\BE-terna_BE-terna Barcode Service_*.app",
 		"NavAppSyncMode": "ForceSync",
 		"CopyDotnetPackages": 0,
 		"UseDevEndpoint": 0,
@@ -49,7 +49,7 @@
     },
     {
         "Id":  "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
-        "Name":  "BE-Fashion",
+        "Name":  "BE-terna Fashion",
         "Publisher":  "BE-terna",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",

@@ -39,15 +39,6 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the description. Can be used for additional description of the assignment.';
                 }
-                field("Storage Type"; Rec."Storage Type")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the storage type of the file.';
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Replaced by Storage Type Ex';
-                    ObsoleteTag = '20.4';
-                }
                 field("Storage Type Ex"; Rec."Storage Type Ex")
                 {
                     ApplicationArea = All;
@@ -145,24 +136,6 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
     {
         area(Processing)
         {
-            action(CheckConnection)
-            {
-                ApplicationArea = All;
-                Caption = 'Check Connection';
-                ToolTip = 'Check Connection';
-                Image = AboutNav;
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Replaced by action CheckConnectionEx';
-                ObsoleteTag = '20.4';
-
-                trigger OnAction()
-                var
-                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-                begin
-                    BETFNFashionDocumentMgt.CheckConnection(Rec);
-                end;
-            }
             action(CheckConnectionEx)
             {
                 ApplicationArea = All;

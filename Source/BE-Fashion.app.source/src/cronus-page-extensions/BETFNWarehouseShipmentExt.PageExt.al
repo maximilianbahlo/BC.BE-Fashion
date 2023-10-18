@@ -627,26 +627,6 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                     CurrPage.Update(false);
                 end;
             }
-            action("BET FN Create Shipping Label")
-            {
-                ApplicationArea = All;
-                Caption = 'Create Shipping Label';
-                Tooltip = 'Create Shipping Label';
-                Image = BarCode;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Pending removal';
-                ObsoleteTag = '20.2';
-
-                trigger OnAction()
-                var
-                    SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-                begin
-                    // [licensing]
-                    CheckLicence();
-
-                    SalMgt_LC.CreateShipment_WhseShipment(Rec, '', true);
-                end;
-            }
             action("BET FN SetCustomerBlockReason")
             {
                 ApplicationArea = All;
@@ -716,12 +696,6 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
             }
             actionref("BET FN Create Manual Package_Promoted"; "BET FN Create Manual Package")
             {
-            }
-            actionref("BET FN Create Shipping Label_Promoted"; "BET FN Create Shipping Label")
-            {
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Pending removal';
-                ObsoleteTag = '20.2';
             }
         }
         addlast(Category_Process)

@@ -7,9 +7,9 @@ table 5232730 "BET FN Shpg Agt Lbl XML Buf"
     Caption = 'Shipping Agent Label XML Buffer';
     TableType = Temporary;
     DataClassification = CustomerContent;
-    ObsoleteState = Pending;
-    ObsoleteReason = 'Pending removal';
-    ObsoleteTag = '20.2';
+    ObsoleteState = Removed;
+    ObsoleteReason = 'Removed';
+    ObsoleteTag = '23.0';
 
     fields
     {

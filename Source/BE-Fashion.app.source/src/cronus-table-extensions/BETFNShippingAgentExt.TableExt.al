@@ -26,9 +26,9 @@ tableextension 5232679 "BET FN Shipping Agent Ext" extends "Shipping Agent"
         {
             DataClassification = CustomerContent;
             Caption = 'Interface Type';
-            ObsoleteState = Pending;
-            ObsoleteReason = 'Pending removal';
-            ObsoleteTag = '20.2';
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
         }
         #endregion [shipping-agent-label]
     }

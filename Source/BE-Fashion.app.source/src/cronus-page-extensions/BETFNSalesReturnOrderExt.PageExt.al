@@ -60,19 +60,6 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             }
         }
 
-        addafter("Shipment Date")
-        {
-            field("BET FN Last Tracking ID"; Rec."BET FN Last Tracking ID")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Last Tracking ID.';
-                Editable = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Pending Removal';
-                ObsoleteTag = '20.2';
-            }
-        }
-
         addafter("Order Date")
         {
             field("BET FN Shipment Date"; Rec."Shipment Date")

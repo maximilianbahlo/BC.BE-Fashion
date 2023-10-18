@@ -1017,26 +1017,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             group("BET FN Print")
             {
                 Caption = 'Print/Send';
-                action("BET FN Create Shipping Label")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Create Shipping Label';
-                    Tooltip = 'Create Shipping Label';
-                    Image = BarCode;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Pending removal';
-                    ObsoleteTag = '20.2';
-
-                    trigger OnAction()
-                    var
-                        SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
-                    begin
-                        // [licensing]
-                        CheckLicence();
-
-                        SalMgt_LC.CreateShipment_SalesHeader(Rec, true);
-                    end;
-                }
                 action("BET FN Send item request mail")
                 {
                     ApplicationArea = All;
@@ -1074,15 +1054,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     ExtendedDocumentStatistic_LP.SetSourceDoc(Rec);
                     ExtendedDocumentStatistic_LP.Run();
                 end;
-            }
-        }
-        addfirst(Category_Process)
-        {
-            actionref("BET FN Create Shipping Label_Promoted"; "BET FN Create Shipping Label")
-            {
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Pending removal';
-                ObsoleteTag = '20.2';
             }
         }
         addlast(Category_Process)

@@ -9,9 +9,9 @@ table 5407836 "BET FN Shipping Agt Trkg Buf"
     Caption = 'Shipping Agent Label Tracking Buffer';
     TableType = Temporary;
     DataClassification = CustomerContent;
-    ObsoleteState = Pending;
-    ObsoleteReason = 'Pending removal';
-    ObsoleteTag = '20.2';
+    ObsoleteState = Removed;
+    ObsoleteReason = 'Removed';
+    ObsoleteTag = '23.0';
 
     fields
     {
