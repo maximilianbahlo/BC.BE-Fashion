@@ -67,6 +67,11 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
                     ApplicationArea = All;
                     ToolTip = 'Specifies if a thumbnail is created for external files. The thumbnail is used in images and factboxes. This is suggested for all images.';
                 }
+                field("Shrink Image"; Rec."Shrink Image")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies if an image will be shrunk for the thumbnail.';
+                }
                 field(Timeout; Rec.Timeout)
                 {
                     ApplicationArea = All;

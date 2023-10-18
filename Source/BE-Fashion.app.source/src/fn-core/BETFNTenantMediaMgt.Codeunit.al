@@ -5,6 +5,8 @@
 /// </summary>
 codeunit 5079241 "BET FN Tenant Media Mgt"
 {
+    Permissions = TableData "Tenant Media" = rm,
+                  TableData "Tenant Media Set" = rm;
     /// <summary>
     /// Delete Tenant Media
     /// </summary>

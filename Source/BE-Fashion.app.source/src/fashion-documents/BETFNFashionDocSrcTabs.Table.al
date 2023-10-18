@@ -67,16 +67,21 @@ table 5232724 "BET FN Fashion Doc Src Tabs"
 
     local procedure UpdateMediaFields()
     var
+        BETFNFashionDocument: Record "BET FN Fashion Document";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         UpdateAllMediaFieldsQst: Label 'Do you want to update all pictures on the source table?', Comment = '%1';
         ClearAllMediaFieldsQst: Label 'Do you want to clear all pictures on the source table?', Comment = '%1';
     begin
         if Rec."Use Media on Source Table" <> xRec."Use Media on Source Table" then
             if Rec."Use Media on Source Table" then begin
-                if Confirm(UpdateAllMediaFieldsQst) then
-                    BETFNFashionDocumentMgt.UpdateMediaOnSourceTableForAllExternalDocuments(Rec);
-            end else
-                if Confirm(ClearAllMediaFieldsQst) then
-                    BETFNFashionDocumentMgt.DeleteMediaOnSourceTableForAllExternalDocuments(Rec);
+                BETFNFashionDocument.Reset();
+                BETFNFashionDocument.SetRange("Source Table", Rec."Source Table No.");
+                if not BETFNFashionDocument.IsEmpty() then
+                    if Confirm(UpdateAllMediaFieldsQst) then
+                        BETFNFashionDocumentMgt.UpdateMediaOnSourceTableForAllExternalDocuments(Rec)
+                    else
+                        if Confirm(ClearAllMediaFieldsQst) then
+                            BETFNFashionDocumentMgt.DeleteMediaOnSourceTableForAllExternalDocuments(Rec)
+            end;
     end;
 }

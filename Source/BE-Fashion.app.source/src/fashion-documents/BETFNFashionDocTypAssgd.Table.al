@@ -156,6 +156,11 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
                     end;
             end;
         }
+        field(20; "Shrink Image"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Shrink Image';
+        }
 
     }
 

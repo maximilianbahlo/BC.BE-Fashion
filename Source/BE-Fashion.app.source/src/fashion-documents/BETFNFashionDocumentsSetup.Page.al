@@ -47,7 +47,7 @@ page 5079272 "BET FN Fashion Documents Setup"
                     field("Use Media on Source Table"; Rec."Use Media on Source Table")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies if the default image will also be stored on the media field of the item an colours assigned table.';
+                        ToolTip = 'Specifies if the default image will also be stored on the media field of the item and colours assigned table.';
 
                         trigger OnValidate()
                         begin

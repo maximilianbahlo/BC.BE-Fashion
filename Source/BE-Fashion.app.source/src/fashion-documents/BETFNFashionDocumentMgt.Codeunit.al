@@ -496,7 +496,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
         TempBlob.CreateInStream(ResponseInStream);
         BETFNFashionDocument.Media.ImportStream(ResponseInStream, BETFNFashionDocument.Description);
-        if BETFNTenantMediaMgt.IsPicture(BETFNFashionDocument.Media.MediaId()) then
+        if BETFNTenantMediaMgt.IsPicture(BETFNFashionDocument.Media.MediaId()) and BETFNFashionDocTypAssgd."Shrink Image" then
             BETFNTenantMediaMgt.ShrinkTenantMediaSet(BETFNFashionDocument.Media.MediaId())
         else
             Clear(BETFNFashionDocument.Media);
