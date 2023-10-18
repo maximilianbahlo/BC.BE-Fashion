@@ -26,6 +26,16 @@ table 5079347 "BET FN Sales Bonus"
             DataClassification = CustomerContent;
             Caption = 'Amount';
         }
+        field(4; Type; Option)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Type';
+            OptionCaption = 'Amount,Percent';
+            OptionMembers = Amount,Percent;
+            ObsoleteState = Removed;
+            ObsoleteReason = 'Removed';
+            ObsoleteTag = '23.0';
+        }
         field(5; "Sales Bonus Type"; Enum "BET FN Sales Bonus Type")
         {
             DataClassification = CustomerContent;

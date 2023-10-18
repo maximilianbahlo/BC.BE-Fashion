@@ -31,11 +31,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpgradeTagMgt.SetUpgradeTag(GetDefaulThumbnailsTag());
         end;
 
-        // // Update sales bonus type from option to enum 
-        // if not UpgradeTagMgt.HasUpgradeTag(GetUpdateSalesBonusTypesTag()) then begin
-        //     UpdateSalesBonusTypes();
-        //     UpgradeTagMgt.SetUpgradeTag(GetUpdateSalesBonusTypesTag());
-        // end;
+        // Update sales bonus type from option to enum 
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateSalesBonusTypesTag()) then begin
+            UpdateSalesBonusTypes();
+            UpgradeTagMgt.SetUpgradeTag(GetUpdateSalesBonusTypesTag());
+        end;
 
         // Update price class ranges sign from option to enum
         if not UpgradeTagMgt.HasUpgradeTag(GetUpdatePriceClassRangeSignsTag()) then begin
@@ -220,29 +220,29 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion
 
-    // # region sales bonus types
-    // procedure UpdateSalesBonusTypes()
-    // var
-    //     BETFNSalesBonus: Record "BET FN Sales Bonus";
-    // begin
-    //     BETFNSalesBonus.Reset();
-    //     BETFNSalesBonus.SetRange(Type, BETFNSalesBonus.Type::Amount);
-    //     if not BETFNSalesBonus.IsEmpty() then
-    //         BETFNSalesBonus.ModifyAll("Sales Bonus Type", BETFNSalesBonus."Sales Bonus Type"::Amount);
+    # region sales bonus types
+    procedure UpdateSalesBonusTypes()
+    var
+        BETFNSalesBonus: Record "BET FN Sales Bonus";
+    begin
+        BETFNSalesBonus.Reset();
+        BETFNSalesBonus.SetRange(Type, BETFNSalesBonus.Type::Amount);
+        if not BETFNSalesBonus.IsEmpty() then
+            BETFNSalesBonus.ModifyAll("Sales Bonus Type", BETFNSalesBonus."Sales Bonus Type"::Amount);
 
-    //     BETFNSalesBonus.Reset();
-    //     BETFNSalesBonus.SetRange(Type, BETFNSalesBonus.Type::Percent);
-    //     if not BETFNSalesBonus.IsEmpty() then
-    //         BETFNSalesBonus.ModifyAll("Sales Bonus Type", BETFNSalesBonus."Sales Bonus Type"::Percent);
-    // end;
+        BETFNSalesBonus.Reset();
+        BETFNSalesBonus.SetRange(Type, BETFNSalesBonus.Type::Percent);
+        if not BETFNSalesBonus.IsEmpty() then
+            BETFNSalesBonus.ModifyAll("Sales Bonus Type", BETFNSalesBonus."Sales Bonus Type"::Percent);
+    end;
 
-    // local procedure GetUpdateSalesBonusTypesTag(): Code[250]
-    // begin
-    //     // #18473
-    //     // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
-    //     exit('Be-Fashion-18473-UpdateSalesBonusTypes-20220712');
-    // end;
-    // # endregion sales bonus types
+    local procedure GetUpdateSalesBonusTypesTag(): Code[250]
+    begin
+        // #18473
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-18473-UpdateSalesBonusTypes-20220712');
+    end;
+    # endregion sales bonus types
 
     # region price class range signs
     procedure UpdatePriceClassRangeSigns()
