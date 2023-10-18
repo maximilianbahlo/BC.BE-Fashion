@@ -52,7 +52,7 @@ extends:
     ArtifactSelect: "Latest"
     IsInsider: false
     RunPublishPackagesStage: true
-    RunAppSourceValidationStage: false
+    RunAppSourceValidationStage: true
     RunRunTestsStage: false
     DeploymentAgentPool: "BC.BE-Fashion-Demo"
     downloadDevToolkit:
@@ -119,7 +119,7 @@ extends:
         feedsToUse: 'internal'
         vstsFeed: '7c38e0b4-1a8b-4797-93dc-097322cbd337/195dd63f-3acb-499d-861c-d5f882b800d3'
         vstsFeedPackage: 'f3fc038c-5c4f-4485-be89-defbd7033cb8'
-        vstsPackageVersion: '22.4.90474'
+        vstsPackageVersion: '22.5.98759'
     onBeforeRunALValidation:
     - task: InlinePowershell@1
       displayName: 'Remove BE-Fashion Demo App'
