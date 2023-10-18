@@ -1,11 +1,11 @@
 {
   "id": "aa24fb91-1d54-4409-8760-e2939f930a8b",
-  "name": "BE-Fashion Demo Data",
+  "name": "BE-terna Fashion Demo Data",
     "publisher": "BE-terna",
     "version": "22.5.0.0",
-    "brief": "BE-Fashion Demo Data",
+    "brief": "BE-terna Fashion Demo Data",
     "applicationInsightsConnectionString": "InstrumentationKey=90db2c02-dcd5-4871-a99c-dbef52f73777;IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/;LiveEndpoint=https://westeurope.livediagnostics.monitor.azure.com/",
-    "description": "BE-Fashion verbindet umfassendes Branchen-Know-how mit modernsten Microsoft-Technologien zu einer Business-Lösung, die bis ins Detail überzeugt: voll integriert in Microsoft Dynamics 365 BC steuern Sie Ihr Unternehmen damit sicher durch jede Saison.",
+    "description": "BE-terna Fashion verbindet umfassendes Branchen-Know-how mit modernsten Microsoft-Technologien zu einer Business-Lösung, die bis ins Detail überzeugt: voll integriert in Microsoft Dynamics 365 BC steuern Sie Ihr Unternehmen damit sicher durch jede Saison.",
     "privacyStatement": "https://www.be-terna.com/legal",
     "EULA": "https://fashion.help.be-terna.com/About/License-Agreement/",
     "help": "https://fashion.help.be-terna.com/",
@@ -15,7 +15,7 @@
       {
         "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
         "publisher": "BE-terna",
-        "name": "BE-Fashion",
+        "name": "BE-terna Fashion",
         "version": "22.5.0.0"
       }
   ],
