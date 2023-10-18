@@ -107,9 +107,10 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
                 // a check on the entry type is not enough here. There can be an application with the wrong document type, too.
                 if (OutboundItemLedgerEntry."Entry Type" = OutboundItemLedgerEntry."Entry Type"::Purchase) and (OutboundItemLedgerEntry."Document Type" = ItemLedgerDocumentTypeReturn) then begin
                     BETFNItemLedgerEntryTemp.Init();
-                    BETFNItemLedgerEntryTemp."Item Ledger Entry No." := ItemApplicationEntry."Outbound Item Entry No.";
-                    BETFNItemLedgerEntryTemp."Applied Quantity" := -ItemApplicationEntry.Quantity;
-                    BETFNItemLedgerEntryTemp.Insert();
+                    if not BETFNItemLedgerEntryTemp.Get(ItemApplicationEntry."Outbound Item Entry No.") then begin
+                        BETFNItemLedgerEntryTemp."Applied Quantity" := -ItemApplicationEntry.Quantity;
+                        BETFNItemLedgerEntryTemp.Insert()
+                    end;
                 end else begin
                     BETFNEDIExportEntry.Reset();
                     BETFNEDIExportEntry.SetCurrentKey("Item Ledger Entry No.");
@@ -117,16 +118,18 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
                     BETFNEDIExportEntry.FindFirst();
                     BETFNEDIExportEntry.TestField("Purch. Diff. Ord neg. Entry No");
                     BETFNItemLedgerEntryTemp.Init();
-                    BETFNItemLedgerEntryTemp."Item Ledger Entry No." := BETFNEDIExportEntry."Purch. Diff. Ord neg. Entry No";
-                    BETFNItemLedgerEntryTemp."Applied Quantity" := -ItemApplicationEntry.Quantity;
-                    BETFNItemLedgerEntryTemp.Insert();
+
+                    if not BETFNItemLedgerEntryTemp.Get(BETFNEDIExportEntry."Purch. Diff. Ord neg. Entry No") then begin
+                        BETFNItemLedgerEntryTemp."Applied Quantity" := BETFNEDIExportEntry.Quantity;
+                        BETFNItemLedgerEntryTemp.Insert();
+                    end;
                 end;
             until ItemApplicationEntry.Next() = 0;
         end else begin
             ItemApplicationEntry.Reset();
-            ItemApplicationEntry.SetCurrentKey("Inbound Item Entry No.", "Outbound Item Entry No.");
-            ItemApplicationEntry.SetFilter("Inbound Item Entry No.", '<>0');
+            ItemApplicationEntry.SetCurrentKey("Outbound Item Entry No.");
             ItemApplicationEntry.SetRange("Outbound Item Entry No.", ItemLedgerEntry."Entry No.");
+            ItemApplicationEntry.SetFilter("Inbound Item Entry No.", '<>0');
             ItemApplicationEntry.FindSet();
             repeat
                 InboundItemLedgerEntry.Get(ItemApplicationEntry."Inbound Item Entry No.");

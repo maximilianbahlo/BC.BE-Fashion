@@ -22,5 +22,8 @@ tableextension 5407858 "BET FN Item Appln Ent Ext" extends "Item Application Ent
         key("BET FN Key24"; "BET FN Fashion Old Entry No")
         {
         }
+        key("BET FN Key25"; "Item Ledger Entry No.", "Inbound Item Entry No.", "Outbound Item Entry No.")
+        {
+        }
     }
 }
