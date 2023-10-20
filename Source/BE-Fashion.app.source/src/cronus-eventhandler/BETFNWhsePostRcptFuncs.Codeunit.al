@@ -123,18 +123,28 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
 
     procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
     var
+        BETFNFashionSetup: record "BET FN Fashion Setup";
         NoSuppressCommitErr: Label 'The warehouse receipt posting codeunit must be called with SuppressCommit set to true.';
     begin
         // [fn-core] Show error if cronus posting codeunit is used without suppress commit.
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Suppress Commit" then
+            exit;
+
         if not SuppressCommit then
             Error(NoSuppressCommitErr);
     end;
 
     procedure CheckManualFNWhseRcptSubscriberPresent()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         EventSubscription: Record "Event Subscription";
         MissingManualEventSubscriberErr: Label 'There must be a manual BE-terna Fashion event subscriber active for the warehouse receipt posting codeunit.';
     begin
+        BETFNFashionSetup.Get();
+        if BETFNFashionSetup."Skip manual whse event test" then
+            exit;
+
         EventSubscription.Reset();
         EventSubscription.SetRange("Publisher Object Type", EventSubscription."Publisher Object Type"::Codeunit);
         EventSubscription.SetRange("Publisher Object ID", Codeunit::"Whse.-Post Receipt");

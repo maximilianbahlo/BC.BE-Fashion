@@ -1279,6 +1279,12 @@ table 5079200 "BET FN Fashion Setup"
             DataClassification = CustomerContent;
             Caption = 'Item Picture Level';
         }
+        field(5594116; "Skip manual whse event test"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Skip Manual Whse.-Event Test';
+        }
+
     }
 
     keys

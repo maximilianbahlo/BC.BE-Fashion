@@ -92,6 +92,11 @@ page 5079200 "BET FN Fashion Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shop Class Sales Period.';
                 }
+                field("Suppress Commit"; Rec."Suppress Commit")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies whether suppress commit should be checked.';
+                }
             }
             group("Phys. Inventory")
             {
@@ -242,6 +247,11 @@ page 5079200 "BET FN Fashion Setup"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies whether negative inventory is allowed for an item with item tracking (e.g. serial no. / lot no.).';
+                }
+                field("Skip manual whse event test"; rec."Skip manual whse event test")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies whether it should be checked whether posting should be made with the be-terna fashion codeunit.';
                 }
                 group(Transfer)
                 {
