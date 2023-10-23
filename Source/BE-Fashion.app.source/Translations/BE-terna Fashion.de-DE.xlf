@@ -107107,7 +107107,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 4153025879 - Method 32012774 - NamedType 3689187608" size-unit="char" translate="yes" xml:space="preserve">
           <source>The purchase posting codeunit must be called with SuppressCommit set to true.</source>
-          <target state="needs-l10n">Die Wareneingangsbuchungs-Codeunit muss aufgerufen werden, wenn SuppressCommit auf „true“ gesetzt ist.</target>
+          <target state="needs-l10n">Die Einkaufsbuchungscodeunit muss mit SuppressCommit auf „true“ aufgerufen werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Posting Funcs - Method ShowNoSuppressCommitError - NamedType NoSuppressCommitErr</note>
         </trans-unit>
@@ -107966,7 +107966,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 688693092 - Method 32012774 - NamedType 3689187608" size-unit="char" translate="yes" xml:space="preserve">
           <source>The sales prepayment posting codeunit must be called with SuppressCommit set to true.</source>
-          <target state="needs-l10n">Die Wareneingangsbuchungs-Codeunit muss aufgerufen werden, wenn SuppressCommit auf „true“ gesetzt ist.</target>
+          <target state="needs-l10n">Die Vorauszahlungsbuchungscodeunit muss mit SuppressCommit auf „true“ aufgerufen werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Post Prepmt Funcs - Method ShowNoSuppressCommitError - NamedType NoSuppressCommitErr</note>
         </trans-unit>
@@ -108044,7 +108044,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2095052670 - Method 32012774 - NamedType 3689187608" size-unit="char" translate="yes" xml:space="preserve">
           <source>The sales posting codeunit must be called with SuppressCommit set to true.</source>
-          <target state="needs-l10n">Die Wareneingangsbuchungs-Codeunit muss aufgerufen werden, wenn SuppressCommit auf „true“ gesetzt ist.</target>
+          <target state="needs-l10n">Die Verkaufsbuchungscodeunit muss mit SuppressCommit auf „true“ aufgerufen werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Posting Functions - Method ShowNoSuppressCommitError - NamedType NoSuppressCommitErr</note>
         </trans-unit>
@@ -109454,7 +109454,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1367566096 - Method 32012774 - NamedType 3689187608" size-unit="char" translate="yes" xml:space="preserve">
           <source>The transfer order posting codeunit must be called with SuppressCommit set to true.</source>
-          <target state="needs-l10n">Die Wareneingangsbuchungs-Codeunit muss aufgerufen werden, wenn SuppressCommit auf „true“ gesetzt ist.</target>
+          <target state="needs-l10n">Die Umlagerungsbuchungscodeunit muss mit SuppressCommit auf „true“ aufgerufen werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Trans Ord Post Rcpt Fct - Method ShowNoSuppressCommitError - NamedType NoSuppressCommitErr</note>
         </trans-unit>
@@ -109466,7 +109466,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 4252565810 - Method 32012774 - NamedType 3689187608" size-unit="char" translate="yes" xml:space="preserve">
           <source>The transfer order posting codeunit must be called with SuppressCommit set to true.</source>
-          <target state="needs-l10n">Die Wareneingangsbuchungs-Codeunit muss aufgerufen werden, wenn SuppressCommit auf „true“ gesetzt ist.</target>
+          <target state="needs-l10n">Die Umlagerungssbuchungscodeunit muss mit SuppressCommit auf „true“ aufgerufen werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Trans Ord Post Shpt Fct - Method ShowNoSuppressCommitError - NamedType NoSuppressCommitErr</note>
         </trans-unit>
@@ -110120,7 +110120,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 81045390 - Method 32012774 - NamedType 3689187608" size-unit="char" translate="yes" xml:space="preserve">
           <source>The warehouse receipt posting codeunit must be called with SuppressCommit set to true.</source>
-          <target state="translated">Die Wareneingangsbuchungs-Codeunit muss aufgerufen werden, wenn SuppressCommit auf „true“ gesetzt ist.</target>
+          <target state="translated">Die Wareneingangsbuchungscodeunit muss mit SuppressCommit auf „true“ aufgerufen werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Whse Post Rcpt Funcs - Method ShowNoSuppressCommitError - NamedType NoSuppressCommitErr</note>
         </trans-unit>
