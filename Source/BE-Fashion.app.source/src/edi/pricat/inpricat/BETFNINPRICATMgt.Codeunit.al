@@ -28,7 +28,231 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     var
         HideDialog_G: Boolean;
 
+    [Obsolete('#27999 Pending removal - Replaced by procedure ImportFromFile2', '23.0')]
     procedure ImportFromFile(FileName_P: Text[250])
+    var
+        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
+        INPRICATLine_LT: Record "BET FN IN PRICAT Line";
+        EDIEventJournal_LT: Record "BET FN EDI Event Journal";
+        EDISetup_LT: Record "BET FN EDI Setup";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        DialogMgt_L: Codeunit "BET FN Dialog Mgt";
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+        ImportFileList: List of [Text];
+        ConstSeparator_L: Text[1];
+        ConstKeyInformation_L: Text[6];
+        ConstKeyLine_L: Text[6];
+        Line_L: Text[1024];
+        RecordKey_L: Text[6];
+        PreviousRecordKey_L: Text[6];
+        LineIndex_L: Integer;
+        NextLineNo_L: Integer;
+        HeaderCreated_L: Boolean;
+        CouldNotBeOpenedErr: Label 'Could not be opened.';
+        UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
+        ImportFromFileTxt: Label 'Import from file';
+        UnknownRecordKeyErr: Label 'Unknown Record Key on line %1', Comment = '%1';
+    begin
+        EDISetup_LT.Get();
+        EDISetup_LT.TestField(Separator);
+        ConstSeparator_L := EDISetup_LT.Separator;
+        ConstKeyInformation_L := 'BTEPRI';
+        ConstKeyLine_L := 'PRICAT';
+
+        EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, true);
+
+        BETFNEDIStorage := EDISetup_LT."Storage Provider";
+        ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
+
+        if ImportFileList.Count() > 0 then begin
+            // Fashion BEDAV YB 30.11.16 ...
+            if not HideDialog_G then begin
+                Clear(DialogMgt_L);
+                DialogMgt_L.OpenDialog(ImportFileList.Count(), ImportFromFileTxt);
+            end;
+            // ... Fashion BEDAV YB 30.11.16
+
+            repeat
+                LineIndex_L := LineIndex_L + 1;
+                Line_L := ImportFileList.Get(LineIndex_L);
+
+                if LineIndex_L = 1 then
+                    EDIMgt_LC.RemoveBOM(Line_L);
+
+                RecordKey_L := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+
+                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
+                    if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyLine_L)) or
+                       ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L = ConstKeyLine_L)))
+                    then begin
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnexpectedRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN PRICAT".AsInteger());
+                        EDIMgt_LC.RollbackImport(Database::"BET FN IN PRICAT Header", EDIEventJournal_LT."Event No.");
+                        exit;
+                    end;
+                PreviousRecordKey_L := RecordKey_L;
+
+                case RecordKey_L of
+                    ConstKeyInformation_L:
+                        if EDISetup_LT."Check BTE Key Sequence" or not HeaderCreated_L then begin
+                            INPRICATHeader_LT.Init();
+                            INPRICATHeader_LT."Import Date" := Today();
+                            INPRICATHeader_LT."Import Time" := Time();
+                            INPRICATHeader_LT."File Name" := FileName_P;
+                            INPRICATHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
+
+                            INPRICATHeader_LT."Record Key" := RecordKey_L;
+                            INPRICATHeader_LT."Message Name" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATHeader_LT."ID Receiver" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATHeader_LT."ID Sender" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATHeader_LT.Insert(true);
+
+                            INPRICATLine_LT.Reset();
+                            INPRICATLine_LT.SetRange("Document No.", INPRICATHeader_LT."No.");
+                            INPRICATLine_LT.LockTable();
+                            if INPRICATLine_LT.FindLast() then
+                                NextLineNo_L := INPRICATLine_LT."Line No." + 10000
+                            else
+                                NextLineNo_L := 10000;
+                            HeaderCreated_L := true;
+                        end;
+                    ConstKeyLine_L:
+                        begin
+                            INPRICATLine_LT.Init();
+                            INPRICATLine_LT."Document No." := INPRICATHeader_LT."No.";
+                            INPRICATLine_LT."Line No." := NextLineNo_L;
+                            NextLineNo_L := NextLineNo_L + 10000;
+
+                            INPRICATLine_LT."Record Key" := RecordKey_L;
+                            INPRICATLine_LT."Catalog Document No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Message Function Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Document Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."GLN Vendor" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Additional Partner ID Vendor" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."GLN Customer" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Additional Partner ID Customer" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Product Group Type Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Product Group Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Product Group Text" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Position No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Action Request Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Availability Advice Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT.EAN := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Vendor Item No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Customer Item No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Size 1" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Size 2" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Colour Description" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Form-/Model Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Tariff No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Serial No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Vendor Item Description" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Origin Country Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Starting Date Availability" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Finish Date Availability" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Catalog Price Purchase" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Currency Code (Purch.)" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Suggested Retail Price" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Currency Code (Sales)" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Label Price (LCY)" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Currency Code (Label)" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Minimum Order Quantity" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Maximum Order Quantity" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Measuring Unit of Order Qty." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."No. of Consumer Units" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Packing Type" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."EAN of Substitutes" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT.Colour := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Form-/Model Description" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Product Group Code Vendor" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Product Group Code Customer" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Product Group Code DTB" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Purchasing Dept. Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."PLU Text" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."First Possible Order Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Last Possible Order Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Earliest Delivery Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Latest Delivery Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Sales Campaign Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Sales Campaign Price" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."First Validity Date (Cmp. Pr.)" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Last Validity Date (Cmp. Pr.)" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT.Season := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Collection Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Brand/Division" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT.Gender := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Special Item" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Area Item" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT.NOS := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT.Consignment := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Private Brand" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT.Present := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT.Length := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT.Width := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT.Height := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Measuring Unit of Dimensions" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Gross Weight" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Net Weight" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Measuring Unit of Weights" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Handling Instruction Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Handling Instruction Descr." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Image No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT.Material := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Function" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Care Instruction Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT.Design := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Product Group Code BTE" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."GLN Manufacturer" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Manufacturer Item No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Manufacturer Colour" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Manufacturer Size" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Manufacturer Purch. Price" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Base Price Group" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Base Price Group, Descr." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Rounding rule" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT.Area := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT.Responsibility := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT.VAT := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT.Fedas := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Picture No. 2" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Picture No. 3" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."Picture No. 4" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INPRICATLine_LT."BTE Season Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+
+                            INPRICATLine_LT."Event No." := INPRICATHeader_LT."Event No.";
+                            INPRICATLine_LT.Insert();
+                        end;
+                    else begin
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN PRICAT".AsInteger());
+                        EDIMgt_LC.RollbackImport(Database::"BET FN IN PRICAT Header", EDIEventJournal_LT."Event No.");
+                    end;
+                end;
+
+                // Fashion BEDAV YB 30.11.16 ...
+                if not HideDialog_G then
+                    DialogMgt_L.UpdateDialogToIndexValue(ImportFileList.Count());
+            // ... Fashion BEDAV YB 30.11.16
+            until ImportFileList.Count() = LineIndex_L;
+
+            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', EDIEventJournal_LT."Document Type"::"IN PRICAT".AsInteger());
+
+            // Fashion BEDAV YB 30.11.16 ...
+            if not HideDialog_G then
+                DialogMgt_L.CloseDialog();
+            // ... Fashion BEDAV YB 30.11.16
+        end else begin
+            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN PRICAT".AsInteger());
+            Commit();
+            exit;
+        end;
+
+        Commit();
+
+        EDIMgt_LC.ArchiveFile(FileName_P);
+
+        ProcessInPricat(INPRICATHeader_LT, true, true);
+    end;
+
+    procedure ImportFromFile2(FileName_P: Text[2048])
     var
         INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
         INPRICATLine_LT: Record "BET FN IN PRICAT Line";

@@ -46,7 +46,7 @@ codeunit 5407704 "BET FN EDI Import Message"
             EDISetup_LT."ORDERS Message name":
                 begin
                     INORDERSMgt_LC.SetHideDialog(HideDialog_G);
-                    INORDERSMgt_LC.ImportFromFile(FileName_G);
+                    INORDERSMgt_LC.ImportFromFile2(FileName_G);
                 end;
             EDISetup_LT."INVOIC Message name":
                 begin

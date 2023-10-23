@@ -23,7 +23,180 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     var
         HideDialog_G: Boolean;
 
+    [Obsolete('#27999 Pending removal - Replaced by procedure ImportFromFile2', '23.0')]
     procedure ImportFromFile(FileName_P: Text[250])
+    var
+        ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
+        ININVRPTHeaderBuffer_LT: Record "BET FN IN INVRPT Header";
+        ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
+        EDIEventJournal_LT: Record "BET FN EDI Event Journal";
+        EDISetup_LT: Record "BET FN EDI Setup";
+        TempININVRPTHeader_LTT: Record "BET FN IN INVRPT Header" temporary;
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        DialogMgt_L: Codeunit "BET FN Dialog Mgt";
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+        ImportFileList: List of [Text];
+        ConstSeparator_L: Text[1];
+        ConstKeyInformation_L: Text[6];
+        ConstKeyHeader_L: Text[6];
+        ConstKeyLine_L: Text[6];
+        Line_L: Text[1024];
+        LineIndex_L: Integer;
+        RecordKey_L: Text[6];
+        NextLineNo_L: Integer;
+        PreviousRecordKey_L: Text[6];
+        CouldNotBeOpenedErr: Label 'Could not be opened.';
+        UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
+        ImportFromFileTxt: Label 'Import from file';
+        UnknownRecordKeyErr: Label 'Unknown Record Key on line %1', Comment = '%1';
+    begin
+        EDISetup_LT.Get();
+        EDISetup_LT.TestField(Separator);
+        ConstSeparator_L := EDISetup_LT.Separator;
+        ConstKeyInformation_L := 'BTEEDI';
+        ConstKeyHeader_L := 'KOPINR';
+        ConstKeyLine_L := 'POSINR';
+
+        EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, true);
+
+        BETFNEDIStorage := EDISetup_LT."Storage Provider";
+        ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
+
+        if ImportFileList.Count() > 0 then begin
+            // Fashion BEDAV YB 30.11.16 ...
+            if not HideDialog_G then begin
+                Clear(DialogMgt_L);
+                DialogMgt_L.OpenDialog(ImportFileList.Count(), ImportFromFileTxt);
+            end;
+            // ... Fashion BEDAV YB 30.11.16
+
+            repeat
+                LineIndex_L := LineIndex_L + 1;
+                Line_L := ImportFileList.Get(LineIndex_L);
+
+                // BEDAV CZ 14.03.16 ...
+                if LineIndex_L = 1 then
+                    EDIMgt_LC.RemoveBOM(Line_L);
+                // ... BEDAV CZ 14.03.16
+
+                RecordKey_L := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+
+                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
+                    if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyHeader_L)) or
+                       ((PreviousRecordKey_L = ConstKeyHeader_L) and (RecordKey_L = ConstKeyLine_L)) or
+                       ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L in [ConstKeyLine_L, ConstKeyHeader_L])))
+                    then begin
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnexpectedRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN INVRPT".AsInteger());
+                        exit;
+                    end;
+                PreviousRecordKey_L := RecordKey_L;
+
+                case RecordKey_L of
+                    ConstKeyInformation_L:
+                        begin
+                            ININVRPTHeaderBuffer_LT.Init();
+                            ININVRPTHeaderBuffer_LT."Import Date" := Today();
+                            ININVRPTHeaderBuffer_LT."Import Time" := Time();
+                            ININVRPTHeaderBuffer_LT."File Name" := FileName_P;
+                            ININVRPTHeaderBuffer_LT."Event No." := EDIEventJournal_LT."Event No.";
+
+                            ININVRPTHeaderBuffer_LT."Record Key" := RecordKey_L;
+                            ININVRPTHeaderBuffer_LT."Message Name" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeaderBuffer_LT."Message Version" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeaderBuffer_LT."Message Release" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeaderBuffer_LT."ID Receiver" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeaderBuffer_LT."ID Sender" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                        end;
+                    ConstKeyHeader_L:
+                        begin
+                            ININVRPTHeader_LT.Init();
+                            ININVRPTHeader_LT.TransferFields(ININVRPTHeaderBuffer_LT);
+                            ININVRPTHeader_LT."No." := '';
+                            ININVRPTHeader_LT.Insert(true);
+
+                            TempININVRPTHeader_LTT.Init();
+                            TempININVRPTHeader_LTT.TransferFields(ININVRPTHeader_LT);
+                            TempININVRPTHeader_LTT.Insert();
+                            NextLineNo_L := 10000;
+
+                            ININVRPTHeader_LT."Record Key 2" := RecordKey_L;
+                            ININVRPTHeader_LT."Inventory Report No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeader_LT."Document Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeader_LT."Inventory Report Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeader_LT."Start Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeader_LT."End Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeader_LT."GLN Seller" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeader_LT."GLN Supplier" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeader_LT."GLN Reporter" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeader_LT."Purchasing Department" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeader_LT."GLN Location" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeader_LT."Report Document Type" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeader_LT."GLN Sender Location" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeader_LT."GLN Receiver Location" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeader_LT."Transfer Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeader_LT."Department of Branch Inv. Rep." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeader_LT."Department of Receiving Branch" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTHeader_LT.Modify();
+                        end;
+                    ConstKeyLine_L:
+                        begin
+                            ININVRPTLine_LT.Init();
+                            ININVRPTLine_LT."Document No." := ININVRPTHeader_LT."No.";
+                            ININVRPTLine_LT."Line No." := NextLineNo_L;
+                            NextLineNo_L := NextLineNo_L + 10000;
+
+                            ININVRPTLine_LT."Record Key" := RecordKey_L;
+                            ININVRPTLine_LT.EAN := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT."Vendor Item No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT."Customer Item No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT.Size := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT.Colour := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT."Colour Description" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT."Current Inventory" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT."Inventory Withdraw Quantity" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT."Outstanding Quantity" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT."Shortfall Quantity" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT.Receipts := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT."Inventory Movement Quantity" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT."Returned Quantity" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT."Inventory Correction Quantity" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT."Reserved Quantity" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT."Available Quantity" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT."Return Customer" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT."Return Central Whse. to Vendor" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT."Exchange Quantity Branch" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT."Realized Gross Sales Price" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            ININVRPTLine_LT."Origin EAN" := ININVRPTLine_LT.EAN;
+                            ININVRPTLine_LT.Insert();
+                        end;
+                    else
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN INVRPT".AsInteger());
+                end;
+
+                // Fashion BEDAV YB 30.11.16 ...
+                if not HideDialog_G then
+                    DialogMgt_L.UpdateDialogToIndexValue(ImportFileList.Count());
+            // ... Fashion BEDAV YB 30.11.16
+            until ImportFileList.Count() = LineIndex_L;
+
+            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', EDIEventJournal_LT."Document Type"::"IN INVRPT".AsInteger());
+
+            // Fashion BEDAV YB 30.11.16 ...
+            if not HideDialog_G then
+                DialogMgt_L.CloseDialog();
+            // ... Fashion BEDAV YB 30.11.16
+        end else
+            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN INVRPT".AsInteger());
+
+        Commit();
+
+        EDIMgt_LC.ArchiveFile(FileName_P);
+
+        TempININVRPTHeader_LTT.Reset(); // process all read messages here, not just the last one
+        BatchProcessInInvrpt(TempININVRPTHeader_LTT, true);
+    end;
+
+    procedure ImportFromFile2(FileName_P: Text[2048])
     var
         ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
         ININVRPTHeaderBuffer_LT: Record "BET FN IN INVRPT Header";

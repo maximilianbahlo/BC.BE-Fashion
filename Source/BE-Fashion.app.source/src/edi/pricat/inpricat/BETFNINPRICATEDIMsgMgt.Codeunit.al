@@ -9,7 +9,7 @@ codeunit 5079333 "BET FN IN PRICAT EDI Msg. Mgt." implements "BET FN IN EDI Mess
         BETFNINPRICATMgt: Codeunit "BET FN IN PRICAT Mgt";
     begin
         BETFNINPRICATMgt.SetHideDialog(HideDialog);
-        BETFNINPRICATMgt.ImportFromFile(FileName);
+        BETFNINPRICATMgt.ImportFromFile2(FileName);
     end;
 
     procedure Check(var RecordVariant: Variant; HideDialog: Boolean)

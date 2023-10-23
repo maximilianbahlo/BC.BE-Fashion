@@ -9,7 +9,7 @@ codeunit 5079364 "BET FN IN INVRPT EDI Msg. Mgt." implements "BET FN IN EDI Mess
         BETFNININVRPTMgt: Codeunit "BET FN IN INVRPT Mgt";
     begin
         BETFNININVRPTMgt.SetHideDialog(HideDialog);
-        BETFNININVRPTMgt.ImportFromFile(FileName);
+        BETFNININVRPTMgt.ImportFromFile2(FileName);
     end;
 
     procedure Check(var RecordVariant: Variant; HideDialog: Boolean)

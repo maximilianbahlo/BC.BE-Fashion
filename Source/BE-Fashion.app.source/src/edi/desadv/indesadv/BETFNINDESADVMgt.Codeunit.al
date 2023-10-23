@@ -28,7 +28,227 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     var
         HideDialog_G: Boolean;
 
+    [Obsolete('#27999 Pending removal - Replaced by procedure ImportFromFile2', '23.0')]
     procedure ImportFromFile(FileName_P: Text[250])
+    var
+        INDESADVHeader_LT: Record "BET FN IN DESADV Header";
+        INDESADVLine_LT: Record "BET FN IN DESADV Line";
+        INDESADVHeaderBuffer_LT: Record "BET FN IN DESADV Header";
+        TempINDESADVHeader_LTT: Record "BET FN IN DESADV Header" temporary;
+        INDESADVLineSearch_LT: Record "BET FN IN DESADV Line";
+        EDIEventJournal_LT: Record "BET FN EDI Event Journal";
+        EDISetup_LT: Record "BET FN EDI Setup";
+        TempVERPACLine_LTT: Record "BET FN VERPAC Line" temporary;
+        VERPACLine_LT: Record "BET FN VERPAC Line";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        DialogMgt_L: Codeunit "BET FN Dialog Mgt";
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+        ImportFileList: List of [Text];
+        Line_L: Text[1024];
+        RecordKey_L: Text[6];
+        PreviousRecordKey_L: Text[6];
+        ConstSeparator_L: Text[1];
+        ConstKeyInformation_L: Text[6];
+        ConstKeyLine_L: Text[6];
+        ConstKeyVerpac_L: Text[6];
+        LineIndex_L: Integer;
+        NextLineNo_L: Integer;
+        VerpacLineNo_L: Integer;
+        CreateVerpacLine_L: Boolean;
+        CouldNotBeOpenedErr: Label 'Could not be opened.';
+        ImportFromFileLbl: Label 'Import from file';
+        UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
+        UnknownRecordKeyErr: Label 'Unknown Record Key on line %1', Comment = '%1';
+    begin
+        EDISetup_LT.Get();
+        EDISetup_LT.TestField(Separator);
+        ConstSeparator_L := EDISetup_LT.Separator;
+        ConstKeyInformation_L := 'BTEDES';
+        ConstKeyLine_L := 'DESADV';
+        ConstKeyVerpac_L := 'VERPAC';
+        CreateVerpacLine_L := false;
+
+        EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, true);
+
+        BETFNEDIStorage := EDISetup_LT."Storage Provider";
+        ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
+
+        if ImportFileList.Count() > 0 then begin
+            // Fashion BEDAV YB 30.11.16 ...
+            if not HideDialog_G then begin
+                Clear(DialogMgt_L);
+                DialogMgt_L.OpenDialog(ImportFileList.Count(), ImportFromFileLbl);
+            end;
+            // ... Fashion BEDAV YB 30.11.16
+
+            repeat
+                LineIndex_L := LineIndex_L + 1;
+                Line_L := ImportFileList.Get(LineIndex_L);
+
+                if LineIndex_L = 1 then
+                    EDIMgt_LC.RemoveBOM(Line_L);
+
+                RecordKey_L := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+
+                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
+                    if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyLine_L)) or
+                       ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L = ConstKeyLine_L)))
+                    then begin
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnexpectedRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN DESADV");
+                        EDIMgt_LC.RollbackImport(Database::"BET FN IN DESADV Header", EDIEventJournal_LT."Event No.");
+                        exit;
+                    end;
+                PreviousRecordKey_L := RecordKey_L;
+
+                case RecordKey_L of
+                    ConstKeyInformation_L:
+                        begin
+                            INDESADVHeaderBuffer_LT.Init();
+                            INDESADVHeaderBuffer_LT."Import Date" := Today();
+                            INDESADVHeaderBuffer_LT."Import Time" := Time();
+                            INDESADVHeaderBuffer_LT."File Name" := FileName_P;
+                            INDESADVHeaderBuffer_LT."Event No." := EDIEventJournal_LT."Event No.";
+
+                            INDESADVHeaderBuffer_LT."Record Key" := RecordKey_L;
+                            INDESADVHeaderBuffer_LT."Message Name" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVHeaderBuffer_LT."ID Receiver" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVHeaderBuffer_LT."ID Sender" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                        end;
+                    ConstKeyVerpac_L:
+                        begin
+                            TempVERPACLine_LTT.Init();
+                            TempVERPACLine_LTT."Record Key" := 'VERPAC';
+                            TempVERPACLine_LTT."Document No." := TempINDESADVHeader_LTT."No.";
+                            TempVERPACLine_LTT."Hierarchical ID No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT."No. of packages per hierarchy" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT."Packing Type" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT."Total Net Weight" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT."Total Gross Weight" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT."Measuring Unit Weight" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT.Length := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT.Width := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT.Height := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT."Measuring Unit of Dimensions" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT."Label Indicator Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT."First ID NVE" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT."Last ID NVE" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+
+                            VerpacLineNo_L := VerpacLineNo_L + 10000;
+                            TempVERPACLine_LTT."Line No." := VerpacLineNo_L;
+
+                            TempVERPACLine_LTT.Insert();
+
+                            CreateVerpacLine_L := true;
+
+                        end;
+                    ConstKeyLine_L:
+                        begin
+                            INDESADVLine_LT.Init();
+                            INDESADVLine_LT."Record Key" := RecordKey_L;
+                            INDESADVLine_LT."Position No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."Vendor Order No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."Delivery Receipt No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."Delivery Receipt Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."Shipping Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."Customer Order No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."Order Position No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."Order Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."GLN Customer" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."GLN Vendor" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."GLN Consignee" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT.EAN := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."Vendor Item No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT.Size := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT.Colour := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."Colour Description" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."Item Description" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."Delivery Qty" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."Measuring Unit" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."Order Response No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."Customer Item No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."GLN Distributive Channel" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."Additional Partner ID Vendor" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."GLN Branch" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."GLN Carrier" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT."Purchasing Dept. Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT.EPC := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INDESADVLine_LT.EK := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+
+                            TempINDESADVHeader_LTT.Reset();
+                            TempINDESADVHeader_LTT.SetCurrentKey("GLN Vendor (internal)", "Delivery Receipt No. (int.)");
+                            TempINDESADVHeader_LTT.SetRange("GLN Vendor (internal)", INDESADVLine_LT."GLN Vendor");
+                            TempINDESADVHeader_LTT.SetRange("Delivery Receipt No. (int.)", INDESADVLine_LT."Delivery Receipt No.");
+                            if not TempINDESADVHeader_LTT.FindFirst() then begin
+                                INDESADVHeader_LT.Init();
+                                INDESADVHeader_LT.TransferFields(INDESADVHeaderBuffer_LT);
+                                INDESADVHeader_LT."No." := '';
+                                INDESADVHeader_LT."GLN Vendor (internal)" := INDESADVLine_LT."GLN Vendor";
+                                INDESADVHeader_LT."Delivery Receipt No. (int.)" := INDESADVLine_LT."Delivery Receipt No.";
+                                INDESADVHeader_LT.Insert(true);
+
+                                TempINDESADVHeader_LTT.Init();
+                                TempINDESADVHeader_LTT.TransferFields(INDESADVHeader_LT);
+                                TempINDESADVHeader_LTT.Insert();
+
+                                NextLineNo_L := 10000;
+                            end else begin
+                                INDESADVHeader_LT.Get(TempINDESADVHeader_LTT."No.");
+                                INDESADVLineSearch_LT.Reset();
+                                INDESADVLineSearch_LT.SetRange("Document No.", INDESADVHeader_LT."No.");
+                                INDESADVLineSearch_LT.LockTable();
+                                if INDESADVLineSearch_LT.FindLast() then
+                                    NextLineNo_L := INDESADVLineSearch_LT."Line No." + 10000
+                                else
+                                    NextLineNo_L := 10000;
+                            end;
+
+                            INDESADVLine_LT."Document No." := INDESADVHeader_LT."No.";
+                            INDESADVLine_LT."Line No." := NextLineNo_L;
+                            INDESADVLine_LT."VERPAC Line No." := TempVERPACLine_LTT."Line No.";
+                            NextLineNo_L := NextLineNo_L + 10000;
+
+                            INDESADVLine_LT."Origin EAN" := INDESADVLine_LT.EAN;
+
+                            INDESADVLine_LT.Insert();
+
+                            if CreateVerpacLine_L then begin
+                                VERPACLine_LT.Init();
+                                TempVERPACLine_LTT."Document No." := TempINDESADVHeader_LTT."No.";
+                                VERPACLine_LT.TransferFields(TempVERPACLine_LTT);
+                                VERPACLine_LT.Insert();
+                                CreateVerpacLine_L := false;
+                            end;
+
+                        end;
+                    else begin
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN DESADV");
+                        EDIMgt_LC.RollbackImport(Database::"BET FN IN DESADV Header", EDIEventJournal_LT."Event No.");
+                    end;
+                end;
+                // Fashion BEDAV YB 30.11.16 ...
+                if not HideDialog_G then
+                    DialogMgt_L.UpdateDialogToIndexValue(ImportFileList.Count());
+            // ... Fashion BEDAV YB 30.11.16
+            until ImportFileList.Count() = LineIndex_L;
+
+            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', EDIEventJournal_LT."Document Type"::"IN DESADV");
+
+            // Fashion BEDAV YB 30.11.16 ...
+            if not HideDialog_G then
+                DialogMgt_L.CloseDialog();
+            // ... Fashion BEDAV YB 30.11.16
+        end else
+            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, EDIEventJournal_LT."Document Type"::"IN DESADV");
+
+        Commit();
+
+        EDIMgt_LC.ArchiveFile(FileName_P);
+
+        TempINDESADVHeader_LTT.Reset(); // process all read messages here, not just the last one
+        BatchProcessInDESADV(TempINDESADVHeader_LTT, true);
+    end;
+
+    procedure ImportFromFile2(FileName_P: Text[2048])
     var
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
         INDESADVLine_LT: Record "BET FN IN DESADV Line";

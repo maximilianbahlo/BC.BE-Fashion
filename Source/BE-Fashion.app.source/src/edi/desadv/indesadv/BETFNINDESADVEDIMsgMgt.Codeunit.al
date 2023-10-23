@@ -9,7 +9,7 @@ codeunit 5079349 "BET FN IN DESADV EDI Msg. Mgt." implements "BET FN IN EDI Mess
         BETFNINDESADVMgt: Codeunit "BET FN IN DESADV Mgt";
     begin
         BETFNINDESADVMgt.SetHideDialog(HideDialog);
-        BETFNINDESADVMgt.ImportFromFile(FileName);
+        BETFNINDESADVMgt.ImportFromFile2(FileName);
     end;
 
     procedure Check(var RecordVariant: Variant; HideDialog: Boolean)

@@ -28,7 +28,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                 BETFNEDIFileBrowser.Init();
                 NextEntryNo := NextEntryNo + 1;
                 BETFNEDIFileBrowser."Entry No." := NextEntryNo;
-                GetFileInformations(TempNameValueBuffer."Value Long", BETFNEDIFileBrowser);
+                GetFileInformation(TempNameValueBuffer."Value Long", BETFNEDIFileBrowser);
                 BETFNEDIFileBrowser.Insert();
             until TempNameValueBuffer.Next() = 0;
     end;
@@ -54,7 +54,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
             BETFNDialogMgt.OpenDialog(BETFNEDIFileBrowser.Count(), ImportFilesTxt);
             repeat
                 BETFNDialogMgt.UpdateDialog(0);
-                GetFileInformations(BETFNEDIFileBrowser."Full File Name", TempBETFNEDIFileBrowser);
+                GetFileInformation(BETFNEDIFileBrowser."Full File Name", TempBETFNEDIFileBrowser);
                 Clear(BETFNEDIMgt);
                 SetHideDialog(true);
                 if BETFNEDIFileBrowser."For Current Company" then
@@ -103,7 +103,72 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
         end;
     end;
 
+    [Obsolete('#27999 Pending removal - Replaced by procedure GetFileInformation', '23.0')]
     procedure GetFileInformations(FullFileName: Text[250]; var BETFNEDIFileBrowser: Record "BET FN EDI File Browser")
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+        ImportFileList: List of [Text];
+        Line: Text[1024];
+        StringBuffer: Text[250];
+        ErrorText: Text;
+    begin
+        BETFNEDISetup.Get();
+        BETFNEDISetup.TestField(Separator);
+
+        BETFNEDIMgt.GetHandler(BETFNEDIStorage);
+        ImportFileList := BETFNEDIStorage.ReadFile(FullFileName);
+        OnGetFileInformationOnAfterReadFileImpList(ImportFileList);
+        if ImportFileList.Count() > 0 then begin
+            Line := ImportFileList.Get(1);
+            BETFNEDIMgt.RemoveBOM(Line);
+
+            BETFNEDIFileBrowser."File Name" := BETFNEDIStorage.GetFileName(FullFileName);
+            BETFNEDIFileBrowser."Full File Name" := FullFileName;
+            BETFNEDIFileBrowser."Record Key" := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+            if CopyStr(BETFNEDIFileBrowser."Record Key", 1, 3) = 'BTE' then begin
+                BETFNEDIFileBrowser."Message Name" := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+
+                if BETFNEDIFileBrowser."Message Name" in
+                  [BETFNEDISetup."ORDERS Message name", BETFNEDISetup."SLSRPT Message name", BETFNEDISetup."INVRPT Message name"]
+                then begin
+                    StringBuffer := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+                    StringBuffer := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+                end;
+
+                BETFNEDIFileBrowser."ID Receiver" := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+                BETFNEDIFileBrowser."ID Sender" := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+
+                BETFNEDIFileBrowser."For Current Company" := (BETFNEDIFileBrowser."ID Receiver" = BETFNEDIMgt.GetGLN(5, '', '', '', ErrorText));    // Fashion CZ 23.05.16
+
+            end else
+                BETFNEDIFileBrowser."Record Key" := '';
+
+            // BEDAV CZ 15.03.16 ...
+            case BETFNEDIFileBrowser."Message Name" of
+                BETFNEDISetup."PRICAT Message Name":
+                    BETFNEDIFileBrowser.Priority := 0;
+                BETFNEDISetup."ORDRSP Message name":
+                    BETFNEDIFileBrowser.Priority := 1;
+                BETFNEDISetup."DESADV Message name":
+                    BETFNEDIFileBrowser.Priority := 2;
+                BETFNEDISetup."INVOIC Message name":
+                    BETFNEDIFileBrowser.Priority := 3;
+                BETFNEDISetup."ORDERS Message name":
+                    BETFNEDIFileBrowser.Priority := 4;
+                BETFNEDISetup."SLSRPT Message name":
+                    BETFNEDIFileBrowser.Priority := 5;
+                BETFNEDISetup."INVRPT Message name":
+                    BETFNEDIFileBrowser.Priority := 6;
+                else
+                    BETFNEDIFileBrowser.Priority := 10;
+            end;
+            // ... BEDAV CZ 15.03.16
+        end;
+    end;
+
+    procedure GetFileInformation(FullFileName: Text[2048]; var BETFNEDIFileBrowser: Record "BET FN EDI File Browser")
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
