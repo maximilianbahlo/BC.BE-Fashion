@@ -9,8 +9,10 @@ codeunit 5407625 "BET FN C99000787CrtProdOrdLnEH"
     var
         CreateProdOrderLinesFunc_LC: Codeunit "BET FN Crt Prod Ord Lns Func";
     begin
-        // [cronus-object-functions] Replace Copy().
-        CreateProdOrderLinesFunc_LC.Copy(ProductionOrder, Direction, VariantCode, LetDueDateDecrease, ErrorOccured, IsHandled);
+        // [cronus-object-functions] Replace Copy() for FN Source Type.
+        if ProductionOrder."Source Type" = ProductionOrder."Source Type"::"BET FN Item Group" then
+            CreateProdOrderLinesFunc_LC.Copy(ProductionOrder, Direction, VariantCode, LetDueDateDecrease, ErrorOccured, IsHandled);
+
     end;
 }
 

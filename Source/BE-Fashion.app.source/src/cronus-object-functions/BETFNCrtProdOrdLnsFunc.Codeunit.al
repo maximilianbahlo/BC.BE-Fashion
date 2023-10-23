@@ -1,11 +1,16 @@
 /// <summary>
 /// [cronus-object-functions]
 /// Modules: 
+///
+/// COD99000787 "Create Prod. Order Lines" kopiert
+/// beterna CLI 26.07.19 Code-Isolierung 
+/// BE-terna hha 2023.10.20 Update from BC22.5 
+///
+/// Could be replaced by using OnBeforeCopyFromSalesOrder() and OnAfterInitProdOrderLine
+/// if ProdHeader was temporarily rewritten to Source Type :: Sales Order, e.g. with an additional sign.
 /// </summary>
 codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
 {
-    // beterna CLI 26.07.19 Code-Isolierung: - COD99000787 "Create Prod. Order Lines" kopiert
-
     Permissions = TableData Item = r,
                   TableData "Sales Header" = r,
                   TableData "Sales Line" = r,
@@ -20,10 +25,10 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
     end;
 
     var
-        SalesLineGlobal: Record "Sales Line";
+        SalesLine: Record "Sales Line";
         MfgSetup: Record "Manufacturing Setup";
         ProdOrder: Record "Production Order";
-        ProdOrderLineGlobal: Record "Prod. Order Line";
+        ProdOrderLine: Record "Prod. Order Line";
         ProdOrderComp: Record "Prod. Order Component";
         TempOldProdOrderComp: Record "Prod. Order Component" temporary;
         CalcProdOrder: Codeunit "Calculate Prod. Order";
@@ -33,63 +38,189 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
 
     procedure CheckStructure(Status: Option; ProdOrderNo: Code[20]; Direction: Option Forward,Backward; MultiLevel: Boolean; LetDueDateDecrease: Boolean)
     begin
-        // beterna CLI 26.07.19 aus COD99000787
         ProdOrder.Get(Status, ProdOrderNo);
-        ProdOrderLineGlobal.SetRange(Status, Status);
-        ProdOrderLineGlobal.SetRange("Prod. Order No.", ProdOrderNo);
-        if ProdOrderLineGlobal.Find('+') then
-            NextProdOrderLineNo := ProdOrderLineGlobal."Line No." + 10000
+        ProdOrderLine.SetRange(Status, Status);
+        ProdOrderLine.SetRange("Prod. Order No.", ProdOrderNo);
+        if ProdOrderLine.Find('+') then
+            NextProdOrderLineNo := ProdOrderLine."Line No." + 10000
         else
             NextProdOrderLineNo := 10000;
 
         CheckMultiLevelStructure(Direction, MultiLevel, LetDueDateDecrease);
     end;
 
-    procedure Copy(var ProdOrder2_PT: Record "Production Order"; Direction_P: Option Forward,Backward; VariantCode_P: Code[10]; LetDueDateDecrease_P: Boolean; var ErrorOccured_P: Boolean; var IsHandled_P: Boolean): Boolean
-    var
-        SalesHeader: Record "Sales Header";
-        ErrorOccured: Boolean;
+    // procedure Copy(ProdOrder2: Record "Production Order"; Direction: Option Forward,Backward; VariantCode: Code[10]; LetDueDateDecrease: Boolean): Boolean
+    // var
+    //     ErrorOccured: Boolean;
+    //     IsHandled: Boolean;
+    procedure Copy(ProdOrder2: Record "Production Order"; Direction: Option Forward,Backward; VariantCode: Code[10]; LetDueDateDecrease: Boolean; var ErrorOccured: Boolean; var IsHandled: Boolean)
     begin
-        // beterna CLI 26.07.19 aus COD99000787
+        OnBeforeCopy(ProdOrder2, Direction, VariantCode, LetDueDateDecrease, ErrorOccured, IsHandled);
+        if IsHandled then
+            exit;
+
         MfgSetup.Get();
 
-        ProdOrder2_PT.TestField("Source No.");
-        ProdOrder2_PT.TestField("Starting Date-Time");
-        ProdOrder2_PT.TestField("Ending Date-Time");
-        if Direction_P = Direction_P::Backward then
-            ProdOrder2_PT.TestField("Due Date");
+        ProdOrder2.TestField("Source No.");
+        ProdOrder2.TestField("Starting Time");
+        ProdOrder2.TestField("Starting Date");
+        ProdOrder2.TestField("Ending Time");
+        ProdOrder2.TestField("Ending Date");
+        if Direction = Direction::Backward then
+            ProdOrder2.TestField("Due Date");
 
-        ProdOrder := ProdOrder2_PT;
+        ProdOrder := ProdOrder2;
 
-        ProdOrderLineGlobal.LockTable();
-        ProdOrderLineGlobal.SetRange(Status, ProdOrder.Status);
-        ProdOrderLineGlobal.SetRange("Prod. Order No.", ProdOrder."No.");
-        ProdOrderLineGlobal.DeleteAll(true);
+        CreateProdOrderLine(ProdOrder, VariantCode, ErrorOccured);
+
+        if not ProcessProdOrderLines(Direction, LetDueDateDecrease) then
+            ErrorOccured := true;
+
+        CheckMultiLevelStructure(Direction, true, LetDueDateDecrease);
+
+        OnAfterCopy(ProdOrder, ErrorOccured);
+
+        //exit(not ErrorOccured);
+    end;
+
+    // local procedure CopyFromFamily(): Boolean
+    // var
+    //     Family: Record Family;
+    //     FamilyLine: Record "Family Line";
+    //     ErrorOccured: Boolean;
+    // begin
+    //     Family.Get(ProdOrder."Source No.");
+    //     FamilyLine.SetCurrentKey("Low-Level Code");
+    //     FamilyLine.SetRange("Family No.", ProdOrder."Source No.");
+    //     OnCopyFromFamilyOnAfterFamilyLineSetFilters(FamilyLine, ProdOrder);
+
+    //     if FamilyLine.FindSet() then
+    //         repeat
+    //             if FamilyLine."Item No." <> '' then begin
+    //                 InitProdOrderLine(FamilyLine."Item No.", '', ProdOrder."Location Code");
+    //                 OnCopyFromFamilyOnAfterInitProdOrderLine(ProdOrder, FamilyLine, ProdOrderLine);
+    //                 ProdOrderLine.Description := FamilyLine.Description;
+    //                 ProdOrderLine."Description 2" := FamilyLine."Description 2";
+    //                 ProdOrderLine.Validate("Unit of Measure Code", FamilyLine."Unit of Measure Code");
+    //                 ProdOrderLine.Validate(Quantity, FamilyLine.Quantity * ProdOrder.Quantity);
+    //                 ProdOrderLine."Routing No." := Family."Routing No.";
+    //                 ProdOrderLine."Routing Reference No." := ProdOrderLine."Line No.";
+    //                 ProdOrderLine.UpdateDatetime();
+    //                 OnCopyFromFamilyOnBeforeInsertProdOrderLine(ProdOrderLine, FamilyLine);
+    //                 InsertProdOrderLine();
+    //                 if ProdOrderLine.HasErrorOccured() then
+    //                     ErrorOccured := true;
+    //                 OnCopyFromFamilyOnAfterInsertProdOrderLine(ProdOrderLine);
+    //             end;
+    //         until FamilyLine.Next() = 0;
+    //     exit(not ErrorOccured);
+    // end;
+
+    local procedure CopyFromSalesOrder(SalesHeader: Record "Sales Header"): Boolean
+    var
+        TempSalesPlanningLine: Record "Sales Planning Line" temporary;
+        Location: Record Location;
+        LeadTimeMgt: Codeunit "Lead-Time Management";
+        ItemTrackingMgt: Codeunit "Item Tracking Management";
+        SalesLineReserve: Codeunit "Sales Line-Reserve";
+        ErrorOccured: Boolean;
+        ShouldCreateTempSalesPlanningLines: Boolean;
+        QuantityBase: Decimal;
+    begin
+        OnBeforeCopyFromSalesOrder(SalesHeader, SalesLine, ProdOrder, NextProdOrderLineNo);
+
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+
+        //BE-terna hha +++
+        if ProdOrder."Source Type" = ProdOrder."Source Type"::"BET FN Item Group" then
+            SalesLine.SetRange("No.", ProdOrder."BET FN Source No Fashion");
+        //BE-terna hha ---
+
+        if SalesLine.FindSet() then
+            repeat
+                SalesLine.CalcFields("Reserved Quantity");
+                ShouldCreateTempSalesPlanningLines := (SalesLine.Type = SalesLine.Type::Item) and
+                   (SalesLine."No." <> '') and
+                   ((SalesLine."Outstanding Quantity" - SalesLine."Reserved Quantity") <> 0);
+                OnCopyFromSalesOrderOnAfterCalcShouldCreateTempSalesPlanningLines(SalesLine, ShouldCreateTempSalesPlanningLines);
+                if ShouldCreateTempSalesPlanningLines then
+                    if IsReplSystemProdOrder(SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code") then begin
+                        TempSalesPlanningLine.Init();
+                        TempSalesPlanningLine."Sales Order No." := SalesLine."Document No.";
+                        TempSalesPlanningLine."Sales Order Line No." := SalesLine."Line No.";
+                        TempSalesPlanningLine.Validate("Item No.", SalesLine."No.");
+                        OnCopyFromSalesOrderOnBeforeSalesPlanLineInsert(SalesLine, TempSalesPlanningLine);
+                        TempSalesPlanningLine.Insert();
+                    end;
+            until SalesLine.Next() = 0;
+        OnCopyFromSalesOrderOnAfterSalesPlanLinesInsert(SalesHeader, SalesLine);
+
+        TempSalesPlanningLine.SetCurrentKey("Low-Level Code");
+        if TempSalesPlanningLine.FindSet() then
+            repeat
+                SalesLine.Get(SalesHeader."Document Type", TempSalesPlanningLine."Sales Order No.", TempSalesPlanningLine."Sales Order Line No.");
+                SalesLine.CalcFields("Reserved Quantity");
+
+                InitProdOrderLine(SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code");
+
+                //BE-terna hha +++
+                ProdOrderLine."BET FN Source Type" := ProdOrder."Source Type";
+                ProdOrderLine."BET FN Source No" := ProdOrder."Source No.";
+                ProdOrderLine."BET FN Source Reference No" := SalesLine."Line No.";
+                ProdOrderLine.Validate("Variant Code", SalesLine."Variant Code");
+                ProdOrderLine."BET FN Colour" := SalesLine."BET FN Colour";
+                ProdOrderLine."BET FN Size Run" := SalesLine."BET FN Size Run";
+                ProdOrderLine."BET FN Size" := SalesLine."BET FN Size";
+                //BE-terna hha ---
+
+                ProdOrderLine.Description := SalesLine.Description;
+                ProdOrderLine."Description 2" := SalesLine."Description 2";
+                SalesLine.CalcFields("Reserved Qty. (Base)");
+                QuantityBase := SalesLine."Outstanding Qty. (Base)" - SalesLine."Reserved Qty. (Base)";
+                OnCopyFromSalesOrderOnAfterCalcQuantityBase(ProdOrderLine, SalesLineIsSet, SalesLine, QuantityBase);
+                ProdOrderLine.Validate("Quantity (Base)", QuantityBase);
+
+                if Location.Get(ProdOrderLine."Location Code") and not Location."Require Pick" and (SalesLine."Bin Code" <> '') then
+                    ProdOrderLine."Bin Code" := SalesLine."Bin Code";
+
+                ProdOrderLine."Due Date" := SalesLine."Shipment Date";
+                ProdOrderLine."Ending Date" :=
+                  LeadTimeMgt.PlannedEndingDate(ProdOrderLine."Item No.", ProdOrderLine."Location Code", ProdOrderLine."Variant Code", ProdOrderLine."Due Date", '', 2);
+                ProdOrderLine.Validate("Ending Date");
+
+                OnBeforeProdOrderLineInsert(ProdOrderLine, ProdOrder, true, SalesLine);
+                InsertProdOrderLine();
+                if ProdOrderLine.HasErrorOccured() then
+                    ErrorOccured := true;
+                ItemTrackingMgt.CopyItemTracking(SalesLine.RowID1(), ProdOrderLine.RowID1(), true, true);
+
+                if SalesLine."Document Type" = SalesLine."Document Type"::Order then begin // Not simulated
+                    ProdOrderLine.CalcFields("Reserved Quantity", "Reserved Qty. (Base)");
+                    SalesLineReserve.BindToProdOrder(SalesLine, ProdOrderLine,
+                      ProdOrderLine."Remaining Quantity" - ProdOrderLine."Reserved Quantity",
+                      ProdOrderLine."Remaining Qty. (Base)" - ProdOrderLine."Reserved Qty. (Base)");
+                end;
+                CopyDimFromSalesLine(SalesLine, ProdOrderLine);
+                OnCopyFromSalesOrderOnBeforeProdOrderLineModify(ProdOrderLine, SalesLine, TempSalesPlanningLine, NextProdOrderLineNo);
+                ProdOrderLine.Modify();
+            until (TempSalesPlanningLine.Next() = 0);
+        exit(not ErrorOccured);
+    end;
+
+    local procedure CreateProdOrderLine(ProdOrder: Record "Production Order"; VariantCode: Code[10]; var ErrorOccured: Boolean)
+    var
+        SalesHeader: Record "Sales Header";
+    begin
+        DeleteLinesForProductionOrder(ProdOrder);
 
         NextProdOrderLineNo := 10000;
 
         InsertNew := false;
-        case ProdOrder."Source Type" of
-            ProdOrder."Source Type"::Item:
-                begin
-                    InitProdOrderLine(ProdOrder."Source No.", VariantCode_P, ProdOrder."Location Code");
-                    ProdOrderLineGlobal.Description := ProdOrder.Description;
-                    ProdOrderLineGlobal."Description 2" := ProdOrder."Description 2";
-                    ProdOrderLineGlobal.Validate(Quantity, ProdOrder.Quantity);
-                    ProdOrderLineGlobal.UpdateDatetime();
-                    if SalesLineIsSet then
-                        CopyDimFromSalesLine(SalesLineGlobal, ProdOrderLineGlobal);
-                    OnBeforeProdOrderLineInsert(ProdOrderLineGlobal, ProdOrder, SalesLineIsSet, SalesLineGlobal);
-                    ProdOrderLineGlobal.Insert();
-                    if ProdOrderLineGlobal.HasErrorOccured() then
-                        ErrorOccured := true;
 
-                    OnAfterProdOrderLineInsert(ProdOrder, ProdOrderLineGlobal);
-                end;
-            ProdOrder."Source Type"::Family:
-                if not CopyFromFamily() then
-                    ErrorOccured := true;
-            ProdOrder."Source Type"::"Sales Header":
+        case ProdOrder."Source Type" of
+            //BE-terna hha +++
+            ProdOrder."Source Type"::"BET FN Item Group":
                 begin
                     InsertNew := true;
                     if ProdOrder.Status <> ProdOrder.Status::Simulated then
@@ -99,168 +230,67 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
                     if not CopyFromSalesOrder(SalesHeader) then
                         ErrorOccured := true;
                 end;
-            ProdOrder."Source Type"::"BET FN Item Group":
-                begin
-                    InsertNew := true;
-                    if ProdOrder.Status <> ProdOrder.Status::Simulated then
-                        SalesHeader.Get(SalesHeader."Document Type"::Order, ProdOrder."Source No.")
-                    else
-                        SalesHeader.Get(SalesHeader."Document Type"::Quote, ProdOrder."Source No.");
-                    CopyFromSalesOrder(SalesHeader);
-                end;
+        //BE-terna hha ---
         end;
 
-        if not ProcessProdOrderLines(Direction_P, LetDueDateDecrease_P) then
-            ErrorOccured := true;
-        CheckMultiLevelStructure(Direction_P, true, LetDueDateDecrease_P);
-        // beterna CLI 26.07.19...
-        // exit(not ErrorOccured);
-        ErrorOccured_P := not ErrorOccured;
-        IsHandled_P := true;
-        // ...beterna CLI 26.07.19
+        OnAfterCreateProdOrderLine(ProdOrder, VariantCode, ErrorOccured);
     end;
 
-    local procedure CopyFromFamily(): Boolean
+    local procedure DeleteLinesForProductionOrder(ProductionOrder: Record "Production Order")
     var
-        Family: Record Family;
-        FamilyLine: Record "Family Line";
-        ErrorOccured: Boolean;
+        IsHandled: Boolean;
     begin
-        // beterna CLI 26.07.19 aus COD99000787
-        Family.Get(ProdOrder."Source No.");
-        FamilyLine.SetCurrentKey("Low-Level Code");
-        FamilyLine.SetRange("Family No.", ProdOrder."Source No.");
+        IsHandled := false;
+        OnBeforeDeleteLinesForProductionOrder(ProductionOrder, NextProdOrderLineNo, IsHandled);
+        if IsHandled then
+            exit;
 
-        if FamilyLine.FindSet() then
-            repeat
-                if FamilyLine."Item No." <> '' then begin
-                    InitProdOrderLine(FamilyLine."Item No.", '', ProdOrder."Location Code");
-                    ProdOrderLineGlobal.Description := FamilyLine.Description;
-                    ProdOrderLineGlobal."Description 2" := FamilyLine."Description 2";
-                    ProdOrderLineGlobal.Validate("Unit of Measure Code", FamilyLine."Unit of Measure Code");
-                    ProdOrderLineGlobal.Validate(Quantity, FamilyLine.Quantity * ProdOrder.Quantity);
-                    ProdOrderLineGlobal."Routing No." := Family."Routing No.";
-                    ProdOrderLineGlobal."Routing Reference No." := 0;
-                    ProdOrderLineGlobal.UpdateDatetime();
-                    OnCopyFromFamilyOnBeforeInsertProdOrderLine(ProdOrderLineGlobal, FamilyLine);
-                    InsertProdOrderLine();
-                    if ProdOrderLineGlobal.HasErrorOccured() then
-                        ErrorOccured := true;
-                end;
-            until FamilyLine.Next() = 0;
-        exit(not ErrorOccured);
-    end;
-
-    local procedure CopyFromSalesOrder(SalesHeader: Record "Sales Header"): Boolean
-    var
-        TempSalesPlanLine_LTT: Record "Sales Planning Line" temporary;
-        Location: Record Location;
-        LeadTimeMgt: Codeunit "Lead-Time Management";
-        ItemTrackingMgt: Codeunit "Item Tracking Management";
-        SalesLineReserve: Codeunit "Sales Line-Reserve";
-        ErrorOccured: Boolean;
-    begin
-        // beterna CLI 26.07.19 aus COD99000787
-        SalesLineGlobal.SetRange("Document Type", SalesHeader."Document Type");
-        SalesLineGlobal.SetRange("Document No.", SalesHeader."No.");
-        if ProdOrder."Source Type" = ProdOrder."Source Type"::"BET FN Item Group" then
-            SalesLineGlobal.SetRange("No.", ProdOrder."BET FN Source No Fashion");
-
-        if SalesLineGlobal.FindSet() then
-            repeat
-                SalesLineGlobal.CalcFields("Reserved Quantity");
-                if (SalesLineGlobal.Type = SalesLineGlobal.Type::Item) and
-                   (SalesLineGlobal."No." <> '') and
-                   ((SalesLineGlobal."Outstanding Quantity" - SalesLineGlobal."Reserved Quantity") <> 0)
-                then
-                    if IsReplSystemProdOrder(SalesLineGlobal."No.", SalesLineGlobal."Variant Code", SalesLineGlobal."Location Code") then begin
-                        TempSalesPlanLine_LTT.Init();
-                        TempSalesPlanLine_LTT."Sales Order No." := SalesLineGlobal."Document No.";
-                        TempSalesPlanLine_LTT."Sales Order Line No." := SalesLineGlobal."Line No.";
-                        TempSalesPlanLine_LTT.Validate("Item No.", SalesLineGlobal."No.");
-                        OnCopyFromSalesOrderOnBeforeTempSalesPlanLine_LTTInsert(SalesLineGlobal, TempSalesPlanLine_LTT);
-                        TempSalesPlanLine_LTT.Insert();
-                    end;
-            until SalesLineGlobal.Next() = 0;
-
-        TempSalesPlanLine_LTT.SetCurrentKey("Low-Level Code");
-        if TempSalesPlanLine_LTT.FindSet() then
-            repeat
-                SalesLineGlobal.Get(SalesHeader."Document Type", TempSalesPlanLine_LTT."Sales Order No.", TempSalesPlanLine_LTT."Sales Order Line No.");
-                SalesLineGlobal.CalcFields("Reserved Quantity");
-
-                InitProdOrderLine(SalesLineGlobal."No.", SalesLineGlobal."Variant Code", SalesLineGlobal."Location Code");
-                ProdOrderLineGlobal."BET FN Source Type" := ProdOrder."Source Type";
-                ProdOrderLineGlobal."BET FN Source No" := ProdOrder."Source No.";
-                ProdOrderLineGlobal."BET FN Source Reference No" := SalesLineGlobal."Line No.";
-                ProdOrderLineGlobal.Validate("Variant Code", SalesLineGlobal."Variant Code");
-                ProdOrderLineGlobal.Description := SalesLineGlobal.Description;
-                ProdOrderLineGlobal."Description 2" := SalesLineGlobal."Description 2";
-                SalesLineGlobal.CalcFields("Reserved Qty. (Base)");
-                ProdOrderLineGlobal.Validate("Quantity (Base)", SalesLineGlobal."Outstanding Qty. (Base)" - SalesLineGlobal."Reserved Qty. (Base)");
-                if Location.Get(ProdOrderLineGlobal."Location Code") and not Location."Require Pick" and (SalesLineGlobal."Bin Code" <> '') then
-                    ProdOrderLineGlobal."Bin Code" := SalesLineGlobal."Bin Code";
-                ProdOrderLineGlobal."BET FN Colour" := SalesLineGlobal."BET FN Colour";
-                ProdOrderLineGlobal."BET FN Size Run" := SalesLineGlobal."BET FN Size Run";
-                ProdOrderLineGlobal."BET FN Size" := SalesLineGlobal."BET FN Size";
-                ProdOrderLineGlobal."Due Date" := SalesLineGlobal."Shipment Date";
-                ProdOrderLineGlobal."Ending Date" :=
-                  LeadTimeMgt.PlannedEndingDate(ProdOrderLineGlobal."Item No.", ProdOrderLineGlobal."Location Code", '', ProdOrderLineGlobal."Due Date", '', 2);
-                ProdOrderLineGlobal.Validate("Ending Date");
-
-                OnBeforeProdOrderLineInsert(ProdOrderLineGlobal, ProdOrder, true, SalesLineGlobal);
-                InsertProdOrderLine();
-                if ProdOrderLineGlobal.HasErrorOccured() then
-                    ErrorOccured := true;
-                ItemTrackingMgt.CopyItemTracking(SalesLineGlobal.RowID1(), ProdOrderLineGlobal.RowID1(), true, true);
-
-                if SalesLineGlobal."Document Type" = SalesLineGlobal."Document Type"::Order then begin // Not simulated
-                    ProdOrderLineGlobal.CalcFields("Reserved Quantity", "Reserved Qty. (Base)");
-                    SalesLineReserve.BindToProdOrder(SalesLineGlobal, ProdOrderLineGlobal,
-                      ProdOrderLineGlobal."Remaining Quantity" - ProdOrderLineGlobal."Reserved Quantity",
-                      ProdOrderLineGlobal."Remaining Qty. (Base)" - ProdOrderLineGlobal."Reserved Qty. (Base)");
-                end;
-                CopyDimFromSalesLine(SalesLineGlobal, ProdOrderLineGlobal);
-                OnCopyFromSalesOrderOnBeforeProdOrderLineModify(ProdOrderLineGlobal, SalesLineGlobal, TempSalesPlanLine_LTT);
-                ProdOrderLineGlobal.Modify();
-            until (TempSalesPlanLine_LTT.Next() = 0);
-        exit(not ErrorOccured);
+        ProdOrderLine.LockTable();
+        ProdOrderLine.SetRange(Status, ProductionOrder.Status);
+        ProdOrderLine.SetRange("Prod. Order No.", ProductionOrder."No.");
+        ProdOrderLine.DeleteAll(true);
     end;
 
     local procedure InitProdOrderLine(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10])
     var
         Item: Record Item;
+        IsHandled: Boolean;
     begin
-        // beterna CLI 26.07.19 aus COD99000787
-        ProdOrderLineGlobal.Init();
-        ProdOrderLineGlobal.SetIgnoreErrors();
-        ProdOrderLineGlobal.Status := ProdOrder.Status;
-        ProdOrderLineGlobal."Prod. Order No." := ProdOrder."No.";
-        ProdOrderLineGlobal."Line No." := NextProdOrderLineNo;
-        ProdOrderLineGlobal."Routing Reference No." := ProdOrderLineGlobal."Line No.";
-        OnInitProdOrderLineBeforeAssignItemNo(ProdOrderLineGlobal, ItemNo, VariantCode, LocationCode);
-        ProdOrderLineGlobal.Validate("Item No.", ItemNo);
-        ProdOrderLineGlobal."Location Code" := LocationCode;
-        // Fashion: ProdOrderLine."Variant Code" := VariantCode;
-        ProdOrderLineGlobal.Validate("Variant Code", VariantCode);
-        OnInitProdOrderLineAfterVariantCode(ProdOrderLineGlobal, VariantCode);
+        IsHandled := false;
+        OnBeforeInitProdOrderLine(ProdOrder, SalesLine, ItemNo, VariantCode, LocationCode, IsHandled);
+        if IsHandled then
+            exit;
+
+        ProdOrderLine.Init();
+        ProdOrderLine.SetIgnoreErrors();
+        ProdOrderLine.Status := ProdOrder.Status;
+        ProdOrderLine."Prod. Order No." := ProdOrder."No.";
+        ProdOrderLine."Line No." := NextProdOrderLineNo;
+        ProdOrderLine."Routing Reference No." := ProdOrderLine."Line No.";
+        OnInitProdOrderLineBeforeAssignItemNo(ProdOrderLine, ItemNo, VariantCode, LocationCode);
+        ProdOrderLine.Validate("Item No.", ItemNo);
+        ProdOrderLine."Location Code" := LocationCode;
+        ProdOrderLine.Validate("Variant Code", VariantCode);
+        OnInitProdOrderLineAfterVariantCode(ProdOrderLine, VariantCode);
         if (LocationCode = ProdOrder."Location Code") and (ProdOrder."Bin Code" <> '') then
-            ProdOrderLineGlobal.Validate("Bin Code", ProdOrder."Bin Code")
+            ProdOrderLine.Validate("Bin Code", ProdOrder."Bin Code")
         else
-            CalcProdOrder.SetProdOrderLineBinCodeFromRoute(ProdOrderLineGlobal, ProdOrderLineGlobal."Location Code", ProdOrderLineGlobal."Routing No.");
+            CalcProdOrder.SetProdOrderLineBinCodeFromRoute(ProdOrderLine, ProdOrderLine."Location Code", ProdOrderLine."Routing No.");
 
         Item.Get(ItemNo);
-        ProdOrderLineGlobal."Scrap %" := Item."Scrap %";
-        OnInitProdOrderLineAfterScrap(ProdOrderLineGlobal, ProdOrder);
-        ProdOrderLineGlobal."Due Date" := ProdOrder."Due Date";
-        ProdOrderLineGlobal."Starting Date-Time" := ProdOrder."Starting Date-Time";
-        ProdOrderLineGlobal."Ending Date-Time" := ProdOrder."Ending Date-Time";
-        ProdOrderLineGlobal."Planning Level Code" := 0;
-        ProdOrderLineGlobal."Inventory Posting Group" := Item."Inventory Posting Group";
-        ProdOrderLineGlobal.UpdateDatetime();
-        ProdOrderLineGlobal.Validate("Unit Cost");
+        ProdOrderLine."Scrap %" := Item."Scrap %";
+        OnInitProdOrderLineAfterScrap(ProdOrderLine, ProdOrder);
+        ProdOrderLine."Due Date" := ProdOrder."Due Date";
+        ProdOrderLine."Starting Date" := ProdOrder."Starting Date";
+        ProdOrderLine."Starting Time" := ProdOrder."Starting Time";
+        ProdOrderLine."Ending Date" := ProdOrder."Ending Date";
+        ProdOrderLine."Ending Time" := ProdOrder."Ending Time";
+        ProdOrderLine."Planning Level Code" := 0;
+        ProdOrderLine."Inventory Posting Group" := Item."Inventory Posting Group";
+        ProdOrderLine.UpdateDatetime();
+        ProdOrderLine.Validate("Unit Cost");
 
-        OnAfterInitProdOrderLine(ProdOrderLineGlobal, ProdOrder);
+        OnAfterInitProdOrderLine(ProdOrderLine, ProdOrder, SalesLine);
 
         NextProdOrderLineNo := NextProdOrderLineNo + 10000;
     end;
@@ -270,33 +300,32 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
         ProdOrderLine3: Record "Prod. Order Line";
         IsHandled: Boolean;
     begin
-        // beterna CLI 26.07.19 aus COD99000787
-        ProdOrderLine3 := ProdOrderLineGlobal;
-        ProdOrderLine3.SetRange(Status, ProdOrderLineGlobal.Status);
-        ProdOrderLine3.SetRange("Prod. Order No.", ProdOrderLineGlobal."Prod. Order No.");
-        ProdOrderLine3.SetRange("Item No.", ProdOrderLineGlobal."Item No.");
-        ProdOrderLine3.SetRange("Variant Code", ProdOrderLineGlobal."Variant Code");
-        ProdOrderLine3.SetRange("Location Code", ProdOrderLineGlobal."Location Code");
-        ProdOrderLine3.SetRange("Planning Level Code", ProdOrderLineGlobal."Planning Level Code");
+        ProdOrderLine3 := ProdOrderLine;
+        ProdOrderLine3.SetRange(Status, ProdOrderLine.Status);
+        ProdOrderLine3.SetRange("Prod. Order No.", ProdOrderLine."Prod. Order No.");
+        ProdOrderLine3.SetRange("Item No.", ProdOrderLine."Item No.");
+        ProdOrderLine3.SetRange("Variant Code", ProdOrderLine."Variant Code");
+        ProdOrderLine3.SetRange("Location Code", ProdOrderLine."Location Code");
+        ProdOrderLine3.SetRange("Planning Level Code", ProdOrderLine."Planning Level Code");
         IsHandled := false;
-        OnBeforeInsertProdOrderLine(ProdOrderLineGlobal, ProdOrderLine3, InsertNew, IsHandled);
+        OnBeforeInsertProdOrderLine(ProdOrderLine, ProdOrderLine3, InsertNew, IsHandled);
         if not IsHandled then
             if (not InsertNew) and ProdOrderLine3.FindFirst() then begin
                 CopyProdOrderCompToTemp(ProdOrderLine3);
-                ProdOrderLine3.Validate(Quantity, ProdOrderLine3.Quantity + ProdOrderLineGlobal.Quantity);
-                AdjustDateAndTime(ProdOrderLine3, ProdOrderLineGlobal."Due Date", ProdOrderLineGlobal."Ending Date", ProdOrderLineGlobal."Ending Time");
+                ProdOrderLine3.Validate(Quantity, ProdOrderLine3.Quantity + ProdOrderLine.Quantity);
+                AdjustDateAndTime(ProdOrderLine3, ProdOrderLine."Due Date", ProdOrderLine."Ending Date", ProdOrderLine."Ending Time");
 
-                if ProdOrderLine3."Planning Level Code" < ProdOrderLineGlobal."Planning Level Code" then begin
-                    ProdOrderLine3."Planning Level Code" := ProdOrderLineGlobal."Planning Level Code";
+                if ProdOrderLine3."Planning Level Code" < ProdOrderLine."Planning Level Code" then begin
+                    ProdOrderLine3."Planning Level Code" := ProdOrderLine."Planning Level Code";
                     UpdateCompPlanningLevel(ProdOrderLine3);
                 end;
-                OnBeforeProdOrderLine3Modify(ProdOrderLine3, ProdOrderLineGlobal);
+                OnBeforeProdOrderLine3Modify(ProdOrderLine3, ProdOrderLine);
                 ProdOrderLine3.Modify();
-                ProdOrderLineGlobal := ProdOrderLine3;
+                ProdOrderLine := ProdOrderLine3;
                 exit(false);
             end;
-        ProdOrderLineGlobal.Insert();
-        OnAfterProdOrderLineInsert(ProdOrder, ProdOrderLineGlobal);
+        ProdOrderLine.Insert();
+        OnAfterProdOrderLineInsert(ProdOrder, ProdOrderLine, NextProdOrderLineNo);
         exit(true);
     end;
 
@@ -305,20 +334,20 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
         ErrorOccured: Boolean;
         IsHandled: Boolean;
     begin
-        // beterna CLI 26.07.19 aus COD99000787
-        ProdOrderLineGlobal.SetRange(Status, ProdOrder.Status);
-        ProdOrderLineGlobal.SetRange("Prod. Order No.", ProdOrder."No.");
-        if ProdOrderLineGlobal.FindSet(true) then
+        ProdOrderLine.SetRange(Status, ProdOrder.Status);
+        ProdOrderLine.SetRange("Prod. Order No.", ProdOrder."No.");
+        if ProdOrderLine.FindSet(true) then
             repeat
                 IsHandled := false;
-                OnBeforeProcessProdOrderLine(ProdOrderLineGlobal, ProdOrder, Direction, LetDueDateDecrease, ErrorOccured, IsHandled);
+                OnBeforeProcessProdOrderLine(ProdOrderLine, ProdOrder, Direction, LetDueDateDecrease, ErrorOccured, IsHandled);
                 if not IsHandled then begin
                     CalcProdOrder.SetParameter(true);
-                    if not CalcProdOrder.Calculate(ProdOrderLineGlobal, Direction, true, true, true, LetDueDateDecrease) then
+                    if not CalcProdOrder.Calculate(ProdOrderLine, Direction, true, true, true, LetDueDateDecrease) then
                         ErrorOccured := true;
                 end;
-                OnAfterProcessProdOrderLine(ProdOrderLineGlobal, Direction, LetDueDateDecrease);
-            until ProdOrderLineGlobal.Next() = 0;
+                OnAfterProcessProdOrderLine(ProdOrderLine, Direction, LetDueDateDecrease);
+            until ProdOrderLine.Next() = 0;
+        OnProcessProdOrderLinesOnBeforeAdjustStartEndingDate(ProdOrder);
         ProdOrder.AdjustStartEndingDate();
         ProdOrder.Modify();
 
@@ -327,33 +356,52 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
 
     local procedure CheckMultiLevelStructure(Direction: Option Forward,Backward; MultiLevel: Boolean; LetDueDateDecrease: Boolean)
     var
-        Item: Record Item;
         MultiLevelStructureCreated: Boolean;
+        IsHandled: Boolean;
     begin
-        // beterna CLI 26.07.19 aus COD99000787
+        IsHandled := false;
+        OnBeforeCheckMultiLevelStructure(ProdOrder, Direction, IsHandled);
+        if IsHandled then
+            exit;
+
         ProdOrderComp.SetCurrentKey(Status, "Prod. Order No.", "Prod. Order Line No.", "Item Low-Level Code");
         ProdOrderComp.SetRange(Status, ProdOrder.Status);
         ProdOrderComp.SetRange("Prod. Order No.", ProdOrder."No.");
         ProdOrderComp.SetFilter("Item No.", '<>%1', '');
         if ProdOrderComp.FindSet(true) then
             repeat
-                if ProdOrderComp."Planning Level Code" = 0 then begin
-                    Item.Get(ProdOrderComp."Item No.");
-                    if Item.IsMfgItem() and (Item."Manufacturing Policy" = Item."Manufacturing Policy"::"Make-to-Order") then begin
+                if ProdOrderComp."Planning Level Code" = 0 then
+                    if ShouldIncreasePlanningLevel(ProdOrderComp) then begin
                         ProdOrderComp."Planning Level Code" := 1;
                         ProdOrderComp.Modify(true);
                     end;
-                end;
                 if ProdOrderComp."Planning Level Code" > 0 then
                     MultiLevelStructureCreated :=
                       MultiLevelStructureCreated or
-                      CheckMakeOrderLine(ProdOrderComp, ProdOrderLineGlobal, Direction, MultiLevel, LetDueDateDecrease);
+                      CheckMakeOrderLine(ProdOrderComp, ProdOrderLine, Direction, MultiLevel, LetDueDateDecrease);
             until ProdOrderComp.Next() = 0;
         if MultiLevelStructureCreated then
             ReserveMultiLevelStructure(ProdOrderComp);
     end;
 
-    local procedure CheckMakeOrderLine(var ProdOrderComponent: Record "Prod. Order Component"; var ProdOrderLine: Record "Prod. Order Line"; Direction: Option Forward,Backward; MultiLevel: Boolean; LetDueDateDecrease: Boolean): Boolean
+    local procedure ShouldIncreasePlanningLevel(ProdOrderComp: Record "Prod. Order Component") IncreasePlanningLevel: Boolean
+    var
+        Item: Record Item;
+        StockkeepingUnit: Record "Stockkeeping Unit";
+    begin
+        if StockkeepingUnit.Get(ProdOrderComp."Location Code", ProdOrderComp."Item No.", ProdOrderComp."Variant Code") then
+            IncreasePlanningLevel :=
+              (StockkeepingUnit."Manufacturing Policy" = StockkeepingUnit."Manufacturing Policy"::"Make-to-Order") and
+              (StockkeepingUnit."Replenishment System" = StockkeepingUnit."Replenishment System"::"Prod. Order")
+        else begin
+            Item.Get(ProdOrderComp."Item No.");
+            IncreasePlanningLevel :=
+              (Item."Manufacturing Policy" = Item."Manufacturing Policy"::"Make-to-Order") and Item.IsMfgItem();
+        end;
+        OnAfterShouldIncreasePlanningLevel(ProdOrderComp, StockkeepingUnit, IncreasePlanningLevel);
+    end;
+
+    local procedure CheckMakeOrderLine(var ProdOrderComp: Record "Prod. Order Component"; var ProdOrderLine: Record "Prod. Order Line"; Direction: Option Forward,Backward; MultiLevel: Boolean; LetDueDateDecrease: Boolean): Boolean
     var
         Item: Record Item;
         ParentItem: Record Item;
@@ -361,11 +409,9 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
         SKU: Record "Stockkeeping Unit";
         ProdOrderLine2: Record "Prod. Order Line";
         MakeProdOrder: Boolean;
-        Description2: Text[50];
         Inserted: Boolean;
     begin
-        // beterna CLI 26.07.19 aus COD99000787
-        ProdOrderLine2.Get(ProdOrderComponent.Status, ProdOrderComponent."Prod. Order No.", ProdOrderComponent."Prod. Order Line No.");
+        ProdOrderLine2.Get(ProdOrderComp.Status, ProdOrderComp."Prod. Order No.", ProdOrderComp."Prod. Order Line No.");
         if ParentSKU.Get(ProdOrderLine2."Location Code", ProdOrderLine2."Item No.", ProdOrderLine2."Variant Code") then
             MakeProdOrder := ParentSKU."Manufacturing Policy" = ParentSKU."Manufacturing Policy"::"Make-to-Order"
         else begin
@@ -373,62 +419,60 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
             MakeProdOrder := ParentItem."Manufacturing Policy" = ParentItem."Manufacturing Policy"::"Make-to-Order";
         end;
 
-        OnCheckMakeOrderLineBeforeIf(ProdOrder, ProdOrderLine2, ProdOrderComponent, MakeProdOrder);
+        OnCheckMakeOrderLineBeforeIf(ProdOrder, ProdOrderLine2, ProdOrderComp, MakeProdOrder);
 
         if not MakeProdOrder then
             exit(false);
 
-        Item.Get(ProdOrderComponent."Item No.");
+        Item.Get(ProdOrderComp."Item No.");
 
-        if SKU.Get(ProdOrderComponent."Location Code", ProdOrderComponent."Item No.", ProdOrderComponent."Variant Code") then begin
-            Description2 := SKU."Description 2";
+        if SKU.Get(ProdOrderComp."Location Code", ProdOrderComp."Item No.", ProdOrderComp."Variant Code") then
             MakeProdOrder :=
               (SKU."Replenishment System" = SKU."Replenishment System"::"Prod. Order") and
-              (SKU."Manufacturing Policy" = SKU."Manufacturing Policy"::"Make-to-Order");
-        end else begin
-            Description2 := Item."Description 2";
+              (SKU."Manufacturing Policy" = SKU."Manufacturing Policy"::"Make-to-Order")
+        else
             MakeProdOrder :=
               (Item."Replenishment System" = Item."Replenishment System"::"Prod. Order") and
               (Item."Manufacturing Policy" = Item."Manufacturing Policy"::"Make-to-Order");
-        end;
 
-        OnCheckMakeOrderLineBeforeIf(ProdOrder, ProdOrderLine2, ProdOrderComponent, MakeProdOrder);
+        OnCheckMakeOrderLineBeforeIf(ProdOrder, ProdOrderLine2, ProdOrderComp, MakeProdOrder);
 
         if not MakeProdOrder then
             exit(false);
 
-        InitProdOrderLine(ProdOrderComponent."Item No.", ProdOrderComponent."Variant Code", ProdOrderComponent."Location Code");
-        ProdOrderLine.Validate("Unit of Measure Code", ProdOrderComponent."Unit of Measure Code");
-        ProdOrderLine."Qty. per Unit of Measure" := ProdOrderComponent."Qty. per Unit of Measure";
-        ProdOrderLine."Bin Code" := ProdOrderComponent."Bin Code";
-        ProdOrderLine.Description := ProdOrderComponent.Description;
-        ProdOrderLine."Description 2" := Description2;
-        ProdOrderComponent.CalcFields("Reserved Quantity");
-        ProdOrderLine.Validate(Quantity, ProdOrderComponent."Expected Quantity" - ProdOrderComponent."Reserved Quantity");
+        InitProdOrderLine(ProdOrderComp."Item No.", ProdOrderComp."Variant Code", ProdOrderComp."Location Code");
+        ProdOrderLine.Validate("Unit of Measure Code", ProdOrderComp."Unit of Measure Code");
+        ProdOrderLine."Qty. per Unit of Measure" := ProdOrderComp."Qty. per Unit of Measure";
+        ProdOrderLine."Bin Code" := ProdOrderComp."Bin Code";
+        ProdOrderLine.Description := ProdOrderComp.Description;
+        ProdOrderLine."Description 2" := Item."Description 2";
+        ProdOrderComp.CalcFields("Reserved Quantity");
+        ProdOrderLine.Validate(Quantity, ProdOrderComp."Expected Quantity" - ProdOrderComp."Reserved Quantity");
         if ProdOrderLine."Quantity (Base)" = 0 then
             exit(false);
-        ProdOrderLine."Planning Level Code" := ProdOrderComponent."Planning Level Code";
-        ProdOrderLine."Due Date" := ProdOrderComponent."Due Date";
-        ProdOrderLine."Ending Date" := ProdOrderComponent."Due Date";
-        ProdOrderLine."Ending Time" := ProdOrderComponent."Due Time";
+        ProdOrderLine."Planning Level Code" := ProdOrderComp."Planning Level Code";
+        ProdOrderLine."Due Date" := ProdOrderComp."Due Date";
+        ProdOrderLine."Ending Date" := ProdOrderComp."Due Date";
+        ProdOrderLine."Ending Time" := ProdOrderComp."Due Time";
         ProdOrderLine.UpdateDatetime();
         // this InsertNew is responsible for controlling if same POLine is added up or new POLine is created
-        InsertNew := InsertNew and (ProdOrderComponent."Planning Level Code" > 1);
+        InsertNew := InsertNew and (ProdOrderComp."Planning Level Code" > 1);
 
-        OnCheckMakeOrderLineBeforeInsert(ProdOrderLine, ProdOrderComponent);
+        OnCheckMakeOrderLineBeforeInsert(ProdOrderLine, ProdOrderComp, InsertNew);
         Inserted := InsertProdOrderLine();
-        if MultiLevel then
+        if MultiLevel then begin
             if Inserted then
                 CalcProdOrder.Calculate(ProdOrderLine, Direction::Backward, true, true, true, LetDueDateDecrease)
             else begin
                 CalcProdOrder.Recalculate(ProdOrderLine, Direction::Backward, LetDueDateDecrease);
-                if ProdOrderLine."Line No." < ProdOrderComponent."Prod. Order Line No." then
+                if ProdOrderLine."Line No." < ProdOrderComp."Prod. Order Line No." then
                     UpdateProdOrderLine(ProdOrderLine, Direction, LetDueDateDecrease);
-            end
-        else
+            end;
+            OnCheckMakeOrderLineOnAfterUpdateProdOrderLine(ProdOrderLine);
+        end else
             exit(false);
-        ProdOrderComponent."Supplied-by Line No." := ProdOrderLine."Line No.";
-        ProdOrderComponent.Modify();
+        ProdOrderComp."Supplied-by Line No." := ProdOrderLine."Line No.";
+        ProdOrderComp.Modify();
         exit(true);
     end;
 
@@ -437,28 +481,30 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
         ProdOrderComp3: Record "Prod. Order Component";
         ProdOrderLine3: Record "Prod. Order Line";
         ProdOrderCompReserve: Codeunit "Prod. Order Comp.-Reserve";
+        IsHandled: Boolean;
     begin
-        // beterna CLI 26.07.19 aus COD99000787
         ProdOrderComp3.Copy(ProdOrderComp2);
         ProdOrderComp3.SetCurrentKey(Status, "Prod. Order No.", "Prod. Order Line No.", "Due Date");
         ProdOrderComp3.SetFilter("Supplied-by Line No.", '<>0');
         if ProdOrderComp3.Find('+') then
             repeat
-                if ProdOrderLine3.Get(
-                     ProdOrderComp3.Status, ProdOrderComp3."Prod. Order No.", ProdOrderComp3."Supplied-by Line No.")
-                then begin
-                    ProdOrderComp3.CalcFields("Reserved Quantity", "Reserved Qty. (Base)");
-                    ProdOrderCompReserve.BindToProdOrder(ProdOrderComp3, ProdOrderLine3,
-                      ProdOrderComp3."Remaining Quantity" - ProdOrderComp3."Reserved Quantity",
-                      ProdOrderComp3."Remaining Qty. (Base)" - ProdOrderComp3."Reserved Qty. (Base)");
-                    OnAfterReserveMultiLevelStructureComp(ProdOrderLine3, ProdOrderComp3);
-                end;
+                IsHandled := false;
+                OnBeforeReserveMultiLevelStructureComp(ProdOrderComp3, ProdOrderLine3, IsHandled);
+                if not IsHandled then
+                    if ProdOrderLine3.Get(
+                         ProdOrderComp3.Status, ProdOrderComp3."Prod. Order No.", ProdOrderComp3."Supplied-by Line No.")
+                    then begin
+                        ProdOrderComp3.CalcFields("Reserved Quantity", "Reserved Qty. (Base)");
+                        ProdOrderCompReserve.BindToProdOrder(ProdOrderComp3, ProdOrderLine3,
+                          ProdOrderComp3."Remaining Quantity" - ProdOrderComp3."Reserved Quantity",
+                          ProdOrderComp3."Remaining Qty. (Base)" - ProdOrderComp3."Reserved Qty. (Base)");
+                    end;
+                OnAfterReserveMultiLevelStructureComp(ProdOrderLine3, ProdOrderComp3);
             until ProdOrderComp3.Next(-1) = 0;
     end;
 
     procedure CopyDimFromSalesLine(SalesLine: Record "Sales Line"; var ProdOrderLine: Record "Prod. Order Line")
     begin
-        // beterna CLI 26.07.19 aus COD99000787
         ProdOrderLine."Shortcut Dimension 1 Code" := SalesLine."Shortcut Dimension 1 Code";
         ProdOrderLine."Shortcut Dimension 2 Code" := SalesLine."Shortcut Dimension 2 Code";
         ProdOrderLine."Dimension Set ID" := SalesLine."Dimension Set ID";
@@ -466,14 +512,12 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
 
     procedure SetSalesLine(SalesLine2: Record "Sales Line")
     begin
-        // beterna CLI 26.07.19 aus COD99000787
-        SalesLineGlobal := SalesLine2;
+        SalesLine := SalesLine2;
         SalesLineIsSet := true;
     end;
 
     local procedure AdjustDateAndTime(var ProdOrderLine3: Record "Prod. Order Line"; DueDate: Date; EndingDate: Date; EndingTime: Time)
     begin
-        // beterna CLI 26.07.19 aus COD99000787
         if ProdOrderLine3."Due Date" > DueDate then
             ProdOrderLine3."Due Date" := DueDate;
 
@@ -492,7 +536,6 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
     var
         ProdOrderComp3: Record "Prod. Order Component";
     begin
-        // beterna CLI 26.07.19 aus COD99000787
         // update planning level code of component
         ProdOrderComp3.SetRange(Status, ProdOrderLine3.Status);
         ProdOrderComp3.SetRange("Prod. Order No.", ProdOrderLine3."Prod. Order No.");
@@ -510,7 +553,6 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
         ProdOrderLine3: Record "Prod. Order Line";
         ProdOrderComp3: Record "Prod. Order Component";
     begin
-        // beterna CLI 26.07.19 aus COD99000787
         ProdOrderComp3.SetRange(Status, ProdOrderLine.Status);
         ProdOrderComp3.SetRange("Prod. Order No.", ProdOrderLine."Prod. Order No.");
         ProdOrderComp3.SetRange("Prod. Order Line No.", ProdOrderLine."Line No.");
@@ -543,7 +585,6 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
     var
         ProdOrderComp2: Record "Prod. Order Component";
     begin
-        // beterna CLI 26.07.19 aus COD99000787
         TempOldProdOrderComp.DeleteAll();
         ProdOrderComp2.SetRange(Status, ProdOrderLine3.Status);
         ProdOrderComp2.SetRange("Prod. Order No.", ProdOrderLine3."Prod. Order No.");
@@ -559,8 +600,13 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
     var
         SKU: Record "Stockkeeping Unit";
         Item: Record Item;
+        IsHandled: Boolean;
+        ReplanSystemProdOrder: Boolean;
     begin
-        // beterna CLI 26.07.19 aus COD99000787
+        OnBeforeIsReplSystemProdOrder(SalesLine, ReplanSystemProdOrder, IsHandled);
+        if IsHandled then
+            exit(ReplanSystemProdOrder);
+
         if SKU.Get(LocationCode, ItemNo, VariantCode) then
             exit(SKU."Replenishment System" = SKU."Replenishment System"::"Prod. Order");
 
@@ -569,12 +615,22 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterInitProdOrderLine(var ProdOrderLine: Record "Prod. Order Line"; ProdOrder: Record "Production Order")
+    local procedure OnAfterCopy(var ProdOrder: Record "Production Order"; var ErrorOccured: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterProdOrderLineInsert(var ProdOrder: Record "Production Order"; var ProdOrderLine: Record "Prod. Order Line")
+    local procedure OnAfterCreateProdOrderLine(ProdOrder: Record "Production Order"; VariantCode: Code[10]; var ErrorOccured: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitProdOrderLine(var ProdOrderLine: Record "Prod. Order Line"; ProdOrder: Record "Production Order"; SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterProdOrderLineInsert(var ProdOrder: Record "Production Order"; var ProdOrderLine: Record "Prod. Order Line"; var NextProdOrderLineNo: Integer)
     begin
     end;
 
@@ -589,12 +645,42 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterShouldIncreasePlanningLevel(ProdOrderComp: Record "Prod. Order Component"; StockkeepingUnit: Record "Stockkeeping Unit"; var IncreasePlanningLevel: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterUpdateProdOrderLine(var ProdOrderLine: Record "Prod. Order Line"; Direction: Option Forward,Backward; LetDueDateDecrease: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertProdOrderLine(var ProdOrderLine: Record "Prod. Order Line"; var ProdOrderLine3: Record "Prod. Order Line"; InsertNew: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeCheckMultiLevelStructure(ProductionOrder: Record "Production Order"; Direction: Option Forward,Backward; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCopy(var ProductionOrder: Record "Production Order"; Direction: Option Forward,Backward; VariantCode: Code[10]; LetDueDateDecrease: Boolean; var ErrorOccured: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCopyFromSalesOrder(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; ProductionOrder: Record "Production Order"; var NextProdOrderLineNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeDeleteLinesForProductionOrder(ProductionOrder: Record "Production Order"; var NextProdOrderLineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertProdOrderLine(var ProdOrderLine: Record "Prod. Order Line"; var ProdOrderLine3: Record "Prod. Order Line"; var InsertNew: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInitProdOrderLine(ProductionOrder: Record "Production Order"; SalesLine: Record "Sales Line"; var ItemNo: Code[20]; var VariantCode: Code[10]; var LocationCode: Code[10]; var IsHandled: Boolean)
     begin
     end;
 
@@ -614,17 +700,52 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeReserveMultiLevelStructureComp(var ProdOrderComponent: Record "Prod. Order Component"; var ProdOrderLine: Record "Prod. Order Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCopyFromFamilyOnAfterInitProdOrderLine(ProductionOrder: Record "Production Order"; FamilyLine: Record "Family Line"; var ProdOrderLine: Record "Prod. Order Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCopyFromFamilyOnAfterInsertProdOrderLine(var ProdOrderLine: Record "Prod. Order Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCopyFromFamilyOnAfterFamilyLineSetFilters(var FamilyLine: Record "Family Line"; ProductionOrder: Record "Production Order")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnCopyFromFamilyOnBeforeInsertProdOrderLine(var ProdOrderLine: Record "Prod. Order Line"; FamilyLine: Record "Family Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCopyFromSalesOrderOnBeforeTempSalesPlanLine_LTTInsert(var SalesLine: Record "Sales Line"; SalesPlanningLine: Record "Sales Planning Line")
+    local procedure OnCopyFromSalesOrderOnBeforeSalesPlanLineInsert(var SalesLine: Record "Sales Line"; var SalesPlanningLine: Record "Sales Planning Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCopyFromSalesOrderOnBeforeProdOrderLineModify(var ProdOrderLine: Record "Prod. Order Line"; SalesLine: Record "Sales Line"; SalesPlanningLine: Record "Sales Planning Line")
+    local procedure OnCopyFromSalesOrderOnBeforeProdOrderLineModify(var ProdOrderLine: Record "Prod. Order Line"; SalesLine: Record "Sales Line"; SalesPlanningLine: Record "Sales Planning Line"; var NextProdOrderLineNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCopyFromSalesOrderOnAfterCalcQuantityBase(var ProdOrderLine: Record "Prod. Order Line"; SalesLineIsSet: Boolean; var SalesLine: Record "Sales Line"; var QuantityBase: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCopyFromSalesOrderOnAfterCalcShouldCreateTempSalesPlanningLines(var SalesLine: Record "Sales Line"; var ShouldCreateTempSalesPlanningLines: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCopyFromSalesOrderOnAfterSalesPlanLinesInsert(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
     begin
     end;
 
@@ -649,7 +770,34 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCheckMakeOrderLineBeforeInsert(var ProdOrderLine: Record "Prod. Order Line"; var ProdOrderComponent: Record "Prod. Order Component")
+    local procedure OnCheckMakeOrderLineBeforeInsert(var ProdOrderLine: Record "Prod. Order Line"; var ProdOrderComponent: Record "Prod. Order Component"; var InsertNew: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckMakeOrderLineOnAfterUpdateProdOrderLine(var ProdOrderLine: Record "Prod. Order Line")
+    begin
+    end;
+
+#if not CLEAN20
+    [Obsolete('Event is never raised', '20.0')]
+    [IntegrationEvent(false, false)]
+    local procedure OnCopyOnProdOrderSourceTypeEnumExtension(var ProductionOrder: Record "Production Order")
+    begin
+    end;
+#endif
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeIsReplSystemProdOrder(SalesLine: Record "Sales Line"; var ReplanSystemProdOrder: Boolean; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateProdOrderLineOnBeforeInitProdOrderLine(var InsertNew: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessProdOrderLinesOnBeforeAdjustStartEndingDate(var ProductionOrder: Record "Production Order")
     begin
     end;
 }
