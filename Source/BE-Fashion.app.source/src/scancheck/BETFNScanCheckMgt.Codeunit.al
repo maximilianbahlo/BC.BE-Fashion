@@ -118,7 +118,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         case ScanCheckHeader."Origin Source Type" of
             //  [pull-back]
-            Database::"BET FN Pull Back Header":
+            Database::"BET FN Pull Back Scan Request":
                 begin
                     BETFNPullBackHeader.LockTable();
                     if BETFNPullBackHeader.Get(ScanCheckHeader."Origin Source No.") then
@@ -433,7 +433,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         case ScanCheckHeader."Origin Source Type" of
             //  [pull-back]
-            Database::"BET FN Pull Back Header":
+            Database::"BET FN Pull Back Scan Request":
                 begin
                     BETFNPullBackHeader.LockTable();
                     if BETFNPullBackHeader.Get(ScanCheckHeader."Origin Source No.") then
@@ -892,7 +892,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 ScanCheckLine.Validate("Qty. Recorded", ScanCheckLine."Qty. Recorded" - Qty)
             else
                 ScanCheckLine.Validate("Qty. Recorded", ScanCheckLine."Qty. Recorded" + Qty);
-
             ScanCheckLine.Modify();
         end;
         OnAfterControlScan(ScanCheckLine, Barcode);
@@ -1083,7 +1082,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         UnknownSKUTxt: Label 'Unknown SKU';
     begin
         ScanCheckLine.SetRange("Document No.", ScanCheckHeader."Document No.");
+        ScanCheckLine.SetRange("Line Type", ScanCheckLine."Line Type"::SKU);
         ScanCheckLine.SetRange("Manually created", true);
+        ScanCheckLine.SetFilter("Qty. Recorded", '>%1', 0);
         if not ScanCheckLine.IsEmpty() then
             SetApprovalReason(ScanCheckHeader, UnknownSKUTxt);
     end;
@@ -1095,7 +1096,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         OvershipmentTxt: Label 'Overshipment';
     begin
         ScanCheckLine.SetRange("Document No.", ScanCheckHeader."Document No.");
+        ScanCheckLine.SetRange("Line Type", ScanCheckLine."Line Type"::SKU);
         ScanCheckLine.SetRange("Manually created", true);
+        ScanCheckLine.SetFilter("Qty. Recorded", '>%1', 0);
         if not ScanCheckLine.IsEmpty() then
             SetApprovalReason(ScanCheckHeader, UnknownSKUTxt);
 
@@ -1118,6 +1121,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckLine.SetRange("Document No.", ScanCheckHeader."Document No.");
         ScanCheckLine.SetRange("Line Type", ScanCheckLine."Line Type"::SKU);
         ScanCheckLine.SetRange("Manually created", true);
+        ScanCheckLine.SetFilter("Qty. Recorded", '>%1', 0);
         if not ScanCheckLine.IsEmpty() then
             SetApprovalReason(ScanCheckHeader, UnknownSKUTxt);
 
@@ -1173,6 +1177,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckLine.SetRange("Document No.", ScanCheckHeader."Document No.");
         ScanCheckLine.SetRange("Line Type", ScanCheckLine."Line Type"::SKU);
         ScanCheckLine.SetRange("Manually created", true);
+        ScanCheckLine.SetFilter("Qty. Recorded", '>%1', 0);
         if not ScanCheckLine.IsEmpty() then
             SetApprovalReason(ScanCheckHeader, UnknownSKUTxt);
 
