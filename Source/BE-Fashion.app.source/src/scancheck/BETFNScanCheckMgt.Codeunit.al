@@ -826,7 +826,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 end;
             Database::"BET FN Whse. Receipt P. Header":
                 begin
-                    if not TempBETFNScanCheckLine.IsTemporary then
+                    if not TempBETFNScanCheckLine.IsTemporary() then
                         Error('');
                     TempBETFNScanCheckLine.Reset();
                     TempBETFNScanCheckLine.DeleteAll();
@@ -874,7 +874,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                                     Error(NoLineFoundErr, ItemNo, BETFNEAN."Colour Code", BETFNEAN."Size Run", BETFNEAN.Size);
                             end;
                         until BETFNWhseReceiptPLine.Next() = 0;
-
                     exit(0);
                 end;
             else
@@ -2254,6 +2253,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         case SourceType of
             Database::"Transfer Header":
                 begin
+                    OnBeforeTransferHeaderOptionSelection(SourceType, BETFNScanCheckProcessType, ScanDocumentNo, DefaultValue, Selection, HideDialog, Result, IsHandled);
+                    // Obsolete:
                     OnBeforeSelectTransferHeaderOption(IsHandled, DefaultValue, HideDialog, Result);
                     if IsHandled then
                         exit(Result);
@@ -2301,6 +2302,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 end;
             Database::"Purchase Header":
                 begin
+                    OnBeforePurchaseHeaderOptionSelection(SourceType, BETFNScanCheckProcessType, ScanDocumentNo, DefaultValue, Selection, HideDialog, Result, IsHandled);
+                    // Obsolete:
                     OnBeforeSelectPurchaseHeaderOption(IsHandled, DefaultValue, HideDialog, Result);
                     if IsHandled then
                         exit(Result);
@@ -2415,11 +2418,13 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     #region Events
 
+    [Obsolete('#28056 Pending removal - replaced by event ShowSizeCaption', '22.5')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSelectTransferHeaderOption(var IsHandled: Boolean; DefaultValue: Integer; HideDialog: Boolean; Result: Boolean)
     begin
     end;
 
+    [Obsolete('#28056 Pending removal - replaced by event ShowSizeCaption', '22.5')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSelectPurchaseHeaderOption(var IsHandled: Boolean; DefaultValue: Integer; HideDialog: Boolean; Result: Boolean)
     begin
@@ -2427,6 +2432,16 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterControlScan(var ScanCheckLine_LT: Record "BET FN Scan Check Line"; Barcode_P: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTransferHeaderOptionSelection(SourceType: Integer; BETFNScanCheckProcessType: Enum "BET FN Scan Check Process Type"; var ScanDocumentNo: Code[20]; var DefaultValue: Integer; var Selection: Integer; var HideDialog: Boolean; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchaseHeaderOptionSelection(SourceType: Integer; BETFNScanCheckProcessType: Enum "BET FN Scan Check Process Type"; var ScanDocumentNo: Code[20]; var DefaultValue: Integer; var Selection: Integer; var HideDialog: Boolean; var Result: Boolean; var IsHandled: Boolean)
     begin
     end;
 
