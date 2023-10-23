@@ -729,7 +729,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         //if not CheckINDESADV(INDESADVHeader_PT) then
         BETFNINEDIMessageMgt.Check(BETFNEDISetup."DESADV Message name", RecordVariant, HideDialog_G);
 
-        INDESADVHeader_PT.Find('=');
+        INDESADVHeader_PT.Get(INDESADVHeader_PT."No.");
 
         if INDESADVHeader_PT."Has Error" then
             exit(false);
@@ -754,7 +754,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
                 //exit(CheckINDESADV(INDESADVHeader_PT));
                 BETFNINEDIMessageMgt.Check(BETFNEDISetup."DESADV Message name", RecordVariant, HideDialog_G);
-                INDESADVHeader_PT.Find('=');
+                INDESADVHeader_PT.Get(INDESADVHeader_PT."No.");
 
                 exit(not INDESADVHeader_PT."Has Error");
             end;
