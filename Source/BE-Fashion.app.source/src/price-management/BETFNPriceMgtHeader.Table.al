@@ -209,13 +209,11 @@ table 5079251 "BET FN Price Mgt Header"
         }
         field(21; "From In-Season Controlling"; Boolean)
         {
-
             Caption = 'From In-Season Controlling';
             DataClassification = CustomerContent;
         }
         field(30; "Expected Quantity"; Decimal)
         {
-
             CalcFormula = Sum("BET FN Price Mgt Detail Line"."Expected Quantity" WHERE("Document No." = FIELD("No.")));
             Caption = 'Expected Quantity';
             DecimalPlaces = 0 : 5;

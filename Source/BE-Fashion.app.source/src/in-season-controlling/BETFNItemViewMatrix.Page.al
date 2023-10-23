@@ -932,8 +932,8 @@ page 5232687 "BET FN Item View Matrix"
             action("Gr. Sales Price Reduction List")
             {
                 ApplicationArea = All;
-                Caption = 'Gr. Sales Price Reduction List';
-                Tooltip = 'Gr. Sales Price Reduction List';
+                Caption = 'Price Managements';
+                Tooltip = 'Price Managements';
                 Image = SalesPrices;
                 RunObject = Page "BET FN Price Mgt List";
                 RunPageLink = "From In-Season Controlling" = CONST(true);

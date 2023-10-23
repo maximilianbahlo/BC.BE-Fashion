@@ -380,8 +380,17 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
             part(Control1117300004; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                Provider = Subpage;
                 SubPageLink = "No." = FIELD("Item No.");
+                Provider = Subpage;
+                Visible = not UseAssignedColours;
+            }
+            part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = Subpage;
+                Visible = UseAssignedColours;
+                SubPageLink = "Item No." = FIELD("Item No."),
+                              "Colour Code" = Field("Colour Code");
             }
             part(InSeasonSubpage; "BET FN In Season Subpage")
             {
@@ -399,171 +408,177 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
             group("F&unctions")
             {
                 Caption = 'Functions';
-                action(Calculate)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Calculate';
-                    ToolTip = 'Calculate';
-                    Image = CalculateLines;
-                    ShortCutKey = 'F7';
+                Visible = false;
+            }
+            action(Calculate)
+            {
+                ApplicationArea = All;
+                Caption = 'Calculate';
+                ToolTip = 'Calculate';
+                Image = CalculateLines;
+                ShortCutKey = 'F7';
 
-                    trigger OnAction()
-                    begin
-                        CallMatrixCreation();
-                        CurrPage.Subpage.Page.ActivateFirstLine();
-                    end;
-                }
-                action("Propose Reduction")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Propose Reduction';
-                    ToolTip = 'Propose Reduction';
-                    Enabled = false;
-                    Image = SalesLineDisc;
-                    Visible = false;
+                trigger OnAction()
+                begin
+                    CallMatrixCreation();
+                    CurrPage.Subpage.Page.ActivateFirstLine();
+                end;
+            }
+            action("Propose Reduction")
+            {
+                ApplicationArea = All;
+                Caption = 'Propose Reduction';
+                ToolTip = 'Propose Reduction';
+                Enabled = false;
+                Image = SalesLineDisc;
+                Visible = false;
 
-                    trigger OnAction()
-                    begin
-                        Clear(ControllingMatrixMgt_GC);
-                        ControllingMatrixMgt_GC.CallCreateReduction(Rec, InSeasonControllingMatrix_GT."Compression Type", true);
-                    end;
-                }
-                action("Create Reductions")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Create New Reductions';
-                    Image = Discount;
-                    ToolTip = 'Create price management documents for collected reductions.';
+                trigger OnAction()
+                begin
+                    Clear(ControllingMatrixMgt_GC);
+                    ControllingMatrixMgt_GC.CallCreateReduction(Rec, InSeasonControllingMatrix_GT."Compression Type", true);
+                end;
+            }
+            action("Create Reductions")
+            {
+                ApplicationArea = All;
+                Caption = 'Create New Reductions';
+                Image = Discount;
+                ToolTip = 'Create price management documents for collected reductions.';
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#27681 - Pending removal - Action has been moved to the subpage.';
+                ObsoleteTag = '23.0';
 
-                    trigger OnAction()
-                    var
-                        TempControllingMatrix_LTT: Record "BET FN In Season Ctrlg Mtx" temporary;
-                        TempControllingMatrix2_LTT: Record "BET FN In Season Ctrlg Mtx" temporary;
-                        GrossSalesPriceRedLine_LT: Record "BET FN Price Mgt Line";
-                        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-                        ControllingMatrixMgt_LC: Codeunit "BET FN In Season Ctrlg Mgt";
-                        CalculateLbl: Label 'Calculate';
-                        ContinueErr: Label 'There are %1 with value 0. Continue?', Comment = '%1';
-                        ProposeGrossSalesPriceValue_L: Decimal;
-                        UpdateReductionQst: Label 'There is already a reduction for item %1 in colour %2 with reduction value %3 Euro. Do you want to update them up to/down to %4 Euro?', Comment = '%1 %2 %3 %4';
-                        CreateReduction_L: Boolean;
-                        UpdateReduction_L: Boolean;
-                    begin
-                        // beterna FD 04.09.18
-                        Clear(DialogMgt_LC);
-                        Clear(ControllingMatrixMgt_LC);
-                        TempControllingMatrix_LTT.Copy(Rec, true);
-                        TempControllingMatrix2_LTT.Copy(Rec, true);
+                trigger OnAction()
+                var
+                    TempControllingMatrix_LTT: Record "BET FN In Season Ctrlg Mtx" temporary;
+                    TempControllingMatrix2_LTT: Record "BET FN In Season Ctrlg Mtx" temporary;
+                    GrossSalesPriceRedLine_LT: Record "BET FN Price Mgt Line";
+                    DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+                    ControllingMatrixMgt_LC: Codeunit "BET FN In Season Ctrlg Mgt";
+                    CalculateLbl: Label 'Calculate';
+                    ContinueErr: Label 'There are %1 with value 0. Continue?', Comment = '%1';
+                    ProposeGrossSalesPriceValue_L: Decimal;
+                    UpdateReductionQst: Label 'There is already a reduction for item %1 in colour %2 with reduction value %3 Euro. Do you want to update them up to/down to %4 Euro?', Comment = '%1 %2 %3 %4';
+                    CreateReduction_L: Boolean;
+                    UpdateReduction_L: Boolean;
+                begin
+                    // beterna FD 04.09.18
+                    Clear(DialogMgt_LC);
+                    Clear(ControllingMatrixMgt_LC);
+                    TempControllingMatrix_LTT.Copy(Rec, true);
+                    TempControllingMatrix2_LTT.Copy(Rec, true);
 
-                        if ControllingMatrixMgt_LC.CheckIfNewPriceIsZero(TempControllingMatrix2_LTT) then
-                            Error(ContinueErr, TempControllingMatrix_LTT.FieldCaption("New Gr. Sales Price"));
+                    if ControllingMatrixMgt_LC.CheckIfNewPriceIsZero(TempControllingMatrix2_LTT) then
+                        Error(ContinueErr, TempControllingMatrix_LTT.FieldCaption("New Gr. Sales Price"));
 
-                        TempControllingMatrix_LTT.SetFilter("New Gr. Sales Price", '>%1', 0);
+                    TempControllingMatrix_LTT.SetFilter("New Gr. Sales Price", '>%1', 0);
 
-                        DialogMgt_LC.OpenDialog(TempControllingMatrix_LTT.Count(), CalculateLbl);
-                        if TempControllingMatrix_LTT.Find('-') then
-                            repeat
-                                TempControllingMatrix2_LTT.Reset();
-                                TempControllingMatrix2_LTT.Get(TempControllingMatrix_LTT."Entry No.");
-                                if ControllingMatrixMgt_LC.CheckIfRedExist(TempControllingMatrix2_LTT, TempControllingMatrix2_LTT."Gr. Sales Price Red Doc. No.",
-                                                                           TempControllingMatrix2_LTT."Gr. Sales Price Red Line No.", ProposeGrossSalesPriceValue_L)
-                                then begin
+                    DialogMgt_LC.OpenDialog(TempControllingMatrix_LTT.Count(), CalculateLbl);
+                    if TempControllingMatrix_LTT.Find('-') then
+                        repeat
+                            TempControllingMatrix2_LTT.Reset();
+                            TempControllingMatrix2_LTT.Get(TempControllingMatrix_LTT."Entry No.");
+                            if ControllingMatrixMgt_LC.CheckIfRedExist(TempControllingMatrix2_LTT, TempControllingMatrix2_LTT."Gr. Sales Price Red Doc. No.",
+                                                                       TempControllingMatrix2_LTT."Gr. Sales Price Red Line No.", ProposeGrossSalesPriceValue_L)
+                            then begin
 
-                                    if ProposeGrossSalesPriceValue_L <> TempControllingMatrix2_LTT."New Gr. Sales Price" then begin
-                                        if Confirm(StrSubstNo(UpdateReductionQst, TempControllingMatrix2_LTT."Item No.", TempControllingMatrix2_LTT."Colour Code",
-                                                   TempControllingMatrix2_LTT."New Gr. Sales Price", ProposeGrossSalesPriceValue_L), false)
-                                        then begin
-                                            UpdateReduction_L := true;
-                                            CreateReduction_L := false;
-                                        end else begin
-                                            UpdateReduction_L := false;
-                                            CreateReduction_L := false;
-                                            TempControllingMatrix2_LTT."New Gr. Sales Price" := ProposeGrossSalesPriceValue_L;
-                                        end;
+                                if ProposeGrossSalesPriceValue_L <> TempControllingMatrix2_LTT."New Gr. Sales Price" then begin
+                                    if Confirm(StrSubstNo(UpdateReductionQst, TempControllingMatrix2_LTT."Item No.", TempControllingMatrix2_LTT."Colour Code",
+                                               TempControllingMatrix2_LTT."New Gr. Sales Price", ProposeGrossSalesPriceValue_L), false)
+                                    then begin
+                                        UpdateReduction_L := true;
+                                        CreateReduction_L := false;
                                     end else begin
                                         UpdateReduction_L := false;
                                         CreateReduction_L := false;
+                                        TempControllingMatrix2_LTT."New Gr. Sales Price" := ProposeGrossSalesPriceValue_L;
                                     end;
-                                    TempControllingMatrix2_LTT.Modify();
-
                                 end else begin
                                     UpdateReduction_L := false;
-                                    CreateReduction_L := true;
+                                    CreateReduction_L := false;
                                 end;
+                                TempControllingMatrix2_LTT.Modify();
 
-                                if CreateReduction_L then begin
-                                    TempControllingMatrix2_LTT."Price Group Filter" := InSeasonControllingMatrix_GT."Price Group Filter";
-                                    TempControllingMatrix2_LTT.SetFilter("Price Group Filter", InSeasonControllingMatrix_GT."Price Group Filter");
-                                    ControllingMatrixMgt_LC.CallCreateReduction(TempControllingMatrix2_LTT, InSeasonControllingMatrix_GT."Compression Type", true);
-                                end else
-                                    if UpdateReduction_L then begin
-                                        ControllingMatrixMgt_LC.UpdateGrSalesPriceRedLine(TempControllingMatrix2_LTT, GrossSalesPriceRedLine_LT, true);
-                                        TempControllingMatrix2_LTT."New Gr. Sales Price" := GrossSalesPriceRedLine_LT.Value;
-                                        TempControllingMatrix2_LTT.Modify();
-                                    end;
-                                DialogMgt_LC.UpdateDialog(0);
-                            until TempControllingMatrix_LTT.Next() = 0;
-                        DialogMgt_LC.CloseDialog();
+                            end else begin
+                                UpdateReduction_L := false;
+                                CreateReduction_L := true;
+                            end;
 
-                        EntriesModified_G := false;
-                    end;
-                }
+                            if CreateReduction_L then begin
+                                TempControllingMatrix2_LTT."Price Group Filter" := InSeasonControllingMatrix_GT."Price Group Filter";
+                                TempControllingMatrix2_LTT.SetFilter("Price Group Filter", InSeasonControllingMatrix_GT."Price Group Filter");
+                                ControllingMatrixMgt_LC.CallCreateReduction(TempControllingMatrix2_LTT, InSeasonControllingMatrix_GT."Compression Type", true);
+                            end else
+                                if UpdateReduction_L then begin
+                                    ControllingMatrixMgt_LC.UpdateGrSalesPriceRedLine(TempControllingMatrix2_LTT, GrossSalesPriceRedLine_LT, true);
+                                    TempControllingMatrix2_LTT."New Gr. Sales Price" := GrossSalesPriceRedLine_LT.Value;
+                                    TempControllingMatrix2_LTT.Modify();
+                                end;
+                            DialogMgt_LC.UpdateDialog(0);
+                        until TempControllingMatrix_LTT.Next() = 0;
+                    DialogMgt_LC.CloseDialog();
 
-                // action("Create Restack")
-                // {
-                //    ApplicationArea = All;
-                //     Caption = 'Propose Restacking';
-                //     ToolTip = 'Propose Restacking';
-                //     Image = NewWarehouseShipment;
-                //     Promoted = true;
-                //     PromotedCategory = Process;
-                //     ShortCutKey = 'Ctrl+U';
-                //     Visible = false;
-
-                //     trigger OnAction()
-                //     var
-                //         // ControllingMatrix_LTT: Record "In-Season Controlling Matrix" temporary;
-                //         // ControllingMatrixFilter_LTT: Record "In-Season Controlling Matrix" temporary;
-                //         // Text001_L: Label 'There is unposted gross sales price reduction for item %1.';
-                //         // Text002_L: Label 'Do you want to open the item restacking?';
-                //         // ProposeGrossSalesPrice_L: Decimal;
-                //     begin
-                //         // beterna FD 04.09.18
-                //         /*ToDo
-                //         Clear(ControllingMatrixMgt_GC);
-                //         if ControllingMatrixMgt_GC.CheckIfRedExist(Rec,
-                //                            "Gr. Sales Price Red Doc. No.","Gr. Sales Price Red Line No.",ProposeGrossSalesPrice_L)
-                //         then begin
-                //           Message(Text001_L,"Item No.");
-                //           exit;
-                //         end;
-
-                //         Clear(ControllingMatrixMgt_GC);
-                //         ControllingMatrixFilter_LTT.Reset();
-                //         ControllingMatrixFilter_LTT.CopyFilters(Rec);
-                //         ControllingMatrix_LTT.Copy(Rec,true);
-                //         ControllingMatrix_LTT.Get("Entry No.");
-                //         ControllingMatrixMgt_GC.CallCreateRestacking(Rec,InSeasonControllingMatrix_GT."Compression Type");
-
-                //         if Confirm(Text002_L,true) then begin
-                //           ItemRestackSelLine_LT.Reset();
-                //           ItemRestackSelLine_LT.SetRange("Item No.","Item No.");
-                //           ItemRestackSelLine_LT.SetRange("Colour Code","Colour Code");
-                //           if ItemRestackSelLine_LT.FindLast() then begin
-                //             ItemRestackSelection_LT.Reset();
-                //             ItemRestackSelection_LT.SetRange("No.",ItemRestackSelLine_LT."Item Transfer Sel. No.");
-                //             if ItemRestackSelection_LT.FindLast() then
-                //               Page.Run(Page::"Item Restack Selection",ItemRestackSelection_LT);
-                //           end;
-                //         end;
-
-                //         Rec.Reset();
-                //         Rec.COPYFILTERS(ControllingMatrixFilter_LTT);
-                //         */
-
-                //     end;
-                // }
+                    EntriesModified_G := false;
+                end;
             }
+
+            // action("Create Restack")
+            // {
+            //    ApplicationArea = All;
+            //     Caption = 'Propose Restacking';
+            //     ToolTip = 'Propose Restacking';
+            //     Image = NewWarehouseShipment;
+            //     Promoted = true;
+            //     PromotedCategory = Process;
+            //     ShortCutKey = 'Ctrl+U';
+            //     Visible = false;
+
+            //     trigger OnAction()
+            //     var
+            //         // ControllingMatrix_LTT: Record "In-Season Controlling Matrix" temporary;
+            //         // ControllingMatrixFilter_LTT: Record "In-Season Controlling Matrix" temporary;
+            //         // Text001_L: Label 'There is unposted gross sales price reduction for item %1.';
+            //         // Text002_L: Label 'Do you want to open the item restacking?';
+            //         // ProposeGrossSalesPrice_L: Decimal;
+            //     begin
+            //         // beterna FD 04.09.18
+            //         /*ToDo
+            //         Clear(ControllingMatrixMgt_GC);
+            //         if ControllingMatrixMgt_GC.CheckIfRedExist(Rec,
+            //                            "Gr. Sales Price Red Doc. No.","Gr. Sales Price Red Line No.",ProposeGrossSalesPrice_L)
+            //         then begin
+            //           Message(Text001_L,"Item No.");
+            //           exit;
+            //         end;
+
+            //         Clear(ControllingMatrixMgt_GC);
+            //         ControllingMatrixFilter_LTT.Reset();
+            //         ControllingMatrixFilter_LTT.CopyFilters(Rec);
+            //         ControllingMatrix_LTT.Copy(Rec,true);
+            //         ControllingMatrix_LTT.Get("Entry No.");
+            //         ControllingMatrixMgt_GC.CallCreateRestacking(Rec,InSeasonControllingMatrix_GT."Compression Type");
+
+            //         if Confirm(Text002_L,true) then begin
+            //           ItemRestackSelLine_LT.Reset();
+            //           ItemRestackSelLine_LT.SetRange("Item No.","Item No.");
+            //           ItemRestackSelLine_LT.SetRange("Colour Code","Colour Code");
+            //           if ItemRestackSelLine_LT.FindLast() then begin
+            //             ItemRestackSelection_LT.Reset();
+            //             ItemRestackSelection_LT.SetRange("No.",ItemRestackSelLine_LT."Item Transfer Sel. No.");
+            //             if ItemRestackSelection_LT.FindLast() then
+            //               Page.Run(Page::"Item Restack Selection",ItemRestackSelection_LT);
+            //           end;
+            //         end;
+
+            //         Rec.Reset();
+            //         Rec.COPYFILTERS(ControllingMatrixFilter_LTT);
+            //         */
+
+            //     end;
+            // }
         }
         area(Promoted)
         {
@@ -579,14 +594,26 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 actionref("Create Reductions_Promoted"; "Create Reductions")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#27681 - Pending removal - Action has been moved to the subpage.';
+                    ObsoleteTag = '23.0';
                 }
             }
         }
     }
 
     trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         InitPageParameters();
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
@@ -595,6 +622,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         InSeasonControllingMatrix_GT: Record "BET FN In Season Ctrlg Mtx";
         Item_GT: Record Item;
         Season_GT: Record "BET FN Season";
@@ -608,6 +636,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
         CalcNoOfBranches_G: Boolean;
         CalcWithSwimmingLoc_G: Boolean;
         ExternalCall_G: Boolean;
+        UseAssignedColours: Boolean;
 
     procedure CallMatrixCreation()
     begin
