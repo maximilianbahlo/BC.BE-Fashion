@@ -1288,7 +1288,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         NextLineNo_P := NextLineNo_P + 10000;
         SalesLine_LT."Line No." := NextLineNo_P;
-        SalesLine_LT.Insert(true);
         SalesLine_LT.SetHideValidationDialog(true);
         SalesLine_LT.Validate(Type, SalesLine_LT.Type::Item);
         SalesLine_LT.Validate("No.", INSLSRPTLine_PT."Item No. (internal)");
@@ -1303,7 +1302,6 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         SalesLine_LT.Validate("Unit Price", INSLSRPTLine_PT."Unit Price");
         SalesLine_LT."BET FN Real Gs Sales Pr LCY" := INSLSRPTLine_PT."Real. Gross Sales Price (int.)";
-        ;
 
         if (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Credit Memo")
           or (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Return Order")
@@ -1321,7 +1319,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         end;
         //...BEDAV BL 27.02.2017
 
-        SalesLine_LT.Modify();
+        SalesLine_LT.Insert(true);
 
         INSLSRPTLine_PT."Document created" := true;
         INSLSRPTLine_PT."Destination Document Type" := SalesLine_LT."Document Type";
