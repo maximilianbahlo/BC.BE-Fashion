@@ -1,5 +1,5 @@
 /// <summary>
-/// Diese Codeunit ersetzt Codeunit 5763 "Whse.-Post Shipment" aus Cronus. Anpassungen in den Cronusfunktionen sind mit 'BE-terna Fashion' gekennzeichnet.
+/// This codeunit replaces Codeunit 5763 "Whse.-Post Shipment" from Cronus. Adjustments in the Cronus functions are marked with 'BE-terna Fashion'.
 /// [warehouse-shipment] [transfer-customer]
 /// Modules: 
 /// </summary>
@@ -52,6 +52,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         InvoiceService: Boolean;
         Print: Boolean;
         SuppressCommit: Boolean;
+        PreviewMode: Boolean;
         CounterSourceDocOK: Integer;
         CounterSourceDocTotal: Integer;
         FullATONotPostedErr: Label 'Warehouse shipment %1, Line No. %2 cannot be posted, because the full assemble-to-order quantity on the source document line must be shipped first.', Comment = '%1 %2';
@@ -64,9 +65,11 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         NotWithinRangeErr: Label 'is not within your range of allowed posting dates';
 
     local procedure "Code"()
+    var
+        GenJnlPostPreview: Codeunit "Gen. Jnl.-Post Preview";
     begin
         // BE-terna Fashion ... 
-        // Nachgelagerte Lagerplatzpostenbuchung
+        // Warehouse Journal Bin Posting
         BETFNClearWhseJnlBuffer();
         // ... BE-terna Fashion
 
@@ -100,6 +103,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
         GetLocation(WarehouseShipmentLineGlobal."Location Code");
         WhseShptHeader.Get(WarehouseShipmentLineGlobal."No.");
+        OnCodeOnAfterGetWhseShptHeader(WhseShptHeader);
         WhseShptHeader.TestField("Posting Date");
         OnAfterCheckWhseShptLines(WhseShptHeader, WarehouseShipmentLineGlobal, Invoice, SuppressCommit);
         if WhseShptHeader."Shipping No." = '' then begin
@@ -110,7 +114,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         end;
 
         // BE-terna Fashion ... 
-        // auskommentiert:
+        // commented out:
         // if not SuppressCommit then
         //     Commit();
         // ... BE-terna Fashion
@@ -120,7 +124,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         OnCodeOnAfterWhseShptHeaderModify(WhseShptHeader, Print);
 
         // BE-terna Fashion ... 
-        // auskommentiert:
+        // commented out:
         // ClearRecordsToPrint();
         // ... BE-terna Fashion
 
@@ -129,7 +133,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         WarehouseShipmentLineGlobal.FindSet(true);
 
         // BE-terna Fashion ... 
-        // Nachgelagerte Lagerplatzpostenbuchung
+        // Warehouse Journal Bin Posting
         BETFNDeleteGlobalBuffers();
         // ... BE-terna Fashion
 
@@ -139,7 +143,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
             GetSourceDocument();
             MakePreliminaryChecks();
             // BE-terna Fashion ...
-            // statt (Sperrreihenfolge):
+            // instead of (Change of locking order):
             // InitSourceDocumentLines(WhseShptLine);
             // InitSourceDocumentHeader;
             // if not SuppressCommit then
@@ -161,6 +165,9 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
             OnAfterReleaseSourceForFilterWhseShptLine(WarehouseShipmentLineGlobal);
         until WarehouseShipmentLineGlobal.Next() = 0;
 
+        if PreviewMode then
+            GenJnlPostPreview.ThrowError();
+
         // BE-terna Fashion ...
         BETFNCreatePostedWhseAdditionalCosts(WhseShptHeader);
         BETFNCreateAndPostSalesInvoice(WhseShptHeader."Shipping No.");
@@ -169,18 +176,18 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         OnAfterPostWhseShipment(WhseShptHeader);
 
         // BE-terna Fashion ... 
-        // auskommentiert:
+        // commented out:
         // Commit();
         // PrintDocuments();
         // ... BE-terna Fashion
 
         // BE-terna Fashion ...
         BETFNOnAfterPostWhseShipment(WhseShptHeader);
-        // Nachgelagerte Lagerplatzpostenbuchung
+        // Warehouse Journal Bin Posting
         BETFNRegisterWhseJnlLines();
-        // Geb. WA drucken
+        // Print Posted Warehouse Shipment
         BETFNPrintDocuments(WhseShptHeader."Shipping No.");
-        // VK-Rechnung buchen
+        // Post Sales Invoice
         BETFNPostSalesInvoice(TempSalesInvoicesToPost_GTT);
         // ... BE-terna Fashion
 
@@ -280,6 +287,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                         (SalesHeader."Posting Date" <> WhseShptHeader."Posting Date") or ValidatePostingDate
                         then begin
                             OnInitSourceDocumentHeaderOnBeforeReopenSalesHeader(SalesHeader, Invoice);
+                            SalesRelease.SetSkipWhseRequestOperations(true);
                             SalesRelease.Reopen(SalesHeader);
                             SalesRelease.SetSkipCheckReleaseRestrictions();
                             SalesHeader.SetHideValidationDialog(true);
@@ -288,14 +296,14 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                             OnInitSourceDocumentHeaderOnBeforeReleaseSalesHeader(SalesHeader, WhseShptHeader, WarehouseShipmentLineGlobal);
 
                             // BE-terna Fashion ...
-                            // statt: 
+                            // instead of: 
                             // SalesRelease.Run(SalesHeader);
                             ReRelease_L := true;
                             // ... BE-terna Fashion
                             ModifyHeader := true;
                         end;
                     // BE-terna Fashion ... 
-                    // auskommentiert:
+                    // commented out:
                     // if (WhseShptHeader."Shipment Date" <> 0D) and
                     //    (WhseShptHeader."Shipment Date" <> SalesHeader."Shipment Date")
                     // then begin
@@ -341,18 +349,21 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                 end;
             Database::"Purchase Line": // Return Order
                 begin
-                    if (PurchHeader."Posting Date" = 0D) or
-                        (PurchHeader."Posting Date" <> WhseShptHeader."Posting Date")
-                    then begin
-                        OnInitSourceDocumentHeaderOnBeforeReopenPurchHeader(WarehouseShipmentLineGlobal, PurchHeader);
-                        PurchRelease.Reopen(PurchHeader);
-                        PurchRelease.SetSkipCheckReleaseRestrictions();
-                        PurchHeader.SetHideValidationDialog(true);
-                        PurchHeader.SetCalledFromWhseDoc(true);
-                        PurchHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
-                        PurchRelease.Run(PurchHeader);
-                        ModifyHeader := true;
-                    end;
+                    IsHandled := false;
+                    OnInitSourceDocumentHeaderOnBeforePurchaseHeaderUpdatePostingDate(PurchHeader, WhseShptHeader, WarehouseShipmentLineGlobal, ValidatePostingDate, ModifyHeader, IsHandled);
+                    if not IsHandled then
+                        if (PurchHeader."Posting Date" = 0D) or
+                            (PurchHeader."Posting Date" <> WhseShptHeader."Posting Date")
+                        then begin
+                            OnInitSourceDocumentHeaderOnBeforeReopenPurchHeader(WarehouseShipmentLineGlobal, PurchHeader);
+                            PurchRelease.Reopen(PurchHeader);
+                            PurchRelease.SetSkipCheckReleaseRestrictions();
+                            PurchHeader.SetHideValidationDialog(true);
+                            PurchHeader.SetCalledFromWhseDoc(true);
+                            PurchHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
+                            PurchRelease.Run(PurchHeader);
+                            ModifyHeader := true;
+                        end;
                     if (WhseShptHeader."Shipment Date" <> 0D) and
                         (WhseShptHeader."Shipment Date" <> PurchHeader."Expected Receipt Date")
                     then begin
@@ -422,13 +433,16 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                 end;
             Database::"Service Line":
                 begin
-                    if (ServiceHeader."Posting Date" = 0D) or (ServiceHeader."Posting Date" <> WhseShptHeader."Posting Date") then begin
-                        ReleaseServiceDocument.Reopen(ServiceHeader);
-                        ServiceHeader.SetHideValidationDialog(true);
-                        ServiceHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
-                        ReleaseServiceDocument.Run(ServiceHeader);
-                        ServiceHeader.Modify();
-                    end;
+                    IsHandled := false;
+                    OnInitSourceDocumentHeaderOnBeforeServiceHeaderUpdatePostingDate(ServiceHeader, WhseShptHeader, WarehouseShipmentLineGlobal, ValidatePostingDate, ModifyHeader, IsHandled);
+                    if not IsHandled then
+                        if (ServiceHeader."Posting Date" = 0D) or (ServiceHeader."Posting Date" <> WhseShptHeader."Posting Date") then begin
+                            ReleaseServiceDocument.Reopen(ServiceHeader);
+                            ServiceHeader.SetHideValidationDialog(true);
+                            ServiceHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
+                            ReleaseServiceDocument.Run(ServiceHeader);
+                            ServiceHeader.Modify();
+                        end;
                     if (WhseShptHeader."Shipping Agent Code" <> '') and
                         (WhseShptHeader."Shipping Agent Code" <> ServiceHeader."Shipping Agent Code")
                     then begin
@@ -486,10 +500,10 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         PurchPost: Codeunit "Purch.-Post";
         TransferPostShipment: Codeunit "TransferOrder-Post Shipment";
         ServicePost: Codeunit "Service-Post";
-        IsHandled: Boolean;
         // BE-terna Fashion ...
         BETFNTransfOrdWithoutTrans: Codeunit "BET FN TransfOrd Without Trans";
-    // ... BE-terna Fashion
+        // ... BE-terna Fashion
+        IsHandled: Boolean;
     begin
         WhseSetup.Get();
         WhseShptHeader.Get(WarehouseShipmentLine."No.");
@@ -504,20 +518,28 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     SalesHeader.Invoice := Invoice;
 
                     SalesPost.SetWhseShptHeader(WhseShptHeader);
+                    SalesPost.SetPreviewMode(PreviewMode);
+                    SalesPost.SetSuppressCommit(SuppressCommit);
+                    SalesPost.SetCalledBy(Codeunit::"BET FN Warehouse Post Shpt");
+                    IsHandled := false;
                     OnPostSourceDocumentOnBeforePostSalesHeader(SalesPost, SalesHeader, WhseShptHeader);
-                    case WhseSetup."Shipment Posting Policy" of
-                        WhseSetup."Shipment Posting Policy"::"Posting errors are not processed":
-                            TryPostSourceSalesDocument(SalesPost);
-                        WhseSetup."Shipment Posting Policy"::"Stop and show the first posting error":
-                            PostSourceSalesDocument(SalesPost);
-                    end;
+                    if not IsHandled then
+                        if PreviewMode then
+                            PostSourceSalesDocument(SalesPost)
+                        else
+                            case WhseSetup."Shipment Posting Policy" of
+                                WhseSetup."Shipment Posting Policy"::"Posting errors are not processed":
+                                    TryPostSourceSalesDocument(SalesPost);
+                                WhseSetup."Shipment Posting Policy"::"Stop and show the first posting error":
+                                    PostSourceSalesDocument(SalesPost);
+                            end;
 
                     OnPostSourceDocumentOnBeforePrintSalesDocuments(SalesHeader."Last Shipping No.");
 
                     if Print then
                         if WarehouseShipmentLine."Source Document" = WarehouseShipmentLine."Source Document"::"Sales Order" then begin
                             // BE-terna Fashion ...
-                            // statt:
+                            // instead of:
                             // if "Source Document" = "Source Document"::"Sales Order" then begin
                             //     IsHandled := false;
                             //     OnPostSourceDocumentOnBeforePrintSalesShipment(SalesHeader, IsHandled, SalesShptHeader, WhseShptHeader);
@@ -558,12 +580,20 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     PurchHeader.Invoice := Invoice;
 
                     PurchPost.SetWhseShptHeader(WhseShptHeader);
-                    case WhseSetup."Shipment Posting Policy" of
-                        WhseSetup."Shipment Posting Policy"::"Posting errors are not processed":
-                            TryPostSourcePurchDocument(PurchPost);
-                        WhseSetup."Shipment Posting Policy"::"Stop and show the first posting error":
-                            PostSourcePurchDocument(PurchPost);
-                    end;
+                    PurchPost.SetPreviewMode(PreviewMode);
+                    PurchPost.SetSuppressCommit(SuppressCommit);
+                    IsHandled := false;
+                    OnPostSourceDocumentOnBeforePostPurchHeader(PurchPost, PurchHeader, WhseShptHeader, CounterSourceDocOK, IsHandled, SuppressCommit);
+                    if not IsHandled then
+                        if PreviewMode then
+                            PostSourcePurchDocument(PurchPost)
+                        else
+                            case WhseSetup."Shipment Posting Policy" of
+                                WhseSetup."Shipment Posting Policy"::"Posting errors are not processed":
+                                    TryPostSourcePurchDocument(PurchPost);
+                                WhseSetup."Shipment Posting Policy"::"Stop and show the first posting error":
+                                    PostSourcePurchDocument(PurchPost);
+                            end;
 
                     if Print then
                         if WarehouseShipmentLine."Source Document" = WarehouseShipmentLine."Source Document"::"Purchase Return Order" then begin
@@ -589,7 +619,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
             Database::"Transfer Line":
                 begin
                     // BE-terna Fashion ... 
-                    // Umlagerung ohne Transitlager
+                    // Transfer order without transfer location (direct transfer)
                     if TransHeader."In-Transit Code" = '' then begin
                         BETFNTransfOrdWithoutTrans.SetWhseShptHeader(WhseShptHeader);
                         case WhseSetup."Shipment Posting Policy" of
@@ -637,6 +667,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
             Database::"Service Line":
                 begin
                     ServicePost.SetPostingOptions(true, false, InvoiceService);
+                    ServicePost.SetSuppressCommit(SuppressCommit);
                     case WhseSetup."Shipment Posting Policy" of
                         WhseSetup."Shipment Posting Policy"::"Posting errors are not processed":
                             begin
@@ -781,6 +812,13 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     procedure SetPrint(Print2: Boolean)
     begin
         Print := Print2;
+
+        OnAfterSetPrint(Print);
+    end;
+
+    internal procedure SetPreviewMode(NewPreviewMode: Boolean)
+    begin
+        PreviewMode := NewPreviewMode;
     end;
 
     procedure GetResultMessage()
@@ -819,9 +857,16 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         ReservationEntry: Record "Reservation Entry";
         WhseItemTrkgLine: Record "Whse. Item Tracking Line";
         QtyPickedBase: Decimal;
+        IsHandled: Boolean;
     begin
         if WarehouseShipmentLine."Assemble to Order" then
             exit;
+
+        IsHandled := false;
+        OnCheckItemTrkgPickedOnBeforeGetWhseItemTrkgSetup(WarehouseShipmentLine, IsHandled);
+        if IsHandled then
+            exit;
+
         if not ItemTrackingMgt.GetWhseItemTrkgSetup(WarehouseShipmentLine."Item No.") then
             exit;
 
@@ -869,6 +914,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         SumOfQtyToShip: Decimal;
         SumOfQtyToShipBase: Decimal;
         IsHandled: Boolean;
+        ShouldModifyShipmentDate: Boolean;
         MoreThanOneXForOneYFoundErr: Label 'More than one %1 for one %2 found.', Comment = '%1 %2';
     begin
         IsHandled := false;
@@ -910,7 +956,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                         OnHandleSalesLineOnSourceDocumentSalesOrderOnBeforeModifyLine(SalesLine, WarehouseShipmentLine, Invoice);
 
                         // BE-terna Fashion ... or ModifyLine added
-                        // statt: 
+                        // instead of: 
                         // ModifyLine := SalesLine."Qty. to Ship" <> SumOfQtyToShip;
                         ModifyLine := (SalesLine."Qty. to Ship" <> SumOfQtyToShip) or ModifyLine;
                         // ... BE-terna Fashion
@@ -934,10 +980,9 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                                     -WarehouseShipmentLine."Qty. to Ship" + SalesLine."Return Qty. Received" - SalesLine."Quantity Invoiced");
                         end;
                     end;
-                    if (WhseShptHeader."Shipment Date" <> 0D) and
-                        (SalesLine."Shipment Date" <> WhseShptHeader."Shipment Date") and
-                        (WarehouseShipmentLine."Qty. to Ship" = WarehouseShipmentLine."Qty. Outstanding")
-                    then begin
+                    ShouldModifyShipmentDate := (WhseShptHeader."Shipment Date" <> 0D) and (SalesLine."Shipment Date" <> WhseShptHeader."Shipment Date") and (WarehouseShipmentLine."Qty. to Ship" = WarehouseShipmentLine."Qty. Outstanding");
+                    OnHandleSalesLineOnAfterCalcShouldModifyShipmentDate(WhseShptHeader, WarehouseShipmentLine, SalesLine, ShouldModifyShipmentDate);
+                    if ShouldModifyShipmentDate then begin
                         SalesLine."Shipment Date" := WhseShptHeader."Shipment Date";
                         ModifyLine := true;
                         if ATOLineFound then
@@ -1189,6 +1234,11 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     procedure SetWhseJnlRegisterCU(var NewWhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line")
     begin
         WhseJnlRegisterLine := NewWhseJnlRegisterLine;
+    end;
+
+    procedure SetSuppressCommit(NewSuppressCommit: Boolean)
+    begin
+        SuppressCommit := NewSuppressCommit;
     end;
 
     procedure GetCounterSourceDocTotal(): Integer;
@@ -1556,7 +1606,6 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     begin
     end;
 
-
     [IntegrationEvent(false, false)]
     local procedure OnHandleSalesLineOnNonWhseLineOnAfterCalcModifyLine(var SalesLine: Record "Sales Line"; var ModifyLine: Boolean; WhseShptLine: Record "Warehouse Shipment Line")
     begin
@@ -1588,6 +1637,41 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnCodeOnAfterGetWhseShptHeader(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInitSourceDocumentHeaderOnBeforePurchaseHeaderUpdatePostingDate(var PurchaseHeader: Record "Purchase Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var ModifyHeader: Boolean; var ValidatePostingDate: Boolean; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInitSourceDocumentHeaderOnBeforeServiceHeaderUpdatePostingDate(var ServiceHeader: Record "Service Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var ModifyHeader: Boolean; var ValidatePostingDate: Boolean; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostSourceDocumentOnBeforePostPurchHeader(var PurchPost: Codeunit "Purch.-Post"; var PurchHeader: Record "Purchase Header"; WhseShptHeader: Record "Warehouse Shipment Header"; var CounterSourceDocOK: Integer; var IsHandled: Boolean; SuppressCommit: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetPrint(var Print: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckItemTrkgPickedOnBeforeGetWhseItemTrkgSetup(WarehouseShipmentLine: Record "Warehouse Shipment Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnHandleSalesLineOnAfterCalcShouldModifyShipmentDate(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var SalesLine: Record "Sales Line"; var ShouldModifyShipmentDate: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeBETFNPrintDocuments(ShippingNo_P: Code[20]; Print: Boolean; var TempSalesInvoiceHeader: Record "Sales Invoice Header" temporary; var IsHandled: Boolean)
     begin
     end;
@@ -1601,10 +1685,10 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     var
         WhsePostShipmentFunctions_LC: Codeunit "BET FN Whse Post Shpt Funcs";
     begin
-        // [cronus-object-functions] FN-Prüfungen vor WA-Buchung
+        // [cronus-object-functions] Fashion checks before warehouse shipment posting.
         WhsePostShipmentFunctions_LC.CheckBeforePosting(WarehouseShipmentLine);
 
-        // [cronus-object-functions] "Zu liefern" initialisieren, Frachtkosten berechnen
+        // [cronus-object-functions] initialize qty. to ship, calculate freight costs.
         WhsePostShipmentFunctions_LC.PreparePosting_FN(WarehouseShipmentLine);
     end;
 
@@ -1612,7 +1696,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     var
         WhsePostShipmentFunctions_LC: Codeunit "BET FN Whse Post Shpt Funcs";
     begin
-        // [cronus-object-functions] FN-Funktionalität nach WA-Buchung.
+        // [cronus-object-functions] fashion functionality after warehouse shipment posting.
         WhsePostShipmentFunctions_LC.AfterPostWhseShipment_FN(WarehouseShipmentHeader);
     end;
 
@@ -1624,7 +1708,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         OnBeforeBETFNCreatePostedWhseAdditionalCosts_v2(WarehouseShipmentHeader, IsHandled);
         If IsHandled then
             exit;
-        // [freight-costs] Geb. WA Nebenkosten.
+        // [freight-costs] posted warehouse shipment handle additional costs.
         WhseFreightCostMgt_LC.CreatePostedWhseAdditionalCosts(WarehouseShipmentHeader."No.", WarehouseShipmentHeader."Shipping No."); // BEDAV SF 26.02.16
     end;
 
@@ -1647,7 +1731,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         HeaderInserted_L: Boolean;
     begin
         // BEDAV SF 23.02.16
-        // Umstellung Funktion zum Erstellen der VK-Rechnungen, damit dies mit C64 bei Sammelrechnung einheitlich ist
+        // Change function for creating sales invoices so that this is consistent with codeunit 64 for collective invoices
         Clear(GetPostedSourceDocument_LQ);
         GetPostedSourceDocument_LQ.SetRange(NoFilter, PostedWhseShpmtHeader_PT."No.");
         GetPostedSourceDocument_LQ.SetRange(Destination_TypeFilter, Enum::"Warehouse Destination Type"::Customer);
@@ -1709,7 +1793,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         BETFNDocumentDeliveryMgt: Codeunit "BET FN Document Sending Mgt";
     begin
         // BEDAV SF 29.03.16
-        // Wenn Rechnung in Paket, dann Rechnung sofort Buchen
+        // If the invoice is in the package, then post the invoice immediately
         TempSalesHeaderCreated.Reset();
         if TempSalesHeaderCreated.FindSet() then
             repeat
@@ -1733,13 +1817,13 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
             exit;
 
         // BEDAV SF 29.03.16
-        // Buchung Verkaufsrechnung
+        // Posting sales invoice
         SalesInvoicesToPost_PTT.Reset();
         if SalesInvoicesToPost_PTT.FindSet() then begin
-            Commit();  // Vor Buchung der Rechnung Commit notwendig, da Lieferschein schon gedruckt (Lieferschein soll auch zuvor gedruckt werden!)
+            Commit();  // Commit is necessary before posting the invoice, as the delivery note (sales shipment) has already been printed (delivery note should also be printed beforehand!)
             repeat
                 SalesHeader_LT.Get(SalesInvoicesToPost_PTT."Document Type", SalesInvoicesToPost_PTT."No.");
-                if not SalesHeader_LT."BET FN Need Freight Cost Check" then begin  // Wenn Frachtkosten zu prüfen sind, dann nicht buchen!
+                if not SalesHeader_LT."BET FN Need Freight Cost Check" then begin  // If freight costs need to be checked, then don't post!
 
                     Clear(SalesHeaderToPost_LT);
                     SalesHeaderToPost_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
@@ -1755,7 +1839,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     end;
 
     /// <summary>
-    /// Nachgelagerte Lagerplatzpostenbuchung: Buffer leeren vor WA Buchung.
+    /// Warehouse Journal Bin Posting: Clear buffer before whse shipment posting.
     /// </summary>
     local procedure BETFNClearWhseJnlBuffer()
     var
@@ -1765,7 +1849,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     end;
 
     /// <summary>
-    /// Nachgelagerte Lagerplatzpostenbuchung: Whse Jnl Line registrieren
+    /// Warehouse Journal Bin Posting: register Whse Jnl Line.
     /// </summary>
     local procedure BETFNRegisterWhseJnlLines()
     var
@@ -1785,7 +1869,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     end;
 
     /// <summary>
-    /// Globale Buffer löschen.
+    /// Delete global buffers.
     /// </summary>
     local procedure BETFNDeleteGlobalBuffers()
     begin
@@ -1794,7 +1878,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     end;
 
     /// <summary>
-    /// Verkaufsrechnung erstellen und buchen.
+    /// Create and post sales invoices.
     /// </summary>
     /// <param name="ShippingNo_P"></param>
     local procedure BETFNCreateAndPostSalesInvoice(ShippingNo_P: Code[20])
@@ -1805,7 +1889,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         OnBeforeBETFNCreateAndPostSalesInvoice(ShippingNo_P, TempPostWhsShipHeader_GTT, CreateInvoice_G, SalesHeader, IsHandled);
         if IsHandled then
             exit;
-        // [transfer-customer] Für Umlagerungsdebitoren wird nie eine Rechnung aus WA erstellt.
+        // [transfer-customer] A sales invoice from whse shipment is never created for transfer customers.
         if CreateInvoice_G and (not SalesHeader."BET FN Transfer Customer") then begin
             PostedWhseShpmtHeader_LT.Get(ShippingNo_P);
             BETFNCreateInvoiceFromPstdWhseSh(PostedWhseShpmtHeader_LT);
@@ -1813,7 +1897,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     end;
 
     /// <summary>
-    /// Geb. Warenausgang und Geb. Verkaufsrechnung drucken.
+    /// Print posted whse shipment and posted sales invoice.
     /// </summary>
     /// <param name="ShippingNo_P"></param>
     local procedure BETFNPrintDocuments(ShippingNo_P: Code[20])
