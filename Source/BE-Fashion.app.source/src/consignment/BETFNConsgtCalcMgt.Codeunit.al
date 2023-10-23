@@ -19,7 +19,7 @@ codeunit 5079325 "BET FN Consgt Calc Mgt" implements "BET FN Consignment Calcula
             Error(EmptyDateErr);
 
         BETFNVendorConsgtCondition.Reset();
-        BETFNVendorConsgtCondition.SetCurrentKey("Starting Date");
+        BETFNVendorConsgtCondition.SetCurrentKey("Vendor No.", "Starting Date", "Ending Date", "Margin  %");
         BETFNVendorConsgtCondition.SetRange("Vendor No.", "Vendor No.");
         BETFNVendorConsgtCondition.SetFilter(BETFNVendorConsgtCondition."Starting Date", '<=%1|%2', Date, 0D);
         BETFNVendorConsgtCondition.SetFilter(BETFNVendorConsgtCondition."Ending Date", '>=%1|%2', Date, 0D);

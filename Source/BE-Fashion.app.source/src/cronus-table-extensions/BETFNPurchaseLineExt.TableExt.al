@@ -1420,7 +1420,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         }
         key("BET FN Key4"; "BET FN Lot Code")
         {
-
         }
         key("BET FN Key5"; "Pay-to Vendor No.", "Currency Code", "Document Type", "Document No.", "Line No.")
         {
@@ -1479,7 +1478,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         key("BET FN Key31"; "Document No.", Type, "No.", "Variant Code", "Location Code", "Expected Receipt Date", "Direct Unit Cost", "Line Discount %")
         {
         }
-
         // key(Key32; "Document No.", Status, "Document Type", Type, "No.", Colour, "Size Run", Size, "Outstanding Quantity")
         // {
         //     MaintainSIFTIndex = false;
@@ -1492,7 +1490,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         key("BET FN Key34"; "Receipt No.", "Receipt Line No.")
         {
         }
-
+        key("BET FN Key35"; "BET FN Source Entry No", "BET FN Source Type") { }
     }
 
     local procedure GetItem_BETFN(var Item_PT: Record Item; ItemNo_P: Code[20])

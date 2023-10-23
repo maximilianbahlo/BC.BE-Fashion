@@ -332,6 +332,9 @@ table 5407709 "BET FN EDI Export Entry"
         key(Key4; "Vendor No.", "Location Code", "Posting Date", Brand)
         {
             MaintainSIFTIndex = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#27691 Pending removal - will be removed in future updates';
+            ObsoleteTag = '23.0';
         }
         key(Key5; "Source No.", "Source Line No.", "Source Type")
         {
@@ -345,6 +348,9 @@ table 5407709 "BET FN EDI Export Entry"
             MaintainSIFTIndex = false;
             MaintainSQLIndex = false;
         }
+        key(Key8; "Vendor No.", "EDI Export Entry Type", "OUT Document Exported", Invoiced) { }
+
+        key(Key9; "Vendor No.", "Location Code", "Create Purch. Diff. Order", "Posting Date") { }
     }
 
     fieldgroups

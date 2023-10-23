@@ -488,8 +488,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
         if not (Vendor_LT."BET FN Retail Consignment Type" in [Vendor_LT."BET FN Retail Consignment Type"::"Consignment (Inventory)", Vendor_LT."BET FN Retail Consignment Type"::"Consignment (No Inventory)"]) then begin
             if ThrowError_P then begin
                 ErrorText_L := StrSubstNo(VendorTxt, Vendor_LT."No.", Vendor_LT.Name, Vendor_LT.FieldCaption("BET FN Retail Consignment Type"),
-                                                    Vendor_LT."BET FN Retail Consignment Type"::"Consignment (Inventory)", Vendor_LT."BET FN Retail Consignment Type"::"Consignment (No Inventory)",
-                                                    Vendor_LT."BET FN Retail Consignment Type");
+                Vendor_LT."BET FN Retail Consignment Type"::"Consignment (Inventory)", Vendor_LT."BET FN Retail Consignment Type"::"Consignment (No Inventory)",
+                Vendor_LT."BET FN Retail Consignment Type");
                 Error(ErrorText_L);
             end;
 
@@ -792,10 +792,12 @@ codeunit 5407705 "BET FN Consignment Mgt"
         CheckVendorConsignmentVendor(PurchaseHeader_PT."Buy-from Vendor No.", true);
 
         EDIExportEntry_LT.Reset();
-        EDIExportEntry_LT.SetCurrentKey("Vendor No.", "Location Code", "Posting Date", Brand);
+        EDIExportEntry_LT.SetCurrentKey("Vendor No.", "EDI Export Entry Type", "OUT Document Exported", Invoiced);
         EDIExportEntry_LT.SetRange("Vendor No.", PurchaseHeader_PT."Buy-from Vendor No.");
+        EDIExportEntry_LT.SetRange("EDI Export Entry Type", EDIExportEntry_LT."EDI Export Entry Type"::"OUT SLSRPT");
         EDIExportEntry_LT.SetRange("OUT Document Exported", true);
         EDIExportEntry_LT.SetRange(Invoiced, false);
+
 
         if BETFNConsgtCalcMgtDef.CalcProcessEndCustomerReturns(PurchaseHeader_PT."Buy-from Vendor No.", '', PurchaseHeader_PT."Posting Date") = Enum::"BET FN Procs End Cust Rets as"::"Purchase Return Order" then  // Es sollen die Kundenrückgaben in einer EK-Gutschrift verarbeitet werden
             case PurchaseHeader_PT."Document Type" of
@@ -828,11 +830,10 @@ codeunit 5407705 "BET FN Consignment Mgt"
     begin
         // Prüft, ob ein OUT SLSRPT Posten bereits in einer EK-Zeile enthalten ist
         PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetCurrentKey("BET FN Source Entry No", "BET FN Source Type");  //!!--> aktuell dafür noch kein Schlüssel, ggf. muss später dazu noch ein echter Schlüssel angelegt werden!!!!
-        PurchaseLine_LT.SetRange("Buy-from Vendor No.", EDIExportEntry_PT."Vendor No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
-        PurchaseLine_LT.SetRange("BET FN Source Type", Database::"BET FN EDI Export Entry");
+        PurchaseLine_LT.SetCurrentKey("BET FN Source Entry No", "BET FN Source Type");
         PurchaseLine_LT.SetRange("BET FN Source Entry No", EDIExportEntry_PT."Entry No.");
+        PurchaseLine_LT.SetRange("BET FN Source Type", Database::"BET FN EDI Export Entry");
+        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
         exit(PurchaseLine_LT.IsEmpty());
     end;
 
@@ -1286,18 +1287,16 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
         EDISetup_LT.Get();
 
-        EDIExportEntry_PT.SetCurrentKey("Vendor No.", "Location Code", "Posting Date", "Create Purch. Diff. Order");
-        EDIExportEntry_PT.SetRange("Create Purch. Diff. Order", true);
-        EDIExportEntry_PT.SetFilter("Entry No.", EntryNoFilter_P);
-        EDIExportEntry_PT.SetFilter("Posting Date", PostingDateFilter_P);
-        EDIExportEntry_PT.SetFilter("Location Code", LocationCodeFilter_P);
+        EDIExportEntry_PT.SetCurrentKey("Vendor No.", "Location Code", "Create Purch. Diff. Order", "Posting Date");
         EDIExportEntry_PT.SetFilter("Vendor No.", VendorNoFilter_P);
+        EDIExportEntry_PT.SetFilter("Location Code", LocationCodeFilter_P);
+        EDIExportEntry_PT.SetRange("Create Purch. Diff. Order", true);
+        EDIExportEntry_PT.SetFilter("Posting Date", PostingDateFilter_P);
+        EDIExportEntry_PT.SetFilter("Entry No.", EntryNoFilter_P);
         if EDIExportEntry_PT.FindSet(true) then
             // Pro Kreditorennr., Buchungsdatum und Lagerort wird eine EK-Reklamation erstellt und alle Posten werden zur EK-Reklamation hinzugefügt ...
             // Anschließend wird die EK-Reklamation gebucht ...
-
             repeat
-
                 // Für Kundenretouren werden je nach Einstellung am Kreditor EK-Reklamationen oder EK-Bestellungen angelegt.
                 // 1. Erstellt den EK-Bestellkopf/EK-Reklamationskopf ...
                 CreatePurchHeader(TempPurchOrdHeader_LTT, EDIExportEntry_PT."Vendor No.", EDIExportEntry_PT."Location Code", EDIExportEntry_PT."Posting Date",
@@ -1323,11 +1322,14 @@ codeunit 5407705 "BET FN Consignment Mgt"
         PurchaseHeader_LT: Record "Purchase Header";
     begin
         PurchaseHeader_PT.Reset();
-        PurchaseHeader_PT.SetRange("Document Type", DocumentType_P);
+        PurchaseHeader_PT.SetCurrentKey("Buy-from Vendor No.");
         PurchaseHeader_PT.SetRange("Buy-from Vendor No.", VendorNo_P);
+        PurchaseHeader_PT.SetRange("Document Type", DocumentType_P);
         PurchaseHeader_PT.SetRange("Location Code", LocationCode_P);
         PurchaseHeader_PT.SetRange("Posting Date", PostingDate_P);
+        PurchaseHeader_PT.SetRange(Status, PurchaseHeader_PT.Status::Open);
 
+        PurchaseHeader_PT.LockTable();
         if not PurchaseHeader_PT.FindFirst() then begin
 
             // Erstellt den EK-Reklamationskopf/EK-Bestellkopf
@@ -1357,7 +1359,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
                 PurchaseHeader_PT.TransferFields(PurchaseHeader_LT);
                 PurchaseHeader_PT.Insert();
             end;
-
         end;
     end;
 
@@ -1367,24 +1368,17 @@ codeunit 5407705 "BET FN Consignment Mgt"
         ItemLedgerEntry: Record "Item Ledger Entry";
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
     begin
-        PurchaseHeader_PT.Reset();
-        PurchaseHeader_PT.SetRange("Document Type", PurchaseHeader_PT."Document Type"::Order);
-        PurchaseHeader_PT.SetRange("Buy-from Vendor No.", EDIExportEntry_PT."Vendor No.");
-        PurchaseHeader_PT.SetRange("Location Code", EDIExportEntry_PT."Location Code");
-        PurchaseHeader_PT.SetRange("Posting Date", EDIExportEntry_PT."Posting Date");
-        PurchaseHeader_PT.FindFirst();
-
         // Erstellt die EK-Reklamationszeilen/EK-Bestellzeilen
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
         PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
+        PurchaseLine_LT.LockTable();
         if PurchaseLine_LT.FindLast() then
             NextLineNo_P := PurchaseLine_LT."Line No." + 10000
         else
             NextLineNo_P := 10000;
 
         // 1. Zeile für Bestandszubuchung
-
         PurchaseLine_LT.Init();
         PurchaseLine_LT."Document Type" := PurchaseHeader_PT."Document Type";
         PurchaseLine_LT."Document No." := PurchaseHeader_PT."No.";
