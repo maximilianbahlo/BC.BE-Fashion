@@ -39,6 +39,11 @@ codeunit 5079252 "BET FN Price Mgt"
             PriceMgtDetailLine_LT.DeleteAll(true);
     end;
 
+    /// <summary>
+    /// Insert price management detail lines for item variants. Filters are defined by the reduction method of the given price management line
+    /// </summary>
+    /// <param name="PriceManagementLine_PT"></param>
+    /// <param name="Item_PT"></param>
     procedure InsertDetailLines(PriceManagementLine_PT: Record "BET FN Price Mgt Line"; var Item_PT: Record Item)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -46,7 +51,6 @@ codeunit 5079252 "BET FN Price Mgt"
         LastEntryNo_L: Integer;
         CalculateTxt: Label 'Calculate';
     begin
-        // Insert price management detail lines for item variants. Filters are defined by the reduction method of the given price management line
         LastEntryNo_L := GetLastEntryNo(PriceManagementLine_PT);
 
         ItemVariant_LT.Reset();
@@ -70,6 +74,13 @@ codeunit 5079252 "BET FN Price Mgt"
             DialogMgt_LC.CloseDialog();
     end;
 
+    /// <summary>
+    /// Insert a single price management detail line for an item variant
+    /// Check if item variant is already recorded in another document
+    /// </summary>
+    /// <param name="ItemVariant_PT"></param>
+    /// <param name="PriceManagementLine_PT"></param>
+    /// <param name="LastNo_P"></param>
     procedure InsertItemVariant(ItemVariant_PT: Record "Item Variant"; PriceManagementLine_PT: Record "BET FN Price Mgt Line"; var LastNo_P: Integer)
     var
         PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
@@ -80,8 +91,6 @@ codeunit 5079252 "BET FN Price Mgt"
         HideDialog_L: Boolean;
         ItemVariantAlreadyIncludedInOtherDocumentErr: Label 'Item Variant %1 %2 is already included in Price Management %3 line %4.', Comment = '%1 %2 %3 %4';
     begin
-        // Insert a single price management detail line for an item variant
-        // Check if item variant is already recorded in another document
         PriceMgtDetailLine_LT.Reset();
         PriceMgtDetailLine_LT.SetCurrentKey("Item No.", "Variant Code");
         PriceMgtDetailLine_LT.SetRange("Item No.", ItemVariant_PT."Item No.");
@@ -142,13 +151,17 @@ codeunit 5079252 "BET FN Price Mgt"
         PriceMgtDetailLine_LT.Insert();
     end;
 
+    /// <summary>
+    /// Calculcate quantities, amounts and sales prices for existing price management detail line
+    /// </summary>
+    /// <param name="PriceMgtDetailLine_PT"></param>
+    /// <param name="PriceManagementLine_PT"></param>
     procedure RecalcDetailLine(var PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; PriceManagementLine_PT: Record "BET FN Price Mgt Line")
     var
         ItemInventoryQuantPriceGroup_LQ: Query "BET FN Item Invt Qty Pr Grp";
         ItemInventoryStockVPriceGroup_LQ: Query "BET FN Item Invt Stk Pr Grp";
         IsHandled: Boolean;
     begin
-        // Calculcate quantities, amounts and sales prices for existing price management detail line
         IsHandled := false;
         OnBeforeRecalcDetailLine(PriceMgtDetailLine_PT, PriceManagementLine_PT, IsHandled);
         if IsHandled then
@@ -209,11 +222,17 @@ codeunit 5079252 "BET FN Price Mgt"
 
     end;
 
+    /// <summary>
+    /// Get rounded price for new sales price
+    /// </summary>
+    /// <param name="Price_P"></param>
+    /// <param name="PriceMgtDetailLine_PT"></param>
+    /// <param name="PriceManagementLine_PT"></param>
+    /// <returns></returns>
     procedure GetRoundedPrice(Price_P: Decimal; PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; PriceManagementLine_PT: Record "BET FN Price Mgt Line"): Decimal
     var
         RoundedPricesLine_LT: Record "BET FN Rounded Prices Line";
     begin
-        // Get rounded price for new sales price 
         RoundedPricesLine_LT.Reset();
         RoundedPricesLine_LT.SetCurrentKey("Rounded Price Code", "Price To");
         RoundedPricesLine_LT.SetRange("Rounded Price Code", PriceManagementLine_PT."Rounded Price Code");
@@ -225,12 +244,16 @@ codeunit 5079252 "BET FN Price Mgt"
     end;
 
 
+    /// <summary>
+    /// Update detail lines for price management line
+    /// </summary>
+    /// <param name="PriceManagementLine_PT"></param>
+    /// <param name="FieldNo_P"></param>
     procedure UpdateDetailLines(PriceManagementLine_PT: Record "BET FN Price Mgt Line"; FieldNo_P: Integer)
     var
         PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
         PriceManagement_LT: Record "BET FN Price Mgt Header";
     begin
-        // Update detail lines for price management line
         if PriceManagement_LT.Get(PriceManagementLine_PT."Document No.") then
             PriceManagement_LT.TestField(Status, PriceManagement_LT.Status::Open);
 
@@ -308,6 +331,10 @@ codeunit 5079252 "BET FN Price Mgt"
             end;
     end;
 
+    /// <summary>
+    /// Release price management
+    /// </summary>
+    /// <param name="PriceManagement_PT"></param>
     procedure ReleasePriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt Header")
     var
         PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
@@ -328,7 +355,6 @@ codeunit 5079252 "BET FN Price Mgt"
         ProcessingHasToBeFinishedMsg: Label 'Processing of %1 %2 has to be finished.', Comment = '%1, %2';
         NothingToReleaseErr: Label 'There is nothing to release.';
     begin
-        // Release price management
         IsHandled := false;
         OnBeforeReleasePriceManagement(PriceManagement_PT, IsHandled);
         if IsHandled then
@@ -395,6 +421,10 @@ codeunit 5079252 "BET FN Price Mgt"
         end;
     end;
 
+    /// <summary>
+    /// Reopen price management
+    /// </summary>
+    /// <param name="PriceManagement_PT"></param>
     procedure ReopenPriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt Header")
     var
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
@@ -402,7 +432,6 @@ codeunit 5079252 "BET FN Price Mgt"
         IsAlreadyReleasedErr: Label '%1 %2 is already released.', Comment = '%1 %2';
         ChangeStatusQst: Label 'Do you really want to change the status from %1 to %2?', Comment = '%1 %2';
     begin
-        // Reopen price management
         IsHandled := false;
         OnBeforeReopenPriceManagement(PriceManagement_PT, IsHandled);
         if IsHandled then
@@ -430,6 +459,10 @@ codeunit 5079252 "BET FN Price Mgt"
         end;
     end;
 
+    /// <summary>
+    /// Finish price management
+    /// </summary>
+    /// <param name="PriceManagement_PT"></param>
     procedure FinishProcessing(var PriceManagement_PT: Record "BET FN Price Mgt Header")
     var
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
@@ -437,7 +470,6 @@ codeunit 5079252 "BET FN Price Mgt"
         AlreadyReleasedErr: Label '%1 %2 is already released.', Comment = '%1 %2';
         FinishProcessingQst: Label 'Do you really want to finish the processing of %1 %2?', Comment = '%1 %2';
     begin
-        // Finish price management
         IsHandled := false;
         OnBeforeFinishProcessing(PriceManagement_PT, IsHandled);
         if IsHandled then
@@ -559,6 +591,12 @@ codeunit 5079252 "BET FN Price Mgt"
         end;
     end;
 
+    /// <summary>
+    /// Fill location notifications (shop notifications). Creates a notifications for each location that is a shop
+    /// Each notification contains information about current inventory, old price, new price etc. for a single item
+    /// </summary>
+    /// <param name="PriceMgtDetailLine_PT"></param>
+    /// <param name="NextEntryNo"></param>
     procedure CreatePriceNotificationForDetailLine(PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; var NextEntryNo: Integer)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -570,8 +608,6 @@ codeunit 5079252 "BET FN Price Mgt"
         TransferInventory_L: Decimal;
         IsHandled: Boolean;
     begin
-        // Fill location notifications (shop notifications). Creates a notifications for each location that is a shop
-        // Each notification contains information about current inventory, old price, new price etc. for a single item
         IsHandled := false;
         OnBeforeFillLocationsPerPriceMgtDetailLine(PriceMgtDetailLine_PT, IsHandled);
 
@@ -678,6 +714,10 @@ codeunit 5079252 "BET FN Price Mgt"
         HideDialog_G := Set_P;
     end;
 
+    /// <summary>
+    /// Create price management for item
+    /// </summary>
+    /// <param name="Item_PT"></param>
     procedure CreatePriceMgtFromItem(Item_PT: Record Item)
     var
         PriceManagement_LT: Record "BET FN Price Mgt Header";
@@ -686,7 +726,6 @@ codeunit 5079252 "BET FN Price Mgt"
         CreateRedLines_LR: Report "BET FN Create Price Mgt Lns";
         ItemIsAlreadyInAnotherPriceManagementDocumentMsg: Label 'Item %1 is already recorded in Price Management document %2 line %3.', Comment = '%1 %2 %3';
     begin
-        // Create price management for item
         Item_PT.SetRecFilter();
         PriceManagementLine_LT.Reset();
         PriceManagementLine_LT.SetCurrentKey("Item No.", "Colour Code");
@@ -977,13 +1016,13 @@ codeunit 5079252 "BET FN Price Mgt"
 
     local procedure SetEndingDateOnExistingPriceListLines(BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; BETFNPriceMgtLine: Record "BET FN Price Mgt Line")
     var
-        PriceListLine: Record "Price List Line";
-        PriceListLine2: Record "Price List Line";
         PriceListHeader: Record "Price List Header";
         TempPriceListHeader: Record "Price List Header" temporary;
-        EndingDate: Date;
-        PriceListManagement: Codeunit "Price List Management";
+        PriceListLine: Record "Price List Line";
+        PriceListLine2: Record "Price List Line";
         BETFNC7017PrLiManagemManEH: Codeunit "BET FN C7017PrLiManagemManEH";
+        PriceListManagement: Codeunit "Price List Management";
+        EndingDate: Date;
         RecordNoTemporaryErr: Label 'The variable ''%1'' of record ''%2'' must be temporary.';
     begin
         PriceListLine.Reset();
@@ -1495,6 +1534,17 @@ codeunit 5079252 "BET FN Price Mgt"
         end;
     end;
 
+    /// <summary>
+    /// Generic function to create a price management document for an item.
+    /// </summary>
+    /// <param name="ItemNo_P"></param>
+    /// <param name="VariantCode_P"></param>
+    /// <param name="SalesPrice_P"></param>
+    /// <param name="SourceType_P"></param>
+    /// <param name="SourceSubType_P"></param>
+    /// <param name="SourceNo_P"></param>
+    /// <param name="FinishProcessing_P"></param>
+    /// <param name="ReleaseDocument_P"></param>
     procedure CreatePriceMgtDoc(ItemNo_P: Code[20]; VariantCode_P: Code[10]; SalesPrice_P: Decimal; SourceType_P: Integer; SourceSubType_P: Option; SourceNo_P: Code[20]; FinishProcessing_P: Boolean; ReleaseDocument_P: Boolean)
     var
         PriceManagement_LT: Record "BET FN Price Mgt Header";
@@ -1506,7 +1556,6 @@ codeunit 5079252 "BET FN Price Mgt"
         LineNo_L: Integer;
         IsHandled: Boolean;
     begin
-        // Generic function to create a price management document for an item.
         IsHandled := false;
         OnBeforeCreatePriceMgtDoc(ItemNo_P, VariantCode_P, SalesPrice_P, SourceType_P, SourceSubType_P, SourceNo_P, FinishProcessing_P, ReleaseDocument_P, IsHandled);
         if IsHandled then
@@ -1551,11 +1600,9 @@ codeunit 5079252 "BET FN Price Mgt"
             PriceManagement_LT.Modify();
         end;
 
-
-        // Belegzeilen werden pro Artikel/Farbe erstellt
+        // Create document lines per item and colour
 
         ItemVariant_LT.Get(ItemNo_P, VariantCode_P);
-        PriceManagementLine_LT.Validate("Colour Code", ItemVariant_LT."BET FN Colour");
 
         PriceManagementLine_LT.Reset();
         PriceManagementLine_LT.SetRange("Document No.", PriceManagement_LT."No.");
@@ -1634,13 +1681,13 @@ codeunit 5079252 "BET FN Price Mgt"
 
     procedure GetLastLineNo(PriceManagement_PT: Record "BET FN Price Mgt Header"): Integer
     var
-        PriceManagementLine_PT: Record "BET FN Price Mgt Line";
+        BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
     begin
         // BEDAV CZ 12.02.16
-        PriceManagementLine_PT.Reset();
-        PriceManagementLine_PT.SetRange("Document No.", PriceManagement_PT."No.");
-        if PriceManagementLine_PT.FindLast() then
-            exit(PriceManagementLine_PT."Line No.");
+        BETFNPriceMgtLine.Reset();
+        BETFNPriceMgtLine.SetRange("Document No.", PriceManagement_PT."No.");
+        if BETFNPriceMgtLine.FindLast() then
+            exit(BETFNPriceMgtLine."Line No.");
         exit(0);
     end;
 
@@ -1841,13 +1888,15 @@ codeunit 5079252 "BET FN Price Mgt"
         end;
     end;
 
+    /// <summary>
+    /// delete existing entries - hotfix #22630
+    /// </summary>
     procedure UpdatePriceMgtLocation()
     var
         BETFNPriceMgtLocation: Record "BET FN Price Mgt Location";
         BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
         EntryNo: Integer;
     begin
-        // delete existing entries - hotfix #22630
         BETFNPriceNotifEntry.DeleteAll();
 
         EntryNo := 1;
