@@ -529,7 +529,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
         WhsRecLine_GT: Record "Warehouse Receipt Line";
         PurchaseHeader_GT: Record "Purchase Header";
         Item_GT: Record Item;
-        WhseActivityCreate_GC: Codeunit "Whse.-Create Source Document";
+        PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
         ShortcutDimCode: array[8] of Code[20];
         DocumentNoFilter_G: Text[250];
         VendorOrderNoFilter_G: Text[250];
@@ -821,8 +821,8 @@ page 5232542 "BET FN Purchase Lines Selctn"
                     (WhseRequest_LT."Document Status" = WhseRequest_LT."Document Status"::Released) and
                     not WhseRequest_LT."Completely Handled"
                 then
-                    if WhseActivityCreate_GC.CheckIfPurchLine2ReceiptLine(PuchLines2_PT) then begin
-                        WhseActivityCreate_GC.PurchLine2ReceiptLine(ReceiptHd_GT, PuchLines2_PT);
+                    if PurchasesWarehouseMgt.CheckIfPurchLine2ReceiptLine(PuchLines2_PT) then begin
+                        PurchasesWarehouseMgt.PurchLine2ReceiptLine(ReceiptHd_GT, PuchLines2_PT);
                         j := j + 1;
 
                         //BEDAV DAN 22.11.16 ..

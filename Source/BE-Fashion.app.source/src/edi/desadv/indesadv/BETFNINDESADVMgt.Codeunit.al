@@ -1188,7 +1188,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         PurchaseLine_LT: Record "Purchase Line";
         WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
         EDIPartner_LT: Record "BET FN EDI Partner";
-        WhseCreateSourceDocument_LC: Codeunit "Whse.-Create Source Document";
+        PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
     begin
         //Erstellung der WE-Zeilen für IN DESADV Zeilen
 
@@ -1198,8 +1198,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         PurchaseLine_LT.Get(PurchaseLine_LT."Document Type"::Order, INDESADVLine_PT."Purchase Order No. (int.)", INDESADVLine_PT."Purchase Order Line No. (int.)");
 
         //Erstellen WE-Zeile aus WE-Kopf & EK-Zeile
-        Clear(WhseCreateSourceDocument_LC);
-        WhseCreateSourceDocument_LC.PurchLine2ReceiptLine(WarehouseReceiptHeader_PT, PurchaseLine_LT);
+        PurchasesWarehouseMgt.PurchLine2ReceiptLine(WarehouseReceiptHeader_PT, PurchaseLine_LT);
 
         //Befüllen der Menge aus IN DESADV Zeile für entsprechende WE-Zeile
         WarehouseReceiptLine_LT.Reset();

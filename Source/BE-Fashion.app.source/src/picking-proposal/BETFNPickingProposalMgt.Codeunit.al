@@ -444,7 +444,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         SalesLine_LT: Record "Sales Line";
         WhseShpmtHeader_LT: Record "Warehouse Shipment Header";
         WhseShpmtLine_LT: Record "Warehouse Shipment Line";
-        WhseCreateSourceDoc_LC: Codeunit "Whse.-Create Source Document";
+        SalesWarehouseMgt: Codeunit "Sales Warehouse Mgt.";
         AllocationDocumentNo_L: Code[20];
         DecimalBuffer_L: Decimal;
         QuantityToShip_L: Decimal;
@@ -551,7 +551,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                         // WhseShpmtLine_LT.SetRecFilter();
                         // WhseShpmtLine_LT.FindSet(true);
                         // create shipment line
-                        WhseCreateSourceDoc_LC.FromSalesLine2ShptLine(WhseShpmtHeader_LT, SalesLine_LT);
+                        SalesWarehouseMgt.FromSalesLine2ShptLine(WhseShpmtHeader_LT, SalesLine_LT);
                         // find created shipment line
                         WhseShpmtLine_LT.Reset();
                         WhseShpmtLine_LT.SetCurrentKey("No.", "Line No."); // sort by PK

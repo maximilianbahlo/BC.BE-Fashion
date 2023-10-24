@@ -226,7 +226,7 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
         TempBETFNPackagePreVariant: Record "BET FN Package Pre. Variant" temporary;
         WhsePurchRelease: Codeunit "Whse.-Purch. Release";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        WhseCreateSourceDocument: Codeunit "Whse.-Create Source Document";
+        PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
         WhseRcptPackageQty: Decimal;
         Quantity: Decimal;
         HideDialog: Boolean;
@@ -398,8 +398,8 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
                     if not TempPurchaseLine2."BET FN Canceled" then  // Boolean-Field with a temp. different purpose
                         Error(NoOvershipErr, TempPurchaseLine2."No.", TempPurchaseLine2."Document No.");
 
-                if WhseCreateSourceDocument.CheckIfPurchLine2ReceiptLine(PurchaseLine) or TempPurchaseLine2."BET FN Canceled" then
-                    WhseCreateSourceDocument.PurchLine2ReceiptLine(WarehouseReceiptHeader, PurchaseLine)
+                if PurchasesWarehouseMgt.CheckIfPurchLine2ReceiptLine(PurchaseLine) or TempPurchaseLine2."BET FN Canceled" then
+                    PurchasesWarehouseMgt.PurchLine2ReceiptLine(WarehouseReceiptHeader, PurchaseLine)
                 else
                     Error(NoOvershipErr, TempPurchaseLine2."No.", TempPurchaseLine2."Document No.");
 

@@ -201,7 +201,7 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
         ColoursAss_LT: Record "BET FN Colours Assigned";
         WhsRecLine_LT: Record "Warehouse Receipt Line";
         ReleasePurchDoc_LC: Codeunit "Release Purchase Document";
-        WhsCreateSourceDoc_LC: Codeunit "Whse.-Create Source Document";
+        PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
         DocIsToRelease_L: Boolean;
         LineNo_L: Integer;
         Window_L: Dialog;
@@ -263,8 +263,7 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
             ReleasePurchDoc_LC.Run(PurchHeader_LT);
 
         // Zeile in WE einfügen
-        Clear(WhsCreateSourceDoc_LC);
-        WhsCreateSourceDoc_LC.PurchLine2ReceiptLine(WhsRecHeader_LT, PurchLine_LT);
+        PurchasesWarehouseMgt.PurchLine2ReceiptLine(WhsRecHeader_LT, PurchLine_LT);
 
         WhsRecLine_LT.Reset();
         WhsRecLine_LT.SetRange("No.", WhsRecLine_GT."No.");

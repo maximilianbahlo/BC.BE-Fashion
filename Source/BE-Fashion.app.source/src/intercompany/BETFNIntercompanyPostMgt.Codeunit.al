@@ -644,11 +644,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     var
         PurchaseLine_LT: Record "Purchase Line";
         WhseRcptLine_LT: Record "Warehouse Receipt Line";
-        WhseCreateSourceDoc_LC: Codeunit "Whse.-Create Source Document";
+        PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
         IsHandled: Boolean;
     begin
         PurchaseLine_LT.Get(Enum::"Purchase Document Type".FromInteger(SalesShpmtLine_PT."BET FN Intercompany Src Subt"), SalesShpmtLine_PT."BET FN Intercompany Source No", SalesShpmtLine_PT."BET FN Intercompany Src Ln No");
-        WhseCreateSourceDoc_LC.PurchLine2ReceiptLine(WhseRcptHeader_PT, PurchaseLine_LT);
+        PurchasesWarehouseMgt.PurchLine2ReceiptLine(WhseRcptHeader_PT, PurchaseLine_LT);
 
         WhseRcptLine_LT.Reset();
         WhseRcptLine_LT.SetRange("No.", WhseRcptHeader_PT."No.");

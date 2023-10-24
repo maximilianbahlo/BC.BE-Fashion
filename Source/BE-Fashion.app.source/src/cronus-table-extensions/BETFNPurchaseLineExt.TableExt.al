@@ -935,12 +935,12 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             trigger OnValidate()
             var
-                WhseValidateSourceLine_LC: Codeunit "Whse. Validate Source Line";
+                PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
                 ReservePurchLine_LC: Codeunit "Purch. Line-Reserve";
             begin
                 if (xRec."Sales Order No." <> "Sales Order No.") and (Quantity <> 0) then begin
                     ReservePurchLine_LC.VerifyChange(Rec, xRec);
-                    WhseValidateSourceLine_LC.PurchaseLineVerifyChange(Rec, xRec);
+                    PurchasesWarehouseMgt.PurchaseLineVerifyChange(Rec, xRec);
                 end;
             end;
         }
@@ -954,12 +954,12 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             trigger OnValidate()
             var
-                WhseValidateSourceLine_LC: Codeunit "Whse. Validate Source Line";
+                PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
                 ReservePurchLine_LC: Codeunit "Purch. Line-Reserve";
             begin
                 if (xRec."Sales Order Line No." <> "Sales Order Line No.") and (Quantity <> 0) then begin
                     ReservePurchLine_LC.VerifyChange(Rec, xRec);
-                    WhseValidateSourceLine_LC.PurchaseLineVerifyChange(Rec, xRec);
+                    PurchasesWarehouseMgt.PurchaseLineVerifyChange(Rec, xRec);
                 end;
             end;
         }

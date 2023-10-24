@@ -13,13 +13,13 @@ codeunit 5407782 "BET FN T7326WhseWorksheetLnEH"
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Whse. Worksheet Line", "OnBeforeCheckWhseEmployee", '', false, false)]
-    local procedure OnBeforeCheckWhseEmployee(LocationCode: Code[10]; var IsHandled: Boolean)
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"WMS Management", "OnBeforeCheckUserIsWhseEmployee", '', false, false)]
+    local procedure OnBeforeCheckUserIsWhseEmployee(Location: Record Location; var IsHandled: Boolean)
     var
-        WMSManagementFunctions_LC: Codeunit "BET FN WMS Mgt Functions";
+        BETFNWMSManagementFunctions: Codeunit "BET FN WMS Mgt Functions";
     begin
         // [cronus-object-functions]
-        WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
+        BETFNWMSManagementFunctions.CheckWhseEmployee_FN(IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Whse. Worksheet Line", "OnBeforeCheckWhseWkshName", '', false, false)]
