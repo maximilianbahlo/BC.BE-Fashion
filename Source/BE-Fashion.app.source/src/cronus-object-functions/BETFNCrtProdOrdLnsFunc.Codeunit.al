@@ -49,11 +49,83 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
         CheckMultiLevelStructure(Direction, MultiLevel, LetDueDateDecrease);
     end;
 
-    // procedure Copy(ProdOrder2: Record "Production Order"; Direction: Option Forward,Backward; VariantCode: Code[10]; LetDueDateDecrease: Boolean): Boolean
-    // var
-    //     ErrorOccured: Boolean;
-    //     IsHandled: Boolean;
-    procedure Copy(ProdOrder2: Record "Production Order"; Direction: Option Forward,Backward; VariantCode: Code[10]; LetDueDateDecrease: Boolean; var ErrorOccured: Boolean; var IsHandled: Boolean)
+    [Obsolete('#28057 procedure will be removed in future updates', '23.0.')]
+    procedure Copy(var ProdOrder2_PT: Record "Production Order"; Direction_P: Option Forward,Backward; VariantCode_P: Code[10]; LetDueDateDecrease_P: Boolean; var ErrorOccured_P: Boolean; var IsHandled_P: Boolean): Boolean
+    var
+        SalesHeader: Record "Sales Header";
+        ErrorOccured: Boolean;
+    begin
+        // beterna CLI 26.07.19 aus COD99000787
+        MfgSetup.Get();
+
+        ProdOrder2_PT.TestField("Source No.");
+        ProdOrder2_PT.TestField("Starting Date-Time");
+        ProdOrder2_PT.TestField("Ending Date-Time");
+        if Direction_P = Direction_P::Backward then
+            ProdOrder2_PT.TestField("Due Date");
+
+        ProdOrder := ProdOrder2_PT;
+
+        ProdOrderLine.LockTable();
+        ProdOrderLine.SetRange(Status, ProdOrder.Status);
+        ProdOrderLine.SetRange("Prod. Order No.", ProdOrder."No.");
+        ProdOrderLine.DeleteAll(true);
+
+        NextProdOrderLineNo := 10000;
+
+        InsertNew := false;
+        case ProdOrder."Source Type" of
+            ProdOrder."Source Type"::Item:
+                begin
+                    InitProdOrderLine(ProdOrder."Source No.", VariantCode_P, ProdOrder."Location Code");
+                    ProdOrderLine.Description := ProdOrder.Description;
+                    ProdOrderLine."Description 2" := ProdOrder."Description 2";
+                    ProdOrderLine.Validate(Quantity, ProdOrder.Quantity);
+                    ProdOrderLine.UpdateDatetime();
+                    if SalesLineIsSet then
+                        CopyDimFromSalesLine(SalesLine, ProdOrderLine);
+                    OnBeforeProdOrderLineInsert(ProdOrderLine, ProdOrder, SalesLineIsSet, SalesLine);
+                    ProdOrderLine.Insert();
+                    if ProdOrderLine.HasErrorOccured() then
+                        ErrorOccured := true;
+
+                    OnAfterProdOrderLineInsert(ProdOrder, ProdOrderLine);
+                end;
+            ProdOrder."Source Type"::Family:
+                if not CopyFromFamily() then
+                    ErrorOccured := true;
+            ProdOrder."Source Type"::"Sales Header":
+                begin
+                    InsertNew := true;
+                    if ProdOrder.Status <> ProdOrder.Status::Simulated then
+                        SalesHeader.Get(SalesHeader."Document Type"::Order, ProdOrder."Source No.")
+                    else
+                        SalesHeader.Get(SalesHeader."Document Type"::Quote, ProdOrder."Source No.");
+                    if not CopyFromSalesOrder(SalesHeader) then
+                        ErrorOccured := true;
+                end;
+            ProdOrder."Source Type"::"BET FN Item Group":
+                begin
+                    InsertNew := true;
+                    if ProdOrder.Status <> ProdOrder.Status::Simulated then
+                        SalesHeader.Get(SalesHeader."Document Type"::Order, ProdOrder."Source No.")
+                    else
+                        SalesHeader.Get(SalesHeader."Document Type"::Quote, ProdOrder."Source No.");
+                    CopyFromSalesOrder(SalesHeader);
+                end;
+        end;
+
+        if not ProcessProdOrderLines(Direction_P, LetDueDateDecrease_P) then
+            ErrorOccured := true;
+        CheckMultiLevelStructure(Direction_P, true, LetDueDateDecrease_P);
+        // beterna CLI 26.07.19...
+        // exit(not ErrorOccured);
+        ErrorOccured_P := not ErrorOccured;
+        IsHandled_P := true;
+        // ...beterna CLI 26.07.19
+    end;
+
+    procedure CopyLine(ProdOrder2: Record "Production Order"; Direction: Option Forward,Backward; VariantCode: Code[10]; LetDueDateDecrease: Boolean; var ErrorOccured: Boolean; var IsHandled: Boolean)
     begin
         OnBeforeCopy(ProdOrder2, Direction, VariantCode, LetDueDateDecrease, ErrorOccured, IsHandled);
         if IsHandled then
@@ -83,38 +155,39 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
         //exit(not ErrorOccured);
     end;
 
-    // local procedure CopyFromFamily(): Boolean
-    // var
-    //     Family: Record Family;
-    //     FamilyLine: Record "Family Line";
-    //     ErrorOccured: Boolean;
-    // begin
-    //     Family.Get(ProdOrder."Source No.");
-    //     FamilyLine.SetCurrentKey("Low-Level Code");
-    //     FamilyLine.SetRange("Family No.", ProdOrder."Source No.");
-    //     OnCopyFromFamilyOnAfterFamilyLineSetFilters(FamilyLine, ProdOrder);
+    [Obsolete('#28057 procedure will be removed in future updates', '23.0.')]
+    local procedure CopyFromFamily(): Boolean
+    var
+        Family: Record Family;
+        FamilyLine: Record "Family Line";
+        ErrorOccured: Boolean;
+    begin
+        Family.Get(ProdOrder."Source No.");
+        FamilyLine.SetCurrentKey("Low-Level Code");
+        FamilyLine.SetRange("Family No.", ProdOrder."Source No.");
+        OnCopyFromFamilyOnAfterFamilyLineSetFilters(FamilyLine, ProdOrder);
 
-    //     if FamilyLine.FindSet() then
-    //         repeat
-    //             if FamilyLine."Item No." <> '' then begin
-    //                 InitProdOrderLine(FamilyLine."Item No.", '', ProdOrder."Location Code");
-    //                 OnCopyFromFamilyOnAfterInitProdOrderLine(ProdOrder, FamilyLine, ProdOrderLine);
-    //                 ProdOrderLine.Description := FamilyLine.Description;
-    //                 ProdOrderLine."Description 2" := FamilyLine."Description 2";
-    //                 ProdOrderLine.Validate("Unit of Measure Code", FamilyLine."Unit of Measure Code");
-    //                 ProdOrderLine.Validate(Quantity, FamilyLine.Quantity * ProdOrder.Quantity);
-    //                 ProdOrderLine."Routing No." := Family."Routing No.";
-    //                 ProdOrderLine."Routing Reference No." := ProdOrderLine."Line No.";
-    //                 ProdOrderLine.UpdateDatetime();
-    //                 OnCopyFromFamilyOnBeforeInsertProdOrderLine(ProdOrderLine, FamilyLine);
-    //                 InsertProdOrderLine();
-    //                 if ProdOrderLine.HasErrorOccured() then
-    //                     ErrorOccured := true;
-    //                 OnCopyFromFamilyOnAfterInsertProdOrderLine(ProdOrderLine);
-    //             end;
-    //         until FamilyLine.Next() = 0;
-    //     exit(not ErrorOccured);
-    // end;
+        if FamilyLine.FindSet() then
+            repeat
+                if FamilyLine."Item No." <> '' then begin
+                    InitProdOrderLine(FamilyLine."Item No.", '', ProdOrder."Location Code");
+                    OnCopyFromFamilyOnAfterInitProdOrderLine(ProdOrder, FamilyLine, ProdOrderLine);
+                    ProdOrderLine.Description := FamilyLine.Description;
+                    ProdOrderLine."Description 2" := FamilyLine."Description 2";
+                    ProdOrderLine.Validate("Unit of Measure Code", FamilyLine."Unit of Measure Code");
+                    ProdOrderLine.Validate(Quantity, FamilyLine.Quantity * ProdOrder.Quantity);
+                    ProdOrderLine."Routing No." := Family."Routing No.";
+                    ProdOrderLine."Routing Reference No." := ProdOrderLine."Line No.";
+                    ProdOrderLine.UpdateDatetime();
+                    OnCopyFromFamilyOnBeforeInsertProdOrderLine(ProdOrderLine, FamilyLine);
+                    InsertProdOrderLine();
+                    if ProdOrderLine.HasErrorOccured() then
+                        ErrorOccured := true;
+                    OnCopyFromFamilyOnAfterInsertProdOrderLine(ProdOrderLine);
+                end;
+            until FamilyLine.Next() = 0;
+        exit(not ErrorOccured);
+    end;
 
     local procedure CopyFromSalesOrder(SalesHeader: Record "Sales Header"): Boolean
     var
@@ -308,7 +381,7 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
         ProdOrderLine3.SetRange("Location Code", ProdOrderLine."Location Code");
         ProdOrderLine3.SetRange("Planning Level Code", ProdOrderLine."Planning Level Code");
         IsHandled := false;
-        OnBeforeInsertProdOrderLine(ProdOrderLine, ProdOrderLine3, InsertNew, IsHandled);
+        OnBeforeInsertProdOrderLineNew(ProdOrderLine, ProdOrderLine3, InsertNew, IsHandled);
         if not IsHandled then
             if (not InsertNew) and ProdOrderLine3.FindFirst() then begin
                 CopyProdOrderCompToTemp(ProdOrderLine3);
@@ -325,7 +398,7 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
                 exit(false);
             end;
         ProdOrderLine.Insert();
-        OnAfterProdOrderLineInsert(ProdOrder, ProdOrderLine, NextProdOrderLineNo);
+        OnAfterProdOrderLineInsertNext(ProdOrder, ProdOrderLine, NextProdOrderLineNo);
         exit(true);
     end;
 
@@ -629,8 +702,14 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
     begin
     end;
 
+    [Obsolete('#28057 procedure will be removed in future updates', '23.0.')]
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterProdOrderLineInsert(var ProdOrder: Record "Production Order"; var ProdOrderLine: Record "Prod. Order Line")
+    begin
+    end;
+
     [IntegrationEvent(true, false)]
-    local procedure OnAfterProdOrderLineInsert(var ProdOrder: Record "Production Order"; var ProdOrderLine: Record "Prod. Order Line"; var NextProdOrderLineNo: Integer)
+    local procedure OnAfterProdOrderLineInsertNext(var ProdOrder: Record "Production Order"; var ProdOrderLine: Record "Prod. Order Line"; var NextProdOrderLineNo: Integer)
     begin
     end;
 
@@ -674,8 +753,14 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
     begin
     end;
 
+    [Obsolete('#28057 procedure will be removed in future updates', '23.0.')]
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertProdOrderLine(var ProdOrderLine: Record "Prod. Order Line"; var ProdOrderLine3: Record "Prod. Order Line"; var InsertNew: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeInsertProdOrderLine(var ProdOrderLine: Record "Prod. Order Line"; var ProdOrderLine3: Record "Prod. Order Line"; InsertNew: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertProdOrderLineNew(var ProdOrderLine: Record "Prod. Order Line"; var ProdOrderLine3: Record "Prod. Order Line"; var InsertNew: Boolean; var IsHandled: Boolean)
     begin
     end;
 
@@ -721,6 +806,12 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
 
     [IntegrationEvent(false, false)]
     local procedure OnCopyFromFamilyOnBeforeInsertProdOrderLine(var ProdOrderLine: Record "Prod. Order Line"; FamilyLine: Record "Family Line")
+    begin
+    end;
+
+    [Obsolete('#28057 procedure will be removed in future updates', '23.0.')]
+    [IntegrationEvent(false, false)]
+    local procedure OnCopyFromSalesOrderOnBeforeTempSalesPlanLine_LTTInsert(var SalesLine: Record "Sales Line"; SalesPlanningLine: Record "Sales Planning Line")
     begin
     end;
 

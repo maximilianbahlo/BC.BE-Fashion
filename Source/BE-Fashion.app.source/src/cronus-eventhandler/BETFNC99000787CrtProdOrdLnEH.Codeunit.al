@@ -11,8 +11,7 @@ codeunit 5407625 "BET FN C99000787CrtProdOrdLnEH"
     begin
         // [cronus-object-functions] Replace Copy() for FN Source Type.
         if ProductionOrder."Source Type" = ProductionOrder."Source Type"::"BET FN Item Group" then
-            CreateProdOrderLinesFunc_LC.Copy(ProductionOrder, Direction, VariantCode, LetDueDateDecrease, ErrorOccured, IsHandled);
-
+            CreateProdOrderLinesFunc_LC.CopyLine(ProductionOrder, Direction, VariantCode, LetDueDateDecrease, ErrorOccured, IsHandled);
     end;
 }
 
