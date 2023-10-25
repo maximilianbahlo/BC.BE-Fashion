@@ -789,6 +789,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         TransShptHeader_GT."Dimension Set ID" := TransferHeader_LT."Dimension Set ID";
         TransShptHeader_GT."Transfer Order No." := TransferHeader_LT."No.";
         TransShptHeader_GT."External Document No." := TransferHeader_LT."External Document No.";
+        TransShptHeader_GT."Direct Transfer" := TransferHeader_LT."Direct Transfer";
         TransShptHeader_GT."In-Transit Code" := TransferHeader_LT."In-Transit Code";    // hier leer
         TransShptHeader_GT."Shipping Agent Code" := TransferHeader_LT."Shipping Agent Code";
         TransShptHeader_GT."Shipping Agent Service Code" := TransferHeader_LT."Shipping Agent Service Code";
@@ -955,6 +956,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         TransRcptHeader_GT."Dimension Set ID" := TransferHeader_LT."Dimension Set ID";
         TransRcptHeader_GT."Transfer Order No." := TransferHeader_LT."No.";
         TransRcptHeader_GT."External Document No." := TransferHeader_LT."External Document No.";
+        TransRcptHeader_GT."Direct Transfer" := TransferHeader_LT."Direct Transfer";
         TransRcptHeader_GT."In-Transit Code" := TransferHeader_LT."In-Transit Code";
         TransRcptHeader_GT."Shipping Agent Code" := TransferHeader_LT."Shipping Agent Code";
         TransRcptHeader_GT."Shipping Agent Service Code" := TransferHeader_LT."Shipping Agent Service Code";
