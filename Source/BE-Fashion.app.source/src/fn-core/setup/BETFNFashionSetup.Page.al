@@ -778,6 +778,13 @@ page 5079200 "BET FN Fashion Setup"
                     ApplicationArea = All;
                 }
                 #endregion [restacking]
+                #region [purch-order-split]
+                field("Split Order Nos."; Rec."Split Order Nos.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies a separate number-series for purchase split orders. Leave this field empty to use standard numbering of split orders (PurchaseOrderNo+1, PurchaseOrderNo+2 etc.)';
+                }
+                #endregion [purch-order-split]
             }
             group(Dimensions)
             {

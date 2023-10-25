@@ -127,6 +127,9 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         DstPurchaseLine_LT: Record "Purchase Line";
         PurchaseOrderSplitLine_LT: Record "BET FN Purchase Order Split Ln";
         PurchCommentLine: Record "Purch. Comment Line";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         DestOrderNo_L: Code[20];
         VariantArray_L: array[40] of Code[10];
         i: Integer;
@@ -148,6 +151,8 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
         OrderCreated_L := false;
 
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+
         PurchaseOrderSplitLine_LT.Reset();
         PurchaseOrderSplitLine_LT.SetRange("Document No.", PurchaseOrderSplitHeader_PT."No.");
         PurchaseOrderSplitLine_LT.SetRange("Line Type", PurchaseOrderSplitLine_LT."Line Type"::"Quantity for Split Order");
@@ -163,15 +168,19 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                     if QtyToSplit_L <> 0 then begin
                         //Neuer Bestellkopf
                         if not OrderCreated_L then begin
-                            //Splitextension bestimmen
-                            SplitNo_L := 1;
-                            while DstPurchaseHeader_LT.Get(DstPurchaseHeader_LT."Document Type"::Order, SrcPurchaseHeader_LT."No." + '+' + Format(SplitNo_L)) do
-                                SplitNo_L := SplitNo_L + 1;
-
+                            if BETFNFashionSetup."Split Order Nos." = '' then begin
+                                //Splitextension bestimmen
+                                SplitNo_L := 1;
+                                while DstPurchaseHeader_LT.Get(DstPurchaseHeader_LT."Document Type"::Order, SrcPurchaseHeader_LT."No." + '+' + Format(SplitNo_L)) do
+                                    SplitNo_L := SplitNo_L + 1;
+                            end;
                             DstPurchaseHeader_LT.SetHideValidationDialog(true);
                             DstPurchaseHeader_LT.Init();
                             DstPurchaseHeader_LT := SrcPurchaseHeader_LT;
-                            DstPurchaseHeader_LT."No." := SrcPurchaseHeader_LT."No." + '+' + Format(SplitNo_L);
+                            if BETFNFashionSetup."Split Order Nos." = '' then
+                                DstPurchaseHeader_LT."No." := SrcPurchaseHeader_LT."No." + '+' + Format(SplitNo_L)
+                            else
+                                DstPurchaseHeader_LT."No." := NoSeriesManagement.GetNextNo(BETFNFashionSetup."Split Order Nos.", WorkDate(), true);
                             DstPurchaseHeader_LT."Buy-from Vendor No." := '';
                             DstPurchaseHeader_LT.Insert();
 
@@ -200,7 +209,10 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                             DstPurchaseHeader_LT."BET FN Shipping Date ETD" := 0D;
                             DstPurchaseHeader_LT.Modify();
 
-                            DestOrderNo_L := SrcPurchaseHeader_LT."No." + '+' + Format(SplitNo_L);
+                            if BETFNFashionSetup."Split Order Nos." = '' then
+                                DestOrderNo_L := SrcPurchaseHeader_LT."No." + '+' + Format(SplitNo_L)
+                            else
+                                DestOrderNo_L := DstPurchaseHeader_LT."No.";
 
                             // Copy purchase comments
                             PurchCommentLine.CopyHeaderComments(SrcPurchaseHeader_LT."Document Type".AsInteger(), DstPurchaseHeader_LT."Document Type".AsInteger(), SrcPurchaseHeader_LT."No.", DstPurchaseHeader_LT."No.");

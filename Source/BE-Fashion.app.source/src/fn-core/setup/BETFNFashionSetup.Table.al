@@ -1175,6 +1175,14 @@ table 5079200 "BET FN Fashion Setup"
             TableRelation = "Gen. Business Posting Group";
         }
         #endregion [inventory-valuation]
+        #region [purch-order-split]
+        field(5594083; "Split Order Nos."; Code[20])
+        {
+            Caption = 'Split Order Nos.';
+            DataClassification = CustomerContent;
+            TableRelation = "No. Series";
+        }
+        #endregion [purch-order-split]
         #region [restacking and pullback]
         field(5594100; "Pull Back Nos."; Code[20])
         {
