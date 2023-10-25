@@ -12,7 +12,7 @@ codeunit 50527 "BET FN Create Price Class Rng"
     /// <param name="BETFNPriceClassification"></param>
     /// <param name="PriceClassCode"></param>
     /// <param name="PriceClassDesc"></param>
-    procedure CreatePriceClassification(var BETFNPriceClassification: Record "BET FN Price Classification"; PriceClassCode: Code[10]; PriceClassDesc: Text[30])
+    local procedure CreatePriceClassification(var BETFNPriceClassification: Record "BET FN Price Classification"; PriceClassCode: Code[10]; PriceClassDesc: Text[30])
     begin
         BETFNPriceClassification.Init();
         BETFNPriceClassification.Code := PriceClassCode;
@@ -48,7 +48,7 @@ codeunit 50527 "BET FN Create Price Class Rng"
     /// <param name="FromPrice"></param>
     /// <param name="ToPrice"></param>
     /// <param name="PriceClassSign"></param>
-    procedure CreatePriceClassRanges(var BETFNPriceClassRngs: Record "BET FN Price Class Rngs"; PriceClassCode: Code[10]; PriceClassArea: Integer; FromPrice: Decimal; ToPrice: Decimal; PriceClassSign: Integer)
+    local procedure CreatePriceClassRanges(var BETFNPriceClassRngs: Record "BET FN Price Class Rngs"; PriceClassCode: Code[10]; PriceClassArea: Integer; FromPrice: Decimal; ToPrice: Decimal; PriceClassSign: Integer)
     begin
         BETFNPriceClassRngs.Init();
         BETFNPriceClassRngs."Price Class Code" := PriceClassCode;

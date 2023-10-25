@@ -13,7 +13,7 @@ codeunit 50515 "BET FN Create Fashion Dim"
     /// <param name="FNDimName"></param>
     /// <param name="FNDimCodeCaption"></param>
     /// <param name="FNDimFilterCaption"></param>
-    procedure CreateFashionDimension(var BETFNFashionDimensions: Record "BET FN Fashion Dimensions"; FNDimCode: Code[20]; FNDimName: Text[30]; FNDimCodeCaption: Text[30]; FNDimFilterCaption: Text[30])
+    local procedure CreateFashionDimension(var BETFNFashionDimensions: Record "BET FN Fashion Dimensions"; FNDimCode: Code[20]; FNDimName: Text[30]; FNDimCodeCaption: Text[30]; FNDimFilterCaption: Text[30])
     begin
         BETFNFashionDimensions.Init();
         BETFNFashionDimensions.Validate(Code, FNDimCode);
@@ -26,7 +26,7 @@ codeunit 50515 "BET FN Create Fashion Dim"
     /// <summary>
     /// Creates fashion dimensions 1-7
     /// </summary>
-    procedure CreateFashionDimensions(FNDimID: Integer; FNDimCode: Code[20]; FNDimDesc: Text[50])
+    local procedure CreateFashionDimensions(FNDimID: Integer; FNDimCode: Code[20]; FNDimDesc: Text[50])
     var
         BETFNFashionDimension1: Record "BET FN Fashion Dimension 1";
         BETFNFashionDimension2: Record "BET FN Fashion Dimension 2";

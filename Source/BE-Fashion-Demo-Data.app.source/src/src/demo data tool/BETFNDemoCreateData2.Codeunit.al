@@ -6,7 +6,7 @@ codeunit 50501 "BET FN Demo Create Data 2"
         CreateFNDemoData(true);
     end;
 
-    procedure CreateFNDemoData(CheckStatus: Boolean)
+    local procedure CreateFNDemoData(CheckStatus: Boolean)
     var
         Dialog: Dialog;
         CreateFNDemoData_Lbl: label 'Creating BE-terna Fashion Demo Data...';

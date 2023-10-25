@@ -5,6 +5,25 @@ codeunit 50549 "BET FN Create EAN"
         CreateEANs();
     end;
 
+    /// <summary>
+    /// Creates BE-terna Fashion Demo EANs
+    /// </summary>
+    /// <param name="BETFNEAN"></param>
+    /// <param name="Code"></param>
+    /// <param name="ItemNo"></param>
+    /// <param name="VariantCode"></param>
+    /// <param name="UnitOfMeasure"></param>
+    /// <param name="ItemCategoryCode"></param>
+    /// <param name="SizeRun"></param>
+    /// <param name="Size"></param>
+    /// <param name="Season"></param>
+    /// <param name="Description"></param>
+    /// <param name="ColourCode"></param>
+    /// <param name="VendorItemNo"></param>
+    /// <param name="VendorNo"></param>
+    /// <param name="VendorColour"></param>
+    /// <param name="LabelType"></param>
+    /// <param name="Brand"></param>
     local procedure CreateEAN(var BETFNEAN: Record "BET FN EAN"; Code: Code[20]; ItemNo: Code[20]; VariantCode: Code[10]; UnitOfMeasure: Code[10]; ItemCategoryCode: Code[20];
     SizeRun: Code[10]; Size: Code[10]; Season: Code[10]; Description: Text[100]; ColourCode: Code[35]; VendorItemNo: Code[35]; VendorNo: Code[20]; VendorColour: Code[35]; LabelType: Code[10]; Brand: Code[10])
     var
@@ -33,6 +52,9 @@ codeunit 50549 "BET FN Create EAN"
         BETFNEAN.Insert(true);
     end;
 
+    /// <summary>
+    /// Creates fashion EANs
+    /// </summary>
     local procedure CreateEANs()
     var
         BETFNEAN: Record "BET FN EAN";

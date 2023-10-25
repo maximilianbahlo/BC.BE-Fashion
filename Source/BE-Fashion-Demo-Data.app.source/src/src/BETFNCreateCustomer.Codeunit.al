@@ -84,7 +84,7 @@ codeunit 50509 "BET FN Create Customer"
                 Customer.Validate("Payment Terms Code", PaymentTermsCode);
             1:
                 begin
-                    Customer."Customer Disc. Group" := DemoDataSetup.RetailCode;
+                    Customer."Customer Disc. Group" := DemoDataSetup.RetailCode();
                     Customer.Validate("Payment Terms Code", PaymentTermsCode);
                 end;
             2:
