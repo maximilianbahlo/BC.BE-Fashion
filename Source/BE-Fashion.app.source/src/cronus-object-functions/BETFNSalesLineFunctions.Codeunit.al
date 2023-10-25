@@ -864,7 +864,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
             SalesLine_PT."BET FN EAN Code" := '';
 
         GetEAN_FN(SalesLine_PT);
-
     end;
 
     procedure InitOutstandingAmount_FN(var SalesLine_PT: Record "Sales Line"; Currency_PT: Record Currency)
@@ -903,7 +902,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesLine_PT."BET FN FDim8" := Item_PT."BET FN FDim8";
         SalesLine_PT."BET FN FDim9" := Item_PT."BET FN FDim9";
         SalesLine_PT."BET FN FDim10" := Item_PT."BET FN FDim10";
-
     end;
 
     procedure CallSetIsInnerCompanyPosting(var SalesLine_PT: Record "Sales Line")
@@ -915,7 +913,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         // Set inner company fields
         SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
         InnercompanyPostingMgt_LC.SetIsInnerCompanyPostingOnSalesLine(SalesHeader_LT, SalesLine_PT, 1);
-
     end;
 
     procedure GetUnitPriceForReturnOrder(var SalesLine_PT: Record "Sales Line"; var IsHandled_P: Boolean)
@@ -926,7 +923,6 @@ codeunit 5079401 "BET FN Sales Line Functions"
         if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::"Return Order") and (SalesLine_PT."Variant Code" <> '') then
             if FindLastInvoicePrice_FN(SalesLine_PT) then
                 IsHandled_P := true;
-
     end;
 
     procedure TestStatusOpen(var SalesLine_PT: Record "Sales Line")

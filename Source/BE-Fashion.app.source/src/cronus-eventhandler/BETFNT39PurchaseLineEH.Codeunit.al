@@ -198,6 +198,15 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         end;
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", "OnBeforeValidateEvent", 'Variant Code', false, false)]
+    local procedure OnBeforeValidateVariant(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    var
+        BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
+    begin
+        // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+        BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Purchase Line", xRec, Rec, Rec.FieldNo("Variant Code"));
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", "OnAfterValidateEvent", 'Direct Unit Cost', false, false)]
     local procedure OnAfterValidateDirectUnitCost_FN(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     var

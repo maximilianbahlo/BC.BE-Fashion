@@ -201,6 +201,14 @@ codeunit 5407826 "BET FN T37SalesLineEH"
             ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnBeforeValidateEvent", 'Variant Code', false, false)]
+    local procedure OnBeforeValidateVariant(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
+    var
+        BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
+    begin
+        // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+        BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Sales Line", xRec, Rec, Rec.FieldNo("Variant Code"));
+    end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnAfterValidateEvent", 'Variant Code', false, false)]
     local procedure OnAfterValidateVariant_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)

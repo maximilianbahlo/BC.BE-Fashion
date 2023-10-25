@@ -60,12 +60,17 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             trigger OnValidate()
             var
                 TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
+                BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
                 IdentNoTypeDefaultNotAllowedErr: Label 'Ident No Type Default is not allowed.';
             begin
                 if "BET FN Size Run" <> '' then
                     if "BET FN Identification Nos Type" = "BET FN Identification Nos Type"::Default then
                         Error(IdentNoTypeDefaultNotAllowedErr);
 
+                // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+                BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Transfer Line", xRec, Rec, FieldNo("BET FN Size Run"));
+
+                // Set size run, size and colour or variant code
                 TransferLineFunctions_LC.GetVariant_FN(Rec);
             end;
         }
@@ -78,11 +83,17 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             trigger OnValidate()
             var
                 TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
+                BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
                 IdentNoTypeDefaultNotAllowedErr: Label 'Ident No Type Default is not allowed.';
             begin
                 if "BET FN Size" <> '' then
                     if "BET FN Identification Nos Type" = "BET FN Identification Nos Type"::Default then
                         Error(IdentNoTypeDefaultNotAllowedErr);
+
+                // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+                BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Transfer Line", xRec, Rec, FieldNo("BET FN Size"));
+
+                // Set size run, size and colour or variant code
                 TransferLineFunctions_LC.GetVariant_FN(Rec);
             end;
         }
@@ -95,12 +106,17 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             trigger OnValidate()
             var
                 TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
+                BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
                 IdentNoTypeDefaultNotAllowedErr: Label 'Ident No Type Default is not allowed.';
             begin
                 if "BET FN Colour" <> '' then
                     if "BET FN Identification Nos Type" = "BET FN Identification Nos Type"::Default then
                         Error(IdentNoTypeDefaultNotAllowedErr);
 
+                // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+                BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Transfer Line", xRec, Rec, FieldNo("BET FN Colour"));
+
+                // Set size run, size and colour or variant code
                 TransferLineFunctions_LC.GetVariant_FN(Rec);
             end;
         }

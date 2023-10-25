@@ -137,14 +137,21 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             var
                 PurchaseHeader_LT: Record "Purchase Header";
                 PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+                BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
                 xVarCode_L: Code[10];
             begin
                 if (xRec."BET FN Size Run" <> "BET FN Size Run") and ("BET FN Size Run" <> '') then
                     TestField("BET FN Size", '');
 
+                // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+                BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Purchase Line", xRec, Rec, FieldNo("BET FN Size Run"));
+
+                // Set size run, size and colour or variant code
                 xVarCode_L := "Variant Code";
                 GetPurchHeader_BETFN(PurchaseHeader_LT, Rec);
                 PurchaseLineFunctions_LC.VerifyFashionAttributes_FN(Rec, PurchaseHeader_LT, FieldNo("BET FN Size Run"));
+
+                // run price calculation
                 if xVarCode_L <> "Variant Code" then
                     UpdateDirectUnitCost(FieldNo("BET FN Size Run"));
             end;
@@ -190,13 +197,18 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             var
                 PurchaseHeader_LT: Record "Purchase Header";
                 PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+                BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
                 xVarCode_L: Code[10];
             begin
-                // BEDAV CLI 14.08.15, USC 08.11.15 ..
-                GetPurchHeader_BETFN(PurchaseHeader_LT, Rec);
+                // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+                BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Purchase Line", xRec, Rec, FieldNo("BET FN Size"));
 
+                // Set size run, size and colour or variant code
+                GetPurchHeader_BETFN(PurchaseHeader_LT, Rec);
                 xVarCode_L := "Variant Code";
                 PurchaseLineFunctions_LC.VerifyFashionAttributes_FN(Rec, PurchaseHeader_LT, FieldNo("BET FN Size"));
+
+                // run price calculation
                 if xVarCode_L <> "Variant Code" then
                     UpdateDirectUnitCost(FieldNo("BET FN Size"));
             end;
@@ -239,14 +251,21 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             var
                 PurchaseHeader_LT: Record "Purchase Header";
                 PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+                BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
                 xVarCode_L: Code[10];
             begin
                 if (CurrFieldNo = FieldNo("BET FN Colour")) and ("BET FN Colour" <> xRec."BET FN Colour") then
                     PurchaseLineFunctions_LC.ColourMgmt_FN(Rec);
 
+                // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+                BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Purchase Line", xRec, Rec, FieldNo("BET FN Colour"));
+
+                // Set size run, size and colour or variant code
                 xVarCode_L := "Variant Code";
                 GetPurchHeader_BETFN(PurchaseHeader_LT, Rec);
                 PurchaseLineFunctions_LC.VerifyFashionAttributes_FN(Rec, PurchaseHeader_LT, FieldNo("BET FN Colour"));
+
+                // run price calculation
                 if xVarCode_L <> "Variant Code" then
                     UpdateDirectUnitCost(FieldNo("BET FN Colour"));
             end;

@@ -110,7 +110,12 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             trigger OnValidate()
             var
                 SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+                BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
             begin
+                // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+                BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Sales Line", xRec, Rec, FieldNo("BET FN Size Run"));
+
+                // Set size run, size and colour or variant code
                 SalesLineFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Size Run"));
             end;
         }
@@ -123,7 +128,12 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             trigger OnValidate()
             var
                 SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+                BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
             begin
+                // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+                BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Sales Line", xRec, Rec, FieldNo("BET FN Size"));
+
+                // Set size run, size and colour or variant code
                 SalesLineFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Size"));
             end;
         }
@@ -146,7 +156,12 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             trigger OnValidate()
             var
                 SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+                BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
             begin
+                // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+                BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Sales Line", xRec, Rec, FieldNo("BET FN Colour"));
+                
+                // Set size run, size and colour or variant code
                 SalesLineFunctions_LC.VerifyFashionAttributes_FN(Rec, FieldNo("BET FN Colour"));
             end;
         }

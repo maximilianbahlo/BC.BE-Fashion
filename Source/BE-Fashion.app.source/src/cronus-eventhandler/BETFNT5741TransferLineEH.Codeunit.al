@@ -36,6 +36,16 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
         TransferLineFunctions_LC.OnAfterValidateItemNo_FN(Rec, xRec, CurrFieldNo);
     end;
 
+
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Line", "OnBeforeValidateEvent", 'Variant Code', false, false)]
+    local procedure OnBeforeValidateVariant(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line"; CurrFieldNo: Integer)
+    var
+        BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
+    begin
+        // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+        BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Transfer Line", xRec, Rec, Rec.FieldNo("Variant Code"));
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", "OnAfterValidateEvent", 'Variant Code', false, false)]
     local procedure OnAfterValidateVariantCode(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
     var

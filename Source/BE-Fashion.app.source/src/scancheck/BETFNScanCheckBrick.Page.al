@@ -52,8 +52,14 @@ page 5407685 "BET FN Scan Check Brick"
                         BETFNWhseRcptFrMgt: Codeunit "BET FN Whse. Rcpt. Fr. Mgt.";
                         Barcode_L: Code[20];
                         Line_L: Integer;
+                        IsHandled: Boolean;
                     begin
+                        OnBeforeScan(Rec, Value, Cancel_G, LineView_G, IsHandled);
+                        if IsHandled then
+                            exit;
+
                         Barcode_L := Value;
+
 
                         Clear(ScanCheckMgt_LC);
                         Line_L := ScanCheckMgt_LC.ControlScan(Barcode_L, Cancel_G, Qty_G, ScanCheckHeader_GT);
@@ -62,6 +68,8 @@ page 5407685 "BET FN Scan Check Brick"
                                 Rec := ScanCheckLine_LT;
                             BETFNWhseRcptFrMgt.UpdateScanLinesFromWhseRcptPackage(Rec, TempBETFNScanCheckLine);
                         end;
+
+                        OnAfterScan(Rec, Value, Cancel_G, LineView_G, Line_L, IsHandled);
 
                         Cancel_G := false;
                         CurrPage.Update(false);
@@ -1016,5 +1024,15 @@ page 5407685 "BET FN Scan Check Brick"
         ShowFinishAndPost := not ScanCheckHeader_GT."Scan Finished";
         ShowReopen := ScanCheckHeader_GT."Scan Finished" and not ScanCheckHeader_GT."Document Posted";
         ShowApprove_G := ScanCheckHeader_GT."Approval needed" and not ScanCheckHeader_GT."Document is approved";
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeScan(var BETFNScanCheckLine: Record "BET FN Scan Check Line"; Value: Text; Cancel_G: Boolean; LineView_G: Option; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterScan(var BETFNScanCheckLine: Record "BET FN Scan Check Line"; Value: Text; Cancel_G: Boolean; LineView_G: Option; var Line_L: Integer; var IsHandled: Boolean)
+    begin
     end;
 }
