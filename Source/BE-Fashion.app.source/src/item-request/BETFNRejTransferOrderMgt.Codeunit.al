@@ -18,8 +18,8 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
 
     local procedure "Code"(var TransferHeader: Record "Transfer Header")
     var
-        InTransitQtyExitsErr: Label 'Transfer Order %1 can not be cancelled becasue there are quantity in transit!.', Comment = '%1: Transfer order no';
-        NotRejectedErr: Label 'Transfer Order Type %1 can not be cancelled.', Comment = '%1: Transfer order type';
+        InTransitQtyExitsErr: Label 'Transfer Order %1 cannot be cancelled because there are quantites in transit!', Comment = '%1: Transfer order no';
+        NotRejectedErr: Label 'Transfer Order Type %1 cannot be cancelled.', Comment = '%1: Transfer order type';
     begin
         if CheckTransferOrderInTransitQtyExists(TransferHeader) then
             Error(InTransitQtyExitsErr, TransferHeader."No.");
@@ -47,10 +47,10 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         ReleaseTransferDocument: Codeunit "Release Transfer Document";
-        RejectTransferOrderMsg: Label 'Rejection of the transfer order is in process';
-        RejectTransferOrderCompletelyQst: Label 'Are you sure to reject the transfer %1 order completely?', Comment = '%1';
-        RejectTransferOrderPartlyQst: Label 'Are you sure to reject the transfer order %1 partly?', Comment = '%1';
-        QtyTooHighErr: Label 'The quantity (%1) of the Transfer Line %2 is higher than the quantity (%3) on the Item Request Line %4. Thats not allowed!', Comment = '%1; %2; %3; %4';
+        RejectTransferOrderMsg: Label 'Rejection of the transfer order is in process.';
+        RejectTransferOrderCompletelyQst: Label 'Are you sure you want to reject the transfer %1 order completely?', Comment = '%1';
+        RejectTransferOrderPartlyQst: Label 'Are you sure you want to reject the transfer order %1 partly?', Comment = '%1';
+        QtyTooHighErr: Label 'The quantity (%1) of the Transfer Line %2 is higher than the quantity (%3) on the Item Request Line %4. That is not allowed!', Comment = '%1; %2; %3; %4';
     begin
 
 

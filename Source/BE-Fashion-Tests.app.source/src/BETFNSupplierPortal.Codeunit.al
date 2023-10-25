@@ -279,7 +279,7 @@ codeunit 92037 "BET FN Supplier Portal"
         BETFNPackagePreSetup."Whse. Receipt Package Nos." := WhseRcptPackageTxt;
         CreateNoSeries(WhseRcptPackageTxt, true, false, 'WP0000000001');
 
-        BETFNPackagePreSetup."Whse. Receipt Package Nos." := WhseRcptFreightTxt;
+        BETFNPackagePreSetup."Whse. Receipt Freight Nos." := WhseRcptFreightTxt;
         CreateNoSeries(WhseRcptFreightTxt, true, false, 'WF0000000001');
 
         // Other settings

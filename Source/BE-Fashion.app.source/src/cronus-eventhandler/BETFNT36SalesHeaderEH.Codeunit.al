@@ -99,7 +99,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.UpdateShiptoCountryRegionCodeOnSalesLines(Rec, xRec, CurrFieldNo);
 
         // [cronus-object-functions] Update "Ship-to Country/Region Code" on Warehouse Shipment Header.
-        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, CurrFieldNo);
+        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, Rec.FieldNo("Ship-to Country/Region Code"));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Document Date', false, false)]
@@ -140,7 +140,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.UpdateShipToCodeOnSalesLines(Rec, xRec, CurrFieldNo);
 
         // [cronus-object-functions] Update "Ship-to Code" on Warehouse Shipment Header.
-        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, CurrFieldNo);
+        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, Rec.FieldNo("Ship-to Code"));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Due Date', false, false)]
@@ -335,7 +335,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         BETFNWhseShptHdrFuncs: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
         // [cronus-object-functions] Update "Ship-to Address" on Warehouse Shipment Header.
-        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, CurrFieldNo);
+        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, Rec.FieldNo("Ship-to Address"));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Ship-to Address 2', false, false)]
@@ -344,7 +344,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         BETFNWhseShptHdrFuncs: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
         // [cronus-object-functions] Update "Ship-to Address 2" on Warehouse Shipment Header.
-        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, CurrFieldNo);
+        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, Rec.FieldNo("Ship-to Address 2"));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Ship-to Name', false, false)]
@@ -353,7 +353,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         BETFNWhseShptHdrFuncs: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
         // [cronus-object-functions] Update "Ship-to Name" on Warehouse Shipment Header.
-        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, CurrFieldNo);
+        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, Rec.FieldNo("Ship-to Name"));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Ship-to Name 2', false, false)]
@@ -362,7 +362,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         BETFNWhseShptHdrFuncs: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
         // [cronus-object-functions] Update "Ship-to Name 2" on Warehouse Shipment Header.
-        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, CurrFieldNo);
+        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, Rec.FieldNo("Ship-to Name 2"));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Ship-to Contact', false, false)]
@@ -371,7 +371,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         BETFNWhseShptHdrFuncs: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
         // [cronus-object-functions] Update "Ship-to Contact" on Warehouse Shipment Header.
-        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, CurrFieldNo);
+        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, Rec.FieldNo("Ship-to Contact"));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Ship-to City', false, false)]
@@ -380,7 +380,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         BETFNWhseShptHdrFuncs: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
         // [cronus-object-functions] Update "Ship-to City" on Warehouse Shipment Header.
-        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, CurrFieldNo);
+        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, Rec.FieldNo("Ship-to City"));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Ship-to County', false, false)]
@@ -389,7 +389,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         BETFNWhseShptHdrFuncs: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
         // [cronus-object-functions] Update "Ship-to County" on Warehouse Shipment Header.
-        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, CurrFieldNo);
+        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, Rec.FieldNo("Ship-to County"));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Ship-to Post Code', false, false)]
@@ -398,7 +398,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         BETFNWhseShptHdrFuncs: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
         // [cronus-object-functions] Update "Ship-to Post Code" on Warehouse Shipment Header.
-        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, CurrFieldNo);
+        BETFNWhseShptHdrFuncs.UpdateWarehouseShipmentAddress(Rec, Rec.FieldNo("Ship-to Post Code"));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Sell-to Address', false, false)]

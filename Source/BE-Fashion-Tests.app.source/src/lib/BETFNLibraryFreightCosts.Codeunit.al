@@ -81,7 +81,7 @@ codeunit 92027 "BET FN Library - Freight Costs"
         OnBeforeValidateResources(Resource, IsHandled);
         if not IsHandled then begin
             Resource.Get(ShippingAgent."BET FN Resource No");
-            Resource.Validate("Gen. Prod. Posting Group", 'BET FN HANDEL');
+            Resource.Validate("Gen. Prod. Posting Group", 'HANDEL');
             Resource.Validate("VAT Prod. Posting Group", 'VAT19');
             Resource.Modify(true);
         end;

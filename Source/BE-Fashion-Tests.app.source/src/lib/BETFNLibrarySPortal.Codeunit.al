@@ -1,15 +1,19 @@
 codeunit 92038 "BET FN Library - S. Portal"
 {
-    Subtype = Test;
-    TestPermissions = Disabled;
-
     procedure SetVendorNoInUserSetup(Vendor: Record Vendor)
     var
         UserSetup: Record "User Setup";
     begin
-        UserSetup.Get(UserId);
-        UserSetup."BET FN Vendor No." := Vendor."No.";
-        UserSetup.Modify();
+        if UserSetup.Get(UserId) then begin
+            UserSetup."BET FN Vendor No." := Vendor."No.";
+            UserSetup.Modify();
+        end
+        else begin
+            UserSetup.Init();
+            UserSetup.Validate("User ID", UserId);
+            UserSetup."BET FN Vendor No." := Vendor."No.";
+            UserSetup.Insert(true);
+        end;
     end;
 
     procedure CreatePackagePreacquisition(var BETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header"; AllowOvership: Boolean)

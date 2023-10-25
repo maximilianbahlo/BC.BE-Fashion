@@ -34,7 +34,7 @@ codeunit 92001 "BET FN Library - Inventory"
             Item."Description 2" := CopyStr(LibraryRandom.RandText(MaxStrLen(Item."Description 2")), 1, MaxStrLen(Item."Description 2"));
 
             // Fashion AG Buchungsgruppen
-            Item.Validate("Gen. Prod. Posting Group", 'BET FN HANDEL');
+            Item.Validate("Gen. Prod. Posting Group", 'HANDEL');
             Item.Validate("VAT Prod. Posting Group", 'VAT19');
             Item.Validate("VAT Bus. Posting Gr. (Price)", 'NATIONAL');
             Item.Validate("Inventory Posting Group", '1');
