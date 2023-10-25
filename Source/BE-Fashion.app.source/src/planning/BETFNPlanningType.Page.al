@@ -109,6 +109,15 @@ page 5138649 "BET FN Planning Type"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Calculation Type.';
+
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '23.0';
+                    ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+                }
+                field("Type of Calculation"; Rec."Type of Calculation")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Calculation Type.';
                 }
             }
         }
