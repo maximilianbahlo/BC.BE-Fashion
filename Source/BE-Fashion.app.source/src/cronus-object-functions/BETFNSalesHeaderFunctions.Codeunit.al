@@ -429,7 +429,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
         // beterna KWE 20.08.2019
         // validate "Valuta Days"
         // Übernommen aus TAB36 "Sales Header" Document Date - OnValidate().
-        if SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type"::Order then
+        if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order then
             SalesHeader_PT.Validate(SalesHeader_PT."BET FN Value Date Days");
     end;
 
