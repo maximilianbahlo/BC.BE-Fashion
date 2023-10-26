@@ -107,7 +107,12 @@ table 5079311 "BET FN Distribution Hdr Purch"
             begin
                 Clear(ItemDistributionMgt_LC);
 
-                if "size run" <> xRec."Size Run" then
+                if (Rec."size run" <> xRec."Size Run")
+                and (Rec."Item No." <> '')
+                and (Rec."Size Run" <> '')
+                and (Rec.Colour <> '')
+                and (Rec."Distribute from Location Code" <> '')
+                then
                     ItemDistributionMgt_LC.CreateDistrLines(Rec);
             end;
         }
@@ -124,7 +129,12 @@ table 5079311 "BET FN Distribution Hdr Purch"
             begin
                 Clear(ItemDistributionMgt_LC);
 
-                if Colour <> xRec.Colour then
+                if (Colour <> xRec.Colour)
+                and (Rec."Item No." <> '')
+                and (Rec."Size Run" <> '')
+                and (Rec.Colour <> '')
+                and (Rec."Distribute from Location Code" <> '')
+                then
                     ItemDistributionMgt_LC.CreateDistrLines(Rec);
             end;
         }
@@ -140,7 +150,12 @@ table 5079311 "BET FN Distribution Hdr Purch"
             begin
                 Clear(ItemDistributionMgt_LC);
 
-                if "Distribute from Location Code" <> xRec."Distribute from Location Code" then
+                if ("Distribute from Location Code" <> xRec."Distribute from Location Code")
+                and (Rec."Item No." <> '')
+                and (Rec."Size Run" <> '')
+                and (Rec.Colour <> '')
+                and (Rec."Distribute from Location Code" <> '')
+                then
                     ItemDistributionMgt_LC.CreateDistrLines(Rec);
             end;
         }
