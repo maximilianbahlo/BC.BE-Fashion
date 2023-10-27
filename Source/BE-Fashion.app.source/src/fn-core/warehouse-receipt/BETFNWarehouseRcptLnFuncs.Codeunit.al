@@ -146,12 +146,18 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
                         // if OverShipAllowed_G then begin
                         if WarehouseReceiptHeader_LT."BET FN Allowance Overship" then begin
                             // ...beterna CLI 09.08.19
-                            WarehouseReceiptLine_PT.Quantity := WarehouseReceiptLine_PT."Qty. to Receive" + WarehouseReceiptLine_PT."Qty. Received";
-                            WarehouseReceiptLine_PT."Qty. Outstanding" := WarehouseReceiptLine_PT.Quantity - WarehouseReceiptLine_PT."Qty. Received";
-                            WarehouseReceiptLine_PT."Qty. (Base)" := CalcBaseQty(WarehouseReceiptLine_PT, WarehouseReceiptLine_PT.Quantity);
-                            WarehouseReceiptLine_PT."Qty. Outstanding (Base)" := CalcBaseQty(WarehouseReceiptLine_PT, WarehouseReceiptLine_PT."Qty. Outstanding");
-                            ChangeOutstandQty_FN(WarehouseReceiptLine_PT);
-                            WarehouseReceiptLine_PT."BET FN Change Outstanding Qty" := true;
+
+                            IsHandled := false;
+                            OnBeforeOvershipPurchaseOrderLine(WarehouseReceiptLine_PT, xWarehouseReceiptLine_PT, CurrFieldNo_P, IsHandled);
+
+                            if not IsHandled then begin
+                                WarehouseReceiptLine_PT.Quantity := WarehouseReceiptLine_PT."Qty. to Receive" + WarehouseReceiptLine_PT."Qty. Received";
+                                WarehouseReceiptLine_PT."Qty. Outstanding" := WarehouseReceiptLine_PT.Quantity - WarehouseReceiptLine_PT."Qty. Received";
+                                WarehouseReceiptLine_PT."Qty. (Base)" := CalcBaseQty(WarehouseReceiptLine_PT, WarehouseReceiptLine_PT.Quantity);
+                                WarehouseReceiptLine_PT."Qty. Outstanding (Base)" := CalcBaseQty(WarehouseReceiptLine_PT, WarehouseReceiptLine_PT."Qty. Outstanding");
+                                ChangeOutstandQty_FN(WarehouseReceiptLine_PT);
+                                WarehouseReceiptLine_PT."BET FN Change Outstanding Qty" := true;
+                            end;
                         end;
                     end;
                 end;
@@ -217,7 +223,14 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         ReleasePurchDocument_LC: Codeunit "Release Purchase Document";
         PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
         IsToRelease_L: Boolean;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeChangeOutstandQty_FN(WarehouseReceiptLine_PT, IsHandled);
+
+        if IsHandled then
+            exit;
+
         // beterna CLI 30.07.19 aus TAB7317 "Warehouse Receipt Line"
         if (WarehouseReceiptLine_PT."Source Type" = 39) and (WarehouseReceiptLine_PT."Source Subtype" = 1) then begin
             Clear(PurchLine_LT);
@@ -408,6 +421,16 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckQuantities_FN(WarehouseReceiptLine: Record "Warehouse Receipt Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeChangeOutstandQty_FN(WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOvershipPurchaseOrderLine(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; CurrFieldNo_P: Integer; var IsHandled: Boolean)
     begin
     end;
 }

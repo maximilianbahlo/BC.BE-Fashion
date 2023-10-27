@@ -467,10 +467,18 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         QtyToReceive_L: Decimal;
         SourceQty_L: Decimal;
         AtLeastOneLineCorrected_L: Boolean;
+        IsHandled: Boolean;
     begin
         // beterna SKe 10.05.2019 - aus COD90
         // Überlieferte Menge aktualisieren
         if (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order) then begin
+            IsHandled := false;
+
+            OnBeforeOvershipQtyCorrection_FN(PurchaseHeader_PT, IsHandled);
+
+            if IsHandled then
+                exit;
+
             PurchaseLine_LT.Reset();
             PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
             PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
@@ -618,5 +626,9 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
             Error(NoSuppressCommitErr);
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOvershipQtyCorrection_FN(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
 }
 
