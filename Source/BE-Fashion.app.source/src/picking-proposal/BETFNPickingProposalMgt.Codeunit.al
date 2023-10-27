@@ -1399,7 +1399,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingProposalPreselection_LT."Shipment Date" := SalesHeader_LT."Shipment Date";
             PickingProposalPreselection_LT."Sell-to Customer No." := PickingProposalPreselDet_LT."Sell-to Customer No.";
             Customer_LT.Get(PickingProposalPreselection_LT."Sell-to Customer No.");
-            PickingProposalPreselection_LT."Sell-to Name" := Customer_LT.Name;
+            PickingProposalPreselection_LT."Sell-to Name" := CopyStr(Customer_LT.Name, 1, MaxStrLen(PickingProposalPreselection_LT."Sell-to Name"));
             PickingProposalPreselection_LT."Customer Group" := Customer_LT."BET FN Customer Group";    // beterna MTH 26.09.18
 
             PickingProposalPreselection_LT."Shipping Agent" := SalesHeader_LT."Shipping Agent Code";
