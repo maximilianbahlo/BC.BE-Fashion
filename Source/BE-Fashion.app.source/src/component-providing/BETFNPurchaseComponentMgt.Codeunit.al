@@ -947,7 +947,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
                 BETFNPurchaseComponentLine."Component Quantity" := BOMComponent."Quantity per";
                 BETFNPurchaseComponentLine."Original Component Quantity" := BETFNPurchaseComponentLine."Component Quantity";
                 BETFNPurchaseComponentLine.Validate("Component Quantity");
-                OnBeforeModifyPurchaseComponentLineWithBomComponent(BETFNPurchaseComponentLine, BOMComponent, PurchaseLine);
+                OnBeforeModifyPurchaseComponentLineWithBomComponent2(BETFNPurchaseComponentLine, BOMComponent, PurchaseLine);
                 BETFNPurchaseComponentLine.Modify();
             end;
 
@@ -985,8 +985,14 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     begin
     end;
 
+    [Obsolete('Replaced by OnBeforeModifyPurchaseComponentLineWithBomComponent2. Parameter missing VAR', '23.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyPurchaseComponentLineWithBomComponent(PurchaseComponentLine: Record "BET FN Purchase Component Line"; BomComponent: Record "BOM Component"; PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPurchaseComponentLineWithBomComponent2(var PurchaseComponentLine: Record "BET FN Purchase Component Line"; BomComponent: Record "BOM Component"; PurchaseLine: Record "Purchase Line")
     begin
     end;
 

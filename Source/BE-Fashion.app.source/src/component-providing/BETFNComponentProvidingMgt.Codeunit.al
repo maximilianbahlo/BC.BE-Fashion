@@ -35,6 +35,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         PurchaseComponentLine_LT.SetRange("Vendor Component Location Code", ComponentProvidingHeader_PT."Vendor Component Location Code");
         PurchaseComponentLine_LT.SetRange("In Providing Document", false);
         PurchaseComponentLine_LT.SetFilter("Outstanding Quantity (Base)", '<>%1', 0);
+        OnAfterFilterPurchComponentLine(PurchaseComponentLine_LT, ComponentProvidingHeader_PT);
         PurchaseComponentLine_LT.FilterGroup(0);
 
         Clear(GetPurchaseComponentLines_LP);
@@ -417,6 +418,11 @@ codeunit 5407731 "BET FN Component Providing Mgt"
                 exit(false);
         end else
             exit(true);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterPurchComponentLine(var BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr")
+    begin
     end;
 }
 
