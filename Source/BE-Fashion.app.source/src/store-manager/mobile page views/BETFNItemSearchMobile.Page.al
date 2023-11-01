@@ -644,17 +644,17 @@ page 5407555 "BET FN Item Search Mobile"
                     BETFNMobileInventoryMatrix: Page "BET FN Mobile Inventory Matrix";
                 begin
                     Clear(BETFNMobileInventoryMatrix);
-                    BETFNMobileInventoryMatrix.SetItemFilter(ItemSearch_GT."Item No.");
+                    BETFNMobileInventoryMatrix.SetItemFilter(Rec."Item No.");
                     BETFNMobileInventoryMatrix.SetOnlyItemWithInv(true);
                     BETFNMobileInventoryMatrix.SetSkipSales(true);
                     BETFNMobileInventoryMatrix.SetSkipPurchases(true);
 
-                    if ItemSearch_GT."Location Filter" <> '' then
-                        BETFNMobileInventoryMatrix.SetLocationFilter(CopyStr(ItemSearch_GT."Location Filter", 1, 250));
-                    if ItemSearch_GT."Colour Filter" <> '' then
-                        BETFNMobileInventoryMatrix.SetColourFilter(CopyStr(ItemSearch_GT."Colour Filter", 1, 250));
-                    if ItemSearch_GT."Size Run Filter" <> '' then
-                        BETFNMobileInventoryMatrix.SetSizeRunFilter(CopyStr(ItemSearch_GT."Size Run Filter", 1, 250));
+                    if Rec."Location Filter" <> '' then
+                        BETFNMobileInventoryMatrix.SetLocationFilter(CopyStr(Rec."Location Filter", 1, 250));
+                    if Rec."Colour Filter" <> '' then
+                        BETFNMobileInventoryMatrix.SetColourFilter(CopyStr(Rec."Colour Filter", 1, 250));
+                    if Rec."Size Run Filter" <> '' then
+                        BETFNMobileInventoryMatrix.SetSizeRunFilter(CopyStr(Rec."Size Run Filter", 1, 250));
                     BETFNMobileInventoryMatrix.Run();
                 end;
             }
