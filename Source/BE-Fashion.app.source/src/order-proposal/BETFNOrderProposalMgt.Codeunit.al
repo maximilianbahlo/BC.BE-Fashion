@@ -29,7 +29,12 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
     procedure CreateReplenishmentDoc(var OrderProposalHeader_PT: Record "BET FN Order Proposal Header")
     var
         OrderProposalLine_LT: Record "BET FN Order Proposal Line";
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateReplenishmentDoc(OrderProposalHeader_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         OrderProposalHeader_PT.TestField(OrderProposalHeader_PT."No.");
         OrderProposalHeader_PT.TestField(OrderProposalHeader_PT."Replenishment Date");
         if not Confirm(CreateReplenishmentDocumentsQst, true, OrderProposalHeader_PT."No.") then
@@ -145,6 +150,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
             PurchHeader_PT.Validate("BET FN Order Type Variable", ProvidingSetup_LT."Purch. Component Order Type");
         end;
         // ...beterna MTH 17.08.18
+        OnBeforeModifyPurchaseHeader(PurchHeader_PT, OrderProposalLine_PT);
         PurchHeader_PT.Modify(true);
     end;
 
@@ -164,6 +170,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         PurchaseLine_LT.Validate("Variant Code", OrderProposalLine_PT."Variant Code");
         PurchaseLine_LT.Validate("Location Code", OrderProposalLine_PT."Location Code");
         PurchaseLine_LT.Validate(Quantity, OrderProposalLine_PT."Replenishment Qty.");
+        OnBeforeModifyPurchaseLine(PurchaseLine_LT, PurchHeader_PT, OrderProposalLine_PT);
         PurchaseLine_LT.Modify(true);
     end;
 
@@ -176,7 +183,12 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         Window_L: Dialog;
         i: Integer;
         SumLineNo_L: Integer;
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateOrderProposal(OrderProposalHeader_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         OrderProposalHeader_PT.TestField(OrderProposalHeader_PT."No.");
         OrderProposalHeader_PT.TestField(OrderProposalHeader_PT."Sales Orders until Ship.-Date");
         OrderProposalHeader_PT.TestField(OrderProposalHeader_PT."Purch.-Orders until Rcpt.-Date");
@@ -190,7 +202,11 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
             Window_L.Update(1, AllItemsInSalesOrdersLbl);
             Window_L.Update(2, SalesOrderQuantityLbl + ', ' + InventoryLbl);
         end;
-        BuildBuffer(OrderProposalHeader_PT, TempOrderProposalLine_LTT);
+
+        IsHandled := false;
+        OnBeforeBuildBuffer(OrderProposalHeader_PT, TempOrderProposalLine_LTT, IsHandled);
+        if not IsHandled then
+            BuildBuffer(OrderProposalHeader_PT, TempOrderProposalLine_LTT);
 
         Window_L.Update(2, OutstandingQtyPurchOrderLbl + ', ' + OutstandingQtyProductionOrderLbl + ', ' + OutstandingQtyAdviceLbl);
         TempOrderProposalLine_LTT.SetCurrentKey("Item No.", Colour, "Size Run", "Size Sequence", "Location Code");
@@ -512,7 +528,13 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
     procedure GetPurchCompQty(OrderProposalLine_PT: Record "BET FN Order Proposal Line"; ToDate_P: Date): Decimal
     var
         PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
+        IsHandled: Boolean;
+        PurchCompQty: Decimal;
     begin
+        OnBeforeGetPurchCompQty(OrderProposalLine_PT, ToDate_P, PurchCompQty, IsHandled);
+        if IsHandled then
+            exit(PurchCompQty);
+
         // beterna MTH 17.08.18
         PurchaseComponentLine_LT.Reset();
         PurchaseComponentLine_LT.SetCurrentKey("Item No.", "Variant Code", "Providing Date");
@@ -536,6 +558,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         SalesLine_PT.SetRange("Variant Code", OrderProposalLine_PT."Variant Code");
         SalesLine_PT.SetRange("Location Code", OrderProposalLine_PT."Location Code");
         SalesLine_PT.SetRange("Shipment Date", 0D, ToDate_P);
+        OnAfterSetFilter37(SalesLine_PT, OrderProposalLine_PT, ToDate_P);
     end;
 
     procedure SetFilter39(var PurchaseLine_PT: Record "Purchase Line"; OrderProposalLine_PT: Record "BET FN Order Proposal Line"; ToDate_P: Date)
@@ -548,6 +571,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         PurchaseLine_PT.SetRange("Variant Code", OrderProposalLine_PT."Variant Code");
         PurchaseLine_PT.SetRange("Location Code", OrderProposalLine_PT."Location Code");
         PurchaseLine_PT.SetRange("Expected Receipt Date", 0D, ToDate_P);
+        OnAfterSetFilter39(PurchaseLine_PT, OrderProposalLine_PT, ToDate_P);
     end;
 
     procedure SetFilter5079407(var AdviceLine_PT: Record "BET FN Advice Line"; OrderProposalLine_PT: Record "BET FN Order Proposal Line"; ToDate_P: Date)
@@ -560,6 +584,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         AdviceLine_PT.SetRange(Size, OrderProposalLine_PT.Size);
         AdviceLine_PT.SetRange("Location Code", OrderProposalLine_PT."Location Code");
         AdviceLine_PT.SetRange("Expected Receipt Date", 0D, ToDate_P);
+        OnAfterSetFilter5079407(AdviceLine_PT, OrderProposalLine_PT, ToDate_P);
     end;
 
     procedure ShowOrders(OrderProposalHeader_PT: Record "BET FN Order Proposal Header")
@@ -624,5 +649,51 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                 OrderProposalLine_LT.Delete(true);
             until OrderProposalLine_PT.Next() = 0;
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateReplenishmentDoc(var BETFNOrderProposalHeader: Record "BET FN Order Proposal Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateOrderProposal(var BETFNOrderProposalHeader: Record "BET FN Order Proposal Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeBuildBuffer(var BETFNOrderProposalHeader: Record "BET FN Order Proposal Header"; var TempBETFNOrderProposalLine: Record "BET FN Order Proposal Line" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetFilter39(var PurchaseLine: Record "Purchase Line"; BETFNOrderProposalLine: Record "BET FN Order Proposal Line"; ToDate: Date)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetFilter37(var SalesLine: Record "Sales Line"; BETFNOrderProposalLine: Record "BET FN Order Proposal Line"; ToDate: Date)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetFilter5079407(var BETFNAdviceLine: Record "BET FN Advice Line"; BETFNOrderProposalLine: Record "BET FN Order Proposal Line"; ToDate: Date)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetPurchCompQty(var BETFNOrderProposalLine: Record "BET FN Order Proposal Line"; ToDate: Date; var PurchCompQty: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPurchaseLine(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; BETFNOrderProposalLine: Record "BET FN Order Proposal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPurchaseHeader(var PurchaseHeader: Record "Purchase Header"; BETFNOrderProposalLine: Record "BET FN Order Proposal Line")
+    begin
+    end;
+
 }
 
