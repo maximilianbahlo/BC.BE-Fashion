@@ -140,6 +140,7 @@ report 5407507 "BET FN Package Label"
                 FormatAddress_LC: Codeunit "BET FN Format Address Funcs";
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                BETFNICDSShipmentMgt: Codeunit "BET FN ICDS Shipment Mgt.";
                 VatIdNoLbl: Label 'VAT-ID No.: ';
                 PackageFromLbl: Label 'Package %1 of %2', Comment = '%1 %2';
             begin
@@ -168,15 +169,16 @@ report 5407507 "BET FN Package Label"
                     WhseShipmentHeader_GT."BET FN Destination Type"::Customer:
                         begin
                             Customer_GT.Get(WhseShipmentHeader_GT."BET FN Destination No");
-                            Name_G := Customer_LT.Name;
+                            Name_G := CopyStr(Customer_GT.Name, 1, 50);
                         end;
                     WhseShipmentHeader_GT."BET FN Destination Type"::Location:
                         begin
                             Location_LT.Get(WhseShipmentHeader_GT."BET FN Destination No");
-                            Name_G := Location_LT.Name;
+                            Name_G := CopyStr(Location_LT.Name, 1, 50);
                         end;
                 end;
                 //...BEDAV LT 09.07.15
+                BETFNICDSShipmentMgt.SetFinalCustomerNoInPackageLabel(WhseShipmentHeader_GT, CustomerNo_G, Name_G);
 
                 CompanyInfo_GT.Get();
                 FormatAddr.Company(CompanyAddr_G, CompanyInfo_GT);

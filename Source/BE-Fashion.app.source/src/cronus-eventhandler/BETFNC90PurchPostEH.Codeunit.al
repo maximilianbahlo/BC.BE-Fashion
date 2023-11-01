@@ -8,6 +8,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
     local procedure OnBeforePostPurchaseDoc_FN(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean; CommitIsSupressed: Boolean; var HideProgressWindow: Boolean; var ItemJnlPostLine: Codeunit "Item Jnl.-Post Line"; var IsHandled: Boolean)
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
+        BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
     begin
         // [fn-core] Show error if cronus posting codeunit is used without commit.
         PurchPostFunctions_LC.ShowNoSuppressCommitError(CommitIsSupressed);
@@ -20,6 +21,9 @@ codeunit 5407796 "BET FN C90PurchPostEH"
 
         // [cronus-object-functions] Prüfen ob alle Artikelzeilen zu einer Lieferung/Rücklieferung gehören.
         PurchPostFunctions_LC.CheckPurchaseInvoiceOrCRMemoItemWithoutShipment_FN(PurchaseHeader);
+
+        // [ic-drop-shipping]
+        BETFNICDSSalesMgt.PostSalesReturnBeforePurchaseReturn(PurchaseHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnAfterPostPurchaseDoc", '', false, false)]
@@ -293,6 +297,14 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         // [consignment] fill item ledger entry on EDI Export Entry
         if ReturnShptLine.Type = ReturnShptLine.Type::Item then
             BETFNConsignmentMgt.PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry, ItemLedgerDocumentType::"Purchase Return Shipment", ReturnShptLine."Document No.", ReturnShptLine."Line No.", ReturnShptLine.Quantity);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnBeforeCheckAssociatedSalesOrderLine", '', false, false)]
+    local procedure OnBeforeCheckAssociatedSalesOrderLine(PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    var
+        BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
+    begin
+        BETFNICDropShippingMgt.CheckIgnoreInvoiceSequence(PurchaseLine."Location Code", IsHandled);
     end;
 }
 

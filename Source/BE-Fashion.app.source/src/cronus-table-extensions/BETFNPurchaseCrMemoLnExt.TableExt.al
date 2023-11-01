@@ -419,6 +419,18 @@ tableextension 5232579 "BET FN Purchase Cr Memo Ln Ext" extends "Purch. Cr. Memo
             Editable = false;
         }
         #endregion [intercompany]
+        #region [ic-drop-shipping]
+        field(5232609; "BET FN Sales Return O. No."; Code[20])
+        {
+            Caption = 'Sales Return Order No.';
+            DataClassification = CustomerContent;
+        }
+        field(5232610; "BET FN Sales Return O. L. No."; Integer)
+        {
+            Caption = 'Sales Return Order Line No.';
+            DataClassification = CustomerContent;
+        }
+        #endregion [ic-drop-shipping]
         #region [consignment]
         field(5407700; "BET FN Retail Consignment Type"; Enum "BET FN Retail Consignment Type")
         {

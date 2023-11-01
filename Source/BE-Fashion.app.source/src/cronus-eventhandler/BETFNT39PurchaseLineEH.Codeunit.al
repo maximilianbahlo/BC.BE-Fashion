@@ -444,7 +444,6 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         end;
     end;
 
-    //OnUpdateUnitCostOnAfterCalcStandardUnitCostLCY 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", "OnUpdateUnitCostOnAfterCalcStandardUnitCostLCY", '', false, false)]
 
     local procedure OnUpdateUnitCostOnAfterCalcStandardUnitCostLCY_FN(var PurchaseLine: Record "Purchase Line")
@@ -460,6 +459,16 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
                                         BETFNStandardUnitCost)
         then
             PurchaseLine."Unit Cost (LCY)" := BETFNStandardUnitCost."Unit Cost (LCY)";
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", "OnValidateQuantityOnBeforeDropShptCheck", '', false, false)]
+
+    local procedure OnValidateQuantityOnBeforeDropShptCheck(var PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line"; CallingFieldNo: Integer; var IsHandled: Boolean)
+    var
+        BETFNICDSPurchaseMgt: Codeunit "BET FN ICDS Purchase Mgt.";
+    begin
+        // [ic-drop-shipping]
+        BETFNICDSPurchaseMgt.CheckPurchaseLineForICDropShippingException(PurchaseLine, xPurchaseLine, IsHandled);
     end;
 }
 

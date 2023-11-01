@@ -21,10 +21,16 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     local procedure OnBeforeDeleteEvent_FN(var Rec: Record "Sales Header"; RunTrigger: Boolean)
     var
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+        BETFNICDSDeletePurchase: Codeunit "BET FN ICDS Delete Purchase";
     begin
-        if RunTrigger then
+        if RunTrigger then begin
             // [cronus-object-functions] Set "Deleted Manually" on record.
             SalesHeaderFunctions_LC.SetDeletedManually(Rec);
+
+            // [ic-drop-shipping]
+            Clear(BETFNICDSDeletePurchase);  // Single Instance CU
+            BETFNICDSDeletePurchase.SetPurchaseDocsToDelete(Rec);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterDeleteEvent", '', false, false)]
@@ -33,6 +39,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
+        BETFNICDSDeletePurchase: Codeunit "BET FN ICDS Delete Purchase";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
             // [commission] Set "commission calculation header" status to closed.
@@ -44,6 +51,9 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
 
             // [value-added-services]
             BETFNValueAddedServMgt_LC.TraceSalesHeaderOnDelete(Rec);
+
+            // [ic-drop-shipping]
+            BETFNICDSDeletePurchase.DeletePurchaseDocuments(Rec);
         end;
     end;
 
@@ -324,9 +334,13 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     local procedure OnBeforeValidateLocationCode(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+        BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
     begin
         // [multi-channel]
         BETFNSalesHeaderFunctions.CheckLocationForSalesChannel(Rec, true);
+
+        // [ic-drop-shipping] Check change of location
+        BETFNICDropShippingMgt.CheckValidateLocationCodeInSalesHeader(Rec, xRec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", "OnAfterValidateEvent", 'Ship-to Address', false, false)]

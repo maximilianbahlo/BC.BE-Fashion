@@ -215,6 +215,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         SalesHeader_LT: Record "Sales Header";
         Item_LT: Record Item;
         CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
+        BETFNICDSShipmentMgt: Codeunit "BET FN ICDS Shipment Mgt.";
         QuantityToAllocate_L: Decimal;
         DecimalBuffer_L: Decimal;
         PrepaymentAmountLCY_L: Decimal;
@@ -225,7 +226,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         // BEDAV FD 26.01.17 Neuer Parameter CustomerBlockReasonCode_P
         if SalesLine_PT.FindSet() then
             repeat
-
+                BETFNICDSShipmentMgt.TestStatusReleasedForICDS(SalesLine_PT);
                 ProcessLine_L := true;
 
                 if ProcessLine_L then begin
@@ -445,6 +446,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         WhseShpmtHeader_LT: Record "Warehouse Shipment Header";
         WhseShpmtLine_LT: Record "Warehouse Shipment Line";
         SalesWarehouseMgt: Codeunit "Sales Warehouse Mgt.";
+        BETFNICDSShipmentMgt: Codeunit "BET FN ICDS Shipment Mgt.";
         AllocationDocumentNo_L: Code[20];
         DecimalBuffer_L: Decimal;
         QuantityToShip_L: Decimal;
@@ -491,7 +493,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             repeat
                 SalesLine_LT.Get(PickingProposalLine_LT."Source Subtype", PickingProposalLine_LT."Source No.",
                   PickingProposalLine_LT."Source Line No.");
-
+                BETFNICDSShipmentMgt.TestStatusReleasedForICDS(SalesLine_LT);
                 if Location_LT.Get(SalesLine_LT."Location Code") then
                     Location_LT.TestField("Require Shipment");
 
@@ -933,6 +935,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingProposal_LQ.SetFilter(Filter_Priority, PickingProposalPresFilter_PT.GetFilter(Priority));
             PickingProposal_LQ.SetFilter(Filter_Salesperson_Code, PickingProposalPresFilter_PT.GetFilter("Salesperson Code"));
             // ... beterna MTH 26.09.18
+            PickingProposal_LQ.SetFilter(BET_FN_Final_Customer_No_, PickingProposalPresFilter_PT.GetFilter("Final Customer No."));
+            PickingProposal_LQ.SetFilter(BET_FN_ICDS_Sales_Doc_No_, PickingProposalPresFilter_PT.GetFilter("Final Sales Order No."));
             PickingProposal_LQ.Open();
             while PickingProposal_LQ.Read() do begin
                 SalesLine_LT.Get(PickingProposal_LQ.Document_Type, PickingProposal_LQ.Document_No, PickingProposal_LQ.Line_No);
@@ -971,6 +975,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 PickingProposal_LQ.SetFilter(Filter_Priority, PickingProposalPresFilter_PT.GetFilter(Priority));
                 PickingProposal_LQ.SetFilter(Filter_Salesperson_Code, PickingProposalPresFilter_PT.GetFilter("Salesperson Code"));
                 // ... beterna MTH 26.09.18
+                PickingProposal_LQ.SetFilter(BET_FN_Final_Customer_No_, PickingProposalPresFilter_PT.GetFilter("Final Customer No."));
+                PickingProposal_LQ.SetFilter(BET_FN_ICDS_Sales_Doc_No_, PickingProposalPresFilter_PT.GetFilter("Final Sales Order No."));
                 PickingProposal_LQ.Open();
                 while PickingProposal_LQ.Read() do begin
                     SalesLine_LT.Get(PickingProposal_LQ.Document_Type, PickingProposal_LQ.Document_No, PickingProposal_LQ.Line_No);
@@ -1049,6 +1055,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         SalesHeader_LT: Record "Sales Header";
         CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
         Customer_LT: Record Customer;
+        BETFNICDSShipmentMgt: Codeunit "BET FN ICDS Shipment Mgt.";
         DecimalBuffer_L: Decimal;
         PrepaymentAmountLCY_L: Decimal;
         LineAlreadyExistingErr: Label 'Line already exists';
@@ -1102,6 +1109,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         //DecimalBuffer_L := Round((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L) / SalesLine_PT.Quantity);
         DecimalBuffer_L := Round(SalesLine_PT."BET FN Amount LCY" / SalesLine_PT.Quantity);
         //...BEDAV LT 17.03.16
+        BETFNICDSShipmentMgt.SetFinalCustomerForICDSSalesOrder(PickingProposalPreselDet_LT, SalesLine_PT, DecimalBuffer_L);
 
         PickingProposalPreselDet_LT."Outstanding Amount (LCY)" := DecimalBuffer_L * PickingProposalPreselDet_LT."Outstanding Quantity";
 

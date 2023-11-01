@@ -212,6 +212,11 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Purchase Credit Memos with Item Shipping are allowed';
                 }
+                field("BET FN IC Drop Shipping"; Rec."BET FN IC Drop Shipping")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies that intercompany drop shipment is used with this location.';
+                }
             }
 
             group("BET FN EDI")

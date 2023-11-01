@@ -305,6 +305,13 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
             Editable = false;
         }
         #endregion [intercompany]
+        #region [ic-drop-shipping]
+        field(5232606; "BET FN IC Drop Shipping"; Boolean)
+        {
+            Caption = 'IC Drop Shipping';
+            DataClassification = CustomerContent;
+        }
+        #endregion [ic-drop-shipping]
         field(5232711; "BET FN Order Proposal No"; Code[20])
         {
             DataClassification = CustomerContent;

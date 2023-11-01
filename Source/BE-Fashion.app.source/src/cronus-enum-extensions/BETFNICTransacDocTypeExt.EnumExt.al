@@ -12,4 +12,8 @@ enumextension 5079202 "BET FN IC Transac Doc Type Ext" extends "IC Transaction D
     {
         Caption = 'Posted Return Shipment/Receipt';
     }
+    value(5079202; "BET FN ICDS Return Receipt")
+    {
+        Caption = 'Return Receipt';
+    }
 }

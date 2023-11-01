@@ -39,6 +39,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
+        BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
             // [cronus-object-functions] Set block order quantity if sales order is a block order.
@@ -52,6 +53,10 @@ codeunit 5407826 "BET FN T37SalesLineEH"
 
             // [intercompany] Check if action is allowed for linked IC document.
             ICPostingMgt_LC.SalesLineCheckChange(Rec, 0);
+
+            // [ic-drop-shipping] Check if no purch. return order is assigned.
+            BETFNICDSSalesMgt.UpdateAssocPurchaseReturnOrder(Rec);
+            BETFNICDSSalesMgt.CheckAssocPurchaseReturnOrder(Rec, '');
         end;
     end;
 
@@ -168,6 +173,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
+        BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
     begin
         // [cronus-object-functions]  Get() item variant, size run, size or colour if only one of them exists for the item.
         SalesLineFunctions_LC.CallGetSingleFashionAttributesForItemNo(Rec, CurrFieldNo);
@@ -184,6 +190,9 @@ codeunit 5407826 "BET FN T37SalesLineEH"
 
             // [value-added-services] validate
             BETFNValueAddedServMgt_LC.TraceSalesLineValidates(Rec, xRec, Rec.FieldNo("No."));
+
+            // [ic-drop-shipping] Set Drop Shipment
+            BETFNICDropShippingMgt.SetDropShipmentInSalesLine(Rec);
         end;
     end;
 
@@ -192,13 +201,17 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
+        BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
     begin
         // [price-calculation] Gross Sale Price.
         BETFNSalesPriceCalcFuncs.CalcGrossSalesPriceForLocationCode(Rec, xRec);
 
-        if not Rec.IsTemporary() then
+        if not Rec.IsTemporary() then begin
             // [intercompany] Check if action is allowed for linked IC document.
             ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
+            // [ic-drop-shipping] Check change of location
+            BETFNICDropShippingMgt.CheckValidateLocationCodeInSalesLine(Rec, xRec);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnBeforeValidateEvent", 'Variant Code', false, false)]
@@ -365,5 +378,73 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         BETFNSalesLineFunctions.HideCronusAvailabilityNotification(SalesLine, IsHandled);
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", "OnBeforeCheckAssocPurchOrder", '', false, false)]
+    local procedure OnBeforeCheckAssocPurchOrder(var SalesLine: Record "Sales Line"; TheFieldCaption: Text[250]; var IsHandled: Boolean; xSalesLine: Record "Sales Line")
+    var
+        BETFNICDSPurchaseMgt: Codeunit "BET FN ICDS Purchase Mgt.";
+    begin
+        // [ic-drop-shipping]
+        BETFNICDSPurchaseMgt.CheckSalesLineForICDropShippingException(SalesLine, IsHandled, xSalesLine);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnBeforeValidateEvent, Type, false, false)]
+    local procedure OnBeforeValidateType(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
+    var
+        BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
+    begin
+        if not Rec.IsTemporary then
+            // [ic-drop-shipping]
+            BETFNICDSSalesMgt.CheckAssocPurchaseReturnOrder(Rec, CopyStr(Rec.FieldCaption(Type), 1, 250));
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnBeforeValidateEvent, "No.", false, false)]
+    local procedure OnBeforeValidateNo(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
+    var
+        BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
+    begin
+        if not Rec.IsTemporary then
+            // [ic-drop-shipping]
+            BETFNICDSSalesMgt.CheckAssocPurchaseReturnOrder(Rec, CopyStr(Rec.FieldCaption("No."), 1, 250));
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnBeforeValidateEvent, "Variant Code", false, false)]
+    local procedure OnBeforeValidateVariantCode(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
+    var
+        BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
+    begin
+        if not Rec.IsTemporary then
+            // [ic-drop-shipping]
+            BETFNICDSSalesMgt.CheckAssocPurchaseReturnOrder(Rec, CopyStr(Rec.FieldCaption("Variant Code"), 1, 250));
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnBeforeValidateEvent, "Location Code", false, false)]
+    local procedure OnBeforeValidateLocationCode(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
+    var
+        BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
+    begin
+        if not Rec.IsTemporary then
+            // [ic-drop-shipping]
+            BETFNICDSSalesMgt.CheckAssocPurchaseReturnOrder(Rec, CopyStr(Rec.FieldCaption("Location Code"), 1, 250));
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnBeforeValidateEvent, "Unit of Measure Code", false, false)]
+    local procedure OnBeforeValidateUnitOfMeasureCode(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
+    var
+        BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
+    begin
+        if not Rec.IsTemporary then
+            // [ic-drop-shipping]
+            BETFNICDSSalesMgt.CheckAssocPurchaseReturnOrder(Rec, CopyStr(Rec.FieldCaption("Unit of Measure Code"), 1, 250));
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnBeforeValidateEvent, "Purchasing Code", false, false)]
+    local procedure OnBeforeValidatePurchasingCode(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
+    var
+        BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
+    begin
+        if not Rec.IsTemporary then
+            // [ic-drop-shipping]
+            BETFNICDSSalesMgt.CheckAssocPurchaseReturnOrder(Rec, CopyStr(Rec.FieldCaption("Purchasing Code"), 1, 250));
+    end;
 }
 

@@ -88,7 +88,7 @@ codeunit 5079225 "BET FN Sales Post IC Post Func"
         end;
 
         if not (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Invoice,
-           SalesHeader_PT."Document Type"::"Credit Memo", SalesHeader_PT."Document Type"::Order]) then
+           SalesHeader_PT."Document Type"::"Credit Memo", SalesHeader_PT."Document Type"::Order, SalesHeader_PT."Document Type"::"Return Order"]) then
             Error(OnlyDocumentTypesCanBeTransferredIcErr,
                 Format(SalesHeader_PT."Document Type"::Invoice),
                 Format(SalesHeader_PT."Document Type"::"Credit Memo"),

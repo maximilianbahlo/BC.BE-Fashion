@@ -848,6 +848,7 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
     procedure CheckCompanyLocation(ItemJournalLine_PT: Record "Item Journal Line")
     var
         Location_LT: Record Location;
+        BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
         PostingNotAllowedErr: Label 'Posting is not allowed for location %1 in company %2.', Comment = '%1 %2';
     begin
         // BEDAV FN BSF 09.07.2015 ...
@@ -855,6 +856,8 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
             exit;
         Location_LT.Get(ItemJournalLine_PT."Location Code");
         if Location_LT."BET FN Attached To Company" = '' then
+            exit;
+        if BETFNICDropShippingMgt.IsFNICDropShipping(Location_LT.Code) then
             exit;
         if Location_LT."BET FN Attached To Company" <> CompanyName() then
             Error(PostingNotAllowedErr, ItemJournalLine_PT."Location Code", CompanyName());

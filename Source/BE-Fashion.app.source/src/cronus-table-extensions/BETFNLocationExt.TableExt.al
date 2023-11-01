@@ -671,6 +671,17 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                 UpdateLocationCategoryCode();
             end;
         }
+        field(5079202; "BET FN IC Drop Shipping"; Boolean)
+        {
+            Caption = 'IC Drop Shipping';
+            DataClassification = CustomerContent;
+            trigger OnValidate()
+            var
+                BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
+            begin
+                BETFNICDropShippingMgt.CheckWarehouseSetupForLocation(Rec);
+            end;
+        }
     }
 
     keys

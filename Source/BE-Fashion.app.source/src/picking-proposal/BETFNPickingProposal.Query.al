@@ -130,6 +130,12 @@ query 5232712 "BET FN Picking Proposal"
                 column(Currency_Code; "Currency Code")
                 {
                 }
+                column(BET_FN_Final_Customer_No_; "BET FN Final Customer No.")
+                {
+                }
+                column(BET_FN_ICDS_Sales_Doc_No_; "BET FN ICDS Sales Doc. No.")
+                {
+                }
                 dataitem(Customer; Customer)
                 {
                     DataItemLink = "No." = Sales_Header."Sell-to Customer No.";

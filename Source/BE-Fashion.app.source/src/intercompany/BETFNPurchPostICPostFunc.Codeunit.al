@@ -59,7 +59,12 @@ codeunit 5079226 "BET FN Purch Post IC Post Func"
     /// <param name="PurchaseHeader_PT"></param>
     /// <param name="WarehouseReceiptHeader_PT">true</param>
     procedure CheckICPartnerCode(var PurchaseHeader_PT: Record "Purchase Header"; WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
+    var
+        BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
     begin
+        if BETFNICDropShippingMgt.IsFNICDropShipping(PurchaseHeader_PT."Location Code") then
+            exit;
+
         if (PurchaseHeader_PT."Buy-from IC Partner Code" <> '') and (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order) then
             if WarehouseReceiptHeader_PT.IsEmpty() then
                 PurchaseHeader_PT.TestField(PurchaseHeader_PT."Buy-from IC Partner Code", '')

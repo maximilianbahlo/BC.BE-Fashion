@@ -584,6 +584,19 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             Caption = 'Transfer Order No.';
             TableRelation = "Transfer Header";
         }
+        #region [ic-drop-shipping]
+        field(5232606; "BET FN IC Drop Shipping"; Boolean)
+        {
+            Caption = 'IC Drop Shipping';
+            DataClassification = CustomerContent;
+        }
+        field(5232607; "BET FN Reopen Sales Document"; Boolean)
+        {
+            Caption = 'Reopen Sales Document';
+            DataClassification = CustomerContent;
+            // Only for temporary use
+        }
+        #endregion [ic-drop-shipping]
         field(5232711; "BET FN Order Proposal No"; Code[20])
         {
             DataClassification = CustomerContent;

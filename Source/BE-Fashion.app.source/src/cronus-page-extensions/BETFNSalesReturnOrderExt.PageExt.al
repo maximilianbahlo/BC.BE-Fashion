@@ -260,6 +260,11 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                 SubPageLink = "No." = FIELD("No.");
                 Visible = true;
             }
+            part("BET FN ICDS Return Factbox"; "BET FN ICDS Return Factbox")
+            {
+                ApplicationArea = All;
+                Visible = Rec."BET FN IC Drop Shipping";
+            }
         }
     }
 
@@ -421,6 +426,11 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             UseAssignedColours := true
         else
             UseAssignedColours := false;
+    end;
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        CurrPage."BET FN ICDS Return Factbox".Page.SetSourceRecord(Rec);
     end;
 
     var

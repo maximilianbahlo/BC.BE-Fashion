@@ -38,6 +38,12 @@ pageextension 5407705 "BET FN IC Inbox Transacs Ext" extends "IC Inbox Transacti
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the IC Inbox Transaction is suspended.';
             }
+            field("BET FN ReOpen Sales Document"; Rec."BET FN ReOpen Sales Document")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies that the transaction should only reopen the sales document.';
+                Editable = false;
+            }
         }
     }
 

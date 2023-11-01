@@ -34,7 +34,7 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
         EdiExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
     begin
         OnAfterOnBeforeReleasePurchaseDoc(PurchaseHeader, PreviewMode, LinesWereModified);
-        
+
         if not PreviewMode then begin
             // [commission] Berechnung Provision.
             CommissionMgt_LC.CalculatePurchaseCommissionLines(PurchaseHeader);
@@ -91,19 +91,45 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
     local procedure OnAfterManualReleasePurchaseDoc_FN(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean)
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
+        BETFNICDSFNICMgt: Codeunit "BET FN ICDS FN IC Mgt.";
     begin
-        if not PreviewMode then
+        if not PreviewMode then begin
             // [intercompany] Einkaufsbestellung per IC senden bei Freigabe.
             ICPostingMgt_LC.SendICPurchOrder(PurchaseHeader, false);
+
+            // [ic-drop-shipping]
+            BETFNICDSFNICMgt.SendICPurchaseReturnOrder(PurchaseHeader, false);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", "OnBeforeManualReopenPurchaseDoc", '', false, false)]
     local procedure OnBeforeManualReopenPurchaseDoc_FN(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean)
     var
         ItemDistributionMgt_LC: Codeunit "BET FN Item Distribution Mgt";
+        BETFNICDSPurchaseMgt: Codeunit "BET FN ICDS Purchase Mgt.";
     begin
         // [item-distribution-purchase] Prüfen, ob Einkaufsverteiler existiert.
         ItemDistributionMgt_LC.CheckOpenItemDistribution(PurchaseHeader);
+
+        // [ic-drop-shipping] Changes should only be possible in source sales order
+        if not PreviewMode then
+            BETFNICDSPurchaseMgt.CheckAllowPurchaseManualReOpen(PurchaseHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", "OnCodeOnAfterPurchLineSetFilters", '', false, false)]
+    local procedure OnCodeOnAfterPurchLineSetFilters(PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    var
+        BETFNICDSPurchaseMgt: Codeunit "BET FN ICDS Purchase Mgt.";
+    begin
+        BETFNICDSPurchaseMgt.CheckAllowRelease(PurchaseHeader, PurchaseLine, IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", "OnBeforeCalcInvDiscount", '', false, false)]
+    local procedure OnBeforeCalcInvDiscount(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean; var LinesWereModified: Boolean; var IsHandled: Boolean)
+    var
+        BETFNICDSPurchaseMgt: Codeunit "BET FN ICDS Purchase Mgt.";
+    begin
+        BETFNICDSPurchaseMgt.CheckCalcPurchDisc(PurchaseHeader, IsHandled);
     end;
 
     [IntegrationEvent(false, false)]
@@ -121,6 +147,7 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
     local procedure OnAfterOnAfterReleasePurchaseDoc(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean; var LinesWereModified: Boolean)
     begin
     end;

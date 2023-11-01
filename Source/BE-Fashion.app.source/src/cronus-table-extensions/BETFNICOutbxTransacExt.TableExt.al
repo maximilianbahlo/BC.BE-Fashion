@@ -26,5 +26,15 @@ tableextension 5079204 "BET FN IC Outbx Transac Ext" extends "IC Outbox Transact
             DataClassification = CustomerContent;
             Caption = 'Delete Purch. Order No.';
         }
+        field(5232608; "BET FN ReOpen Sales Document"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Reopen Sales Document';
+        }
+        field(5232609; "BET FN Delete S. Return O. No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Delete Sales Return Order No.';
+        }
     }
 }

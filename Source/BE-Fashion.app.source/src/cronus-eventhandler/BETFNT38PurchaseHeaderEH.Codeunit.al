@@ -34,6 +34,7 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         ININVOICMgt_LC: Codeunit "BET FN IN INVOIC Mgt";
         BETFNINDESADVMgt: Codeunit "BET FN IN DESADV Mgt";
+        BETFNICDSFNICMgt: Codeunit "BET FN ICDS FN IC Mgt.";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
             // [commission] 
@@ -47,6 +48,9 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
 
             // [edi] Remove references on IN DESADV (Source Document)
             BETFNINDESADVMgt.UpdateINDESADVOnPurchaseDelete(Rec);
+
+            // [ic-drop-shipping] Delete assigned ic sales return order
+            BETFNICDSFNICMgt.SendICPurchaseReturnOrderOnPurchaseHeaderDelete(Rec);
         end;
     end;
 

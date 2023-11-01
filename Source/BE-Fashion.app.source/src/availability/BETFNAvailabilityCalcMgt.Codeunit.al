@@ -52,6 +52,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
     var
         TempSizeBuffer_LTT: Record "BET FN Sizes Assigned" temporary;
         TempAvailDateBuffer_LTT: Record "BET FN Availability Date Buf" temporary;
+        BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
         FullAvailDate_L: Date;
         PlanCode_L: Code[20];
         FromDate_L: Date;
@@ -68,6 +69,8 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         OnBeforeInitCalculation(SalesLine_PT, AvailabilityMatrixLineTemp_PT, IsEditable_P, SizeCode_P, CompanyName_L, IsHandled);
         if IsHandled then
             exit;
+
+        BETFNICDropShippingMgt.SetCompanyNameForAvailCalc(SalesLine_PT, CompanyName_L);
 
         NextLineNo_L := 10000;
         FromDate_L := CalcDate('<-CW>', WorkDate());

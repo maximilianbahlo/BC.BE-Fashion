@@ -531,6 +531,11 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 SubPageLink = "Item No." = FIELD("No."),
                               "Colour Code" = Field("BET FN Colour");
             }
+            part("BET FN ICDS Factbox"; "BET FN ICDS Factbox")
+            {
+                ApplicationArea = All;
+                Visible = Rec."BET FN IC Drop Shipping";
+            }
         }
 
         addafter(Status)
@@ -1100,6 +1105,11 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             UseAssignedColours := true
         else
             UseAssignedColours := false;
+    end;
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        CurrPage."BET FN ICDS Factbox".Page.SetSourceRecord(Rec);
     end;
 
     var

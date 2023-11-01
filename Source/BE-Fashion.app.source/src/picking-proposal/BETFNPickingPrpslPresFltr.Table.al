@@ -146,6 +146,17 @@ table 5232726 "BET FN Picking Prpsl Pres Fltr"
             FieldClass = FlowFilter;
             TableRelation = "Salesperson/Purchaser";
         }
+        field(211; "Final Customer No."; Code[20])
+        {
+            Caption = 'Final Customer No.';
+            FieldClass = FlowFilter;
+            TableRelation = Customer;
+        }
+        field(212; "Final Sales Order No."; Code[20])
+        {
+            Caption = 'Final Sales Order No.';
+            FieldClass = FlowFilter;
+        }
     }
 
     keys

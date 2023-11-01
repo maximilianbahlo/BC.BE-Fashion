@@ -207,5 +207,12 @@ tableextension 5232561 "BET FN Return Shipment Hdr Ext" extends "Return Shipment
             TableRelation = "IC Partner";
         }
         #endregion [intercompany]
+        #region [ic-drop-shipping]
+        field(5232606; "BET FN IC Drop Shipping"; Boolean)
+        {
+            Caption = 'IC Drop Shipping';
+            DataClassification = CustomerContent;
+        }
+        #endregion [ic-drop-shipping]
     }
 }

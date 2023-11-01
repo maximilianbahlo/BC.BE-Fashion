@@ -114,7 +114,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                 column(DestinationNo_PostedWhseShipmentHeaderCaption; DestinationNoCaption_G)
                 {
                 }
-                column(DestinationNo_PostedWhseShipmentHeader; "Posted Whse. Shipment Header"."BET FN Destination No")
+                column(DestinationNo_PostedWhseShipmentHeader; DestinationNo)
                 {
                 }
                 column(Description_ShipmentMethodCaption; ShipmentMethodCaption_G)
@@ -835,6 +835,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
             trigger OnAfterGetRecord()
             var
                 Language_LC: Codeunit Language;
+                BETFNICDSShipmentMgt: Codeunit "BET FN ICDS Shipment Mgt.";
             begin
                 case "BET FN Destination Type" of
                     "BET FN Destination Type"::" ":
@@ -844,7 +845,10 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                         end;
                     "BET FN Destination Type"::Customer:
                         begin
-                            if not Customer_GT.Get("BET FN Destination No") then
+                            if not BETFNICDSShipmentMgt.SetFinalCustomerInPstdWhseShptPrint("Posted Whse. Shipment Header", DestinationNo) then
+                                DestinationNo := "Posted Whse. Shipment Header"."BET FN Destination No";
+
+                            if not Customer_GT.Get(DestinationNo) then
                                 Clear(Customer_GT);
                             LanguageCode_G := Customer_GT."Language Code";
                             DestinationNoCaption_G := CustomerNoLbl;
@@ -1054,6 +1058,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
         ShipToAddr_G: array[8] of Text[50];
         CompAddr_G: array[8] of Text[50];
         DestinationNoCaption_G: Text[50];
+        DestinationNo: Code[20];
         ShipmentMethodCaption_G: Text[50];
         UnitPriceCaption_G: Text[50];
         SuggestedUnitPriceCaption_G: Text[50];

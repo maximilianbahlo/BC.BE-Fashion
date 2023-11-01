@@ -97,6 +97,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         GLSetup_LT: Record "General Ledger Setup";
         ReleaseSalesDocument_LC: Codeunit "Release Sales Document";
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+        BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
         AtLeastOneLineCreated_L: Boolean;
     begin
         GetICPartner(ICInboxTransaction_PT."IC Partner Code", ICPartner_LT);
@@ -138,6 +139,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             SalesHeader_LT.TestField("BET FN Intercompany Source No", SourcePurchHeader_LT."No.");
 
             ReleaseSalesDocument_LC.Reopen(SalesHeader_LT);
+            if BETFNICDSSalesMgt.IsOnlyReOpenForICDropShipping(SalesHeader_LT, ICInboxTransaction_PT) then
+                exit;
             UpdateICSalesHeader(SalesHeader_LT, SourcePurchHeader_LT, ICPartner_LT."Inbox Details");
         end else begin
             SalesHeader_LT.SetHideValidationDialog(true);
@@ -181,6 +184,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 SourceFashionSetup_LT."Purch. Reorder Order Type":
                     SalesHeader_LT."BET FN Order Type Variable" := FashionSetup_LT."Sales Reorder Order Type";
             end;
+            BETFNICDSSalesMgt.CallSetSalesHeaderFieldsFromSourceSalesHeader(SalesHeader_LT, SourcePurchHeader_LT);
             OnBeforeModifyCreatedSalesHeader_UpdateICDocsFromSourceDoc(SalesHeader_LT, SourcePurchHeader_LT, ICInboxTransaction_PT);
             SalesHeader_LT.Modify();
 
@@ -251,7 +255,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     SalesLine_LT."BET FN Intercompany Src Subt" := SourcePurchLine_LT."Document Type".AsInteger();
                     SalesLine_LT."BET FN Intercompany Source No" := SourcePurchLine_LT."Document No.";
                     SalesLine_LT."BET FN Intercompany Src Ln No" := SourcePurchLine_LT."Line No.";
-
+                    BETFNICDSSalesMgt.CallSetSalesLineFieldsFromSourceSalesLine(SalesHeader_LT, SalesLine_LT, SourcePurchLine_LT);
                     OnBeforeModifyCreatedSalesLine_UpdateICDocsFromSourceDoc(SalesLine_LT, SourcePurchLine_LT, ICInboxTransaction_PT);
                     SalesLine_LT.Modify();
 
@@ -357,6 +361,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             ICOutboxTransaction_PT."Transaction Source" := ICOutboxTransaction_PT."Transaction Source"::"Rejected by Current Company"
         else
             ICOutboxTransaction_PT."Transaction Source" := ICOutboxTransaction_PT."Transaction Source"::"Created by Current Company";
+
+        ICOutboxTransaction_PT."BET FN ReOpen Sales Document" := PurchHeader_PT."BET FN Reopen Sales Document";
+        PurchHeader_PT."BET FN Reopen Sales Document" := false;
         ICOutboxTransaction_PT.Insert();
 
 
@@ -577,7 +584,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICInboxTransaction_LT: Record "IC Inbox Transaction";
         ICSetup_LT: Record "BET FN Intercompany Setup";
         BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
+        BETFNICDSFNICMgt: Codeunit "BET FN ICDS FN IC Mgt.";
     begin
+        if BETFNICDSFNICMgt.IsICDropShippingPurchaseReceipt(ICInboxTransaction_PT) then
+            exit;
+
         if (ICInboxTransaction_PT."BET FN Warehouse Receipt No" <> '') and WhseRcptHeader_LT.Get(ICInboxTransaction_PT."BET FN Warehouse Receipt No") then
             WhseRcptHeader_LT.Delete(true);
 
@@ -694,6 +705,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure UpdateICSalesLine(var SalesLine_PT: Record "Sales Line"; SourcePurchLine_PT: Record "Purchase Line")
     var
+        BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
         ModifySalesLine_L: Boolean;
     begin
         if SalesLine_PT."No." <> SourcePurchLine_PT."No." then begin
@@ -740,6 +752,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             SalesLine_PT.Validate("Shipment Date", SourcePurchLine_PT."Expected Receipt Date");
             ModifySalesLine_L := true;
         end;
+
+        BETFNICDSSalesMgt.UpdateSetSalesLineFieldsFromSourceSalesLine(SalesLine_PT, SourcePurchLine_PT, ModifySalesLine_L);
 
         if ModifySalesLine_L then
             SalesLine_PT.Modify();
@@ -1046,6 +1060,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure UpdateICSalesHeader(var SalesHeader_PT: Record "Sales Header"; SourcePurchHeader_PT: Record "Purchase Header"; InboxDetails_P: Text[250])
     var
+        BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
         ModifySalesHeader_L: Boolean;
     begin
         if SalesHeader_PT."Shipment Date" <> SourcePurchHeader_PT."Expected Receipt Date" then begin
@@ -1053,7 +1068,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
             ModifySalesHeader_L := true;
         end;
-
+        BETFNICDSSalesMgt.SetSalesHeaderFieldsFromSourceSalesHeader(SalesHeader_PT, SourcePurchHeader_PT, ModifySalesHeader_L);
         UpdateICSalesHeader_OnBeforeModifySalesHeader(SalesHeader_PT, SourcePurchHeader_PT, InboxDetails_P, ModifySalesHeader_L);
 
         if ModifySalesHeader_L then
@@ -1068,7 +1083,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxExportFunctions_LC: Codeunit "BET FN IC Outbx Expt Funcs";
         TransactionNo_L: Integer;
     begin
-        if ReturnShpmtHeader_PT."BET FN Buying Frm IC Ptnr Code" = '' then
+        if (ReturnShpmtHeader_PT."BET FN Buying Frm IC Ptnr Code" = '') or ReturnShpmtHeader_PT."BET FN IC Drop Shipping" then
             exit;
 
         CheckRetShpHeaderLocationCode(ReturnShpmtHeader_PT);
@@ -1363,7 +1378,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
             repeat
                 ReturnReceiptLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-                ;
                 ReturnReceiptLine_LT.Get(SalesCrMemoLine_LT."Return Receipt No.", SalesCrMemoLine_LT."Return Receipt Line No.");
 
                 ReturnShipmentLine_LT.Reset();

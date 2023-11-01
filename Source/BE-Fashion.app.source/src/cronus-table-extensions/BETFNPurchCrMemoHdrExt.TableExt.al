@@ -204,6 +204,13 @@ tableextension 5232578 "BET FN Purch Cr Memo Hdr Ext" extends "Purch. Cr. Memo H
             Editable = false;
         }
         #endregion [intercompany]
+        #region [ic-drop-shipping]
+        field(5232606; "BET FN IC Drop Shipping"; Boolean)
+        {
+            Caption = 'IC Drop Shipping';
+            DataClassification = CustomerContent;
+        }
+        #endregion [ic-drop-shipping]
         #region FN KBS
         field(5407832; "BET FN Component Prov Doc No"; Code[20])
         {

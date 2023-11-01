@@ -31,6 +31,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
         BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
         BETFNConsgtReturnMgt: Codeunit "BET FN Consgt. Return Mgt";
+        BETFNICDSFNICMgt: Codeunit "BET FN ICDS FN IC Mgt.";
     begin
         // [edi] Export EDI documents (OUT INVOIC) to Sales Post.
         BETFNEDIExportMgt.EDIExportAfterSalesPost_FN(SalesHeader, SalesShptHdrNo, SalesInvHdrNo, SalesCrMemoHdrNo);
@@ -46,6 +47,9 @@ codeunit 5407797 "BET FN C80SalesPostEH"
 
         // [consignment]
         BETFNConsgtReturnMgt.PostShipmentAndReceive();
+
+        // [ic-drop-shipping] Create IC-Transaction for return receipt
+        BETFNICDSFNICMgt.CreateICOutboxTransactionFromReturnReceipt(RetRcpHdrNo);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", "OnAfterCheckSalesDoc", '', false, false)]

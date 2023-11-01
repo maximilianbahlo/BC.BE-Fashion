@@ -369,6 +369,11 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 SubPageLink = "Item No." = FIELD("No."),
                               "Colour Code" = Field("BET FN Colour");
             }
+            part("BET FN ICDS Factbox"; "BET FN ICDS Factbox")
+            {
+                ApplicationArea = All;
+                Visible = Rec."BET FN IC Drop Shipping";
+            }
         }
     }
 
@@ -942,6 +947,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
     trigger OnAfterGetCurrRecord()
     begin
         CurrPage.PurchLines.Page.BETFNSetVendorColourVisible(Rec."Buy-from Vendor No.");  // BEDAV USC 05.11.15
+        CurrPage."BET FN ICDS Factbox".Page.SetSourceRecord(Rec);
     end;
 
     trigger OnOpenPage()

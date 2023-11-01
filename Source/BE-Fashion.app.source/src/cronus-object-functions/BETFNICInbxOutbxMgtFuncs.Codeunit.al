@@ -44,6 +44,8 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
         ICInboxTrans_PT."BET FN Park" := ICOutboxTrans_PT."BET FN Park";
         ICInboxTrans_PT."BET FN Delete Purchase Ord No" := ICOutboxTrans_PT."BET FN Delete Purchase Ord No";
         ICInboxTrans_PT."Document Type" := ICOutboxTrans_PT."Document Type";
+        ICInboxTrans_PT."BET FN ReOpen Sales Document" := ICOutboxTrans_PT."BET FN ReOpen Sales Document";
+        ICInboxTrans_PT."BET FN Delete S. Return O. No." := ICOutboxTrans_PT."BET FN Delete S. Return O. No.";
     end;
 
     procedure MoveItemChargeOutboxToInbox(ICOutboxTransaction_PT: Record "IC Outbox Transaction")

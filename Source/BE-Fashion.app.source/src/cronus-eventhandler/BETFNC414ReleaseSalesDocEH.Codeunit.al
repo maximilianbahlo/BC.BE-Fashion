@@ -46,6 +46,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         BETFNPrepaymentFashionMgt: Codeunit "BET FN Prepayment Fashion Mgt";
         BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
+        BETFNICDSPurchaseMgt: Codeunit "BET FN ICDS Purchase Mgt.";
     begin
         OnAfterOnBeforeReleaseSalesDoc(SalesHeader, PreviewMode, LinesWereModified);
 
@@ -55,6 +56,9 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
 
             // [edi] EDI Exportposten erstellen (OUT PRICAT, OUT ORDRSP).
             EDIExportMgt_LC.SendSalesHeaderAsEDI(SalesHeader);
+
+            // [ic-drop-shipping] Sync. Purchase Order with Sales Order
+            BETFNICDSPurchaseMgt.SynchICDropShippingPurchase(SalesHeader);
         end;
 
         // [cronus-object-functions] Status auf Sales Lines setzen.
@@ -70,7 +74,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         // [multi-channel] Create Warehouse Shipment.
         if not PreviewMode then
             BETFNMultiChannelMgt.CheckCreateWhseShipmentForSalesOrder(SalesHeader);
-        
+
         OnAfterOnAfterReleaseSalesDoc(SalesHeader, PreviewMode, LinesWereModified);
     end;
 
@@ -105,9 +109,14 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
     local procedure OnBeforeManualReOpenSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
+        BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
     begin
         // [intercompany] Prüfen, ob Inbox verarbeitet ist.
         ICPostingMgt_LC.CheckIfInboxIsProcessedBeforeReopen(SalesHeader);
+
+        // [ic-drop-shipping] Changes should only be possible in source sales order
+        BETFNICDSSalesMgt.CheckAllowSalesManualReOpen(SalesHeader);
+        BETFNICDSSalesMgt.CreateICTransToReOpenSalesDocument(SalesHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", "OnBeforeManualReleaseSalesDoc", '', false, false)]
@@ -144,6 +153,15 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
     begin
         // [multi-channel] Check Availability / Item Request.
         BETFNMultiChannelMgt.CheckAvailabilityWithItemRequest(SalesHeader, IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", "OnBeforeSalesLineFind", '', false, false)]
+    local procedure OnBeforeSalesLineFind(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; var LinesWereModified: Boolean; var IsHandled: Boolean)
+    var
+        BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
+    begin
+        // [ic-drop-shipping] Allow release without quantity in sales lines
+        BETFNICDSSalesMgt.CheckAllowRelease(SalesLine, SalesHeader, IsHandled);
     end;
 
     [IntegrationEvent(false, false)]

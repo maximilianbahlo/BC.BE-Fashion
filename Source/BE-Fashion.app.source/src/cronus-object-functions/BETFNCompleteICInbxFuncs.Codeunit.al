@@ -15,6 +15,7 @@ codeunit 5138676 "BET FN Complete IC Inbx Funcs"
     var
         ICSetup_LT: Record "BET FN Intercompany Setup";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
+        BETFNICDSFNICMgt: Codeunit "BET FN ICDS FN IC Mgt.";
     begin
         // beterna SKe 05.07.2019
         // FN IC IC Inbox Verarbeitung
@@ -39,6 +40,10 @@ codeunit 5138676 "BET FN Complete IC Inbx Funcs"
                 ICPostingMgt_LC.CreatePurchCrMemFromInboxTrans(ICInboxTransaction_PT);
             ICPostingMgt_LC.CheckIfInboxTransIsPurchOrder(ICInboxTransaction_PT):
                 ICPostingMgt_LC.UpdateICDocsFromDestinationDoc(ICInboxTransaction_PT);
+            BETFNICDSFNICMgt.CheckIfInboxTransIsSalesReturnOrder(ICInboxTransaction_PT):
+                BETFNICDSFNICMgt.UpdateSalesReturnOrderFromSourceDoc(ICInboxTransaction_PT);
+            BETFNICDSFNICMgt.CheckIfInboxTransIsReturnReceipt(ICInboxTransaction_PT):
+                BETFNICDSFNICMgt.PostPurchaseReturnOrder(ICInboxTransaction_PT);
         end;
         ICInboxTransaction_PT.Get(ICInboxTransaction_PT."Transaction No.", ICInboxTransaction_PT."IC Partner Code",
           ICInboxTransaction_PT."Transaction Source", ICInboxTransaction_PT."Document Type");
@@ -50,6 +55,8 @@ codeunit 5138676 "BET FN Complete IC Inbx Funcs"
         HandledICInboxTrans."BET FN Delete Sales Order No" := InboxTransaction."BET FN Delete Sales Order No";
         HandledICInboxTrans."BET FN Delete Purchase Ord No" := InboxTransaction."BET FN Delete Purchase Ord No";
         HandledICInboxTrans."BET FN Undo Return Shipment No" := InboxTransaction."BET FN Undo Return Shipment No";
+        HandledICInboxTrans."BET FN ReOpen Sales Document" := InboxTransaction."BET FN ReOpen Sales Document";
+        HandledICInboxTrans."BET FN Delete S. Return O. No." := InboxTransaction."BET FN Delete S. Return O. No.";
     end;
 }
 

@@ -649,14 +649,18 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     procedure CheckCompanyLocation(Location_P: Code[10])
     var
         Location_LT: Record Location;
+        BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
     begin
         // beterna KWE 26.07.2019
         // Übernommen aus TAB14
         // Buchung nur für Lagerorte in dennen der gleiche Mandant wie der aktuell ausgewählte oder LEER (für IC Lagerorte) enhalten ist
+        // beterna THK 19.10.23 Exception for ic drop shipping
         if Location_P = '' then
             exit;
 
         Location_LT.Get(Location_P);
+        if BETFNICDropShippingMgt.IsFNICDropShipping(Location_LT.Code) then
+            exit;
         if Location_LT."BET FN Attached To Company" <> '' then
             Location_LT.TestField("BET FN Attached To Company", CompanyName());
     end;

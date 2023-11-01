@@ -51,6 +51,50 @@ page 5232645 "BET FN Intercompany Setup FN"
                     Tooltip = 'Specifies if Sales Credit Memos without previous Return Receipts are allowed.';
                 }
             }
+
+            group("IC Drop Shipment")
+            {
+                field("IC Drop Shipping"; Rec."IC Drop Shipping")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies that intercompany and drop shipment is used combined.';
+                }
+                field("Vendor No"; Rec."Vendor No")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the vendor for the intercompany purchase order.';
+                }
+                field("Order Type Variable"; Rec."Order Type Variable")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the order type (var.) for the intercompany purchase order.';
+                }
+                field("Ignore Invoicing Sequence"; Rec."Ignore Invoicing Sequence")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies that the sequence of invoicing while using drop shipment can be ignored.';
+                }
+                field("Price Calc. Options"; Rec."Price Calc. Options")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the method to use calculation the purchase price of the ic drop shipment purchase order.';
+                    trigger OnValidate()
+                    begin
+                        if (Rec."Price Calc. Options" <> xRec."Price Calc. Options") and (Rec."Price Calc. Options" <> Rec."Price Calc. Options"::Reduction) then
+                            Rec.Reduction := 0;
+                    end;
+                }
+                field(Reduction; Rec.Reduction)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the reduction percentage whsen using the price calculation option Reduction.';
+                    trigger OnValidate()
+                    begin
+                        if Rec.Reduction > 0 then
+                            Rec.TestField("Price Calc. Options", Rec."Price Calc. Options"::Reduction);
+                    end;
+                }
+            }
         }
         area(factboxes)
         {

@@ -284,6 +284,30 @@ tableextension 5232707 "BET FN Sales Cr Memo Hdr Ext" extends "Sales Cr.Memo Hea
             Caption = 'IC Source No.';
         }
         #endregion [intercompany]
+        #region [ic-drop-shipping]
+        field(5232605; "BET FN Final Customer No."; Code[20])
+        {
+            Caption = 'Final Customer No.';
+            DataClassification = CustomerContent;
+            TableRelation = Customer;
+        }
+        field(5232606; "BET FN ICDS Company Name"; Text[30])
+        {
+            Caption = 'IC Drop Shipping Company Name';
+            DataClassification = CustomerContent;
+            TableRelation = Company;
+        }
+        field(5232607; "BET FN ICDS Sales Order No."; Code[20])
+        {
+            Caption = 'IC Drop Shipping Sales Order No.';
+            DataClassification = CustomerContent;
+        }
+        field(5232608; "BET FN IC Drop Shipping"; Boolean)
+        {
+            Caption = 'IC Drop Shipping';
+            DataClassification = CustomerContent;
+        }
+        #endregion [ic-drop-shipping]
         field(5407680; "BET FN Prepmt For Whse Shpt"; Code[20])
         {
             DataClassification = CustomerContent;

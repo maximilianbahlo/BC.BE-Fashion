@@ -8,7 +8,6 @@ codeunit 5407838 "BET FN C81SalesPostYesNoEH"
     local procedure OnBeforeConfirmSalesPost_FN(var SalesHeader: Record "Sales Header"; var HideDialog: Boolean; var IsHandled: Boolean)
     var
         SalesPostYesNoFunctions_LC: Codeunit "BET FN Sales Post Yes No Funcs";
-
         SalesPostICPostingFunct_LC: Codeunit "BET FN Sales Post IC Post Func";
     begin
         // [intercompany] Check if sales header can be posted via intercompany.
@@ -16,6 +15,15 @@ codeunit 5407838 "BET FN C81SalesPostYesNoEH"
 
         // [cronus-object-functions] Call cod 80 Sales-Post without commit.
         SalesPostYesNoFunctions_LC.SalesPostYesNo_FN(SalesHeader, HideDialog, IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post (Yes/No)", OnBeforeOnRun, '', false, false)]
+    local procedure OnBeforeOnRun(var SalesHeader: Record "Sales Header")
+    var
+        BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
+    begin
+        // [ic-drop-shipping]
+        BETFNICDropShippingMgt.CheckAllowManualPost(SalesHeader);
     end;
 }
 

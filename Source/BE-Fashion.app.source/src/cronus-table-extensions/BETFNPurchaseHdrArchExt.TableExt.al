@@ -310,6 +310,13 @@ tableextension 5232569 "BET FN Purchase Hdr Arch Ext" extends "Purchase Header A
             Editable = false;
         }
         #endregion [intercompany]
+        #region [ic-drop-shipping]
+        field(5232606; "BET FN IC Drop Shipping"; Boolean)
+        {
+            Caption = 'IC Drop Shipping';
+            DataClassification = CustomerContent;
+        }
+        #endregion [ic-drop-shipping]
         field(5232711; "BET FN Order Proposal No"; Code[20])
         {
             DataClassification = CustomerContent;

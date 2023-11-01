@@ -194,5 +194,13 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
     begin
         BETFNConsgtReturnMgt.PostShipmentAndReceiveWithC22Check();
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Item Jnl.-Post Line", OnBeforeVerifyInvoicedQty, '', false, false)]
+    local procedure OnBeforeVerifyInvoicedQty(ItemLedgerEntry: Record "Item Ledger Entry"; var IsHandled: Boolean; ValueEntry: Record "Value Entry")
+    var
+        BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
+    begin
+        BETFNICDropShippingMgt.CheckIgnoreInvoiceSequence(ItemLedgerEntry."Location Code", IsHandled);
+    end;
 }
 

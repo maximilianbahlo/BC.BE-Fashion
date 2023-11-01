@@ -545,6 +545,34 @@ tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archi
             Editable = false;
         }
         #endregion [intercompany]
+        #region [ic-drop-shipping]
+        field(5232605; "BET FN ICDS Company Name"; Text[30])
+        {
+            Caption = 'IC Drop Shipping Company Name';
+            DataClassification = CustomerContent;
+            TableRelation = Company;
+        }
+        field(5232606; "BET FN ICDS Sales Doc. No."; Code[20])
+        {
+            Caption = 'IC Drop Shipping Sales Doc. No.';
+            DataClassification = CustomerContent;
+        }
+        field(5232607; "BET FN ICDS Sales Doc. L. No."; Integer)
+        {
+            Caption = 'IC Drop Shipping Sales Doc. Line No.';
+            DataClassification = CustomerContent;
+        }
+        field(5232608; "BET FN Purch. Return O. No."; Code[20])
+        {
+            Caption = 'Purchase Return Order No.';
+            DataClassification = CustomerContent;
+        }
+        field(5232609; "BET FN Purch. Return O. L. No."; Integer)
+        {
+            Caption = 'Purchase Return Order Line No.';
+            DataClassification = CustomerContent;
+        }
+        #endregion [ic-drop-shipping]
         #region [consignment]
         field(5407700; "BET FN Retail Consignment Type"; Enum "BET FN Retail Consignment Type")
         {
