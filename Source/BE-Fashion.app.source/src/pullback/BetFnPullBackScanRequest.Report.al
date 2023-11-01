@@ -257,9 +257,8 @@ report 5594102 "BET FN Pull Back Scan Request"
 
                         TempPullBackSKUperLocation_GTT.CalcFields("From Location Name", "To Location Name");
 
-                        LineDescription_G := '';
-                        if Item_GT."BET FN FDim10" <> '' then
-                            LineDescription_G := Item_GT."BET FN FDim10"; //+ ' ' + Item_GT."FDim Description 10";
+
+                        OnAfterSetDescriptionFromItem(LineDescription_G, Item_GT);
 
                         if LineDescription_G = '' then
                             LineDescription_G := Item_GT.Description;
@@ -475,5 +474,10 @@ report 5594102 "BET FN Pull Back Scan Request"
         ToLocCaption_Txt: Text;
         ToLocation_Txt: Text;
         ShowVendor_G: Boolean;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetDescriptionFromItem(var LineDescription: Text; Item: Record Item)
+    begin
+    end;
 }
 
