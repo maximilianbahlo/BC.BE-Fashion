@@ -408,42 +408,42 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         CompanyInformation_LT: Record "Company Information";
         OUTINVOICHeaderExtension_LT: Record "BET FN OUT INVOIC Hdr Ext";
         ErrorText_L: Text;
-        CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty', Comment = '%1 %2 %3';
+        CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty.', Comment = '%1 %2 %3';
     begin
         //Extension
         //Rechnungssteller Adresse
         CompanyInformation_LT.Get();
         if CompanyInformation_LT.Name = '' then begin
             EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT.Name, CompanyInformation_LT.TableCaption(), '');
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT.FieldCaption(Name), CompanyInformation_LT.TableCaption(), '');
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoicing Party Name 1"));
         end;
 
         if CompanyInformation_LT.Address = '' then begin
             EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT.Address, CompanyInformation_LT.TableCaption(), '');
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT.FieldCaption(Address), CompanyInformation_LT.TableCaption(), '');
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoicing Party Address"));
         end;
 
         if CompanyInformation_LT."Post Code" = '' then begin
             EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT."Post Code", CompanyInformation_LT.TableCaption(), '');
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT.FieldCaption("Post Code"), CompanyInformation_LT.TableCaption(), '');
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoicing Party Post Code"));
         end;
 
         if CompanyInformation_LT.City = '' then begin
             EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT.City, CompanyInformation_LT.TableCaption(), '');
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT.FieldCaption(City), CompanyInformation_LT.TableCaption(), '');
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoicing Party City"));
         end;
 
         if CompanyInformation_LT."Country/Region Code" = '' then begin
             EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT."Country/Region Code", CompanyInformation_LT.TableCaption(), '');
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT.FieldCaption("Country/Region Code"), CompanyInformation_LT.TableCaption(), '');
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoicing Party Country Code"));
         end;
@@ -451,35 +451,35 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         //Rechnungsempfänger Adresse
         if SalesInvoiceHeader_PT."Bill-to Name" = '' then begin
             EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT."Bill-to Name", SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT.FieldCaption("Bill-to Name"), SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoice Recipient Name 1"));
         end;
 
         if SalesInvoiceHeader_PT."Bill-to Address" = '' then begin
             EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT."Bill-to Address", SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT.FieldCaption("Bill-to Address"), SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoice Recipient Address"));
         end;
 
         if SalesInvoiceHeader_PT."Bill-to Post Code" = '' then begin
             EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT."Bill-to Post Code", SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT.FieldCaption("Bill-to Post Code"), SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoice Recipient Post Code"));
         end;
 
         if SalesInvoiceHeader_PT."Bill-to City" = '' then begin
             EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT."Bill-to City", SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT.FieldCaption("Bill-to City"), SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoice Recipient City"));
         end;
 
         if SalesInvoiceHeader_PT."Bill-to Country/Region Code" = '' then begin
             EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT."Bill-to Country/Region Code", SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT.FieldCaption("Bill-to Country/Region Code"), SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoice Recipient Country Code"));
         end;
