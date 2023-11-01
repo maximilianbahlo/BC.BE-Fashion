@@ -174,7 +174,7 @@ table 5079321 "BET FN Label Print Job Line"
         field(18; Quantity; Decimal)
         {
             BlankZero = true;
-            Caption = 'Menge';
+            Caption = 'Quantity';
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 0;
             MinValue = 0;
