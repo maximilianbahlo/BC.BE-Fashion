@@ -84,7 +84,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
     var
         SalesLine_LT: Record "Sales Line";
         DiscardChangesErr: Label 'Discard Changes.';
-        UpdatePurchaseLinesQst: Label 'Update Purchase Lines?';
+        UpdatePurchaseLinesQst: Label 'Update Sales Lines?';
     begin
         // beterna KWE 26.07.2019
         // Übernommen aus TAB36
