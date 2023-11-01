@@ -6,7 +6,7 @@ page 5079404 "BET FN Item Journal Sale"
 {
     ApplicationArea = All;
     AutoSplitKey = true;
-    Caption = 'Item Journal';
+    Caption = 'Fashion Item Journals';
     DataCaptionFields = "Journal Batch Name";
     DelayedInsert = true;
     PageType = Worksheet;
