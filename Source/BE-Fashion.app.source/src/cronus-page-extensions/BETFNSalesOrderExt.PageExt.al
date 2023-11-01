@@ -1086,12 +1086,24 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
         {
             actionref("BET FN Distribution For This Order_Promoted"; "BET FN Distribution For This Order")
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#27826 - Pending removal - action will be removed in the future';
+                ObsoleteTag = '23.0';
+                Visible = false;
             }
             actionref("BET FN Distribution &Assigned Orders2_Promoted"; "BET FN Distribution &Assigned Orders2")
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#27826 - Pending removal - action will be removed in the future';
+                ObsoleteTag = '23.0';
+                Visible = false;
             }
             actionref("BET FN Distribution &Assigned Orders_Promoted"; "BET FN Distribution &Assigned Orders")
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#27826 - Pending removal - action will be removed in the future';
+                ObsoleteTag = '23.0';
+                Visible = false;
             }
         }
     }
