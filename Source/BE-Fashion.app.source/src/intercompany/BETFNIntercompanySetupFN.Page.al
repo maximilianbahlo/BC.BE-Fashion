@@ -87,7 +87,7 @@ page 5232645 "BET FN Intercompany Setup FN"
                 field(Reduction; Rec.Reduction)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the reduction percentage whsen using the price calculation option Reduction.';
+                    ToolTip = 'Specifies the reduction percentage when using the price calculation option Reduction.';
                     trigger OnValidate()
                     begin
                         if Rec.Reduction > 0 then

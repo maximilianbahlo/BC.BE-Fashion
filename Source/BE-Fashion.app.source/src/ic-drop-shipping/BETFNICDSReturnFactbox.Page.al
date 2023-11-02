@@ -13,7 +13,7 @@ page 5407600 "BET FN ICDS Return Factbox"
             {
                 ApplicationArea = All;
                 Caption = 'Final Cust. Sales Return Order No.';
-                ToolTip = 'Specifies the sales order no. of the final customer.';
+                ToolTip = 'Specifies the sales return order no. of the final customer.';
                 trigger OnDrillDown()
                 var
                     BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
@@ -26,7 +26,7 @@ page 5407600 "BET FN ICDS Return Factbox"
             {
                 ApplicationArea = All;
                 Caption = 'IC Purchase Return Order No.';
-                ToolTip = 'Specifies the purchase order no. of the intercompany process.';
+                ToolTip = 'Specifies the purchase return order no. of the intercompany process.';
                 trigger OnDrillDown()
                 var
                     BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
@@ -39,7 +39,7 @@ page 5407600 "BET FN ICDS Return Factbox"
             {
                 ApplicationArea = All;
                 Caption = 'IC Sales Return Order No.';
-                ToolTip = 'Specifies the sales order no. of the intercompany process.';
+                ToolTip = 'Specifies the sales return order no. of the intercompany process.';
                 trigger OnDrillDown()
                 var
                     BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";

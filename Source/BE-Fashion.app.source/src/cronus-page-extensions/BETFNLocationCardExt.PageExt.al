@@ -245,12 +245,12 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 field("BET FN Available Loc Gr Purch"; Rec."BET FN Available Loc Gr Purch")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Group that is used to calculate the inventory.';
+                    Tooltip = 'Specifies the Location Group that is used to calculate the purchase quantities.';
                 }
                 field("BET FN Available Loc Gr Sales"; Rec."BET FN Available Loc Gr Sales")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Group that is used to calculate the inventory.';
+                    Tooltip = 'Specifies the Location Group that is used to calculate the sales quantities.';
                 }
                 field("BET FN Available Loc Gr Invt"; Rec."BET FN Available Loc Gr Invt")
                 {
@@ -260,37 +260,37 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                 field("BET FN Avail Loc Gr Sales Ord"; Rec."BET FN Avail Loc Gr Sales Ord")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Group that is used to calculate the inventory.';
+                    Tooltip = 'Specifies the Location Group that is used to calculate the sales order quantities.';
                 }
                 field("BET FN Available Invt Zn Gr"; Rec."BET FN Available Invt Zn Gr")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Group that is used to calculate the inventory.';
+                    Tooltip = 'Specifies the Zone Group that is used to calculate the inventory.';
                 }
                 field("BET FN Available Loc Gr Mdl"; Rec."BET FN Available Loc Gr Mdl")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Group that is used to calculate the inventory.';
+                    Tooltip = 'Specifies the Location Group that is used to calculate the assembly output.';
                 }
                 field("BET FN Avail Loc Gr Ingred"; Rec."BET FN Avail Loc Gr Ingred")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Group that is used to calculate the inventory.';
+                    Tooltip = 'Specifies the Location Group that is used to calculate the assembly input.';
                 }
                 field("BET FN Avail Loc Gr Prod Model"; Rec."BET FN Avail Loc Gr Prod Model")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Group that is used to calculate the inventory.';
+                    Tooltip = 'Specifies the Location Group that is used to calculate the production output.';
                 }
                 field("BET FN Avail LocGr Prod Ingred"; Rec."BET FN Avail LocGr Prod Ingred")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Group that is used to calculate the inventory.';
+                    Tooltip = 'Specifies the Location Group that is used to calculate the production input.';
                 }
                 field("BET FN Allocation Zone Group"; Rec."BET FN Allocation Zone Group")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Allocation Zone Group.';
+                    Tooltip = 'Specifies the Zone Group to allocate from.';
                 }
             }
             group("BET FN Innercompany")
