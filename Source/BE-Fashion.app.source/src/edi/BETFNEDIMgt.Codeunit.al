@@ -1370,13 +1370,11 @@ codeunit 5079459 "BET FN EDI Mgt"
             0:
                 begin
                     Vendor_LT.Get(InternalParticipantNo_P);
-                    Vendor_LT.TestField("VAT Registration No.");
                     exit(Vendor_LT."VAT Registration No.");
                 end;
             1:
                 begin
                     Customer_LT.Get(InternalParticipantNo_P);
-                    Customer_LT.TestField("VAT Registration No.");
                     exit(Customer_LT."VAT Registration No.");
                 end;
         end;
