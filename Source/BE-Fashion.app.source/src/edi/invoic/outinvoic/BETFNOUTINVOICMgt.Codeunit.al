@@ -1093,7 +1093,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICLine_LT."Tariff Regulation Type" := '';
         OUTINVOICLine_LT."Discount Code" := '';
         OUTINVOICLine_LT."Net Price" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT."Unit Price");
-        OUTINVOICLine_LT."Gross Price" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT."BET FN Gross Sales Price LCY");
+        OUTINVOICLine_LT."Gross Price" := '';
         OUTINVOICLine_LT."Line Amount excl. Charge" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT.Quantity * SalesInvoiceLine_PT."Unit Price");
         OUTINVOICLine_LT."Line Amount incl. Charge" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT."Line Amount");
 
@@ -1541,7 +1541,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICLine_LT."Tariff Regulation Type" := '';
         OUTINVOICLine_LT."Discount Code" := '';
         OUTINVOICLine_LT."Net Price" := EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT."Unit Price");
-        OUTINVOICLine_LT."Gross Price" := EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT."BET FN Gross Sales Price LCY");
+        OUTINVOICLine_LT."Gross Price" := '';
         OUTINVOICLine_LT."Line Amount excl. Charge" := EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT.Quantity * SalesCreditMemoLine_PT."Unit Price");
         OUTINVOICLine_LT."Line Amount incl. Charge" := EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT."Line Amount");
 
