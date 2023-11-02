@@ -92,6 +92,7 @@ codeunit 5079241 "BET FN Tenant Media Mgt"
         if TenantMediaSet.FindSet(true) then
             repeat
                 TenantMedia.Get(TenantMediaSet."Media ID".MediaId());
+                TenantMedia.Testfield("Mime Type");
                 MimeType := TenantMedia."Mime Type";
                 if not MimeTypeIsImage(MimeType) then
                     exit(false);
@@ -109,7 +110,7 @@ codeunit 5079241 "BET FN Tenant Media Mgt"
     procedure MimeTypeIsImage(MimeType: Text[100]): Boolean
     begin
         // Check if mime type is an image mime type
-        if (MimeType = 'image/bmp')
+        if (MimeType = 'image/bmp') or (MimeType = 'x-bmp') or (MimeType = 'x-ms-bmp')
         or (MimeType = 'image/jpeg')
         or (MimeType = 'image/gif')
         or (MimeType = 'image/png') then
