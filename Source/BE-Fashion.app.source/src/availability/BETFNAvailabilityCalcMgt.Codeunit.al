@@ -2414,6 +2414,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         DecimalBuffer_L: Decimal;
         DecimalBufferShow_L: Decimal;
         IsDefaultItem_L: Boolean;
+        CurrentSalesSeasonErr: Label 'In the BE-terna Fashion setup, a value must be set in the "%1" field. The value cannot be empty.', Comment = '%1 = Fieldcaption of field BE-terna Setup "Current Sales Season"';
     begin
         if not IsCalledFromTempAvailMatrix_P then begin
             AvailMatrixLine_LT.Reset();
@@ -2458,12 +2459,15 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                         TempColoursAssigned_LTT.Init();
                         TempColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
                         TempColoursAssigned_LTT.Insert();
-                    end else
+                    end else begin
+                        if FashionSetup_LT."Current Sales Season" = '' then
+                            error(CurrentSalesSeasonErr, FashionSetup_LT.FieldCaption("Current Sales Season"));
                         if SeasonColour_LT.Get(Item_LT."No.", ColoursAssigned_LT."Colour Code", FashionSetup_LT."Current Sales Season") then begin
                             TempColoursAssigned_LTT.Init();
                             TempColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
                             TempColoursAssigned_LTT.Insert();
                         end;
+                    end;
                 until ColoursAssigned_LT.Next() = 0;
 
 
@@ -2494,7 +2498,8 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                 else
                                     SalesLine_LT."Location Code" := FashionSetup_LT."Central Warehouse Whole Sale";
 
-                                FashionSetup_LT.TestField("Current Sales Season");
+                                If FashionSetup_LT."Check Current Sales Season" then
+                                    FashionSetup_LT.TestField("Current Sales Season");
                                 SalesLine_LT."BET FN Order Season" := FashionSetup_LT."Current Sales Season";
                                 SalesLine_LT."Shipment Date" := WorkDate();
 

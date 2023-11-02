@@ -727,6 +727,11 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Current Sales Season';
             TableRelation = "BET FN Season";
         }
+        field(302; "Check Current Sales Season"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Check Current Sales Season';
+        }
         field(308; "Current Season Of Evaluation"; Code[10])
         {
             DataClassification = CustomerContent;

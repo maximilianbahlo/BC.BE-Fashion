@@ -296,6 +296,11 @@ page 5079200 "BET FN Fashion Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sales Reorder Order Type.';
                 }
+                field("Check Current Sales Season";Rec."Check Current Sales Season")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Check Current Sales Season.';
+                }
                 field("Current Sales Season"; Rec."Current Sales Season")
                 {
                     ApplicationArea = All;

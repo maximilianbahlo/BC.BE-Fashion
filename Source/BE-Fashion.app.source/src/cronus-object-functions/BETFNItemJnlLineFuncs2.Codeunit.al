@@ -47,7 +47,8 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         SalesLine_LT."Variant Code" := ItemJnlLine_PT."Variant Code";
 
         FashionSetup_LT.Get();
-        FashionSetup_LT.TestField("Current Sales Season");  // BEDAV USC 22.09.15 Ticket 539
+        if FashionSetup_LT."Check Current Sales Season" then
+            FashionSetup_LT.TestField("Current Sales Season");  // BEDAV USC 22.09.15 Ticket 539
         SalesLine_LT."BET FN Order Type Variable" := FashionSetup_LT."Sales Reorder Order Type";
 
         SalesLine_LT."BET FN Colour" := ItemJnlLine_PT."BET FN Colour";
