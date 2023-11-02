@@ -37,4 +37,15 @@ table 5138719 "BET FN Attachment Type"
     fieldgroups
     {
     }
+
+    trigger OnDelete()
+    var
+        BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
+        DocTypAssgdExistErr: Label 'Attachment type %1 is assigned to table %2 and therefore cannot be deleted.', Comment = '%1, %2';
+    begin
+        BETFNFashionDocTypAssgd.Reset();
+        BETFNFashionDocTypAssgd.SetRange("Attachment Type", Code);
+        if BETFNFashionDocTypAssgd.FindFirst() then
+            Dialog.Error(DocTypAssgdExistErr, BETFNFashionDocTypAssgd."Attachment Type", BETFNFashionDocTypAssgd."Source Table");
+    end;
 }
