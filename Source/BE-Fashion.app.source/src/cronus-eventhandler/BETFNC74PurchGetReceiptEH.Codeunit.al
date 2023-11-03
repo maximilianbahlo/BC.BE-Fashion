@@ -10,7 +10,7 @@ codeunit 5407883 "BET FN C74PurchGetReceiptEH"
         PurchGetReceiptFunctions_LC: Codeunit "BET FN Purchase Get Rcpt Funcs";
     begin
         // [cronus-object-functions] Set filter on "Purch. Rcpt. Line" for field "Complete in Invoice".
-        PurchGetReceiptFunctions_LC.SetCompleteinInvoice(PurchRcptLine, false);
+        PurchGetReceiptFunctions_LC.SetCompleteInInvoice2(PurchRcptLine, false);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Get Receipt", "OnAfterPurchRcptLineSetFilters", '', false, false)]
@@ -19,7 +19,7 @@ codeunit 5407883 "BET FN C74PurchGetReceiptEH"
         PurchGetReceiptFunctions_LC: Codeunit "BET FN Purchase Get Rcpt Funcs";
     begin
         // [cronus-object-functions] Set filter on "Purch. Rcpt. Line" for field "Complete in Invoice".
-        PurchGetReceiptFunctions_LC.SetCompleteinInvoice(PurchRcptLine, false);
+        PurchGetReceiptFunctions_LC.SetCompleteInInvoice2(PurchRcptLine, false);
     end;
 }
 
