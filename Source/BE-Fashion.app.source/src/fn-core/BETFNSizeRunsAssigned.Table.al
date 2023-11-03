@@ -50,7 +50,7 @@ table 5079206 "BET FN Size Runs Assigned"
         field(4; "Size Run Group"; Code[10])
         {
 
-            CalcFormula = Lookup("BET FN Size Runs Total"."Size Run Group" WHERE(Code = FIELD("Size Run")));
+            CalcFormula = lookup("BET FN Size Runs Total"."Size Run Group" where(Code = field("Size Run")));
             Caption = 'Size Run Group';
             Description = 'BEDAV USC 11.06.13';
             Editable = false;

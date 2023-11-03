@@ -95,7 +95,7 @@ page 5407856 "BET FN Freight Document Arch"
             part(Control5079249; "BET FN Freight Doc Subp Arch")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             group(Information)
             {

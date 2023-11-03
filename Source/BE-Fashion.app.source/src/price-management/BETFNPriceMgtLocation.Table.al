@@ -39,11 +39,11 @@ table 5079279 "BET FN Price Mgt Location"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(5; "Location Name"; Text[100])
         {
-            CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("Location Code")));
             Caption = 'Location Name';
             Editable = false;
             FieldClass = FlowField;
@@ -75,8 +75,8 @@ table 5079279 "BET FN Price Mgt Location"
         field(20; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD("Colour Code")));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field("Colour Code")));
             Caption = 'Colour Description';
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;

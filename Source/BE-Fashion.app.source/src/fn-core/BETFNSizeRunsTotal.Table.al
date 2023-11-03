@@ -27,7 +27,7 @@ table 5079205 "BET FN Size Runs Total"
         field(4; "No. of Sizes"; Integer)
         {
 
-            CalcFormula = Count("BET FN Sizes Assigned" WHERE("Size Run" = FIELD(Code)));
+            CalcFormula = count("BET FN Sizes Assigned" where("Size Run" = field(Code)));
             Caption = 'No. of Sizes';
             Editable = false;
             FieldClass = FlowField;

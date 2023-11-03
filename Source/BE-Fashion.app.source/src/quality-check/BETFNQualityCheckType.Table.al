@@ -25,7 +25,7 @@ table 5407593 "BET FN Quality Check Type"
         {
 
             BlankZero = true;
-            CalcFormula = Count("BET FN Quality Check Type Crit" WHERE("Quality Check Type" = FIELD(Code)));
+            CalcFormula = count("BET FN Quality Check Type Crit" where("Quality Check Type" = field(Code)));
             Caption = 'No. of Criterias';
             Editable = false;
             FieldClass = FlowField;

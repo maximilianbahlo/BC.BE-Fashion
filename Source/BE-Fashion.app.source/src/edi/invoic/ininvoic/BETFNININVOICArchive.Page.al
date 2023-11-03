@@ -130,7 +130,7 @@ page 5079470 "BET FN IN INVOIC Archive"
             {
                 ApplicationArea = All;
                 Editable = false;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             group("Header Data 1")
             {

@@ -105,15 +105,15 @@ page 5407571 "BET FN Price Notif. Worksheet"
             part("BET FN Item Picture Part"; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
                 ApplicationArea = All;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field("Colour Code");
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field("Colour Code");
             }
             systempart(Control5079201; Notes)
             {
@@ -197,7 +197,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
                 Tooltip = 'Show Item Card.';
                 Image = Item;
                 RunObject = Page "Item Card";
-                RunPageLink = "No." = FIELD("Item No.");
+                RunPageLink = "No." = field("Item No.");
                 Enabled = Rec."Line Type" = Rec."Line Type"::Item;
             }
             action("Item Information")

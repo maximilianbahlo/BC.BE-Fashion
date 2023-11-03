@@ -89,7 +89,7 @@ page 5232579 "BET FN Model Assgd Colrs FactB"
                 Tooltip = 'Assigned Colours';
                 Image = List;
                 RunObject = Page "BET FN Model Assigned Colours";
-                RunPageLink = "Item No." = FIELD("Item No.");
+                RunPageLink = "Item No." = field("Item No.");
             }
             action("Season Colours")
             {
@@ -98,9 +98,9 @@ page 5232579 "BET FN Model Assgd Colrs FactB"
                 Tooltip = 'Season Colours';
                 Image = List;
                 RunObject = Page "BET FN Season Colours";
-                RunPageLink = "Item No." = FIELD("Item No."),
-                                  "Colour Code" = FIELD("Colour Code");
-                RunPageView = SORTING("Item No.", "Colour Code", "Season Code");
+                RunPageLink = "Item No." = field("Item No."),
+                                  "Colour Code" = field("Colour Code");
+                RunPageView = sorting("Item No.", "Colour Code", "Season Code");
             }
         }
     }

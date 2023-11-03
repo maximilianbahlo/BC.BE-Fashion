@@ -119,7 +119,7 @@ table 5407674 "BET FN Warehouse Activity Rqst"
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
             Editable = false;
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -139,7 +139,7 @@ table 5407674 "BET FN Warehouse Activity Rqst"
             DataClassification = CustomerContent;
             Caption = 'Unit of Measure Code';
             Editable = false;
-            TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
             begin
@@ -274,10 +274,10 @@ table 5407674 "BET FN Warehouse Activity Rqst"
             DataClassification = CustomerContent;
             AccessByPermission = TableData "Warehouse Source Filter" = R;
             Caption = 'Bin Code';
-            TableRelation = if ("Zone Code" = FILTER('')) Bin.Code WHERE("Location Code" = FIELD("Location Code"))
+            TableRelation = if ("Zone Code" = filter('')) Bin.Code where("Location Code" = field("Location Code"))
             else
-            if ("Zone Code" = FILTER(<> '')) Bin.Code WHERE("Location Code" = FIELD("Location Code"),
-                                                                               "Zone Code" = FIELD("Zone Code"));
+            if ("Zone Code" = filter(<> '')) Bin.Code where("Location Code" = field("Location Code"),
+                                                                               "Zone Code" = field("Zone Code"));
 
             trigger OnValidate()
             begin
@@ -299,7 +299,7 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         {
             DataClassification = CustomerContent;
             Caption = 'Zone Code';
-            TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"));
+            TableRelation = Zone.Code where("Location Code" = field("Location Code"));
 
             trigger OnValidate()
             begin
@@ -314,7 +314,7 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         field(7310; "Location Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("Location Code")));
             Caption = 'Target Location Name';
             Editable = false;
             FieldClass = FlowField;
@@ -322,8 +322,8 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         field(7311; "Zone Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Zone.Description WHERE("Location Code" = FIELD("Location Code"),
-                                                         Code = FIELD("Zone Code")));
+            CalcFormula = lookup(Zone.Description where("Location Code" = FIELD("Location Code"),
+                                                         Code = field("Zone Code")));
             Caption = 'Target Zone Description';
             Editable = false;
             FieldClass = FlowField;
@@ -331,8 +331,8 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         field(7312; "Bin Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Bin.Description WHERE("Location Code" = FIELD("Location Code"),
-                                                        Code = FIELD("Bin Code")));
+            CalcFormula = lookup(Bin.Description WHERE("Location Code" = FIELD("Location Code"),
+                                                        Code = field("Bin Code")));
             Caption = 'Target Bin Description';
             Editable = false;
             FieldClass = FlowField;
@@ -367,7 +367,7 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             begin
@@ -378,7 +378,7 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             begin
@@ -389,7 +389,7 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
 
             trigger OnValidate()
             begin
@@ -399,8 +399,8 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         field(5232654; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD(Colour)));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
@@ -455,7 +455,7 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         {
             DataClassification = CustomerContent;
             Caption = 'Whse. Replenishment from Zone';
-            TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"));
+            TableRelation = Zone.Code where("Location Code" = field("Location Code"));
         }
         field(5232660; "Manuell created"; Boolean)
         {

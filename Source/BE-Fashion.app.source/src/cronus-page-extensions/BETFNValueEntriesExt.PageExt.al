@@ -136,7 +136,7 @@ pageextension 5079224 "BET FN Value Entries Ext" extends "Value Entries"
                 ToolTip = 'Item Ledger Entries';
                 Image = ItemLedger;
                 RunObject = Page "Item Ledger Entries";
-                RunPageLink = "Entry No." = FIELD("Item Ledger Entry No.");
+                RunPageLink = "Entry No." = field("Item Ledger Entry No.");
                 ShortCutKey = 'Ctrl+F7';
             }
             action("BET FN &Sales Value Entries")
@@ -146,8 +146,8 @@ pageextension 5079224 "BET FN Value Entries Ext" extends "Value Entries"
                 ToolTip = 'Sales Value Entries';
                 Image = ValueLedger;
                 RunObject = Page "BET FN Stock Value Entries";
-                RunPageLink = "Item Ledger Entry No." = FIELD("Entry No.");
-                RunPageView = SORTING("Item Ledger Entry No.", Adjustment, "Posting Date");
+                RunPageLink = "Item Ledger Entry No." = field("Entry No.");
+                RunPageView = sorting("Item Ledger Entry No.", Adjustment, "Posting Date");
                 ShortCutKey = 'Ctrl+F6';
             }
         }

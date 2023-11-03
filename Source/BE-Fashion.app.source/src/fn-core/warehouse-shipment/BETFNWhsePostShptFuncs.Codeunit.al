@@ -237,7 +237,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         if PackageHeader_LT.FindSet() then
             repeat
                 Clear(PackageHeaderArchiv_LT);
-                If WarehouseShipmentHeader_PT."Last Shipping No." <> '' then
+                if WarehouseShipmentHeader_PT."Last Shipping No." <> '' then
                     PackageHeader_LT."Posted Ship. No." := WarehouseShipmentHeader_PT."Last Shipping No."
                 else
                     PackageHeader_LT."Posted Ship. No." := WarehouseShipmentHeader_PT."Shipping No.";  // BEDAV LT 30.10.14
@@ -293,7 +293,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         BETFNPackageLine.SetRange("Shipment Line No.", WarehouseShipmentLine."Line No.");
         BETFNPackageLine.CalcSums(Quantity);
 
-        If BETFNPackageLine.Quantity <> WarehouseShipmentLine."Qty. Picked" then
+        if BETFNPackageLine.Quantity <> WarehouseShipmentLine."Qty. Picked" then
             Error(PackageQtyErr, WarehouseShipmentLine.FieldCaption("Qty. Picked")
                                , WarehouseShipmentLine."No."
                                , WarehouseShipmentLine."Line No.");

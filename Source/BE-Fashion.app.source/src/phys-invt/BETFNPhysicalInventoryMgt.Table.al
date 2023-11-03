@@ -41,7 +41,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
         field(3; "Location Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("Location Code")));
             Caption = 'Location Name';
             Description = 'USC 19.03.15';
             Editable = false;
@@ -92,10 +92,10 @@ table 5407531 "BET FN Physical Inventory Mgt"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Item Journal Line"."Qty. (Calculated)" WHERE("Location Code" = FIELD("Location Code"),
-                                                                             "Journal Template Name" = FIELD("Journal Template Name"),
+            CalcFormula = sum("Item Journal Line"."Qty. (Calculated)" where("Location Code" = field("Location Code"),
+                                                                             "Journal Template Name" = field("Journal Template Name"),
                                                                              "Journal Batch Name" = FIELD("Journal Batch Name"),
-                                                                             "Phys. Inventory" = CONST(true)));
+                                                                             "Phys. Inventory" = const(true)));
             Caption = 'Phys. Inventory Expected';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -122,7 +122,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
         {
             DataClassification = CustomerContent;
             Caption = 'Journal Batch Name';
-            TableRelation = "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("Journal Template Name"));
+            TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("Journal Template Name"));
 
             trigger OnValidate()
             begin
@@ -228,10 +228,10 @@ table 5407531 "BET FN Physical Inventory Mgt"
         field(20; "Phys. Inventory Actual"; Decimal)
         {
 
-            CalcFormula = Sum("Item Journal Line"."Qty. (Phys. Inventory)" WHERE("Location Code" = FIELD("Location Code"),
-                                                                                  "Journal Template Name" = FIELD("Journal Template Name"),
-                                                                                  "Journal Batch Name" = FIELD("Journal Batch Name"),
-                                                                                  "Phys. Inventory" = CONST(true)));
+            CalcFormula = sum("Item Journal Line"."Qty. (Phys. Inventory)" where("Location Code" = field("Location Code"),
+                                                                                  "Journal Template Name" = field("Journal Template Name"),
+                                                                                  "Journal Batch Name" = field("Journal Batch Name"),
+                                                                                  "Phys. Inventory" = const(true)));
             Caption = 'Phys. Inventory Actual';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -335,9 +335,9 @@ table 5407531 "BET FN Physical Inventory Mgt"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Phys. Inventory Ledger Entry"."Qty. (Calculated)" WHERE("Location Code" = FIELD("Location Code"),
-                                                                                        "Journal Batch Name" = FIELD("Journal Batch Name"),
-                                                                                        "BET FN Journal Template Name" = FIELD("Journal Template Name")));
+            CalcFormula = sum("Phys. Inventory Ledger Entry"."Qty. (Calculated)" where("Location Code" = field("Location Code"),
+                                                                                        "Journal Batch Name" = field("Journal Batch Name"),
+                                                                                        "BET FN Journal Template Name" = field("Journal Template Name")));
             Caption = 'Posted Qty. Expected';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -347,9 +347,9 @@ table 5407531 "BET FN Physical Inventory Mgt"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Phys. Inventory Ledger Entry"."Qty. (Phys. Inventory)" WHERE("Location Code" = FIELD("Location Code"),
-                                                                                             "Journal Batch Name" = FIELD("Journal Batch Name"),
-                                                                                             "BET FN Journal Template Name" = FIELD("Journal Template Name")));
+            CalcFormula = sum("Phys. Inventory Ledger Entry"."Qty. (Phys. Inventory)" where("Location Code" = field("Location Code"),
+                                                                                             "Journal Batch Name" = field("Journal Batch Name"),
+                                                                                             "BET FN Journal Template Name" = field("Journal Template Name")));
             Caption = 'Posted Qty. Actual';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -482,8 +482,8 @@ table 5407531 "BET FN Physical Inventory Mgt"
         field(5079200; "Not Finish Recording exists"; Boolean)
         {
 
-            CalcFormula = Exist("Phys. Invt. Record Header" WHERE("Order No." = FIELD("Document No."),
-                                                                   Status = FILTER(<> Finished)));
+            CalcFormula = exist("Phys. Invt. Record Header" where("Order No." = field("Document No."),
+                                                                   Status = filter(<> Finished)));
             Caption = 'Unfinished Recording exists';
             Description = 'BEDAV bg LT 06.02.15';
             Editable = false;

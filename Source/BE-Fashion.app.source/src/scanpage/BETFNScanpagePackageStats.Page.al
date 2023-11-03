@@ -14,7 +14,7 @@ page 5407514 "BET FN Scanpage Package Stats"
     ModifyAllowed = false;
     PageType = Worksheet;
     SourceTable = "Integer";
-    SourceTableView = WHERE(Number = CONST(1));
+    SourceTableView = where(Number = const(1));
 
     layout
     {

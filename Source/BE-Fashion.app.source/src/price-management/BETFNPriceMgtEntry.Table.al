@@ -29,7 +29,7 @@ table 5079276 "BET FN Price Mgt Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(4; "Document No."; Code[20])
         {

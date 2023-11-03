@@ -72,8 +72,8 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 Caption = 'Contacts';
                 ToolTip = 'Opens the contact list.';
                 RunObject = Page "Contact List";
-                RunPageLink = "Type" = CONST(Person),
-                            "Contact Business Relation" = CONST(Customer);
+                RunPageLink = "Type" = const(Person),
+                            "Contact Business Relation" = const(Customer);
                 RunPageMode = View;
                 Visible = false;
             }
@@ -101,8 +101,8 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 Caption = 'Shops';
                 ToolTip = 'Shops';
                 RunObject = Page "Location List";
-                RunPageLink = "BET FN Shop" = CONST(true),
-                              "BET FN Active" = CONST(true);
+                RunPageLink = "BET FN Shop" = const(true),
+                              "BET FN Active" = const(true);
                 Visible = false;
             }
             action("Price Management Locations")

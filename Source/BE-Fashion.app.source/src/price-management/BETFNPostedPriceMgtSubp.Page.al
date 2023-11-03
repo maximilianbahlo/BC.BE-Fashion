@@ -120,9 +120,9 @@ page 5232623 "BET FN Posted Price Mgt Subp"
                 Tooltip = 'Detail Lines';
                 Image = ViewDocumentLine;
                 RunObject = Page "BET FN Posted Pr Mgt Dtl Lns";
-                RunPageLink = "Document No." = FIELD("Document No."),
-                              "Line No." = FIELD("Line No.");
-                RunPageView = SORTING("Document No.", "Line No.", "Entry No.");
+                RunPageLink = "Document No." = field("Document No."),
+                              "Line No." = field("Line No.");
+                RunPageView = sorting("Document No.", "Line No.", "Entry No.");
             }
             action(SalesPriceLists)
             {

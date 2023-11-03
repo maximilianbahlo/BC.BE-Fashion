@@ -12,7 +12,7 @@ query 5407692 "BET FN Sales Per Brand"
     {
         dataitem(Value_Entry; "Value Entry")
         {
-            DataItemTableFilter = "Item Ledger Entry Type" = CONST(Sale);
+            DataItemTableFilter = "Item Ledger Entry Type" = const(Sale);
             filter(Posting_Date_QF; "Posting Date")
             {
             }

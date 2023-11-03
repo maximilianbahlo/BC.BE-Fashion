@@ -14,7 +14,7 @@ report 5407616 "BET FN Chief Executive Info"
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING(Number);
+            DataItemTableView = sorting(Number);
             MaxIteration = 1;
             column(ReportName; ReportName)
             {
@@ -34,7 +34,7 @@ report 5407616 "BET FN Chief Executive Info"
         }
         dataitem("Param. Chief Executive Info"; "BET FN Param Chief Exectv Info")
         {
-            DataItemTableView = SORTING("Request ID");
+            DataItemTableView = sorting("Request ID");
             column(ItemFilterTextParameter; "Param. Chief Executive Info"."Item Filter Text")
             {
             }
@@ -76,7 +76,7 @@ report 5407616 "BET FN Chief Executive Info"
             }
             dataitem(Results; "BET FN Rslts Chief Exectv Info")
             {
-                DataItemTableView = SORTING("Rec ID");
+                DataItemTableView = sorting("Rec ID");
                 column(RecIDResults; Results."Rec ID")
                 {
                 }

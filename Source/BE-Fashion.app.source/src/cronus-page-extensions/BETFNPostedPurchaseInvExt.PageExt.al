@@ -49,8 +49,8 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
                 Image = Invoice;
                 RunObject = Page "BET FN Consignment Invoice Ent";
                 RunPageLink = "Document Type" = CONST(Invoice),
-                                  "Document No." = FIELD("Pre-Assigned No.");
-                RunPageView = SORTING("Document Type", "Document No.", "Document Line No.", "Line No.");
+                                  "Document No." = field("Pre-Assigned No.");
+                RunPageView = sorting("Document Type", "Document No.", "Document Line No.", "Line No.");
             }
             action("BET FN Purchase Orders")
             {

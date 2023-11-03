@@ -78,7 +78,7 @@ page 5079362 "BET FN Sets"
             part(Control13; "BET FN BOM Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Parent Item No." = FIELD("No.");
+                SubPageLink = "Parent Item No." = field("No.");
             }
         }
     }
@@ -97,7 +97,7 @@ page 5079362 "BET FN Sets"
                     Tooltip = 'Set Variants';
                     Image = ItemVariant;
                     RunObject = Page "Item Variants";
-                    RunPageLink = "Item No." = FIELD("No.");
+                    RunPageLink = "Item No." = field("No.");
                 }
             }
         }

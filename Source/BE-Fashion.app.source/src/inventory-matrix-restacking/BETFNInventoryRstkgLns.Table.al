@@ -48,7 +48,7 @@ table 5407803 "BET FN Inventory Rstkg Lns"
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
             Description = 'AC FLB 210207';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(11; "Item Category Code"; Code[20])
         {
@@ -82,27 +82,27 @@ table 5407803 "BET FN Inventory Rstkg Lns"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'AC FLB 220207';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(16; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             Description = 'AC FLB 220207';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(17; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             Description = 'AC FLB 220207';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(18; "Colour Text"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Colour Code" = FIELD(Colour),
-                                                                                "Item No." = FIELD("Item No.")));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Colour Code" = field(Colour),
+                                                                                "Item No." = field("Item No.")));
             Caption = 'Colour Description';
             Description = 'AC FLB 220207';
             Editable = false;
@@ -111,7 +111,7 @@ table 5407803 "BET FN Inventory Rstkg Lns"
         field(19; "Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
             Description = 'AC FLB 220207';
             Editable = false;
@@ -120,7 +120,7 @@ table 5407803 "BET FN Inventory Rstkg Lns"
         field(20; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Description = 'AC FLB 220207';
             Editable = false;

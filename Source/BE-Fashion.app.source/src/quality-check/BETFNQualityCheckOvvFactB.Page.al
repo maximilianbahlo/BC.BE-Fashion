@@ -50,7 +50,7 @@ page 5232678 "BET FN Quality Check Ovv FactB"
                 Tooltip = 'Open Document';
                 Image = CheckList;
                 RunObject = Page "BET FN Quality Check";
-                RunPageLink = "No." = FIELD("No.");
+                RunPageLink = "No." = field("No.");
             }
         }
     }

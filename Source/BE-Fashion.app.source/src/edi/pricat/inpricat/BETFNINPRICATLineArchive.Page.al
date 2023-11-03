@@ -16,7 +16,7 @@ page 5079466 "BET FN IN PRICAT Line Archive"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN IN PRICAT Line Archive";
-    SourceTableView = SORTING("Date Archived", "Time Archived");
+    SourceTableView = sorting("Date Archived", "Time Archived");
     UsageCategory = History;
 
     layout
@@ -681,7 +681,7 @@ page 5079466 "BET FN IN PRICAT Line Archive"
                 Tooltip = 'Open the list of EAN Codes.';
                 Image = ListPage;
                 RunObject = Page "BET FN EAN List";
-                RunPageLink = "Item No." = FIELD("Item No. (internal)"),
+                RunPageLink = "Item No." = field("Item No. (internal)"),
                               "Variant Code" = FIELD("Variant Code (internal)");
             }
             action(Item)

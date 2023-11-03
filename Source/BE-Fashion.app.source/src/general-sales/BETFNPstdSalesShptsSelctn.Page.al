@@ -17,8 +17,8 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
     Editable = false;
     PageType = List;
     SourceTable = "Sales Shipment Header";
-    SourceTableView = SORTING("Posting Date")
-                      ORDER(Descending);
+    SourceTableView = sorting("Posting Date")
+                      order(descending);
     UsageCategory = History;
 
     layout
@@ -283,7 +283,7 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                     Caption = 'Statistics';
                     Image = Statistics;
                     RunObject = Page "Sales Shipment Statistics";
-                    RunPageLink = "No." = FIELD("No.");
+                    RunPageLink = "No." = field("No.");
                     ShortCutKey = 'F7';
                     ToolTip = 'View statistical information, such as the value of posted entries, for the record.';
                 }
@@ -293,8 +293,8 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                     Caption = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Sales Comment Sheet";
-                    RunPageLink = "Document Type" = CONST(Shipment),
-                                  "No." = FIELD("No.");
+                    RunPageLink = "Document Type" = const(Shipment),
+                                  "No." = field("No.");
                     ToolTip = 'View or add comments for the record.';
                 }
                 action(Dimensions)
@@ -317,8 +317,8 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                     Caption = 'Certificate of Supply Details';
                     Image = Certificate;
                     RunObject = Page "Certificates of Supply";
-                    RunPageLink = "Document Type" = FILTER("Sales Shipment"),
-                                  "Document No." = FIELD("No.");
+                    RunPageLink = "Document Type" = filter("Sales Shipment"),
+                                  "Document No." = field("No.");
                     ToolTip = 'View the certificate of supply that you must send to your customer for signature as confirmation of receipt. You must print a certificate of supply if the shipment uses a combination of VAT business posting group and VAT product posting group that have been marked to require a certificate of supply in the VAT Posting Setup window.';
                 }
                 action(PrintCertificateofSupply)

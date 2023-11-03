@@ -60,7 +60,7 @@ table 5232604 "BET FN Adv Txt Mgt Tab Cat"
         field(5; "Category Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Advanced Text Mgt Cat".Description WHERE(Code = FIELD("Category Code")));
+            CalcFormula = lookup("BET FN Advanced Text Mgt Cat".Description where(Code = field("Category Code")));
             Caption = 'Category Description';
             Editable = false;
             FieldClass = FlowField;

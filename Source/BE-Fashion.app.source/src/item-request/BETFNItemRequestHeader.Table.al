@@ -101,7 +101,7 @@ table 5079283 "BET FN Item Request Header"
             Caption = 'Quantity Received';
             Editable = false;
             FieldClass = FlowField;
-            CalcFormula = Sum("BET FN Item Request Line"."Quantity Received" Where("Document No." = field("No.")));
+            CalcFormula = sum("BET FN Item Request Line"."Quantity Received" where("Document No." = field("No.")));
         }
         field(10; "Contact informed"; Boolean)
         {
@@ -308,7 +308,7 @@ table 5079283 "BET FN Item Request Header"
         {
             Caption = 'Item Description';
             FieldClass = FlowField;
-            CalcFormula = Lookup(Item.Description where("No." = field("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
         }
         field(63; Colour; Code[35])
         {
@@ -328,7 +328,7 @@ table 5079283 "BET FN Item Request Header"
         {
             Caption = 'Colour Description';
             FieldClass = FlowField;
-            CalcFormula = Lookup("BET FN Colour".Description where(Code = field("Colour")));
+            CalcFormula = lookup("BET FN Colour".Description where(Code = field("Colour")));
         }
         field(65; "Size Run"; Code[10])
         {
@@ -388,8 +388,8 @@ table 5079283 "BET FN Item Request Header"
         }
         field(300; "No. of Archived Versions"; Integer)
         {
-            CalcFormula = Max("BET FN Item Request Head Arch"."Version No." WHERE("No." = FIELD("No."),
-                                                                                "Doc. No. Occurrence" = FIELD("Doc. No. Occurrence")));
+            CalcFormula = max("BET FN Item Request Head Arch"."Version No." where("No." = field("No."),
+                                                                                "Doc. No. Occurrence" = field("Doc. No. Occurrence")));
             Caption = 'No. of Archived Versions';
             Editable = false;
             FieldClass = FlowField;

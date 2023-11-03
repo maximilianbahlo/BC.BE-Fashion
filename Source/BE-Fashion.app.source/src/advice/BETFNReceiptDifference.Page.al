@@ -27,7 +27,7 @@ page 5407710 "BET FN Receipt Difference"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Order Filter.';
                     Caption = 'Order Filter';
-                    TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+                    TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
 
                     trigger OnValidate()
                     begin
@@ -379,7 +379,7 @@ page 5407710 "BET FN Receipt Difference"
                 Tooltip = 'Credit Memos';
                 Image = CreditMemo;
                 RunObject = Page "Purchase Credit Memos";
-                RunPageView = WHERE("BET FN Source Type" = CONST(5407690));
+                RunPageView = where("BET FN Source Type" = const(5407690));
             }
             action("Pstd Purch. Credit Memos")
             {
@@ -388,7 +388,7 @@ page 5407710 "BET FN Receipt Difference"
                 Tooltip = 'Pstd Purch. Credit Memos';
                 Image = CreditMemo;
                 RunObject = Page "Posted Purchase Credit Memos";
-                RunPageView = WHERE("BET FN Source Type" = CONST(5407690));
+                RunPageView = where("BET FN Source Type" = const(5407690));
             }
         }
         area(Promoted)

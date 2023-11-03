@@ -84,9 +84,9 @@ page 5407717 "BET FN MDE Warehouse Receipts"
                     Caption = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Warehouse Comment Sheet";
-                    RunPageLink = "Table Name" = CONST("Whse. Receipt"),
-                                  Type = CONST(" "),
-                                  "No." = FIELD("No.");
+                    RunPageLink = "Table Name" = const("Whse. Receipt"),
+                                  Type = const(" "),
+                                  "No." = field("No.");
                     ToolTip = 'View or add comments for the record.';
                 }
                 action("Posted &Whse. Receipts")
@@ -95,8 +95,8 @@ page 5407717 "BET FN MDE Warehouse Receipts"
                     Caption = 'Posted Whse. Receipts';
                     Image = PostedReceipts;
                     RunObject = Page "Posted Whse. Receipt List";
-                    RunPageLink = "Whse. Receipt No." = FIELD("No.");
-                    RunPageView = SORTING("Whse. Receipt No.");
+                    RunPageLink = "Whse. Receipt No." = field("No.");
+                    RunPageView = sorting("Whse. Receipt No.");
                     ToolTip = 'View the quantity that has been posted as received.';
                 }
             }

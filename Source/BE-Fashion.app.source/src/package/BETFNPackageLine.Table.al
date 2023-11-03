@@ -56,7 +56,7 @@ table 5079416 "BET FN Package Line"
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             Editable = false;
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(8; Colour; Code[35])
         {
@@ -64,20 +64,20 @@ table 5079416 "BET FN Package Line"
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             Editable = false;
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = field("Item No."));
         }
         field(9; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             Editable = false;
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(10; "Variant Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(11; "Sequence Size"; Integer)
         {
@@ -147,8 +147,8 @@ table 5079416 "BET FN Package Line"
         field(5407507; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD(Colour)));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Description = 'BEDAV USC 21.10.15 Text30 => Text50';
             Editable = false;

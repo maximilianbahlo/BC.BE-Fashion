@@ -84,7 +84,7 @@ table 5594071 "BET FN Value Added Serv. Ass."
             DataClassification = CustomerContent;
             Caption = 'Source Table';
             Editable = false;
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = const(Table));
+            TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
         }
         field(201; "Source SystemId"; Guid)
         {
@@ -170,7 +170,7 @@ table 5594071 "BET FN Value Added Serv. Ass."
 
     procedure SetSourceNoFields(RecRef_PRR: RecordRef)
     var
-        PK: Array[8] of Variant;
+        PK: array[8] of Variant;
     begin
         GetPKFieldsFromRecordRec(RecRef_PRR, PK);
         case RecRef_PRR.Number of
@@ -192,7 +192,7 @@ table 5594071 "BET FN Value Added Serv. Ass."
 
     end;
 
-    procedure GetPKFieldsFromRecordRec(var ParamRecordRef: RecordRef; var PK: Array[8] of Variant)
+    procedure GetPKFieldsFromRecordRec(var ParamRecordRef: RecordRef; var PK: array[8] of Variant)
     var
         LocalFieldRef: FieldRef;
         i: Integer;
@@ -201,7 +201,7 @@ table 5594071 "BET FN Value Added Serv. Ass."
     begin
         LocalKeyRef := ParamRecordRef.KeyIndex(1);
 
-        For i := 1 to LocalKeyRef.FieldCount Do begin
+        for i := 1 to LocalKeyRef.FieldCount do begin
             LocalFieldRef := LocalKeyRef.FieldIndex(i);
             if LocalFieldRef.Type = LocalFieldRef.Type::Option then begin
                 OptionBuffer := LocalFieldRef.Value;

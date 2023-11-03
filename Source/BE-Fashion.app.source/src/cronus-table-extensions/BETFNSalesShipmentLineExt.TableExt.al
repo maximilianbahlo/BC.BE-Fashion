@@ -18,17 +18,17 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = if (Type = CONST(Item),
-                                "No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."))
+            TableRelation = if (Type = const(Item),
+                                "No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."))
             else
-            if (Type = CONST(Item),
-                                         "No." = FILTER(= '')) "BET FN Size Runs Total";
+            if (Type = const(Item),
+                                         "No." = filter(= '')) "BET FN Size Runs Total";
         }
         field(5079207; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
         }
         field(5079214; "BET FN Statistic Colour Code"; Code[10])
         {
@@ -40,17 +40,17 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = if (Type = CONST(Item),
-                                "No." = FILTER(<> '')) "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."))
+            TableRelation = if (Type = const(Item),
+                                "No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."))
             else
-            if (Type = CONST(Item),
-                                         "No." = FILTER(= '')) "BET FN Colour";
+            if (Type = const(Item),
+                                         "No." = filter(= '')) "BET FN Colour";
         }
         field(5079217; "BET FN Lot Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Lot Code';
-            TableRelation = "BET FN Lot Header"."Lot Code" WHERE("Item No." = FIELD("No."));
+            TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("No."));
         }
         field(5079218; "BET FN Lot Quantity"; Decimal)
         {
@@ -69,11 +69,11 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            TableRelation = if (Type = CONST(Item),
-                                "No." = FILTER(<> '')) "BET FN EAN".Code WHERE("Item No." = FIELD("No."))
+            TableRelation = if (Type = const(Item),
+                                "No." = filter(<> '')) "BET FN EAN".Code where("Item No." = field("No."))
             else
-            if (Type = CONST(Item),
-                                         "No." = FILTER(= '')) "BET FN EAN".Code;
+            if (Type = const(Item),
+                                         "No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
         }
         field(5079230; "BET FN Season"; Code[10])
@@ -97,7 +97,7 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
         }
         field(5079280; "BET FN Division"; Code[10])
         {
@@ -245,9 +245,9 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
         {
 
             BlankZero = true;
-            CalcFormula = Count("BET FN Posted Document Comm Ln" WHERE(Type = CONST(Sale),
-                                                                     "Posted Document No." = FIELD("Document No."),
-                                                                     "Posted Document Line No." = FIELD("Line No.")));
+            CalcFormula = count("BET FN Posted Document Comm Ln" where(Type = const(Sale),
+                                                                     "Posted Document No." = field("Document No."),
+                                                                     "Posted Document Line No." = field("Line No.")));
             Caption = 'No. of Commission Lines';
             Editable = false;
             FieldClass = FlowField;
@@ -302,14 +302,14 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
         {
             DataClassification = CustomerContent;
             Caption = 'Attached to Block Order No.';
-            TableRelation = "Sales Line"."Document No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Sales Line"."Document No." where("Document Type" = const(Order));
         }
         field(5079387; "BET FN Attached To Blk Ord Ln"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Attached to Block Order Line';
-            TableRelation = "Sales Line"."Line No." WHERE("Document Type" = CONST(Order),
-                                                           "Document No." = FIELD("Blanket Order No."));
+            TableRelation = "Sales Line"."Line No." where("Document Type" = const(Order),
+                                                           "Document No." = field("Blanket Order No."));
         }
         field(5079388; "BET FN Cancel Reason Code"; Code[10])
         {
@@ -328,7 +328,7 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
         {
             DataClassification = CustomerContent;
             Caption = 'Substitute Order No.';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order),
+            TableRelation = "Sales Header"."No." where("Document Type" = const(Order),
                                                         "No." = FIELD("BET FN Substitute Order No"));
         }
         field(5079391; "BET FN Substitute Order Ln No"; Integer)
@@ -340,7 +340,7 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
         {
             DataClassification = CustomerContent;
             Caption = 'From Return Order No.';
-            TableRelation = "Sales Header" WHERE("Document Type" = CONST("Return Order"),
+            TableRelation = "Sales Header" WHERE("Document Type" = const("Return Order"),
                                                   "No." = FIELD("BET FN From Return Order No"));
         }
         field(5079393; "BET FN From Return Order Ln No"; Integer)
@@ -384,9 +384,9 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
         field(5079402; "BET FN Comment"; Boolean)
         {
 
-            CalcFormula = Exist("Sales Comment Line" WHERE("Document Type" = CONST(Shipment),
-                                                            "No." = FIELD("Document No."),
-                                                            "Document Line No." = FIELD("Line No.")));
+            CalcFormula = exist("Sales Comment Line" where("Document Type" = const(Shipment),
+                                                            "No." = field("Document No."),
+                                                            "Document Line No." = field("Line No.")));
             Caption = 'Comment';
             Editable = false;
             FieldClass = FlowField;
@@ -431,7 +431,7 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
-            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("Sell-to Customer No."));
+            TableRelation = "Ship-to Address".Code where("Customer No." = field("Sell-to Customer No."));
         }
         field(5079410; "BET FN Ship To Cntry Rgn Code"; Code[10])
         {
@@ -471,7 +471,7 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
         }
         field(5079417; "BET FN Return Reason Desc"; Text[100])
         {
-            CalcFormula = Lookup("Return Reason".Description WHERE(Code = FIELD("Return Reason Code")));
+            CalcFormula = lookup("Return Reason".Description where(Code = field("Return Reason Code")));
             Caption = 'Return Reason Description';
 
             Editable = false;

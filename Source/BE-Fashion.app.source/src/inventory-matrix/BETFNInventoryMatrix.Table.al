@@ -36,7 +36,7 @@ table 5079315 "BET FN Inventory Matrix"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(5; "Item Category Code"; Code[20])
         {

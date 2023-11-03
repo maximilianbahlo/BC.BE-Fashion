@@ -23,7 +23,7 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
             }
             dataitem(PageCounter; "Integer")
             {
-                DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                DataItemTableView = sorting(Number) where(Number = const(1));
                 column(USERID; UserId)
                 {
                 }
@@ -77,9 +77,9 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
                 }
                 dataitem("Pstd. Phys. Invt. Order Line"; "Pstd. Phys. Invt. Order Line")
                 {
-                    DataItemLink = "Document No." = FIELD("No.");
+                    DataItemLink = "Document No." = field("No.");
                     DataItemLinkReference = "Posted Phys. Invt. Order Hdr";
-                    DataItemTableView = SORTING("Document No.", "Line No.");
+                    DataItemTableView = sorting("Document No.", "Line No.");
                     column(Posted_Phys__Invt__Order_Line__Item_No__; "Item No.")
                     {
                     }
@@ -192,7 +192,7 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
                     }
                     dataitem(DiffListBufferLoop; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                         column(TempPhysInvtCountBuffer__Track__Qty__Pos___Base__; TempPhysInvtCountBuffer."Track. Qty. Pos. (Base)")
                         {
                             DecimalPlaces = 0 : 5;
@@ -319,7 +319,7 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
                     }
                     dataitem(LineDimensionLoop; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = FILTER(1 ..));
                         column(DimText; DimText)
                         {
                         }
@@ -380,7 +380,7 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
                     }
                     dataitem("Integer"; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                        DataItemTableView = sorting(Number) where(Number = CONST(1));
 
                         trigger OnPreDataItem()
                         begin

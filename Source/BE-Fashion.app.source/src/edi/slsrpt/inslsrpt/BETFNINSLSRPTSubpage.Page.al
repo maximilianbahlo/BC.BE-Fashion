@@ -320,8 +320,8 @@ page 5079468 "BET FN IN SLSRPT Subpage"
                     Tooltip = 'Open the list of EAN Codes.';
                     Image = ListPage;
                     RunObject = Page "BET FN EAN List";
-                    RunPageLink = "Item No." = FIELD("Item No. (internal)"),
-                                  "Variant Code" = FIELD("Variant Code (internal)");
+                    RunPageLink = "Item No." = field("Item No. (internal)"),
+                                  "Variant Code" = field("Variant Code (internal)");
                 }
             }
         }

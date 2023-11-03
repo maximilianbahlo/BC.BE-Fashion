@@ -108,10 +108,10 @@ pageextension 5079392 "BET FN Purchase Inv Subp Ext" extends "Purch. Invoice Sub
                 Tooltip = 'Commission Lines';
                 Image = WageLines;
                 RunObject = Page "BET FN Document Commission Lns";
-                RunPageLink = Type = CONST(Purchase),
-                                    "Document Type" = FIELD("Document Type"),
-                                    "Document No." = FIELD("Document No."),
-                                    "Document Line No." = FIELD("Line No.");
+                RunPageLink = Type = const(Purchase),
+                                    "Document Type" = field("Document Type"),
+                                    "Document No." = field("Document No."),
+                                    "Document Line No." = field("Line No.");
                 RunPageMode = View;
             }
         }

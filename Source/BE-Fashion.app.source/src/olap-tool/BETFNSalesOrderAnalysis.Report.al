@@ -17,7 +17,7 @@ report 5407615 "BET FN Sales Order Analysis"
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING(Number);
+            DataItemTableView = sorting(Number);
             MaxIteration = 1;
             column(ReportName; ReportName)
             {
@@ -34,7 +34,7 @@ report 5407615 "BET FN Sales Order Analysis"
         }
         dataitem("Param. Sales Order Analysis"; "BET FN Param Sales Ord Analy")
         {
-            DataItemTableView = SORTING("Request ID");
+            DataItemTableView = sorting("Request ID");
             column(ItemFilterTextParameter; "Param. Sales Order Analysis"."Item Filter Text")
             {
             }
@@ -76,8 +76,8 @@ report 5407615 "BET FN Sales Order Analysis"
             }
             dataitem(Results; "BET FN Rslts Sales Ord Analy")
             {
-                DataItemLink = "Request ID" = FIELD("Request ID");
-                DataItemTableView = SORTING("Rec ID");
+                DataItemLink = "Request ID" = field("Request ID");
+                DataItemTableView = sorting("Rec ID");
                 column(RecIDResults; Results."Rec ID")
                 {
                 }

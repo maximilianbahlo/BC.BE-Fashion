@@ -17,7 +17,7 @@ table 5232602 "BET FN Advanced Text Mgt Tab"
             BlankZero = true;
             Caption = 'Table';
             NotBlank = true;
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
+            TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
         }
         field(2; Sale; Boolean)
         {

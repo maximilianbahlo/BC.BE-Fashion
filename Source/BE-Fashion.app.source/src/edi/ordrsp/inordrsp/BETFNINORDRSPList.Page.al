@@ -185,8 +185,8 @@ page 5079480 "BET FN IN ORDRSP List"
             {
                 ApplicationArea = All;
                 Caption = 'EDI Sender Information';
-                SubPageLink = GLN = FIELD("GLN Vendor (internal)"),
-                              "Source Type" = CONST(Vendor);
+                SubPageLink = GLN = field("GLN Vendor (internal)"),
+                              "Source Type" = const(Vendor);
             }
             systempart(Control1900383207; Links)
             {

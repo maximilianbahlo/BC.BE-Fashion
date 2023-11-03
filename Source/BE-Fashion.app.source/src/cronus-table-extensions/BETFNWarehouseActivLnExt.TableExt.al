@@ -62,7 +62,7 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
         {
             DataClassification = CustomerContent;
             Caption = 'colore';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -77,7 +77,7 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -92,7 +92,7 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
 
             trigger OnValidate()
             var
@@ -106,8 +106,8 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
         field(5232654; "BET FN Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD("BET FN Colour")));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field("BET FN Colour")));
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
@@ -183,8 +183,8 @@ tableextension 5232573 "BET FN Warehouse Activ Ln Ext" extends "Warehouse Activi
         {
             Caption = 'Picking Container No.';
             DataClassification = CustomerContent;
-            TableRelation = "BET FN Picking Carriage Line".Barcode WHERE("Document No." = FIELD("BET FN Picking Carriage No"),
-                                                                   Barcode = FIELD("BET FN Picking Container No"));
+            TableRelation = "BET FN Picking Carriage Line".Barcode where("Document No." = field("BET FN Picking Carriage No"),
+                                                                   Barcode = field("BET FN Picking Container No"));
         }
         #endregion [pmde]
     }

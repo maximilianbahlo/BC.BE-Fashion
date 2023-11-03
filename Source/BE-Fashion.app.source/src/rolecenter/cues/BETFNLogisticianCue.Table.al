@@ -54,7 +54,7 @@ table 5232581 "BET FN Logistician Cue"
         field(20; "Advices - All"; Integer)
         {
 
-            CalcFormula = Count("BET FN Advice Header");
+            CalcFormula = count("BET FN Advice Header");
             Caption = 'Advices - Alle';
             Editable = false;
             FieldClass = FlowField;
@@ -62,7 +62,7 @@ table 5232581 "BET FN Logistician Cue"
         field(30; "Warehouse Receipts - All"; Integer)
         {
 
-            CalcFormula = Count("Warehouse Receipt Header");
+            CalcFormula = count("Warehouse Receipt Header");
             Caption = 'Warehouse Receipts - All';
             Editable = false;
             FieldClass = FlowField;
@@ -70,7 +70,7 @@ table 5232581 "BET FN Logistician Cue"
         field(40; "Warehouse Shipments - All"; Integer)
         {
 
-            CalcFormula = Count("Warehouse Shipment Header");
+            CalcFormula = count("Warehouse Shipment Header");
             Caption = 'Warehouse Shipments - All';
             Editable = false;
             FieldClass = FlowField;
@@ -84,7 +84,7 @@ table 5232581 "BET FN Logistician Cue"
         }
         field(53; "Transfer Orders to Location"; Integer)
         {
-            CalcFormula = Count("Transfer Header" WHERE("Transfer-to Code" = FIELD("Location Filter"),
+            CalcFormula = count("Transfer Header" where("Transfer-to Code" = FIELD("Location Filter"),
                                                          Status = const(Released)));
             Caption = 'Transfer Orders';
             Editable = false;
@@ -92,22 +92,22 @@ table 5232581 "BET FN Logistician Cue"
         }
         field(54; Packages; Integer)
         {
-            CalcFormula = Count("BET FN Package Header");
+            CalcFormula = count("BET FN Package Header");
             Caption = 'Packages';
             Editable = false;
             FieldClass = FlowField;
         }
         field(56; "Purchase Return Orders"; Integer)
         {
-            CalcFormula = Count("Purchase Header" WHERE("Document Type" = CONST("Return Order"),
-                                                     "Location Code" = FIELD("Location Filter")));
+            CalcFormula = count("Purchase Header" where("Document Type" = const("Return Order"),
+                                                     "Location Code" = field("Location Filter")));
             Caption = 'Purchase Return Orders';
             Editable = false;
             FieldClass = FlowField;
         }
         field(57; "Transfer Orders from Location"; Integer)
         {
-            CalcFormula = Count("Transfer Header" WHERE("Transfer-from Code" = FIELD("Location Filter"),
+            CalcFormula = count("Transfer Header" where("Transfer-from Code" = field("Location Filter"),
                                                          Status = const(Released)));
             Caption = 'Transfer Orders';
             Editable = false;
@@ -116,8 +116,8 @@ table 5232581 "BET FN Logistician Cue"
         field(60; "Whse.Ship.Prepayment to Create"; Integer)
         {
 
-            CalcFormula = Count("Warehouse Shipment Header" WHERE("BET FN Prepayment Necessary" = CONST(true),
-                                                                   "BET FN Prepayment Invoice Pstd" = CONST(false)));
+            CalcFormula = count("Warehouse Shipment Header" where("BET FN Prepayment Necessary" = const(true),
+                                                                   "BET FN Prepayment Invoice Pstd" = const(false)));
             Caption = 'Whse.Ship.Prepayment to Create';
             Description = 'BEDAV SF 16.03.16';
             Editable = false;
@@ -126,9 +126,9 @@ table 5232581 "BET FN Logistician Cue"
         field(61; "Whse.Ship.Prepayment not Payed"; Integer)
         {
 
-            CalcFormula = Count("Warehouse Shipment Header" WHERE("BET FN Prepayment Necessary" = CONST(true),
-                                                                   "BET FN Prepayment Invoice Pstd" = CONST(true),
-                                                                   "BET FN Advance Prepayments" = CONST(false)));
+            CalcFormula = count("Warehouse Shipment Header" where("BET FN Prepayment Necessary" = const(true),
+                                                                   "BET FN Prepayment Invoice Pstd" = const(true),
+                                                                   "BET FN Advance Prepayments" = const(false)));
             Caption = 'Whse.Ship.Prepayment not Payed';
             Description = 'BEDAV SF 16.03.16';
             Editable = false;
@@ -137,8 +137,8 @@ table 5232581 "BET FN Logistician Cue"
         field(62; "Not Relased QC Documents"; Integer)
         {
 
-            CalcFormula = Count("BET FN Quality Check Header" WHERE("QM Released (Yes/No)" = CONST(false),
-                                                              Finished = CONST(false)));
+            CalcFormula = count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(false),
+                                                              Finished = const(false)));
             Caption = 'Not Relased QC Documents';
             Description = 'BEDAV SF 30.05.16';
             Editable = false;
@@ -147,8 +147,8 @@ table 5232581 "BET FN Logistician Cue"
         field(63; "Not Finished QC Documents"; Integer)
         {
 
-            CalcFormula = Count("BET FN Quality Check Header" WHERE("QM Released (Yes/No)" = CONST(true),
-                                                              Finished = CONST(false)));
+            CalcFormula = count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(true),
+                                                              Finished = const(false)));
             Caption = 'Not Finished QC Documents';
             Description = 'BEDAV SF 30.05.16';
             Editable = false;
@@ -157,71 +157,71 @@ table 5232581 "BET FN Logistician Cue"
         field(5079221; "BET FN Advices Overdue"; Integer)
         {
 
-            CalcFormula = Count("BET FN Advice Header" WHERE("Expected Receipt Date" = FIELD("Overdue Date Filter")));
+            CalcFormula = count("BET FN Advice Header" where("Expected Receipt Date" = field("Overdue Date Filter")));
             Caption = 'Advices - Overdue';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079265; "BET FN Whse Shpt Open"; Integer)
         {
-            CalcFormula = Count("Warehouse Shipment Header" WHERE(Status = const(Open)));
+            CalcFormula = count("Warehouse Shipment Header" WHERE(Status = const(Open)));
             Caption = 'Warehouse Shipments - Open';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079266; "BET FN Whse Shpt Overdued"; Integer)
         {
-            CalcFormula = Count("Warehouse Shipment Header" WHERE(Status = const(Open),
-                                                                 "Shipment Date" = FIELD("Overdue Date Filter")));
+            CalcFormula = count("Warehouse Shipment Header" WHERE(Status = const(Open),
+                                                                 "Shipment Date" = field("Overdue Date Filter")));
             Caption = 'Warehouse Shipments - Overdue';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079267; "BET FN Sales Return Order All"; Integer)
         {
-            CalcFormula = Count("Sales Header" WHERE("Document Type" = const("Return Order")));
+            CalcFormula = count("Sales Header" where("Document Type" = const("Return Order")));
             Caption = 'Sales Return Orders - All';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079268; "BET FN Rcpt Books Not Finished"; Integer)
         {
-            CalcFormula = Count("BET FN Receipt Book" WHERE(Status = filter(Open | "In Process")));
+            CalcFormula = count("BET FN Receipt Book" where(Status = filter(Open | "In Process")));
             Caption = 'Receipt Books - Not Finished';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079269; "BET FN Freight Documents Open"; Integer)
         {
-            CalcFormula = Count("BET FN Freight Document Header" WHERE(Status = const(Open)));
+            CalcFormula = count("BET FN Freight Document Header" where(Status = const(Open)));
             Caption = 'Freight Documents - Open';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079270; "BET FN Component Providing"; Integer)
         {
-            CalcFormula = Count("BET FN Component Providing Hdr" WHERE("Providing Registered" = const(false)));
+            CalcFormula = count("BET FN Component Providing Hdr" where("Providing Registered" = const(false)));
             Caption = 'Component Providing - Not Registered';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079271; "Label Print Jobs Open"; Integer)
         {
-            CalcFormula = Count("BET FN Label Print Job Header" WHERE(Status = CONST(Open)));
+            CalcFormula = count("BET FN Label Print Job Header" where(Status = const(Open)));
             Caption = 'Label Print Jobs - Open';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079272; "Label Print Jobs Released"; Integer)
         {
-            CalcFormula = Count("BET FN Label Print Job Header" WHERE(Status = const(Released)));
+            CalcFormula = count("BET FN Label Print Job Header" where(Status = const(Released)));
             Caption = 'Label Print Jobs - Released';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079273; "Logistic Corrections Open"; Integer)
         {
-            CalcFormula = Count("BET FN Logistic Correction Hdr");
+            CalcFormula = count("BET FN Logistic Correction Hdr");
             Caption = 'Logistic Corrections - Open';
             Editable = false;
             FieldClass = FlowField;

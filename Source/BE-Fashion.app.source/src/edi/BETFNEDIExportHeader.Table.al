@@ -70,7 +70,7 @@ table 5407711 "BET FN EDI Export Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Brand Code';
-            TableRelation = if ("Document Type" = FILTER("OUT INVRPT" | "OUT SLSRPT")) "BET FN Brands Assigned"."Brand Code" WHERE("Vendor No." = FIELD("Vendor No."));
+            TableRelation = if ("Document Type" = filter("OUT INVRPT" | "OUT SLSRPT")) "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Vendor No."));
         }
         field(100; "EDI Export Entry Created"; Boolean)
         {
@@ -98,7 +98,7 @@ table 5407711 "BET FN EDI Export Header"
         {
             DataClassification = CustomerContent;
             Caption = 'OUT INVRPT Document No.';
-            TableRelation = if ("OUT INVRPT Type" = CONST(Transfer)) "Transfer Receipt Header"
+            TableRelation = if ("OUT INVRPT Type" = const(Transfer)) "Transfer Receipt Header"
             else
             if ("OUT INVRPT Type" = CONST(Inventory)) "Pstd. Phys. Invt. Order Hdr";
         }

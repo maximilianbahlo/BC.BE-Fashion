@@ -40,12 +40,12 @@ table 5138642 "BET FN Planning Document"
             DataClassification = CustomerContent;
             Caption = 'Purchaser Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
-            TableRelation = "Salesperson/Purchaser".Code WHERE("BET FN Purchaser Yes No" = CONST(true));
+            TableRelation = "Salesperson/Purchaser".Code where("BET FN Purchaser Yes No" = const(true));
         }
         field(4; "Purchaser Name"; Text[50])
         {
 
-            CalcFormula = Lookup("Salesperson/Purchaser".Name WHERE(Code = FIELD("Purchaser Code")));
+            CalcFormula = lookup("Salesperson/Purchaser".Name where(Code = field("Purchaser Code")));
             Caption = 'Purchaser Name';
             Editable = false;
             FieldClass = FlowField;
@@ -199,7 +199,7 @@ table 5138642 "BET FN Planning Document"
             DataClassification = CustomerContent;
             Caption = 'Starting Level';
             Description = 'Ebene beim Öffnen des Belegs (nicht bei autom. Filterung bei Ebenenwechsel!)';
-            TableRelation = "BET FN Planning Document Level"."Index Code" WHERE("Planning Document No." = FIELD("No."));
+            TableRelation = "BET FN Planning Document Level"."Index Code" where("Planning Document No." = field("No."));
             ValidateTableRelation = false;
 
             trigger OnValidate()

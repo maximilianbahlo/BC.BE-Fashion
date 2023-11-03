@@ -32,7 +32,7 @@ table 5079329 "BET FN Colour Entry Buffer"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'ValidateTableRelation=No; BEDAV USC 15.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -114,7 +114,7 @@ table 5079329 "BET FN Colour Entry Buffer"
         field(5; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -131,7 +131,7 @@ table 5079329 "BET FN Colour Entry Buffer"
             DataClassification = CustomerContent;
             Caption = 'Vendor Colour Code';
             Description = 'BEDAV THK 30.12.15';
-            TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" WHERE("Vendor No." = FIELD("Vendor No."));
+            TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" where("Vendor No." = field("Vendor No."));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -152,8 +152,8 @@ table 5079329 "BET FN Colour Entry Buffer"
         field(31; "Nos. Seasons"; Integer)
         {
 
-            CalcFormula = Count("BET FN Season Colour" WHERE("Item No." = FIELD("Item No."),
-                                                       "Colour Code" = FIELD("Colour Code")));
+            CalcFormula = count("BET FN Season Colour" where("Item No." = field("Item No."),
+                                                       "Colour Code" = field("Colour Code")));
             Caption = 'Season Colours';
             Editable = false;
             FieldClass = FlowField;
@@ -161,8 +161,8 @@ table 5079329 "BET FN Colour Entry Buffer"
         field(32; "Last Season"; Code[10])
         {
 
-            CalcFormula = Max("BET FN Season Colour"."Season Code" WHERE("Item No." = FIELD("Item No."),
-                                                                   "Colour Code" = FIELD("Colour Code")));
+            CalcFormula = max("BET FN Season Colour"."Season Code" where("Item No." = field("Item No."),
+                                                                   "Colour Code" = field("Colour Code")));
             Caption = 'Last Season';
             Editable = false;
             FieldClass = FlowField;

@@ -18,7 +18,7 @@ table 5407690 "BET FN Receipt Difference"
         {
             DataClassification = CustomerContent;
             Caption = 'Purchase Order No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
 
             trigger OnValidate()
             var
@@ -40,7 +40,7 @@ table 5407690 "BET FN Receipt Difference"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(5; "Correction Quantity"; Decimal)
         {
@@ -61,7 +61,7 @@ table 5407690 "BET FN Receipt Difference"
         {
             DataClassification = CustomerContent;
             Caption = 'Purch. Credit Memo No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST("Credit Memo"));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const("Credit Memo"));
         }
         field(9; Finished; Boolean)
         {

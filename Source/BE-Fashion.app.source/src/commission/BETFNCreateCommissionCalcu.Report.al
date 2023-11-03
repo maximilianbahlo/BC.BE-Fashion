@@ -19,10 +19,10 @@ report 5079326 "BET FN Create Commission Calcu"
     {
         dataitem("Commission Calculation Header"; "BET FN Commission Calcu Hdr")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             dataitem("Commission Entry"; "BET FN Commission Entry")
             {
-                DataItemTableView = SORTING("Agent No.", "Commission captured", "Document Type", "Document No.", "Document Line No.");
+                DataItemTableView = sorting("Agent No.", "Commission captured", "Document Type", "Document No.", "Document Line No.");
                 RequestFilterFields = "Posting Date";
 
                 trigger OnAfterGetRecord()

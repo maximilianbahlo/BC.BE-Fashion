@@ -20,15 +20,15 @@ report 5079251 "BET FN Create Price Mgt Lns"
     {
         dataitem(PriceManagement; "BET FN Price Mgt Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             dataitem(Item; Item)
             {
-                DataItemTableView = SORTING("Item Category Code");
+                DataItemTableView = sorting("Item Category Code");
                 RequestFilterFields = "No.", "Vendor Item No.", "Vendor No.", "BET FN Division", "BET FN Main Waregroup", "Item Category Code", "BET FN Season";
                 dataitem("Colours Assigned"; "BET FN Colours Assigned")
                 {
-                    DataItemLink = "Item No." = FIELD("No.");
-                    DataItemTableView = SORTING("Item No.", "Colour Code");
+                    DataItemLink = "Item No." = field("No.");
+                    DataItemTableView = sorting("Item No.", "Colour Code");
 
                     trigger OnAfterGetRecord()
                     begin

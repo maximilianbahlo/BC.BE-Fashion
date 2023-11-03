@@ -15,7 +15,7 @@ report 5079454 "BET FN Orders For Sending"
         dataitem("Purchase Header"; "Purchase Header")
         {
             CalcFields = Amount, "Amount Including VAT";
-            DataItemTableView = SORTING("Document Type", "No.");
+            DataItemTableView = sorting("Document Type", "No.");
             RequestFilterFields = "Buy-from Vendor No.", "Purchaser Code", "Posting Date", "Expected Receipt Date";
             column(USERID; UserId())
             {

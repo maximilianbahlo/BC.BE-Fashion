@@ -125,21 +125,21 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             part("BET FN Fashion Item Dtl Part"; "BET FN Fashion Item Dtl Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("No."),
-                              "Date Filter" = FIELD("Date Filter"),
-                              "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
-                              "Global Dimension 2 Filter" = FIELD("Global Dimension 1 Filter"),
-                              "Location Filter" = FIELD("Location Filter"),
-                              "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
-                              "Bin Filter" = FIELD("Bin Filter"),
-                              "Variant Filter" = FIELD("Variant Filter"),
-                              "Lot No. Filter" = FIELD("Lot No. Filter"),
-                              "Serial No. Filter" = FIELD("Serial No. Filter");
+                SubPageLink = "No." = field("No."),
+                              "Date Filter" = field("Date Filter"),
+                              "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
+                              "Global Dimension 2 Filter" = field("Global Dimension 1 Filter"),
+                              "Location Filter" = field("Location Filter"),
+                              "Drop Shipment Filter" = field("Drop Shipment Filter"),
+                              "Bin Filter" = field("Bin Filter"),
+                              "Variant Filter" = field("Variant Filter"),
+                              "Lot No. Filter" = field("Lot No. Filter"),
+                              "Serial No. Filter" = field("Serial No. Filter");
             }
             part("BET FN Model Assgd Colrs FactB"; "BET FN Model Assgd Colrs FactB")
             {
                 ApplicationArea = All;
-                SubPageLink = "Item No." = FIELD("No.");
+                SubPageLink = "Item No." = field("No.");
                 Visible = true;
             }
         }
@@ -197,13 +197,13 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 ToolTip = 'Picture';
                 Image = Picture;
                 RunObject = Page "BET FN Item Picture Part";
-                RunPageLink = "No." = FIELD("No."),
-                                  "Date Filter" = FIELD("Date Filter"),
-                                  "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
-                                  "Global Dimension 2 Filter" = FIELD("Global Dimension 2 Filter"),
-                                  "Location Filter" = FIELD("Location Filter"),
-                                  "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
-                                  "Variant Filter" = FIELD("Variant Filter");
+                RunPageLink = "No." = field("No."),
+                                  "Date Filter" = field("Date Filter"),
+                                  "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
+                                  "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
+                                  "Location Filter" = field("Location Filter"),
+                                  "Drop Shipment Filter" = field("Drop Shipment Filter"),
+                                  "Variant Filter" = field("Variant Filter");
             }
         }
 
@@ -216,7 +216,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 Tooltip = 'Deducer Entries';
                 Image = ValueLedger;
                 RunObject = Page "BET FN Price Mgt Entries";
-                RunPageLink = "Item No." = FIELD("No.");
+                RunPageLink = "Item No." = field("No.");
                 RunPageView = SORTING("Entry No.");
             }
             action("BET FN Sales Bonus Entries")
@@ -236,7 +236,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 Image = EntriesList;
                 RunObject = Page "BET FN Correction Entry Item";
                 RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.", "Correction Done");
+                RunPageView = sorting("Item No.", "Correction Done");
             }
             action("BET FN NOS Sales Entry To Replenish")
             {
@@ -245,8 +245,8 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 Tooltip = 'NOS Sales Entry to Replenish';
                 Image = EntriesList;
                 RunObject = Page "BET FN NOS Sales Ent To Rplnsh";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.");
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.");
             }
         }
 
@@ -331,8 +331,8 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 Tooltip = 'Calculated';
                 Image = ItemAvailability;
                 RunObject = Page "BET FN Whole Sale Availability";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.", "Colour Code");
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.", "Colour Code");
             }
             action("BET FN Item Availibilitymatrix")
             {
@@ -361,9 +361,9 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 ToolTip = 'Reservation Entries';
                 Image = ReservationLedger;
                 RunObject = Page "Reservation Entries";
-                RunPageLink = "Reservation Status" = CONST(Reservation),
-                                      "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.", "Variant Code", "Location Code", "Reservation Status");
+                RunPageLink = "Reservation Status" = const(Reservation),
+                                      "Item No." = field("No.");
+                RunPageView = sorting("Item No.", "Variant Code", "Location Code", "Reservation Status");
             }
             action("BET FN &Value Entries")
             {
@@ -372,8 +372,8 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 ToolTip = 'Value Entries';
                 Image = ValueLedger;
                 RunObject = Page "Value Entries";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.");
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.");
             }
             action("BET FN Item &Tracking Entries")
             {
@@ -396,8 +396,8 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 ToolTip = 'Warehouse Entries';
                 Image = BinLedger;
                 RunObject = Page "Warehouse Entries";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.", "Bin Code", "Location Code", "Variant Code", "Unit of Measure Code", "Lot No.", "Serial No.", "Entry Type", Dedicated);
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.", "Bin Code", "Location Code", "Variant Code", "Unit of Measure Code", "Lot No.", "Serial No.", "Entry Type", Dedicated);
             }
         }
         addlast(Category_Process)

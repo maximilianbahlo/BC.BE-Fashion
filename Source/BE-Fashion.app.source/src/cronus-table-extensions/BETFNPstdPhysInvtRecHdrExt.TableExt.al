@@ -26,8 +26,8 @@ tableextension 5407681 "BET FN Pstd PhysInvtRecHdr Ext" extends "Pstd. Phys. Inv
         field(5079201; "BET FN Total Quantity Recorded"; Decimal)
         {
 
-            CalcFormula = Sum("Phys. Invt. Record Line".Quantity WHERE("Order No." = FIELD("Order No."),
-                                                                        "Recording No." = FIELD("Recording No.")));
+            CalcFormula = sum("Phys. Invt. Record Line".Quantity where("Order No." = field("Order No."),
+                                                                        "Recording No." = field("Recording No.")));
             Caption = 'Total Qty. Recorded';
             DecimalPlaces = 0 : 5;
             Editable = false;

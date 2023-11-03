@@ -14,7 +14,7 @@ report 5079463 "BET FN EAN Import Protocol"
     {
         dataitem("IN PRICAT Line Archive"; "BET FN IN PRICAT Line Archive")
         {
-            DataItemTableView = SORTING("Document No.");
+            DataItemTableView = sorting("Document No.");
             PrintOnlyIfDetail = false;
             column(USERID; UserId())
             {

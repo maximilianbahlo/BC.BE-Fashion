@@ -21,7 +21,7 @@ table 5407523 "BET FN Item Variant Stats Buf"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(3; "Location Code"; Code[10])
         {

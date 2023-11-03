@@ -272,7 +272,7 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
             if UpdatePercentage_P then
                 if Round(BETFNPlanningValueCube."Plan Sales Amount", 1) <> 0 then
                     BETFNPlanningView."Plan Sales Percentage" := BETFNPlanningView."Plan Sales Amount" / BETFNPlanningValueCube."Plan Sales Amount" * 100
-                ELSE
+                else
                     BETFNPlanningView."Plan Sales Percentage" := 0;
         end;
 

@@ -20,7 +20,7 @@ report 5407611 "BET FN Sales Analysis Dynamic"
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING(Number);
+            DataItemTableView = sorting(Number);
             MaxIteration = 1;
             column(ReportName; ReportName)
             {
@@ -37,7 +37,7 @@ report 5407611 "BET FN Sales Analysis Dynamic"
         }
         dataitem("Param. Sales Analysis Dynamic"; "BET FN Param Sales Analy Dyn")
         {
-            DataItemTableView = SORTING("Request ID");
+            DataItemTableView = sorting("Request ID");
             MaxIteration = 1;
             column(StartDateParameter; "Param. Sales Analysis Dynamic"."Start Date")
             {
@@ -71,8 +71,8 @@ report 5407611 "BET FN Sales Analysis Dynamic"
             }
             dataitem("Results Sales Analysis Dynamic"; "BET FN Results Sales Analy Dyn")
             {
-                DataItemLink = "Request ID" = FIELD("Request ID");
-                DataItemTableView = SORTING("Rec ID");
+                DataItemLink = "Request ID" = field("Request ID");
+                DataItemTableView = sorting("Rec ID");
                 column(TopText; TopText)
                 {
                 }

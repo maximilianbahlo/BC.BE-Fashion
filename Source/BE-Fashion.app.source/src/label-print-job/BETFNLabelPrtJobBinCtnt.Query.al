@@ -50,7 +50,7 @@ query 5407668 "BET FN Label Prt Job Bin Ctnt"
             dataitem(Location; Location)
             {
                 DataItemLink = Code = Warehouse_Entry."Location Code";
-                DataItemTableFilter = "Bin Mandatory" = CONST(true);
+                DataItemTableFilter = "Bin Mandatory" = const(true);
             }
         }
     }

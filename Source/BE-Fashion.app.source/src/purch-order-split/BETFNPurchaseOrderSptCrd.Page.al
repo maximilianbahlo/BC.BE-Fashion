@@ -108,7 +108,7 @@ page 5407536 "BET FN Purchase Order Spt Crd"
             part(SplitPurchaseOrderSub; "BET FN Purchase Ord Split Subp")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
         }
     }

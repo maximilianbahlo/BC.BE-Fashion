@@ -65,7 +65,7 @@ page 5407524 "BET FN Related Customers"
                     Tooltip = 'Card';
                     Image = View;
                     RunObject = Page "Customer Card";
-                    RunPageLink = "No." = FIELD("Customer No.");
+                    RunPageLink = "No." = field("Customer No.");
                 }
             }
         }

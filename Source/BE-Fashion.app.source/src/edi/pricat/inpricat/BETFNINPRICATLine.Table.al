@@ -30,9 +30,9 @@ table 5079451 "BET FN IN PRICAT Line"
         field(4; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup("BET FN EDI Error Codes Assgd"."Error Description" WHERE("Source Type" = CONST(5079451),
-                                                                                       "Source No." = FIELD("Document No."),
-                                                                                       "Source Line No." = FIELD("Line No.")));
+            CalcFormula = lookup("BET FN EDI Error Codes Assgd"."Error Description" where("Source Type" = const(5079451),
+                                                                                       "Source No." = field("Document No."),
+                                                                                       "Source Line No." = field("Line No.")));
             Caption = 'Error Text';
             Editable = false;
             FieldClass = FlowField;
@@ -611,7 +611,7 @@ table 5079451 "BET FN IN PRICAT Line"
             DataClassification = CustomerContent;
             Caption = 'Variant Code (internal)';
             Description = 'BEDAV CZ 11.02.16';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No. (internal)"));
+            TableRelation = "Item Variant".Code WHERE("Item No." = field("Item No. (internal)"));
         }
         field(5407703; "Size Run (internal)"; Code[10])
         {
@@ -731,7 +731,7 @@ table 5079451 "BET FN IN PRICAT Line"
         field(5407723; "EDI Partner Description"; Text[80])
         {
 
-            CalcFormula = Lookup("BET FN EDI Partner".Description WHERE(Code = FIELD("EDI Partner Code")));
+            CalcFormula = lookup("BET FN EDI Partner".Description where(Code = field("EDI Partner Code")));
             Caption = 'EDI Partner Description';
             Description = 'BEDAV CZ 11.02.16';
             Editable = false;

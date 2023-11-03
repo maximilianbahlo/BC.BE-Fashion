@@ -73,7 +73,7 @@ page 5407697 "BET FN Picking Carriage"
             {
                 ApplicationArea = All;
                 Caption = 'Lines';
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
         }
         area(factboxes)
@@ -99,7 +99,7 @@ page 5407697 "BET FN Picking Carriage"
                 Caption = 'Picks';
                 Image = PickLines;
                 RunObject = Page "Warehouse Activity List";
-                RunPageLink = "BET FN Picking Carriage No" = FIELD("No.");
+                RunPageLink = "BET FN Picking Carriage No" = field("No.");
                 ToolTip = 'View the related picks.';
             }
         }

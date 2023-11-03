@@ -316,7 +316,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             part("BET FN Item Picture Part"; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
             }
             part("BET FN Fashion Doc Prevw Part"; "BET FN Fashion Doc Prevw Part")
             {
@@ -336,43 +336,43 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             part("BET FN Fashion Item Dtl Part"; "BET FN Fashion Item Dtl Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
                 Visible = true;
             }
             part("BET FN Model Assgd Colrs FactB"; "BET FN Model Assgd Colrs FactB")
             {
                 ApplicationArea = All;
-                SubPageLink = "Item No." = FIELD("No.");
+                SubPageLink = "Item No." = field("No.");
             }
             part("BET FN Item Invoicing FactBox"; "Item Invoicing FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
                 Visible = true;
             }
             part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
                 Visible = false;
             }
             part("BET FN Item Planning FactBox"; "Item Planning FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
                 Visible = true;
             }
             part("BET FN Item Warehouse FactBox"; "Item Warehouse FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
                 Visible = false;
             }
             part("BET FN Quality Checks"; "BET FN Quality Check Ovv FactB")
             {
                 ApplicationArea = All;
                 Caption = 'Quality Checks';
-                SubPageLink = "Item No." = FIELD("No.");
+                SubPageLink = "Item No." = field("No.");
             }
         }
     }
@@ -493,8 +493,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Stock Value Entry';
                 Image = CostLedger;
                 RunObject = Page "BET FN Stock Value Entries";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.");
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.");
             }
             action("BET FN Deducer Entries")
             {
@@ -503,8 +503,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Deducer Entries';
                 Image = ValueLedger;
                 RunObject = Page "BET FN Price Mgt Entries";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Entry No.");
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Entry No.");
             }
             action("BET FN Sales Bonus Entries")
             {
@@ -513,7 +513,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Sales Bonus Entries';
                 Image = EntriesList;
                 RunObject = Page "BET FN Sales Bonus Entries";
-                RunPageLink = "Item No." = FIELD("No.");
+                RunPageLink = "Item No." = field("No.");
             }
             action("BET FN Correction Entries")
             {
@@ -522,8 +522,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Correction Entries';
                 Image = EntriesList;
                 RunObject = Page "BET FN Correction Entry Item";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.", "Correction Done");
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.", "Correction Done");
             }
             action("BET FN NOS Sales Entry To Replenish")
             {
@@ -532,8 +532,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'NOS Sales Entry to Replenish';
                 Image = EntriesList;
                 RunObject = Page "BET FN NOS Sales Ent To Rplnsh";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.");
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.");
             }
         }
         addlast(Availability)
@@ -600,7 +600,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Colours';
                 Image = Category;
                 RunObject = Page "BET FN Assigned Colours";
-                RunPageLink = "Item No." = FIELD("No.");
+                RunPageLink = "Item No." = field("No.");
             }
             action("BET FN Season Colour")
             {
@@ -609,7 +609,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Season Colours';
                 Image = Category;
                 RunObject = Page "BET FN Season Colours";
-                RunPageLink = "Item No." = FIELD("No.");
+                RunPageLink = "Item No." = field("No.");
             }
             action("BET FN Size Runs")
             {
@@ -618,7 +618,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Size Runs';
                 Image = ShowMatrix;
                 RunObject = Page "BET FN Assigned Size Runs";
-                RunPageLink = "Item No." = FIELD("No.");
+                RunPageLink = "Item No." = field("No.");
             }
             action("BET FN Lots")
             {
@@ -627,8 +627,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Lots';
                 Image = Lot;
                 RunObject = Page "BET FN Lot List";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.", "Lot Code");
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.", "Lot Code");
             }
             action("BET FN Identification Nos")
             {
@@ -637,8 +637,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Ident Nos.';
                 Image = SerialNo;
                 RunObject = Page "BET FN Identification Nos Lt";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.");
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.");
             }
             action("BET FN EAN")
             {
@@ -647,8 +647,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'EAN';
                 Image = BarCode;
                 RunObject = Page "BET FN EAN List";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.");
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.");
             }
             action("BET FN &Picture")
             {
@@ -657,13 +657,13 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 ToolTip = 'Picture';
                 Image = Picture;
                 RunObject = Page "BET FN Item Picture Part";
-                RunPageLink = "No." = FIELD("No."),
-                                  "Date Filter" = FIELD("Date Filter"),
-                                  "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
-                                  "Global Dimension 2 Filter" = FIELD("Global Dimension 2 Filter"),
-                                  "Location Filter" = FIELD("Location Filter"),
-                                  "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
-                                  "Variant Filter" = FIELD("Variant Filter");
+                RunPageLink = "No." = field("No."),
+                                  "Date Filter" = field("Date Filter"),
+                                  "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
+                                  "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
+                                  "Location Filter" = field("Location Filter"),
+                                  "Drop Shipment Filter" = field("Drop Shipment Filter"),
+                                  "Variant Filter" = field("Variant Filter");
             }
             action("BET FN Oversizes")
             {
@@ -672,8 +672,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Oversizes';
                 Image = Segment;
                 RunObject = Page "BET FN Item Oversizes";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.", "Size Run", Size);
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.", "Size Run", Size);
             }
             action("BET FN Keep In Stock Quantities")
             {
@@ -682,8 +682,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Keep in Stock Quantities';
                 Image = SKU;
                 RunObject = Page "BET FN Keep In Stock Qty Lt";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.", "Variant Code", "Location Code", "Starting Date");
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.", "Variant Code", "Location Code", "Starting Date");
             }
             action("BET FN Retail Actions")
             {
@@ -692,8 +692,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Retail Actions';
                 Image = "Action";
                 RunObject = Page "BET FN Retail Actions";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.", Action);
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.", Action);
             }
             action("BET FN Nonstoc&k Items")
             {
@@ -760,7 +760,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                     Tooltip = 'Assembly Header';
                     Image = AssemblyOrder;
                     RunObject = Page "Assembly Orders";
-                    RunPageLink = "Item No." = FIELD("No.");
+                    RunPageLink = "Item No." = field("No.");
                 }
                 action("BET FN Assembly Lines")
                 {
@@ -769,9 +769,9 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                     Tooltip = 'Assembly Lines';
                     Image = AssemblyOrder;
                     RunObject = Page "Assembly Lines";
-                    RunPageLink = "No." = FIELD("No."),
-                                      Type = CONST(Item);
-                    RunPageView = SORTING(Type, "No.");
+                    RunPageLink = "No." = field("No."),
+                                      Type = const(Item);
+                    RunPageView = sorting(Type, "No.");
                 }
             }
         }
@@ -784,8 +784,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 ToolTip = 'View the list of ongoing warehouse shipments.';
                 Image = ShipmentLines;
                 RunObject = Page "Whse. Shipment Lines";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.", "Location Code", "Variant Code", "Due Date");
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.", "Location Code", "Variant Code", "Due Date");
             }
         }
         addafter(Action300)
@@ -797,10 +797,10 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Sales Bonus';
                 Image = TeamSales;
                 RunObject = Page "BET FN Sales Bonus Item";
-                RunPageLink = Type = CONST(Item),
-                                  Code = FIELD("No.");
-                RunPageView = SORTING(Type, Code)
-                                  WHERE(Type = CONST(Item));
+                RunPageLink = Type = const(Item),
+                                  Code = field("No.");
+                RunPageView = sorting(Type, Code)
+                                  where(Type = const(Item));
             }
         }
         addlast(Sales)
@@ -812,7 +812,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Posted Whs. Shipments';
                 Image = PostedShipment;
                 RunObject = Page "Posted Whse. Shipment Lines";
-                RunPageLink = "Item No." = FIELD("No.");
+                RunPageLink = "Item No." = field("No.");
             }
             action("BET FN Sales Shipments")
             {
@@ -821,7 +821,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Open the list of posted sales shipments.';
                 Image = PostedShipment;
                 RunObject = Page "Posted Sales Shipment Lines";
-                RunPageLink = "No." = FIELD("No.");
+                RunPageLink = "No." = field("No.");
             }
             action("BET FN Posted Invoices2")
             {
@@ -830,7 +830,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Posted Invoices';
                 Image = PostedTaxInvoice;
                 RunObject = Page "Posted Sales Invoice Lines";
-                RunPageLink = "No." = FIELD("No.");
+                RunPageLink = "No." = field("No.");
             }
             action("BET FN Posted Credit Memos2")
             {
@@ -841,7 +841,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedCategory = Process;
                 RunObject = Page "Posted Sales Credit Memo Lines";
-                RunPageLink = "No." = FIELD("No.");
+                RunPageLink = "No." = field("No.");
             }
         }
         addafter("Ven&dors")
@@ -853,7 +853,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 ToolTip = 'Prepayment Percentages';
                 Image = PrepaymentPercentages;
                 RunObject = Page "Purchase Prepmt. Percentages";
-                RunPageLink = "Item No." = FIELD("No.");
+                RunPageLink = "Item No." = field("No.");
             }
             action("BET FN Pla&nned Delivery Dates")
             {
@@ -886,8 +886,8 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Advices';
                 Image = ViewDocumentLine;
                 RunObject = Page "BET FN Advice Lines";
-                RunPageLink = "Item No." = FIELD("No.");
-                RunPageView = SORTING("Item No.", Colour, "Size Run", "Expected Receipt Date", "Location Code", Size);
+                RunPageLink = "Item No." = field("No.");
+                RunPageView = sorting("Item No.", Colour, "Size Run", "Expected Receipt Date", "Location Code", Size);
             }
             action("BET FN Quality Check Documents")
             {
@@ -896,7 +896,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Quality Checks';
                 Image = Documents;
                 RunObject = Page "BET FN Quality Checksum";
-                RunPageLink = "Item No." = FIELD("No.");
+                RunPageLink = "Item No." = field("No.");
             }
             action("BET FN Purchase Receipts")
             {
@@ -905,7 +905,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Purchase Receipts';
                 Image = ShipmentLines;
                 RunObject = Page "Posted Purchase Receipt Lines";
-                RunPageLink = "No." = FIELD("No.");
+                RunPageLink = "No." = field("No.");
             }
             action("BET FN Posted Invoices")
             {
@@ -915,7 +915,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Image = PostedVendorBill;
                 RunObject = Page "Posted Purchase Invoice Lines";
                 RunPageLink = "No." = FIELD("No.");
-                RunPageView = SORTING(Type, "No.", "Variant Code");
+                RunPageView = sorting(Type, "No.", "Variant Code");
             }
             action("BET FN Posted Credit Memos")
             {
@@ -924,7 +924,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Posted Credit Memos';
                 Image = PostedCreditMemo;
                 RunObject = Page "Posted Purchase Cr. Memo Lines";
-                RunPageLink = "No." = FIELD("No.");
+                RunPageLink = "No." = field("No.");
             }
         }
         addbefore("Co&mments")
@@ -936,7 +936,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Tooltip = 'Model Card';
                 Image = Item;
                 RunObject = Page "BET FN Model Card";
-                RunPageLink = "No." = FIELD("No.");
+                RunPageLink = "No." = field("No.");
             }
         }
         addafter(Identifiers)

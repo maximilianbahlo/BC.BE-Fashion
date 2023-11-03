@@ -34,7 +34,7 @@ table 5079277 "BET FN Branch Ranking"
         field(4; "No. of Branches"; Integer)
         {
 
-            CalcFormula = Count("BET FN Branch Ranking Lines" WHERE(Code = FIELD(Code)));
+            CalcFormula = count("BET FN Branch Ranking Lines" where(Code = field(Code)));
             Caption = 'Nos. Branches';
             Editable = false;
             FieldClass = FlowField;

@@ -534,7 +534,7 @@ table 5079282 "BET FN Advanced Inventory Info"
         field(302; "Item No. 2"; Code[20])
         {
 
-            CalcFormula = Lookup(Item."No. 2" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."No. 2" where("No." = field("Item No.")));
             Caption = 'Sales Item / Material No.';
             Editable = false;
             FieldClass = FlowField;
@@ -570,7 +570,7 @@ table 5079282 "BET FN Advanced Inventory Info"
         field(311; "Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
             FieldClass = FlowField;
         }

@@ -233,8 +233,8 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
                     Tooltip = 'Order Statistic';
                     Image = Statistics;
                     RunObject = Page "BET FN Sales Order Stats Fltr";
-                    RunPageLink = "Sell-to Customer No. Filter" = FIELD("No.");
-                    RunPageView = SORTING("Sell-to Customer No.");
+                    RunPageLink = "Sell-to Customer No. Filter" = field("No.");
+                    RunPageView = sorting("Sell-to Customer No.");
                 }
                 action("BET FN Sales Orders To Ship Statistic")
                 {
@@ -243,8 +243,8 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
                     Tooltip = 'Sales Orders To Ship Statistic';
                     Image = Statistics;
                     RunObject = Page "BET FN Sales Ords Shp Stats";
-                    RunPageLink = "Sell-to Customer No. Filter" = FIELD("No.");
-                    RunPageView = SORTING("Sell-to Customer No.");
+                    RunPageLink = "Sell-to Customer No. Filter" = field("No.");
+                    RunPageView = sorting("Sell-to Customer No.");
                 }
                 action("BET FN Inventory Information Matrix")
                 {

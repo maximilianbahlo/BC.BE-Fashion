@@ -667,7 +667,7 @@ page 5138640 "BET FN Planning Document"
     var
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
     begin
-        PlanDocMgmt_LC.ReopenPlanDoc(Rec, TRUE);
+        PlanDocMgmt_LC.ReopenPlanDoc(Rec, true);
     end;
 
     procedure GetValuesFromPlanningEntries()

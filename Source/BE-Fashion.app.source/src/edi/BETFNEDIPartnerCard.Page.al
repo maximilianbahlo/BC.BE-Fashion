@@ -619,7 +619,7 @@ page 5407751 "BET FN EDI Partner Card"
                     ObsoleteReason = '#22607 Pending removal - action will be replaced by new action Order Types (out)';
                     ObsoleteTag = '21.3';
                     RunObject = Page "BET FN EDI Partner Order Type";
-                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                    RunPageLink = "EDI Partner Code" = field(Code);
                 }
             }
             group("Order Types (out)")
@@ -632,7 +632,7 @@ page 5407751 "BET FN EDI Partner Card"
                     Tooltip = 'Order Types (out)';
                     Image = Category;
                     RunObject = Page "BET FN EDI Partner Order Type";
-                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                    RunPageLink = "EDI Partner Code" = field(Code);
                 }
             }
             group(Conversions)
@@ -645,7 +645,7 @@ page 5407751 "BET FN EDI Partner Card"
                     Tooltip = 'Item Hierarchy Conversion';
                     Image = Category;
                     RunObject = Page "BET FN EDI Ptnr ItemHrchy Conv";
-                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                    RunPageLink = "EDI Partner Code" = field(Code);
                 }
                 action("Product Group")
                 {
@@ -654,7 +654,7 @@ page 5407751 "BET FN EDI Partner Card"
                     Tooltip = 'Product Group';
                     Image = Category;
                     RunObject = Page "BET FN EDI Ptnr Prod Gr Convs";
-                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                    RunPageLink = "EDI Partner Code" = field(Code);
                 }
                 action(Season)
                 {
@@ -663,7 +663,7 @@ page 5407751 "BET FN EDI Partner Card"
                     Tooltip = 'Season';
                     Image = Category;
                     RunObject = Page "BET FN EDI Partner Seas Convs";
-                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                    RunPageLink = "EDI Partner Code" = field(Code);
                 }
             }
             group("Process Types (in)")
@@ -681,7 +681,7 @@ page 5407751 "BET FN EDI Partner Card"
                     Visible = false;
                     Enabled = false;
                     RunObject = Page "BET FN EDI Partner IN Ords Typ";
-                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                    RunPageLink = "EDI Partner Code" = field(Code);
                 }
                 action("Order Types (IN ORDERS)")
                 {
@@ -690,7 +690,7 @@ page 5407751 "BET FN EDI Partner Card"
                     Tooltip = 'Order Types (IN ORDERS).';
                     Image = Category;
                     RunObject = Page "BET FN EDI Partner IN Ords Typ";
-                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                    RunPageLink = "EDI Partner Code" = field(Code);
                 }
                 action("Dokumentenarten (IN INVRPT)")
                 {
@@ -704,7 +704,7 @@ page 5407751 "BET FN EDI Partner Card"
                     Visible = false;
                     Enabled = false;
                     RunObject = Page "BET FN EDI Ptnr INVRPT Doc Typ";
-                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                    RunPageLink = "EDI Partner Code" = field(Code);
                 }
                 action("Document Types (IN INVRPT)")
                 {
@@ -713,7 +713,7 @@ page 5407751 "BET FN EDI Partner Card"
                     Tooltip = 'Document Types (IN INVRPT).';
                     Image = Category;
                     RunObject = Page "BET FN EDI Ptnr INVRPT Doc Typ";
-                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                    RunPageLink = "EDI Partner Code" = field(Code);
                 }
             }
         }

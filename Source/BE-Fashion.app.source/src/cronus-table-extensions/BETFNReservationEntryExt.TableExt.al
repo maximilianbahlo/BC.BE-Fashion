@@ -18,7 +18,7 @@ tableextension 5232695 "BET FN Reservation Entry Ext" extends "Reservation Entry
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
         }
         field(5079215; "BET FN Colour"; Code[35])
         {

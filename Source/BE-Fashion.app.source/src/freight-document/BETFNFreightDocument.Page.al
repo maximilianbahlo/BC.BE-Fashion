@@ -145,8 +145,8 @@ page 5079332 "BET FN Freight Document"
             part(Control5079243; "BET FN Freight Document Subp")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
-                SubPageView = SORTING("Document No.", "Line No.");
+                SubPageLink = "Document No." = field("No.");
+                SubPageView = sorting("Document No.", "Line No.");
             }
             group(Information)
             {

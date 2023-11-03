@@ -31,7 +31,7 @@ table 5079268 "BET FN Shipping Cost"
         {
             DataClassification = CustomerContent;
             Caption = 'Shipping Agent Service Code';
-            TableRelation = "Shipping Agent Services".Code WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"));
+            TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("Shipping Agent Code"));
         }
         field(4; "Shipping Unit"; Code[10])
         {
@@ -89,7 +89,7 @@ table 5079268 "BET FN Shipping Cost"
         field(23; "Shipping Agent Name"; Text[50])
         {
 
-            CalcFormula = Lookup("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
+            CalcFormula = lookup("Shipping Agent".Name where(Code = field("Shipping Agent Code")));
             Caption = 'Shipping Agent Name';
             Description = 'FF';
             Editable = false;

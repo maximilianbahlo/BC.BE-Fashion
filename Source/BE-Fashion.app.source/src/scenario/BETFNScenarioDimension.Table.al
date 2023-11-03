@@ -24,7 +24,7 @@ table 5138657 "BET FN Scenario Dimension"
             Caption = 'Code';
             Description = 'siehe Planning Level';
             NotBlank = true;
-            TableRelation = "BET FN Planning Level" WHERE(Activated = CONST(true));
+            TableRelation = "BET FN Planning Level" where(Activated = const(true));
 
             trigger OnValidate()
             var
@@ -50,9 +50,9 @@ table 5138657 "BET FN Scenario Dimension"
         field(5; Lines; Integer)
         {
 
-            CalcFormula = Count("BET FN Scenario Dimension Line" WHERE("Scenario Code" = FIELD("Scenario Code"),
-                                                                 "Dimension Code" = FIELD(Code),
-                                                                 Active = CONST(true)));
+            CalcFormula = count("BET FN Scenario Dimension Line" where("Scenario Code" = field("Scenario Code"),
+                                                                 "Dimension Code" = field(Code),
+                                                                 Active = const(true)));
             Caption = 'Lines';
             Editable = false;
             FieldClass = FlowField;

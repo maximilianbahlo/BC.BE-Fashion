@@ -112,7 +112,7 @@ page 5232595 "BET FN IN REMADV Lines"
                     Tooltip = 'Show Document';
                     Image = Document;
                     RunObject = Page "BET FN IN REMADV";
-                    RunPageLink = "No." = FIELD("Document No.");
+                    RunPageLink = "No." = field("Document No.");
                     ShortCutKey = 'Shift+F7';
                 }
             }

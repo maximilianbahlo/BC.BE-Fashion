@@ -48,7 +48,7 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
             part(SubPage; "BET FN Prod BOM Colour VrntsS")
             {
                 ApplicationArea = All;
-                SubPageLink = "Item No." = FIELD("BET FN Model No");
+                SubPageLink = "Item No." = field("BET FN Model No");
             }
         }
         area(factboxes)
@@ -57,7 +57,7 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
             {
                 ApplicationArea = All;
                 SubPageLink = "No." = FIELD("BET FN Model No");
-                SubPageView = SORTING("No.");
+                SubPageView = sorting("No.");
             }
             systempart(Control1900383207; Links)
             {
@@ -86,7 +86,7 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                     ToolTip = 'Prod. BOM (Details)';
                     Image = BOM;
                     RunObject = Page "BET FN Prod BOM Variant";
-                    RunPageLink = "No." = FIELD("No.");
+                    RunPageLink = "No." = field("No.");
                 }
                 separator(Action1117300013)
                 {

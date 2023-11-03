@@ -21,14 +21,14 @@ table 5079499 "BET FN Country Size Tranln"
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             NotBlank = true;
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = field("Size Run"));
         }
         field(3; "Country Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Country Code';
             NotBlank = true;
-            TableRelation = "Country/Region".Code WHERE("BET FN Reference Size" = CONST(true));
+            TableRelation = "Country/Region".Code where("BET FN Reference Size" = const(true));
         }
         field(4; "Reference Size"; Code[10])
         {

@@ -28,9 +28,9 @@ table 5079470 "BET FN IN ORDRSP Line"
         field(4; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup("BET FN EDI Error Codes Assgd"."Error Description" WHERE("Source Type" = CONST(5079470),
-                                                                                       "Source No." = FIELD("Document No."),
-                                                                                       "Source Line No." = FIELD("Line No.")));
+            CalcFormula = lookup("BET FN EDI Error Codes Assgd"."Error Description" where("Source Type" = const(5079470),
+                                                                                       "Source No." = field("Document No."),
+                                                                                       "Source Line No." = field("Line No.")));
             Caption = 'Error Text';
             Description = '80 -> 250 BEDAV CZ 12.02.16 FlowField';
             Editable = false;
@@ -55,7 +55,7 @@ table 5079470 "BET FN IN ORDRSP Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(105; "Order Quantity (internal)"; Decimal)
         {
@@ -276,7 +276,7 @@ table 5079470 "BET FN IN ORDRSP Line"
             DataClassification = CustomerContent;
             Caption = 'Variant Code (internal)';
             Description = 'BEDAV CZ 12.02.16';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No. (internal)"));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No. (internal)"));
         }
         field(5407703; "EDI Partner Code"; Code[10])
         {
@@ -311,7 +311,7 @@ table 5079470 "BET FN IN ORDRSP Line"
         field(5407708; "Location Name (int.)"; Text[100])
         {
 
-            CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = FIELD("Location Code")));
             Caption = 'Location Name (int.)';
             Description = 'BEDAV CZ 12.02.16';
             Editable = false;

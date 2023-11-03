@@ -246,7 +246,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
             {
                 ApplicationArea = All;
                 Provider = Lines;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
@@ -254,14 +254,14 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                 ApplicationArea = All;
                 Provider = Lines;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field("BET FN Colour");
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field("BET FN Colour");
             }
             part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
                 Provider = Lines;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = true;
             }
         }

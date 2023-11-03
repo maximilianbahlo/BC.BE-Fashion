@@ -25,9 +25,9 @@ table 5079341 "BET FN Fashion Ansis View Txt"
         {
             DataClassification = CustomerContent;
             Caption = 'Value Entry Fieldnumber';
-            TableRelation = Field."No." WHERE(TableNo = CONST(5802),
-                                               Type = CONST(Decimal),
-                                               Class = CONST(Normal));
+            TableRelation = Field."No." where(TableNo = const(5802),
+                                               Type = const(Decimal),
+                                               Class = const(Normal));
 
             trigger OnLookup()
             begin
@@ -60,13 +60,13 @@ table 5079341 "BET FN Fashion Ansis View Txt"
         field(5; Amount; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Fashion Analy View Ent".Amount WHERE("Item Entry Type" = FIELD("Item Analysis View Code"),
-                                                                          "Posting Date" = FIELD(TabDatefilter),
-                                                                          "Dimension 1 Value Code" = FIELD("Dimension 1 Value Filter"),
-                                                                          "Dimension 2 Value Code" = FIELD("Dimension 2 Value Filter"),
-                                                                          "Dimension 3 Value Code" = FIELD("Dimension 3 Value Filter"),
-                                                                          "Dimension 4 Value Code" = FIELD("Dimension 4 Value Filter"),
-                                                                          "Analysis View Code" = FIELD("Analysis View Filter")));
+            CalcFormula = sum("BET FN Fashion Analy View Ent".Amount where("Item Entry Type" = field("Item Analysis View Code"),
+                                                                          "Posting Date" = field(TabDatefilter),
+                                                                          "Dimension 1 Value Code" = field("Dimension 1 Value Filter"),
+                                                                          "Dimension 2 Value Code" = field("Dimension 2 Value Filter"),
+                                                                          "Dimension 3 Value Code" = field("Dimension 3 Value Filter"),
+                                                                          "Dimension 4 Value Code" = field("Dimension 4 Value Filter"),
+                                                                          "Analysis View Code" = field("Analysis View Filter")));
             Caption = 'Amount';
             Editable = false;
             FieldClass = FlowField;

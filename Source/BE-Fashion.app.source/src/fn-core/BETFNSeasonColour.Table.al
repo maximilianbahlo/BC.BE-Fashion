@@ -25,7 +25,7 @@ table 5079405 "BET FN Season Colour"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(3; "Season Code"; Code[10])
         {

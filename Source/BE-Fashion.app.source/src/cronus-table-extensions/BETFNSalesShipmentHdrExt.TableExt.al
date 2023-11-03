@@ -36,10 +36,10 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
         field(5079235; "BET FN Not Complete In Invoice"; Boolean)
         {
 
-            CalcFormula = Exist("Sales Shipment Line" WHERE("Document No." = FIELD("No."),
-                                                             Type = FILTER(Item),
-                                                             "BET FN Complete In Invoice" = CONST(false),
-                                                             "Qty. Shipped Not Invoiced" = FILTER(<> 0)));
+            CalcFormula = exist("Sales Shipment Line" where("Document No." = field("No."),
+                                                             Type = filter(Item),
+                                                             "BET FN Complete In Invoice" = const(false),
+                                                             "Qty. Shipped Not Invoiced" = filter(<> 0)));
             Caption = 'Not Complete in Invoice';
             FieldClass = FlowField;
         }
@@ -52,7 +52,7 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
         {
             DataClassification = CustomerContent;
             Caption = 'Attached to Bock Order No.';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
         }
         field(5079243; "BET FN Only One Shpt Allowd"; Boolean)
         {
@@ -73,14 +73,14 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer Cust. Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(5079255; "BET FN Supplier Condition"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Supplier Condition';
-            TableRelation = "BET FN Supplier Condition".Code WHERE(Type = CONST(Customer),
-                                                             "Source No." = FIELD("Sell-to Customer No."));
+            TableRelation = "BET FN Supplier Condition".Code where(Type = const(Customer),
+                                                             "Source No." = field("Sell-to Customer No."));
         }
         field(5079256; "BET FN Order Season"; Code[10])
         {
@@ -151,7 +151,7 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
         }
         field(5079361; "BET FN Agent No"; Code[20])
         {
@@ -214,8 +214,8 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
         {
             DataClassification = CustomerContent;
             Caption = 'From Return Order';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST("Return Order"),
-                                                        "No." = FIELD("BET FN From Return Order No"));
+            TableRelation = "Sales Header"."No." where("Document Type" = const("Return Order"),
+                                                        "No." = field("BET FN From Return Order No"));
         }
         field(5079449; "BET FN Last Modn User ID"; Code[50])
         {
@@ -271,7 +271,7 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("Sales Shipment Line"."BET FN Amount LCY" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("Sales Shipment Line"."BET FN Amount LCY" where("Document No." = field("No.")));
             Caption = 'Amount (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -282,7 +282,7 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("Sales Shipment Line"."BET FN Amount" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("Sales Shipment Line"."BET FN Amount" where("Document No." = field("No.")));
             Caption = 'Amount';
             Editable = false;
             FieldClass = FlowField;
@@ -290,8 +290,8 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
         field(5079487; "BET FN Quantity In Invoice"; Decimal)
         {
 
-            CalcFormula = Sum("Sales Shipment Line"."BET FN Quantity In Invoice" WHERE("Document No." = FIELD("No."),
-                                                                                 Type = CONST(Item)));
+            CalcFormula = sum("Sales Shipment Line"."BET FN Quantity In Invoice" where("Document No." = field("No."),
+                                                                                 Type = const(Item)));
             Caption = 'Quantity in Invoice';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -300,7 +300,7 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
         field(5079490; "BET FN Payment Terms Desc"; Text[100])
         {
 
-            CalcFormula = Lookup("Payment Terms".Description WHERE(Code = FIELD("Payment Terms Code")));
+            CalcFormula = lookup("Payment Terms".Description where(Code = field("Payment Terms Code")));
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
@@ -308,14 +308,14 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
         field(5079491; "BET FN Shipment Method Desc"; Text[100])
         {
 
-            CalcFormula = Lookup("Shipment Method".Description WHERE(Code = FIELD("Shipment Method Code")));
+            CalcFormula = lookup("Shipment Method".Description where(Code = field("Shipment Method Code")));
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079492; "BET FN Payment Method Desc"; Text[100])
         {
-            CalcFormula = Lookup("Payment Method".Description WHERE(Code = FIELD("Payment Method Code")));
+            CalcFormula = lookup("Payment Method".Description where(Code = field("Payment Method Code")));
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;

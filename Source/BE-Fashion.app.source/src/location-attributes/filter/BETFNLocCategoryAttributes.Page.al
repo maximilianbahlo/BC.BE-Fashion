@@ -6,8 +6,8 @@ page 5079407 "BET FN Loc Category Attributes"
     RefreshOnActivate = true;
     SourceTable = "BET FN Loc Attr Value Select";
     SourceTableTemporary = true;
-    SourceTableView = SORTING("Inheritance Level", "Attribute Name")
-                      ORDER(Ascending);
+    SourceTableView = sorting("Inheritance Level", "Attribute Name")
+                      order(ascending);
 
     layout
     {
@@ -23,7 +23,7 @@ page 5079407 "BET FN Loc Category Attributes"
                     AssistEdit = false;
                     Caption = 'Attribute';
                     StyleExpr = StyleTxt;
-                    TableRelation = "BET FN Location Attribute".Name WHERE(Blocked = CONST(false));
+                    TableRelation = "BET FN Location Attribute".Name where(Blocked = const(false));
                     ToolTip = 'Specifies the location attribute.';
 
                     trigger OnValidate()
@@ -36,8 +36,8 @@ page 5079407 "BET FN Loc Category Attributes"
                     ApplicationArea = Basic, Suite;
                     Caption = 'Default Value';
                     StyleExpr = StyleTxt;
-                    TableRelation = if ("Attribute Type" = CONST(Option)) "BET FN Loc Attr Value".Value WHERE("Attribute ID" = FIELD("Attribute ID"),
-                                                                                                            Blocked = CONST(false));
+                    TableRelation = if ("Attribute Type" = const(Option)) "BET FN Loc Attr Value".Value where("Attribute ID" = field("Attribute ID"),
+                                                                                                            Blocked = const(false));
                     ToolTip = 'Specifies the value of the location attribute.';
 
                     trigger OnValidate()

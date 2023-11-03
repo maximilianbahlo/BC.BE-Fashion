@@ -138,8 +138,8 @@ page 5079431 "BET FN IN DESADV Archive"
             part(Control1000000042; "BET FN IN DESADV Archive Subp")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No."),
-                              "Version No." = FIELD("Version No.");
+                SubPageLink = "Document No." = field("No."),
+                              "Version No." = field("Version No.");
             }
             group("Internal Fields")
             {
@@ -301,8 +301,8 @@ page 5079431 "BET FN IN DESADV Archive"
                     Tooltip = 'Correction Protocol';
                     Image = InteractionLog;
                     RunObject = Page "BET FN IN DESADV Cor Prot";
-                    RunPageLink = "IN DESADV No." = FIELD("No.");
-                    RunPageView = SORTING("Source No.");
+                    RunPageLink = "IN DESADV No." = field("No.");
+                    RunPageView = sorting("Source No.");
                 }
             }
             action(VERPAC)
@@ -312,7 +312,7 @@ page 5079431 "BET FN IN DESADV Archive"
                 Tooltip = 'VERPAC';
                 Image = List;
                 RunObject = Page "BET FN VERPAC";
-                RunPageLink = "Document No." = FIELD("No.");
+                RunPageLink = "Document No." = field("No.");
             }
         }
         area(Promoted)

@@ -202,11 +202,11 @@ table 5138667 "BET FN Calculation Line"
             DataClassification = CustomerContent;
             Caption = 'Applies-to No.';
             Description = 'BEDAV SF 18.07.16';
-            TableRelation = if ("Sales Type" = CONST("Customer Price Group")) "Customer Price Group"
+            TableRelation = if ("Sales Type" = const("Customer Price Group")) "Customer Price Group"
             else
-            if ("Sales Type" = CONST(Customer)) Customer
+            if ("Sales Type" = const(Customer)) Customer
             else
-            if ("Sales Type" = CONST(Campaign)) Campaign;
+            if ("Sales Type" = const(Campaign)) Campaign;
         }
         field(302; "For Calc.List is Purch Price"; Boolean)
         {

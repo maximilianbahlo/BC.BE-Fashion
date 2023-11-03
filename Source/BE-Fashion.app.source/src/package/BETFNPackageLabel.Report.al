@@ -20,7 +20,7 @@ report 5407507 "BET FN Package Label"
     {
         dataitem("Package Header"; "BET FN Package Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.";
             column(Customer_GT_Name; Name_G)
             {

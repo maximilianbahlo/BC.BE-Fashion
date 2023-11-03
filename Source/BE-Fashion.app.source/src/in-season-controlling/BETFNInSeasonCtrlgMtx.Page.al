@@ -741,20 +741,20 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
             part(Control1117300004; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
                 ApplicationArea = All;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field("Colour Code");
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field("Colour Code");
             }
             part(InSeasonSubpage; "BET FN In Season Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Entry No." = FIELD("Entry No.");
+                SubPageLink = "Entry No." = field("Entry No.");
             }
         }
     }
@@ -946,7 +946,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                     Tooltip = 'Price Managements';
                     Image = SalesPrices;
                     RunObject = Page "BET FN Price Mgt List";
-                    RunPageLink = "From In-Season Controlling" = CONST(true);
+                    RunPageLink = "From In-Season Controlling" = const(true);
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;

@@ -107,7 +107,7 @@ page 5138715 "BET FN Property Template Line"
                     ToolTip = 'Descriptions';
                     Image = View;
                     RunObject = Page "BET FN Property Text Header";
-                    RunPageLink = Code = FIELD(Code);
+                    RunPageLink = Code = field(Code);
                 }
             }
         }

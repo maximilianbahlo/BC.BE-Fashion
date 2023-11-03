@@ -8,7 +8,7 @@ page 5079403 "BET FN Loc Attr Categories"
     RefreshOnActivate = true;
     ShowFilter = false;
     SourceTable = "BET FN Location Attr Category";
-    SourceTableView = SORTING("Presentation Order");
+    SourceTableView = sorting("Presentation Order");
     UsageCategory = Administration;
 
     layout

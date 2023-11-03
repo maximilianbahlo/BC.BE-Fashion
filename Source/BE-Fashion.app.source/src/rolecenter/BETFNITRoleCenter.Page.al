@@ -364,8 +364,8 @@ page 5407550 "BET FN IT Role Center"
                     Caption = 'IC General Journals';
                     Tooltip = 'IC General Journals';
                     RunObject = Page "General Journal Batches";
-                    RunPageView = WHERE("Template Type" = CONST(Intercompany),
-                                        Recurring = CONST(false));
+                    RunPageView = where("Template Type" = const(Intercompany),
+                                        Recurring = const(false));
                 }
                 action(Vendors)
                 {

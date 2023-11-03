@@ -23,7 +23,7 @@ report 5079407 "BET FN Purchase Return Shpt FN"
     {
         dataitem("Return Shipment Header"; "Return Shipment Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.", "Buy-from Vendor No.", "No. Printed";
             RequestFilterHeading = 'Posted Return Shipment';
             column(No_ReturnShipmentHeader; "No.")
@@ -31,13 +31,13 @@ report 5079407 "BET FN Purchase Return Shpt FN"
             }
             dataitem(CopyLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(Number_CopyLoop; Number)
                 {
                 }
                 dataitem(SendHeaderFields; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(PurchReturnShpCaption; StrSubstNo(PurchaseReturnShipmentLbl, CopyText))
                     {
                     }
@@ -162,7 +162,7 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                 dataitem(DimensionLoop1; "Integer")
                 {
                     DataItemLinkReference = "Return Shipment Header";
-                    DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                    DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                     column(DimText; DimText)
                     {
                     }
@@ -209,9 +209,9 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                 }
                 dataitem("Purch. Comment Line"; "Purch. Comment Line")
                 {
-                    DataItemLink = "No." = FIELD("No.");
+                    DataItemLink = "No." = field("No.");
                     DataItemLinkReference = "Return Shipment Header";
-                    DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", "Line No.") WHERE("Document Type" = CONST("Posted Return Shipment"), "Document Line No." = CONST(0));
+                    DataItemTableView = sorting("Document Type", "No.", "Document Line No.", "Line No.") where("Document Type" = const("Posted Return Shipment"), "Document Line No." = const(0));
                     column(LineNo_PurchCommentLine; "Line No.")
                     {
                     }
@@ -221,9 +221,9 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                 }
                 dataitem("Return Shipment Line"; "Return Shipment Line")
                 {
-                    DataItemLink = "Document No." = FIELD("No.");
+                    DataItemLink = "Document No." = field("No.");
                     DataItemLinkReference = "Return Shipment Header";
-                    DataItemTableView = SORTING("Document No.", "Line No.");
+                    DataItemTableView = sorting("Document No.", "Line No.");
                     column(TypeInt; TypeInt)
                     {
                     }
@@ -286,7 +286,7 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                     }
                     dataitem(DimensionLoop2; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                         column(DimText_DimensionLoop2; DimText)
                         {
                         }
@@ -333,8 +333,8 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                     }
                     dataitem("Purch. Comment Line 2"; "Purch. Comment Line")
                     {
-                        DataItemLink = "No." = FIELD("No."), "Document Line No." = FIELD("Line No.");
-                        DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", "Line No.") WHERE("Document Type" = CONST("Posted Return Shipment"));
+                        DataItemLink = "No." = field("No."), "Document Line No." = field("Line No.");
+                        DataItemTableView = sorting("Document Type", "No.", "Document Line No.", "Line No.") where("Document Type" = const("Posted Return Shipment"));
                         column(LineNo_PurchCommentLine2; "Line No.")
                         {
                         }
@@ -430,7 +430,7 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                 }
                 dataitem("Print Matrix Loop"; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.")
                     {
                     }
@@ -745,13 +745,13 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                     }
                     dataitem("Print Matrix Entry Loop"; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         column(MatrixLine_Size_ReturnShipmentLine; ReturnShipmentLine_GT."BET FN Size")
                         {
                         }
                         dataitem(DimensionLoop3; "Integer")
                         {
-                            DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                            DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                             column(DimText_DimensionLoop3; DimText)
                             {
                             }
@@ -800,7 +800,7 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                         }
                         dataitem("Purch. Comment Line 3"; "Purch. Comment Line")
                         {
-                            DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", "Line No.");
+                            DataItemTableView = sorting("Document Type", "No.", "Document Line No.", "Line No.");
                             column(LineNo_PurchCommentLine3; "Line No.")
                             {
                             }
@@ -940,7 +940,7 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                 }
                 dataitem(Total; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = SORTING(Number) WHERE(Number = const(1));
 
                     trigger OnAfterGetRecord()
                     begin
@@ -957,7 +957,7 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                 }
                 dataitem(Total2; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(VendAddr1; VendAddr[1])
                     {
                     }

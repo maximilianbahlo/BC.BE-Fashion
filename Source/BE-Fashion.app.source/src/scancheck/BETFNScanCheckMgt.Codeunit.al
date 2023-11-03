@@ -1515,7 +1515,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         if not ScanCheckLine.FindSet(true) then
             Error(NotScannedErr);
 
-        if (ScanCheckHeader."Vendor Shipment No." <> '') AND WarehouseReceiptHeader.Get(ScanCheckHeader."Source No.") AND
+        if (ScanCheckHeader."Vendor Shipment No." <> '') and WarehouseReceiptHeader.Get(ScanCheckHeader."Source No.") and
            (ScanCheckHeader."Vendor Shipment No." <> WarehouseReceiptHeader."Vendor Shipment No.") and
            (WarehouseReceiptHeader."BET FN Source Type" = Database::"Purchase Line") then begin
             WarehouseReceiptHeader.Validate("Vendor Shipment No.", ScanCheckHeader."Vendor Shipment No.");

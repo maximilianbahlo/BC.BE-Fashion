@@ -9,7 +9,7 @@ page 5138658 "BET FN Planning Levels"
     DelayedInsert = true;
     PageType = List;
     SourceTable = "BET FN Planning Level";
-    SourceTableView = SORTING("Index Code");
+    SourceTableView = sorting("Index Code");
     UsageCategory = Lists;
 
     layout

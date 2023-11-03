@@ -16,7 +16,7 @@ table 5407827 "BET FN Document Footer Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Report ID';
-            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = CONST(Report));
+            TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Report));
         }
         field(2; "Language Code"; Code[10])
         {

@@ -92,8 +92,8 @@ page 5407547 "BET FN Notif Use Setup View"
                     Tooltip = 'NOT Template Document';
                     Image = Shipment;
                     RunObject = Page "BET FN Notification Tmplt Crd";
-                    RunPageLink = Code = FIELD("Notification Template Code");
-                    RunPageView = SORTING(Code);
+                    RunPageLink = Code = field("Notification Template Code");
+                    RunPageView = sorting(Code);
                 }
             }
         }

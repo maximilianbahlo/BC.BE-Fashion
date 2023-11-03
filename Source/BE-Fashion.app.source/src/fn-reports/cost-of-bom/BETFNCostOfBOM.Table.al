@@ -34,7 +34,7 @@ table 5138679 "BET FN Cost Of BOM"
         {
             DataClassification = CustomerContent;
             Caption = 'Model Variant';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Model No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Model No."));
         }
         field(6; "Ingredient No."; Code[20])
         {
@@ -46,7 +46,7 @@ table 5138679 "BET FN Cost Of BOM"
         {
             DataClassification = CustomerContent;
             Caption = 'Ingredient Variant';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Ingredient No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Ingredient No."));
         }
         field(8; Level; Integer)
         {

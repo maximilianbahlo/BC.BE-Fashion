@@ -325,7 +325,7 @@ page 5232620 "BET FN Fashion Role Center"
                 Tooltip = 'Balance';
                 Image = Balance;
                 RunObject = Page "Customer List";
-                RunPageView = WHERE("Balance (LCY)" = FILTER(<> 0));
+                RunPageView = where("Balance (LCY)" = filter(<> 0));
             }
             action("Purchase Orders")
             {
@@ -367,7 +367,7 @@ page 5232620 "BET FN Fashion Role Center"
                 Visible = false;
                 Enabled = false;
                 RunObject = Page "Vendor List";
-                RunPageView = WHERE("Balance (LCY)" = FILTER(<> 0));
+                RunPageView = where("Balance (LCY)" = filter(<> 0));
             }
             action(Balance2)
             {
@@ -376,7 +376,7 @@ page 5232620 "BET FN Fashion Role Center"
                 Tooltip = 'Balance.';
                 Image = Balance;
                 RunObject = Page "Vendor List";
-                RunPageView = WHERE("Balance (LCY)" = FILTER(<> 0));
+                RunPageView = where("Balance (LCY)" = filter(<> 0));
             }
             action(Items)
             {
@@ -1974,7 +1974,7 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Salespersons';
                     Tooltip = 'Salespersons';
                     RunObject = Page "Salespersons/Purchasers";
-                    RunPageView = WHERE("BET FN Purchaser Yes No" = CONST(false));
+                    RunPageView = where("BET FN Purchaser Yes No" = const(false));
                 }
                 action(Teams)
                 {
@@ -2706,8 +2706,8 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Purchase Journals';
                     Tooltip = 'Purchase Journals';
                     RunObject = Page "General Journal Batches";
-                    RunPageView = WHERE("Template Type" = CONST(Purchases),
-                                        Recurring = CONST(false));
+                    RunPageView = where("Template Type" = const(Purchases),
+                                        Recurring = const(false));
                 }
                 action("Sales Journals")
                 {
@@ -2715,8 +2715,8 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Sales Journals';
                     Tooltip = 'Sales Journals';
                     RunObject = Page "General Journal Batches";
-                    RunPageView = WHERE("Template Type" = CONST(Sales),
-                                        Recurring = CONST(false));
+                    RunPageView = where("Template Type" = const(Sales),
+                                        Recurring = const(false));
                 }
                 action("Cash Receipt Journals")
                 {
@@ -2725,8 +2725,8 @@ page 5232620 "BET FN Fashion Role Center"
                     Tooltip = 'Cash Receipt Journals';
                     Image = Journals;
                     RunObject = Page "General Journal Batches";
-                    RunPageView = WHERE("Template Type" = CONST("Cash Receipts"),
-                                        Recurring = CONST(false));
+                    RunPageView = where("Template Type" = const("Cash Receipts"),
+                                        Recurring = const(false));
                 }
                 action("Payment Journals")
                 {
@@ -2735,8 +2735,8 @@ page 5232620 "BET FN Fashion Role Center"
                     Tooltip = 'Payment Journals';
                     Image = Journals;
                     RunObject = Page "General Journal Batches";
-                    RunPageView = WHERE("Template Type" = CONST(Payments),
-                                        Recurring = CONST(false));
+                    RunPageView = where("Template Type" = const(Payments),
+                                        Recurring = const(false));
                 }
                 action("IC General Journals")
                 {
@@ -2744,8 +2744,8 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'IC General Journals';
                     Tooltip = 'IC General Journals';
                     RunObject = Page "General Journal Batches";
-                    RunPageView = WHERE("Template Type" = CONST(Intercompany),
-                                        Recurring = CONST(false));
+                    RunPageView = where("Template Type" = const(Intercompany),
+                                        Recurring = const(false));
                 }
                 action("General Journals")
                 {
@@ -2753,8 +2753,8 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'General Journals';
                     Tooltip = 'General Journals';
                     RunObject = Page "General Journal Batches";
-                    RunPageView = WHERE("Template Type" = CONST(General),
-                                        Recurring = CONST(false));
+                    RunPageView = where("Template Type" = const(General),
+                                        Recurring = const(false));
                 }
                 action("Intrastat Journals")
                 {
@@ -2800,8 +2800,8 @@ page 5232620 "BET FN Fashion Role Center"
                     Visible = false;
                     Enabled = false;
                     RunObject = Page "General Journal Batches";
-                    RunPageView = WHERE("Template Type" = CONST(Intercompany),
-                                        Recurring = CONST(false));
+                    RunPageView = WHERE("Template Type" = const(Intercompany),
+                                        Recurring = const(false));
                 }
                 action("IC General Journals2")
                 {
@@ -2809,8 +2809,8 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'IC General Journals';
                     Tooltip = 'IC General Journals.';
                     RunObject = Page "General Journal Batches";
-                    RunPageView = WHERE("Template Type" = CONST(Intercompany),
-                                        Recurring = CONST(false));
+                    RunPageView = where("Template Type" = CONST(Intercompany),
+                                        Recurring = const(false));
                 }
                 action(Action1117300046)
                 {

@@ -465,7 +465,7 @@ page 5079490 "BET FN IN INVOIC Subpage"
                     Tooltip = 'Open the list of EAN Codes.';
                     Image = ListPage;
                     RunObject = Page "BET FN EAN List";
-                    RunPageLink = "Item No." = FIELD("Item No. (internal)"),
+                    RunPageLink = "Item No." = field("Item No. (internal)"),
                                   "Variant Code" = FIELD("Variant Code (internal)");
                 }
                 action("Posted Purchase Receipts")
@@ -475,7 +475,7 @@ page 5079490 "BET FN IN INVOIC Subpage"
                     Tooltip = 'Posted Purchase Receipts';
                     Image = PostedReceipts;
                     RunObject = Page "Posted Purchase Receipts";
-                    RunPageLink = "Vendor Shipment No." = FIELD("Delivery Receipt No.");
+                    RunPageLink = "Vendor Shipment No." = field("Delivery Receipt No.");
                 }
             }
         }

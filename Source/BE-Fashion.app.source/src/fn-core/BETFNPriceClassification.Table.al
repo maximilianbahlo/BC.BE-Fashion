@@ -25,7 +25,7 @@ table 5079241 "BET FN Price Classification"
         field(20; "No. of Price Ranges"; Integer)
         {
 
-            CalcFormula = Count("BET FN Price Class Rngs" WHERE("Price Class Code" = FIELD(Code)));
+            CalcFormula = count("BET FN Price Class Rngs" where("Price Class Code" = field(Code)));
             Caption = 'No. of Price Ranges';
             Editable = false;
             FieldClass = FlowField;
@@ -33,8 +33,8 @@ table 5079241 "BET FN Price Classification"
         field(21; "No. of Low"; Integer)
         {
 
-            CalcFormula = Count("BET FN Price Class Rngs" WHERE("Price Class Code" = FIELD(Code),
-                                                            "Price Class Sign" = CONST(low)));
+            CalcFormula = count("BET FN Price Class Rngs" where("Price Class Code" = field(Code),
+                                                            "Price Class Sign" = const(low)));
             Caption = 'No. of Low';
             Editable = false;
             FieldClass = FlowField;
@@ -45,8 +45,8 @@ table 5079241 "BET FN Price Classification"
         field(22; "No. of Normal"; Integer)
         {
 
-            CalcFormula = Count("BET FN Price Class Rngs" WHERE("Price Class Code" = FIELD(Code),
-                                                            "Price Class Sign" = CONST(middle)));
+            CalcFormula = count("BET FN Price Class Rngs" where("Price Class Code" = field(Code),
+                                                            "Price Class Sign" = const(middle)));
             Caption = 'No. of Normal';
             Editable = false;
             FieldClass = FlowField;
@@ -57,8 +57,8 @@ table 5079241 "BET FN Price Classification"
         field(23; "No. of High"; Integer)
         {
 
-            CalcFormula = Count("BET FN Price Class Rngs" WHERE("Price Class Code" = FIELD(Code),
-                                                            "Price Class Sign" = CONST(high)));
+            CalcFormula = count("BET FN Price Class Rngs" where("Price Class Code" = field(Code),
+                                                            "Price Class Sign" = const(high)));
             Caption = 'No. of High';
             Editable = false;
             FieldClass = FlowField;
@@ -69,8 +69,8 @@ table 5079241 "BET FN Price Classification"
         field(24; "No. of Exclusiv"; Integer)
         {
 
-            CalcFormula = Count("BET FN Price Class Rngs" WHERE("Price Class Code" = FIELD(Code),
-                                                            "Price Class Sign" = CONST(exclusive)));
+            CalcFormula = count("BET FN Price Class Rngs" where("Price Class Code" = field(Code),
+                                                            "Price Class Sign" = const(exclusive)));
             Caption = 'No. of Exclusiv';
             Editable = false;
             FieldClass = FlowField;
@@ -81,8 +81,8 @@ table 5079241 "BET FN Price Classification"
         field(25; "No. of Low Signs"; Integer)
         {
 
-            CalcFormula = Count("BET FN Price Class Rngs" WHERE("Price Class Code" = FIELD(Code),
-                                                            "Price Class Range Sign" = CONST(low)));
+            CalcFormula = count("BET FN Price Class Rngs" where("Price Class Code" = field(Code),
+                                                            "Price Class Range Sign" = const(low)));
             Caption = 'No. of Low';
             Editable = false;
             FieldClass = FlowField;
@@ -90,8 +90,8 @@ table 5079241 "BET FN Price Classification"
         field(26; "No. of Normal Signs"; Integer)
         {
 
-            CalcFormula = Count("BET FN Price Class Rngs" WHERE("Price Class Code" = FIELD(Code),
-                                                            "Price Class Range Sign" = CONST(middle)));
+            CalcFormula = count("BET FN Price Class Rngs" where("Price Class Code" = field(Code),
+                                                            "Price Class Range Sign" = const(middle)));
             Caption = 'No. of Normal';
             Editable = false;
             FieldClass = FlowField;
@@ -99,8 +99,8 @@ table 5079241 "BET FN Price Classification"
         field(27; "No. of High Signs"; Integer)
         {
 
-            CalcFormula = Count("BET FN Price Class Rngs" WHERE("Price Class Code" = FIELD(Code),
-                                                            "Price Class Range Sign" = CONST(high)));
+            CalcFormula = count("BET FN Price Class Rngs" where("Price Class Code" = field(Code),
+                                                            "Price Class Range Sign" = const(high)));
             Caption = 'No. of High';
             Editable = false;
             FieldClass = FlowField;
@@ -108,8 +108,8 @@ table 5079241 "BET FN Price Classification"
         field(28; "No. of Exclusive Signs"; Integer)
         {
 
-            CalcFormula = Count("BET FN Price Class Rngs" WHERE("Price Class Code" = FIELD(Code),
-                                                            "Price Class Range Sign" = CONST(exclusive)));
+            CalcFormula = count("BET FN Price Class Rngs" where("Price Class Code" = field(Code),
+                                                            "Price Class Range Sign" = const(exclusive)));
             Caption = 'No. of Exclusive';
             Editable = false;
             FieldClass = FlowField;

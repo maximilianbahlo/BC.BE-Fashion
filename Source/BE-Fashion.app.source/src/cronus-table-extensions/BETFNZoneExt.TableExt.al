@@ -66,7 +66,7 @@ tableextension 5232670 "BET FN Zone Ext" extends Zone
         {
             DataClassification = CustomerContent;
             Caption = 'Nachsortierung aus Zone';
-            TableRelation = Zone.Code WHERE("Location Code" = FIELD("BET FN Replenish From Location"));
+            TableRelation = Zone.Code where("Location Code" = field("BET FN Replenish From Location"));
 
             trigger OnValidate()
             var

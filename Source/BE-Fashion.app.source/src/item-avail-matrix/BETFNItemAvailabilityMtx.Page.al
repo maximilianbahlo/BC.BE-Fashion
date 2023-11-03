@@ -15,7 +15,7 @@ page 5232545 "BET FN Item Availability Mtx"
     InsertAllowed = false;
     PageType = Worksheet;
     SourceTable = "BET FN Whole Sale Availability";
-    SourceTableView = SORTING("Line No.");
+    SourceTableView = sorting("Line No.");
     UsageCategory = None;
 
     layout
@@ -570,20 +570,20 @@ page 5232545 "BET FN Item Availability Mtx"
             part(Control5079203; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
                 ApplicationArea = All;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field(Colour);
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field(Colour);
             }
             part(Control5079202; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = true;
             }
             systempart(Control5079201; Links)
@@ -753,7 +753,7 @@ page 5232545 "BET FN Item Availability Mtx"
 
     trigger OnOpenPage()
     var
-    BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         BETFNHelpersSetup.GetFashionSetup(FashionSetup_GT);
         if FashionSetup_GT."Item Picture Level" = FashionSetup_GT."Item Picture Level"::"Assigned Colours" then

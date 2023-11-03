@@ -39,7 +39,7 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             Editable = false;
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -61,7 +61,7 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             Editable = false;
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
 
             trigger OnValidate()
             var
@@ -76,7 +76,7 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Editable = false;
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -90,7 +90,7 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN EAN".Code where("Item No." = field("Item No."));
             ValidateTableRelation = false;
 
             trigger OnValidate()
@@ -113,15 +113,15 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
             DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
-            TableRelation = if ("BET FN Source Type" = CONST(Item)) Item
+            TableRelation = if ("BET FN Source Type" = const(Item)) Item
             else
-            if ("BET FN Source Type" = CONST(Family)) Family
+            if ("BET FN Source Type" = const(Family)) Family
             else
-            if (Status = CONST(Simulated),
-                                     "BET FN Source Type" = CONST("Sales Header")) "Sales Header"."No." WHERE("Document Type" = CONST(Quote))
+            if (Status = const(Simulated),
+                                     "BET FN Source Type" = const("Sales Header")) "Sales Header"."No." where("Document Type" = const(Quote))
             else
-            if (Status = FILTER(Planned ..),
-                                              "BET FN Source Type" = CONST("Sales Header")) "Sales Header"."No." WHERE("Document Type" = CONST(Order));
+            if (Status = filter(Planned ..),
+                                              "BET FN Source Type" = const("Sales Header")) "Sales Header"."No." where("Document Type" = const(Order));
         }
         field(5138663; "BET FN Source Reference No"; Integer)
         {
@@ -132,8 +132,8 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
         field(5138664; "BET FN Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD("BET FN Colour")));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field("BET FN Colour")));
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
@@ -141,8 +141,8 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
         field(5138665; "BET FN Colour Description 2"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD("BET FN Colour")));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field("BET FN Colour")));
             Caption = 'Colour Description 2';
             Editable = false;
             FieldClass = FlowField;

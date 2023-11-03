@@ -19,7 +19,7 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
     {
         dataitem("Reg. Inv. Restacking Lines"; "BET FN Regd Invt Rstkg Lns")
         {
-            DataItemTableView = SORTING("Registration No.", "From Location", "To Location", "Item Category Code", "Vendor Item No.", "Vendor Item Form", Colour, "Size Run", Size);
+            DataItemTableView = sorting("Registration No.", "From Location", "To Location", "Item Category Code", "Vendor Item No.", "Vendor Item Form", Colour, "Size Run", Size);
             RequestFilterFields = "Registration No.", "Registration Date";
             column(ReportName_RegInvRestackingLines; Text003Lbl)
             {

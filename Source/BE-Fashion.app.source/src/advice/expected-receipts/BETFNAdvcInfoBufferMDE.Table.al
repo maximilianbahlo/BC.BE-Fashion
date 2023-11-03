@@ -60,8 +60,8 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         }
         field(22; "Source Type Description Int."; Text[249])
         {
-            CalcFormula = Lookup(AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Table),
-                                                                           "Object ID" = FIELD("Source Type")));
+            CalcFormula = lookup(AllObjWithCaption."Object Caption" where("Object Type" = const(Table),
+                                                                           "Object ID" = field("Source Type")));
             Caption = 'Source Type Description';
             Description = 'Order / AVIS';
             Editable = false;
@@ -77,14 +77,14 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         {
             Caption = 'Location Code';
             Description = 'Order / AVIS';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
             DataClassification = CustomerContent;
         }
         field(40; "Target Location Code"; Code[10])
         {
             Caption = 'Receiving Location Code';
             Description = 'AVIS';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
             DataClassification = CustomerContent;
         }
         field(42; "Buy-from Country/Region Code"; Code[10])
@@ -103,25 +103,25 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         }
         field(44; "Location Name"; Text[100])
         {
-            CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("Location Code")));
             Caption = 'Location Name';
             Description = 'Order / AVIS';
             Editable = false;
             FieldClass = FlowField;
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(45; "Target Location Name"; Text[100])
         {
-            CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("Target Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("Target Location Code")));
             Caption = 'Target Location Name';
             Description = 'AVIS';
             Editable = false;
             FieldClass = FlowField;
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(46; "Purchaser Name"; Text[50])
         {
-            CalcFormula = Lookup("Salesperson/Purchaser".Name WHERE(Code = FIELD("Purchaser Code")));
+            CalcFormula = lookup("Salesperson/Purchaser".Name where(Code = field("Purchaser Code")));
             Caption = 'Purchaser Name';
             Description = 'Order / AVIS';
             Editable = false;
@@ -132,7 +132,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
             Caption = 'Order No. (First)';
             Description = 'AVIS';
             Editable = false;
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
             DataClassification = CustomerContent;
         }
         field(58; "Shipping Agent Code"; Code[10])
@@ -144,7 +144,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         }
         field(59; "Shipping Agent Description"; Text[50])
         {
-            CalcFormula = Lookup("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
+            CalcFormula = lookup("Shipping Agent".Name where(Code = field("Shipping Agent Code")));
             Caption = 'Shipping Agent Description';
             Description = 'Order / AVIS';
             Editable = false;
@@ -160,7 +160,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         }
         field(101; "Item Description"; Text[100])
         {
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Description = 'Order / AVIS';
             Editable = false;
@@ -176,7 +176,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         {
             Caption = 'Colour Code';
             Description = 'Order / AVIS';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -184,8 +184,8 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         }
         field(104; "Colour Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD(Colour)));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = FIELD("Item No."),
+                                                                                "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Description = 'Order / AVIS';
             Editable = false;
@@ -195,7 +195,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         {
             Caption = 'Order Type (variable)';
             Description = 'AVIS';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Purchase));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -300,7 +300,7 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         }
         field(215; "Transport Method Desc."; Text[100])
         {
-            CalcFormula = Lookup("Transport Method".Description WHERE(Code = FIELD("Transport Method")));
+            CalcFormula = lookup("Transport Method".Description where(Code = field("Transport Method")));
             Caption = 'Transport Method Description';
             Description = 'AVIS';
             Editable = false;
@@ -328,21 +328,21 @@ table 5407681 "BET FN Advc Info Buffer MDE"
         }
         field(219; "Item Category Description"; Text[100])
         {
-            CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
+            CalcFormula = lookup("Item Category".Description where(Code = field("Item Category Code")));
             Caption = 'Item Category Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(220; "Main Waregroup Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Main Waregroup".Description WHERE(Code = FIELD("Main Waregroup")));
+            CalcFormula = lookup("BET FN Main Waregroup".Description where(Code = field("Main Waregroup")));
             Caption = 'Main Waregroup Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(221; "Division Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Division".Description WHERE(Code = FIELD(Division)));
+            CalcFormula = lookup("BET FN Division".Description where(Code = field(Division)));
             Caption = 'Division Description';
             Editable = false;
             FieldClass = FlowField;

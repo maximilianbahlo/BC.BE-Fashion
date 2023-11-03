@@ -64,7 +64,7 @@ table 5079293 "BET FN Distribution Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(10; Colour; Code[35])
         {
@@ -72,19 +72,19 @@ table 5079293 "BET FN Distribution Entry"
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             Editable = false;
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = FIELD("Item No."));
         }
         field(11; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned" where("Item No." = field("Item No."));
         }
         field(12; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(13; Quantity; Decimal)
         {
@@ -138,9 +138,9 @@ table 5079293 "BET FN Distribution Entry"
             DataClassification = CustomerContent;
             Caption = 'Document No.';
             Editable = false;
-            TableRelation = if ("Purchase Order Created" = CONST(true)) "Purchase Header"."No." WHERE("Document Type" = CONST(Order))
+            TableRelation = if ("Purchase Order Created" = const(true)) "Purchase Header"."No." where("Document Type" = const(Order))
             else
-            if ("Transfer Order Created" = CONST(true)) "Transfer Header"."No.";
+            if ("Transfer Order Created" = const(true)) "Transfer Header"."No.";
         }
         field(25; Stored; Boolean)
         {
@@ -152,9 +152,9 @@ table 5079293 "BET FN Distribution Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Filialklassencode';
-            TableRelation = if ("Distribution Line Type" = CONST(Branch)) "BET FN Shop Class Assgd"."Shop Class Code" WHERE("Location Code" = FIELD("Location Code"))
+            TableRelation = if ("Distribution Line Type" = const(Branch)) "BET FN Shop Class Assgd"."Shop Class Code" where("Location Code" = field("Location Code"))
             else
-            if ("Distribution Line Type" = CONST("Shop Class Proposal")) "BET FN Shop Classification".Code;
+            if ("Distribution Line Type" = const("Shop Class Proposal")) "BET FN Shop Classification".Code;
         }
         field(27; Category; Option)
         {

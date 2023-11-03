@@ -163,7 +163,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         ItemJnlIne_PT."Shortcut Dimension 2 Code" := LogisticCorrectionLine_PT."Shortcut Dimension 2 Code";
         ItemJnlIne_PT."Dimension Set ID" := LogisticCorrectionLine_PT."Dimension Set ID";
 
-        If LogisticCorrectionLine_PT."Bin Code" <> '' then
+        if LogisticCorrectionLine_PT."Bin Code" <> '' then
             ItemJnlIne_PT.Validate("Bin Code", LogisticCorrectionLine_PT."Bin Code");
 
         ItemJnlIne_PT.TestField("Location Code");

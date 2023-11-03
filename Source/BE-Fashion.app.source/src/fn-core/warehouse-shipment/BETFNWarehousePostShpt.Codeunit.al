@@ -1706,7 +1706,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         IsHandled: Boolean;
     begin
         OnBeforeBETFNCreatePostedWhseAdditionalCosts_v2(WarehouseShipmentHeader, IsHandled);
-        If IsHandled then
+        if IsHandled then
             exit;
         // [freight-costs] posted warehouse shipment handle additional costs.
         WhseFreightCostMgt_LC.CreatePostedWhseAdditionalCosts(WarehouseShipmentHeader."No.", WarehouseShipmentHeader."Shipping No."); // BEDAV SF 26.02.16

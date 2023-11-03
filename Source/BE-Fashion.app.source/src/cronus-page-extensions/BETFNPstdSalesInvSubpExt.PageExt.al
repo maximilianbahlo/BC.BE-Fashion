@@ -61,9 +61,9 @@ pageextension 5407817 "BET FN Pstd Sales Inv Subp Ext" extends "Posted Sales Inv
                 Tooltip = 'Commission Lines';
                 Image = LineDiscount;
                 RunObject = Page "BET FN Posted Doc Comm Lns";
-                RunPageLink = Type = CONST(Sale),
-                                  "Posted Document No." = FIELD("Document No."),
-                                  "Posted Document Line No." = FIELD("Line No.");
+                RunPageLink = Type = const(Sale),
+                                  "Posted Document No." = field("Document No."),
+                                  "Posted Document Line No." = field("Line No.");
                 RunPageMode = View;
             }
         }

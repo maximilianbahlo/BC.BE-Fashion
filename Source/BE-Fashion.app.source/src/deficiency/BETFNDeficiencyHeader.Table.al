@@ -29,7 +29,7 @@ table 5594090 "BET FN Deficiency Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Purchase Order No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
 
             trigger OnValidate()
             var
@@ -105,9 +105,9 @@ table 5594090 "BET FN Deficiency Header"
         field(9; "Credit Memo created"; Boolean)
         {
 
-            CalcFormula = Exist("Purchase Header" WHERE("Document Type" = CONST("Credit Memo"),
+            CalcFormula = exist("Purchase Header" where("Document Type" = const("Credit Memo"),
                                                          "BET FN Source Type" = CONST(5594090),
-                                                         "BET FN Source No" = FIELD("No.")));
+                                                         "BET FN Source No" = field("No.")));
             Caption = 'Credit Memo created';
             Editable = false;
             FieldClass = FlowField;
@@ -115,8 +115,8 @@ table 5594090 "BET FN Deficiency Header"
         field(10; "Credit Memo posted"; Boolean)
         {
 
-            CalcFormula = Exist("Purch. Cr. Memo Hdr." WHERE("BET FN Source Type" = CONST(5594090),
-                                                              "BET FN Source No" = FIELD("No.")));
+            CalcFormula = exist("Purch. Cr. Memo Hdr." where("BET FN Source Type" = const(5594090),
+                                                              "BET FN Source No" = field("No.")));
             Caption = 'Credit Memo posted';
             Editable = false;
             FieldClass = FlowField;
@@ -136,7 +136,7 @@ table 5594090 "BET FN Deficiency Header"
         field(13; "Total Amount"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Deficiency Line"."Amount (LCY)" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Deficiency Line"."Amount (LCY)" where("Document No." = field("No.")));
             Caption = 'Total Amount';
             Editable = false;
             FieldClass = FlowField;
@@ -144,7 +144,7 @@ table 5594090 "BET FN Deficiency Header"
         field(14; "No. of Faults"; Integer)
         {
 
-            CalcFormula = Count("BET FN Deficiency Line" WHERE("Document No." = FIELD("No."),
+            CalcFormula = count("BET FN Deficiency Line" where("Document No." = field("No."),
                                                        Fault = CONST(true)));
             Caption = 'No. of Faults';
             Editable = false;
@@ -167,7 +167,7 @@ table 5594090 "BET FN Deficiency Header"
             DataClassification = CustomerContent;
             Caption = 'Purchaser Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
-            TableRelation = "Salesperson/Purchaser" WHERE("BET FN Purchaser Yes No" = CONST(true));
+            TableRelation = "Salesperson/Purchaser" where("BET FN Purchaser Yes No" = const(true));
         }
     }
 

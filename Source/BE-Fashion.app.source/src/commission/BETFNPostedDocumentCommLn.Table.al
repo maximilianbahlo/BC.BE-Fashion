@@ -48,7 +48,7 @@ table 5079338 "BET FN Posted Document Comm Ln"
         field(7; "Agent Name"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Agent".Description WHERE(Code = FIELD("Agent No.")));
+            CalcFormula = lookup("BET FN Agent".Description where(Code = field("Agent No.")));
             Caption = 'Vertretername';
             Editable = false;
             FieldClass = FlowField;

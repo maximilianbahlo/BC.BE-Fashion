@@ -21,9 +21,9 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
         field(5079203; "BET FN Open Purch Ords Exist"; Boolean)
         {
 
-            CalcFormula = Exist("Purchase Line" WHERE("Document Type" = CONST(Order),
+            CalcFormula = exist("Purchase Line" where("Document Type" = const(Order),
                                                        Type = CONST(Item),
-                                                       "Item Category Code" = FIELD(Code)));
+                                                       "Item Category Code" = field(Code)));
             Caption = 'Open Purchase Orders exists';
             Editable = false;
             FieldClass = FlowField;
@@ -189,8 +189,8 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
         field(5079348; "BET FN Manage Dims"; Boolean)
         {
 
-            CalcFormula = Exist("BET FN Fashion Default Dim" WHERE("Table ID" = CONST(5722),
-                                                                   "No." = FIELD(Code)));
+            CalcFormula = exist("BET FN Fashion Default Dim" where("Table ID" = const(5722),
+                                                                   "No." = field(Code)));
             Caption = 'Manage Dimensions';
             Editable = false;
             FieldClass = FlowField;

@@ -54,7 +54,7 @@ table 5079289 "BET FN Item Request Head Arch"
             Caption = 'Quantity Received';
             Editable = false;
             FieldClass = FlowField;
-            CalcFormula = Sum("BET FN Item Request Line Arch"."Quantity Received" Where("Document No." = field("No.")));
+            CalcFormula = sum("BET FN Item Request Line Arch"."Quantity Received" where("Document No." = field("No.")));
         }
         field(10; "Contact informed"; Boolean)
         {
@@ -162,8 +162,8 @@ table 5079289 "BET FN Item Request Head Arch"
         field(50; "Line Amount (LCY)"; Decimal)
         {
             CalcFormula = sum("BET FN Item Request Line Arch"."Line Amount" where("Document No." = field("No."),
-                                                                                    "Doc. No. Occurrence" = FIELD("Doc. No. Occurrence"),
-                                                                                    "Version No." = FIELD("Version No.")));
+                                                                                    "Doc. No. Occurrence" = field("Doc. No. Occurrence"),
+                                                                                    "Version No." = field("Version No.")));
             Caption = 'Line Amount (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -207,8 +207,8 @@ table 5079289 "BET FN Item Request Head Arch"
         }
         field(300; "No. of Archived Versions"; Integer)
         {
-            CalcFormula = Max("BET FN Item Request Head Arch"."Version No." WHERE("No." = FIELD("No."),
-                                                                            "Doc. No. Occurrence" = FIELD("Doc. No. Occurrence")));
+            CalcFormula = max("BET FN Item Request Head Arch"."Version No." where("No." = field("No."),
+                                                                            "Doc. No. Occurrence" = field("Doc. No. Occurrence")));
             Caption = 'No. of Archived Versions';
             Editable = false;
             FieldClass = FlowField;

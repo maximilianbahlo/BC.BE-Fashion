@@ -30,13 +30,13 @@ table 5138663 "BET FN Prod BOM Size Mtx"
         {
             DataClassification = CustomerContent;
             Caption = 'Model Size Run';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Model No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Model No."));
         }
         field(7; "Model Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Model Size';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Model Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Model Size Run"));
         }
         field(10; "Ingredient No."; Code[20])
         {
@@ -48,13 +48,13 @@ table 5138663 "BET FN Prod BOM Size Mtx"
         {
             DataClassification = CustomerContent;
             Caption = 'Ingredient Size Run';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Ingredient No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Ingredient No."));
         }
         field(12; "Ingredient Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Ingredient Size';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Ingredient Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Ingredient Size Run"));
         }
         field(50; "Prod. BOM Line No. Base"; Integer)
         {

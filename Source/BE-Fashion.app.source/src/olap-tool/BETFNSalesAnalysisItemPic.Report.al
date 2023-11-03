@@ -21,7 +21,7 @@ report 5407614 "BET FN Sales Analysis Item Pic"
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING(Number);
+            DataItemTableView = sorting(Number);
             MaxIteration = 1;
             column(ReportName; ReportName)
             {
@@ -38,7 +38,7 @@ report 5407614 "BET FN Sales Analysis Item Pic"
         }
         dataitem("Param. Sales Analysis Item"; "BET FN Param Sales Analy Item")
         {
-            DataItemTableView = SORTING("Request ID");
+            DataItemTableView = sorting("Request ID");
             column(StartDateParameter; "Param. Sales Analysis Item"."Start Date")
             {
             }
@@ -80,8 +80,8 @@ report 5407614 "BET FN Sales Analysis Item Pic"
             }
             dataitem("Results Sales Analysis Item"; "BET FN Rslts Sales Analy Item")
             {
-                DataItemLink = "Request ID" = FIELD("Request ID");
-                DataItemTableView = SORTING("Rec ID");
+                DataItemLink = "Request ID" = field("Request ID");
+                DataItemTableView = sorting("Rec ID");
                 column(RecIDResults; "Results Sales Analysis Item"."Rec ID")
                 {
                 }

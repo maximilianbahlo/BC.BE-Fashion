@@ -112,8 +112,8 @@ page 5138722 "BET FN Calculation Template"
             part(Control1140016; "BET FN Calculation Template Ln")
             {
                 ApplicationArea = All;
-                SubPageLink = Code = FIELD(Code);
-                SubPageView = SORTING(Code, "Line No.");
+                SubPageLink = Code = field(Code);
+                SubPageView = sorting(Code, "Line No.");
             }
         }
         area(factboxes)

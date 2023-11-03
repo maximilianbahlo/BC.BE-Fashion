@@ -3,13 +3,13 @@
 /// </summary>
 query 5407679 "BET FN Purch Hdr W Outst Qty"
 {
-    OrderBy = Ascending(Location_Code), Ascending(Expected_Receipt_Date), Ascending(Buy_from_Vendor_No);
+    OrderBy = ascending(Location_Code), ascending(Expected_Receipt_Date), ascending(Buy_from_Vendor_No);
 
     elements
     {
         dataitem(Purchase_Line; "Purchase Line")
         {
-            DataItemTableFilter = "Document Type" = CONST(Order), "Outstanding Quantity" = FILTER(> 0);
+            DataItemTableFilter = "Document Type" = const(Order), "Outstanding Quantity" = filter(> 0);
             filter(Buy_from_Vendor_No_Filter; "Buy-from Vendor No.")
             {
             }

@@ -295,10 +295,10 @@ table 5079284 "BET FN Item Request Line"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
-            CalcFormula = Sum("Transfer Line".Quantity WHERE("BET FN Source Type" = CONST(5079284),
+            CalcFormula = sum("Transfer Line".Quantity where("BET FN Source Type" = const(5079284),
                                                             "Derived From Line No." = filter(0),
-                                                            "BET FN Source No" = FIELD("Document No."),
-                                                            "BET FN Source Line No" = FIELD("Line No.")));
+                                                            "BET FN Source No" = field("Document No."),
+                                                            "BET FN Source Line No" = field("Line No.")));
         }
         field(20; "Check Availability"; Boolean)
         {

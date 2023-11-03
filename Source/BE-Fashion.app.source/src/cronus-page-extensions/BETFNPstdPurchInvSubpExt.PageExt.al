@@ -52,9 +52,9 @@ pageextension 5407808 "BET FN Pstd Purch Inv Subp Ext" extends "Posted Purch. In
                 Tooltip = 'Commission Lines';
                 Image = LineDiscount;
                 RunObject = Page "BET FN Posted Doc Comm Lns";
-                RunPageLink = Type = CONST(Purchase),
-                                  "Posted Document No." = FIELD("Document No."),
-                                  "Posted Document Line No." = FIELD("Line No.");
+                RunPageLink = Type = const(Purchase),
+                                  "Posted Document No." = field("Document No."),
+                                  "Posted Document Line No." = field("Line No.");
                 RunPageMode = View;
             }
         }

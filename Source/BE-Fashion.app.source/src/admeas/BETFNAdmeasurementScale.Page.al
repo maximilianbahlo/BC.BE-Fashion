@@ -137,8 +137,8 @@ page 5138691 "BET FN Admeasurement Scale"
             {
                 ApplicationArea = All;
                 Editable = PageEditable_G;
-                SubPageLink = "Document No." = FIELD("No."),
-                              "Line Type" = CONST(Admeasurement);
+                SubPageLink = "Document No." = field("No."),
+                              "Line Type" = const(Admeasurement);
             }
         }
         area(factboxes)
@@ -177,7 +177,7 @@ page 5138691 "BET FN Admeasurement Scale"
                     Tooltip = 'Text';
                     Image = Text;
                     RunObject = Page "BET FN Admeasurement Scale Txt";
-                    RunPageLink = "Document No." = FIELD("No.");
+                    RunPageLink = "Document No." = field("No.");
                 }
                 action("&External Procedures")
                 {

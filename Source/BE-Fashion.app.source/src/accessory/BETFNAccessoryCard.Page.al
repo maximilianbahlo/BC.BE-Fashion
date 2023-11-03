@@ -62,9 +62,9 @@ page 5138721 "BET FN Accessory Card"
             part(Control1117300020; "BET FN Material Description")
             {
                 ApplicationArea = All;
-                SubPageLink = "Source Code" = FIELD(Code);
-                SubPageView = SORTING(Type, "Source Code", "Line No.")
-                              WHERE(Type = CONST(Accessoire));
+                SubPageLink = "Source Code" = field(Code);
+                SubPageView = sorting(Type, "Source Code", "Line No.")
+                              where(Type = const(Accessoire));
             }
         }
         area(factboxes)
@@ -96,9 +96,9 @@ page 5138721 "BET FN Accessory Card"
                     ToolTip = 'Producer';
                     Image = Production;
                     RunObject = Page "BET FN Material Producer";
-                    RunPageLink = Type = CONST(Accessoire),
-                                  Code = FIELD(Code);
-                    RunPageView = SORTING(Type, Code, "Start Date");
+                    RunPageLink = Type = const(Accessoire),
+                                  Code = field(Code);
+                    RunPageView = sorting(Type, Code, "Start Date");
                 }
             }
         }

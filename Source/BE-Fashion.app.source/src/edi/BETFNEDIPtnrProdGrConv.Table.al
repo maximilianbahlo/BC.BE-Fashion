@@ -36,13 +36,13 @@ table 5407715 "BET FN EDI Ptnr Prod Gr Conv"
         {
             DataClassification = CustomerContent;
             Caption = 'Allocation No.';
-            TableRelation = if ("Allocation Type" = CONST(Division)) "BET FN Division".Code
+            TableRelation = if ("Allocation Type" = const(Division)) "BET FN Division".Code
             else
-            if ("Allocation Type" = CONST("Main Waregroup")) "BET FN Main Waregroup".Code
+            if ("Allocation Type" = const("Main Waregroup")) "BET FN Main Waregroup".Code
             else
             if ("Allocation Type" = CONST("Item Category")) "Item Category".Code
             else
-            if ("Allocation Type" = CONST(Item)) Item."No.";
+            if ("Allocation Type" = const(Item)) Item."No.";
         }
         field(4; "EDI Partner Product Group"; Text[30])
         {

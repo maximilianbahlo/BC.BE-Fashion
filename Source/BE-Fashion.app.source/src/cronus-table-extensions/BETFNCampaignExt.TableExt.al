@@ -12,7 +12,7 @@ tableextension 5407847 "BET FN Campaign Ext" extends Campaign
         field(5079200; "BET FN Items Included"; Integer)
         {
 
-            CalcFormula = Count("BET FN Retail Action Assigned" WHERE(Action = FIELD("No.")));
+            CalcFormula = count("BET FN Retail Action Assigned" where(Action = field("No.")));
             Caption = 'Items included';
             Editable = false;
             FieldClass = FlowField;
@@ -70,8 +70,8 @@ tableextension 5407847 "BET FN Campaign Ext" extends Campaign
         }
         field(5079210; "BET FN No Of Branches"; Integer)
         {
-            CalcFormula = Count("BET FN Campaign Location Sched" WHERE("Campaign No." = FIELD("No."),
-                                                                    Canceled = CONST(false)));
+            CalcFormula = count("BET FN Campaign Location Sched" where("Campaign No." = field("No."),
+                                                                    Canceled = const(false)));
             Caption = 'No. of Branches';
             Editable = false;
             FieldClass = FlowField;

@@ -77,7 +77,7 @@ table 5407679 "BET FN Scan Check Line"
         field(23; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
             DataClassification = CustomerContent;
 
             trigger OnValidate()
@@ -226,15 +226,15 @@ table 5407679 "BET FN Scan Check Line"
         }
         field(100; "Item Description"; Text[100])
         {
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(101; "Colour Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD(Colour)));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field(Colour)));
             Caption = 'Farbtext';
             FieldClass = FlowField;
         }
@@ -259,7 +259,7 @@ table 5407679 "BET FN Scan Check Line"
         field(5079207; Size; Code[10])
         {
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
             DataClassification = CustomerContent;
         }
         field(5079208; "Sequence Size"; Integer)
@@ -270,7 +270,7 @@ table 5407679 "BET FN Scan Check Line"
         field(5079215; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             DataClassification = CustomerContent;
 
             trigger OnValidate()

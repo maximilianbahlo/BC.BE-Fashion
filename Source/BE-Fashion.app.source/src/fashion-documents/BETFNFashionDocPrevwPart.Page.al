@@ -62,8 +62,8 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
                 Caption = 'External Documents';
                 ToolTip = 'External Documents';
                 RunObject = Page "BET FN Fashion Documents";
-                RunPageLink = "Source Table" = FIELD("Source Table"),
-                              "Source SystemId" = FIELD("Source SystemId");
+                RunPageLink = "Source Table" = field("Source Table"),
+                              "Source SystemId" = field("Source SystemId");
             }
         }
     }

@@ -12,7 +12,7 @@ page 5138666 "BET FN Planning Entry Analysis"
     PageType = Worksheet;
     SourceTable = "BET FN Planning Ent Info Temp";
     SourceTableTemporary = true;
-    SourceTableView = SORTING(Level1, Level2, Level3, Level4);
+    SourceTableView = sorting(Level1, Level2, Level3, Level4);
 
     layout
     {
@@ -26,7 +26,7 @@ page 5138666 "BET FN Planning Entry Analysis"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the SetupLevel1.';
                     Caption = 'Level1';
-                    TableRelation = "BET FN Planning Level"."Index Code" WHERE(Activated = CONST(true));
+                    TableRelation = "BET FN Planning Level"."Index Code" WHERE(Activated = const(true));
 
                     trigger OnValidate()
                     begin
@@ -38,7 +38,7 @@ page 5138666 "BET FN Planning Entry Analysis"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the SetupLevel2.';
                     Caption = 'Level2';
-                    TableRelation = "BET FN Planning Level"."Index Code" WHERE(Activated = CONST(true));
+                    TableRelation = "BET FN Planning Level"."Index Code" WHERE(Activated = const(true));
 
                     trigger OnValidate()
                     begin
@@ -50,7 +50,7 @@ page 5138666 "BET FN Planning Entry Analysis"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the SetupLevel3.';
                     Caption = 'Level3';
-                    TableRelation = "BET FN Planning Level"."Index Code" WHERE(Activated = CONST(true));
+                    TableRelation = "BET FN Planning Level"."Index Code" where(Activated = const(true));
 
                     trigger OnValidate()
                     begin
@@ -62,7 +62,7 @@ page 5138666 "BET FN Planning Entry Analysis"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the SetupLevel4.';
                     Caption = 'Level4';
-                    TableRelation = "BET FN Planning Level"."Index Code" WHERE(Activated = CONST(true));
+                    TableRelation = "BET FN Planning Level"."Index Code" where(Activated = const(true));
 
                     trigger OnValidate()
                     begin

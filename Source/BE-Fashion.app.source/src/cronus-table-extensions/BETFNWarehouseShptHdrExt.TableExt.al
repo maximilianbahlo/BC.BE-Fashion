@@ -88,22 +88,22 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             DataClassification = CustomerContent;
             Caption = 'Destination No.';
             Editable = false;
-            TableRelation = if ("BET FN Destination Type" = CONST(Customer)) Customer."No."
+            TableRelation = if ("BET FN Destination Type" = const(Customer)) Customer."No."
             else
-            if ("BET FN Destination Type" = CONST(Vendor)) Vendor."No."
+            if ("BET FN Destination Type" = const(Vendor)) Vendor."No."
             else
-            if ("BET FN Destination Type" = CONST(Location)) Location.Code;
+            if ("BET FN Destination Type" = const(Location)) Location.Code;
         }
         field(5079218; "BET FN Customer Name"; Text[100])
         {
-            CalcFormula = Lookup(Customer.Name WHERE("No." = FIELD("BET FN Destination No")));
+            CalcFormula = lookup(Customer.Name where("No." = field("BET FN Destination No")));
             Caption = 'Customer Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079219; "BET FN Total Quantity Outstd"; Decimal)
         {
-            CalcFormula = Sum("Warehouse Shipment Line"."Qty. Outstanding" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("Warehouse Shipment Line"."Qty. Outstanding" where("No." = field("No.")));
             Caption = 'Total Quantity Outstanding';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -113,7 +113,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Warehouse Shipment Line".Quantity WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("Warehouse Shipment Line".Quantity where("No." = field("No.")));
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -122,7 +122,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         field(5079223; "BET FN Total Quantity To Ship"; Decimal)
         {
             BlankZero = true;
-            CalcFormula = Sum("Warehouse Shipment Line"."Qty. to Ship" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("Warehouse Shipment Line"."Qty. to Ship" where("No." = field("No.")));
             Caption = 'Total Qty. To Ship';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -131,7 +131,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         field(5079224; "BET FN Total Quantity Shipped"; Decimal)
         {
             BlankZero = true;
-            CalcFormula = Sum("Warehouse Shipment Line"."Qty. Shipped" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("Warehouse Shipment Line"."Qty. Shipped" where("No." = field("No.")));
             Caption = 'Total Qty. Shipped';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -157,28 +157,28 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         }
         field(5079228; "BET FN Total Amount"; Decimal)
         {
-            CalcFormula = Sum("Warehouse Shipment Line"."BET FN Amount" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("Warehouse Shipment Line"."BET FN Amount" where("No." = field("No.")));
             Caption = 'Total Amount';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079229; "BET FN Total Amount LCY"; Decimal)
         {
-            CalcFormula = Sum("Warehouse Shipment Line"."BET FN Amount LCY" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("Warehouse Shipment Line"."BET FN Amount LCY" where("No." = field("No.")));
             Caption = 'Total Amount (LCY)';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079230; "BET FN Total Amount Qty To Shp"; Decimal)
         {
-            CalcFormula = Sum("Warehouse Shipment Line"."BET FN Amount Quantity To Ship" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("Warehouse Shipment Line"."BET FN Amount Quantity To Ship" where("No." = field("No.")));
             Caption = 'Total Amount Qty. To Ship';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079231; "BET FN Tot Amt LCY Qty To Shp"; Decimal)
         {
-            CalcFormula = Sum("Warehouse Shipment Line"."BET FN Amount LCY Qty To Shp" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("Warehouse Shipment Line"."BET FN Amount LCY Qty To Shp" where("No." = field("No.")));
             Caption = 'Total Amount (LCY) Qty.To Ship';
             Editable = false;
             FieldClass = FlowField;
@@ -200,8 +200,8 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         }
         field(5079235; "BET FN Comment Customer"; Boolean)
         {
-            CalcFormula = Exist("Comment Line" WHERE("Table Name" = CONST(Customer),
-                                                      "No." = FIELD("BET FN Destination No")));
+            CalcFormula = Exist("Comment Line" where("Table Name" = const(Customer),
+                                                      "No." = field("BET FN Destination No")));
             Caption = 'Comment Customer';
             Editable = false;
             FieldClass = FlowField;
@@ -210,7 +210,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
-            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("BET FN Destination No"));
+            TableRelation = "Ship-to Address".Code where("Customer No." = FIELD("BET FN Destination No"));
         }
         field(5079237; "BET FN Credit Limit Excdg Pctg"; Decimal)
         {
@@ -307,14 +307,14 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         }
         field(5079303; "BET FN Prepayment Invoice No"; Code[20])
         {
-            CalcFormula = Lookup("Sales Invoice Header"."No." WHERE("BET FN Prepmt For Whse Shpt" = FIELD("No.")));
+            CalcFormula = lookup("Sales Invoice Header"."No." where("BET FN Prepmt For Whse Shpt" = field("No.")));
             Caption = 'Prepayment Posted Invoice No.';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079304; "BET FN Prepayment Cr Memo No"; Code[20])
         {
-            CalcFormula = Lookup("Sales Cr.Memo Header"."No." WHERE("BET FN Prepmt For Whse Shpt" = FIELD("No.")));
+            CalcFormula = lookup("Sales Cr.Memo Header"."No." where("BET FN Prepmt For Whse Shpt" = FIELD("No.")));
             Caption = 'Prepayment Posted Cr. Memo No.';
             Editable = false;
             FieldClass = FlowField;
@@ -372,7 +372,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
             DataClassification = CustomerContent;
             Caption = 'Zone for Picking';
-            TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"),
+            TableRelation = Zone.Code where("Location Code" = field("Location Code"),
                                              "BET FN Picking Zone" = CONST(true));
 
             trigger OnValidate()
@@ -394,7 +394,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         field(5407507; "BET FN Quantity In Package"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Package Line".Quantity WHERE("Shipment No." = FIELD("No.")));
+            CalcFormula = Sum("BET FN Package Line".Quantity where("Shipment No." = field("No.")));
             Caption = 'Quantity in Package';
             Editable = false;
             FieldClass = FlowField;
@@ -467,7 +467,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         field(5407519; "BET FN Shipping Agent Name"; Text[50])
         {
 
-            CalcFormula = Lookup("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
+            CalcFormula = lookup("Shipping Agent".Name where(Code = field("Shipping Agent Code")));
             Caption = 'Shipping Agent Name';
             Description = 'FN MDE BEDAV FL 10.03.16';
             Editable = false;
@@ -479,7 +479,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         field(5407520; "BET FN Shipment Method Desc"; Text[100])
         {
 
-            CalcFormula = Lookup("Shipment Method".Description WHERE(Code = FIELD("Shipment Method Code")));
+            CalcFormula = lookup("Shipment Method".Description where(Code = field("Shipment Method Code")));
             Caption = 'Shipment Method Description';
             Description = 'FN MDE BEDAV FL 10.03.16';
             Editable = false;
@@ -520,7 +520,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         }
         field(5407522; "BET FN Scan Started"; Boolean)
         {
-            CalcFormula = Exist("BET FN Package Line" WHERE("Shipment No." = FIELD("No.")));
+            CalcFormula = exist("BET FN Package Line" where("Shipment No." = field("No.")));
             Caption = 'Scan Started';
             Description = 'FN MDE BEDAV FL 11.03.16';
             Editable = false;
@@ -535,7 +535,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             DataClassification = CustomerContent;
             Caption = '2 Step Multip. Whse. Act. Doc.';
             Description = 'FN MDE Multipicking 2 Stufig';
-            TableRelation = "Warehouse Activity Header"."No." WHERE(Type = CONST(Movement));
+            TableRelation = "Warehouse Activity Header"."No." where(Type = const(Movement));
             ObsoleteState = Pending;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
@@ -544,7 +544,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
 
             BlankZero = true;
-            CalcFormula = Count("Registered Whse. Activity Hdr." WHERE("Whse. Activity No." = FIELD("BET FN 2MP Whse Activ Doc")));
+            CalcFormula = count("Registered Whse. Activity Hdr." where("Whse. Activity No." = field("BET FN 2MP Whse Activ Doc")));
             Caption = '2 Step Multip. - No. of posted Whse. Act. Doc.';
             Description = 'FN MDE Multipicking 2 Stufig';
             Editable = false;
@@ -557,7 +557,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
 
             BlankZero = true;
-            CalcFormula = Count("Warehouse Shipment Line" WHERE("No." = FIELD("No.")));
+            CalcFormula = count("Warehouse Shipment Line" where("No." = field("No.")));
             Caption = 'No. of Lines';
             Description = 'FN MDE Multipicking 2 Stufig';
             Editable = false;
@@ -571,7 +571,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             DataClassification = CustomerContent;
             Caption = '2 Step Multip. Pick From Bin';
             Description = 'FN MDE Multipicking 2 Stufig';
-            TableRelation = Bin.Code WHERE("Location Code" = FIELD("Location Code"));
+            TableRelation = Bin.Code where("Location Code" = field("Location Code"));
             ObsoleteState = Pending;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
@@ -593,7 +593,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         }
         field(5407529; "BET FN Customer Block Rsn Desc"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Customer Block Reason".Description WHERE(Code = FIELD("BET FN Customer Block Rsn Code")));
+            CalcFormula = lookup("BET FN Customer Block Reason".Description where(Code = field("BET FN Customer Block Rsn Code")));
             Caption = 'Customer Block Reason Description';
             Editable = false;
             FieldClass = FlowField;

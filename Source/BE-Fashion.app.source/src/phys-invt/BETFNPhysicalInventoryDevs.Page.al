@@ -385,7 +385,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                     Visible = false;
                     Enabled = false;
                     RunObject = Page "BET FN Model Card";
-                    RunPageLink = "No." = FIELD("Item No.");
+                    RunPageLink = "No." = field("Item No.");
                     ObsoleteState = Pending;
                     ObsoleteReason = '#21336 Pending removal - field will be removed in future updates';
                     ObsoleteTag = '21.3';
@@ -397,7 +397,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                     Tooltip = 'Item Card';
                     Image = ViewPage;
                     RunObject = Page "BET FN Model Card";
-                    RunPageLink = "No." = FIELD("Item No.");
+                    RunPageLink = "No." = field("Item No.");
                 }
             }
             group(Entries)
@@ -411,9 +411,9 @@ page 5407534 "BET FN Physical Inventory Devs"
                     ToolTip = 'Ledger Entries';
                     Image = ItemLedger;
                     RunObject = Page "Item Ledger Entries";
-                    RunPageLink = "Item No." = FIELD("Item No."),
-                                  "Location Code" = FIELD("Location Code");
-                    RunPageView = SORTING("Item No.");
+                    RunPageLink = "Item No." = field("Item No."),
+                                  "Location Code" = field("Location Code");
+                    RunPageView = sorting("Item No.");
                     ShortCutKey = 'Ctrl+F7';
                 }
                 action("&Value Entries")
@@ -423,9 +423,9 @@ page 5407534 "BET FN Physical Inventory Devs"
                     ToolTip = 'Value Entries';
                     Image = ValueLedger;
                     RunObject = Page "Value Entries";
-                    RunPageLink = "Item No." = FIELD("Item No."),
-                                  "Location Code" = FIELD("Location Code");
-                    RunPageView = SORTING("Item No.");
+                    RunPageLink = "Item No." = field("Item No."),
+                                  "Location Code" = field("Location Code");
+                    RunPageView = sorting("Item No.");
                 }
                 action("Stock Value Entry")
                 {
@@ -434,9 +434,9 @@ page 5407534 "BET FN Physical Inventory Devs"
                     Tooltip = 'Stock Value Entry';
                     Image = CostLedger;
                     RunObject = Page "BET FN Stock Value Entries";
-                    RunPageLink = "Item No." = FIELD("Item No."),
-                                  "Location Code" = FIELD("Location Code");
-                    RunPageView = SORTING("Item No.");
+                    RunPageLink = "Item No." = field("Item No."),
+                                  "Location Code" = field("Location Code");
+                    RunPageView = sorting("Item No.");
                 }
             }
         }

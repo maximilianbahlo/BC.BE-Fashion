@@ -42,12 +42,12 @@ pageextension 5407904 "BET FN Sales Ord Arch Subp Ext" extends "Sales Order Arch
                 Tooltip = 'Commission Lines';
                 Image = LineDiscount;
                 RunObject = Page "BET FN Document Comm Lns Arch";
-                RunPageLink = Type = CONST(Sale),
-                                  "Document Type" = FIELD("Document Type"),
-                                  "Document No." = FIELD("Document No."),
-                                  "Document Line No." = FIELD("Line No."),
-                                  "Doc. No. Occurrence" = FIELD("Doc. No. Occurrence"),
-                                  "Version No." = FIELD("Version No.");
+                RunPageLink = Type = const(Sale),
+                                  "Document Type" = field("Document Type"),
+                                  "Document No." = field("Document No."),
+                                  "Document Line No." = field("Line No."),
+                                  "Doc. No. Occurrence" = field("Doc. No. Occurrence"),
+                                  "Version No." = field("Version No.");
                 RunPageMode = View;
             }
         }

@@ -45,7 +45,7 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = All;
-                    TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+                    TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
                     ToolTip = 'Specifies the value of the Variant Code field.';
                     Caption = 'Variant Code';
                 }

@@ -19,7 +19,7 @@ report 5407613 "BET FN Short Term Profit"
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING(Number);
+            DataItemTableView = sorting(Number);
             MaxIteration = 1;
             column(ReportName; ReportName)
             {
@@ -36,7 +36,7 @@ report 5407613 "BET FN Short Term Profit"
         }
         dataitem("Param. Short Term Profit"; "BET FN Parameter Short Tm Pft")
         {
-            DataItemTableView = SORTING("Request ID");
+            DataItemTableView = sorting("Request ID");
             MaxIteration = 1;
             column(ProcessedParameter; "Param. Short Term Profit".Processed)
             {
@@ -67,7 +67,7 @@ report 5407613 "BET FN Short Term Profit"
             }
             dataitem("Results Short Term Profit"; "BET FN Results Short Term Pft")
             {
-                DataItemTableView = SORTING("Rec ID");
+                DataItemTableView = sorting("Rec ID");
                 column(RecIDResults; "Results Short Term Profit"."Rec ID")
                 {
                 }

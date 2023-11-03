@@ -59,7 +59,7 @@ table 5138633 "BET FN Purchase Statistic Ent"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(9; "Season Type"; Option)
         {

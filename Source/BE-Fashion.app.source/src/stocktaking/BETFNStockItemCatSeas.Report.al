@@ -15,7 +15,7 @@ report 5079353 "BET FN Stock Item Cat Seas"
     {
         dataitem(StocktakingDepreciation; "BET FN Stocktaking Depr")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.";
             column(FORMAT_TODAY_0_4_; Format(Today(), 0, 4))
             {
@@ -43,8 +43,8 @@ report 5079353 "BET FN Stock Item Cat Seas"
             }
             dataitem(StocktDeprItemCategory; "BET FN Stock Depr Item Cat")
             {
-                DataItemLink = "No." = FIELD("No.");
-                DataItemTableView = SORTING("No.", "Stocktaking Date", "Item Category Code");
+                DataItemLink = "No." = field("No.");
+                DataItemTableView = sorting("No.", "Stocktaking Date", "Item Category Code");
                 PrintOnlyIfDetail = true;
                 column(StocktDeprItemCategory_Description; Description)
                 {
@@ -94,8 +94,8 @@ report 5079353 "BET FN Stock Item Cat Seas"
                 dataitem(StocktDeprItemCPeriod; "BET FN Stock Depr Item Cat Prd")
                 {
                     CalcFields = Quantity, "Value before Depreciation", "Value after Depreciation";
-                    DataItemLink = "No." = FIELD("No."), "Item Category Code" = FIELD("Item Category Code");
-                    DataItemTableView = SORTING("No.", "Stocktaking Date", "Item Category Code", "Season Age Group");
+                    DataItemLink = "No." = field("No."), "Item Category Code" = field("Item Category Code");
+                    DataItemTableView = sorting("No.", "Stocktaking Date", "Item Category Code", "Season Age Group");
                     column(StocktDeprItemCPeriod__Season_Age_Group_; "Season Age Group")
                     {
                     }

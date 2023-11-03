@@ -181,7 +181,7 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         //Aufruf T37
         //Prüfung Frachtkostenmenge (Menge in Rechnung ändern)
         OnBeforeUpdateQtyInInvInPostedWhseAdditionalCostsChange(SalesLine_PT, IsHandled);
-        If IsHandled then
+        if IsHandled then
             exit;
 
         if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Invoice) and (SalesLine_PT."BET FN Posted Whse Shpt No2" <> '') and (SalesLine_PT."BET FN Post Whse Shpt FrtCstLn" <> 0) and
@@ -487,7 +487,7 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
                                         IsHandled := false;
 
                                         OnBeforeGetDescriptions(Type_P, WhseDocument_P, IsHandled);
-                                        If not IsHandled then
+                                        if not IsHandled then
                                             case GetShipmentperCalcTypes_LQ.Type_of_Calculation of
                                                 GetShipmentperCalcTypes_LQ.Type_of_Calculation::Weight:
                                                     GetDescriptions(Customer_LT."Language Code", Format(NoOfPackages_L), Format(TotalWeight_L), GetShipmentperCalcTypes_LQ, Description_L);

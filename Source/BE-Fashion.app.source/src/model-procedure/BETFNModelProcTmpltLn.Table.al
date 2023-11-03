@@ -77,13 +77,13 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             DataClassification = CustomerContent;
             Caption = 'Table ID';
             Description = 'Fashion PK';
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
+            TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
         }
         field(9; "Table Name"; Text[50])
         {
 
-            CalcFormula = Lookup(AllObj."Object Name" WHERE("Object Type" = CONST(Table),
-                                                             "Object ID" = FIELD("Table ID")));
+            CalcFormula = lookup(AllObj."Object Name" where("Object Type" = const(Table),
+                                                             "Object ID" = field("Table ID")));
             Caption = 'Table Name';
             Description = 'Fashion PK';
             Editable = false;
@@ -101,13 +101,13 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             DataClassification = CustomerContent;
             Caption = 'Field ID';
             Description = 'Fashion PK';
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Table ID"));
+            TableRelation = Field."No." where(TableNo = field("Table ID"));
         }
         field(13; "Field Name"; Text[50])
         {
 
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Table ID"),
-                                                        "No." = FIELD("Field ID")));
+            CalcFormula = lookup(Field.FieldName where(TableNo = field("Table ID"),
+                                                        "No." = field("Field ID")));
             Caption = 'Field Name';
             Description = 'Fashion PK';
             Editable = false;

@@ -23,7 +23,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
     {
         dataitem("Sales Header"; "Sales Header")
         {
-            DataItemTableView = SORTING("Document Type", "No.") WHERE("Document Type" = CONST("Return Order"));
+            DataItemTableView = sorting("Document Type", "No.") where("Document Type" = const("Return Order"));
             RequestFilterFields = "No.", "Sell-to Customer No.", "No. Printed";
             RequestFilterHeading = 'Sales Return Order';
             column(No_SalesHdr; "No.")
@@ -31,13 +31,13 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
             }
             dataitem(CopyLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(Number_CopyLoop; Number)
                 {
                 }
                 dataitem(SendHeaderFields; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) WHERE(Number = const(1));
                     column(ReportTitleCopyText; StrSubstNo(ReturnOrderConfirmationLbl, CopyText))
                     {
                     }
@@ -192,7 +192,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                 dataitem(DimensionLoop1; "Integer")
                 {
                     DataItemLinkReference = "Sales Header";
-                    DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                    DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                     column(DimText; DimText)
                     {
                     }
@@ -239,9 +239,9 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                 }
                 dataitem("Sales Comment Line"; "Sales Comment Line")
                 {
-                    DataItemLink = "No." = FIELD("No.");
+                    DataItemLink = "No." = field("No.");
                     DataItemLinkReference = "Sales Header";
-                    DataItemTableView = SORTING("No.", "Document Line No.", "Line No.", "Document Type") WHERE("Document Type" = CONST("Return Order"), "Document Line No." = CONST(0), "BET FN Credit Memo" = CONST(true));
+                    DataItemTableView = sorting("No.", "Document Line No.", "Line No.", "Document Type") where("Document Type" = const("Return Order"), "Document Line No." = const(0), "BET FN Credit Memo" = const(true));
                     column(LineNo_SalesCommentLine; "Line No.")
                     {
                     }
@@ -251,9 +251,9 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                 }
                 dataitem("Sales Line"; "Sales Line")
                 {
-                    DataItemLink = "Document Type" = FIELD("Document Type"), "Document No." = FIELD("No.");
+                    DataItemLink = "Document Type" = field("Document Type"), "Document No." = field("No.");
                     DataItemLinkReference = "Sales Header";
-                    DataItemTableView = SORTING("Document Type", "Document No.", "Line No.");
+                    DataItemTableView = sorting("Document Type", "Document No.", "Line No.");
 
                     trigger OnPreDataItem()
                     begin
@@ -262,7 +262,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                 }
                 dataitem(RoundLoop; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(TypeInt; TypeInt)
                     {
                     }
@@ -426,7 +426,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                     }
                     dataitem(DimensionLoop2; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                         column(DimText2; DimText)
                         {
                         }
@@ -475,7 +475,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                     }
                     dataitem("Sales Comment Line 2"; "Sales Comment Line")
                     {
-                        DataItemTableView = SORTING("No.", "Document Line No.", "Line No.", "Document Type") WHERE("Document Type" = CONST("Return Order"), "BET FN Credit Memo" = CONST(true));
+                        DataItemTableView = sorting("No.", "Document Line No.", "Line No.", "Document Type") where("Document Type" = const("Return Order"), "BET FN Credit Memo" = const(true));
                         column(LineNo_SalesCommentLine2; "Line No.")
                         {
                         }
@@ -573,7 +573,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                 }
                 dataitem("Print Matrix Loop"; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.")
                     {
                     }
@@ -958,13 +958,13 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                     }
                     dataitem("Print Matrix Entry Loop"; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         column(MatrixLine_Size_TempSalesLine; TempSalesLine."BET FN Size")
                         {
                         }
                         dataitem(DimensionLoop3; "Integer")
                         {
-                            DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                            DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                             column(DimText3; DimText)
                             {
                             }
@@ -1013,7 +1013,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                         }
                         dataitem("Sales Comment Line 3"; "Sales Comment Line")
                         {
-                            DataItemTableView = SORTING("No.", "Document Line No.", "Line No.", "Document Type") WHERE("Document Type" = CONST("Return Order"));
+                            DataItemTableView = sorting("No.", "Document Line No.", "Line No.", "Document Type") where("Document Type" = const("Return Order"));
                             column(LineNo_SalesCommentLine3; "Line No.")
                             {
                             }
@@ -1136,7 +1136,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                 }
                 dataitem(VATCounter; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(VATAmtLineVATBase; TempVATAmountLine."VAT Base")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
@@ -1214,7 +1214,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                 }
                 dataitem(VATCounterLCY; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(VALExchRate; VALExchRate)
                     {
                     }
@@ -1285,7 +1285,7 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                 }
                 dataitem(Total; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(ShipToAddr8; ShipToAddr[8])
                     {
                     }

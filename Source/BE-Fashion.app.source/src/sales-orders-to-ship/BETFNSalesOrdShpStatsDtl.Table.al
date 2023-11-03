@@ -21,7 +21,7 @@ table 5079414 "BET FN Sales Ord Shp Stats Dtl"
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = FIELD("Document Type"));
+            TableRelation = "Purchase Header"."No." where("Document Type" = field("Document Type"));
         }
         field(3; "Item No."; Code[20])
         {
@@ -33,20 +33,20 @@ table 5079414 "BET FN Sales Ord Shp Stats Dtl"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(5; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(6; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = FIELD("Item No."));
         }
         field(7; "Shipment Date"; Date)
         {
@@ -56,8 +56,8 @@ table 5079414 "BET FN Sales Ord Shp Stats Dtl"
         field(8; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD(Colour)));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
@@ -65,7 +65,7 @@ table 5079414 "BET FN Sales Ord Shp Stats Dtl"
         field(9; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;

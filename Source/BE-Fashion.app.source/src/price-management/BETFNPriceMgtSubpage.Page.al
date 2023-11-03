@@ -15,8 +15,8 @@ page 5079253 "BET FN Price Mgt Subpage"
     MultipleNewLines = true;
     PageType = ListPart;
     SourceTable = "BET FN Price Mgt Line";
-    SourceTableView = SORTING("Item Category Code")
-                      ORDER(Ascending);
+    SourceTableView = sorting("Item Category Code")
+                      order(ascending);
 
     layout
     {
@@ -253,9 +253,9 @@ page 5079253 "BET FN Price Mgt Subpage"
                 Tooltip = 'Detail Lines';
                 Image = ViewDocumentLine;
                 RunObject = Page "BET FN Price Mgt Dtl Lns";
-                RunPageLink = "Document No." = FIELD("Document No."),
-                              "Line No." = FIELD("Line No.");
-                RunPageView = SORTING("Document No.", "Line No.", "Entry No.");
+                RunPageLink = "Document No." = field("Document No."),
+                              "Line No." = field("Line No.");
+                RunPageView = sorting("Document No.", "Line No.", "Entry No.");
             }
             action(SalesPriceLists)
             {

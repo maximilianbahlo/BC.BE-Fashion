@@ -145,7 +145,7 @@ page 5232700 "BET FN Posted Grat Doc"
                     Tooltip = 'Gratification Entries';
                     Image = Entries;
                     RunObject = Page "BET FN Gratification Entries";
-                    RunPageLink = "Document No." = FIELD("No.");
+                    RunPageLink = "Document No." = field("No.");
                 }
             }
         }

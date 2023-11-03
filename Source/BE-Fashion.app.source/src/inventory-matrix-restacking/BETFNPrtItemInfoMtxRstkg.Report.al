@@ -19,7 +19,7 @@ report 5407802 "BET FN Prt Item Info Mtx Rstkg"
         dataitem("Inventory Restacking Lines"; "BET FN Inventory Rstkg Lns")
         {
             CalcFields = "Colour Text";
-            DataItemTableView = SORTING("From Location", "To Location", "Item Category Code", "Vendor Item No.", "Vendor Item Form", Colour, "Size Run", Size);
+            DataItemTableView = sorting("From Location", "To Location", "Item Category Code", "Vendor Item No.", "Vendor Item Form", Colour, "Size Run", Size);
             column(ReportName_InventoryRestackingLines; Text003Lbl)
             {
             }

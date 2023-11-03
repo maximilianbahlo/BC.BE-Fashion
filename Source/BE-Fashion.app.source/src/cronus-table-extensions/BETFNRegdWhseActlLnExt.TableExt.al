@@ -20,25 +20,25 @@ tableextension 5232690 "BET FN Regd Whse Actl Ln Ext" extends "Registered Whse. 
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(5232652; "BET FN Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(5232653; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
         }
         field(5232654; "BET FN Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD("BET FN Colour")));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field("BET FN Colour")));
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
@@ -73,7 +73,7 @@ tableextension 5232690 "BET FN Regd Whse Actl Ln Ext" extends "Registered Whse. 
         {
             Caption = 'Picking Container No.';
             DataClassification = CustomerContent;
-            TableRelation = "BET FN Picking Carriage Line"."Container No." WHERE("Document No." = FIELD("BET FN Picking Carriage No"));
+            TableRelation = "BET FN Picking Carriage Line"."Container No." where("Document No." = field("BET FN Picking Carriage No"));
         }
         #endregion [pmde]
     }

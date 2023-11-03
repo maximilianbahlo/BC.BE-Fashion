@@ -170,7 +170,7 @@ page 5079261 "BET FN Order Correction"
             part(DocLines; "BET FN Order Correction Subp")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
                 UpdatePropagation = Both;
             }
         }
@@ -180,7 +180,7 @@ page 5079261 "BET FN Order Correction"
             {
                 ApplicationArea = All;
                 Provider = DocLines;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = false;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
@@ -188,14 +188,14 @@ page 5079261 "BET FN Order Correction"
                 ApplicationArea = All;
                 Provider = DocLines;
                 Visible = not UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field(Colour);
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field(Colour);
             }
             part(Control5079203; "BET FN Model Assgd Colrs FactB")
             {
                 ApplicationArea = All;
                 Provider = DocLines;
-                SubPageLink = "Item No." = FIELD("Item No.");
+                SubPageLink = "Item No." = field("Item No.");
                 Visible = UseAssignedColours;
             }
             part(Control5079202; "BET FN Model Variants FactB")

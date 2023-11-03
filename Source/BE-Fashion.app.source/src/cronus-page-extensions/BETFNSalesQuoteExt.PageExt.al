@@ -111,7 +111,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
             {
                 ApplicationArea = All;
                 Provider = SalesLines;
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
@@ -119,8 +119,8 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
                 ApplicationArea = All;
                 Provider = SalesLines;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("No."),
-                              "Colour Code" = Field("BET FN Colour");
+                SubPageLink = "Item No." = field("No."),
+                              "Colour Code" = field("BET FN Colour");
             }
         }
     }
@@ -139,10 +139,10 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
                     Tooltip = 'OUT PRICAT';
                     Image = ViewDocumentLine;
                     RunObject = Page "BET FN EDI Export Handler List";
-                    RunPageLink = "Source Type" = CONST(36),
-                                  "Source No." = FIELD("No."),
-                                  "Source Subtype" = FIELD("Document Type");
-                    RunPageView = SORTING("Entry No.");
+                    RunPageLink = "Source Type" = const(36),
+                                  "Source No." = field("No."),
+                                  "Source Subtype" = field("Document Type");
+                    RunPageView = sorting("Entry No.");
                 }
             }
         }
@@ -210,7 +210,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
             UseAssignedColours := true
         else

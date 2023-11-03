@@ -32,14 +32,14 @@ tableextension 5232561 "BET FN Return Shipment Hdr Ext" extends "Return Shipment
             DataClassification = CustomerContent;
             Caption = 'Attached to Order No.';
             Editable = false;
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
         field(5079255; "BET FN Supplier Condition"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Supplier Condition';
-            TableRelation = "BET FN Supplier Condition".Code WHERE("Source No." = FIELD("Buy-from Vendor No."),
-                                                             Type = CONST(Vendor));
+            TableRelation = "BET FN Supplier Condition".Code where("Source No." = field("Buy-from Vendor No."),
+                                                             Type = const(Vendor));
         }
         field(5079256; "BET FN Order Season"; Code[10])
         {
@@ -110,7 +110,7 @@ tableextension 5232561 "BET FN Return Shipment Hdr Ext" extends "Return Shipment
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Purchase));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
         }
         field(5079366; "BET FN Order Type Fix"; Option)
         {
@@ -137,8 +137,8 @@ tableextension 5232561 "BET FN Return Shipment Hdr Ext" extends "Return Shipment
         field(5079484; "BET FN Quantity Rcd Not Invd"; Decimal)
         {
 
-            CalcFormula = Sum("Purch. Rcpt. Line"."Qty. Rcd. Not Invoiced" WHERE("Document No." = FIELD("No."),
-                                                                                  Type = CONST(Item)));
+            CalcFormula = sum("Purch. Rcpt. Line"."Qty. Rcd. Not Invoiced" where("Document No." = field("No."),
+                                                                                  Type = const(Item)));
             Caption = 'Qty. Rcd. Not Invoiced';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -147,8 +147,8 @@ tableextension 5232561 "BET FN Return Shipment Hdr Ext" extends "Return Shipment
         field(5079485; "BET FN Quantity In Invoice"; Decimal)
         {
 
-            CalcFormula = Sum("Purch. Rcpt. Line".Quantity WHERE("Document No." = FIELD("No."),
-                                                                  Type = CONST(Item)));
+            CalcFormula = sum("Purch. Rcpt. Line".Quantity where("Document No." = field("No."),
+                                                                  Type = const(Item)));
             Caption = 'Quantity in Invoice';
             DecimalPlaces = 0 : 5;
             Editable = false;

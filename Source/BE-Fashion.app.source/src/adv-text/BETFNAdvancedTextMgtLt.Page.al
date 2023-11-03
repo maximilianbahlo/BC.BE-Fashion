@@ -12,7 +12,7 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Advanced Text Mgt Hdr";
-    SourceTableView = SORTING("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4", "Language Code", "All Language Codes", "Starting Date", "Ending Date");
+    SourceTableView = sorting("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4", "Language Code", "All Language Codes", "Starting Date", "Ending Date");
 
     layout
     {

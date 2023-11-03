@@ -135,7 +135,7 @@ page 5232550 "BET FN Package"
             part(Control5079223; "BET FN Package Lines Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             group(Shipmentaddress)
             {
@@ -330,7 +330,7 @@ page 5232550 "BET FN Package"
                     Tooltip = 'Warehouse Shipment';
                     Image = Shipment;
                     RunObject = Page "Warehouse Shipment";
-                    RunPageLink = "No." = FIELD("Shipment No.");
+                    RunPageLink = "No." = field("Shipment No.");
                 }
                 action(BETFNExtDocs)
                 {

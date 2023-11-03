@@ -27,7 +27,7 @@ report 5079320 "BET FN Purchase Order Fashion"
     {
         dataitem("Purchase Header"; "Purchase Header")
         {
-            DataItemTableView = SORTING("Document Type", "No.") WHERE("Document Type" = CONST(Order));
+            DataItemTableView = sorting("Document Type", "No.") where("Document Type" = CONST(Order));
             RequestFilterFields = "No.", "Buy-from Vendor No.", "No. Printed";
             RequestFilterHeading = 'Purchase Order';
             column(Purchase_Header_No_; "No.")
@@ -35,13 +35,13 @@ report 5079320 "BET FN Purchase Order Fashion"
             }
             dataitem(CopyLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(Number_CopyLoop; Number)
                 {
                 }
                 dataitem(SendHeaderFields; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(STRSUBSTNO_OrderLbl_CopyText_; StrSubstNo(OrderLbl, CopyText))
                     {
                     }
@@ -229,7 +229,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                 dataitem(DimensionLoop1; "Integer")
                 {
                     DataItemLinkReference = "Purchase Header";
-                    DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                    DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                     column(DimText_DimensionLoop1; DimText)
                     {
                     }
@@ -276,9 +276,9 @@ report 5079320 "BET FN Purchase Order Fashion"
                 }
                 dataitem("Purch. Comment Line"; "Purch. Comment Line")
                 {
-                    DataItemLink = "Document Type" = FIELD("Document Type"), "No." = FIELD("No.");
+                    DataItemLink = "Document Type" = field("Document Type"), "No." = field("No.");
                     DataItemLinkReference = "Purchase Header";
-                    DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", "Line No.") WHERE("Document Line No." = CONST(0));
+                    DataItemTableView = sorting("Document Type", "No.", "Document Line No.", "Line No.") where("Document Line No." = const(0));
                     column(LineNo_PurchCommentLine; "Line No.")
                     {
                     }
@@ -288,9 +288,9 @@ report 5079320 "BET FN Purchase Order Fashion"
                 }
                 dataitem("Purchase Line"; "Purchase Line")
                 {
-                    DataItemLink = "Document Type" = FIELD("Document Type"), "Document No." = FIELD("No.");
+                    DataItemLink = "Document Type" = field("Document Type"), "Document No." = field("No.");
                     DataItemLinkReference = "Purchase Header";
-                    DataItemTableView = SORTING("Document Type", "Document No.", "Line No.");
+                    DataItemTableView = sorting("Document Type", "Document No.", "Line No.");
 
                     trigger OnPreDataItem()
                     begin
@@ -299,7 +299,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                 }
                 dataitem(RoundLoop; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(Purchase_Line___Line_No__; "Purchase Line"."Line No.")
                     {
                     }
@@ -452,7 +452,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                     }
                     dataitem(DimensionLoop2; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                         column(DimText_DimensionLoop2; DimText)
                         {
                         }
@@ -501,7 +501,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                     }
                     dataitem("Purch. Comment Line 2"; "Purch. Comment Line")
                     {
-                        DataItemTableView = SORTING("No.", "Document Line No.", "Line No.", "Document Type");
+                        DataItemTableView = sorting("No.", "Document Line No.", "Line No.", "Document Type");
                         column(Comment_PurchCommentLine2; Comment)
                         {
                         }
@@ -625,7 +625,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                 }
                 dataitem("Print Matrix Loop"; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.")
                     {
                     }
@@ -1157,11 +1157,11 @@ report 5079320 "BET FN Purchase Order Fashion"
                     }
                     dataitem("Print Matrix Entry Loop"; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         PrintOnlyIfDetail = true;
                         dataitem(DimensionLoop3; "Integer")
                         {
-                            DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                            DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                             column(DimensionLoop3_Number; Number)
                             {
                             }
@@ -1211,7 +1211,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                         }
                         dataitem("Purchase Comment Line 3"; "Purch. Comment Line")
                         {
-                            DataItemTableView = SORTING("No.", "Document Line No.", "Line No.", "Document Type");
+                            DataItemTableView = sorting("No.", "Document Line No.", "Line No.", "Document Type");
                             column(SizeFromComment; SizeFromComment_G)
                             {
                             }
@@ -1271,7 +1271,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                     }
                     dataitem("Print Matrix Reference Loop"; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         column(PurchaseLineMatrixEntry_Size; TempPurchLine2."BET FN Size")
                         {
                         }
@@ -1412,7 +1412,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                 }
                 dataitem(VATCounter; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(VATAmountLine__VAT_Base_; TempVATAmountLine."VAT Base")
                     {
                         AutoFormatExpression = "Purchase Header"."Currency Code";
@@ -1490,7 +1490,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                 }
                 dataitem(VATCounterLCY; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(VALExchRate; VALExchRate)
                     {
                     }
@@ -1562,14 +1562,14 @@ report 5079320 "BET FN Purchase Order Fashion"
                 }
                 dataitem(Total; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(Total_Number; Number)
                     {
                     }
                 }
                 dataitem(Total2; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(Purchase_Header___Pay_to_Vendor_No__; "Purchase Header"."Pay-to Vendor No.")
                     {
                     }
@@ -1615,7 +1615,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                 }
                 dataitem(Total3; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(Purchase_Header___Sell_to_Customer_No__; "Purchase Header"."Sell-to Customer No.")
                     {
                     }
@@ -1661,7 +1661,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                 }
                 dataitem(PrepmtLoop; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                    DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                     column(PrepmtLineAmount; PrepmtLineAmount)
                     {
                         AutoFormatExpression = "Purchase Header"."Currency Code";
@@ -1730,7 +1730,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                     }
                     dataitem(PrepmtDimLoop; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                         column(DimText_PrepmtDimLoop; DimText)
                         {
                         }
@@ -1793,7 +1793,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                 }
                 dataitem(PrepmtVATCounter; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(PrepmtVATAmountLine__VAT_Amount_; TempPrepmtVATAmountLine."VAT Amount")
                     {
                         AutoFormatExpression = "Purchase Header"."Currency Code";
@@ -1853,7 +1853,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                 }
                 dataitem(PrepmtTotal; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(PrepmtPaymentTerms_Description; PrepmtPaymentTerms.Description)
                     {
                     }

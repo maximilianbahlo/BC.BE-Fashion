@@ -73,7 +73,7 @@ page 5138706 "BET FN Property Text Header"
                     ToolTip = 'Lines';
                     Image = GetLines;
                     RunObject = Page "BET FN Property Text Line";
-                    RunPageLink = "Text Code" = FIELD(Code);
+                    RunPageLink = "Text Code" = field(Code);
                     RunPageView = SORTING("Text Code", "Line No.");
                 }
             }

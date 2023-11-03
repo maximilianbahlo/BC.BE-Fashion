@@ -33,7 +33,7 @@ table 5079257 "BET FN Retail Action Assigned"
         field(3; Description; Text[100])
         {
 
-            CalcFormula = Lookup(Campaign.Description WHERE("No." = FIELD(Action)));
+            CalcFormula = lookup(Campaign.Description where("No." = field(Action)));
             Caption = 'Description';
             Editable = false;
             FieldClass = FlowField;
@@ -46,7 +46,7 @@ table 5079257 "BET FN Retail Action Assigned"
         field(5; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -54,8 +54,8 @@ table 5079257 "BET FN Retail Action Assigned"
         field(17; "Current Inventory"; Decimal)
         {
 
-            CalcFormula = Sum("Item Ledger Entry".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                  "Posting Date" = FIELD(UPPERLIMIT("Date Filter"))));
+            CalcFormula = sum("Item Ledger Entry".Quantity where("Item No." = field("Item No."),
+                                                                  "Posting Date" = field(upperlimit("Date Filter"))));
             Caption = 'Current Inventory';
             Editable = false;
             FieldClass = FlowField;
@@ -69,9 +69,9 @@ table 5079257 "BET FN Retail Action Assigned"
         field(19; "Quantity in Order"; Decimal)
         {
 
-            CalcFormula = Sum("Purchase Line"."Outstanding Quantity" WHERE("Document Type" = CONST(Order),
-                                                                            Type = CONST(Item),
-                                                                            "No." = FIELD("Item No.")));
+            CalcFormula = sum("Purchase Line"."Outstanding Quantity" where("Document Type" = const(Order),
+                                                                            Type = const(Item),
+                                                                            "No." = field("Item No.")));
             Caption = 'Quantity in Order';
             Editable = false;
             FieldClass = FlowField;
@@ -79,9 +79,9 @@ table 5079257 "BET FN Retail Action Assigned"
         field(20; "Quantity Saled"; Decimal)
         {
 
-            CalcFormula = - Sum("Item Ledger Entry".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                   "Entry Type" = CONST(Sale),
-                                                                   "Posting Date" = FIELD(UPPERLIMIT("Date Filter"))));
+            CalcFormula = - sum("Item Ledger Entry".Quantity where("Item No." = field("Item No."),
+                                                                   "Entry Type" = const(Sale),
+                                                                   "Posting Date" = field(upperlimit("Date Filter"))));
             Caption = 'Quantity Saled';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -110,7 +110,7 @@ table 5079257 "BET FN Retail Action Assigned"
         field(24; "Default Price"; Decimal)
         {
 
-            CalcFormula = Lookup(Item."Unit Price" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."Unit Price" where("No." = field("Item No.")));
             Caption = 'Default Price';
             Editable = false;
             FieldClass = FlowField;
@@ -120,7 +120,7 @@ table 5079257 "BET FN Retail Action Assigned"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(26; "Campaign Starting Date"; Date)
         {
@@ -227,7 +227,7 @@ table 5079257 "BET FN Retail Action Assigned"
             Caption = 'Purchase Order No.';
             DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;

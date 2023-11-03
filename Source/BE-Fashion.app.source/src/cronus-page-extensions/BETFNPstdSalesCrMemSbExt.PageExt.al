@@ -51,9 +51,9 @@ pageextension 5407814 "BET FN Pstd Sales Cr MemSb Ext" extends "Posted Sales Cr.
                 Tooltip = 'Commission Lines';
                 Image = LineDiscount;
                 RunObject = Page "BET FN Posted Doc Comm Lns";
-                RunPageLink = Type = CONST(Sale),
-                                  "Posted Document No." = FIELD("Document No."),
-                                  "Posted Document Line No." = FIELD("Line No.");
+                RunPageLink = Type = const(Sale),
+                                  "Posted Document No." = field("Document No."),
+                                  "Posted Document Line No." = field("Line No.");
                 RunPageMode = View;
             }
         }

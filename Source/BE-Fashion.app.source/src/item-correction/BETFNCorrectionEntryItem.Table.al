@@ -44,13 +44,13 @@ table 5079417 "BET FN Correction Entry Item"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         #endregion [item-desc-sync]
         field(50; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -58,8 +58,8 @@ table 5079417 "BET FN Correction Entry Item"
         field(51; "Field Name"; Text[80])
         {
 
-            CalcFormula = Lookup(Field."Field Caption" WHERE(TableNo = CONST(27),
-                                                              "No." = FIELD("Change Field")));
+            CalcFormula = lookup(Field."Field Caption" where(TableNo = const(27),
+                                                              "No." = field("Change Field")));
             Caption = 'Field Name';
             Editable = false;
             FieldClass = FlowField;

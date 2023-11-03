@@ -158,9 +158,9 @@ table 5407532 "BET FN Physical Invt D Arch"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Phys. Inventory Ledger Entry"."Qty. (Calculated)" WHERE("Location Code" = FIELD("Location Code"),
-                                                                                        "Journal Batch Name" = FIELD("Journal Batch Name"),
-                                                                                        "BET FN Journal Template Name" = FIELD("Journal Template Name"),
+            CalcFormula = Sum("Phys. Inventory Ledger Entry"."Qty. (Calculated)" WHERE("Location Code" = field("Location Code"),
+                                                                                        "Journal Batch Name" = field("Journal Batch Name"),
+                                                                                        "BET FN Journal Template Name" = field("Journal Template Name"),
                                                                                         "Posting Date" = FIELD("Phys. Inventory Date")));
             Caption = 'Expected Qty.';
             DecimalPlaces = 0 : 5;
@@ -171,10 +171,10 @@ table 5407532 "BET FN Physical Invt D Arch"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Phys. Inventory Ledger Entry"."Qty. (Phys. Inventory)" WHERE("Location Code" = FIELD("Location Code"),
-                                                                                             "Journal Batch Name" = FIELD("Journal Batch Name"),
-                                                                                             "BET FN Journal Template Name" = FIELD("Journal Template Name"),
-                                                                                             "Posting Date" = FIELD("Phys. Inventory Date")));
+            CalcFormula = Sum("Phys. Inventory Ledger Entry"."Qty. (Phys. Inventory)" where("Location Code" = field("Location Code"),
+                                                                                             "Journal Batch Name" = field("Journal Batch Name"),
+                                                                                             "BET FN Journal Template Name" = field("Journal Template Name"),
+                                                                                             "Posting Date" = field("Phys. Inventory Date")));
             Caption = 'Qty. Actual';
             DecimalPlaces = 0 : 5;
             Editable = false;

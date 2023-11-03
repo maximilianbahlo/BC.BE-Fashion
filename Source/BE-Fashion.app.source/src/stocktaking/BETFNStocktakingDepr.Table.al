@@ -57,18 +57,18 @@ table 5079350 "BET FN Stocktaking Depr"
             Caption = 'Item Category Filter';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             FieldClass = FlowFilter;
-            TableRelation = "Item Category".Code WHERE("BET FN Division" = FIELD("Division Filter"));
+            TableRelation = "Item Category".Code where("BET FN Division" = field("Division Filter"));
         }
         field(6; "Number of Item Categories"; Integer)
         {
-            CalcFormula = Count("BET FN Stock Depr Item Cat" WHERE("No." = FIELD("No.")));
+            CalcFormula = count("BET FN Stock Depr Item Cat" where("No." = field("No.")));
             Caption = 'Number of Item Categories';
             Editable = false;
             FieldClass = FlowField;
         }
         field(7; Quantity; Decimal)
         {
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt".Quantity WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Stocktaking Depr Invt".Quantity where("No." = field("No.")));
             Caption = 'Quantity';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -76,21 +76,21 @@ table 5079350 "BET FN Stocktaking Depr"
         }
         field(8; "Value before Depreciation"; Decimal)
         {
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value before Depreciation" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Stocktaking Depr Invt"."Value before Depreciation" where("No." = field("No.")));
             Caption = 'Value before Depreciation';
             Editable = false;
             FieldClass = FlowField;
         }
         field(9; "Value after Depreciation"; Decimal)
         {
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value after Depreciation" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Stocktaking Depr Invt"."Value after Depreciation" where("No." = field("No.")));
             Caption = 'Value after Depreciation';
             Editable = false;
             FieldClass = FlowField;
         }
         field(10; "Depreciation Amount"; Decimal)
         {
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Depreciation Amount" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Stocktaking Depr Invt"."Depreciation Amount" where("No." = field("No.")));
             Caption = 'Depreciation Amount';
             Editable = false;
             FieldClass = FlowField;
@@ -113,7 +113,7 @@ table 5079350 "BET FN Stocktaking Depr"
         }
         field(12; "No. of Divisions"; Integer)
         {
-            CalcFormula = Count("BET FN Stock Depr Div" WHERE("No." = FIELD("No.")));
+            CalcFormula = count("BET FN Stock Depr Div" where("No." = field("No.")));
             Caption = 'No. of Divisions';
             Editable = false;
             FieldClass = FlowField;

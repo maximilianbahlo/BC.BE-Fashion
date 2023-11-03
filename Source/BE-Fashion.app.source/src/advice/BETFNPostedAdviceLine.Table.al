@@ -86,26 +86,26 @@ table 5079420 "BET FN Posted Advice Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(17; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(19; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(20; "Source No."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order),
-                                                           "No." = FIELD("Source No."));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order),
+                                                           "No." = field("Source No."));
         }
         field(21; "Source Line No."; Integer)
         {
@@ -130,8 +130,8 @@ table 5079420 "BET FN Posted Advice Line"
         field(30; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD(Colour)));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
@@ -144,9 +144,9 @@ table 5079420 "BET FN Posted Advice Line"
         field(33; Comment; Boolean)
         {
 
-            CalcFormula = Exist("Purch. Comment Line" WHERE("Document Type" = FILTER(Order),
-                                                             "No." = FIELD("Source No."),
-                                                             "Document Line No." = FIELD("Source Line No.")));
+            CalcFormula = exist("Purch. Comment Line" where("Document Type" = filter(Order),
+                                                             "No." = field("Source No."),
+                                                             "Document Line No." = field("Source Line No.")));
             Caption = 'Comment';
             Editable = false;
             FieldClass = FlowField;
@@ -155,21 +155,21 @@ table 5079420 "BET FN Posted Advice Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Purchase));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
         }
         field(35; "Shortcut Dimension 1 Code"; Code[20])
         {
             DataClassification = CustomerContent;
             CaptionClass = '1,2,1';
             Caption = 'Shortcut Dimension 1 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
         }
         field(36; "Shortcut Dimension 2 Code"; Code[20])
         {
             DataClassification = CustomerContent;
             CaptionClass = '1,2,2';
             Caption = 'Shortcut Dimension 2 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
         }
         field(37; "Dimension Set ID"; Integer)
         {
@@ -187,7 +187,7 @@ table 5079420 "BET FN Posted Advice Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Receiving Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(39; Canceled; Boolean)
         {
@@ -237,7 +237,7 @@ table 5079420 "BET FN Posted Advice Line"
             DataClassification = CustomerContent;
             Caption = 'Unit of Measure Code';
             Editable = false;
-            TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Unit of Measure".Code WHERE("Item No." = field("Item No."));
         }
         field(50; "Qty. per Unit of Measure"; Decimal)
         {

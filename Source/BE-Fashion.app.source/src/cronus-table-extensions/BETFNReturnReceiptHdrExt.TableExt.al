@@ -27,9 +27,9 @@ tableextension 5232697 "BET FN Return Receipt Hdr Ext" extends "Return Receipt H
         field(5079235; "BET FN Not Complete In Invoice"; Boolean)
         {
 
-            CalcFormula = Exist("Sales Shipment Line" WHERE("Document No." = FIELD("No."),
+            CalcFormula = Exist("Sales Shipment Line" where("Document No." = FIELD("No."),
                                                              Type = FILTER(Item),
-                                                             "BET FN Complete In Invoice" = CONST(false)));
+                                                             "BET FN Complete In Invoice" = const(false)));
             Caption = 'Not Complete in Invoice';
             Enabled = false;
             FieldClass = FlowField;
@@ -43,7 +43,7 @@ tableextension 5232697 "BET FN Return Receipt Hdr Ext" extends "Return Receipt H
         {
             DataClassification = CustomerContent;
             Caption = 'Attached to Block Order No.';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
         }
         field(5079243; "BET FN Only One Shpt Allowd"; Boolean)
         {
@@ -64,13 +64,13 @@ tableextension 5232697 "BET FN Return Receipt Hdr Ext" extends "Return Receipt H
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer Cust. Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(5079255; "BET FN Supplier Condition"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Supplier Condition';
-            TableRelation = "BET FN Supplier Condition".Code WHERE(Type = CONST(Customer),
+            TableRelation = "BET FN Supplier Condition".Code where(Type = const(Customer),
                                                              "Source No." = FIELD("Sell-to Customer No."));
         }
         field(5079256; "BET FN Order Season"; Code[10])
@@ -142,7 +142,7 @@ tableextension 5232697 "BET FN Return Receipt Hdr Ext" extends "Return Receipt H
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
         }
         #region [commission]
         field(5079361; "BET FN Agent No"; Code[20])
@@ -209,8 +209,8 @@ tableextension 5232697 "BET FN Return Receipt Hdr Ext" extends "Return Receipt H
         {
             DataClassification = CustomerContent;
             Caption = 'From Return Order';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST("Return Order"),
-                                                        "No." = FIELD("BET FN From Return Order No"));
+            TableRelation = "Sales Header"."No." where("Document Type" = const("Return Order"),
+                                                        "No." = field("BET FN From Return Order No"));
         }
         field(5079449; "BET FN Last Modn User ID"; Code[50])
         {

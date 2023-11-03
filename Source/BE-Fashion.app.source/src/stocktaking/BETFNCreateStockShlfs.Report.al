@@ -14,7 +14,7 @@ report 5079386 "BET FN Create Stock Shlfs"
     {
         dataitem("Stockt. Shelf Protocol Line"; "BET FN Stock Shlf Prot Ln")
         {
-            DataItemTableView = SORTING("Document No.", "Shelf/Bin No.");
+            DataItemTableView = sorting("Document No.", "Shelf/Bin No.");
 
             trigger OnPreDataItem()
             var

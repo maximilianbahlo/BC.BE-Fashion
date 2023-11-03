@@ -95,7 +95,7 @@ report 5079332 "BET FN Freight Document List"
             }
             dataitem("Freight Document Line Archive"; "BET FN Freight Doc Ln Arch")
             {
-                DataItemLink = "Document No." = FIELD("No.");
+                DataItemLink = "Document No." = field("No.");
                 column(DocumentNo_LoadListLine; "Document No.")
                 {
                 }

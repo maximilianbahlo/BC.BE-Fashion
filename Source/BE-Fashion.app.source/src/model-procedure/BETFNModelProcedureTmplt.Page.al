@@ -63,8 +63,8 @@ page 5138683 "BET FN Model Procedure Tmplt"
                     Tooltip = 'Tasks';
                     Image = View;
                     RunObject = Page "BET FN Model Proc Tmplt Ln";
-                    RunPageLink = Code = FIELD(Code);
-                    RunPageView = SORTING(Code);
+                    RunPageLink = Code = field(Code);
+                    RunPageView = sorting(Code);
                 }
             }
         }

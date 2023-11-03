@@ -17,7 +17,7 @@ report 5079370 "BET FN Item Information List"
     {
         dataitem(Item; Item)
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             PrintOnlyIfDetail = true;
             RequestFilterFields = "Item Category Code", "No.", "BET FN Season", "Date Filter", "Vendor No.";
             column(FORMAT_TODAY_0_4_; Format(Today(), 0, 4))
@@ -64,8 +64,8 @@ report 5079370 "BET FN Item Information List"
             }
             dataitem("Size Runs Assigned"; "BET FN Size Runs Assigned")
             {
-                DataItemLink = "Item No." = FIELD("No.");
-                DataItemTableView = SORTING("Item No.", "Size Run");
+                DataItemLink = "Item No." = field("No.");
+                DataItemTableView = sorting("Item No.", "Size Run");
                 PrintOnlyIfDetail = true;
                 RequestFilterFields = "Size Run";
                 column(Array_G_10_; Array_G[10])
@@ -582,7 +582,7 @@ report 5079370 "BET FN Item Information List"
                 }
                 dataitem(Location; Location)
                 {
-                    DataItemTableView = SORTING(Code) ORDER(Ascending) WHERE("BET FN Type" = CONST(Retail), "BET FN Main Warehouse" = CONST(true));
+                    DataItemTableView = sorting(Code) order(ascending) where("BET FN Type" = const(Retail), "BET FN Main Warehouse" = const(true));
                     column(Bestand_G_1_; Bestand_G[1])
                     {
                         DecimalPlaces = 0 : 3;
@@ -806,7 +806,7 @@ report 5079370 "BET FN Item Information List"
                 }
                 dataitem(Filiale; Location)
                 {
-                    DataItemTableView = SORTING(Code) ORDER(Ascending) WHERE("BET FN Type" = CONST(Retail), "BET FN Shop" = CONST(true));
+                    DataItemTableView = sorting(Code) order(ascending) where("BET FN Type" = const(Retail), "BET FN Shop" = const(true));
                     column(LastShip_G_Control1117300002; LastShip_G)
                     {
                     }

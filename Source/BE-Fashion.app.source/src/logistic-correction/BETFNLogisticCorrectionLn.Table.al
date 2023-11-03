@@ -74,7 +74,7 @@ table 5407654 "BET FN Logistic Correction Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
             begin
@@ -107,9 +107,9 @@ table 5407654 "BET FN Logistic Correction Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = if ("Item No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
+            TableRelation = if ("Item No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = FIELD("Item No."))
             else
-            if ("Item No." = FILTER('')) "BET FN Size Runs Total";
+            if ("Item No." = filter('')) "BET FN Size Runs Total";
 
             trigger OnValidate()
             begin
@@ -120,7 +120,7 @@ table 5407654 "BET FN Logistic Correction Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
 
             trigger OnValidate()
             begin
@@ -132,7 +132,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV FD 29.04.16 Code10 -> Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             begin
@@ -142,8 +142,8 @@ table 5407654 "BET FN Logistic Correction Ln"
         field(12; "Colour Text"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD(Colour)));
+            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Description = 'BEDAV USC 19.01.17 Text30=>Text50';
             Editable = false;
@@ -152,7 +152,7 @@ table 5407654 "BET FN Logistic Correction Ln"
         field(13; "Vendor Item No."; Text[50])
         {
 
-            CalcFormula = Lookup(Item."Vendor Item No." WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."Vendor Item No." where("No." = field("Item No.")));
             Caption = 'Vendor Item No.';
             Editable = false;
             FieldClass = FlowField;
@@ -160,7 +160,7 @@ table 5407654 "BET FN Logistic Correction Ln"
         field(14; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -169,12 +169,12 @@ table 5407654 "BET FN Logistic Correction Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            TableRelation = if ("Item No." = FILTER(<> ''),
-                                "Variant Code" = FILTER(= '')) "BET FN EAN" WHERE("Item No." = FIELD("Item No."))
+            TableRelation = if ("Item No." = filter(<> ''),
+                                "Variant Code" = filter(= '')) "BET FN EAN" where("Item No." = field("Item No."))
             else
-            if ("Item No." = FILTER(<> ''),
-                                         "Variant Code" = FILTER(<> '')) "BET FN EAN" WHERE("Item No." = FIELD("Item No."),
-                                                                                 "Variant Code" = FIELD("Variant Code"));
+            if ("Item No." = filter(<> ''),
+                                         "Variant Code" = filter(<> '')) "BET FN EAN" where("Item No." = field("Item No."),
+                                                                                 "Variant Code" = field("Variant Code"));
 
             trigger OnValidate()
             var
@@ -198,7 +198,7 @@ table 5407654 "BET FN Logistic Correction Ln"
         field(17; "Reason Description"; Text[100])
         {
 
-            CalcFormula = Lookup("Reason Code".Description WHERE(Code = FIELD("Reason Code")));
+            CalcFormula = lookup("Reason Code".Description where(Code = FIELD("Reason Code")));
             Caption = 'Reason Description';
             Editable = false;
             FieldClass = FlowField;
@@ -273,7 +273,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             DataClassification = CustomerContent;
             CaptionClass = '1,2,1';
             Caption = 'Shortcut Dimension 1 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
 
             trigger OnValidate()
             begin
@@ -285,7 +285,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             DataClassification = CustomerContent;
             CaptionClass = '1,2,2';
             Caption = 'Shortcut Dimension 2 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
 
             trigger OnValidate()
             begin
@@ -296,7 +296,7 @@ table 5407654 "BET FN Logistic Correction Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Unit of Measure Code';
-            TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -314,7 +314,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             Caption = 'Zone Code';
             DataClassification = CustomerContent;
             Description = 'beterna THK 06.05.2020';
-            TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"));
+            TableRelation = Zone.Code where("Location Code" = field("Location Code"));
 
             trigger OnValidate()
             begin
@@ -328,10 +328,10 @@ table 5407654 "BET FN Logistic Correction Ln"
             Caption = 'Bin Code';
             DataClassification = CustomerContent;
             Description = 'beterna THK 06.05.2020';
-            TableRelation = if ("Zone Code" = FILTER(<> '')) Bin.Code WHERE("Location Code" = FIELD("Location Code"),
-                                                                          "Zone Code" = FIELD("Zone Code"))
+            TableRelation = if ("Zone Code" = filter(<> '')) Bin.Code where("Location Code" = field("Location Code"),
+                                                                          "Zone Code" = field("Zone Code"))
             else
-            if ("Zone Code" = FILTER('')) Bin.Code WHERE("Location Code" = FIELD("Location Code"));
+            if ("Zone Code" = filter('')) Bin.Code where("Location Code" = field("Location Code"));
 
             trigger OnValidate()
             var

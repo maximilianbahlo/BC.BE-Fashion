@@ -261,13 +261,13 @@ page 5407526 "BET FN Customer Search"
             {
                 ApplicationArea = All;
                 Caption = 'Assigned Sales Orders';
-                SubPageLink = "Sell-to Customer No." = FIELD("Customer No.");
+                SubPageLink = "Sell-to Customer No." = field("Customer No.");
             }
             part(RelatedItems_Ctrl; "BET FN Related Items FactBox")
             {
                 ApplicationArea = All;
                 Caption = 'Assigned Items';
-                SubPageLink = "Customer No." = FIELD("Customer No.");
+                SubPageLink = "Customer No." = field("Customer No.");
             }
         }
     }
@@ -283,7 +283,7 @@ page 5407526 "BET FN Customer Search"
                 Tooltip = 'Customer Card';
                 Image = View;
                 RunObject = Page "Customer Card";
-                RunPageLink = "No." = FIELD("Customer No.");
+                RunPageLink = "No." = field("Customer No.");
             }
         }
         area(processing)
@@ -332,7 +332,7 @@ page 5407526 "BET FN Customer Search"
                 Caption = 'Sales Invoice';
                 Image = NewSalesInvoice;
                 RunObject = Page "Sales Invoice";
-                RunPageLink = "Sell-to Customer No." = FIELD("Customer No.");
+                RunPageLink = "Sell-to Customer No." = field("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a sales invoice for the customer.';
             }
@@ -343,7 +343,7 @@ page 5407526 "BET FN Customer Search"
                 Caption = 'Sales Order';
                 Image = Document;
                 RunObject = Page "Sales Order";
-                RunPageLink = "Sell-to Customer No." = FIELD("Customer No.");
+                RunPageLink = "Sell-to Customer No." = field("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a sales order for the customer.';
             }
@@ -354,7 +354,7 @@ page 5407526 "BET FN Customer Search"
                 Caption = 'Sales Credit Memo';
                 Image = CreditMemo;
                 RunObject = Page "Sales Credit Memo";
-                RunPageLink = "Sell-to Customer No." = FIELD("Customer No.");
+                RunPageLink = "Sell-to Customer No." = field("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a new sales credit memo to revert a posted sales invoice.';
             }
@@ -365,7 +365,7 @@ page 5407526 "BET FN Customer Search"
                 Caption = 'Sales Return Order';
                 Image = ReturnOrder;
                 RunObject = Page "Sales Return Order";
-                RunPageLink = "Sell-to Customer No." = FIELD("Customer No.");
+                RunPageLink = "Sell-to Customer No." = field("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a new sales return order for items or services.';
             }
@@ -376,7 +376,7 @@ page 5407526 "BET FN Customer Search"
                 Caption = 'Reminder';
                 Image = Reminder;
                 RunObject = Page Reminder;
-                RunPageLink = "Customer No." = FIELD("Customer No.");
+                RunPageLink = "Customer No." = field("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a new reminder for the customer.';
             }

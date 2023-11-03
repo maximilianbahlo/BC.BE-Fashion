@@ -12,9 +12,9 @@ page 5079465 "BET FN IN PRICAT Existing EAN"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN IN PRICAT Line";
-    SourceTableView = SORTING("EAN existing", "New Vendor Item No.")
-                      WHERE("EAN existing" = CONST(true),
-                           "New Vendor Item No." = CONST(false));
+    SourceTableView = sorting("EAN existing", "New Vendor Item No.")
+                      where("EAN existing" = const(true),
+                           "New Vendor Item No." = const(false));
     UsageCategory = Lists;
 
     layout

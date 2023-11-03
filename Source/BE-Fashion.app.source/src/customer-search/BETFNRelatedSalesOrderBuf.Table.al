@@ -21,7 +21,7 @@ table 5407522 "BET FN Related Sales Order Buf"
         {
             DataClassification = CustomerContent;
             Caption = 'Sales Order No.';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
         }
         field(3; "Sell-to Customer No."; Code[20])
         {

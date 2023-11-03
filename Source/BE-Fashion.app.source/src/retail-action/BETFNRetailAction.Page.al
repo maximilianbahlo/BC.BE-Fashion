@@ -94,7 +94,7 @@ page 5079257 "BET FN Retail Action"
             part(VerteilZei; "BET FN Retail Action Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = Action = FIELD("No.");
+                SubPageLink = Action = field("No.");
             }
             group(Advertisement)
             {
@@ -137,7 +137,7 @@ page 5079257 "BET FN Retail Action"
             {
                 ApplicationArea = All;
                 Provider = VerteilZei;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
@@ -145,8 +145,8 @@ page 5079257 "BET FN Retail Action"
                 ApplicationArea = All;
                 Provider = VerteilZei;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field("Colour Code");
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field("Colour Code");
             }
             systempart(Control1900383207; Links)
             {
@@ -175,7 +175,7 @@ page 5079257 "BET FN Retail Action"
                     Tooltip = 'Campaign Card';
                     Image = Card;
                     RunObject = Page "Campaign Card";
-                    RunPageLink = "No." = FIELD("No.");
+                    RunPageLink = "No." = field("No.");
                 }
                 action("E&ntries")
                 {
@@ -184,7 +184,7 @@ page 5079257 "BET FN Retail Action"
                     ToolTip = 'Entries';
                     Image = EntriesList;
                     RunObject = Page "Campaign Entries";
-                    RunPageLink = "Campaign No." = FIELD("No.");
+                    RunPageLink = "Campaign No." = field("No.");
                     RunPageView = SORTING("Campaign No.");
                     ShortCutKey = 'Ctrl+F7';
                 }
@@ -195,9 +195,9 @@ page 5079257 "BET FN Retail Action"
                     ToolTip = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Rlshp. Mgt. Comment Sheet";
-                    RunPageLink = "Table Name" = CONST(Campaign),
-                                  "No." = FIELD("No."),
-                                  "Sub No." = CONST(0);
+                    RunPageLink = "Table Name" = const(Campaign),
+                                  "No." = field("No."),
+                                  "Sub No." = const(0);
                 }
                 action(Statistics)
                 {
@@ -206,7 +206,7 @@ page 5079257 "BET FN Retail Action"
                     Tooltip = 'Statistics';
                     Image = Statistics;
                     RunObject = Page "Campaign Statistics";
-                    RunPageLink = "No." = FIELD("No.");
+                    RunPageLink = "No." = field("No.");
                     ShortCutKey = 'F7';
                 }
                 action("Branch Retail Action Scheduling")
@@ -241,8 +241,8 @@ page 5079257 "BET FN Retail Action"
                         Tooltip = 'Dimensions-Single';
                         Image = Dimensions;
                         RunObject = Page "Default Dimensions";
-                        RunPageLink = "Table ID" = CONST(5071),
-                                      "No." = FIELD("No.");
+                        RunPageLink = "Table ID" = const(5071),
+                                      "No." = field("No.");
                         ShortCutKey = 'Shift+Ctrl+D';
                     }
                     action("Dimensions-Multiple")
@@ -270,9 +270,9 @@ page 5079257 "BET FN Retail Action"
                     ToolTip = 'To-dos';
                     Image = TaskList;
                     RunObject = Page "Task List";
-                    RunPageLink = "Campaign No." = FIELD("No."),
-                                  "System To-do Type" = FILTER(Organizer);
-                    RunPageView = SORTING("Campaign No.");
+                    RunPageLink = "Campaign No." = field("No."),
+                                  "System To-do Type" = filter(Organizer);
+                    RunPageView = sorting("Campaign No.");
                 }
                 action("S&egments")
                 {
@@ -281,8 +281,8 @@ page 5079257 "BET FN Retail Action"
                     ToolTip = 'Segments';
                     Image = Segment;
                     RunObject = Page Segment;
-                    RunPageLink = "Campaign No." = FIELD("No.");
-                    RunPageView = SORTING("Campaign No.");
+                    RunPageLink = "Campaign No." = field("No.");
+                    RunPageView = sorting("Campaign No.");
                 }
                 group("Oppo&rtunities")
                 {
@@ -295,8 +295,8 @@ page 5079257 "BET FN Retail Action"
                         Tooltip = 'List';
                         Image = OpportunitiesList;
                         RunObject = Page "Opportunity List";
-                        RunPageLink = "Campaign No." = FIELD("No.");
-                        RunPageView = SORTING("Campaign No.");
+                        RunPageLink = "Campaign No." = field("No.");
+                        RunPageView = sorting("Campaign No.");
                     }
                 }
                 action(PriceLists)

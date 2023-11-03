@@ -38,7 +38,7 @@ table 5232661 "BET FN RECADV Diff IN Qty Cse"
         field(5; "Reason Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN RECADV Diff IN Qty Rsn".Description WHERE(Code = FIELD("Reason Code")));
+            CalcFormula = lookup("BET FN RECADV Diff IN Qty Rsn".Description where(Code = field("Reason Code")));
             Caption = 'Reason Description';
             Editable = false;
             FieldClass = FlowField;
@@ -46,7 +46,7 @@ table 5232661 "BET FN RECADV Diff IN Qty Cse"
         field(6; "Type Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN RECADV Diff IN Qty Typ".Description WHERE(Code = FIELD(Type)));
+            CalcFormula = lookup("BET FN RECADV Diff IN Qty Typ".Description where(Code = field(Type)));
             Caption = 'Type Description';
             Editable = false;
             FieldClass = FlowField;

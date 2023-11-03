@@ -19,7 +19,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
         field(5079205; "BET FN Purchase Invoices All"; Integer)
         {
 
-            CalcFormula = Count("Purchase Header" WHERE("Document Type" = FILTER(Invoice)));
+            CalcFormula = count("Purchase Header" where("Document Type" = filter(Invoice)));
             Caption = 'Purchase Invoices - All';
             Editable = false;
             FieldClass = FlowField;
@@ -27,7 +27,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
         field(5079210; "BET FN Purchase Orders All"; Integer)
         {
 
-            CalcFormula = Count("Purchase Header" WHERE("Document Type" = FILTER(Order)));
+            CalcFormula = count("Purchase Header" where("Document Type" = filter(Order)));
             Caption = 'Purchase Orders - All';
             Editable = false;
             FieldClass = FlowField;
@@ -36,9 +36,9 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
         field(5079211; "BET FN Purchase Orders Overdue"; Integer)
         {
 
-            CalcFormula = Count("Purchase Header" WHERE("Document Type" = FILTER(Order),
-                                                         "Expected Receipt Date" = FIELD("BET FN Overdue Date Filter"),
-                                                         "BET FN Total Outstd Qty Items" = FILTER(> 0)));
+            CalcFormula = count("Purchase Header" where("Document Type" = filter(Order),
+                                                         "Expected Receipt Date" = field("BET FN Overdue Date Filter"),
+                                                         "BET FN Total Outstd Qty Items" = filter(> 0)));
             Caption = 'Purchase Orders - Overdue';
             Editable = false;
             FieldClass = FlowField;
@@ -46,7 +46,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
         field(5079215; "BET FN Purchase Cr Memos All"; Integer)
         {
 
-            CalcFormula = Count("Purchase Header" WHERE("Document Type" = FILTER("Credit Memo")));
+            CalcFormula = count("Purchase Header" where("Document Type" = filter("Credit Memo")));
             Caption = 'Purchase Credit Memos - All';
             Editable = false;
             FieldClass = FlowField;
@@ -54,7 +54,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
         field(5079220; "BET FN Advices All"; Integer)
         {
 
-            CalcFormula = Count("BET FN Advice Header");
+            CalcFormula = count("BET FN Advice Header");
             Caption = 'Advices - All';
             Editable = false;
             FieldClass = FlowField;
@@ -62,7 +62,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
         field(5079221; "BET FN Advices Overdue"; Integer)
         {
 
-            CalcFormula = Count("BET FN Advice Header" WHERE("Expected Receipt Date" = FIELD("BET FN Overdue Date Filter")));
+            CalcFormula = count("BET FN Advice Header" where("Expected Receipt Date" = field("BET FN Overdue Date Filter")));
             Caption = 'Advices - Overdue';
             Editable = false;
             FieldClass = FlowField;
@@ -70,7 +70,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
         field(5079222; "BET FN Received Not Invoiced"; Integer)
         {
 
-            CalcFormula = Count("Purch. Rcpt. Header" WHERE("BET FN Received Not Invoiced" = FILTER(true)));
+            CalcFormula = count("Purch. Rcpt. Header" where("BET FN Received Not Invoiced" = filter(true)));
             Caption = 'Received Not Invoiced';
             Description = 'FN BEDAV LT 20.04.15';
             Editable = false;
@@ -79,8 +79,8 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
         field(5079262; "BET FN Not Released QC Docs"; Integer)
         {
 
-            CalcFormula = Count("BET FN Quality Check Header" WHERE("QM Released (Yes/No)" = CONST(false),
-                                                              Finished = CONST(false)));
+            CalcFormula = count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(false),
+                                                              Finished = const(false)));
             Caption = 'Not Relased QC Documents';
             Description = 'FN BEDAV SF 30.05.16';
             Editable = false;
@@ -89,8 +89,8 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
         field(5079263; "BET FN Not Finished QC Docs"; Integer)
         {
 
-            CalcFormula = Count("BET FN Quality Check Header" WHERE("QM Released (Yes/No)" = CONST(true),
-                                                              Finished = CONST(false)));
+            CalcFormula = count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(true),
+                                                              Finished = const(false)));
             Caption = 'Not Finished QC Documents';
             Description = 'FN BEDAV SF 30.05.16';
             Editable = false;
@@ -98,7 +98,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
         }
         field(5079264; "BET FN Purchase Orders Open"; Integer)
         {
-            CalcFormula = Count("Purchase Header" WHERE("Document Type" = FILTER(Order),
+            CalcFormula = count("Purchase Header" where("Document Type" = filter(Order),
                                                          Status = filter(Open)));
             Caption = 'Purchase Orders - Open';
             Editable = false;
@@ -106,7 +106,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
         }
         field(5079265; "BET FN Purch Ord Pend Approval"; Integer)
         {
-            CalcFormula = Count("Purchase Header" WHERE("Document Type" = FILTER(Order),
+            CalcFormula = count("Purchase Header" where("Document Type" = filter(Order),
                                                          Status = filter("Pending Approval")));
             Caption = 'Purchase Orders - Pending Approval';
             Editable = false;
@@ -114,7 +114,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
         }
         field(5079266; "BET FN Component Providing"; Integer)
         {
-            CalcFormula = Count("BET FN Component Providing Hdr" WHERE("Providing Registered" = filter(false)));
+            CalcFormula = count("BET FN Component Providing Hdr" where("Providing Registered" = filter(false)));
             Caption = 'Component Providing - Not Registered';
             Editable = false;
             FieldClass = FlowField;
@@ -122,7 +122,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
         field(5079267; "BET FN Warehouse Receipts All"; Integer)
         {
 
-            CalcFormula = Count("Warehouse Receipt Header");
+            CalcFormula = count("Warehouse Receipt Header");
             Caption = 'Warehouse Receipts - All';
             Editable = false;
             FieldClass = FlowField;
@@ -130,21 +130,21 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
         field(5079268; "BET FN Order Proposal Open"; Integer)
         {
 
-            CalcFormula = Count("BET FN Order Proposal Header" WHERE(Status = filter(Open)));
+            CalcFormula = count("BET FN Order Proposal Header" where(Status = filter(Open)));
             Caption = 'Order Proposals - Open';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079269; "BET FN Order Proposal Ordered"; Integer)
         {
-            CalcFormula = Count("BET FN Order Proposal Header" WHERE(Status = filter(Ordered)));
+            CalcFormula = count("BET FN Order Proposal Header" where(Status = filter(Ordered)));
             Caption = 'Order Proposals - Ordered';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079270; "BET FN Purch Return Ords Open"; Integer)
         {
-            CalcFormula = Count("Purchase Header" WHERE("Document Type" = FILTER("Return Order"),
+            CalcFormula = count("Purchase Header" where("Document Type" = filter("Return Order"),
                                                          Status = filter(Open)));
             Caption = 'Purchase Return Orders - Open';
             Editable = false;

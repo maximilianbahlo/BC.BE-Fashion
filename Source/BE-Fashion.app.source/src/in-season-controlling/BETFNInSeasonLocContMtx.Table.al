@@ -27,13 +27,13 @@ table 5407607 "BET FN In Season Loc Cont Mtx"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = if ("Item No." = FILTER(<> '')) "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = if ("Item No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(4; "Size Run Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = if ("Item No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = if ("Item No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(9; Brand; Text[30])
         {

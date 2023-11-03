@@ -72,8 +72,8 @@ page 5407768 "BET FN EDI Export Handler List"
             {
                 ApplicationArea = All;
                 Caption = 'EDI Error FactBox';
-                SubPageLink = "Source Type" = CONST(71552),
-                              "Source Line No." = FIELD("Entry No.");
+                SubPageLink = "Source Type" = const(71552),
+                              "Source Line No." = field("Entry No.");
             }
         }
     }

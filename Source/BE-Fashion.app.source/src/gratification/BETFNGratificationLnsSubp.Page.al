@@ -111,7 +111,7 @@ page 5079248 "BET FN Gratification Lns Subp"
                 Tooltip = 'Detail Lines';
                 Image = EntriesList;
                 RunObject = Page "BET FN Gratification Dtl Lns";
-                RunPageLink = "Document No." = FIELD("Document No."),
+                RunPageLink = "Document No." = field("Document No."),
                               "Contact No." = FIELD("Contact No.");
             }
             action("Recalc Gratification")

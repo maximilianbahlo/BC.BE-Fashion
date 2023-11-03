@@ -12,7 +12,7 @@ report 5079200 "BET FN Clear Commission Code"
     {
         dataitem("Sales Header"; "Sales Header")
         {
-            DataItemTableView = SORTING("Document Type", "No.");
+            DataItemTableView = sorting("Document Type", "No.");
 
             trigger OnPreDataItem()
             begin
@@ -22,7 +22,7 @@ report 5079200 "BET FN Clear Commission Code"
         }
         dataitem("Sales Invoice Header"; "Sales Invoice Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
 
             trigger OnPreDataItem()
             begin
@@ -33,7 +33,7 @@ report 5079200 "BET FN Clear Commission Code"
         }
         dataitem("Sales Invoice Line"; "Sales Invoice Line")
         {
-            DataItemTableView = SORTING("Document No.", "Line No.");
+            DataItemTableView = sorting("Document No.", "Line No.");
 
             trigger OnPreDataItem()
             begin
@@ -64,7 +64,7 @@ report 5079200 "BET FN Clear Commission Code"
         }
         dataitem("Sales Shipment Header"; "Sales Shipment Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
 
             trigger OnPreDataItem()
             begin
@@ -75,7 +75,7 @@ report 5079200 "BET FN Clear Commission Code"
         }
         dataitem("Sales Shipment Line"; "Sales Shipment Line")
         {
-            DataItemTableView = SORTING("Document No.", "Line No.");
+            DataItemTableView = sorting("Document No.", "Line No.");
 
             trigger OnPreDataItem()
             begin
@@ -85,7 +85,7 @@ report 5079200 "BET FN Clear Commission Code"
         }
         dataitem("Sales Header Archive"; "Sales Header Archive")
         {
-            DataItemTableView = SORTING("Document Type", "No.", "Doc. No. Occurrence", "Version No.");
+            DataItemTableView = sorting("Document Type", "No.", "Doc. No. Occurrence", "Version No.");
 
             trigger OnPreDataItem()
             begin
@@ -96,7 +96,7 @@ report 5079200 "BET FN Clear Commission Code"
         }
         dataitem("Return Receipt Header"; "Return Receipt Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
 
             trigger OnPreDataItem()
             begin
@@ -107,7 +107,7 @@ report 5079200 "BET FN Clear Commission Code"
         }
         dataitem("Return Receipt Line"; "Return Receipt Line")
         {
-            DataItemTableView = SORTING("Document No.", "Line No.");
+            DataItemTableView = sorting("Document No.", "Line No.");
 
             trigger OnPreDataItem()
             begin

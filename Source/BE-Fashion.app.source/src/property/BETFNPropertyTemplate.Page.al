@@ -58,8 +58,8 @@ page 5138709 "BET FN Property Template"
                     ToolTip = 'Properties';
                     Image = View;
                     RunObject = Page "BET FN Property Template Line";
-                    RunPageLink = Code = FIELD(Code);
-                    RunPageView = SORTING(Code, "Line No.");
+                    RunPageLink = Code = field(Code);
+                    RunPageView = sorting(Code, "Line No.");
                 }
             }
         }

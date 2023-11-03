@@ -31,9 +31,9 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
             DataClassification = CustomerContent;
             Caption = 'Source Doc. No';
             Editable = false;
-            TableRelation = if ("Source Type" = CONST("Post. Phys. Invt. Order")) "Pstd. Phys. Invt. Order Hdr"
+            TableRelation = if ("Source Type" = const("Post. Phys. Invt. Order")) "Pstd. Phys. Invt. Order Hdr"
             else
-            if ("Source Type" = CONST("Phys. Invt. Order")) "Phys. Invt. Order Header";
+            if ("Source Type" = const("Phys. Invt. Order")) "Phys. Invt. Order Header";
 
             trigger OnLookup()
             var
@@ -89,7 +89,7 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(10; "Size Run Code"; Code[10])
         {
@@ -104,7 +104,7 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
         field(12; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -163,7 +163,7 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             Editable = false;
-            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = Field("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(21; Level; Option)
         {

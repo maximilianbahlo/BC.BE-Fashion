@@ -66,7 +66,7 @@ page 5138731 "BET FN Status Colours"
             part(BETFNStatusColoursPicPart; "BET FN Status Colours Pic Part")
             {
                 ApplicationArea = All;
-                SubPageLink = Status = FIELD(Status);
+                SubPageLink = Status = field(Status);
             }
         }
     }

@@ -102,7 +102,7 @@ page 5079421 "BET FN OUT INVOIC"
             {
                 ApplicationArea = All;
                 Editable = false;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             group("Header Data 1")
             {
@@ -434,7 +434,7 @@ page 5079421 "BET FN OUT INVOIC"
             {
                 ApplicationArea = All;
                 Caption = 'Header Extension';
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
             }
         }
         area(factboxes)

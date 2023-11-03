@@ -34,25 +34,25 @@ table 5079322 "BET FN Label Print Job Trkg Ln"
         {
             Caption = 'Variant Code';
             DataClassification = CustomerContent;
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(6; Colour; Code[35])
         {
             Caption = 'Colour Code';
             DataClassification = CustomerContent;
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(7; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             DataClassification = CustomerContent;
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(8; Size; Code[10])
         {
             Caption = 'Size Code';
             DataClassification = CustomerContent;
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(9; "Serial No."; Code[50])
         {

@@ -55,7 +55,7 @@ table 5138708 "BET FN Collection Header"
         field(6; "Producer Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD(Producer)));
+            CalcFormula = lookup(Vendor.Name where("No." = field(Producer)));
             Caption = 'Producer Name';
             Editable = false;
             FieldClass = FlowField;
@@ -69,7 +69,7 @@ table 5138708 "BET FN Collection Header"
         field(8; "Theme Description"; Text[250])
         {
 
-            CalcFormula = Lookup("BET FN Collection Themes".Description WHERE(Code = FIELD(Theme)));
+            CalcFormula = lookup("BET FN Collection Themes".Description where(Code = field(Theme)));
             Caption = 'Theme Description';
             Editable = false;
             FieldClass = FlowField;

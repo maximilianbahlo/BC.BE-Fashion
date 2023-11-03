@@ -45,7 +45,7 @@ table 5138688 "BET FN Process Chain Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Procedure Template PDM';
-            TableRelation = "BET FN Model Procedure Tmplt" WHERE("Process Chain Type" = CONST(PDM));
+            TableRelation = "BET FN Model Procedure Tmplt" where("Process Chain Type" = const(PDM));
 
             trigger OnValidate()
             var
@@ -111,7 +111,7 @@ table 5138688 "BET FN Process Chain Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Procedure Template Shipment';
-            TableRelation = "BET FN Model Procedure Tmplt" WHERE("Process Chain Type" = CONST(Shipment));
+            TableRelation = "BET FN Model Procedure Tmplt" where("Process Chain Type" = const(Shipment));
 
             trigger OnValidate()
             var
@@ -183,7 +183,7 @@ table 5138688 "BET FN Process Chain Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Assigned Order No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = CONST(Order));
 
             trigger OnValidate()
             var

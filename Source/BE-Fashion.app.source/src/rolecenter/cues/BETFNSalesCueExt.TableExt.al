@@ -23,7 +23,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         field(5079250; "BET FN Sales Orders All"; Integer)
         {
 
-            CalcFormula = Count("Sales Header" WHERE("Document Type" = FILTER(Order)));
+            CalcFormula = count("Sales Header" WHERE("Document Type" = FILTER(Order)));
             Caption = 'Sales Orders - All';
             Editable = false;
             FieldClass = FlowField;
@@ -31,9 +31,9 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         field(5079251; "BET FN Sales Orders Overdue"; Integer)
         {
 
-            CalcFormula = Count("Sales Header" WHERE("Document Type" = FILTER(Order),
-                                                      "Shipment Date" = FIELD("BET FN Overdue Date Filter"),
-                                                      "Completely Shipped" = FILTER(false)));
+            CalcFormula = Count("Sales Header" WHERE("Document Type" = filter(Order),
+                                                      "Shipment Date" = field("BET FN Overdue Date Filter"),
+                                                      "Completely Shipped" = filter(false)));
             Caption = 'Sales Orders - Overdue';
             Editable = false;
             FieldClass = FlowField;
@@ -41,7 +41,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         field(5079255; "BET FN Sales Invoices All"; Integer)
         {
 
-            CalcFormula = Count("Sales Header" WHERE("Document Type" = CONST(Invoice)));
+            CalcFormula = count("Sales Header" where("Document Type" = const(Invoice)));
             Caption = 'Sales Invoices - All';
             Editable = false;
             FieldClass = FlowField;
@@ -49,7 +49,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         field(5079256; "BET FN Shipped Not Invoiced"; Integer)
         {
 
-            CalcFormula = Count("Sales Shipment Header" WHERE("BET FN Shipped Not Invoiced" = FILTER(true)));
+            CalcFormula = count("Sales Shipment Header" where("BET FN Shipped Not Invoiced" = filter(true)));
             Caption = 'Shipped Not Invoiced';
             Description = 'FN BEDAV LT 20.04.15';
             Editable = false;
@@ -58,9 +58,9 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         field(5079257; "BET FN Invoice Nd Frt Cst Chk"; Integer)
         {
 
-            CalcFormula = Count("Sales Header" WHERE("Document Type" = CONST(Invoice),
-                                                      "BET FN Need Freight Cost Check" = CONST(true),
-                                                      "BET FN Freight Cost Checked" = CONST(false)));
+            CalcFormula = count("Sales Header" where("Document Type" = const(Invoice),
+                                                      "BET FN Need Freight Cost Check" = const(true),
+                                                      "BET FN Freight Cost Checked" = const(false)));
             Caption = 'Invoice need Freight Cost Check';
             Description = 'FN FK BEDAV SF 26.02.16';
             Editable = false;
@@ -69,8 +69,8 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         field(5079258; "BET FN Whse Shpt Prepmt To Crt"; Integer)
         {
 
-            CalcFormula = Count("Warehouse Shipment Header" WHERE("BET FN Prepayment Necessary" = CONST(true),
-                                                                   "BET FN Prepayment Invoice Pstd" = CONST(false)));
+            CalcFormula = count("Warehouse Shipment Header" where("BET FN Prepayment Necessary" = const(true),
+                                                                   "BET FN Prepayment Invoice Pstd" = const(false)));
             Caption = 'Whse.Ship.Prepayment to Create';
             Description = 'FN BEDAV SF 16.03.16';
             Editable = false;
@@ -79,9 +79,9 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         field(5079259; "BET FN Whse Shpt Prepmt NotPyd"; Integer)
         {
 
-            CalcFormula = Count("Warehouse Shipment Header" WHERE("BET FN Prepayment Necessary" = CONST(true),
-                                                                   "BET FN Prepayment Invoice Pstd" = CONST(true),
-                                                                   "BET FN Advance Prepayments" = CONST(false)));
+            CalcFormula = count("Warehouse Shipment Header" where("BET FN Prepayment Necessary" = const(true),
+                                                                   "BET FN Prepayment Invoice Pstd" = const(true),
+                                                                   "BET FN Advance Prepayments" = const(false)));
             Caption = 'Whse.Ship.Prepayment not Payed';
             Description = 'FN BEDAV SF 16.03.16';
             Editable = false;
@@ -90,8 +90,8 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         field(5079260; "BET FN Posted Invoices To Prt"; Integer)
         {
 
-            CalcFormula = Count("Sales Invoice Header" WHERE("BET FN To Print" = CONST(true),
-                                                              "BET FN Printed" = CONST(false)));
+            CalcFormula = count("Sales Invoice Header" where("BET FN To Print" = const(true),
+                                                              "BET FN Printed" = const(false)));
             Caption = 'Posted Invoices to Print';
             Description = 'FN BEDAV SF 24.03.16';
             Editable = false;
@@ -100,8 +100,8 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         field(5079261; "BET FN Posted Cr Memos To Prt"; Integer)
         {
 
-            CalcFormula = Count("Sales Cr.Memo Header" WHERE("BET FN To Print" = CONST(true),
-                                                              "BET FN Printed" = CONST(false)));
+            CalcFormula = count("Sales Cr.Memo Header" where("BET FN To Print" = const(true),
+                                                              "BET FN Printed" = const(false)));
             Caption = 'Posted Credit Memos to Print';
             Description = 'FN BEDAV SF 24.03.16';
             Editable = false;
@@ -110,8 +110,8 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         field(5079262; "BET FN Not Released QC Docs"; Integer)
         {
 
-            CalcFormula = Count("BET FN Quality Check Header" WHERE("QM Released (Yes/No)" = CONST(false),
-                                                              Finished = CONST(false)));
+            CalcFormula = count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(false),
+                                                              Finished = const(false)));
             Caption = 'Not Relased QC Documents';
             Description = 'BEDAV SF 30.05.16';
             Editable = false;
@@ -120,8 +120,8 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         field(5079263; "BET FN Not Finished QC Docs"; Integer)
         {
 
-            CalcFormula = Count("BET FN Quality Check Header" WHERE("QM Released (Yes/No)" = CONST(true),
-                                                              Finished = CONST(false)));
+            CalcFormula = count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(true),
+                                                              Finished = const(false)));
             Caption = 'Not Finished QC Documents';
             Description = 'BEDAV SF 30.05.16';
             Editable = false;
@@ -129,14 +129,14 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         }
         field(5079264; "BET FN Whse Shpt All"; Integer)
         {
-            CalcFormula = Count("Warehouse Shipment Header");
+            CalcFormula = count("Warehouse Shipment Header");
             Caption = 'Whse. Shipments - All';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079265; "BET FN Whse Shpt Open"; Integer)
         {
-            CalcFormula = Count("Warehouse Shipment Header" WHERE(Status = FILTER(Open)));
+            CalcFormula = count("Warehouse Shipment Header" where(Status = filter(Open)));
             Caption = 'Whse. Shipments - Open';
             Editable = false;
             FieldClass = FlowField;
@@ -144,22 +144,22 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         field(5079266; "BET FN Whse Shpt Overdued"; Integer)
         {
 
-            CalcFormula = Count("Warehouse Shipment Header" WHERE(Status = FILTER(Open),
-                                                                 "Shipment Date" = FIELD("BET FN Overdue Date Filter")));
+            CalcFormula = count("Warehouse Shipment Header" where(Status = filter(Open),
+                                                                 "Shipment Date" = field("BET FN Overdue Date Filter")));
             Caption = 'Whse. Shipments - Overdue';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079267; "BET FN Sales Return Order All"; Integer)
         {
-            CalcFormula = Count("Sales Header" WHERE("Document Type" = FILTER("Return Order")));
+            CalcFormula = count("Sales Header" where("Document Type" = filter("Return Order")));
             Caption = 'Sales Return Orders - All';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079268; "BET FN Sales Credit Memo All"; Integer)
         {
-            CalcFormula = Count("Sales Header" WHERE("Document Type" = FILTER("Credit Memo")));
+            CalcFormula = count("Sales Header" where("Document Type" = filter("Credit Memo")));
             Caption = 'Sales Credit Memo - All';
             Editable = false;
             FieldClass = FlowField;
@@ -167,7 +167,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         field(5079269; "BET FN Sales Orders Open"; Integer)
         {
 
-            CalcFormula = Count("Sales Header" WHERE("Document Type" = FILTER(Order),
+            CalcFormula = count("Sales Header" where("Document Type" = filter(Order),
                                                       Status = const(Open)));
             Caption = 'Sales Orders - Open';
             Editable = false;
@@ -176,7 +176,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         field(5079270; "BET FN Re. Rec. not Credited"; Integer)
         {
             FieldClass = FlowField;
-            CalcFormula = Count("Return Receipt Header" WHERE("BET FN Returned Not Credited" = FILTER(true))); // "Office Employee"=FIELD(Office Employee Filter) not exist
+            CalcFormula = count("Return Receipt Header" where("BET FN Returned Not Credited" = filter(true))); // "Office Employee"=FIELD(Office Employee Filter) not exist
             Caption = 'Return Receipts not credited';
         }
     }

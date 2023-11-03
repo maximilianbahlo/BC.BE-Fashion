@@ -16,8 +16,8 @@ page 5079457 "BET FN Availability Editing"
     PageType = Worksheet;
     SourceTable = "BET FN Availability Matrix Ln";
     SourceTableTemporary = true;
-    SourceTableView = SORTING("Source Type", "Source Document Type", "Source Document No.", "Item No.", "Size Run", Colour, "Line No.")
-                      WHERE("Line Type" = FILTER(<> Size & <> Remaining));
+    SourceTableView = sorting("Source Type", "Source Document Type", "Source Document No.", "Item No.", "Size Run", Colour, "Line No.")
+                      where("Line Type" = filter(<> Size & <> Remaining));
 
     layout
     {

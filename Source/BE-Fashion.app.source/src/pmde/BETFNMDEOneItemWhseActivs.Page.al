@@ -357,7 +357,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
 
         if (not DeactivateScan_G) then begin
             DeactivateScan_G := true;
-            If not MDEOneItemPickWhseMgt_GC.HandleScanFieldValidatePickingWhseActivity(TempMDEProcess_GTT
+            if not MDEOneItemPickWhseMgt_GC.HandleScanFieldValidatePickingWhseActivity(TempMDEProcess_GTT
                                                                                         , WarehouseActivityHeader_GT
                                                                                         , PickingCarriageHeader_GT
                                                                                         , Value

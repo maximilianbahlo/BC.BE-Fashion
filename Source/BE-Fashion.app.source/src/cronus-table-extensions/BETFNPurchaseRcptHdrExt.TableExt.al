@@ -26,7 +26,7 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
 
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
-            CalcFormula = Sum("Purch. Rcpt. Line"."BET FN Amount LCY" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("Purch. Rcpt. Line"."BET FN Amount LCY" where("Document No." = field("No.")));
             Caption = 'Amount (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -35,7 +35,7 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
         {
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
-            CalcFormula = Sum("Purch. Rcpt. Line"."BET FN Amount" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("Purch. Rcpt. Line"."BET FN Amount" WHERE("Document No." = field("No.")));
             Caption = 'Amount';
             Editable = false;
             FieldClass = FlowField;
@@ -60,14 +60,14 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
             DataClassification = CustomerContent;
             Caption = 'Attached to Order';
             Editable = false;
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
         field(5079255; "BET FN Supplier Condition"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Supplier Condition';
-            TableRelation = "BET FN Supplier Condition".Code WHERE("Source No." = FIELD("Buy-from Vendor No."),
-                                                             Type = CONST(Vendor));
+            TableRelation = "BET FN Supplier Condition".Code where("Source No." = field("Buy-from Vendor No."),
+                                                             Type = const(Vendor));
         }
         field(5079256; "BET FN Order Season"; Code[10])
         {
@@ -138,7 +138,7 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Purchase));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
         }
         field(5079361; "BET FN Agent No"; Code[20])
         {
@@ -205,7 +205,7 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
         {
             DataClassification = CustomerContent;
             Caption = 'Shipping Agent Service Code';
-            TableRelation = "Shipping Agent Services".Code WHERE("Shipping Agent Code" = FIELD("BET FN Shipping Agent Code"));
+            TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("BET FN Shipping Agent Code"));
         }
         field(5079451; "BET FN Shipment Date Ex Work"; Date)
         {
@@ -226,8 +226,8 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
         field(5079484; "BET FN Quantity Rcd Not Invd"; Decimal)
         {
 
-            CalcFormula = Sum("Purch. Rcpt. Line"."Qty. Rcd. Not Invoiced" WHERE("Document No." = FIELD("No."),
-                                                                                  Type = CONST(Item)));
+            CalcFormula = sum("Purch. Rcpt. Line"."Qty. Rcd. Not Invoiced" where("Document No." = field("No."),
+                                                                                  Type = const(Item)));
             Caption = 'Qty. Rcd. Not Invoiced';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -236,8 +236,8 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
         field(5079485; "BET FN Quantity In Invoice"; Decimal)
         {
 
-            CalcFormula = Sum("Purch. Rcpt. Line"."BET FN Quantity In Invoice" WHERE("Document No." = FIELD("No."),
-                                                                               Type = CONST(Item)));
+            CalcFormula = sum("Purch. Rcpt. Line"."BET FN Quantity In Invoice" where("Document No." = field("No."),
+                                                                               Type = const(Item)));
             Caption = 'Quantity in Invoice';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -246,14 +246,14 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
         field(5079490; "BET FN Payment Terms Desc"; Text[100])
         {
 
-            CalcFormula = Lookup("Payment Terms".Description WHERE(Code = FIELD("Payment Terms Code")));
+            CalcFormula = lookup("Payment Terms".Description where(Code = field("Payment Terms Code")));
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079491; "BET FN Shipment Method Desc"; Text[100])
         {
-            CalcFormula = Lookup("Shipment Method".Description WHERE(Code = FIELD("Shipment Method Code")));
+            CalcFormula = lookup("Shipment Method".Description where(Code = field("Shipment Method Code")));
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
@@ -261,7 +261,7 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
         field(5079492; "BET FN Payment Method Desc"; Text[100])
         {
 
-            CalcFormula = Lookup("Payment Method".Description WHERE(Code = FIELD("Payment Method Code")));
+            CalcFormula = lookup("Payment Method".Description where(Code = field("Payment Method Code")));
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;
@@ -323,13 +323,13 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
         {
             DataClassification = CustomerContent;
             Caption = 'Agency No.';
-            TableRelation = "BET FN Agencies Assigned"."Agency No." WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
+            TableRelation = "BET FN Agencies Assigned"."Agency No." where("Vendor No." = field("Buy-from Vendor No."));
         }
         field(5407719; "BET FN Factory No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Factory No.';
-            TableRelation = "BET FN Factories Assigned"."Factory No." WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
+            TableRelation = "BET FN Factories Assigned"."Factory No." where("Vendor No." = FIELD("Buy-from Vendor No."));
         }
         #region FN KBS 
         field(5407832; "BET FN Component Prov Doc No"; Code[20])
@@ -363,9 +363,9 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
         {
             DataClassification = CustomerContent;
             Caption = 'Agency City';
-            TableRelation = if ("BET FN Agency Country Rgn Code" = CONST('')) "Post Code".City
+            TableRelation = if ("BET FN Agency Country Rgn Code" = const('')) "Post Code".City
             else
-            if ("BET FN Agency Country Rgn Code" = FILTER(<> '')) "Post Code".City WHERE("Country/Region Code" = FIELD("BET FN Agency Country Rgn Code"));
+            if ("BET FN Agency Country Rgn Code" = filter(<> '')) "Post Code".City where("Country/Region Code" = field("BET FN Agency Country Rgn Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -374,9 +374,9 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
         {
             DataClassification = CustomerContent;
             Caption = 'Agency Post Code';
-            TableRelation = if ("BET FN Agency Country Rgn Code" = CONST('')) "Post Code"
+            TableRelation = if ("BET FN Agency Country Rgn Code" = const('')) "Post Code"
             else
-            if ("BET FN Agency Country Rgn Code" = FILTER(<> '')) "Post Code" WHERE("Country/Region Code" = FIELD("BET FN Agency Country Rgn Code"));
+            if ("BET FN Agency Country Rgn Code" = filter(<> '')) "Post Code" where("Country/Region Code" = field("BET FN Agency Country Rgn Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;

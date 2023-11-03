@@ -154,7 +154,7 @@ page 5407578 "BET FN Feature Management"
                     Visible = CanCancelScheduling;
                     trigger OnAction()
                     begin
-                        BETFNFeatureMgtFacade.CancelTask(BETFNFeatureDataUpdateSts, True);
+                        BETFNFeatureMgtFacade.CancelTask(BETFNFeatureDataUpdateSts, true);
                     end;
                 }
             }

@@ -11,7 +11,7 @@ query 5232712 "BET FN Picking Proposal"
     {
         dataitem(Sales_Line; "Sales Line")
         {
-            DataItemTableFilter = "Document Type" = FILTER(Order), Type = FILTER(Item), "No." = FILTER(<> ''), "Variant Code" = FILTER(<> ''), "Outstanding Qty. (Base)" = FILTER(> 0);
+            DataItemTableFilter = "Document Type" = filter(Order), Type = filter(Item), "No." = filter(<> ''), "Variant Code" = filter(<> ''), "Outstanding Qty. (Base)" = filter(> 0);
             filter(Filter_ItemNo; "No.")
             {
             }
@@ -72,7 +72,7 @@ query 5232712 "BET FN Picking Proposal"
             dataitem(Sales_Header; "Sales Header")
             {
                 DataItemLink = "Document Type" = Sales_Line."Document Type", "No." = Sales_Line."Document No.";
-                DataItemTableFilter = "Document Type" = FILTER(Order), "BET FN Block Order" = FILTER(false);
+                DataItemTableFilter = "Document Type" = filter(Order), "BET FN Block Order" = filter(false);
                 filter(Filter_DocumentNo; "No.")
                 {
                 }

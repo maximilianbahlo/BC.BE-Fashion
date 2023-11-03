@@ -45,8 +45,8 @@ tableextension 5407844 "BET FN Bin Ext" extends Bin
         field(5232660; "BET FN Zone Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Zone.Description WHERE("Location Code" = FIELD("Location Code"),
-                                                         Code = FIELD("Zone Code")));
+            CalcFormula = lookup(Zone.Description where("Location Code" = field("Location Code"),
+                                                         Code = field("Zone Code")));
             Caption = 'Zone Description';
             Editable = false;
             FieldClass = FlowField;
@@ -70,8 +70,8 @@ tableextension 5407844 "BET FN Bin Ext" extends Bin
         field(5232673; "BET FN No Of Bin Contents"; Integer)
         {
             BlankZero = true;
-            CalcFormula = Count("Bin Content" WHERE("Location Code" = FIELD("Location Code"),
-                                                     "Bin Code" = FIELD(Code)));
+            CalcFormula = count("Bin Content" where("Location Code" = field("Location Code"),
+                                                     "Bin Code" = field(Code)));
             Caption = 'No. of Bin Contents';
             Editable = false;
             FieldClass = FlowField;
@@ -80,8 +80,8 @@ tableextension 5407844 "BET FN Bin Ext" extends Bin
         {
 
             BlankZero = true;
-            CalcFormula = Count("Warehouse Shipment Header" WHERE("Location Code" = FIELD("Location Code"),
-                                                                   "BET FN 2MP Pick From Bin" = FIELD(Code)));
+            CalcFormula = count("Warehouse Shipment Header" where("Location Code" = field("Location Code"),
+                                                                   "BET FN 2MP Pick From Bin" = field(Code)));
             Caption = 'No. of Whse. Shpt. Doc. ass.';
             Editable = false;
             FieldClass = FlowField;

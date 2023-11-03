@@ -84,7 +84,7 @@ codeunit 5138708 "BET FN Sales Comment Ln Funcs"
     begin
         IsHandled := false;
         OnBeforeOnInsertEvent(SalesCommentLine_PT, IsHandled);
-        If IsHandled then
+        if IsHandled then
             exit;
         // beterna KWE 08.08.2019
         // Set FN categorization fields on Sales Comment Line

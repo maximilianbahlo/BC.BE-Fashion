@@ -85,7 +85,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// <param name="Item"></param>
     /// <param name="ItemVariant"></param>
     [Obsolete('Pending removal - replaced by procedure CreateFashionDemoItemWithVariants', '20.2')]
-    procedure CreateItemWithDifferentVariantsFNDemo(var Item: Record Item; var ItemVariant: Record "Item Variant"; BrandCode: Code[10]; SeasonCode: Code[10]; ItemCategoryCode: Code[10]; GenProdPostGrp: Code[20]; VATProdPostGrp: Code[20]; VATBusPostGrp: Code[20]; InvtPostGrp: Code[20]; ItemDescription: Text[100]; ItemDescription2: Text[100]; UnitCost: Decimal; PriceInclVAT: Boolean; RetailSalesPrice: Decimal; WSSalesPrice: Decimal; CustomerPriceGroupRetail: Code[10]; CustomerPriceGroupWS: Code[10]; UnitOfMeasure: Code[10]; VendorNo: Code[20]; VendorItemNo: Text[50]; IsIngredient: Boolean; SizeRunCode: Code[10]; ColourCodeArray: Array[10] of Code[35]; CountMax: Integer; IsNOSItem: Boolean; NOSStartingDate: Date; NOSEndingDate: Date; NOSOrderLimitQty: Decimal; NOSPickQty: Decimal)
+    procedure CreateItemWithDifferentVariantsFNDemo(var Item: Record Item; var ItemVariant: Record "Item Variant"; BrandCode: Code[10]; SeasonCode: Code[10]; ItemCategoryCode: Code[10]; GenProdPostGrp: Code[20]; VATProdPostGrp: Code[20]; VATBusPostGrp: Code[20]; InvtPostGrp: Code[20]; ItemDescription: Text[100]; ItemDescription2: Text[100]; UnitCost: Decimal; PriceInclVAT: Boolean; RetailSalesPrice: Decimal; WSSalesPrice: Decimal; CustomerPriceGroupRetail: Code[10]; CustomerPriceGroupWS: Code[10]; UnitOfMeasure: Code[10]; VendorNo: Code[20]; VendorItemNo: Text[50]; IsIngredient: Boolean; SizeRunCode: Code[10]; ColourCodeArray: array[10] of Code[35]; CountMax: Integer; IsNOSItem: Boolean; NOSStartingDate: Date; NOSEndingDate: Date; NOSOrderLimitQty: Decimal; NOSPickQty: Decimal)
     var
         BETFNColour: Record "BET FN Colour";
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
@@ -122,7 +122,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         end;
     end;
 
-    procedure CreateFashionDemoItemWithVariants(var Item: Record Item; var ItemVariant: Record "Item Variant"; BrandCode: Code[10]; SeasonCode: Code[10]; ItemCategoryCode: Code[10]; GenProdPostGrp: Code[20]; VATProdPostGrp: Code[20]; VATBusPostGrp: Code[20]; InvtPostGrp: Code[20]; ItemDescription: Text[100]; ItemDescription2: Text[100]; UnitCost: Decimal; PriceInclVAT: Boolean; RetailSalesPrice: Decimal; WSSalesPrice: Decimal; CustomerPriceGroupRetail: Code[10]; CustomerPriceGroupWS: Code[10]; UnitOfMeasure: Code[10]; VendorNo: Code[20]; VendorItemNo: Text[50]; IsIngredient: Boolean; SizeRunCode: Code[10]; ColourCodeArray: Array[10] of Code[35]; CountMax: Integer; IsNOSItem: Boolean; NOSStartingDate: Date; NOSEndingDate: Date; NOSOrderLimitQty: Decimal; NOSPickQty: Decimal; IdentType: Integer)
+    procedure CreateFashionDemoItemWithVariants(var Item: Record Item; var ItemVariant: Record "Item Variant"; BrandCode: Code[10]; SeasonCode: Code[10]; ItemCategoryCode: Code[10]; GenProdPostGrp: Code[20]; VATProdPostGrp: Code[20]; VATBusPostGrp: Code[20]; InvtPostGrp: Code[20]; ItemDescription: Text[100]; ItemDescription2: Text[100]; UnitCost: Decimal; PriceInclVAT: Boolean; RetailSalesPrice: Decimal; WSSalesPrice: Decimal; CustomerPriceGroupRetail: Code[10]; CustomerPriceGroupWS: Code[10]; UnitOfMeasure: Code[10]; VendorNo: Code[20]; VendorItemNo: Text[50]; IsIngredient: Boolean; SizeRunCode: Code[10]; ColourCodeArray: array[10] of Code[35]; CountMax: Integer; IsNOSItem: Boolean; NOSStartingDate: Date; NOSEndingDate: Date; NOSOrderLimitQty: Decimal; NOSPickQty: Decimal; IdentType: Integer)
     var
         BETFNColour: Record "BET FN Colour";
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
@@ -218,7 +218,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure SetNOSPropertiesFNDemo(var Item: Record Item; IsNOSItem: Boolean; NOSStartingDate: Date; NOSEndingDate: Date; NOSOrderLimitQty: Decimal; NOSPickQty: Decimal)
     begin
-        If IsNOSItem then begin
+        if IsNOSItem then begin
             Item."BET FN NOS" := IsNOSItem;
             Item."BET FN NOS Starting Date" := NOSStartingDate;
             Item."BET FN NOS Ending Date" := NOSEndingDate;

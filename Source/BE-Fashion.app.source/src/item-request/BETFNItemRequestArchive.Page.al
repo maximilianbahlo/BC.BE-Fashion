@@ -197,8 +197,8 @@ page 5232654 "BET FN Item Request Archive"
                 ApplicationArea = All;
                 Caption = 'Lines';
                 SubPageLink = "Document No." = field("No."),
-                            "Doc. No. Occurrence" = FIELD("Doc. No. Occurrence"),
-                            "Version No." = FIELD("Version No.");
+                            "Doc. No. Occurrence" = field("Doc. No. Occurrence"),
+                            "Version No." = field("Version No.");
             }
             group(Archiving)
             {

@@ -43,7 +43,7 @@ table 5232728 "BET FN Shpg Agt Lbl Buf Hdr"
         {
             DataClassification = CustomerContent;
             Caption = 'Shipping Agent Service Code';
-            TableRelation = "Shipping Agent Services".Code WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"));
+            TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("Shipping Agent Code"));
         }
         field(1010; "Shipment Date"; Date)
         {
@@ -325,7 +325,7 @@ table 5232728 "BET FN Shpg Agt Lbl Buf Hdr"
         {
             DataClassification = CustomerContent;
             Caption = 'Own Auth. Code';
-            TableRelation = if ("Own Auth. Type" = CONST(Location)) Location.Code;
+            TableRelation = if ("Own Auth. Type" = const(Location)) Location.Code;
         }
         #region DHL
         field(5079300; "DHL ProductCode"; Code[10])

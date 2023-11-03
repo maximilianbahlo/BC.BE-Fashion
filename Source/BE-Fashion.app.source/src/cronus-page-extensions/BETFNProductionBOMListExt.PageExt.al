@@ -34,18 +34,18 @@ pageextension 5407869 "BET FN Production BOM List Ext" extends "Production BOM L
             part("BET FN Item Picture Part"; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("BET FN Model No");
+                SubPageLink = "No." = field("BET FN Model No");
             }
             part("BET FN Model Assgd Colrs FactB"; "BET FN Model Assgd Colrs FactB")
             {
                 ApplicationArea = All;
-                SubPageLink = "Item No." = FIELD("BET FN Model No");
+                SubPageLink = "Item No." = field("BET FN Model No");
                 Visible = true;
             }
             part("BET FN Model Variants FactB"; "BET FN Model Variants FactB")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("BET FN Model No");
+                SubPageLink = "No." = field("BET FN Model No");
                 Visible = true;
             }
         }

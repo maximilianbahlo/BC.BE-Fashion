@@ -37,43 +37,43 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
         {
             DataClassification = CustomerContent;
             Caption = 'Model Variant';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("BET FN Model No"));
+            TableRelation = "Item Variant".Code where("Item No." = field("BET FN Model No"));
         }
         field(5138663; "BET FN Model Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Model Colour';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("BET FN Model No"));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("BET FN Model No"));
         }
         field(5138664; "BET FN Model Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Model Size Run';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("BET FN Model No"));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("BET FN Model No"));
         }
         field(5138665; "BET FN Model Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Model Size';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Model Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Model Size Run"));
         }
         field(5138666; "BET FN Ingredient Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Comp. Colour';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."));
         }
         field(5138667; "BET FN Ingredient Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Comp. Size Run';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."));
         }
         field(5138668; "BET FN Ingredient Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Comp. Size';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Ingredient Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Ingredient Size Run"));
         }
         field(5138669; "BET FN Base BOM"; Boolean)
         {
@@ -120,7 +120,7 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
         {
             DataClassification = CustomerContent;
             Caption = 'Item Category Code';
-            TableRelation = "Item Category" WHERE("BET FN Ingredient" = CONST(true));
+            TableRelation = "Item Category" where("BET FN Ingredient" = const(true));
         }
         field(5138677; "BET FN Ingredient Vendor No"; Code[20])
         {

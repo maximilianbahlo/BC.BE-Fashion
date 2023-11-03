@@ -40,8 +40,8 @@ table 5079450 "BET FN IN PRICAT Header"
         field(5; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup("BET FN EDI Error Codes Assgd"."Error Description" WHERE("Source Type" = CONST(5079450),
-                                                                                       "Source No." = FIELD("No."),
+            CalcFormula = lookup("BET FN EDI Error Codes Assgd"."Error Description" where("Source Type" = const(5079450),
+                                                                                       "Source No." = field("No."),
                                                                                        "Source Line No." = CONST(0)));
             Caption = 'Error Text';
             Editable = false;
@@ -103,8 +103,8 @@ table 5079450 "BET FN IN PRICAT Header"
         field(5407701; "GLN Participant Name"; Text[100])
         {
 
-            CalcFormula = Lookup("BET FN GLN Participants"."Source Name" WHERE(GLN = FIELD("ID Sender"),
-                                                                         "Source Type" = CONST(Vendor)));
+            CalcFormula = lookup("BET FN GLN Participants"."Source Name" where(GLN = field("ID Sender"),
+                                                                         "Source Type" = const(Vendor)));
             Caption = 'GLN Participant Name';
             Editable = false;
             FieldClass = FlowField;
@@ -112,7 +112,7 @@ table 5079450 "BET FN IN PRICAT Header"
         field(5407702; "Receiver Name"; Text[100])
         {
 
-            CalcFormula = Lookup("BET FN GLN Participants"."Source Name" WHERE(GLN = FIELD("ID Receiver")));
+            CalcFormula = lookup("BET FN GLN Participants"."Source Name" where(GLN = FIELD("ID Receiver")));
             Caption = 'Receiver Name';
             Editable = false;
             FieldClass = FlowField;
@@ -120,7 +120,7 @@ table 5079450 "BET FN IN PRICAT Header"
         field(5407703; "Vendor No."; Code[20])
         {
 
-            CalcFormula = Lookup("BET FN IN PRICAT Line"."Vendor No." WHERE("Document No." = FIELD("No.")));
+            CalcFormula = lookup("BET FN IN PRICAT Line"."Vendor No." where("Document No." = FIELD("No.")));
             Caption = 'Vendor No.';
             Editable = false;
             FieldClass = FlowField;

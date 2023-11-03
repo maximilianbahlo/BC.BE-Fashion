@@ -77,8 +77,8 @@ report 5079443 "BET FN Assembly Order Fashion"
             }
             dataitem("Assembly Line"; "Assembly Line")
             {
-                DataItemLink = "Document Type" = FIELD("Document Type"), "Document No." = FIELD("No.");
-                DataItemTableView = SORTING("Document Type", "Document No.", "Line No.");
+                DataItemLink = "Document Type" = field("Document Type"), "Document No." = field("No.");
+                DataItemTableView = sorting("Document Type", "Document No.", "Line No.");
                 column(Type_AssemblyLine; Type)
                 {
                     IncludeCaption = true;

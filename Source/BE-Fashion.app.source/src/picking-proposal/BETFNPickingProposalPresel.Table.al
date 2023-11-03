@@ -34,9 +34,9 @@ table 5232718 "BET FN Picking Proposal Presel"
         {
             DataClassification = CustomerContent;
             Caption = 'No.';
-            TableRelation = if ("Line Type" = CONST(Customer)) Customer."No."
+            TableRelation = if ("Line Type" = const(Customer)) Customer."No."
             else
-            if ("Line Type" = CONST("Sales Order")) "Sales Header"."No." WHERE("Document Type" = CONST(Order));
+            if ("Line Type" = const("Sales Order")) "Sales Header"."No." where("Document Type" = const(Order));
         }
         field(11; Description; Text[200])
         {
@@ -102,9 +102,9 @@ table 5232718 "BET FN Picking Proposal Presel"
         field(20; "Not complete Allocated"; Boolean)
         {
 
-            CalcFormula = Exist("BET FN Picking Proposal Line" WHERE("Document No." = FIELD("Document No."),
-                                                               "Source No." = FIELD("No."),
-                                                               "Qty. not allocated" = FILTER(> 0)));
+            CalcFormula = exist("BET FN Picking Proposal Line" where("Document No." = field("Document No."),
+                                                               "Source No." = field("No."),
+                                                               "Qty. not allocated" = filter(> 0)));
             Caption = 'Not complete Allocated';
             Editable = false;
             FieldClass = FlowField;
@@ -134,8 +134,8 @@ table 5232718 "BET FN Picking Proposal Presel"
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
-            TableRelation = if ("Line Type" = CONST("Sales Order")) "Ship-to Address".Code WHERE("Customer No." = FIELD("Sell-to Customer No."),
-                                                                                                Code = FIELD("Ship-to Code"));
+            TableRelation = if ("Line Type" = const("Sales Order")) "Ship-to Address".Code where("Customer No." = field("Sell-to Customer No."),
+                                                                                                Code = field("Ship-to Code"));
         }
         field(25; "Shipping Agent"; Code[10])
         {
@@ -205,7 +205,7 @@ table 5232718 "BET FN Picking Proposal Presel"
         field(70; "Blocking Code Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Customer Block Reason".Description WHERE(Code = FIELD("Blocking Code")));
+            CalcFormula = lookup("BET FN Customer Block Reason".Description where(Code = field("Blocking Code")));
             Caption = 'Blocking Code Description';
             Description = 'BEDAV FD 26.01.17 FieldClass + CalcFormula';
             Editable = false;

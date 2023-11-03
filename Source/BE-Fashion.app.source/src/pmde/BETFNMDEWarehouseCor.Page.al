@@ -184,8 +184,8 @@ page 5407716 "BET FN MDE Warehouse Cor"
                 Tooltip = 'Bin Content';
                 Image = BinContent;
                 RunObject = Page "BET FN MDE Bin Content PI";
-                RunPageLink = "Location Code" = FIELD("Location Code"),
-                              "Bin Code" = FIELD("Bin Code");
+                RunPageLink = "Location Code" = field("Location Code"),
+                              "Bin Code" = field("Bin Code");
             }
         }
         area(Promoted)

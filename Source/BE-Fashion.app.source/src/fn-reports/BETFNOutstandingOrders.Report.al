@@ -16,7 +16,7 @@ report 5079360 "BET FN Outstanding Orders"
     {
         dataitem(PurchLine; "Purchase Line")
         {
-            DataItemTableView = SORTING("Document Type", Type, "Buy-from Vendor No.", "No.", "Variant Code", "Location Code", "Item Category Code", "Expected Receipt Date", "BET FN Size Run", "BET FN Size", "BET FN Colour", "BET FN Purchaser Code", "BET FN Due Date") WHERE("Document Type" = CONST(Order), Type = CONST(Item));
+            DataItemTableView = sorting("Document Type", Type, "Buy-from Vendor No.", "No.", "Variant Code", "Location Code", "Item Category Code", "Expected Receipt Date", "BET FN Size Run", "BET FN Size", "BET FN Colour", "BET FN Purchaser Code", "BET FN Due Date") where("Document Type" = const(Order), Type = const(Item));
             RequestFilterFields = "Location Code", "Item Category Code", "BET FN Division", "BET FN Main Waregroup", "Buy-from Vendor No.", "Order Date", "BET FN Purchaser Code", "Document No.";
             column(Sortierung___________CURRENTKEY; 'Sortierung ' + ': ' + CurrentKey())
             {

@@ -47,7 +47,7 @@ table 5079419 "BET FN Posted Advice Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(6; "Vendor Shipment No."; Code[35])
         {
@@ -86,7 +86,7 @@ table 5079419 "BET FN Posted Advice Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Receiving Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(15; "Automatically created"; Boolean)
         {
@@ -103,7 +103,7 @@ table 5079419 "BET FN Posted Advice Header"
         field(17; "Purchaser Name"; Text[100])
         {
 
-            CalcFormula = Lookup("Salesperson/Purchaser".Name WHERE(Code = FIELD("Purchaser Code")));
+            CalcFormula = lookup("Salesperson/Purchaser".Name where(Code = field("Purchaser Code")));
             Caption = 'Purchaser Name';
             Editable = false;
             FieldClass = FlowField;
@@ -129,13 +129,13 @@ table 5079419 "BET FN Posted Advice Header"
         {
             DataClassification = CustomerContent;
             Caption = 'First Order No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
         field(51; "Order Type (variable)"; Code[80])
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Purchase));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -258,7 +258,7 @@ table 5079419 "BET FN Posted Advice Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Posted Advice Line"."Quantity Received" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Posted Advice Line"."Quantity Received" where("Document No." = field("No.")));
             Caption = 'Quantity Received';
             DecimalPlaces = 0 : 2;
             Editable = false;
@@ -280,7 +280,7 @@ table 5079419 "BET FN Posted Advice Header"
         field(75; "Transport Method Desc."; Text[100])
         {
 
-            CalcFormula = Lookup("Transport Method".Description WHERE(Code = FIELD("Transport Method")));
+            CalcFormula = lookup("Transport Method".Description where(Code = field("Transport Method")));
             Caption = 'Transport Method Description';
             Editable = false;
             FieldClass = FlowField;
@@ -309,7 +309,7 @@ table 5079419 "BET FN Posted Advice Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Posted Advice Line"."Missing Qty. in Adv.Finished" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Posted Advice Line"."Missing Qty. in Adv.Finished" where("Document No." = field("No.")));
             Caption = 'Missing Qty. in Advice Finished';
             DecimalPlaces = 0 : 2;
             Editable = false;

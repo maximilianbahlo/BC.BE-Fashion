@@ -18,7 +18,7 @@ report 5407805 "BET FN Transfer Receipt Barc"
     {
         dataitem("Transfer Receipt Header"; "Transfer Receipt Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.", "Transfer-from Code", "Transfer-to Code";
             RequestFilterHeading = 'Transfer Order';
             column(No_TransferReceiptHeader; "No.")
@@ -26,13 +26,13 @@ report 5407805 "BET FN Transfer Receipt Barc"
             }
             dataitem(CopyLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(OutputNo_CopyLoop; Number)
                 {
                 }
                 dataitem(PageLoop; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(DocumentNo_CaptionLbl_PageLoop; DocumentNo_CaptionLbl)
                     {
                     }
@@ -130,7 +130,7 @@ report 5407805 "BET FN Transfer Receipt Barc"
                     dataitem(DimensionLoop1; "Integer")
                     {
                         DataItemLinkReference = "Transfer Receipt Header";
-                        DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                         column(DimText_DimensionLoop1; DimText)
                         {
                         }
@@ -178,9 +178,9 @@ report 5407805 "BET FN Transfer Receipt Barc"
                     }
                     dataitem(TransferReceiptLine1; "Transfer Receipt Line")
                     {
-                        DataItemLink = "Document No." = FIELD("No.");
+                        DataItemLink = "Document No." = field("No.");
                         DataItemLinkReference = "Transfer Receipt Header";
-                        DataItemTableView = SORTING("Item Category Code");
+                        DataItemTableView = sorting("Item Category Code");
                         column(ItemCat_CaptionLbl_TransferReceiptLine1; ItemCat_CaptionLbl)
                         {
                         }
@@ -238,9 +238,9 @@ report 5407805 "BET FN Transfer Receipt Barc"
                     }
                     dataitem(TransferReceiptLine2; "Transfer Receipt Line")
                     {
-                        DataItemLink = "Document No." = FIELD("No.");
+                        DataItemLink = "Document No." = field("No.");
                         DataItemLinkReference = "Transfer Receipt Header";
-                        DataItemTableView = SORTING("Document No.", "Line No.");
+                        DataItemTableView = sorting("Document No.", "Line No.");
                         column(LineNo_TransferReceiptLine2; TransferReceiptLine2."Line No.")
                         {
                         }
@@ -309,7 +309,7 @@ report 5407805 "BET FN Transfer Receipt Barc"
                         }
                         dataitem(DimensionLoop2; "Integer")
                         {
-                            DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                            DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                             column(DimText_DimensionLoop2; DimText)
                             {
                             }

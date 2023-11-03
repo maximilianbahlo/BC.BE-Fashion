@@ -60,7 +60,7 @@ page 5138668 "BET FN Locations Attributes"
                     Enabled = (Rec.Type = Rec.Type::Option);
                     Image = CalculateInventory;
                     RunObject = Page "BET FN Loc Attr Values";
-                    RunPageLink = "Attribute ID" = FIELD(ID);
+                    RunPageLink = "Attribute ID" = field(ID);
                     ToolTip = 'Opens a window in which you can define the values for the selected location attribute.';
                 }
                 action(LocationAttributeTranslations)
@@ -69,7 +69,7 @@ page 5138668 "BET FN Locations Attributes"
                     Caption = 'Translations';
                     Image = Translations;
                     RunObject = Page "BET FN Loc Attr Translations";
-                    RunPageLink = "Attribute ID" = FIELD(ID);
+                    RunPageLink = "Attribute ID" = field(ID);
                     ToolTip = 'Opens a window in which you can define the translations for the selected location attribute.';
                 }
             }

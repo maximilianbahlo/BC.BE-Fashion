@@ -58,7 +58,7 @@ table 5232612 "BET FN Notification Use Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Page No. to Show Rec in NAV';
-            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = CONST(Page));
+            TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Page));
         }
         field(60; "Sender User ID"; Code[50])
         {
@@ -69,7 +69,7 @@ table 5232612 "BET FN Notification Use Setup"
         field(100; "No. of Receipents"; Integer)
         {
 
-            CalcFormula = Count("BET FN Notif Temp Rcpt Assgd" WHERE("Notification Template Code" = FIELD("Notification Template Code")));
+            CalcFormula = count("BET FN Notif Temp Rcpt Assgd" where("Notification Template Code" = field("Notification Template Code")));
             Caption = 'No. of Receipents';
             Editable = false;
             FieldClass = FlowField;
@@ -77,7 +77,7 @@ table 5232612 "BET FN Notification Use Setup"
         field(110; "Notification Template Desc."; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Notification Tmplt Hdr".Description WHERE(Code = FIELD("Notification Template Code")));
+            CalcFormula = Lookup("BET FN Notification Tmplt Hdr".Description where(Code = field("Notification Template Code")));
             Caption = 'Notification Template Desc.';
             Editable = false;
             FieldClass = FlowField;
@@ -85,8 +85,8 @@ table 5232612 "BET FN Notification Use Setup"
         field(120; "Page Name to Show Rec in NAV"; Text[249])
         {
 
-            CalcFormula = Lookup(AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Page),
-                                                                           "Object ID" = FIELD("Page No. to Show Rec in NAV")));
+            CalcFormula = lookup(AllObjWithCaption."Object Caption" where("Object Type" = const(Page),
+                                                                           "Object ID" = field("Page No. to Show Rec in NAV")));
             Caption = 'Page Name to Show Rec in NAV';
             Editable = false;
             FieldClass = FlowField;

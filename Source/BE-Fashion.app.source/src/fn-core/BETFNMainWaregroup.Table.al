@@ -35,7 +35,7 @@ table 5079281 "BET FN Main Waregroup"
         field(4; "Division Description"; Text[30])
         {
 
-            CalcFormula = Lookup("BET FN Division".Description WHERE(Code = FIELD(Division)));
+            CalcFormula = lookup("BET FN Division".Description where(Code = field(Division)));
             Caption = 'Division Description';
             Editable = false;
             FieldClass = FlowField;

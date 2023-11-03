@@ -218,8 +218,8 @@ page 5232693 "BET FN Mobile Item Info"
             {
                 ApplicationArea = All;
                 Caption = 'Picture';
-                SubPageLink = "No." = FIELD("Item No.");
-                SubPageView = SORTING("No.");
+                SubPageLink = "No." = field("Item No.");
+                SubPageView = sorting("No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
@@ -227,14 +227,14 @@ page 5232693 "BET FN Mobile Item Info"
                 ApplicationArea = All;
                 Caption = 'Picture';
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field("Colour Code");
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field("Colour Code");
             }
             part(Control1117300018; "BET FN Assgd Wshg Lbls FactB")
             {
                 ApplicationArea = All;
                 Caption = 'Washing Labels';
-                SubPageLink = "Item No." = FIELD("Item No.");
+                SubPageLink = "Item No." = field("Item No.");
             }
             part(ItemAttributesFactbox; "Item Attributes Factbox")
             {
@@ -390,7 +390,7 @@ page 5232693 "BET FN Mobile Item Info"
                 Image = Card;
                 ToolTip = 'Shows Model Card for the current Item No.';
                 RunObject = Page "BET FN Model Card";
-                RunPageLink = "No." = FIELD("Item No.");
+                RunPageLink = "No." = field("Item No.");
 
                 Promoted = true;
                 PromotedIsBig = true;
@@ -408,7 +408,7 @@ page 5232693 "BET FN Mobile Item Info"
                 ToolTip = 'Shows Item Variants for current Item No.';
                 RunPageMode = View;
                 RunObject = Page "BET FN Item Search Mob. Vrnts.";
-                RunPageLink = "Item No." = FIELD("Item No.");
+                RunPageLink = "Item No." = field("Item No.");
 
                 Promoted = true;
                 PromotedIsBig = true;

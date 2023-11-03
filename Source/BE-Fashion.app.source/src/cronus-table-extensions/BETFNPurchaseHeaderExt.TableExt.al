@@ -77,14 +77,14 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             DataClassification = CustomerContent;
             Caption = 'Attached to Order';
             Editable = false;
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
         field(5079255; "BET FN Supplier Condition"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Supplier Condition';
-            TableRelation = "BET FN Supplier Condition".Code WHERE("Source No." = FIELD("Buy-from Vendor No."),
-                                                             Type = CONST(Vendor));
+            TableRelation = "BET FN Supplier Condition".Code where("Source No." = field("Buy-from Vendor No."),
+                                                             Type = const(Vendor));
 
             trigger OnValidate()
             var
@@ -299,7 +299,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Purchase));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
 
             trigger OnValidate()
             begin
@@ -392,9 +392,9 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         field(5079447; "BET FN Total Quantity Items"; Decimal)
         {
 
-            CalcFormula = Sum("Purchase Line".Quantity WHERE("Document Type" = FIELD("Document Type"),
-                                                              "Document No." = FIELD("No."),
-                                                              Type = CONST(Item)));
+            CalcFormula = sum("Purchase Line".Quantity where("Document Type" = field("Document Type"),
+                                                              "Document No." = field("No."),
+                                                              Type = const(Item)));
             Caption = 'Total Quantity Items';
             DecimalPlaces = 0 : 3;
             Editable = false;
@@ -403,9 +403,9 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         field(5079448; "BET FN Total Outstd Qty Items"; Decimal)
         {
 
-            CalcFormula = Sum("Purchase Line"."Outstanding Quantity" WHERE("Document Type" = FIELD("Document Type"),
-                                                                            "Document No." = FIELD("No."),
-                                                                            Type = CONST(Item)));
+            CalcFormula = sum("Purchase Line"."Outstanding Quantity" where("Document Type" = field("Document Type"),
+                                                                            "Document No." = field("No."),
+                                                                            Type = const(Item)));
             Caption = 'Total Outst. Quantity Items';
             DecimalPlaces = 0 : 3;
             Editable = false;
@@ -430,7 +430,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Shipping Agent Service Code';
-            TableRelation = "Shipping Agent Services".Code WHERE("Shipping Agent Code" = FIELD("BET FN Shipping Agent Code"));
+            TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("BET FN Shipping Agent Code"));
 
             trigger OnValidate()
             var
@@ -506,7 +506,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         field(5079490; "BET FN Payment Terms Desc"; Text[100])
         {
 
-            CalcFormula = Lookup("Payment Terms".Description WHERE(Code = FIELD("Payment Terms Code")));
+            CalcFormula = lookup("Payment Terms".Description where(Code = field("Payment Terms Code")));
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
@@ -514,7 +514,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         field(5079491; "BET FN Shipment Method Desc"; Text[100])
         {
 
-            CalcFormula = Lookup("Shipment Method".Description WHERE(Code = FIELD("Shipment Method Code")));
+            CalcFormula = lookup("Shipment Method".Description where(Code = field("Shipment Method Code")));
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
@@ -522,7 +522,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         field(5079492; "BET FN Payment Method Desc"; Text[100])
         {
 
-            CalcFormula = Lookup("Payment Method".Description WHERE(Code = FIELD("Payment Method Code")));
+            CalcFormula = lookup("Payment Method".Description where(Code = field("Payment Method Code")));
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;
@@ -676,7 +676,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Agency No.';
-            TableRelation = "BET FN Agencies Assigned"."Agency No." WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
+            TableRelation = "BET FN Agencies Assigned"."Agency No." where("Vendor No." = field("Buy-from Vendor No."));
 
             trigger OnValidate()
             var
@@ -690,7 +690,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Factory No.';
-            TableRelation = "BET FN Factories Assigned"."Factory No." WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
+            TableRelation = "BET FN Factories Assigned"."Factory No." where("Vendor No." = field("Buy-from Vendor No."));
 
             trigger OnValidate()
             var
@@ -753,9 +753,9 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Agency City';
-            TableRelation = if ("BET FN Agency Country Rgn Code" = CONST('')) "Post Code".City
+            TableRelation = if ("BET FN Agency Country Rgn Code" = const('')) "Post Code".City
             else
-            if ("BET FN Agency Country Rgn Code" = FILTER(<> '')) "Post Code".City WHERE("Country/Region Code" = FIELD("BET FN Agency Country Rgn Code"));
+            if ("BET FN Agency Country Rgn Code" = filter(<> '')) "Post Code".City where("Country/Region Code" = field("BET FN Agency Country Rgn Code"));
             ValidateTableRelation = false;
             trigger OnValidate()
             var
@@ -769,9 +769,9 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Agency Post Code';
-            TableRelation = if ("BET FN Agency Country Rgn Code" = CONST('')) "Post Code"
+            TableRelation = if ("BET FN Agency Country Rgn Code" = const('')) "Post Code"
             else
-            if ("BET FN Agency Country Rgn Code" = FILTER(<> '')) "Post Code" WHERE("Country/Region Code" = FIELD("BET FN Agency Country Rgn Code"));
+            if ("BET FN Agency Country Rgn Code" = filter(<> '')) "Post Code" where("Country/Region Code" = field("BET FN Agency Country Rgn Code"));
             ValidateTableRelation = false;
             trigger OnValidate()
             var

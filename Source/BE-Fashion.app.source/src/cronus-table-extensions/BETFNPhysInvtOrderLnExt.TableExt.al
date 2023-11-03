@@ -61,7 +61,7 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
             var
@@ -85,7 +85,7 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
 
             trigger OnValidate()
             var
@@ -107,13 +107,13 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
         {
             DataClassification = CustomerContent;
             Caption = 'No. 2';
-            TableRelation = Item WHERE("No. 2" = FIELD("BET FN No 2"));
+            TableRelation = Item where("No. 2" = field("BET FN No 2"));
         }
         field(5079215; "BET FN Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -137,9 +137,9 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            TableRelation = if ("Item No." = FILTER(<> '')) "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."))
+            TableRelation = if ("Item No." = filter(<> '')) "BET FN EAN".Code where("Item No." = field("Item No."))
             else
-            if ("Item No." = FILTER(= '')) "BET FN EAN".Code;
+            if ("Item No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
 
             trigger OnValidate()

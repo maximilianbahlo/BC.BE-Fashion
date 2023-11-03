@@ -239,17 +239,17 @@ table 5079440 "BET FN EDI Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'SLSRPT Journal Name';
-            TableRelation = if ("SLSRPT Jounal Template" = FILTER(<> '')) "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("SLSRPT Jounal Template"))
+            TableRelation = if ("SLSRPT Jounal Template" = filter(<> '')) "Item Journal Batch".Name where("Journal Template Name" = field("SLSRPT Jounal Template"))
             else
-            if ("SLSRPT Jounal Template" = CONST('')) "Item Journal Batch".Name;
+            if ("SLSRPT Jounal Template" = const('')) "Item Journal Batch".Name;
         }
         field(103; "SLSRPT Failure Journal Name"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'SLSRPT Failure Journal Name';
-            TableRelation = if ("SLSRPT Jounal Template" = FILTER(<> '')) "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("SLSRPT Jounal Template"))
+            TableRelation = if ("SLSRPT Jounal Template" = filter(<> '')) "Item Journal Batch".Name where("Journal Template Name" = field("SLSRPT Jounal Template"))
             else
-            if ("SLSRPT Jounal Template" = CONST('')) "Item Journal Batch".Name;
+            if ("SLSRPT Jounal Template" = const('')) "Item Journal Batch".Name;
         }
         field(104; "PRICAT Message Name"; Text[6])
         {
@@ -405,9 +405,9 @@ table 5079440 "BET FN EDI Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'INVRPT Journal Name';
-            TableRelation = if ("INVRPT Journal Template" = FILTER(<> '')) "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("INVRPT Journal Template"))
+            TableRelation = if ("INVRPT Journal Template" = filter(<> '')) "Item Journal Batch".Name where("Journal Template Name" = field("INVRPT Journal Template"))
             else
-            if ("INVRPT Journal Template" = CONST('')) "Item Journal Batch".Name;
+            if ("INVRPT Journal Template" = const('')) "Item Journal Batch".Name;
         }
         field(132; "INVRPT Transfer Document Type"; Code[3])
         {
@@ -429,9 +429,9 @@ table 5079440 "BET FN EDI Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'INVRPT Trans. Journal Name';
-            TableRelation = if ("INVRPT Trans. Journal Template" = FILTER(<> '')) "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("INVRPT Trans. Journal Template"))
+            TableRelation = if ("INVRPT Trans. Journal Template" = filter(<> '')) "Item Journal Batch".Name where("Journal Template Name" = field("INVRPT Trans. Journal Template"))
             else
-            if ("INVRPT Trans. Journal Template" = CONST('')) "Item Journal Batch".Name;
+            if ("INVRPT Trans. Journal Template" = const('')) "Item Journal Batch".Name;
         }
         field(140; "Create Dep.-Order from DESADV"; Boolean)
         {
@@ -467,7 +467,7 @@ table 5079440 "BET FN EDI Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type Consignation';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
         }
         field(147; "Return Reason Consignation"; Code[10])
         {
@@ -490,7 +490,7 @@ table 5079440 "BET FN EDI Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Default EDI Order Type';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
         }
         field(151; "REMADV Message Name"; Text[6])
         {
@@ -592,7 +592,7 @@ table 5079440 "BET FN EDI Setup"
             DataClassification = CustomerContent;
             Caption = 'Def. Order Type Purch. Diff';
             Description = '[consignment] BEDAV CZ 23.02.16';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Purchase));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
         }
         field(173; "OUT SLSRPT Immediately Export"; Boolean)
         {

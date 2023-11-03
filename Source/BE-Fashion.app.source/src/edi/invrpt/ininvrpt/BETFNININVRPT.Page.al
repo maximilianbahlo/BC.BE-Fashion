@@ -106,7 +106,7 @@ page 5079472 "BET FN IN INVRPT"
             part(Control31; "BET FN IN INVRPT Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             group("Header Data")
             {
@@ -372,7 +372,7 @@ page 5079472 "BET FN IN INVRPT"
             part(Control5079235; "BET FN IN INVRPT Stats FactB")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
             }
             systempart(Control1900383207; Links)
             {
@@ -398,8 +398,8 @@ page 5079472 "BET FN IN INVRPT"
                 Tooltip = 'Sales Orders / Return Orders';
                 Image = "Order";
                 RunObject = Page "Sales List";
-                RunPageLink = "BET FN Source Type" = CONST(5079465),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "BET FN Source Type" = const(5079465),
+                              "BET FN Source No" = field("No.");
             }
             action("Posted Shipments")
             {
@@ -408,8 +408,8 @@ page 5079472 "BET FN IN INVRPT"
                 Tooltip = 'Posted Shipments';
                 Image = SalesShipment;
                 RunObject = Page "Posted Sales Shipments";
-                RunPageLink = "BET FN Source Type" = CONST(5079465),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "BET FN Source Type" = const(5079465),
+                              "BET FN Source No" = field("No.");
             }
             action("Posted Sales Invoice")
             {
@@ -418,8 +418,8 @@ page 5079472 "BET FN IN INVRPT"
                 Tooltip = 'Posted Sales Invoice';
                 Image = Invoice;
                 RunObject = Page "Posted Sales Invoices";
-                RunPageLink = "BET FN Source Type" = CONST(5079465),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "BET FN Source Type" = const(5079465),
+                              "BET FN Source No" = field("No.");
             }
             action("Posted Return Receipts")
             {
@@ -428,8 +428,8 @@ page 5079472 "BET FN IN INVRPT"
                 Tooltip = 'Posted Return Receipts';
                 Image = ReturnReceipt;
                 RunObject = Page "Posted Return Receipts";
-                RunPageLink = "BET FN Source Type" = CONST(5079465),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "BET FN Source Type" = const(5079465),
+                              "BET FN Source No" = field("No.");
             }
             action("Posted Credit Memos")
             {
@@ -438,8 +438,8 @@ page 5079472 "BET FN IN INVRPT"
                 Tooltip = 'Posted Credit Memos';
                 Image = CreditMemo;
                 RunObject = Page "Posted Sales Credit Memos";
-                RunPageLink = "BET FN Source Type" = CONST(5079465),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "BET FN Source Type" = const(5079465),
+                              "BET FN Source No" = field("No.");
             }
             action("Phys. Inventory Orders")
             {
@@ -448,8 +448,8 @@ page 5079472 "BET FN IN INVRPT"
                 Tooltip = 'Phys. Inventory Orders';
                 Image = PhysicalInventory;
                 RunObject = Page "Physical Inventory Orders";
-                RunPageLink = "BET FN Source Type" = CONST(5079465),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "BET FN Source Type" = const(5079465),
+                              "BET FN Source No" = field("No.");
             }
             action("Posted Phys. Inventory Orders")
             {
@@ -458,8 +458,8 @@ page 5079472 "BET FN IN INVRPT"
                 Tooltip = 'Posted Phys. Inventory Orders';
                 Image = PhysicalInventoryLedger;
                 RunObject = Page "Posted Phys. Invt. Order List";
-                RunPageLink = "BET FN Source Type" = CONST(5079465),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "BET FN Source Type" = const(5079465),
+                              "BET FN Source No" = field("No.");
             }
             action("&Navigate")
             {

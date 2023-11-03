@@ -223,8 +223,8 @@ page 5079452 "BET FN IN PRICAT List"
                 ToolTip = 'Item Categories';
                 Image = ItemGroup;
                 RunObject = Page "BET FN EDI Item Category Conv";
-                RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
-                RunPageView = SORTING("Vendor No. internal", "Vendor Item Category Code", "BTE Item Category Code", "MODA Item Category Code");
+                RunPageLink = "Vendor No. internal" = field("Vendor No.");
+                RunPageView = sorting("Vendor No. internal", "Vendor Item Category Code", "BTE Item Category Code", "MODA Item Category Code");
                 ShortCutKey = 'Ctrl+3';
             }
             action("&Sizes")
@@ -234,8 +234,8 @@ page 5079452 "BET FN IN PRICAT List"
                 ToolTip = 'Sizes';
                 Image = Segment;
                 RunObject = Page "BET FN EDI Size Conversion";
-                RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
-                RunPageView = SORTING("Vendor No. internal", "Vendor Size Run", "Vendor Size");
+                RunPageLink = "Vendor No. internal" = field("Vendor No.");
+                RunPageView = sorting("Vendor No. internal", "Vendor Size Run", "Vendor Size");
                 ShortCutKey = 'Ctrl+4';
             }
             action("&Brands")
@@ -245,8 +245,8 @@ page 5079452 "BET FN IN PRICAT List"
                 ToolTip = 'Brands';
                 Image = Relationship;
                 RunObject = Page "BET FN EDI Brand Conversion";
-                RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
-                RunPageView = SORTING("Vendor No. internal", "Vendor Brand");
+                RunPageLink = "Vendor No. internal" = field("Vendor No.");
+                RunPageView = sorting("Vendor No. internal", "Vendor Brand");
                 ShortCutKey = 'Ctrl+5';
             }
             action("Seas&ons")
@@ -256,8 +256,8 @@ page 5079452 "BET FN IN PRICAT List"
                 ToolTip = 'Seasons';
                 Image = Calendar;
                 RunObject = Page "BET FN EDI Season Conversion";
-                RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
-                RunPageView = SORTING("Vendor No. internal", "Vendor Season");
+                RunPageLink = "Vendor No. internal" = field("Vendor No.");
+                RunPageView = sorting("Vendor No. internal", "Vendor Season");
                 ShortCutKey = 'Ctrl+6';
             }
             action("&Colours")
@@ -267,8 +267,8 @@ page 5079452 "BET FN IN PRICAT List"
                 ToolTip = 'Colours';
                 Image = Category;
                 RunObject = Page "BET FN EDI Colour Conversion";
-                RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
-                RunPageView = SORTING("Vendor No. internal", "Vendor Colour", "Vendor Colour Text");
+                RunPageLink = "Vendor No. internal" = field("Vendor No.");
+                RunPageView = sorting("Vendor No. internal", "Vendor Colour", "Vendor Colour Text");
                 ShortCutKey = 'Ctrl+7';
             }
         }

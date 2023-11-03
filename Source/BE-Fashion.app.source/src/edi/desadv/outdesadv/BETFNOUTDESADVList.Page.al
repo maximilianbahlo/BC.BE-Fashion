@@ -176,7 +176,7 @@ page 5079498 "BET FN OUT DESADV List"
                 Tooltip = 'OUT VERPAC';
                 Image = List;
                 RunObject = Page "BET FN VERPAC";
-                RunPageLink = "Document No." = FIELD("No.");
+                RunPageLink = "Document No." = field("No.");
             }
         }
         area(Promoted)

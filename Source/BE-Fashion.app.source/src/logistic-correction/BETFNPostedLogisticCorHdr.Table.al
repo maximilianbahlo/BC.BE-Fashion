@@ -36,7 +36,7 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
         {
             DataClassification = CustomerContent;
             Caption = 'Location Code';
-            TableRelation = Location WHERE("BET FN Active" = CONST(true));
+            TableRelation = Location where("BET FN Active" = const(true));
         }
         field(5; "Posting Date"; Date)
         {
@@ -100,21 +100,21 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
             DataClassification = CustomerContent;
             CaptionClass = '1,2,1';
             Caption = 'Shortcut Dimension 1 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
         }
         field(15; "Shortcut Dimension 2 Code"; Code[20])
         {
             DataClassification = CustomerContent;
             CaptionClass = '1,2,2';
             Caption = 'Shortcut Dimension 2 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
         }
         field(50; "Qty. Positive Adjustment"; Decimal)
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Posted Logistic Cor Ln".Quantity WHERE("Document No." = FIELD("No."),
-                                                                            "Entry Type" = CONST("Positive Adjmt.")));
+            CalcFormula = sum("BET FN Posted Logistic Cor Ln".Quantity where("Document No." = field("No."),
+                                                                            "Entry Type" = const("Positive Adjmt.")));
             Caption = 'Qty. Positive Adjustment';
             DecimalPlaces = 0 : 2;
             Editable = false;
@@ -124,8 +124,8 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Posted Logistic Cor Ln".Quantity WHERE("Document No." = FIELD("No."),
-                                                                            "Entry Type" = CONST("Negative Adjmt.")));
+            CalcFormula = sum("BET FN Posted Logistic Cor Ln".Quantity where("Document No." = field("No."),
+                                                                            "Entry Type" = const("Negative Adjmt.")));
             Caption = 'Qty. Negative Adjustment';
             DecimalPlaces = 0 : 2;
             Editable = false;

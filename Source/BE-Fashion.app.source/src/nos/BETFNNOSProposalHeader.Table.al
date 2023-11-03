@@ -44,7 +44,7 @@ table 5079374 "BET FN NOS Proposal Header"
         field(5; "Season Name"; Text[30])
         {
 
-            CalcFormula = Lookup("BET FN Season".Description WHERE(Code = FIELD(Season)));
+            CalcFormula = Lookup("BET FN Season".Description where(Code = field(Season)));
             Caption = 'Season Name';
             Editable = false;
             FieldClass = FlowField;
@@ -80,8 +80,8 @@ table 5079374 "BET FN NOS Proposal Header"
         field(50; "Nos. of Item/Colours"; Integer)
         {
 
-            CalcFormula = Count("BET FN NOS Proposal Line" WHERE("Document No." = FIELD("No."),
-                                                           "Line Type" = CONST(Quantity)));
+            CalcFormula = count("BET FN NOS Proposal Line" where("Document No." = field("No."),
+                                                           "Line Type" = const(Quantity)));
             Caption = 'Nos. of Item/Colours';
             Editable = false;
             FieldClass = FlowField;
@@ -89,8 +89,8 @@ table 5079374 "BET FN NOS Proposal Header"
         field(51; "Total Qantitiy"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN NOS Proposal Line"."Total Quantity" WHERE("Document No." = FIELD("No."),
-                                                                          "Line Type" = CONST(Quantity)));
+            CalcFormula = sum("BET FN NOS Proposal Line"."Total Quantity" where("Document No." = field("No."),
+                                                                          "Line Type" = const(Quantity)));
             Caption = 'Total Qantitiy';
             DecimalPlaces = 0 : 3;
             Editable = false;
@@ -99,8 +99,8 @@ table 5079374 "BET FN NOS Proposal Header"
         field(56; "Unit Cost Amount"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN NOS Proposal Line"."Unit Cost Amount" WHERE("Document No." = FIELD("No."),
-                                                                            "Line Type" = CONST(Quantity)));
+            CalcFormula = sum("BET FN NOS Proposal Line"."Unit Cost Amount" where("Document No." = field("No."),
+                                                                            "Line Type" = const(Quantity)));
             Caption = 'Unit Cost Amount';
             Editable = false;
             FieldClass = FlowField;
@@ -109,7 +109,7 @@ table 5079374 "BET FN NOS Proposal Header"
         {
 
             CalcFormula = Sum("BET FN NOS Proposal Line"."Whole Sales Amount" WHERE("Document No." = FIELD("No."),
-                                                                              "Line Type" = CONST(Quantity)));
+                                                                              "Line Type" = const(Quantity)));
             Caption = 'Whole Sales Amount';
             DecimalPlaces = 2 : 5;
             Description = 'EK des Händlers';
@@ -120,8 +120,8 @@ table 5079374 "BET FN NOS Proposal Header"
         field(58; "Gross Sales Amount"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN NOS Proposal Line"."Gross Sales Amount" WHERE("Document No." = FIELD("No."),
-                                                                              "Line Type" = CONST(Quantity)));
+            CalcFormula = sum("BET FN NOS Proposal Line"."Gross Sales Amount" where("Document No." = field("No."),
+                                                                              "Line Type" = const(Quantity)));
             Caption = 'Gross Sales Amount';
             Editable = false;
             FieldClass = FlowField;

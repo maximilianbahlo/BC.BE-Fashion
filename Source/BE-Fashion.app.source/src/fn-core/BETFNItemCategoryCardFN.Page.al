@@ -237,7 +237,7 @@ page 5079410 "BET FN Item Category Card FN"
                     Tooltip = 'Dimensions';
                     Image = Dimensions;
                     RunObject = Page "Default Dimensions";
-                    RunPageLink = "Table ID" = CONST(5722),
+                    RunPageLink = "Table ID" = const(5722),
                                   "No." = FIELD(Code);
                     Visible = false;
                 }
@@ -248,9 +248,9 @@ page 5079410 "BET FN Item Category Card FN"
                     Tooltip = 'Properties';
                     Image = DimensionSets;
                     RunObject = Page "BET FN Fashion Default Dims";
-                    RunPageLink = "Table ID" = CONST(5722),
+                    RunPageLink = "Table ID" = const(5722),
                                   "No." = FIELD(Code);
-                    RunPageView = SORTING("Table ID", "No.", "Dimension Code");
+                    RunPageView = sorting("Table ID", "No.", "Dimension Code");
                 }
                 action("Size Runs")
                 {
@@ -294,8 +294,8 @@ page 5079410 "BET FN Item Category Card FN"
                         Tooltip = 'NOS Correction Factor';
                         Image = ViewDetails;
                         RunObject = Page "BET FN NOS Correction Factor";
-                        RunPageLink = Division = FIELD(Code);
-                        RunPageView = SORTING(Division, "Main Waregroup", "Item Category Code", "Item No.");
+                        RunPageLink = Division = field(Code);
+                        RunPageView = sorting(Division, "Main Waregroup", "Item Category Code", "Item No.");
                     }
                     action("NOS &Default Quantities")
                     {

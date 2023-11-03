@@ -129,21 +129,21 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 ApplicationArea = All;
                 Provider = PurchLines;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("No."),
-                              "Colour Code" = Field("BET FN Colour");
+                SubPageLink = "Item No." = field("No."),
+                              "Colour Code" = field("BET FN Colour");
             }
             part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
                 Provider = PurchLines;
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
             }
             part("BET FN Approval FactBox"; "Approval FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "Table ID" = CONST(38),
-                              "Document Type" = FIELD("Document Type"),
-                              "Document No." = FIELD("No.");
+                SubPageLink = "Table ID" = const(38),
+                              "Document Type" = field("Document Type"),
+                              "Document No." = field("No.");
                 Visible = false;
             }
         }
@@ -160,9 +160,9 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 Tooltip = 'Consignment Invoice Entries';
                 Image = EntriesList;
                 RunObject = Page "BET FN Consignment Invoice Ent";
-                RunPageLink = "Document Type" = FIELD("Document Type"),
-                                  "Document No." = FIELD("No.");
-                RunPageView = SORTING("Document Type", "Document No.", "Document Line No.", "Line No.");
+                RunPageLink = "Document Type" = field("Document Type"),
+                                  "Document No." = field("No.");
+                RunPageView = sorting("Document Type", "Document No.", "Document Line No.", "Line No.");
             }
         }
 

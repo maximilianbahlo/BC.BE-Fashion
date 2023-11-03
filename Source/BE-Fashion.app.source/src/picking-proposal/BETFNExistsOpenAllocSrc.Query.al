@@ -28,7 +28,7 @@ query 5407695 "BET FN Exists Open Alloc Src"
             dataitem(Picking_Proposal_Header; "BET FN Picking Proposal Header")
             {
                 DataItemLink = "No." = Picking_Proposal_Presel_Det."Document No.";
-                DataItemTableFilter = Status = FILTER(<> Finished);
+                DataItemTableFilter = Status = filter(<> Finished);
                 column(Status; Status)
                 {
                 }

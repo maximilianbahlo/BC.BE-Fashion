@@ -316,7 +316,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
         str: Text;
     begin
         RecRef.GetTable(TempBETFNGenericMatrixCopy);
-        hasInventory := False;
+        hasInventory := false;
 
         for i := 1001 to 1040 do
             if RecRef.FieldExist(i) then begin
@@ -377,7 +377,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
         str: Text;
     begin
         RecRef.GetTable(TempBETFNGenericMatrixCopy);
-        hasAvailability := False;
+        hasAvailability := false;
 
         for i := 1001 to 1040 do
             if RecRef.FieldExist(i) then begin

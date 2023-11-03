@@ -7,7 +7,7 @@ table 5079290 "BET FN Item Request Line Arch"
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';
-            TableRelation = "BET FN Item Request Head Arch"."No." Where("Version No." = Field("Version No."));
+            TableRelation = "BET FN Item Request Head Arch"."No." where("Version No." = field("Version No."));
         }
         field(2; "Line No."; Integer)
         {

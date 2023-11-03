@@ -130,8 +130,8 @@ page 5079322 "BET FN Label Print Job Subpage"
                     Caption = 'Item Tracking Lines';
                     Image = ItemTrackingLines;
                     RunObject = Page "BET FN Label Prt Job Trkg Lns";
-                    RunPageLink = "Document No." = FIELD("Document No."),
-                                  "Document Line No." = FIELD("Line No.");
+                    RunPageLink = "Document No." = field("Document No."),
+                                  "Document Line No." = field("Line No.");
                     ToolTip = 'Item Tracking Lines';
                 }
             }

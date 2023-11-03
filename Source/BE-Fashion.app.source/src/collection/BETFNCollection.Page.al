@@ -73,13 +73,13 @@ page 5138726 "BET FN Collection"
             {
                 ApplicationArea = All;
                 Caption = 'Inits';
-                SubPageLink = "Collection No." = FIELD("No.");
+                SubPageLink = "Collection No." = field("No.");
             }
             part(ItemSub; "BET FN Collection Ln Item Subp")
             {
                 ApplicationArea = All;
                 Caption = 'Prototypes';
-                SubPageLink = "BET FN Collection" = FIELD("No.");
+                SubPageLink = "BET FN Collection" = field("No.");
             }
             group(Details)
             {
@@ -125,7 +125,7 @@ page 5138726 "BET FN Collection"
                     Tooltip = 'Show Collection Delivery Terms';
                     Image = Calendar;
                     RunObject = Page "BET FN Collection Delivery Tms";
-                    RunPageLink = "Collection Code" = FIELD("No.");
+                    RunPageLink = "Collection Code" = field("No.");
                 }
                 action("Status Controlling")
                 {

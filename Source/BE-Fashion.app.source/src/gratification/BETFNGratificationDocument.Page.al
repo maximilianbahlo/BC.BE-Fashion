@@ -113,8 +113,8 @@ page 5079244 "BET FN Gratification Document"
             part(SubForm; "BET FN Gratification Lns Subp")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
-                SubPageView = SORTING("Document No.", "Contact No.");
+                SubPageLink = "Document No." = field("No.");
+                SubPageView = sorting("Document No.", "Contact No.");
             }
         }
         area(factboxes)
@@ -146,8 +146,8 @@ page 5079244 "BET FN Gratification Document"
                     Tooltip = 'Gratification Steps';
                     Image = View;
                     RunObject = Page "BET FN Gratification";
-                    RunPageLink = Type = CONST(Contact),
-                                  Code = FIELD("No.");
+                    RunPageLink = Type = const(Contact),
+                                  Code = field("No.");
                 }
             }
             group(Documents)
@@ -160,7 +160,7 @@ page 5079244 "BET FN Gratification Document"
                     Tooltip = 'Posted Gratification Document';
                     Image = PostedVoucherGroup;
                     RunObject = Page "BET FN Posted Grat Doc";
-                    RunPageLink = "Source Document No." = FIELD("No.");
+                    RunPageLink = "Source Document No." = field("No.");
                 }
             }
         }

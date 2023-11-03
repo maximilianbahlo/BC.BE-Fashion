@@ -46,10 +46,10 @@ table 5407710 "BET FN EDI Export Handler"
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
-            TableRelation = if ("Source Type" = CONST(38)) "Purchase Header"."No." WHERE("Document Type" = FIELD("Source Subtype"),
-                                                                                        "No." = FIELD("Source No."))
+            TableRelation = if ("Source Type" = const(38)) "Purchase Header"."No." where("Document Type" = field("Source Subtype"),
+                                                                                        "No." = field("Source No."))
             else
-            if ("Source Type" = CONST(36)) "Sales Header"."No." WHERE("Document Type" = FIELD("EDI Source Subtype"));
+            if ("Source Type" = const(36)) "Sales Header"."No." where("Document Type" = field("EDI Source Subtype"));
         }
         field(7; "EDI Source Type"; Integer)
         {
@@ -76,8 +76,8 @@ table 5407710 "BET FN EDI Export Handler"
         field(1001; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup("BET FN EDI Error Codes Assgd"."Error Description" WHERE("Source Type" = CONST(5407710),
-                                                                                       "Source Line No." = FIELD("Entry No.")));
+            CalcFormula = lookup("BET FN EDI Error Codes Assgd"."Error Description" where("Source Type" = const(5407710),
+                                                                                       "Source Line No." = field("Entry No.")));
             Caption = 'Error Text';
             Editable = false;
             FieldClass = FlowField;

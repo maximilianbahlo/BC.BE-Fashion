@@ -24,7 +24,7 @@ table 5407605 "BET FN In Season Item Trkg"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'beterna FD 04.09.18 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(4; "Location Code"; Code[10])
         {

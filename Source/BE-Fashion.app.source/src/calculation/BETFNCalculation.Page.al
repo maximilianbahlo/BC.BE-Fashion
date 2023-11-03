@@ -13,7 +13,7 @@ page 5138673 "BET FN Calculation"
     PageType = Document;
     PopulateAllFields = true;
     SourceTable = "BET FN Calculation Header";
-    SourceTableView = SORTING("Item No.", Season);
+    SourceTableView = sorting("Item No.", Season);
     UsageCategory = None;
 
     layout
@@ -139,13 +139,13 @@ page 5138673 "BET FN Calculation"
             {
                 ApplicationArea = All;
                 Caption = 'Calculation BOM';
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
             }
             part(Subform; "BET FN Calculation Lines Subp")
             {
                 ApplicationArea = All;
                 Caption = 'Surcharges';
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
             }
             group(Alternatives)
             {

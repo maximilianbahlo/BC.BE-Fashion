@@ -46,10 +46,10 @@ table 5407722 "BET FN IN ORDERS Header Arch"
         field(5; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup("BET FN EDI Error Codes  Arch"."Error Description" WHERE("Source Type" = CONST(5079456),
-                                                                                           "Source No." = FIELD("No."),
-                                                                                           "Source Line No." = CONST(0),
-                                                                                           "Version No." = FIELD("Version No.")));
+            CalcFormula = lookup("BET FN EDI Error Codes  Arch"."Error Description" where("Source Type" = const(5079456),
+                                                                                           "Source No." = field("No."),
+                                                                                           "Source Line No." = const(0),
+                                                                                           "Version No." = field("Version No.")));
             Caption = 'Error Text';
             Description = 'beterna BL 16.03.2017 CalcFormula ang.';
             Editable = false;
@@ -69,7 +69,7 @@ table 5407722 "BET FN IN ORDERS Header Arch"
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = FIELD("Document Type"));
+            TableRelation = "Sales Header"."No." where("Document Type" = field("Document Type"));
         }
         field(9; "Document Creation Date"; Date)
         {
@@ -134,7 +134,7 @@ table 5407722 "BET FN IN ORDERS Header Arch"
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
-            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("Sell-to Customer No."));
+            TableRelation = "Ship-to Address".Code where("Customer No." = field("Sell-to Customer No."));
         }
         field(107; "Currency Code (internal)"; Code[10])
         {
@@ -151,7 +151,7 @@ table 5407722 "BET FN IN ORDERS Header Arch"
         field(109; "EDI Partner Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN EDI Partner".Description WHERE(Code = FIELD("EDI Partner Code")));
+            CalcFormula = lookup("BET FN EDI Partner".Description where(Code = field("EDI Partner Code")));
             Caption = 'EDI Partner Description';
             Description = 'BEDAV BL 05.04.2016';
             Editable = false;
@@ -174,7 +174,7 @@ table 5407722 "BET FN IN ORDERS Header Arch"
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
             Description = 'BEDAV BL 07.04.2016';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
         }
         field(1001; "Record Key"; Text[6])
         {

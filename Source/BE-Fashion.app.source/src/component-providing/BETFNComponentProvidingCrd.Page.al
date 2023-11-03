@@ -75,7 +75,7 @@ page 5407834 "BET FN Component Providing Crd"
             {
                 ApplicationArea = All;
                 Editable = not Rec."Providing Registered";
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
         }
     }
@@ -166,8 +166,8 @@ page 5407834 "BET FN Component Providing Crd"
                 Tooltip = 'Transfer Orders';
                 Image = TransferOrder;
                 RunObject = Page "Transfer Orders";
-                RunPageLink = "BET FN Source Type" = CONST(5407832),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "BET FN Source Type" = const(5407832),
+                              "BET FN Source No" = field("No.");
             }
             action("S&hipments")
             {
@@ -175,8 +175,8 @@ page 5407834 "BET FN Component Providing Crd"
                 Caption = 'Shipments';
                 Image = Shipment;
                 RunObject = Page "Posted Transfer Shipments";
-                RunPageLink = "BET FN Source Type" = CONST(5407832),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "BET FN Source Type" = const(5407832),
+                              "BET FN Source No" = field("No.");
                 ToolTip = 'View related posted transfer shipments.';
             }
             action("Re&ceipts")
@@ -185,8 +185,8 @@ page 5407834 "BET FN Component Providing Crd"
                 Caption = 'Receipts';
                 Image = PostedReceipts;
                 RunObject = Page "Posted Transfer Receipts";
-                RunPageLink = "BET FN Source Type" = CONST(5407832),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "BET FN Source Type" = const(5407832),
+                              "BET FN Source No" = field("No.");
                 ToolTip = 'View related posted transfer receipts.';
             }
             action(SalesInv)
@@ -196,7 +196,7 @@ page 5407834 "BET FN Component Providing Crd"
                 Tooltip = 'Open the list of posted sales credit memos.';
                 Image = ItemInvoice;
                 RunObject = Page "Posted Sales Invoices";
-                RunPageLink = "BET FN Component Prov Doc No" = FIELD("No.");
+                RunPageLink = "BET FN Component Prov Doc No" = field("No.");
             }
         }
         area(Promoted)

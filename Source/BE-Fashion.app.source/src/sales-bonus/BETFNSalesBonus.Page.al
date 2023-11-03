@@ -50,7 +50,7 @@ page 5079347 "BET FN Sales Bonus"
                     ToolTip = 'Item';
                     Image = ViewPage;
                     RunObject = Page "BET FN Sales Bonus Item";
-                    RunPageLink = "Bonus Code" = FIELD(Code);
+                    RunPageLink = "Bonus Code" = field(Code);
                 }
             }
         }

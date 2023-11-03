@@ -138,11 +138,11 @@ page 5079428 "BET FN Prod BOM Variant"
             part(ProdBOMLine; "BET FN Prod BOM Variant Subp")
             {
                 ApplicationArea = All;
-                SubPageLink = "Production BOM No." = FIELD("No."),
-                              "BET FN Model Variant" = FIELD(FILTER("BET FN Model Variant Filter")),
-                              "BET FN Model Colour" = FIELD(FILTER("BET FN Model Colour Filter")),
-                              "BET FN Model Size Run" = FIELD(FILTER("BET FN Model Size Run Filter")),
-                              "BET FN Model Size" = FIELD(FILTER("BET FN Model Size Filter"));
+                SubPageLink = "Production BOM No." = field("No."),
+                              "BET FN Model Variant" = field(filter("BET FN Model Variant Filter")),
+                              "BET FN Model Colour" = field(filter("BET FN Model Colour Filter")),
+                              "BET FN Model Size Run" = field(filter("BET FN Model Size Run Filter")),
+                              "BET FN Model Size" = field(filter("BET FN Model Size Filter"));
             }
         }
         area(factboxes)
@@ -150,8 +150,8 @@ page 5079428 "BET FN Prod BOM Variant"
             part("<Item Picture Part>"; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("BET FN Model No");
-                SubPageView = SORTING("No.");
+                SubPageLink = "No." = field("BET FN Model No");
+                SubPageView = sorting("No.");
             }
             systempart(Control5079201; Links)
             {
@@ -180,8 +180,8 @@ page 5079428 "BET FN Prod BOM Variant"
                     ToolTip = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Manufacturing Comment Sheet";
-                    RunPageLink = "Table Name" = CONST("Production BOM Header"),
-                                  "No." = FIELD("No.");
+                    RunPageLink = "Table Name" = const("Production BOM Header"),
+                                  "No." = field("No.");
                 }
             }
         }

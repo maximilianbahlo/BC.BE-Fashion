@@ -107,9 +107,9 @@ page 5079453 "BET FN OUT PRICAT"
             {
                 ApplicationArea = All;
                 Editable = false;
-                SubPageLink = "Document No." = FIELD("No.");
-                SubPageView = SORTING("Document No.", "Line No.")
-                              ORDER(Ascending);
+                SubPageLink = "Document No." = field("No.");
+                SubPageView = sorting("Document No.", "Line No.")
+                              order(ascending);
             }
         }
         area(factboxes)

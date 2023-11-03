@@ -106,8 +106,8 @@ page 5079486 "BET FN OUT ORDRSP"
             {
                 ApplicationArea = All;
                 Editable = false;
-                SubPageLink = "Document No." = FIELD("No.");
-                SubPageView = SORTING("Document No.", "Line No.");
+                SubPageLink = "Document No." = field("No.");
+                SubPageView = sorting("Document No.", "Line No.");
             }
         }
         area(factboxes)

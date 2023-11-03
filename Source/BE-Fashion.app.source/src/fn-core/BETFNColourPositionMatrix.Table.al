@@ -22,7 +22,7 @@ table 5138672 "BET FN Colour Position Matrix"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = field("Item No."));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -114,9 +114,9 @@ table 5138672 "BET FN Colour Position Matrix"
         {
 
             BlankZero = true;
-            CalcFormula = Count("BET FN Colour Position Mtx Txt" WHERE("Item No." = FIELD("Item No."),
-                                                                     Colour = FIELD(Colour),
-                                                                     "Colour Postion Matrix Line No." = FIELD("Line No.")));
+            CalcFormula = Count("BET FN Colour Position Mtx Txt" where("Item No." = field("Item No."),
+                                                                     Colour = field(Colour),
+                                                                     "Colour Postion Matrix Line No." = field("Line No.")));
             Caption = 'No. of Textlines';
             Editable = false;
             FieldClass = FlowField;

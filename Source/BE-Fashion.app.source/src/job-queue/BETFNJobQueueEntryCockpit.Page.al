@@ -15,7 +15,7 @@ page 5079442 "BET FN Job Queue Entry Cockpit"
     SourceTable = "BET FN Job Queue Entry Cockpit";
     UsageCategory = None;
     SourceTableTemporary = true;
-    SourceTableView = SORTING("Job Queue Category Code");
+    SourceTableView = sorting("Job Queue Category Code");
 
     layout
     {

@@ -40,7 +40,7 @@ table 5079250 "BET FN Item Category Vendor"
         field(3; "Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;

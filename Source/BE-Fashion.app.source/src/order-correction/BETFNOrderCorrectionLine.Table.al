@@ -91,7 +91,7 @@ table 5079262 "BET FN Order Correction Line"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             begin
@@ -103,7 +103,7 @@ table 5079262 "BET FN Order Correction Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             begin
@@ -115,7 +115,7 @@ table 5079262 "BET FN Order Correction Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
 
             trigger OnValidate()
             begin
@@ -127,7 +127,7 @@ table 5079262 "BET FN Order Correction Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
             begin
@@ -147,8 +147,8 @@ table 5079262 "BET FN Order Correction Line"
         field(16; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD(Colour)));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
@@ -188,7 +188,7 @@ table 5079262 "BET FN Order Correction Line"
             DataClassification = CustomerContent;
             Caption = 'Substitute Colour';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Substitute Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Substitute Item No."));
 
             trigger OnValidate()
             begin
@@ -199,7 +199,7 @@ table 5079262 "BET FN Order Correction Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Substitute Size Run';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Substitute Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Substitute Item No."));
 
             trigger OnValidate()
             begin
@@ -210,7 +210,7 @@ table 5079262 "BET FN Order Correction Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Substitute Size';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Substitute Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Substitute Size Run"));
 
             trigger OnValidate()
             begin
@@ -221,7 +221,7 @@ table 5079262 "BET FN Order Correction Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Substitute Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Substitute Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Substitute Item No."));
 
             trigger OnValidate()
             begin
@@ -241,8 +241,8 @@ table 5079262 "BET FN Order Correction Line"
         field(26; "Substitute Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Substitute Item No."),
-                                                                                "Colour Code" = FIELD("Substitute Colour")));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Substitute Item No."),
+                                                                                "Colour Code" = field("Substitute Colour")));
             Caption = 'Substitute Colour Description';
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;

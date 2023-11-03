@@ -21,8 +21,8 @@ page 5407763 "BET FN EDI Unmapped Info"
                     Tooltip = 'Specifies the number of Unmapped Item Categories.';
                     Caption = 'Unmapped Item Categories';
                     LookupPageID = "BET FN EDI Item Category Conv";
-                    TableRelation = "BET FN EDI Item Category Conv" WHERE("Vendor No. internal" = FIELD("Source No."),
-                                                                          "Item Category Code" = CONST(''));
+                    TableRelation = "BET FN EDI Item Category Conv" where("Vendor No. internal" = field("Source No."),
+                                                                          "Item Category Code" = const(''));
                 }
                 field("Unmapped Sizes"; UnmappedSizes_G)
                 {
@@ -30,8 +30,8 @@ page 5407763 "BET FN EDI Unmapped Info"
                     Tooltip = 'Specifies the number of Unmapped Sizes.';
                     Caption = 'Unmapped Sizes';
                     LookupPageID = "BET FN EDI Size Conversion";
-                    TableRelation = "BET FN EDI Size Conversion" WHERE("Vendor No. internal" = FIELD("Source No."),
-                                                                 "Size (internal)" = CONST(''));
+                    TableRelation = "BET FN EDI Size Conversion" where("Vendor No. internal" = field("Source No."),
+                                                                 "Size (internal)" = const(''));
                 }
                 field("Unmapped Seasons"; UnmappedSeasons_G)
                 {
@@ -39,8 +39,8 @@ page 5407763 "BET FN EDI Unmapped Info"
                     Tooltip = 'Specifies the number of Unmapped Seasons.';
                     Caption = 'Unmapped Seasons';
                     LookupPageID = "BET FN EDI Season Conversion";
-                    TableRelation = "BET FN EDI Season Conversion" WHERE("Vendor No. internal" = FIELD("Source No."),
-                                                                   "Season (internal)" = CONST(''));
+                    TableRelation = "BET FN EDI Season Conversion" where("Vendor No. internal" = field("Source No."),
+                                                                   "Season (internal)" = const(''));
                 }
                 field("Unmapped Brands"; UnmappedBrands_G)
                 {
@@ -48,8 +48,8 @@ page 5407763 "BET FN EDI Unmapped Info"
                     Tooltip = 'Specifies the number of Unmapped Brands.';
                     Caption = 'Unmapped Brands';
                     LookupPageID = "BET FN EDI Brand Conversion";
-                    TableRelation = "BET FN EDI Brand Conversion" WHERE("Vendor No. internal" = FIELD("Source No."),
-                                                                  "Brand (internal)" = CONST(''));
+                    TableRelation = "BET FN EDI Brand Conversion" where("Vendor No. internal" = field("Source No."),
+                                                                  "Brand (internal)" = const(''));
                 }
                 field("Unmapped Colours"; UnmappedColours_G)
                 {
@@ -57,8 +57,8 @@ page 5407763 "BET FN EDI Unmapped Info"
                     Tooltip = 'Specifies the number of Unmapped Colours.';
                     Caption = 'Unmapped Colours';
                     LookupPageID = "BET FN EDI Colour Conversion";
-                    TableRelation = "BET FN EDI Colour Conversion" WHERE("Vendor No. internal" = FIELD("Source No."),
-                                                                   "Colour (internal)" = CONST(''));
+                    TableRelation = "BET FN EDI Colour Conversion" where("Vendor No. internal" = field("Source No."),
+                                                                   "Colour (internal)" = const(''));
                 }
             }
         }

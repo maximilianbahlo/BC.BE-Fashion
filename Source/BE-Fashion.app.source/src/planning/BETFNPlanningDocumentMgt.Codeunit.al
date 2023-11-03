@@ -2711,7 +2711,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                         if BufferIsValid(PlanDocLevelBuffer_LT, PlanView_LT, PlanDoc_PT, PlanDocLevel_LT) then begin
 
                                             //### View einfügen
-                                            InsertAdditionalView(PlanView_LT, PlanDocLevelBuffer_LT, 0D, TRUE, LastDatePlan_L);
+                                            InsertAdditionalView(PlanView_LT, PlanDocLevelBuffer_LT, 0D, true, LastDatePlan_L);
                                             if PlanDocLevel_LT."Activate Date Level" then begin
                                                 Date_LT.Reset();
                                                 Date_LT.SetRange("Period Type", PlanDoc_PT."Date Unit");
@@ -2740,8 +2740,8 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                                             firstmonth_L := false;
                                                         until Date_LT.Next() = 0;
                                                 end else begin
-                                                    InsertIntoPlanningValueCube(PlanView_LT, PlanDocLevelBuffer_LT, 0D, TRUE, 0D, PlanCubeEntryNo_L);
-                                                    InsertIntoReferenceValueCube(PlanView_LT, PlanDocLevelBuffer_LT, 0D, TRUE, 0D, PlanCubeEntryNo_L);
+                                                    InsertIntoPlanningValueCube(PlanView_LT, PlanDocLevelBuffer_LT, 0D, true, 0D, PlanCubeEntryNo_L);
+                                                    InsertIntoReferenceValueCube(PlanView_LT, PlanDocLevelBuffer_LT, 0D, true, 0D, PlanCubeEntryNo_L);
                                                 end;
 
                                         end;
@@ -2858,7 +2858,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         if not PlanDoc_LT.Isempty then
             exit;
 
-        CopyPlanningDocument(PlanDoc_PT, FALSE, TRUE);
+        CopyPlanningDocument(PlanDoc_PT, false, true);
     end;
 
     procedure CopyPlanningDocument(PlanDocSrc_PT: Record "BET FN Planning Document"; UseConfirm_P: Boolean; CreateForecast_P: Boolean): Code[20]

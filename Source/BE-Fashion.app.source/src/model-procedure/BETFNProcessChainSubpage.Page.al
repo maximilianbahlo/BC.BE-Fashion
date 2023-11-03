@@ -15,7 +15,7 @@ page 5232648 "BET FN Process Chain Subpage"
     InsertAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN Model Procedure Line";
-    SourceTableView = SORTING("Process Chain No.", "Item No.", "Line No.");
+    SourceTableView = sorting("Process Chain No.", "Item No.", "Line No.");
 
     layout
     {
@@ -158,7 +158,7 @@ page 5232648 "BET FN Process Chain Subpage"
                 Tooltip = 'Employee Card';
                 Image = Employee;
                 RunObject = Page "Salesperson/Purchaser Card";
-                RunPageLink = Code = FIELD(Responsibility);
+                RunPageLink = Code = field(Responsibility);
             }
             action("Create Order")
             {
@@ -167,9 +167,9 @@ page 5232648 "BET FN Process Chain Subpage"
                 Tooltip = 'Create Order';
                 Image = MakeOrder;
                 RunObject = Page "BET FN Model Procedure Card";
-                RunPageLink = "Item No." = FIELD("Item No."),
-                              "Line No." = FIELD("Line No.");
-                RunPageView = SORTING("Item No.", "Line No.");
+                RunPageLink = "Item No." = field("Item No."),
+                              "Line No." = field("Line No.");
+                RunPageView = sorting("Item No.", "Line No.");
             }
         }
     }

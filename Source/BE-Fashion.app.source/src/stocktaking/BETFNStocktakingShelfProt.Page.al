@@ -72,8 +72,8 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
             part(Subform; "BET FN Stock Shlf Prot Ln")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
-                SubPageView = SORTING("Document No.", "Shelf/Bin No.");
+                SubPageLink = "Document No." = field("No.");
+                SubPageView = sorting("Document No.", "Shelf/Bin No.");
             }
         }
         area(factboxes)

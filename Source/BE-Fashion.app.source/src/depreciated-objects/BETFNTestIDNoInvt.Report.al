@@ -14,7 +14,7 @@ report 5079378 "BET FN Test ID No Invt"
     {
         dataitem("Item Ledger Entry"; "Item Ledger Entry")
         {
-            DataItemTableView = SORTING("Entry Type", "Posting Date", "Location Code", "Item No.", "Variant Code") WHERE("Entry Type" = FILTER(Sale | Transfer | "Negative Adjmt."), "Serial No." = FILTER(<> ''));
+            DataItemTableView = sorting("Entry Type", "Posting Date", "Location Code", "Item No.", "Variant Code") where("Entry Type" = filter(Sale | Transfer | "Negative Adjmt."), "Serial No." = filter(<> ''));
             RequestFilterFields = "Posting Date";
             column(USERID; UserId())
             {

@@ -82,10 +82,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             {
                 ApplicationArea = All;
                 Provider = PurchLines;
-                SubPageLink = "Document Type" = FIELD("Document Type"),
-                              "Document No." = FIELD("Document No."),
-                              "Document Line No." = FIELD("Line No.");
-                SubPageView = SORTING("Document Type", "Document No.", "Document Line No.", "Line No.");
+                SubPageLink = "Document Type" = field("Document Type"),
+                              "Document No." = field("Document No."),
+                              "Document Line No." = field("Line No.");
+                SubPageView = sorting("Document Type", "Document No.", "Document Line No.", "Line No.");
                 Visible = ProductionSubVisibile_G;
             }
         }
@@ -357,8 +357,8 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             {
                 ApplicationArea = All;
                 Provider = PurchLines;
-                SubPageLink = "No." = FIELD("No.");
-                SubPageView = SORTING("No.");
+                SubPageLink = "No." = field("No.");
+                SubPageView = sorting("No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
@@ -366,8 +366,8 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 ApplicationArea = All;
                 Provider = PurchLines;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("No."),
-                              "Colour Code" = Field("BET FN Colour");
+                SubPageLink = "Item No." = field("No."),
+                              "Colour Code" = field("BET FN Colour");
             }
             part("BET FN ICDS Factbox"; "BET FN ICDS Factbox")
             {
@@ -461,10 +461,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Tooltip = 'Receipt Lines';
                 Image = ReceiptLines;
                 RunObject = Page "Whse. Receipt Lines";
-                RunPageLink = "Source Type" = CONST(39),
-                                  "Source Subtype" = FIELD("Document Type"),
-                                  "Source No." = FIELD("No.");
-                RunPageView = SORTING("Source Type", "Source Subtype", "Source No.", "Source Line No.");
+                RunPageLink = "Source Type" = const(39),
+                                  "Source Subtype" = field("Document Type"),
+                                  "Source No." = field("No.");
+                RunPageView = sorting("Source Type", "Source Subtype", "Source No.", "Source Line No.");
             }
         }
 
@@ -512,8 +512,8 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Tooltip = 'Ident Nos.';
                 Image = NumberGroup;
                 RunObject = Page "BET FN Identification Nos Lt";
-                RunPageLink = "Document No." = FIELD("No.");
-                RunPageView = SORTING("Document No.");
+                RunPageLink = "Document No." = field("No.");
+                RunPageView = sorting("Document No.");
                 Visible = false;
             }
             action("BET FN Label Print Jobs")
@@ -523,8 +523,8 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Image = PrintChecklistReport;
                 RunObject = Page "BET FN Label Print Jobs";
                 RunPageLink = "Source Type" = CONST(38),
-                                  "Source Subtype" = CONST(1),
-                                  "Source No." = FIELD("No.");
+                                  "Source Subtype" = const(1),
+                                  "Source No." = field("No.");
                 ToolTip = 'Shows all label print jobs that were created from this purchase order.';
             }
             action("BET FN OUT ORDERS")
@@ -534,10 +534,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Tooltip = 'OUT ORDERS';
                 Image = Document;
                 RunObject = Page "BET FN EDI Export Handler List";
-                RunPageLink = "Source Type" = CONST(38),
-                                  "Source Subtype" = FIELD("Document Type"),
-                                  "Source No." = FIELD("No.");
-                RunPageView = SORTING("Source No.", "Source Type", "Source Subtype");
+                RunPageLink = "Source Type" = const(38),
+                                  "Source Subtype" = field("Document Type"),
+                                  "Source No." = field("No.");
+                RunPageView = sorting("Source No.", "Source Type", "Source Subtype");
             }
             action("BET FN Advices2")
             {
@@ -546,8 +546,8 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Tooltip = 'Advices';
                 Image = ViewOrder;
                 RunObject = Page "BET FN Advice List";
-                RunPageLink = "First Order No." = FIELD("No.");
-                RunPageView = SORTING("No.");
+                RunPageLink = "First Order No." = field("No.");
+                RunPageView = sorting("No.");
             }
             action("BET FN Advices")
             {
@@ -556,8 +556,8 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Tooltip = 'Posted Advices';
                 Image = ViewPostedOrder;
                 RunObject = Page "BET FN Posted Advice List";
-                RunPageLink = "First Order No." = FIELD("No.");
-                RunPageView = SORTING("No.");
+                RunPageLink = "First Order No." = field("No.");
+                RunPageView = sorting("No.");
             }
             action("BET FN Quality Check Documents")
             {
@@ -566,7 +566,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Tooltip = 'Quality Checks';
                 Image = Documents;
                 RunObject = Page "BET FN Quality Checksum";
-                RunPageLink = "Order No." = FIELD("No.");
+                RunPageLink = "Order No." = field("No.");
             }
             action("BET FN Component Providings")
             {
@@ -599,10 +599,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Tooltip = 'Distribution Entries';
                 Image = Entries;
                 RunObject = Page "BET FN Distribution Entry List";
-                RunPageLink = "Source Type" = CONST(39),
-                                "Source Subtype" = FIELD("Document Type"),
-                                "Source No." = FIELD("No.");
-                RunPageView = SORTING("Source No.", "Source Type", "Distribution No.");
+                RunPageLink = "Source Type" = const(39),
+                                "Source Subtype" = field("Document Type"),
+                                "Source No." = field("No.");
+                RunPageView = sorting("Source No.", "Source Type", "Distribution No.");
             }
         }
 
@@ -896,7 +896,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Tooltip = 'Order Splits';
                 Image = ShowList;
                 RunObject = Page "BET FN Purchase Order Split Lt";
-                RunPageLink = "Source Document No." = FIELD("No.");
+                RunPageLink = "Source Document No." = field("No.");
             }
             action("BET FN Splited Purchase Orders")
             {
@@ -905,7 +905,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Tooltip = 'Show the attached purchase split orders for this purchase order.';
                 Image = ShowList;
                 RunObject = Page "Purchase Order List";
-                RunPageLink = "BET FN Attached To Order" = FIELD("No.");
+                RunPageLink = "BET FN Attached To Order" = field("No.");
             }
         }
         addlast(Category_Process)

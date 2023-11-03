@@ -639,7 +639,7 @@ page 5079316 "BET FN Inventory Matrix"
             {
                 ApplicationArea = All;
                 Provider = SubForm;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
@@ -647,21 +647,21 @@ page 5079316 "BET FN Inventory Matrix"
                 ApplicationArea = All;
                 Provider = SubForm;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field(Colour);
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field(Colour);
             }
             part(Control1903326807; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
                 Provider = SubForm;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = true;
             }
             part(Control; "BET FN Keep In Stock Qty FactB")
             {
                 ApplicationArea = All;
                 Provider = SubForm;
-                SubPageLink = "Item No." = FIELD("Item No."), "Location Code" = field("Location Code"), Colour = field(Colour), "Size Run" = field("Size Run");
+                SubPageLink = "Item No." = field("Item No."), "Location Code" = field("Location Code"), Colour = field(Colour), "Size Run" = field("Size Run");
                 SubPageView = sorting("Item No.", Colour, "Size Run", Size, "Starting Date");
                 Visible = ShowKeepInStockQty_G;
             }

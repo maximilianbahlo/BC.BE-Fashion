@@ -48,8 +48,8 @@ page 5079313 "BET FN Sales Line Matrix 2"
                 part(SubForm; "BET FN Availability Info")
                 {
                     ApplicationArea = All;
-                    SubPageView = SORTING("Source Type", "Source Document Type", "Source Document No.", "Item No.", "Size Run", Colour, "Line No.")
-                                  WHERE("Line Type" = FILTER(<> Size));
+                    SubPageView = sorting("Source Type", "Source Document Type", "Source Document No.", "Item No.", "Size Run", Colour, "Line No.")
+                                  where("Line Type" = filter(<> Size));
                     Visible = SubFormVisible;
                 }
             }
@@ -842,20 +842,20 @@ page 5079313 "BET FN Sales Line Matrix 2"
             part(Control1902175407; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
                 ApplicationArea = All;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field(Colour);
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field(Colour);
             }
             part(Control1903326807; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = false;
             }
             systempart(Control1900383207; Links)

@@ -10,7 +10,7 @@ page 5407806 "BET FN Regd Invt Rstkg Lns"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Regd Invt Rstkg Lns";
-    SourceTableView = SORTING("Registration No.", "From Location", "To Location", "Item Category Code", "Vendor Item No.", "Vendor Item Form", Colour, "Size Run", Size);
+    SourceTableView = sorting("Registration No.", "From Location", "To Location", "Item Category Code", "Vendor Item No.", "Vendor Item Form", Colour, "Size Run", Size);
 
     layout
     {

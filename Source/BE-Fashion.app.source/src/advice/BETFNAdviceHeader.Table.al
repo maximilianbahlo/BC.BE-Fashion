@@ -50,7 +50,7 @@ table 5079418 "BET FN Advice Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
 
             trigger OnValidate()
             begin
@@ -116,7 +116,7 @@ table 5079418 "BET FN Advice Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Receiving Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
 
             trigger OnValidate()
             var
@@ -159,7 +159,7 @@ table 5079418 "BET FN Advice Header"
         field(17; "Purchaser Name"; Text[100])
         {
 
-            CalcFormula = Lookup("Salesperson/Purchaser".Name WHERE(Code = FIELD("Purchaser Code")));
+            CalcFormula = lookup("Salesperson/Purchaser".Name where(Code = FIELD("Purchaser Code")));
             Caption = 'Purchaser Name';
             Editable = false;
             FieldClass = FlowField;
@@ -190,7 +190,7 @@ table 5079418 "BET FN Advice Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Advice Line".Quantity WHERE("Document No." = FIELD("No.")));
+            CalcFormula = Sum("BET FN Advice Line".Quantity where("Document No." = field("No.")));
             Caption = 'Quantity';
             DecimalPlaces = 0 : 2;
             Editable = false;
@@ -200,13 +200,13 @@ table 5079418 "BET FN Advice Header"
         {
             DataClassification = CustomerContent;
             Caption = 'First Order No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." WHERE("Document Type" = const(Order));
         }
         field(50; "Qty. Outstanding"; Decimal)
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Advice Line"."Outstanding Quantity" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Advice Line"."Outstanding Quantity" where("Document No." = field("No.")));
             Caption = 'Qty. Outstanding';
             DecimalPlaces = 0 : 2;
             Editable = false;
@@ -216,7 +216,7 @@ table 5079418 "BET FN Advice Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Purchase));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -339,7 +339,7 @@ table 5079418 "BET FN Advice Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Advice Line"."Quantity Received Total" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Advice Line"."Quantity Received Total" where("Document No." = field("No.")));
             Caption = 'Quantity Received';
             DecimalPlaces = 0 : 2;
             Editable = false;
@@ -361,7 +361,7 @@ table 5079418 "BET FN Advice Header"
         field(75; "Transport Method Desc."; Text[100])
         {
 
-            CalcFormula = Lookup("Transport Method".Description WHERE(Code = FIELD("Transport Method")));
+            CalcFormula = lookup("Transport Method".Description where(Code = field("Transport Method")));
             Caption = 'Transport Method Description';
             Editable = false;
             FieldClass = FlowField;

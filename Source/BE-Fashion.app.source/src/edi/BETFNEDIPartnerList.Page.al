@@ -108,7 +108,7 @@ page 5407750 "BET FN EDI Partner List"
                     ObsoleteReason = '#22608 Pending removal - action will be replaced by new action Order Types (out)';
                     ObsoleteTag = '21.3';
                     RunObject = Page "BET FN EDI Partner Order Type";
-                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                    RunPageLink = "EDI Partner Code" = field(Code);
                 }
             }
             group("Order Types (out)")
@@ -121,7 +121,7 @@ page 5407750 "BET FN EDI Partner List"
                     Tooltip = 'Order Types (out)';
                     Image = Category;
                     RunObject = Page "BET FN EDI Partner Order Type";
-                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                    RunPageLink = "EDI Partner Code" = field(Code);
                 }
             }
             group(Conversions)
@@ -193,7 +193,7 @@ page 5407750 "BET FN EDI Partner List"
                     ObsoleteReason = '#22608 Pending removal - action will be replaced by new action Document Types (IN INVRPT)';
                     ObsoleteTag = '21.3';
                     RunObject = Page "BET FN EDI Ptnr INVRPT Doc Typ";
-                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                    RunPageLink = "EDI Partner Code" = field(Code);
                 }
                 action("Document Types (IN INVRPT)")
                 {

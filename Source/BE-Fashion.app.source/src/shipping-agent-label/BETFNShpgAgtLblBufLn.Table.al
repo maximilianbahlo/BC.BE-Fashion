@@ -39,25 +39,25 @@ table 5232729 "BET FN Shpg Agt Lbl Buf Ln"
         {
             Caption = 'Source No.';
             DataClassification = CustomerContent;
-            TableRelation = if ("Source Document" = CONST("Sales Order")) "Sales Header"."No." WHERE("Document Type" = CONST(Order),
-                                                                                                    "No." = FIELD("Source No."))
+            TableRelation = if ("Source Document" = const("Sales Order")) "Sales Header"."No." where("Document Type" = const(Order),
+                                                                                                    "No." = field("Source No."))
             else
-            if ("Source Document" = CONST("Sales Return Order")) "Sales Header"."No." WHERE("Document Type" = CONST("Return Order"),
-                                                                                                                                                                                        "No." = FIELD("Source No."))
+            if ("Source Document" = CONST("Sales Return Order")) "Sales Header"."No." where("Document Type" = const("Return Order"),
+                                                                                                                                                                                        "No." = field("Source No."))
             else
-            if ("Source Document" = CONST("Purchase Order")) "Purchase Header"."No." WHERE("Document Type" = CONST(Order),
-                                                                                                                                                                                                                                                                           "No." = FIELD("Source No."))
+            if ("Source Document" = const("Purchase Order")) "Purchase Header"."No." where("Document Type" = const(Order),
+                                                                                                                                                                                                                                                                           "No." = field("Source No."))
             else
-            if ("Source Document" = CONST("Purchase Return Order")) "Purchase Header"."No." WHERE("Document Type" = CONST("Return Order"),
-                                                                                                                                                                                                                                                                                                                                                                     "No." = FIELD("Source No."))
+            if ("Source Document" = const("Purchase Return Order")) "Purchase Header"."No." where("Document Type" = const("Return Order"),
+                                                                                                                                                                                                                                                                                                                                                                     "No." = field("Source No."))
             else
-            if ("Source Document" = CONST("Inbound Transfer")) "Transfer Header"."No." WHERE("No." = FIELD("Source No."))
+            if ("Source Document" = const("Inbound Transfer")) "Transfer Header"."No." where("No." = field("Source No."))
             else
-            if ("Source Document" = CONST("Outbound Transfer")) "Transfer Header"."No." WHERE("No." = FIELD("Source No."))
+            if ("Source Document" = const("Outbound Transfer")) "Transfer Header"."No." where("No." = field("Source No."))
             else
-            if ("Source Document" = CONST(Package)) "BET FN Package Header"."No." WHERE("No." = FIELD("Source No."))
+            if ("Source Document" = const(Package)) "BET FN Package Header"."No." where("No." = field("Source No."))
             else
-            if ("Source Document" = CONST("Pack. Archive")) "BET FN Package Header Archive"."No." WHERE("No." = FIELD("Source No."));
+            if ("Source Document" = const("Pack. Archive")) "BET FN Package Header Archive"."No." where("No." = field("Source No."));
         }
         field(1000; "Pack. Weight"; Decimal)
         {

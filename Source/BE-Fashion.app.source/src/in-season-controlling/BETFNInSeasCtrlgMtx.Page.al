@@ -380,7 +380,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
             part(Control1117300004; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Provider = Subpage;
                 Visible = not UseAssignedColours;
             }
@@ -389,14 +389,14 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 ApplicationArea = All;
                 Provider = Subpage;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field("Colour Code");
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field("Colour Code");
             }
             part(InSeasonSubpage; "BET FN In Season Subpage")
             {
                 ApplicationArea = All;
                 Provider = Subpage;
-                SubPageLink = "Entry No." = FIELD("Entry No.");
+                SubPageLink = "Entry No." = field("Entry No.");
             }
         }
     }

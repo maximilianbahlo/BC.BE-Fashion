@@ -101,7 +101,7 @@ page 5079424 "BET FN OUT SLSRPT"
             {
                 ApplicationArea = All;
                 Editable = false;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             group("Header Data")
             {

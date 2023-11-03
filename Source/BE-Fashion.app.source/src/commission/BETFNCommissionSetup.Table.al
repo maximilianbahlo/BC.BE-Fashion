@@ -26,13 +26,13 @@ table 5079339 "BET FN Commission Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Comm. Sales Credit Memo Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
         }
         field(4; "Purch. Order Type (variable)"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Comm. Purchase Invoice Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Purchase));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
         }
         field(5; "Account Document Nos."; Code[20])
         {

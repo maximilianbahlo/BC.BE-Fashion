@@ -24,7 +24,7 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
                 dataitem("Item Variant"; "Item Variant")
                 {
                     DataItemLink = "Item No." = FIELD("No.");
-                    DataItemTableView = SORTING("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
+                    DataItemTableView = sorting("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
 
                     trigger OnAfterGetRecord()
                     var

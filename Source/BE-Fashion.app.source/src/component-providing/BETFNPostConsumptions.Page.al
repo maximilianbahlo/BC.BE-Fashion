@@ -72,7 +72,7 @@ page 5407610 "BET FN Post Consumptions"
             }
         }
     }
-    Actions
+    actions
     {
         area(processing)
         {

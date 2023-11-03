@@ -20,7 +20,7 @@ table 5079335 "BET FN Consignment Invoice Ent"
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = FIELD("Document Type"));
+            TableRelation = "Purchase Header"."No." where("Document Type" = field("Document Type"));
         }
         field(3; "Document Line No."; Integer)
         {

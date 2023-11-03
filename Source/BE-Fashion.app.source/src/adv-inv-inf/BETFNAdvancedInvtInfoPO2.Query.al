@@ -7,14 +7,14 @@ query 5079200 "BET FN Advanced Invt Info PO 2"
     // BEDAV SCH ASH 151209 : HEader mit eingebaut für Beschreibung
 
     Caption = 'Advanced Inv. Information Purchase Orders';
-    OrderBy = Ascending(Location_Code), Ascending(Expected_Receipt_Date), Ascending(Order_Type_variable), Ascending(Document_No);
+    OrderBy = ascending(Location_Code), ascending(Expected_Receipt_Date), ascending(Order_Type_variable), ascending(Document_No);
     TopNumberOfRows = 10000;
 
     elements
     {
         dataitem(PurchaseLine; "Purchase Line")
         {
-            DataItemTableFilter = "Document Type" = CONST(Order), Type = CONST(Item);
+            DataItemTableFilter = "Document Type" = const(Order), Type = const(Item);
             filter(Document_No_Filter; "Document No.")
             {
             }

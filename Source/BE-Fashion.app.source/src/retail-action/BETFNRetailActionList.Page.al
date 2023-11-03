@@ -92,7 +92,7 @@ page 5079289 "BET FN Retail Action List"
                     Tooltip = 'Campaign Card';
                     Image = Card;
                     RunObject = Page "Campaign Card";
-                    RunPageLink = "No." = FIELD("No.");
+                    RunPageLink = "No." = field("No.");
                 }
                 action("E&ntries")
                 {
@@ -101,8 +101,8 @@ page 5079289 "BET FN Retail Action List"
                     ToolTip = 'Entries';
                     Image = Entries;
                     RunObject = Page "Campaign Entries";
-                    RunPageLink = "Campaign No." = FIELD("No.");
-                    RunPageView = SORTING("Campaign No.");
+                    RunPageLink = "Campaign No." = field("No.");
+                    RunPageView = sorting("Campaign No.");
                     ShortCutKey = 'Ctrl+F7';
                 }
                 action("Co&mments")
@@ -112,9 +112,9 @@ page 5079289 "BET FN Retail Action List"
                     ToolTip = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Rlshp. Mgt. Comment Sheet";
-                    RunPageLink = "Table Name" = CONST(Campaign),
-                                  "No." = FIELD("No."),
-                                  "Sub No." = CONST(0);
+                    RunPageLink = "Table Name" = const(Campaign),
+                                  "No." = field("No."),
+                                  "Sub No." = const(0);
                 }
                 action(Statistics)
                 {
@@ -123,7 +123,7 @@ page 5079289 "BET FN Retail Action List"
                     Tooltip = 'Statistics';
                     Image = Statistics;
                     RunObject = Page "Campaign Statistics";
-                    RunPageLink = "No." = FIELD("No.");
+                    RunPageLink = "No." = field("No.");
                     ShortCutKey = 'F7';
                 }
                 group(Dimensions)
@@ -137,8 +137,8 @@ page 5079289 "BET FN Retail Action List"
                         Tooltip = 'Dimensions-Single';
                         Image = Dimensions;
                         RunObject = Page "Default Dimensions";
-                        RunPageLink = "Table ID" = CONST(5071),
-                                      "No." = FIELD("No.");
+                        RunPageLink = "Table ID" = const(5071),
+                                      "No." = field("No.");
                         ShortCutKey = 'Shift+Ctrl+D';
                     }
                     action("Dimensions-&Multiple")
@@ -167,8 +167,8 @@ page 5079289 "BET FN Retail Action List"
                     Image = TaskList;
                     RunObject = Page "Task List";
                     RunPageLink = "Campaign No." = FIELD("No."),
-                                  "System To-do Type" = FILTER(Organizer);
-                    RunPageView = SORTING("Campaign No.");
+                                  "System To-do Type" = filter(Organizer);
+                    RunPageView = sorting("Campaign No.");
                 }
                 action("S&egments")
                 {
@@ -177,8 +177,8 @@ page 5079289 "BET FN Retail Action List"
                     ToolTip = 'Segments';
                     Image = Segment;
                     RunObject = Page "Segment List";
-                    RunPageLink = "Campaign No." = FIELD("No.");
-                    RunPageView = SORTING("Campaign No.");
+                    RunPageLink = "Campaign No." = field("No.");
+                    RunPageView = sorting("Campaign No.");
                 }
                 group("Oppo&rtunities")
                 {
@@ -191,8 +191,8 @@ page 5079289 "BET FN Retail Action List"
                         Tooltip = 'List';
                         Image = OpportunitiesList;
                         RunObject = Page "Opportunity List";
-                        RunPageLink = "Campaign No." = FIELD("No.");
-                        RunPageView = SORTING("Campaign No.");
+                        RunPageLink = "Campaign No." = field("No.");
+                        RunPageView = sorting("Campaign No.");
                     }
                 }
                 action(PriceLists)

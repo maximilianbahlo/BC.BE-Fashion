@@ -30,7 +30,7 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -45,7 +45,7 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
 
             trigger OnValidate()
             var
@@ -60,7 +60,7 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -74,8 +74,8 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
         field(5232653; "BET FN Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD("BET FN Colour")));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field("BET FN Colour")));
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
@@ -99,8 +99,8 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
         field(5232657; "BET FN Zone Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Zone.Description WHERE("Location Code" = FIELD("Location Code"),
-                                                         Code = FIELD("Zone Code")));
+            CalcFormula = lookup(Zone.Description where("Location Code" = field("Location Code"),
+                                                         Code = field("Zone Code")));
             Caption = 'Zone Description';
             Editable = false;
             FieldClass = FlowField;
@@ -108,8 +108,8 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
         field(5232658; "BET FN Bin Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Bin.Description WHERE("Location Code" = FIELD("Location Code"),
-                                                        Code = FIELD("Bin Code")));
+            CalcFormula = lookup(Bin.Description where("Location Code" = field("Location Code"),
+                                                        Code = field("Bin Code")));
             Caption = 'Bin Description';
             Editable = false;
             FieldClass = FlowField;
@@ -117,8 +117,8 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
         field(5232659; "BET FN First EAN"; Code[20])
         {
 
-            CalcFormula = Lookup("BET FN EAN".Code WHERE("Item No." = FIELD("Item No."),
-                                                 "Variant Code" = FIELD("Variant Code")));
+            CalcFormula = lookup("BET FN EAN".Code where("Item No." = field("Item No."),
+                                                 "Variant Code" = field("Variant Code")));
             Caption = 'First EAN';
             Editable = false;
             FieldClass = FlowField;

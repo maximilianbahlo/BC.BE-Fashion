@@ -11,7 +11,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
     InsertAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN Picking Proposal Presel";
-    SourceTableView = SORTING("Document No.", "Line No.", "Line Type");
+    SourceTableView = sorting("Document No.", "Line No.", "Line Type");
 
     layout
     {

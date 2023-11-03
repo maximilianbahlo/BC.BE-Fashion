@@ -197,8 +197,8 @@ page 5232626 "BET FN Posted Pr Mgt Dtl Lns"
                 Tooltip = 'Price Management Entries';
                 Image = EntriesList;
                 RunObject = Page "BET FN Price Mgt Entries";
-                RunPageLink = "Document No." = FIELD("Document No."),
-                              "Variant Code" = FIELD("Variant Code");
+                RunPageLink = "Document No." = field("Document No."),
+                              "Variant Code" = field("Variant Code");
             }
         }
         area(Promoted)

@@ -43,9 +43,9 @@ table 5079390 "BET FN Receipt Book"
             DataClassification = CustomerContent;
             Caption = 'Vendor/Customer No.';
             Description = 'FD 17.12.15 Feldname wg. Customer';
-            TableRelation = if ("Vendor/Customer" = CONST(Vendor)) Vendor
+            TableRelation = if ("Vendor/Customer" = const(Vendor)) Vendor
             else
-            if ("Vendor/Customer" = CONST(Customer)) Customer;
+            if ("Vendor/Customer" = const(Customer)) Customer;
 
             trigger OnValidate()
             begin
@@ -55,7 +55,7 @@ table 5079390 "BET FN Receipt Book"
         field(5; Name; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor/Customer No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor/Customer No.")));
             Caption = 'Name';
             Editable = false;
             FieldClass = FlowField;
@@ -183,16 +183,16 @@ table 5079390 "BET FN Receipt Book"
             DataClassification = CustomerContent;
             Caption = 'Source Document No.';
             Description = 'FD 17.12.15 SM';
-            TableRelation = if ("Source Document" = CONST("Purchase Order"),
-                                "Vendor/Customer" = CONST(Vendor)) "Purchase Header"."No." WHERE("Document Type" = CONST(Order),
-                                                                                                "Buy-from Vendor No." = FIELD("Vendor/Customer No."))
+            TableRelation = if ("Source Document" = const("Purchase Order"),
+                                "Vendor/Customer" = const(Vendor)) "Purchase Header"."No." where("Document Type" = const(Order),
+                                                                                                "Buy-from Vendor No." = field("Vendor/Customer No."))
             else
-            if ("Source Document" = CONST(Advice),
-                                                                                                         "Vendor/Customer" = CONST(Vendor)) "BET FN Advice Header"."No." WHERE("Buy-from Vendor No." = FIELD("Vendor/Customer No."))
+            if ("Source Document" = const(Advice),
+                                                                                                         "Vendor/Customer" = const(Vendor)) "BET FN Advice Header"."No." where("Buy-from Vendor No." = field("Vendor/Customer No."))
             else
-            if ("Source Document" = CONST("Sales Return Order"),
-                                                                                                                  "Vendor/Customer" = CONST(Customer)) "Sales Header"."No." WHERE("Document Type" = CONST("Return Order"),
-                                                                                                                                                                                 "Sell-to Customer No." = FIELD("Vendor/Customer No."));
+            if ("Source Document" = const("Sales Return Order"),
+                                                                                                                  "Vendor/Customer" = const(Customer)) "Sales Header"."No." where("Document Type" = const("Return Order"),
+                                                                                                                                                                                 "Sell-to Customer No." = field("Vendor/Customer No."));
 
             trigger OnValidate()
             var

@@ -112,7 +112,7 @@ page 5079461 "BET FN OUT ORDER"
             part(Control59; "BET FN OUT ORDERS Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             group("Header Data 1")
             {

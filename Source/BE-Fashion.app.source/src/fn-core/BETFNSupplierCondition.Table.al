@@ -19,9 +19,9 @@ table 5079255 "BET FN Supplier Condition"
             DataClassification = CustomerContent;
             Caption = 'Source No.';
             NotBlank = true;
-            TableRelation = if (Type = CONST(Vendor)) Vendor
+            TableRelation = if (Type = const(Vendor)) Vendor
             else
-            if (Type = CONST(Customer)) Customer;
+            if (Type = const(Customer)) Customer;
         }
         field(2; "Code"; Code[10])
         {
@@ -191,14 +191,14 @@ table 5079255 "BET FN Supplier Condition"
         {
             DataClassification = CustomerContent;
             Caption = 'Program';
-            TableRelation = "BET FN Programs Assigned".Program WHERE("Vendor No." = FIELD("Source No."));
+            TableRelation = "BET FN Programs Assigned".Program where("Vendor No." = field("Source No."));
         }
         field(32; Brand; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Brand Code';
             Description = 'USC 30.11.11 Text => Code';
-            TableRelation = "BET FN Brands Assigned"."Brand Code" WHERE("Vendor No." = FIELD("Source No."));
+            TableRelation = "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Source No."));
         }
         field(101; "Agent No."; Code[20])
         {

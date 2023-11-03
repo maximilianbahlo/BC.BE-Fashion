@@ -32,7 +32,7 @@ table 5138641 "BET FN Planning Level"
         {
             DataClassification = CustomerContent;
             Caption = 'Index Table No.';
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
+            TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
 
             trigger OnValidate()
             var
@@ -65,7 +65,7 @@ table 5138641 "BET FN Planning Level"
         {
             DataClassification = CustomerContent;
             Caption = 'Primary Key Field No.';
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Index Table No."));
+            TableRelation = Field."No." where(TableNo = field("Index Table No."));
 
             trigger OnLookup()
             var
@@ -83,7 +83,7 @@ table 5138641 "BET FN Planning Level"
         {
             DataClassification = CustomerContent;
             Caption = 'Description Field No.';
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Index Table No."));
+            TableRelation = Field."No." where(TableNo = field("Index Table No."));
 
             trigger OnLookup()
             var
@@ -101,7 +101,7 @@ table 5138641 "BET FN Planning Level"
         {
             DataClassification = CustomerContent;
             Caption = 'Planning Statistic Field';
-            TableRelation = Field."No." WHERE(TableNo = CONST(5138652));
+            TableRelation = Field."No." where(TableNo = const(5138652));
 
             trigger OnLookup()
             var
@@ -124,7 +124,7 @@ table 5138641 "BET FN Planning Level"
         {
             DataClassification = CustomerContent;
             Caption = 'Export Field No.';
-            TableRelation = Field."No." WHERE(TableNo = CONST(5138634));
+            TableRelation = Field."No." where(TableNo = const(5138634));
 
             trigger OnLookup()
             var
@@ -142,7 +142,7 @@ table 5138641 "BET FN Planning Level"
         {
             DataClassification = CustomerContent;
             Caption = 'Fash. Stat. Entry Field';
-            TableRelation = Field."No." WHERE(TableNo = CONST(5138632));
+            TableRelation = Field."No." where(TableNo = const(5138632));
 
             trigger OnLookup()
             var

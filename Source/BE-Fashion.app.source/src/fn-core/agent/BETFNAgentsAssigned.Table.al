@@ -48,7 +48,7 @@ table 5079237 "BET FN Agents Assigned"
         field(3; "Name (Sub Agent)"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Agent".Description WHERE(Code = FIELD("Sub Agent No.")));
+            CalcFormula = lookup("BET FN Agent".Description where(Code = field("Sub Agent No.")));
             Caption = 'Name (Sub Agent)';
             Description = 'beterna KU BL 29.09.2017 Text30 -> Text50';
             Editable = false;

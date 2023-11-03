@@ -176,7 +176,7 @@ page 5232560 "BET FN Posted Advice"
             part(SubLines; "BET FN Posted Advice Lns Subp")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             group(Information)
             {

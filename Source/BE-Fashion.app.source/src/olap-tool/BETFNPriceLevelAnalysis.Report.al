@@ -14,7 +14,7 @@ report 5407619 "BET FN Price Level Analysis"
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING(Number);
+            DataItemTableView = sorting(Number);
             MaxIteration = 1;
             column(ReportName; ReportName)
             {
@@ -28,7 +28,7 @@ report 5407619 "BET FN Price Level Analysis"
         }
         dataitem(Parameter; "BET FN Parameter Pr Lvl Analy")
         {
-            DataItemTableView = SORTING("Request ID");
+            DataItemTableView = sorting("Request ID");
             column(KeyDateParameter; Parameter."Key Date")
             {
             }
@@ -58,8 +58,8 @@ report 5407619 "BET FN Price Level Analysis"
             }
             dataitem(Results; "BET FN Results Pr Lvl Analy")
             {
-                DataItemLink = "Request ID" = FIELD("Request ID");
-                DataItemTableView = SORTING("Rec ID");
+                DataItemLink = "Request ID" = field("Request ID");
+                DataItemTableView = sorting("Rec ID");
                 column(RecIDResults; Results."Rec ID")
                 {
                 }

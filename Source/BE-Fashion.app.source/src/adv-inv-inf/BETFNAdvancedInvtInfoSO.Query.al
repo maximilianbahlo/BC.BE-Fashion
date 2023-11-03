@@ -7,13 +7,13 @@ query 5407631 "BET FN Advanced Invt Info SO"
     // BEDAV SCH ASH 160120 : "Option Order"
 
     Caption = 'Advanced Inv. Information Sales Orders';
-    OrderBy = Ascending(Location_Code), Ascending(Shipment_Date), Ascending(Order_Type_variable), Ascending(Document_No);
+    OrderBy = ascending(Location_Code), ascending(Shipment_Date), ascending(Order_Type_variable), ascending(Document_No);
 
     elements
     {
         dataitem(SalesLine; "Sales Line")
         {
-            DataItemTableFilter = "Document Type" = CONST(Order), Type = CONST(Item);
+            DataItemTableFilter = "Document Type" = const(Order), Type = const(Item);
             filter(Document_No_Filter; "Document No.")
             {
             }

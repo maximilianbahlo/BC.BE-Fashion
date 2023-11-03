@@ -142,8 +142,8 @@ page 5407780 "BET FN IN INVRPT Archive"
             part(Control71525; "BET FN IN INVRPT Archive Subp")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No."),
-                              "Version No." = FIELD("Version No.");
+                SubPageLink = "Document No." = field("No."),
+                              "Version No." = field("Version No.");
             }
             group("Header Data")
             {
@@ -435,7 +435,7 @@ page 5407780 "BET FN IN INVRPT Archive"
                 Tooltip = 'Sales Orders / Return Orders';
                 Image = "Order";
                 RunObject = Page "Sales List";
-                RunPageLink = "BET FN Source Type" = CONST(5079465),
+                RunPageLink = "BET FN Source Type" = const(5079465),
                               "BET FN Source No" = FIELD("No.");
             }
             action("Posted Shipments")
@@ -445,8 +445,8 @@ page 5407780 "BET FN IN INVRPT Archive"
                 Tooltip = 'Posted Shipments';
                 Image = SalesShipment;
                 RunObject = Page "Posted Sales Shipments";
-                RunPageLink = "BET FN Source Type" = CONST(5079465),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "BET FN Source Type" = const(5079465),
+                              "BET FN Source No" = field("No.");
             }
             action("Posted Sales Invoice")
             {
@@ -455,8 +455,8 @@ page 5407780 "BET FN IN INVRPT Archive"
                 Tooltip = 'Posted Sales Invoice';
                 Image = Invoice;
                 RunObject = Page "Posted Sales Invoices";
-                RunPageLink = "BET FN Source Type" = CONST(5079465),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "BET FN Source Type" = const(5079465),
+                              "BET FN Source No" = field("No.");
             }
             action("Posted Return Receipts")
             {
@@ -465,8 +465,8 @@ page 5407780 "BET FN IN INVRPT Archive"
                 Tooltip = 'Posted Return Receipts';
                 Image = ReturnReceipt;
                 RunObject = Page "Posted Return Receipts";
-                RunPageLink = "BET FN Source Type" = CONST(5079465),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "BET FN Source Type" = const(5079465),
+                              "BET FN Source No" = field("No.");
             }
             action("Posted Credit Memos")
             {
@@ -476,7 +476,7 @@ page 5407780 "BET FN IN INVRPT Archive"
                 Image = CreditMemo;
                 RunObject = Page "Posted Sales Credit Memos";
                 RunPageLink = "BET FN Source Type" = CONST(5079465),
-                              "BET FN Source No" = FIELD("No.");
+                              "BET FN Source No" = field("No.");
             }
             action("Phys. Inventory Orders")
             {
@@ -485,8 +485,8 @@ page 5407780 "BET FN IN INVRPT Archive"
                 Tooltip = 'Phys. Inventory Orders';
                 Image = PhysicalInventory;
                 RunObject = Page "Physical Inventory Orders";
-                RunPageLink = "BET FN Source Type" = CONST(5079465),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "BET FN Source Type" = const(5079465),
+                              "BET FN Source No" = field("No.");
             }
             action("Posted Phys. Inventory Orders")
             {
@@ -495,8 +495,8 @@ page 5407780 "BET FN IN INVRPT Archive"
                 Tooltip = 'Posted Phys. Inventory Orders';
                 Image = PhysicalInventoryLedger;
                 RunObject = Page "Posted Phys. Invt. Order List";
-                RunPageLink = "BET FN Source Type" = CONST(5079465),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "BET FN Source Type" = const(5079465),
+                              "BET FN Source No" = field("No.");
             }
             action("&Navigate")
             {

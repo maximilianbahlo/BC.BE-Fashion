@@ -206,7 +206,7 @@ page 5079220 "BET FN EAN Card"
             {
                 ApplicationArea = All;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
+                SubPageLink = "Item No." = field("Item No."),
                               "Colour Code" = Field("Colour Code");
             }
             part(Control1903326807; "Item Replenishment FactBox")
@@ -243,9 +243,9 @@ page 5079220 "BET FN EAN Card"
                     Image = LedgerEntries;
                     RunObject = Page "BET FN EAN Remaining Quantity";
                     RunPageLink = "Item No." = FIELD("Item No."),
-                                  "Variant Code" = FIELD("Variant Code"),
+                                  "Variant Code" = field("Variant Code"),
                                   Open = CONST(true);
-                    RunPageView = SORTING("Item No.", Open, "Variant Code", Positive, "Location Code", "Posting Date");
+                    RunPageView = sorting("Item No.", Open, "Variant Code", Positive, "Location Code", "Posting Date");
                     ShortCutKey = 'Ctrl+F7';
                 }
             }

@@ -101,7 +101,7 @@ page 5079239 "BET FN Agent List"
                 Tooltip = 'Sub Agents';
                 Image = ContactPerson;
                 RunObject = Page "BET FN Agents Assigned List";
-                RunPageLink = "Main Agent No." = FIELD(Code);
+                RunPageLink = "Main Agent No." = field(Code);
                 RunPageMode = View;
             }
             action("Order Commission Lines")
@@ -111,8 +111,8 @@ page 5079239 "BET FN Agent List"
                 Tooltip = 'Order Commission Lines';
                 Image = Documents;
                 RunObject = Page "BET FN Document Commission Lns";
-                RunPageLink = Type = CONST(Sale),
-                              "Document Type" = CONST(Order),
+                RunPageLink = Type = const(Sale),
+                              "Document Type" = const(Order),
                               "Agent No." = FIELD(Code);
             }
             action("Posted Inv. Commission Lines")
@@ -122,9 +122,9 @@ page 5079239 "BET FN Agent List"
                 Tooltip = 'Posted Inv. Commission Lines';
                 Image = Documents;
                 RunObject = Page "BET FN Posted Doc Comm Lns";
-                RunPageLink = Type = CONST(Sale),
-                              "Source Document Type" = CONST(Invoice),
-                              "Agent No." = FIELD(Code);
+                RunPageLink = Type = const(Sale),
+                              "Source Document Type" = const(Invoice),
+                              "Agent No." = field(Code);
             }
             action("Posted Cr. Memos Commission Lines")
             {
@@ -133,9 +133,9 @@ page 5079239 "BET FN Agent List"
                 Tooltip = 'Posted Cr. Memos Commission Lines';
                 Image = Documents;
                 RunObject = Page "BET FN Posted Doc Comm Lns";
-                RunPageLink = Type = CONST(Sale),
-                              "Source Document Type" = CONST("Credit Memo"),
-                              "Agent No." = FIELD(Code);
+                RunPageLink = Type = const(Sale),
+                              "Source Document Type" = const("Credit Memo"),
+                              "Agent No." = field(Code);
             }
             action("Commission Documents")
             {
@@ -144,7 +144,7 @@ page 5079239 "BET FN Agent List"
                 Tooltip = 'Commission Documents';
                 Image = Compress;
                 RunObject = Page "BET FN Commission Calcu Lt";
-                RunPageLink = "Agent No." = FIELD(Code);
+                RunPageLink = "Agent No." = field(Code);
             }
         }
         area(processing)

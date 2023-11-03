@@ -139,7 +139,7 @@ table 5594101 "BET FN Pull Back Item Colour"
                 if "Item No." <> '' then
                     Item.Get("Item No.")
                 else
-                    If PullBackHeader.Get("Document No.") then
+                    if PullBackHeader.Get("Document No.") then
                         Item.SetFilter("Vendor No.", PullBackHeader."Pullback to Vendor No.");
 
                 if Page.RunModal(0, Item) = Action::LookupOK then

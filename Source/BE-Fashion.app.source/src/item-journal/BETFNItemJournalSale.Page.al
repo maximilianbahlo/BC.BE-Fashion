@@ -435,7 +435,7 @@ page 5079404 "BET FN Item Journal Sale"
                     Tooltip = 'Card';
                     Image = EditLines;
                     RunObject = Page "Item Card";
-                    RunPageLink = "No." = FIELD("Item No.");
+                    RunPageLink = "No." = field("Item No.");
                     ShortCutKey = 'Shift+F7';
                 }
                 action("Ledger E&ntries")
@@ -445,8 +445,8 @@ page 5079404 "BET FN Item Journal Sale"
                     ToolTip = 'Ledger Entries';
                     Image = LedgerEntries;
                     RunObject = Page "Item Ledger Entries";
-                    RunPageLink = "Item No." = FIELD("Item No.");
-                    RunPageView = SORTING("Item No.");
+                    RunPageLink = "Item No." = field("Item No.");
+                    RunPageView = sorting("Item No.");
                     ShortCutKey = 'Ctrl+F7';
                 }
                 group("Item Availability by")

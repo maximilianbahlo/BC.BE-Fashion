@@ -11,7 +11,7 @@ page 5407597 "BET FN Store S. Ret. Order Sub"
     LinksAllowed = false;
     PageType = ListPart;
     SourceTable = "Sales Line";
-    SourceTableView = WHERE("Document Type" = FILTER("Return Order"));
+    SourceTableView = where("Document Type" = filter("Return Order"));
 
     layout
     {

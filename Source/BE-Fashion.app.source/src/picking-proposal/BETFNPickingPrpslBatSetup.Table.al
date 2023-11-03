@@ -28,7 +28,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable) Filter';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;

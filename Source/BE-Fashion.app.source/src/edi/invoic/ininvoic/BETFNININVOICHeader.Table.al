@@ -40,9 +40,9 @@ table 5079475 "BET FN IN INVOIC Header"
         field(5; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup("BET FN EDI Error Codes Assgd"."Error Description" WHERE("Source Type" = CONST(5079475),
-                                                                                       "Source No." = FIELD("No."),
-                                                                                       "Source Line No." = CONST(0)));
+            CalcFormula = lookup("BET FN EDI Error Codes Assgd"."Error Description" where("Source Type" = const(5079475),
+                                                                                       "Source No." = field("No."),
+                                                                                       "Source Line No." = const(0)));
             Caption = 'Error Text';
             Description = '80 -> 250';
             Editable = false;
@@ -62,7 +62,7 @@ table 5079475 "BET FN IN INVOIC Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = FIELD("Document Type"));
+            TableRelation = "Purchase Header"."No." WHERE("Document Type" = field("Document Type"));
         }
         field(9; "Document Creation Date"; Date)
         {
@@ -98,8 +98,8 @@ table 5079475 "BET FN IN INVOIC Header"
         field(17; "Sum Quantity Difference"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN IN INVOIC Line"."Quantity Difference" WHERE("Document No." = FIELD("No."),
-                                                                            "Has Quantity Difference" = CONST(true)));
+            CalcFormula = sum("BET FN IN INVOIC Line"."Quantity Difference" where("Document No." = field("No."),
+                                                                            "Has Quantity Difference" = const(true)));
             Caption = 'Sum Quantity Difference';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -108,8 +108,8 @@ table 5079475 "BET FN IN INVOIC Header"
         field(18; "Sum Amount Difference"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN IN INVOIC Line"."Amount Difference" WHERE("Document No." = FIELD("No."),
-                                                                          "Has Amount Difference" = CONST(true)));
+            CalcFormula = sum("BET FN IN INVOIC Line"."Amount Difference" where("Document No." = field("No."),
+                                                                          "Has Amount Difference" = const(true)));
             Caption = 'Sum Amount Difference';
             Editable = false;
             FieldClass = FlowField;
@@ -118,9 +118,9 @@ table 5079475 "BET FN IN INVOIC Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Posted Document No.';
-            TableRelation = if ("Document Type" = CONST(Invoice)) "Purch. Inv. Header"."No."
+            TableRelation = if ("Document Type" = const(Invoice)) "Purch. Inv. Header"."No."
             else
-            if ("Document Type" = CONST("Credit Memo")) "Purch. Cr. Memo Hdr."."No.";
+            if ("Document Type" = const("Credit Memo")) "Purch. Cr. Memo Hdr."."No.";
         }
         field(101; "Invoice Date (internal)"; Date)
         {
@@ -155,7 +155,7 @@ table 5079475 "BET FN IN INVOIC Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(107; "Charge % 1 (internal)"; Decimal)
         {
@@ -550,7 +550,7 @@ table 5079475 "BET FN IN INVOIC Header"
         field(5407702; "EDI Partner Description"; Text[80])
         {
 
-            CalcFormula = Lookup("BET FN EDI Partner".Description WHERE(Code = FIELD("EDI Partner Code")));
+            CalcFormula = lookup("BET FN EDI Partner".Description where(Code = field("EDI Partner Code")));
             Caption = 'EDI Partner Description';
             Editable = false;
             FieldClass = FlowField;
@@ -558,7 +558,7 @@ table 5079475 "BET FN IN INVOIC Header"
         field(5407703; "Receiver Name"; Text[100])
         {
 
-            CalcFormula = Lookup("BET FN GLN Participants"."Source Name" WHERE(GLN = FIELD("ID Receiver")));
+            CalcFormula = lookup("BET FN GLN Participants"."Source Name" where(GLN = field("ID Receiver")));
             Caption = 'Receiver Name';
             Editable = false;
             FieldClass = FlowField;
@@ -566,7 +566,7 @@ table 5079475 "BET FN IN INVOIC Header"
         field(5407704; "Sender Name"; Text[100])
         {
 
-            CalcFormula = Lookup("BET FN GLN Participants"."Source Name" WHERE(GLN = FIELD("ID Sender")));
+            CalcFormula = lookup("BET FN GLN Participants"."Source Name" where(GLN = field("ID Sender")));
             Caption = 'Sender Name';
             Editable = false;
             FieldClass = FlowField;
@@ -620,7 +620,7 @@ table 5079475 "BET FN IN INVOIC Header"
         field(5407714; "Buy-From Vendor Name (int.)"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Buy-from Vendor No. (int.)")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Buy-from Vendor No. (int.)")));
             Caption = 'Buy-From Vendor Name (int.)';
             Editable = false;
             FieldClass = FlowField;

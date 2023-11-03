@@ -110,7 +110,7 @@ page 5232596 "BET FN IN REMADV Archive"
             {
                 ApplicationArea = All;
                 Editable = false;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             group("Header Data")
             {

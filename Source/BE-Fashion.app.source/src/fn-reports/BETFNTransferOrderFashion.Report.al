@@ -21,7 +21,7 @@ report 5079397 "BET FN Transfer Order Fashion"
     {
         dataitem("Transfer Header"; "Transfer Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.", "Transfer-from Code", "Transfer-to Code";
             RequestFilterHeading = 'Transfer Order';
             column(No_TransferHdr; "No.")
@@ -29,13 +29,13 @@ report 5079397 "BET FN Transfer Order Fashion"
             }
             dataitem(CopyLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(Number_CopyLoop; Number)
                 {
                 }
                 dataitem(SendHeaderFields; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(CopyCaption; StrSubstNo(TransferOrderLbl, CopyText))
                     {
                     }
@@ -109,7 +109,7 @@ report 5079397 "BET FN Transfer Order Fashion"
                 dataitem(DimensionLoop1; "Integer")
                 {
                     DataItemLinkReference = "Transfer Header";
-                    DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                    DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                     column(DimText; DimText)
                     {
                     }
@@ -156,9 +156,9 @@ report 5079397 "BET FN Transfer Order Fashion"
                 }
                 dataitem("Inventory Comment Line"; "Inventory Comment Line")
                 {
-                    DataItemLink = "No." = FIELD("No.");
+                    DataItemLink = "No." = field("No.");
                     DataItemLinkReference = "Transfer Header";
-                    DataItemTableView = SORTING("Document Type", "No.", "Line No.") WHERE("Document Type" = CONST("Transfer Order"));
+                    DataItemTableView = sorting("Document Type", "No.", "Line No.") where("Document Type" = const("Transfer Order"));
                     column(CommentCaption_G; CommentLbl)
                     {
                     }
@@ -171,9 +171,9 @@ report 5079397 "BET FN Transfer Order Fashion"
                 }
                 dataitem("Transfer Line"; "Transfer Line")
                 {
-                    DataItemLink = "Document No." = FIELD("No.");
+                    DataItemLink = "Document No." = field("No.");
                     DataItemLinkReference = "Transfer Header";
-                    DataItemTableView = SORTING("Document No.", "Line No.") WHERE("Derived From Line No." = CONST(0));
+                    DataItemTableView = sorting("Document No.", "Line No.") where("Derived From Line No." = const(0));
                     column(LineNo_TransLine; "Line No.")
                     {
                     }
@@ -225,7 +225,7 @@ report 5079397 "BET FN Transfer Order Fashion"
                     }
                     dataitem(DimensionLoop2; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                         column(DimText2; DimText)
                         {
                         }
@@ -339,7 +339,7 @@ report 5079397 "BET FN Transfer Order Fashion"
                 }
                 dataitem(PrintMatrixLoop; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.")
                     {
                     }
@@ -625,10 +625,10 @@ report 5079397 "BET FN Transfer Order Fashion"
                     }
                     dataitem(PrintMatrixEntryLoop; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         dataitem(DimensionLoop3; "Integer")
                         {
-                            DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                            DataItemTableView = sorting(Number) WHERE(Number = filter(1 ..));
                             column(DimText3; DimText)
                             {
                             }

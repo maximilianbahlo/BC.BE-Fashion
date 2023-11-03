@@ -24,7 +24,7 @@ report 5079405 "BET FN Purchase Invoice FN"
     {
         dataitem("Purch. Inv. Header"; "Purch. Inv. Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.", "Buy-from Vendor No.", "No. Printed";
             RequestFilterHeading = 'Posted Purchase Invoice';
             column(Purch__Inv__Header_No_; "No.")
@@ -32,10 +32,10 @@ report 5079405 "BET FN Purchase Invoice FN"
             }
             dataitem(CopyLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 dataitem(PageLoop; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(STRSUBSTNO_DocumentCaption_CopyText_; StrSubstNo(DocumentCaption(), CopyText_G))
                     {
                     }
@@ -201,7 +201,7 @@ report 5079405 "BET FN Purchase Invoice FN"
                     dataitem(DimensionLoop1; "Integer")
                     {
                         DataItemLinkReference = "Purch. Inv. Header";
-                        DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                         column(DimText; DimText_G)
                         {
                         }
@@ -251,9 +251,9 @@ report 5079405 "BET FN Purchase Invoice FN"
                     }
                     dataitem("Purch. Inv. Line"; "Purch. Inv. Line")
                     {
-                        DataItemLink = "Document No." = FIELD("No.");
+                        DataItemLink = "Document No." = field("No.");
                         DataItemLinkReference = "Purch. Inv. Header";
-                        DataItemTableView = SORTING("Document No.", "Line No.");
+                        DataItemTableView = sorting("Document No.", "Line No.");
                         column(Purch__Inv__Line__Line_Amount_; "Line Amount")
                         {
                             AutoFormatExpression = "Purch. Inv. Line".GetCurrencyCode();
@@ -457,7 +457,7 @@ report 5079405 "BET FN Purchase Invoice FN"
                         }
                         dataitem(DimensionLoop2; "Integer")
                         {
-                            DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                            DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                             column(DimText_Control82; DimText_G)
                             {
                             }
@@ -570,7 +570,7 @@ report 5079405 "BET FN Purchase Invoice FN"
                     }
                     dataitem(VATCounter; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         column(VATAmountLine__VAT_Base_; TempVATAmountLine_GTT."VAT Base")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
@@ -731,7 +731,7 @@ report 5079405 "BET FN Purchase Invoice FN"
                     }
                     dataitem(VATCounterLCY; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         column(VALExchRate; VALExchRate_G)
                         {
                         }
@@ -837,7 +837,7 @@ report 5079405 "BET FN Purchase Invoice FN"
                     }
                     dataitem(Total; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                        DataItemTableView = sorting(Number) where(Number = const(1));
                         column(PaymentTerms_Description; PaymentTerms_GT.Description)
                         {
                         }
@@ -856,7 +856,7 @@ report 5079405 "BET FN Purchase Invoice FN"
                     }
                     dataitem(Total2; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                        DataItemTableView = sorting(Number) where(Number = const(1));
                         column(Purch__Inv__Header___Buy_from_Vendor_No__; "Purch. Inv. Header"."Buy-from Vendor No.")
                         {
                         }
@@ -875,7 +875,7 @@ report 5079405 "BET FN Purchase Invoice FN"
                     }
                     dataitem(Total3; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                        DataItemTableView = sorting(Number) where(Number = const(1));
                         column(ShipToAddr_1_; ShipToAddr_G[1])
                         {
                         }

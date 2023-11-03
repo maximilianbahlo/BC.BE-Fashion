@@ -36,7 +36,7 @@ table 5138689 "BET FN Admeasurement Scale"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(3; Description; Text[100])
         {
@@ -48,7 +48,7 @@ table 5138689 "BET FN Admeasurement Scale"
         {
             DataClassification = CustomerContent;
             Caption = 'Template Name';
-            TableRelation = "BET FN Admeasurement Template"."Template Name" WHERE("Gradin Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Admeasurement Template"."Template Name" WHERE("Gradin Size Run" = field("Size Run"));
 
             trigger OnValidate()
             begin
@@ -58,7 +58,7 @@ table 5138689 "BET FN Admeasurement Scale"
         field(5; "Template Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Admeasurement Template".Description WHERE("Template Name" = FIELD("Template Name")));
+            CalcFormula = lookup("BET FN Admeasurement Template".Description where("Template Name" = field("Template Name")));
             Caption = 'Template Description';
             Description = 'beterna FD 21.06.17 Length 30->50';
             Editable = false;
@@ -67,7 +67,7 @@ table 5138689 "BET FN Admeasurement Scale"
         field(6; "Gradin Size Run"; Code[10])
         {
 
-            CalcFormula = Lookup("BET FN Admeasurement Template"."Gradin Size Run" WHERE("Template Name" = FIELD("Template Name")));
+            CalcFormula = lookup("BET FN Admeasurement Template"."Gradin Size Run" where("Template Name" = field("Template Name")));
             Caption = 'Gradin Size Run';
             Editable = false;
             FieldClass = FlowField;
@@ -76,11 +76,11 @@ table 5138689 "BET FN Admeasurement Scale"
         field(7; "Gradin Reference Size"; Code[10])
         {
 
-            CalcFormula = Lookup("BET FN Admeasurement Template"."Gradin Reference Size" WHERE("Template Name" = FIELD("Template Name")));
+            CalcFormula = lookup("BET FN Admeasurement Template"."Gradin Reference Size" where("Template Name" = FIELD("Template Name")));
             Caption = 'Gradin Reference Size';
             Editable = false;
             FieldClass = FlowField;
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Gradin Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Gradin Size Run"));
         }
         field(8; Status; Option)
         {
@@ -501,7 +501,7 @@ table 5138689 "BET FN Admeasurement Scale"
         StatusCheckSuspended := Suspend;
     end;
 
-    [IntegrationEvent(TRUE, false)]
+    [IntegrationEvent(true, false)]
     local procedure OnBeforeTestStatusOpen(var BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale"; xBETFNAdmeasurementScale: Record "BET FN Admeasurement Scale"; CallingFieldNo: Integer)
     begin
     end;

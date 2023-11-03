@@ -25,7 +25,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
     {
         dataitem("Purch. Cr. Memo Hdr."; "Purch. Cr. Memo Hdr.")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.", "Buy-from Vendor No.", "No. Printed";
             RequestFilterHeading = 'Posted Purchase Cr. Memo';
             column(No_PurchCrMemoHdr; "No.")
@@ -33,13 +33,13 @@ report 5079406 "BET FN Purchase Credit Memo FN"
             }
             dataitem(CopyLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(Number_CopyLoop; Number)
                 {
                 }
                 dataitem(SendHeaderFields; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(DocumentCaption; StrSubstNo(DocumentCaption(), CopyText))
                     {
                     }
@@ -248,7 +248,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                 dataitem(DimensionLoop1; "Integer")
                 {
                     DataItemLinkReference = "Purch. Cr. Memo Hdr.";
-                    DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                    DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                     column(DimText_DimensionLoop1; DimText)
                     {
                     }
@@ -292,9 +292,9 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                 }
                 dataitem("Purch. Comment Line"; "Purch. Comment Line")
                 {
-                    DataItemLink = "No." = FIELD("No.");
+                    DataItemLink = "No." = field("No.");
                     DataItemLinkReference = "Purch. Cr. Memo Hdr.";
-                    DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", "Line No.") WHERE("Document Type" = CONST("Posted Credit Memo"), "Document Line No." = CONST(0));
+                    DataItemTableView = sorting("Document Type", "No.", "Document Line No.", "Line No.") where("Document Type" = const("Posted Credit Memo"), "Document Line No." = const(0));
                     column(LineNo_PurchCommentLine; "Line No.")
                     {
                     }
@@ -304,9 +304,9 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                 }
                 dataitem("Purch. Cr. Memo Line"; "Purch. Cr. Memo Line")
                 {
-                    DataItemLink = "Document No." = FIELD("No.");
+                    DataItemLink = "Document No." = field("No.");
                     DataItemLinkReference = "Purch. Cr. Memo Hdr.";
-                    DataItemTableView = SORTING("Document No.", "Line No.");
+                    DataItemTableView = sorting("Document No.", "Line No.");
                     column(AllowInvDiscount; AllowInvDiscount)
                     {
                     }
@@ -491,7 +491,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                     }
                     dataitem(DimensionLoop2; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) WHERE(Number = filter(1 ..));
                         column(DimText_DimensionLoop2; DimText)
                         {
                         }
@@ -537,8 +537,8 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                     }
                     dataitem("Purch. Comment Line 2"; "Purch. Comment Line")
                     {
-                        DataItemLink = "No." = FIELD("No."), "Document Line No." = FIELD("Line No.");
-                        DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", "Line No.") WHERE("Document Type" = CONST("Posted Credit Memo"));
+                        DataItemLink = "No." = field("No."), "Document Line No." = field("Line No.");
+                        DataItemTableView = sorting("Document Type", "No.", "Document Line No.", "Line No.") where("Document Type" = const("Posted Credit Memo"));
                         column(LineNo_PurchCommentLine2; "Line No.")
                         {
                         }
@@ -653,7 +653,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                 }
                 dataitem("Print Matrix Loop"; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.")
                     {
                     }
@@ -1164,14 +1164,14 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                     }
                     dataitem("Print Matrix Entry Loop"; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         PrintOnlyIfDetail = true;
                         column(MatrixLine_Size_PurchCrMemoLine; PurchCrMemoLine_GT."BET FN Size")
                         {
                         }
                         dataitem(DimensionLoop3; "Integer")
                         {
-                            DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                            DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                             column(DimText_DimensionLoop3; DimText)
                             {
                             }
@@ -1220,7 +1220,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                         }
                         dataitem("Purch. Comment Line 3"; "Purch. Comment Line")
                         {
-                            DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", "Line No.");
+                            DataItemTableView = sorting("Document Type", "No.", "Document Line No.", "Line No.");
                             column(LineNo_PurchCommentLine3; "Line No.")
                             {
                             }
@@ -1341,7 +1341,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                 }
                 dataitem(VATCounter; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(TempVATAmountLine_GTTVATBase; TempVATAmountLine_GTT."VAT Base")
                     {
                         AutoFormatExpression = "Purch. Cr. Memo Hdr."."Currency Code";
@@ -1414,7 +1414,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                 }
                 dataitem(VATCounterLCY; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(VALExchRate; VALExchRate)
                     {
                     }
@@ -1486,7 +1486,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                 }
                 dataitem(Total; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(BuyfromVendNo_PurchCrMemoHdr; "Purch. Cr. Memo Hdr."."Buy-from Vendor No.")
                     {
                     }
@@ -1502,7 +1502,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                 }
                 dataitem(Total2; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(ShipToAddr1; ShipToAddr[1])
                     {
                     }

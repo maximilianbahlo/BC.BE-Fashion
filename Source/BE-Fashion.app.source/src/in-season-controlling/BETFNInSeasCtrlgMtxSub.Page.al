@@ -480,7 +480,7 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                 Tooltip = 'Price Managements';
                 Image = SalesPrices;
                 RunObject = Page "BET FN Price Mgt List";
-                RunPageLink = "From In-Season Controlling" = CONST(true);
+                RunPageLink = "From In-Season Controlling" = const(true);
             }
         }
     }

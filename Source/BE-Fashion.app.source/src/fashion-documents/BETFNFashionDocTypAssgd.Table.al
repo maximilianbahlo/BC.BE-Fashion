@@ -61,7 +61,7 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         }
         field(5; "Attachment Type Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Attachment Type".Description WHERE(Code = FIELD("Attachment Type")));
+            CalcFormula = lookup("BET FN Attachment Type".Description where(Code = field("Attachment Type")));
             Caption = 'Attachment Type Description';
             Editable = false;
             FieldClass = FlowField;

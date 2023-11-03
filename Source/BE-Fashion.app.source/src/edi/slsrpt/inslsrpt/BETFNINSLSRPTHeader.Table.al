@@ -41,8 +41,8 @@ table 5079460 "BET FN IN SLSRPT Header"
         field(5; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup("BET FN EDI Error Codes Assgd"."Error Description" WHERE("Source Type" = CONST(5079460),
-                                                                                       "Source No." = FIELD("No.")));
+            CalcFormula = lookup("BET FN EDI Error Codes Assgd"."Error Description" where("Source Type" = const(5079460),
+                                                                                       "Source No." = field("No.")));
             Caption = 'Error Text';
             Editable = false;
             FieldClass = FlowField;
@@ -61,7 +61,7 @@ table 5079460 "BET FN IN SLSRPT Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = FIELD("Document Type"));
+            TableRelation = "Sales Header"."No." where("Document Type" = field("Document Type"));
         }
         field(9; "Document Creation Date"; Date)
         {

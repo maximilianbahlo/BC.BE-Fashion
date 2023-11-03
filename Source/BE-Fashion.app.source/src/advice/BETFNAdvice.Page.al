@@ -253,7 +253,7 @@ page 5232557 "BET FN Advice"
             part(SubLines; "BET FN Advice Lines Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
         }
         area(factboxes)
@@ -285,7 +285,7 @@ page 5232557 "BET FN Advice"
                     Tooltip = 'Posted Advices';
                     Image = PostedReceipts;
                     RunObject = Page "BET FN Posted Advice List";
-                    RunPageLink = "Source Advice No." = FIELD("No.");
+                    RunPageLink = "Source Advice No." = field("No.");
                 }
                 action("Whse. Receipt Lines")
                 {
@@ -294,9 +294,9 @@ page 5232557 "BET FN Advice"
                     Tooltip = 'Whse. Receipt Lines';
                     Image = ReceiptLines;
                     RunObject = Page "Whse. Receipt Lines";
-                    RunPageLink = "Source Type" = CONST(5079407),
-                                  "Source No." = FIELD("No.");
-                    RunPageView = SORTING("Source Type", "Source Subtype", "Source No.", "Source Line No.");
+                    RunPageLink = "Source Type" = const(5079407),
+                                  "Source No." = field("No.");
+                    RunPageView = sorting("Source Type", "Source Subtype", "Source No.", "Source Line No.");
                 }
             }
         }

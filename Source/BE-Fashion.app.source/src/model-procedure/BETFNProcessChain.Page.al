@@ -63,8 +63,8 @@ page 5232647 "BET FN Process Chain"
             part(Control1117300008; "BET FN Process Chain Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Process Chain No." = FIELD("No.");
-                SubPageView = SORTING("Process Chain No.", "Item No.", "Line No.");
+                SubPageLink = "Process Chain No." = field("No.");
+                SubPageView = sorting("Process Chain No.", "Item No.", "Line No.");
             }
         }
     }

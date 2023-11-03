@@ -74,7 +74,7 @@ table 5407520 "BET FN Item Search"
         field(100; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -82,7 +82,7 @@ table 5407520 "BET FN Item Search"
         field(101; "Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
@@ -90,28 +90,28 @@ table 5407520 "BET FN Item Search"
         field(102; "Item Category Description"; Text[100])
         {
 
-            CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
+            CalcFormula = lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(103; "Brand Description"; Text[30])
         {
-            CalcFormula = Lookup("BET FN Brand".Description WHERE(Code = FIELD(Brand)));
+            CalcFormula = lookup("BET FN Brand".Description where(Code = field(Brand)));
             Caption = 'Brand Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(104; "Season Description"; Text[30])
         {
-            CalcFormula = Lookup("BET FN Season".Description WHERE(Code = FIELD("Season Code")));
+            CalcFormula = lookup("BET FN Season".Description where(Code = field("Season Code")));
             Caption = 'Season Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(1045; "Collection Description"; Text[30])
         {
-            CalcFormula = Lookup("BET FN Collection Header".Description WHERE("No." = FIELD("Collection No.")));
+            CalcFormula = lookup("BET FN Collection Header".Description where("No." = field("Collection No.")));
             Caption = 'Collection Description';
             Editable = false;
             FieldClass = FlowField;
@@ -236,13 +236,13 @@ table 5407520 "BET FN Item Search"
 
             Caption = 'Purchase Order No. Filter';
             FieldClass = FlowFilter;
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
         field(1021; "Sales Order No. Filter"; Code[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Sales Order No. Filter';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
         }
         field(1022; "Season Code Filter"; Code[10])
         {

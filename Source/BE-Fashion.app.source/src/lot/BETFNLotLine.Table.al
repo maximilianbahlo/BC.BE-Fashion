@@ -42,7 +42,7 @@ table 5079212 "BET FN Lot Line"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(7; "Packing Units"; Decimal)
         {
@@ -59,7 +59,7 @@ table 5079212 "BET FN Lot Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = field("Item No."));
         }
         field(10; Text; Text[50])
         {
@@ -98,8 +98,8 @@ table 5079212 "BET FN Lot Line"
         field(61; "Quantity per Lot"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Lot Line"."Qty. per Lot Colour" WHERE("Item No." = FIELD("Item No."),
-                                                                      "Lot Code" = FIELD("Lot Code"),
+            CalcFormula = sum("BET FN Lot Line"."Qty. per Lot Colour" WHERE("Item No." = FIELD("Item No."),
+                                                                      "Lot Code" = field("Lot Code"),
                                                                       "Line Type" = CONST(Colour)));
             Caption = 'Quantity per Lot';
             DecimalPlaces = 0 : 3;
@@ -117,9 +117,9 @@ table 5079212 "BET FN Lot Line"
 
             AutoFormatType = 2;
             BlankZero = true;
-            CalcFormula = Sum("BET FN Lot Line"."Amount per Lot Colour" WHERE("Item No." = FIELD("Item No."),
-                                                                        "Lot Code" = FIELD("Lot Code"),
-                                                                        "Line Type" = CONST(Colour)));
+            CalcFormula = Sum("BET FN Lot Line"."Amount per Lot Colour" where("Item No." = FIELD("Item No."),
+                                                                        "Lot Code" = field("Lot Code"),
+                                                                        "Line Type" = const(Colour)));
             Caption = 'Sales Amount per Lot';
             Editable = false;
             FieldClass = FlowField;

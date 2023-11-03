@@ -412,7 +412,7 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
             {
                 ApplicationArea = All;
                 Provider = WhseShptLines;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
@@ -420,8 +420,8 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 ApplicationArea = All;
                 Provider = WhseShptLines;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field("BET FN Colour");
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field("BET FN Colour");
             }
             part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
@@ -467,8 +467,8 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 Tooltip = 'Packages';
                 Image = ShowList;
                 RunObject = Page "BET FN Package List";
-                RunPageLink = "Shipment No." = FIELD("No.");
-                RunPageView = SORTING("Shipment No.");
+                RunPageLink = "Shipment No." = field("No.");
+                RunPageView = sorting("Shipment No.");
             }
             action("BET FN Label Print Jobs")
             {
@@ -477,8 +477,8 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 Description = 'FN,LPJ';
                 Image = PrintChecklistReport;
                 RunObject = Page "BET FN Label Print Jobs";
-                RunPageLink = "Source Type" = CONST(7320),
-                                  "Source No." = FIELD("No.");
+                RunPageLink = "Source Type" = const(7320),
+                                  "Source No." = field("No.");
                 ToolTip = 'Shows all label print jobs that were created from this warehouse shipment.';
             }
             action("BET FN Warehouse Additional Costs")
@@ -488,7 +488,7 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                 Tooltip = 'Whse. Additional Costs';
                 Image = ViewPage;
                 RunObject = Page "BET FN Warehouse Add Cst";
-                RunPageLink = "Warehouse Shipment No." = FIELD("No.");
+                RunPageLink = "Warehouse Shipment No." = field("No.");
             }
         }
 
@@ -503,8 +503,8 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
                     Caption = 'Comment';
                     Image = ViewComments;
                     RunObject = Page "Comment Sheet";
-                    RunPageLink = "Table Name" = CONST(Customer),
-                                  "No." = FIELD("BET FN Destination No");
+                    RunPageLink = "Table Name" = const(Customer),
+                                  "No." = field("BET FN Destination No");
                     ToolTip = 'Comment';
                 }
             }

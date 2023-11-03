@@ -160,7 +160,7 @@ table 5079396 "BET FN Replenishment Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Create Type of Purchase Order';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Purchase));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
         }
         field(17; "Sales Datefilter Text"; Text[30])
         {

@@ -144,8 +144,8 @@ page 5079495 "BET FN IN DESADV List"
             {
                 ApplicationArea = All;
                 Caption = 'EDI Sender Information';
-                SubPageLink = GLN = FIELD("GLN Vendor (internal)"),
-                              "Source Type" = CONST(Vendor);
+                SubPageLink = GLN = field("GLN Vendor (internal)"),
+                              "Source Type" = const(Vendor);
             }
             systempart(Control1900383207; Links)
             {
@@ -287,7 +287,7 @@ page 5079495 "BET FN IN DESADV List"
                 Tooltip = 'VERPAC';
                 Image = List;
                 RunObject = Page "BET FN VERPAC";
-                RunPageLink = "Document No." = FIELD("No.");
+                RunPageLink = "Document No." = field("No.");
             }
         }
         area(Promoted)

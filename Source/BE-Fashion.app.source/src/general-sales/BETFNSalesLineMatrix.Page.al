@@ -726,20 +726,20 @@ page 5079331 "BET FN Sales Line Matrix"
             part(Control1902175407; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
                 ApplicationArea = All;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field(Colour);
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field(Colour);
             }
             part(Control1903326807; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = true;
             }
             systempart(Control1900383207; Links)
@@ -971,7 +971,7 @@ page 5079331 "BET FN Sales Line Matrix"
             LotQuantityVisible_G := false;
         end;
 
-         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
             UseAssignedColours := true
         else

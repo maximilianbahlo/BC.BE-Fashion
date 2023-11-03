@@ -58,8 +58,8 @@ page 5407752 "BET FN GLN List"
                 Tooltip = 'GLN Participants';
                 Image = Allocate;
                 RunObject = Page "BET FN GLN Participants";
-                RunPageLink = GLN = FIELD(GLN);
-                RunPageView = SORTING(GLN, "Line No.");
+                RunPageLink = GLN = field(GLN);
+                RunPageView = sorting(GLN, "Line No.");
             }
         }
         area(Promoted)

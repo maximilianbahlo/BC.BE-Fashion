@@ -31,7 +31,7 @@ table 5407594 "BET FN Quality Check Type Crit"
         field(5; "Quality Check Criteria Desc."; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Quality Check Criteria".Description WHERE(Code = FIELD("Quality Check Criteria")));
+            CalcFormula = lookup("BET FN Quality Check Criteria".Description where(Code = field("Quality Check Criteria")));
             Caption = 'Quality Check Criteria Description';
             Editable = false;
             FieldClass = FlowField;

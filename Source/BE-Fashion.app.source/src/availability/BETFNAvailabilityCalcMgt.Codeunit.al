@@ -2498,7 +2498,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                 else
                                     SalesLine_LT."Location Code" := FashionSetup_LT."Central Warehouse Whole Sale";
 
-                                If FashionSetup_LT."Check Current Sales Season" then
+                                if FashionSetup_LT."Check Current Sales Season" then
                                     FashionSetup_LT.TestField("Current Sales Season");
                                 SalesLine_LT."BET FN Order Season" := FashionSetup_LT."Current Sales Season";
                                 SalesLine_LT."Shipment Date" := WorkDate();

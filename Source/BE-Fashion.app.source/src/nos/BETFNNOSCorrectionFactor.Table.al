@@ -28,14 +28,14 @@ table 5079399 "BET FN NOS Correction Factor"
         {
             DataClassification = CustomerContent;
             Caption = 'Main Waregroup';
-            TableRelation = "BET FN Main Waregroup".Code WHERE(Division = FIELD(Division));
+            TableRelation = "BET FN Main Waregroup".Code where(Division = field(Division));
         }
         field(3; "Item Category Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
-            TableRelation = "Item Category".Code WHERE("BET FN Main Waregroup" = FIELD("Main Waregroup"));
+            TableRelation = "Item Category".Code where("BET FN Main Waregroup" = field("Main Waregroup"));
         }
         field(4; "Item No."; Code[20])
         {
@@ -48,7 +48,7 @@ table 5079399 "BET FN NOS Correction Factor"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 29.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(6; "Location Code"; Code[10])
         {
@@ -90,7 +90,7 @@ table 5079399 "BET FN NOS Correction Factor"
         field(100; "Division Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Division".Description WHERE(Code = FIELD(Division)));
+            CalcFormula = lookup("BET FN Division".Description where(Code = field(Division)));
             Caption = 'Division Description';
             Editable = false;
             FieldClass = FlowField;
@@ -98,7 +98,7 @@ table 5079399 "BET FN NOS Correction Factor"
         field(101; "Main Waregroup Decription"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Main Waregroup".Description WHERE(Code = FIELD("Main Waregroup")));
+            CalcFormula = lookup("BET FN Main Waregroup".Description where(Code = field("Main Waregroup")));
             Caption = 'Main Waregroup Decription';
             Editable = false;
             FieldClass = FlowField;
@@ -106,7 +106,7 @@ table 5079399 "BET FN NOS Correction Factor"
         field(102; "Item Category Description"; Text[100])
         {
 
-            CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
+            CalcFormula = lookup("Item Category".Description where(Code = field("Item Category Code")));
             Caption = 'Item Category Description';
             Editable = false;
             FieldClass = FlowField;
@@ -114,7 +114,7 @@ table 5079399 "BET FN NOS Correction Factor"
         field(103; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -122,8 +122,8 @@ table 5079399 "BET FN NOS Correction Factor"
         field(104; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD("Colour Code")));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field("Colour Code")));
             Caption = 'Colour Description';
             Description = 'BEDAV USC 29.10.15 Text30 => Text50';
             Editable = false;

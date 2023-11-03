@@ -1007,7 +1007,7 @@ page 5407509 "BET FN Scanpage Control Scng"
     // SystemSounds_L: DotNet SystemSounds;
     begin
         ErrorMsg_G := ErrorMsg_P;
-        If PlayScanErrorSound then
+        if PlayScanErrorSound then
             CurrPage.BETADDSoundHandler.Play("BET ADD Audiotype"::ErrorScan);
 
         /*

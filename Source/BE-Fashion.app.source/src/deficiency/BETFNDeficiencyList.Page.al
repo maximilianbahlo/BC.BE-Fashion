@@ -82,9 +82,9 @@ page 5594092 "BET FN Deficiency List"
                 Tooltip = 'Credit Memos';
                 Image = CreditMemo;
                 RunObject = Page "Purchase Credit Memos";
-                RunPageLink = "Document Type" = CONST("Credit Memo"),
-                              "BET FN Source Type" = CONST(5594090),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "Document Type" = const("Credit Memo"),
+                              "BET FN Source Type" = const(5594090),
+                              "BET FN Source No" = field("No.");
             }
             action("Posted Purch. Credit Memos")
             {
@@ -93,8 +93,8 @@ page 5594092 "BET FN Deficiency List"
                 Tooltip = 'Posted Purch. Credit Memos';
                 Image = PostedMemo;
                 RunObject = Page "Posted Purchase Credit Memos";
-                RunPageLink = "BET FN Source Type" = CONST(5594090),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "BET FN Source Type" = const(5594090),
+                              "BET FN Source No" = field("No.");
             }
             action(BETFNExtDocsNew)
             {

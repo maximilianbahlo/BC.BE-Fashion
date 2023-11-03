@@ -45,7 +45,7 @@ table 5407683 "BET FN Picking Carriage Line"
         }
         field(12; "Package Header exists"; Boolean)
         {
-            CalcFormula = Exist("BET FN Package Header" WHERE("No." = FIELD(Barcode)));
+            CalcFormula = exist("BET FN Package Header" where("No." = field(Barcode)));
             Caption = 'Package Header exists';
             Editable = false;
             FieldClass = FlowField;

@@ -18,7 +18,7 @@ report 5407804 "BET FN Transfer Allocation"
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING(Number);
+            DataItemTableView = sorting(Number);
             MaxIteration = 1;
             column(Companyname_Integer; CompanyName())
             {
@@ -29,15 +29,15 @@ report 5407804 "BET FN Transfer Allocation"
         }
         dataitem("Replenishment Header"; "BET FN Replenishment Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.";
             column(No_ReplenishmentHeader; "Replenishment Header"."No.")
             {
             }
             dataitem("Replenishment Line"; "BET FN Replenishment Line")
             {
-                DataItemLink = "Document No." = FIELD("No.");
-                DataItemTableView = SORTING("Document No.", "Line No.");
+                DataItemLink = "Document No." = field("No.");
+                DataItemTableView = sorting("Document No.", "Line No.");
                 column(ReplenishmentfromLocation_ReplenishmentLine; "Replenishment Line"."Replenishment from Location")
                 {
                 }

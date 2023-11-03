@@ -74,10 +74,10 @@ table 5079292 "BET FN Distribution Line Sale"
         field(10; "Ranking Total"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Distribution Line Sale".Ranking WHERE("Allocation Type" = FIELD("Allocation Type"),
-                                                                      "Distribution No." = FIELD("Distribution No."),
-                                                                      "Line Type" = FILTER(Branch),
-                                                                      "Attached to" = FIELD("Attached to")));
+            CalcFormula = sum("BET FN Distribution Line Sale".Ranking where("Allocation Type" = field("Allocation Type"),
+                                                                      "Distribution No." = field("Distribution No."),
+                                                                      "Line Type" = filter(Branch),
+                                                                      "Attached to" = field("Attached to")));
             Caption = 'Ranking Total';
             Editable = false;
             FieldClass = FlowField;
@@ -139,7 +139,7 @@ table 5079292 "BET FN Distribution Line Sale"
             DataClassification = CustomerContent;
             Caption = 'Sales Order No.';
             Editable = false;
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
 
             trigger OnValidate()
             var
@@ -160,7 +160,7 @@ table 5079292 "BET FN Distribution Line Sale"
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             Editable = false;
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(18; "Distribute from Location Code"; Code[10])
         {
@@ -223,7 +223,7 @@ table 5079292 "BET FN Distribution Line Sale"
         {
             DataClassification = CustomerContent;
             Caption = 'Lot';
-            TableRelation = "BET FN Lot Header"."Lot Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             begin
@@ -252,7 +252,7 @@ table 5079292 "BET FN Distribution Line Sale"
             DataClassification = CustomerContent;
             Caption = 'Document No.';
             Editable = false;
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = FIELD("Document Type"));
+            TableRelation = "Sales Header"."No." WHERE("Document Type" = field("Document Type"));
         }
         field(102; "Sell-to Customer No."; Code[20])
         {
@@ -271,7 +271,7 @@ table 5079292 "BET FN Distribution Line Sale"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned" where("Item No." = field("Item No."));
         }
         field(200; "Field 1"; Code[10])
         {

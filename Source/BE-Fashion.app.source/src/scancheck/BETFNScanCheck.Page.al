@@ -284,8 +284,8 @@ page 5407682 "BET FN Scan Check"
             {
                 ApplicationArea = All;
                 Editable = false;
-                SubPageLink = "Document No." = FIELD("Document No.");
-                SubPageView = SORTING("Document No.", "Item No.", Colour, "Size Run", "Sequence Size");
+                SubPageLink = "Document No." = field("Document No.");
+                SubPageView = sorting("Document No.", "Item No.", Colour, "Size Run", "Sequence Size");
             }
         }
     }

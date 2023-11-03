@@ -99,7 +99,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -121,7 +121,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -238,7 +238,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
         {
             DataClassification = CustomerContent;
             Caption = 'Distribution Key';
-            TableRelation = if ("Purchasers Distribution Ranki." = CONST(true)) "BET FN Branch Ranking";
+            TableRelation = if ("Purchasers Distribution Ranki." = const(true)) "BET FN Branch Ranking";
         }
         field(21; "Qty. of Proposal Lines"; Integer)
         {
@@ -275,7 +275,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
         field(25; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -283,8 +283,8 @@ table 5079311 "BET FN Distribution Hdr Purch"
         field(26; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD(Colour)));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Description = 'BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell';
             Editable = false;

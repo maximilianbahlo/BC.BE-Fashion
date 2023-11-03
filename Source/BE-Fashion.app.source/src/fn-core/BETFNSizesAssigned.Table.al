@@ -64,7 +64,7 @@ table 5079208 "BET FN Sizes Assigned"
         {
             DataClassification = CustomerContent;
             Caption = 'Statistic Size';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Statistic Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Statistic Size Run"));
         }
         field(20; "Print Size"; Code[10])
         {

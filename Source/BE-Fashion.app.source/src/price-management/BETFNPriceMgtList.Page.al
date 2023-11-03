@@ -103,7 +103,7 @@ page 5079251 "BET FN Price Mgt List"
                     Tooltip = 'Detail Lines';
                     Image = AllLines;
                     RunObject = Page "BET FN Price Mgt Dtl Lns";
-                    RunPageLink = "Document No." = FIELD("No.");
+                    RunPageLink = "Document No." = field("No.");
                     ShortCutKey = 'Ctrl+F5';
                 }
             }

@@ -34,14 +34,14 @@ tableextension 5232578 "BET FN Purch Cr Memo Hdr Ext" extends "Purch. Cr. Memo H
             DataClassification = CustomerContent;
             Caption = 'Attached to Order No.';
             Editable = false;
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
         field(5079255; "BET FN Supplier Condition"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Supplier Condition';
-            TableRelation = "BET FN Supplier Condition".Code WHERE("Source No." = FIELD("Buy-from Vendor No."),
-                                                             Type = CONST(Vendor));
+            TableRelation = "BET FN Supplier Condition".Code where("Source No." = field("Buy-from Vendor No."),
+                                                             Type = const(Vendor));
         }
         field(5079256; "BET FN Order Season"; Code[10])
         {
@@ -112,7 +112,7 @@ tableextension 5232578 "BET FN Purch Cr Memo Hdr Ext" extends "Purch. Cr. Memo H
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Purchase));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
         }
         #region [commission]
         field(5079361; "BET FN Agent No"; Code[20])
@@ -144,7 +144,7 @@ tableextension 5232578 "BET FN Purch Cr Memo Hdr Ext" extends "Purch. Cr. Memo H
         field(5079490; "BET FN Payment Terms Desc"; Text[100])
         {
 
-            CalcFormula = Lookup("Payment Terms".Description WHERE(Code = FIELD("Payment Terms Code")));
+            CalcFormula = lookup("Payment Terms".Description where(Code = field("Payment Terms Code")));
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
@@ -152,7 +152,7 @@ tableextension 5232578 "BET FN Purch Cr Memo Hdr Ext" extends "Purch. Cr. Memo H
         field(5079491; "BET FN Shipment Method Desc"; Text[100])
         {
 
-            CalcFormula = Lookup("Shipment Method".Description WHERE(Code = FIELD("Shipment Method Code")));
+            CalcFormula = lookup("Shipment Method".Description where(Code = field("Shipment Method Code")));
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
@@ -160,7 +160,7 @@ tableextension 5232578 "BET FN Purch Cr Memo Hdr Ext" extends "Purch. Cr. Memo H
         field(5079492; "BET FN Payment Method Desc"; Text[100])
         {
 
-            CalcFormula = Lookup("Payment Method".Description WHERE(Code = FIELD("Payment Method Code")));
+            CalcFormula = lookup("Payment Method".Description where(Code = field("Payment Method Code")));
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;

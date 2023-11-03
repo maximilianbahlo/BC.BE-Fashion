@@ -24,8 +24,8 @@ table 5079287 "BET FN Stock Shlf Prot Ln"
         field(11; Quantity; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Stock Shlf Prot Ent".Quantity WHERE("Document No." = FIELD("Document No."),
-                                                                             "Shelf/Bin No." = FIELD("Shelf/Bin No.")));
+            CalcFormula = sum("BET FN Stock Shlf Prot Ent".Quantity where("Document No." = field("Document No."),
+                                                                             "Shelf/Bin No." = field("Shelf/Bin No.")));
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -34,8 +34,8 @@ table 5079287 "BET FN Stock Shlf Prot Ln"
         field(12; Entries; Integer)
         {
 
-            CalcFormula = Count("BET FN Stock Shlf Prot Ent" WHERE("Document No." = FIELD("Document No."),
-                                                                      "Shelf/Bin No." = FIELD("Shelf/Bin No.")));
+            CalcFormula = count("BET FN Stock Shlf Prot Ent" where("Document No." = field("Document No."),
+                                                                      "Shelf/Bin No." = field("Shelf/Bin No.")));
             Caption = 'Entries';
             Editable = false;
             FieldClass = FlowField;
@@ -43,9 +43,9 @@ table 5079287 "BET FN Stock Shlf Prot Ln"
         field(13; "Entries (incorrect)"; Integer)
         {
 
-            CalcFormula = Count("BET FN Stock Shlf Prot Ent" WHERE("Document No." = FIELD("Document No."),
-                                                                      "Shelf/Bin No." = FIELD("Shelf/Bin No."),
-                                                                      "Unknown Barcode" = FILTER(<> '')));
+            CalcFormula = count("BET FN Stock Shlf Prot Ent" where("Document No." = field("Document No."),
+                                                                      "Shelf/Bin No." = field("Shelf/Bin No."),
+                                                                      "Unknown Barcode" = filter(<> '')));
             Caption = 'Entries (incorrect)';
             Editable = false;
             FieldClass = FlowField;
@@ -53,9 +53,9 @@ table 5079287 "BET FN Stock Shlf Prot Ln"
         field(14; "Quantity (incorrect)"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Stock Shlf Prot Ent".Quantity WHERE("Document No." = FIELD("Document No."),
-                                                                             "Shelf/Bin No." = FIELD("Shelf/Bin No."),
-                                                                             "Unknown Barcode" = FILTER(<> '')));
+            CalcFormula = sum("BET FN Stock Shlf Prot Ent".Quantity where("Document No." = field("Document No."),
+                                                                             "Shelf/Bin No." = field("Shelf/Bin No."),
+                                                                             "Unknown Barcode" = filter(<> '')));
             Caption = 'Quantity (incorrect)';
             DecimalPlaces = 0 : 5;
             Editable = false;

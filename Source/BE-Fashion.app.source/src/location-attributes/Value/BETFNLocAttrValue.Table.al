@@ -11,7 +11,7 @@ table 5079225 "BET FN Loc Attr Value"
         {
             Caption = 'Attribute ID';
             NotBlank = true;
-            TableRelation = "BET FN Location Attribute".ID WHERE(Blocked = CONST(false));
+            TableRelation = "BET FN Location Attribute".ID where(Blocked = const(false));
             DataClassification = CustomerContent;
         }
         field(2; ID; Integer)
@@ -24,7 +24,7 @@ table 5079225 "BET FN Loc Attr Value"
         {
             Caption = 'Attribute Name';
             FieldClass = FlowField;
-            CalcFormula = Lookup("BET FN Location Attribute".Name WHERE(ID = FIELD("Attribute ID")));
+            CalcFormula = lookup("BET FN Location Attribute".Name where(ID = field("Attribute ID")));
         }
         field(4; Value; Text[250])
         {

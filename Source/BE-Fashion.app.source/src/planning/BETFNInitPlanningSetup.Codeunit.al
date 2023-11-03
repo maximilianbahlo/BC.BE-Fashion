@@ -25,7 +25,7 @@ codeunit 5079353 "BET FN Init Planning Setup"
         if not PlanDimAssignment_LT.IsEmpty() then
             exit;
 
-        PlanDimAssignMgt_LC.InitFromItemLedgerEntry(FALSE);
+        PlanDimAssignMgt_LC.InitFromItemLedgerEntry(false);
     end;
 
     local procedure InitPlanTypes()

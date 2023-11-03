@@ -121,13 +121,13 @@ table 5079261 "BET FN Order Correction Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
         }
         field(12; "From Order No."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'From Order No.';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
 
             trigger OnValidate()
             begin
@@ -142,7 +142,7 @@ table 5079261 "BET FN Order Correction Header"
         {
             DataClassification = CustomerContent;
             Caption = 'To Order No.';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
 
             trigger OnValidate()
             begin
@@ -210,7 +210,7 @@ table 5079261 "BET FN Order Correction Header"
         field(47; "Cancel Reason Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Cancel Reason".Description WHERE(Code = FIELD("Cancel Reason Code")));
+            CalcFormula = lookup("BET FN Cancel Reason".Description where(Code = field("Cancel Reason Code")));
             Caption = 'Cancel Reason Description';
             Editable = false;
             FieldClass = FlowField;

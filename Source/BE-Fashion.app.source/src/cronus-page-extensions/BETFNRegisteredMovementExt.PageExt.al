@@ -79,8 +79,8 @@ pageextension 5407886 "BET FN Registered Movement Ext" extends "Registered Movem
             part("BET FN Regd WhseMvmt Rqst Pick"; "BET FN Regd WhseMvmt Rqst Pick")
             {
                 ApplicationArea = All;
-                SubPageLink = "Activity Type" = FIELD(Type),
-                              "No." = FIELD("No.");
+                SubPageLink = "Activity Type" = field(Type),
+                              "No." = field("No.");
                 Visible = ShowWhsePickRequests_G;
             }
         }

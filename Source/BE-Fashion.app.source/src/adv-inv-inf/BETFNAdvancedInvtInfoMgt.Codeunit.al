@@ -398,7 +398,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                                    CheckIfAssemblyConsumptionQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run") or
                                    CheckIfTransferShipmentQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run") or
                                    CheckIfTransferReceiptQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run")
-                                   OR CheckIfAdviceQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run")
+                                   or CheckIfAdviceQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run")
                                    )
                                    then begin
 

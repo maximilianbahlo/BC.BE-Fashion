@@ -25,14 +25,14 @@ report 5079409 "BET FN Picking Document FN"
     {
         dataitem("Warehouse Shipment Header"; "Warehouse Shipment Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.", "Location Code", "Assigned User ID";
             column(No_WarehouseShipmentHeader; "No.")
             {
             }
             dataitem(SendHeaderFields; "Integer")
             {
-                DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                DataItemTableView = sorting(Number) where(Number = const(1));
                 column(Number_SendHeaderFields; Number)
                 {
                 }
@@ -84,7 +84,7 @@ report 5079409 "BET FN Picking Document FN"
             }
             dataitem(WarehouseCommentLine; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(LineNo_WarehouseCommentLine; Number)
                 {
                 }
@@ -108,8 +108,8 @@ report 5079409 "BET FN Picking Document FN"
             }
             dataitem("Warehouse Shipment Line"; "Warehouse Shipment Line")
             {
-                DataItemLink = "No." = FIELD("No.");
-                DataItemTableView = SORTING("No.", "Line No.");
+                DataItemLink = "No." = field("No.");
+                DataItemTableView = sorting("No.", "Line No.");
                 column(LineNo_WarehouseShipmentLine; "Line No.")
                 {
                 }
@@ -154,7 +154,7 @@ report 5079409 "BET FN Picking Document FN"
                 }
                 dataitem(WarehouseCommentLine2; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(LineNo_WarehouseCommentLine2; Number)
                     {
                     }
@@ -223,7 +223,7 @@ report 5079409 "BET FN Picking Document FN"
             }
             dataitem("Print Matrix Loop"; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.")
                 {
                 }
@@ -502,13 +502,13 @@ report 5079409 "BET FN Picking Document FN"
                 }
                 dataitem("Print Matrix Entry Loop"; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(Number_PrintMatrixEntryLoop; Number)
                     {
                     }
                     dataitem(WarehouseCommentLine3; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         column(LineNo_WarehouseCommentLine3; Number)
                         {
                         }

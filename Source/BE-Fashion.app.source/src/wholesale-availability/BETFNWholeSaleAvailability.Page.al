@@ -259,11 +259,11 @@ page 5079307 "BET FN Whole Sale Availability"
             {
                 ApplicationArea = All;
                 Caption = 'View';
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              Colour = FIELD("Colour Code");
-                SubPageView = SORTING("User ID", "Source Type", "Item No.", "Size Run", Colour, "Line No.")
-                              WHERE("Source Type" = CONST("Master Record"),
-                                    "Line Type" = FILTER(<> Size));
+                SubPageLink = "Item No." = field("Item No."),
+                              Colour = field("Colour Code");
+                SubPageView = sorting("User ID", "Source Type", "Item No.", "Size Run", Colour, "Line No.")
+                              where("Source Type" = const("Master Record"),
+                                    "Line Type" = filter(<> Size));
             }
         }
         area(factboxes)
@@ -271,22 +271,22 @@ page 5079307 "BET FN Whole Sale Availability"
             part(Control1902175407; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
                 ApplicationArea = All;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field("Colour Code");
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field("Colour Code");
             }
             part(Control66003; "BET FN Fashion Doc Prevw Part")
             {
                 ApplicationArea = All;
                 Provider = Subform;
                 SubPageLink = "Source Table" = CONST(5079216),
-                              "Source SystemId" = FIELD(SystemId);
+                              "Source SystemId" = field(SystemId);
             }
         }
     }

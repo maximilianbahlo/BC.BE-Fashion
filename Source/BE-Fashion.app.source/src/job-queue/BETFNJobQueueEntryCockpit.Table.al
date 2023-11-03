@@ -60,13 +60,13 @@ table 5079441 "BET FN Job Queue Entry Cockpit"
         {
             DataClassification = CustomerContent;
             Caption = 'Object ID to Run';
-            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = FIELD("Object Type to Run"));
+            TableRelation = AllObjWithCaption."Object ID" where("Object Type" = field("Object Type to Run"));
         }
         field(9; "Object Caption to Run"; Text[250])
         {
 
-            CalcFormula = Lookup(AllObjWithCaption."Object Caption" WHERE("Object Type" = FIELD("Object Type to Run"),
-                                                                           "Object ID" = FIELD("Object ID to Run")));
+            CalcFormula = lookup(AllObjWithCaption."Object Caption" where("Object Type" = field("Object Type to Run"),
+                                                                           "Object ID" = field("Object ID to Run")));
             Caption = 'Object Caption to Run';
             Editable = false;
             FieldClass = FlowField;
@@ -269,14 +269,14 @@ table 5079441 "BET FN Job Queue Entry Cockpit"
             DataClassification = CustomerContent;
             Caption = 'Error Notification';
             Description = 'FN NOT';
-            TableRelation = "BET FN Notification Use Setup".Code WHERE("Type of Use" = CONST("Job Queue"));
+            TableRelation = "BET FN Notification Use Setup".Code where("Type of Use" = const("Job Queue"));
         }
         field(61; "Success Notification"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Success Notification';
             Description = 'FN NOT';
-            TableRelation = "BET FN Notification Use Setup".Code WHERE("Type of Use" = CONST("Job Queue"));
+            TableRelation = "BET FN Notification Use Setup".Code where("Type of Use" = const("Job Queue"));
         }
         field(62; "Next Start Calculation"; DateFormula)
         {

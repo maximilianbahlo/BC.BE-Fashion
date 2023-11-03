@@ -13,7 +13,7 @@ page 5232537 "BET FN Availability List"
     Caption = 'Availability List';
     PageType = List;
     SourceTable = "BET FN Availability Matrix Ln";
-    SourceTableView = SORTING("Line No.");
+    SourceTableView = sorting("Line No.");
     UsageCategory = ReportsAndAnalysis;
 
     layout
@@ -377,13 +377,13 @@ page 5232537 "BET FN Availability List"
             part(Control1907416307; "BET FN Fashion Item Dtl Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = true;
             }
             part(Control1903326807; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = true;
             }
             systempart(Control1900383207; Links)

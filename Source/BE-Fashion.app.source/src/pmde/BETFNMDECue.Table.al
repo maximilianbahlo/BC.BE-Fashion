@@ -26,60 +26,60 @@ table 5407685 "BET FN MDE Cue"
         }
         field(4; "Whse. Single Picks (assigned)"; Integer)
         {
-            CalcFormula = Count("Warehouse Activity Header" WHERE(Type = CONST(Pick),
-                                                                   "Location Code" = FIELD("Location Filter"),
-                                                                   "Assigned User ID" = FIELD("User Filter"),
-                                                                   "BET FN Picking Type" = CONST("Single Order")));
+            CalcFormula = count("Warehouse Activity Header" where(Type = const(Pick),
+                                                                   "Location Code" = field("Location Filter"),
+                                                                   "Assigned User ID" = field("User Filter"),
+                                                                   "BET FN Picking Type" = const("Single Order")));
             Caption = 'Whse. Single Picks (assigned)';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5; "Whse. Single Picks (unsigned)"; Integer)
         {
-            CalcFormula = Count("Warehouse Activity Header" WHERE(Type = CONST(Pick),
+            CalcFormula = count("Warehouse Activity Header" WHERE(Type = const(Pick),
                                                                    "Location Code" = FIELD("Location Filter"),
-                                                                   "Assigned User ID" = CONST(''),
-                                                                   "BET FN Picking Type" = CONST("Single Order")));
+                                                                   "Assigned User ID" = const(''),
+                                                                   "BET FN Picking Type" = const("Single Order")));
             Caption = 'Whse. Single Picks (unsigned)';
             Editable = false;
             FieldClass = FlowField;
         }
         field(6; "Whse. Multi Picks (assigned)"; Integer)
         {
-            CalcFormula = Count("Warehouse Activity Header" WHERE(Type = CONST(Pick),
-                                                                   "Location Code" = FIELD("Location Filter"),
-                                                                   "Assigned User ID" = FIELD("User Filter"),
-                                                                   "BET FN Picking Type" = CONST("Multi Order")));
+            CalcFormula = count("Warehouse Activity Header" where(Type = const(Pick),
+                                                                   "Location Code" = field("Location Filter"),
+                                                                   "Assigned User ID" = field("User Filter"),
+                                                                   "BET FN Picking Type" = const("Multi Order")));
             Caption = 'Whse. Mulit Picks (assigned)';
             Editable = false;
             FieldClass = FlowField;
         }
         field(7; "Whse. Multi Picks (unsigned)"; Integer)
         {
-            CalcFormula = Count("Warehouse Activity Header" WHERE(Type = CONST(Pick),
-                                                                   "Location Code" = FIELD("Location Filter"),
-                                                                   "Assigned User ID" = CONST(''),
-                                                                   "BET FN Picking Type" = CONST("Multi Order")));
+            CalcFormula = count("Warehouse Activity Header" WHERE(Type = const(Pick),
+                                                                   "Location Code" = field("Location Filter"),
+                                                                   "Assigned User ID" = const(''),
+                                                                   "BET FN Picking Type" = const("Multi Order")));
             Caption = 'Whse. Mulit Picks (unsigned)';
             Editable = false;
             FieldClass = FlowField;
         }
         field(8; "Whse.OneItem Picks (assigned)"; Integer)
         {
-            CalcFormula = Count("Warehouse Activity Header" WHERE(Type = CONST(Pick),
-                                                                   "Location Code" = FIELD("Location Filter"),
-                                                                   "Assigned User ID" = FIELD("User Filter"),
-                                                                   "BET FN Picking Type" = CONST("One Item Order")));
+            CalcFormula = count("Warehouse Activity Header" where(Type = const(Pick),
+                                                                   "Location Code" = field("Location Filter"),
+                                                                   "Assigned User ID" = field("User Filter"),
+                                                                   "BET FN Picking Type" = const("One Item Order")));
             Caption = 'Whse.OneItem Picks (assigned)';
             Editable = false;
             FieldClass = FlowField;
         }
         field(9; "Whse.OneItemPicks (unsigned)"; Integer)
         {
-            CalcFormula = Count("Warehouse Activity Header" WHERE(Type = CONST(Pick),
-                                                                   "Location Code" = FIELD("Location Filter"),
-                                                                   "Assigned User ID" = CONST(''),
-                                                                   "BET FN Picking Type" = CONST("One Item Order")));
+            CalcFormula = count("Warehouse Activity Header" where(Type = const(Pick),
+                                                                   "Location Code" = field("Location Filter"),
+                                                                   "Assigned User ID" = const(''),
+                                                                   "BET FN Picking Type" = const("One Item Order")));
             Caption = 'Whse.OneItemPicks (unsigned)';
             Editable = false;
             FieldClass = FlowField;

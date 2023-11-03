@@ -49,14 +49,14 @@ table 5407700 "BET FN EDI Partner"
         {
             DataClassification = CustomerContent;
             Caption = 'Message Sender';
-            TableRelation = if ("Message Sender Type" = CONST(Customer)) Customer
+            TableRelation = if ("Message Sender Type" = const(Customer)) Customer
             else
-            if ("Message Sender Type" = CONST(Vendor)) Vendor;
+            if ("Message Sender Type" = const(Vendor)) Vendor;
         }
         field(5; "No. of Vendors Assigned"; Integer)
         {
 
-            CalcFormula = Count(Vendor WHERE("BET FN EDI Partner Code" = FIELD(Code)));
+            CalcFormula = count(Vendor where("BET FN EDI Partner Code" = field(Code)));
             Caption = 'No. of Vendors Assigned';
             FieldClass = FlowField;
         }
@@ -64,9 +64,9 @@ table 5407700 "BET FN EDI Partner"
         {
             DataClassification = CustomerContent;
             Caption = 'EDI Message Receiver Code';
-            TableRelation = if ("Message Receiver Type" = CONST(Customer)) Customer
+            TableRelation = if ("Message Receiver Type" = const(Customer)) Customer
             else
-            if ("Message Receiver Type" = CONST(Vendor)) Vendor;
+            if ("Message Receiver Type" = const(Vendor)) Vendor;
         }
         field(7; "Message Receiver Type"; Option)
         {
@@ -90,7 +90,7 @@ table 5407700 "BET FN EDI Partner"
         field(9; "No. of Customer Assigned"; Integer)
         {
 
-            CalcFormula = Count(Customer WHERE("BET FN EDI Partner Code" = FIELD(Code)));
+            CalcFormula = count(Customer where("BET FN EDI Partner Code" = field(Code)));
             Caption = 'No. of Customer Assigned';
             Description = 'BEDAV BL 10.03.2016 Flow';
             Editable = false;
@@ -438,9 +438,9 @@ table 5407700 "BET FN EDI Partner"
             DataClassification = CustomerContent;
             Caption = 'EDI Message Receiver Code';
             Description = 'BEDAV BL 05.04.2016 (HB ASH 140624)';
-            TableRelation = if ("Message Receiver Type INVOIC" = CONST(Customer)) Customer
+            TableRelation = if ("Message Receiver Type INVOIC" = const(Customer)) Customer
             else
-            if ("Message Receiver Type INVOIC" = CONST(Vendor)) Vendor;
+            if ("Message Receiver Type INVOIC" = const(Vendor)) Vendor;
         }
         field(1302; "Message Receiver Type INVOIC"; Option)
         {

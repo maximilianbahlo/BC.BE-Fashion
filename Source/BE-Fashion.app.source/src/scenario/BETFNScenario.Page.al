@@ -113,7 +113,7 @@ page 5138654 "BET FN Scenario"
                 part(Subform1; "BET FN Scenario Dimension")
                 {
                     ApplicationArea = All;
-                    SubPageLink = "Scenario Code" = FIELD(Code);
+                    SubPageLink = "Scenario Code" = field(Code);
                 }
             }
         }

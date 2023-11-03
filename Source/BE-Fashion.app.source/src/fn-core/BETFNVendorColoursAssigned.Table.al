@@ -24,7 +24,7 @@ table 5079217 "BET FN Vendor Colours Assigned"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             NotBlank = true;
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -46,7 +46,7 @@ table 5079217 "BET FN Vendor Colours Assigned"
             DataClassification = CustomerContent;
             Caption = 'Vendor Colour Code';
             NotBlank = true;
-            TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" WHERE("Vendor No." = FIELD("Vendor No."));
+            TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" where("Vendor No." = field("Vendor No."));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;

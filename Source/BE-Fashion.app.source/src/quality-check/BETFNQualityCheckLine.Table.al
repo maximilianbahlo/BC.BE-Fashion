@@ -44,7 +44,7 @@ table 5407591 "BET FN Quality Check Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -65,19 +65,19 @@ table 5407591 "BET FN Quality Check Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(8; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(9; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(10; Released; Boolean)
         {
@@ -94,7 +94,7 @@ table 5407591 "BET FN Quality Check Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Purchase Order No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
         field(13; "QM Location Code"; Code[10])
         {
@@ -213,7 +213,7 @@ table 5407591 "BET FN Quality Check Line"
             DataClassification = CustomerContent;
             Caption = 'Unit Of Measure Code';
             Editable = false;
-            TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
         }
         field(34; "Whse. Receipt No."; Code[20])
         {
@@ -259,7 +259,7 @@ table 5407591 "BET FN Quality Check Line"
             DataClassification = CustomerContent;
             CaptionClass = '1,1,1';
             Caption = 'Global Dimension 1 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
         }
         field(95; "Neg. Adj. Reason Code"; Code[10])
         {
@@ -275,7 +275,7 @@ table 5407591 "BET FN Quality Check Line"
         field(96; "Neg. Adj. Reason Descr."; Text[100])
         {
 
-            CalcFormula = Lookup("Reason Code".Description WHERE(Code = FIELD("Neg. Adj. Reason Code")));
+            CalcFormula = lookup("Reason Code".Description where(Code = field("Neg. Adj. Reason Code")));
             Caption = 'Neg. Adj. Reason Descr.';
             Editable = false;
             FieldClass = FlowField;
@@ -293,7 +293,7 @@ table 5407591 "BET FN Quality Check Line"
         field(100; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -301,8 +301,8 @@ table 5407591 "BET FN Quality Check Line"
         field(102; "Colour Text"; Text[60])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD(Colour)));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
@@ -310,8 +310,8 @@ table 5407591 "BET FN Quality Check Line"
         field(105; "Comments Exists"; Boolean)
         {
 
-            CalcFormula = Exist("BET FN Quality Check Cmt Ln" WHERE("No." = FIELD("Document No."),
-                                                                    "Document Line No." = FIELD("Line No.")));
+            CalcFormula = exist("BET FN Quality Check Cmt Ln" where("No." = field("Document No."),
+                                                                    "Document Line No." = field("Line No.")));
             Caption = 'Comments Exists';
             Editable = false;
             FieldClass = FlowField;
@@ -360,7 +360,7 @@ table 5407591 "BET FN Quality Check Line"
         field(110; "Release Reason Text"; Text[100])
         {
 
-            CalcFormula = Lookup("Reason Code".Description WHERE(Code = FIELD("Release Reason")));
+            CalcFormula = lookup("Reason Code".Description where(Code = field("Release Reason")));
             Caption = 'Release Reason Text';
             Editable = false;
             FieldClass = FlowField;
@@ -393,9 +393,9 @@ table 5407591 "BET FN Quality Check Line"
         field(130; "No. of Check Lines"; Integer)
         {
 
-            CalcFormula = Count("BET FN Quality Check Line Crit" WHERE("Source Type" = CONST(5407591),
-                                                                       "Source No." = FIELD("Document No."),
-                                                                       "Source Line No." = FIELD("Line No.")));
+            CalcFormula = count("BET FN Quality Check Line Crit" where("Source Type" = const(5407591),
+                                                                       "Source No." = field("Document No."),
+                                                                       "Source Line No." = field("Line No.")));
             Caption = 'No. of Check Lines';
             Editable = false;
             FieldClass = FlowField;
@@ -403,10 +403,10 @@ table 5407591 "BET FN Quality Check Line"
         field(131; "No. of Lines to Check"; Integer)
         {
 
-            CalcFormula = Count("BET FN Quality Check Line Crit" WHERE("Source Type" = CONST(5407591),
+            CalcFormula = count("BET FN Quality Check Line Crit" where("Source Type" = const(5407591),
                                                                        "Source No." = FIELD("Document No."),
-                                                                       "Source Line No." = FIELD("Line No."),
-                                                                       Checked = CONST(false)));
+                                                                       "Source Line No." = field("Line No."),
+                                                                       Checked = const(false)));
             Caption = 'No. of Lines to Check';
             Editable = false;
             FieldClass = FlowField;

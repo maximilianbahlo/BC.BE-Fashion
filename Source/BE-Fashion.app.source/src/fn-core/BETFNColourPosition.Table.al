@@ -30,9 +30,9 @@ table 5138671 "BET FN Colour Position"
         field(4; Material; Code[10])
         {
 
-            CalcFormula = Lookup("BET FN Model Property".Value WHERE(Type = CONST(Material),
-                                                               "Item No." = FIELD("Item No."),
-                                                               "Colour Position" = FIELD("Colour Position")));
+            CalcFormula = lookup("BET FN Model Property".Value where(Type = const(Material),
+                                                               "Item No." = field("Item No."),
+                                                               "Colour Position" = field("Colour Position")));
             Caption = 'Material';
             Editable = false;
             FieldClass = FlowField;
@@ -41,8 +41,8 @@ table 5138671 "BET FN Colour Position"
         {
 
             BlankZero = true;
-            CalcFormula = Count("BET FN Colour Position Text" WHERE("Item No." = FIELD("Item No."),
-                                                              "Colour Position" = FIELD("Colour Position")));
+            CalcFormula = count("BET FN Colour Position Text" where("Item No." = field("Item No."),
+                                                              "Colour Position" = field("Colour Position")));
             Caption = 'No. of Textlines';
             Editable = false;
             FieldClass = FlowField;

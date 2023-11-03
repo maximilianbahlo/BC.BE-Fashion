@@ -15,7 +15,7 @@ report 5079301 "BET FN Quality Check Report"
     {
         dataitem("Quality Check Header"; "BET FN Quality Check Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             column(Quality_Check_Header_No; "Quality Check Header"."No.")
             {
             }
@@ -45,8 +45,8 @@ report 5079301 "BET FN Quality Check Report"
             }
             dataitem("Quality Check Line"; "BET FN Quality Check Line")
             {
-                DataItemLink = "Document No." = FIELD("No.");
-                DataItemTableView = SORTING("Document No.", "Line No.");
+                DataItemLink = "Document No." = field("No.");
+                DataItemTableView = sorting("Document No.", "Line No.");
                 PrintOnlyIfDetail = false;
                 RequestFilterFields = "Item No.", Colour;
                 column(SupplierText_G; SupplierText_G)
@@ -153,8 +153,8 @@ report 5079301 "BET FN Quality Check Report"
                 }
                 dataitem("Ass. Quality Check Line Crit."; "BET FN Quality Check Line Crit")
                 {
-                    DataItemLink = "Source No." = FIELD("Document No."), "Source Line No." = FIELD("Line No.");
-                    DataItemTableView = SORTING("Source Type", "Source Line No.", "Source No.", "Criteria Line No.") WHERE("Source Type" = CONST(5407591));
+                    DataItemLink = "Source No." = field("Document No."), "Source Line No." = field("Line No.");
+                    DataItemTableView = sorting("Source Type", "Source Line No.", "Source No.", "Criteria Line No.") where("Source Type" = const(5407591));
                     column(CheckOk; OK_G[1])
                     {
                     }

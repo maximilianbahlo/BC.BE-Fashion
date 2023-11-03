@@ -24,7 +24,7 @@ report 5407830 "BET FN Collective Invoice List"
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING(Number);
+            DataItemTableView = sorting(Number);
             MaxIteration = 1;
             column(FORMAT_WORKDATE_0_4_; Format(WorkDate(), 0, 4))
             {
@@ -40,12 +40,12 @@ report 5407830 "BET FN Collective Invoice List"
         }
         dataitem("Collective Invoice List Header"; "BET FN Collective Inv Lt Hdr")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.";
             dataitem("Invoice List Line"; "BET FN Collective Inv Lt Ln")
             {
-                DataItemLink = "Document No." = FIELD("No.");
-                DataItemTableView = SORTING("Document No.", "Line No.");
+                DataItemLink = "Document No." = field("No.");
+                DataItemTableView = sorting("Document No.", "Line No.");
                 column(DocumentNo_InvoiceListLine; "Invoice List Line"."Document No.")
                 {
                 }
@@ -141,8 +141,8 @@ report 5407830 "BET FN Collective Invoice List"
                 }
                 dataitem(Customer; Customer)
                 {
-                    DataItemLink = "No." = FIELD("Bill-to Customer No.");
-                    DataItemTableView = SORTING("No.");
+                    DataItemLink = "No." = field("Bill-to Customer No.");
+                    DataItemTableView = sorting("No.");
                     column(Name_Customer; Customer.Name)
                     {
                     }

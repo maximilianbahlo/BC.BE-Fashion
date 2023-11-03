@@ -428,18 +428,18 @@ page 5407520 "BET FN Item Search"
             part(Control5079203; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
             }
             part(Variant_Ctrl; "BET FN Item Search Vrnts FactB")
             {
                 ApplicationArea = All;
-                SubPageLink = "Item No." = FIELD("Item No.");
-                SubPageView = SORTING("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
+                SubPageLink = "Item No." = field("Item No.");
+                SubPageView = sorting("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
             }
             part(EAN_Ctrl; "BET FN Item Search EAN FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "Item No." = FIELD("Item No.");
+                SubPageLink = "Item No." = field("Item No.");
             }
         }
     }

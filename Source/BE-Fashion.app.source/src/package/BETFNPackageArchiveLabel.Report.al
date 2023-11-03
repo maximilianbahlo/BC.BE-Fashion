@@ -16,7 +16,7 @@ report 5079462 "BET FN Package Archive Label"
     {
         dataitem("Package Header Archive"; "BET FN Package Header Archive")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.";
             column(Customer_GT_Name; Name_G)
             {

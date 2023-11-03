@@ -228,8 +228,8 @@ page 5138686 "BET FN Model Procedure Line"
                     Image = CreateDocument;
                     RunObject = Page "BET FN Model Procedure Card";
                     RunPageLink = "Item No." = FIELD("Item No."),
-                                  "Line No." = FIELD("Line No.");
-                    RunPageView = SORTING("Item No.", "Line No.");
+                                  "Line No." = field("Line No.");
+                    RunPageView = sorting("Item No.", "Line No.");
                 }
             }
         }

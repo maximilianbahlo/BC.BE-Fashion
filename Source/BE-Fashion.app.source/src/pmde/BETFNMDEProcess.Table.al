@@ -86,7 +86,7 @@ table 5407677 "BET FN MDE Process"
         {
             Caption = 'Variant Code';
             DataClassification = CustomerContent;
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(106; "Item Description"; Text[50])
         {
@@ -100,7 +100,7 @@ table 5407677 "BET FN MDE Process"
         {
             Caption = 'Colour Code';
             DataClassification = CustomerContent;
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(108; "Colour Description"; Text[50])
         {
@@ -111,13 +111,13 @@ table 5407677 "BET FN MDE Process"
         {
             Caption = 'Size Run Code';
             DataClassification = CustomerContent;
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(110; Size; Code[10])
         {
             Caption = 'Size Code';
             DataClassification = CustomerContent;
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(111; "First Bin allready ass."; Code[20])
         {
@@ -359,7 +359,7 @@ table 5407677 "BET FN MDE Process"
         {
             Caption = 'Zone Code';
             DataClassification = CustomerContent;
-            TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"));
+            TableRelation = Zone.Code where("Location Code" = field("Location Code"));
         }
         field(801; "Total Quantity Expected"; Decimal)
         {
@@ -393,7 +393,7 @@ table 5407677 "BET FN MDE Process"
         {
             Caption = 'Unit of Measure Code';
             DataClassification = CustomerContent;
-            TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
         }
         field(807; "Phys. Inventory Order No."; Code[20])
         {
@@ -405,7 +405,7 @@ table 5407677 "BET FN MDE Process"
         {
             Caption = 'Phys. Inventory Recording No.';
             DataClassification = CustomerContent;
-            TableRelation = "Phys. Invt. Record Header"."Recording No." WHERE("Order No." = FIELD("Phys. Inventory Order No."));
+            TableRelation = "Phys. Invt. Record Header"."Recording No." where("Order No." = field("Phys. Inventory Order No."));
         }
         field(809; "Reason Code"; Code[10])
         {

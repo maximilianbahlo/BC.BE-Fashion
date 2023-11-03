@@ -17,7 +17,7 @@ report 5407621 "BET FN Net Sales Daily Analy"
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING(Number);
+            DataItemTableView = sorting(Number);
             MaxIteration = 1;
             column(ReportName; ReportName)
             {
@@ -46,7 +46,7 @@ report 5407621 "BET FN Net Sales Daily Analy"
         }
         dataitem(Parameter; "BET FN Parameter Net Sales Dly")
         {
-            DataItemTableView = SORTING("Request ID");
+            DataItemTableView = sorting("Request ID");
             column(KeyDateParameter; Parameter."Key Date")
             {
             }
@@ -76,8 +76,8 @@ report 5407621 "BET FN Net Sales Daily Analy"
             }
             dataitem(Results; "BET FN Results Net Sales Daily")
             {
-                DataItemLink = "Request ID" = FIELD("Request ID");
-                DataItemTableView = SORTING("Rec ID");
+                DataItemLink = "Request ID" = field("Request ID");
+                DataItemTableView = sorting("Rec ID");
                 column(RecIDResults; Results."Rec ID")
                 {
                 }

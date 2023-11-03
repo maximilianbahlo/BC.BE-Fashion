@@ -71,10 +71,10 @@ page 5079355 "BET FN Stocktaking Depr Div"
             part(Control7; "BET FN Stock Depr Div Prd")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("No."),
-                              "Stocktaking Date" = FIELD("Stocktaking Date"),
-                              Division = FIELD(Division);
-                SubPageView = SORTING("No.", "Stocktaking Date", Division, "Season Age Group");
+                SubPageLink = "No." = field("No."),
+                              "Stocktaking Date" = field("Stocktaking Date"),
+                              Division = field(Division);
+                SubPageView = sorting("No.", "Stocktaking Date", Division, "Season Age Group");
             }
         }
     }

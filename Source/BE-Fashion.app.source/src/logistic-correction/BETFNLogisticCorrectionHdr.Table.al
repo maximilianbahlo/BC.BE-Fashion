@@ -136,7 +136,7 @@ table 5407653 "BET FN Logistic Correction Hdr"
             DataClassification = CustomerContent;
             CaptionClass = '1,2,1';
             Caption = 'Shortcut Dimension 1 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
 
             trigger OnValidate()
             begin
@@ -148,7 +148,7 @@ table 5407653 "BET FN Logistic Correction Hdr"
             DataClassification = CustomerContent;
             CaptionClass = '1,2,2';
             Caption = 'Shortcut Dimension 2 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
 
             trigger OnValidate()
             begin
@@ -159,7 +159,7 @@ table 5407653 "BET FN Logistic Correction Hdr"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Logistic Correction Ln".Quantity WHERE("Document No." = FIELD("No."),
+            CalcFormula = sum("BET FN Logistic Correction Ln".Quantity where("Document No." = field("No."),
                                                                          "Entry Type" = CONST("Positive Adjmt.")));
             Caption = 'Qty. Positive Adjustment';
             DecimalPlaces = 0 : 2;
@@ -170,8 +170,8 @@ table 5407653 "BET FN Logistic Correction Hdr"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Logistic Correction Ln".Quantity WHERE("Document No." = FIELD("No."),
-                                                                         "Entry Type" = CONST("Negative Adjmt.")));
+            CalcFormula = sum("BET FN Logistic Correction Ln".Quantity where("Document No." = field("No."),
+                                                                         "Entry Type" = const("Negative Adjmt.")));
             Caption = 'Qty. Negative Adjustment';
             DecimalPlaces = 0 : 2;
             Editable = false;

@@ -48,9 +48,9 @@ page 5138701 "BET FN Admeasurement Tmplt Lt"
             part(Control5079200; "BET FN Fashion Doc Prevw Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "Source Table" = CONST(5138697),
-                              "Source SystemId" = FIELD(SystemId),
-                              "Default Picture" = CONST(true);
+                SubPageLink = "Source Table" = const(5138697),
+                              "Source SystemId" = field(SystemId),
+                              "Default Picture" = const(true);
             }
             systempart(Control1900383207; Links)
             {

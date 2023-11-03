@@ -9,7 +9,7 @@ page 5079319 "BET FN Sales Orders By Date"
     PageType = Card;
     SaveValues = true;
     SourceTable = Customer;
-    SourceTableView = SORTING("No.");
+    SourceTableView = sorting("No.");
     UsageCategory = ReportsAndAnalysis;
 
     layout

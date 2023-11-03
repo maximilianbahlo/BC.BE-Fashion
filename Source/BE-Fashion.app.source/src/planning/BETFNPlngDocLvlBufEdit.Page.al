@@ -12,7 +12,7 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
     InsertAllowed = false;
     PageType = List;
     SourceTable = "BET FN Planning Doc Lvl Buf";
-    SourceTableView = SORTING("Planning Document No.", "Planning Document Level", "Index Code");
+    SourceTableView = sorting("Planning Document No.", "Planning Document Level", "Index Code");
 
     layout
     {

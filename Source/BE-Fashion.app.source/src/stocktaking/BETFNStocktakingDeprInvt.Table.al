@@ -46,7 +46,7 @@ table 5079353 "BET FN Stocktaking Depr Invt"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 27.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(7; Quantity; Decimal)
         {
@@ -141,7 +141,7 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         }
         field(26; Description; Text[100])
         {
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Description';
             Editable = false;
             FieldClass = FlowField;
@@ -176,14 +176,14 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         }
         field(40; "Vendor Name"; Text[100])
         {
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Text';
             Editable = false;
             FieldClass = FlowField;
         }
         field(42; "Colour Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Colour Code" = FIELD(Colour)));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Description = 'BEDAV USC 27.10.15 Text30 => Text50';
             Editable = false;
@@ -191,7 +191,7 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         }
         field(43; "Item Category Text"; Text[100])
         {
-            CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
+            CalcFormula = lookup("Item Category".Description where(Code = field("Item Category Code")));
             Caption = 'Item Category Text';
             Editable = false;
             FieldClass = FlowField;
@@ -199,9 +199,9 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         field(44; "Comparison Quantity"; Decimal)
         {
             BlankZero = true;
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt".Quantity WHERE("No." = FIELD("Comparison Stocktaking"),
-                                                                        "Item No." = FIELD("Item No."),
-                                                                        "Season Age Group" = FIELD("Season Age Group")));
+            CalcFormula = sum("BET FN Stocktaking Depr Invt".Quantity where("No." = field("Comparison Stocktaking"),
+                                                                        "Item No." = field("Item No."),
+                                                                        "Season Age Group" = field("Season Age Group")));
             Caption = 'Comparison Quantity';
             Editable = false;
             FieldClass = FlowField;
@@ -209,9 +209,9 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         field(45; "Comparison Price"; Decimal)
         {
             BlankZero = true;
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value after Depreciation" WHERE("No." = FIELD("Comparison Stocktaking"),
-                                                                                          "Item No." = FIELD("Item No."),
-                                                                                          "Season Age Group" = FIELD("Season Age Group")));
+            CalcFormula = sum("BET FN Stocktaking Depr Invt"."Value after Depreciation" where("No." = field("Comparison Stocktaking"),
+                                                                                          "Item No." = field("Item No."),
+                                                                                          "Season Age Group" = field("Season Age Group")));
             Caption = 'Comparison Price';
             Editable = false;
             FieldClass = FlowField;

@@ -114,8 +114,8 @@ page 5079202 "BET FN Identification Nos Lt"
                     ToolTip = 'Statistics';
                     Image = Statistics;
                     RunObject = Page "BET FN ID Crd Stats";
-                    RunPageLink = "No." = FIELD("No.");
-                    RunPageView = SORTING("No.");
+                    RunPageLink = "No." = field("No.");
+                    RunPageView = sorting("No.");
                     ShortCutKey = 'F7';
                 }
                 group(Posten)

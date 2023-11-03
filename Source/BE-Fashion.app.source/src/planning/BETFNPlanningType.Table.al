@@ -56,7 +56,7 @@ table 5138648 "BET FN Planning Type"
         {
             DataClassification = CustomerContent;
             Caption = 'Level 1';
-            TableRelation = "BET FN Planning Level" WHERE(Activated = CONST(true));
+            TableRelation = "BET FN Planning Level" where(Activated = const(true));
 
             trigger OnValidate()
             begin
@@ -72,7 +72,7 @@ table 5138648 "BET FN Planning Type"
         {
             DataClassification = CustomerContent;
             Caption = 'Level 2';
-            TableRelation = "BET FN Planning Level" WHERE(Activated = CONST(true));
+            TableRelation = "BET FN Planning Level" where(Activated = const(true));
 
             trigger OnValidate()
             begin
@@ -88,7 +88,7 @@ table 5138648 "BET FN Planning Type"
         {
             DataClassification = CustomerContent;
             Caption = 'Level 3';
-            TableRelation = "BET FN Planning Level" WHERE(Activated = CONST(true));
+            TableRelation = "BET FN Planning Level" where(Activated = const(true));
 
             trigger OnValidate()
             begin
@@ -104,7 +104,7 @@ table 5138648 "BET FN Planning Type"
         {
             DataClassification = CustomerContent;
             Caption = 'Level 4';
-            TableRelation = "BET FN Planning Level" WHERE(Activated = CONST(true));
+            TableRelation = "BET FN Planning Level" where(Activated = const(true));
 
             trigger OnValidate()
             begin
@@ -120,7 +120,7 @@ table 5138648 "BET FN Planning Type"
         {
             DataClassification = CustomerContent;
             Caption = 'Level 5';
-            TableRelation = "BET FN Planning Level" WHERE(Activated = CONST(true));
+            TableRelation = "BET FN Planning Level" where(Activated = const(true));
 
             trigger OnValidate()
             begin

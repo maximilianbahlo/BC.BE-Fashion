@@ -20,7 +20,7 @@ report 5079398 "BET FN Transfer Shipment FN"
     {
         dataitem("Transfer Shipment Header"; "Transfer Shipment Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.", "Transfer-from Code", "Transfer-to Code";
             RequestFilterHeading = 'Posted Transfer Shipment';
             column(No_TransShptHeader; "No.")
@@ -28,13 +28,13 @@ report 5079398 "BET FN Transfer Shipment FN"
             }
             dataitem(CopyLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(Number_CopyLoop; Number)
                 {
                 }
                 dataitem(SendHeaderFields; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(CopyTextCaption; StrSubstNo(TransferShipmentLbl, CopyText))
                     {
                     }
@@ -109,7 +109,7 @@ report 5079398 "BET FN Transfer Shipment FN"
                 dataitem(DimensionLoop1; "Integer")
                 {
                     DataItemLinkReference = "Transfer Shipment Header";
-                    DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                    DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                     column(DimText; DimText)
                     {
                     }
@@ -158,7 +158,7 @@ report 5079398 "BET FN Transfer Shipment FN"
                 {
                     DataItemLink = "Document No." = FIELD("No.");
                     DataItemLinkReference = "Transfer Shipment Header";
-                    DataItemTableView = SORTING("Document No.", "Line No.");
+                    DataItemTableView = sorting("Document No.", "Line No.");
                     column(LineNo_TransShptLine; "Line No.")
                     {
                     }
@@ -199,7 +199,7 @@ report 5079398 "BET FN Transfer Shipment FN"
                     }
                     dataitem(DimensionLoop2; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                         column(DimText2; DimText)
                         {
                         }
@@ -313,7 +313,7 @@ report 5079398 "BET FN Transfer Shipment FN"
                 }
                 dataitem(PrintMatrixLoop; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.")
                     {
                     }
@@ -592,10 +592,10 @@ report 5079398 "BET FN Transfer Shipment FN"
                     }
                     dataitem(PrintMatrixEntryLoop; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         dataitem(DimensionLoop3; "Integer")
                         {
-                            DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                            DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                             column(DimText3; DimText)
                             {
                             }

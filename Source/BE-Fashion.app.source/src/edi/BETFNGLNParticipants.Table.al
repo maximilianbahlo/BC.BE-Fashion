@@ -37,13 +37,13 @@ table 5407702 "BET FN GLN Participants"
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
-            TableRelation = if ("Source Type" = CONST(Vendor)) Vendor
+            TableRelation = if ("Source Type" = const(Vendor)) Vendor
             else
-            if ("Source Type" = CONST(Customer)) Customer
+            if ("Source Type" = const(Customer)) Customer
             else
-            if ("Source Type" = CONST(Location)) Location
+            if ("Source Type" = const(Location)) Location
             else
-            if ("Source Type" = CONST("Ship-to Address")) Customer;
+            if ("Source Type" = const("Ship-to Address")) Customer;
 
             trigger OnValidate()
             var
@@ -86,7 +86,7 @@ table 5407702 "BET FN GLN Participants"
         {
             DataClassification = CustomerContent;
             Caption = 'Source No. 2';
-            TableRelation = if ("Source Type" = CONST("Ship-to Address")) "Ship-to Address".Code WHERE("Customer No." = FIELD("Source No."));
+            TableRelation = if ("Source Type" = const("Ship-to Address")) "Ship-to Address".Code where("Customer No." = field("Source No."));
 
             trigger OnValidate()
             var

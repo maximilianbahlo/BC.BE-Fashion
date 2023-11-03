@@ -169,7 +169,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             BlankZero = true;
             Caption = 'DHL Intraship Label Report No.';
             MinValue = 0;
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Report));
+            TableRelation = AllObj."Object ID" where("Object Type" = const(Report));
             ValidateTableRelation = false;
         }
         field(190; "DHL Intras. Def. Pack. Weight"; Decimal)
@@ -261,7 +261,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             BlankZero = true;
             Caption = 'UPS Label Report No.';
             MinValue = 0;
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Report));
+            TableRelation = AllObj."Object ID" where("Object Type" = const(Report));
             ValidateTableRelation = false;
         }
         field(291; "UPS Def. Pack. Weight"; Decimal)
@@ -357,7 +357,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             BlankZero = true;
             Caption = 'DPD Cloud Label Report No.';
             MinValue = 0;
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Report));
+            TableRelation = AllObj."Object ID" where("Object Type" = const(Report));
             ValidateTableRelation = false;
         }
         field(391; "DPD Cloud Def. Pack. Weight"; Decimal)
@@ -490,7 +490,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             BlankZero = true;
             Caption = 'DPD Core Label Report No.';
             MinValue = 0;
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Report));
+            TableRelation = AllObj."Object ID" where("Object Type" = const(Report));
             ValidateTableRelation = false;
         }
         field(491; "DPD Core Def. Pack. Weight"; Decimal)
@@ -615,7 +615,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             BlankZero = true;
             Caption = 'DHL Shipping Label Report No.';
             MinValue = 0;
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Report));
+            TableRelation = AllObj."Object ID" where("Object Type" = const(Report));
             ValidateTableRelation = false;
         }
         field(590; "DHL Shipping Def. Pack. Weight"; Decimal)
@@ -680,7 +680,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             BlankZero = true;
             Caption = 'PCH Label Report No.';
             MinValue = 0;
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Report));
+            TableRelation = AllObj."Object ID" where("Object Type" = const(Report));
             ValidateTableRelation = false;
         }
         field(690; "PCH Def. Pack. Weight"; Decimal)
@@ -803,7 +803,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             Caption = 'DHL Express Label Report No.';
             DataClassification = CustomerContent;
             MinValue = 0;
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Report));
+            TableRelation = AllObj."Object ID" where("Object Type" = const(Report));
             ValidateTableRelation = false;
         }
         field(790; "DHL Express Def. Pack. Weight"; Decimal)
@@ -1000,7 +1000,7 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
         #endregion
         field(5079200; "UPS own Auth. Count"; Integer)
         {
-            CalcFormula = Count("BET FN Shipping Agt Own Authn" WHERE("Interface Type" = CONST(UPS)));
+            CalcFormula = count("BET FN Shipping Agt Own Authn" where("Interface Type" = const(UPS)));
             Caption = 'UPS own Auth. Count';
             Editable = false;
             FieldClass = FlowField;

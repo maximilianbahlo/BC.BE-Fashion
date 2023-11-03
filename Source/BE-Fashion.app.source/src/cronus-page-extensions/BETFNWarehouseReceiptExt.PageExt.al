@@ -223,7 +223,7 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
             {
                 ApplicationArea = All;
                 Provider = WhseReceiptLines;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
@@ -231,14 +231,14 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 ApplicationArea = All;
                 Provider = WhseReceiptLines;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field("BET FN Colour");
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field("BET FN Colour");
             }
             part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
                 Provider = WhseReceiptLines;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
             }
         }
     }
@@ -277,8 +277,8 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 Description = 'FN,LPJ';
                 Image = PrintChecklistReport;
                 RunObject = Page "BET FN Label Print Jobs";
-                RunPageLink = "Source Type" = CONST(7316),
-                                  "Source No." = FIELD("No.");
+                RunPageLink = "Source Type" = const(7316),
+                                  "Source No." = field("No.");
                 ToolTip = 'Shows all label print jobs that were created from this warehouse receipt.';
             }
         }

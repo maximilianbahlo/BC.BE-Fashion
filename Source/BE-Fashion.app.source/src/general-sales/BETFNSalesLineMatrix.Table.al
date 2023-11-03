@@ -55,7 +55,7 @@ table 5079331 "BET FN Sales Line Matrix"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
-            TableRelation = if ("Line Type" = CONST("Qty.")) "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = if ("Line Type" = const("Qty.")) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(7; Number; Decimal)
         {
@@ -110,7 +110,7 @@ table 5079331 "BET FN Sales Line Matrix"
             DataClassification = CustomerContent;
             Caption = 'Lot Code';
             Editable = false;
-            TableRelation = "BET FN Lot Header"."Lot Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("Item No."));
         }
         field(19; "Lot Quantity"; Decimal)
         {
@@ -204,9 +204,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 1';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -217,9 +217,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 2';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -230,9 +230,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 3';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -243,9 +243,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 4';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -256,9 +256,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 5';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -269,9 +269,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 6';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -282,9 +282,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 7';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -295,9 +295,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 8';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -308,9 +308,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 9';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -321,9 +321,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 10';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -334,9 +334,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 11';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -347,9 +347,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 12';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -360,9 +360,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 13';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -375,7 +375,7 @@ table 5079331 "BET FN Sales Line Matrix"
             Caption = 'Size 14';
             TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -386,9 +386,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 15';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -399,9 +399,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 16';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -412,9 +412,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 17';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -425,9 +425,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 18';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -438,9 +438,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 19';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -451,9 +451,9 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Size 20';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -465,9 +465,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 21';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -479,9 +479,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 22';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -493,9 +493,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 23';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -507,9 +507,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 24';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -521,9 +521,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 25';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -535,9 +535,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 26';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -549,9 +549,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 27';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -563,9 +563,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 28';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -577,9 +577,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 29';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -591,9 +591,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 30';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -605,9 +605,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 31';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -619,9 +619,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 32';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -633,9 +633,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 33';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -647,9 +647,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 34';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -661,9 +661,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 35';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -675,9 +675,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 36';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -689,9 +689,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 37';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -703,9 +703,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 38';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -717,9 +717,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 39';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin
@@ -731,9 +731,9 @@ table 5079331 "BET FN Sales Line Matrix"
 
             Caption = 'Size 40';
             DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             begin

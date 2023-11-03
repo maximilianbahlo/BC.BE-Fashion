@@ -425,13 +425,13 @@ table 5079200 "BET FN Fashion Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Img Attachment Type (Purchase)';
-            TableRelation = "BET FN Fashion Doc Typ Assgd"."Attachment Type" WHERE("Source Table" = CONST(Database::"Purchase Line"));
+            TableRelation = "BET FN Fashion Doc Typ Assgd"."Attachment Type" where("Source Table" = const(Database::"Purchase Line"));
         }
         field(20; "Img Attachment Type (Sales)"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Img Attachment Type (Sales)';
-            TableRelation = "BET FN Fashion Doc Typ Assgd"."Attachment Type" WHERE("Source Table" = CONST(Database::"Sales Line"));
+            TableRelation = "BET FN Fashion Doc Typ Assgd"."Attachment Type" where("Source Table" = const(Database::"Sales Line"));
         }
         field(79; "Filter empty lines (Sales)"; Boolean)
         {
@@ -452,7 +452,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Sales Preorder Order Type';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
 
             trigger OnValidate()
             begin
@@ -464,7 +464,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Sales Reorder Order Type';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = "BET FN Order Type".Code where(Type = CONST(Sale));
 
             trigger OnValidate()
             begin
@@ -476,7 +476,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Purch. Preorder Order Type';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Purchase));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
 
             trigger OnValidate()
             begin
@@ -488,7 +488,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Purch. Reorder Order Type';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Purchase));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
 
             trigger OnValidate()
             begin
@@ -582,7 +582,7 @@ table 5079200 "BET FN Fashion Setup"
             DataClassification = CustomerContent;
             Caption = 'Default Sanction Acount';
             Description = 'SM, BEDAV FD 17.12.15';
-            TableRelation = "G/L Account" WHERE("Direct Posting" = CONST(true));
+            TableRelation = "G/L Account" where("Direct Posting" = const(true));
             ObsoleteState = Removed;
             ObsoleteReason = 'Removed';
             ObsoleteTag = '23.0';
@@ -1232,7 +1232,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Default Deficiency Acount';
-            TableRelation = "G/L Account" WHERE("Direct Posting" = CONST(true));
+            TableRelation = "G/L Account" where("Direct Posting" = const(true));
 
             trigger OnValidate()
             var

@@ -423,9 +423,9 @@ page 5079205 "BET FN Size Run List"
                     Tooltip = 'Sizes';
                     Image = List;
                     RunObject = Page "BET FN Sizes Assigned";
-                    RunPageLink = "Size Run" = FIELD(Code);
-                    RunPageView = SORTING("Size Run", Sequence, Size)
-                                  ORDER(Ascending);
+                    RunPageLink = "Size Run" = field(Code);
+                    RunPageView = sorting("Size Run", Sequence, Size)
+                                  order(ascending);
                 }
             }
             action("Country Size Translation")
@@ -435,7 +435,7 @@ page 5079205 "BET FN Size Run List"
                 Tooltip = 'Country Size Translation';
                 Image = CountryRegion;
                 RunObject = Page "BET FN Country Size Tranln";
-                RunPageLink = "Size Run" = FIELD(Code);
+                RunPageLink = "Size Run" = field(Code);
             }
         }
         area(Promoted)

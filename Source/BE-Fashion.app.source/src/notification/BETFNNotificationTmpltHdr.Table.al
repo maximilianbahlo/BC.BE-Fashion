@@ -30,7 +30,7 @@ table 5232610 "BET FN Notification Tmplt Hdr"
         field(100; "No. of Receipents"; Integer)
         {
 
-            CalcFormula = Count("BET FN Notif Temp Rcpt Assgd" WHERE("Notification Template Code" = FIELD(Code)));
+            CalcFormula = count("BET FN Notif Temp Rcpt Assgd" where("Notification Template Code" = field(Code)));
             Caption = 'No. of Receipents';
             Editable = false;
             FieldClass = FlowField;

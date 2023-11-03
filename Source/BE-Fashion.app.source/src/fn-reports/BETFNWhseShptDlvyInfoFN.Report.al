@@ -17,7 +17,7 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
     {
         dataitem(HeaderData; "Integer")
         {
-            DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+            DataItemTableView = sorting(Number) where(Number = const(1));
             column(Logo_CompanyInfo; CompanyInfo.Picture)
             {
             }
@@ -36,10 +36,10 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
             }
             dataitem(CopyLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 dataitem(PageLoop; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) WHERE(Number = const(1));
                     column(UserName_G; UserName_G)
                     {
                     }
@@ -168,7 +168,7 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
                     }
                     dataitem(PrintMatrix; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         column(PrintMatrixContainerTmp_GT__Orderno__; TempPrintMatrixContainer_GTT."Order No.")
                         {
                         }

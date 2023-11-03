@@ -835,38 +835,38 @@ page 5079330 "BET FN Purchase Line Matrix"
             part(Control1902175407; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
                 ApplicationArea = All;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field(Colour);
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field(Colour);
             }
             part(Control1903326807; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = true;
             }
             part(Control1901138007; "Vendor Details FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Buy-from Vendor No.");
+                SubPageLink = "No." = field("Buy-from Vendor No.");
                 Visible = false;
             }
             part(Control1904651607; "Vendor Statistics FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Buy-from Vendor No.");
+                SubPageLink = "No." = field("Buy-from Vendor No.");
                 Visible = true;
             }
             part(Control1903435607; "Vendor Hist. Buy-from FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Buy-from Vendor No.");
+                SubPageLink = "No." = field("Buy-from Vendor No.");
                 Visible = true;
             }
             systempart(Control1900383207; Links)

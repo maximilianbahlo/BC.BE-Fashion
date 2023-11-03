@@ -168,7 +168,7 @@ page 5138707 "BET FN Fashion Documents"
             part("BET FN Fashion Doc Prevw Part"; "BET FN Fashion Doc Prevw Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "Entry No." = FIELD("Entry No.");
+                SubPageLink = "Entry No." = field("Entry No.");
             }
             systempart(Control1900383207; Links)
             {

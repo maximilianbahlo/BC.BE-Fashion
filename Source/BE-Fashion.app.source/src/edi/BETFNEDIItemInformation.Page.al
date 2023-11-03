@@ -47,7 +47,7 @@ page 5407762 "BET FN EDI Item Information"
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Brand.';
                 Caption = 'Brand Code';
-                TableRelation = "BET FN Brands Assigned"."Brand Code" WHERE("Vendor No." = FIELD("Vendor No."));
+                TableRelation = "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Vendor No."));
             }
             field("Size Run"; ItemVariant_GT."BET FN Size Run")
             {

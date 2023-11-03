@@ -179,8 +179,8 @@ page 5232672 "BET FN Quality Check Subpage"
                     ToolTip = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "BET FN Quality Check Comments";
-                    RunPageLink = "No." = FIELD("Document No."),
-                                  "Document Line No." = FIELD("Line No.");
+                    RunPageLink = "No." = field("Document No."),
+                                  "Document Line No." = field("Line No.");
                 }
             }
         }

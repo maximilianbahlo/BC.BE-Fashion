@@ -19,7 +19,7 @@ page 5138680 "BET FN Colour Position Matrix"
     Caption = 'Colour Position Matrix';
     PageType = List;
     SourceTable = "BET FN Colour Position Matrix";
-    SourceTableView = Where("Line Type" = filter(<> Code & <> Position));
+    SourceTableView = where("Line Type" = filter(<> Code & <> Position));
 
     layout
     {
@@ -283,10 +283,10 @@ page 5138680 "BET FN Colour Position Matrix"
                     ToolTip = 'Description';
                     Image = Text;
                     RunObject = Page "BET FN Colour Position Mtx Txt";
-                    RunPageLink = "Item No." = FIELD("Item No."),
-                                  Colour = FIELD(Colour),
-                                  "Colour Postion Matrix Line No." = FIELD("Line No.");
-                    RunPageView = SORTING("Item No.", Colour, "Colour Postion Matrix Line No.", "Line No.");
+                    RunPageLink = "Item No." = field("Item No."),
+                                  Colour = field(Colour),
+                                  "Colour Postion Matrix Line No." = field("Line No.");
+                    RunPageView = sorting("Item No.", Colour, "Colour Postion Matrix Line No.", "Line No.");
                     ShortCutKey = 'Ctrl+B';
                 }
             }

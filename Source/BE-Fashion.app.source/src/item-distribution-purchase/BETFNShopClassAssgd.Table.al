@@ -18,7 +18,7 @@ table 5079314 "BET FN Shop Class Assgd"
             DataClassification = CustomerContent;
             Caption = 'Location Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
-            TableRelation = Location.Code WHERE("BET FN Shop" = CONST(true));
+            TableRelation = Location.Code where("BET FN Shop" = const(true));
         }
         field(2; "Item Category Code"; Code[20])
         {
@@ -40,7 +40,7 @@ table 5079314 "BET FN Shop Class Assgd"
         field(100; "Location Active"; Boolean)
         {
 
-            CalcFormula = Lookup(Location."BET FN Active" WHERE(Code = FIELD("Location Code")));
+            CalcFormula = lookup(Location."BET FN Active" where(Code = field("Location Code")));
             Caption = 'Location Activ';
             Editable = false;
             FieldClass = FlowField;
@@ -48,7 +48,7 @@ table 5079314 "BET FN Shop Class Assgd"
         field(101; "Item Category Description"; Text[100])
         {
 
-            CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
+            CalcFormula = lookup("Item Category".Description where(Code = field("Item Category Code")));
             Caption = 'Item Category Description';
             Editable = false;
             FieldClass = FlowField;

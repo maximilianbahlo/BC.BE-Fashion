@@ -110,7 +110,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         field(5079267; "BET FN Brand Description"; Text[30])
         {
 
-            CalcFormula = Lookup("BET FN Brand".Description WHERE(Code = FIELD("BET FN Brand")));
+            CalcFormula = lookup("BET FN Brand".Description where(Code = field("BET FN Brand")));
             Caption = 'Brand Description';
             Editable = false;
             FieldClass = FlowField;
@@ -118,7 +118,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         field(5079268; "BET FN Collection Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Collection Header".Description WHERE("No." = FIELD("BET FN Collection")));
+            CalcFormula = lookup("BET FN Collection Header".Description where("No." = field("BET FN Collection")));
             Caption = 'Collection Description';
             Editable = false;
             FieldClass = FlowField;
@@ -150,7 +150,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         field(5079283; "BET FN Division Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Division".Description WHERE(Code = FIELD("BET FN Division")));
+            CalcFormula = lookup("BET FN Division".Description where(Code = field("BET FN Division")));
             Caption = 'Division Description';
             Editable = false;
             FieldClass = FlowField;
@@ -158,7 +158,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         field(5079284; "BET FN Main Waregroup Desc"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Main Waregroup".Description WHERE(Code = FIELD("BET FN Main Waregroup")));
+            CalcFormula = lookup("BET FN Main Waregroup".Description where(Code = field("BET FN Main Waregroup")));
             Caption = 'Main Waregroup Description';
             Editable = false;
             FieldClass = FlowField;
@@ -166,7 +166,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         field(5079285; "BET FN Item Category Desc"; Text[100])
         {
 
-            CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
+            CalcFormula = lookup("Item Category".Description where(Code = field("Item Category Code")));
             Caption = 'Item Category Description';
             Editable = false;
             FieldClass = FlowField;
@@ -357,14 +357,14 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         field(5079370; "BET FN No Of Size Runs"; Integer)
         {
 
-            CalcFormula = Count("BET FN Size Runs Assigned" WHERE("Item No." = FIELD("No.")));
+            CalcFormula = count("BET FN Size Runs Assigned" where("Item No." = field("No.")));
             Caption = 'Nos. of Size Runs';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079371; "BET FN No Of Colours"; Integer)
         {
-            CalcFormula = Count("BET FN Colours Assigned" WHERE("Item No." = FIELD("No.")));
+            CalcFormula = count("BET FN Colours Assigned" where("Item No." = field("No.")));
             Caption = 'Nos. of Colours';
             Editable = false;
             FieldClass = FlowField;
@@ -372,31 +372,31 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         field(5079372; "BET FN No Of Variants"; Integer)
         {
 
-            CalcFormula = Count("Item Variant" WHERE("Item No." = FIELD("No.")));
+            CalcFormula = count("Item Variant" WHERE("Item No." = field("No.")));
             Caption = 'Nos. of Variants';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079373; "BET FN No Of Lots"; Integer)
         {
-            CalcFormula = Count("BET FN Lot Header" WHERE("Item No." = FIELD("No.")));
+            CalcFormula = count("BET FN Lot Header" where("Item No." = field("No.")));
             Caption = 'Nos. of Lots';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079374; "BET FN No Of Campaign"; Integer)
         {
-            CalcFormula = Count("BET FN Retail Action Assigned" WHERE("Item No." = FIELD("No.")));
+            CalcFormula = count("BET FN Retail Action Assigned" where("Item No." = field("No.")));
             Caption = 'Nos. of Campaign';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079375; "BET FN Warehouse Value"; Decimal)
         {
-            CalcFormula = Sum("Value Entry"."Cost Amount (Actual)" WHERE("Item No." = FIELD("No."),
-                                                                          "Location Code" = FIELD("Location Filter"),
-                                                                          "Variant Code" = FIELD("Variant Filter"),
-                                                                          "Posting Date" = FIELD("Date Filter")));
+            CalcFormula = sum("Value Entry"."Cost Amount (Actual)" where("Item No." = field("No."),
+                                                                          "Location Code" = field("Location Filter"),
+                                                                          "Variant Code" = field("Variant Filter"),
+                                                                          "Posting Date" = field("Date Filter")));
             Caption = 'Warehouse Value';
             Editable = false;
             FieldClass = FlowField;
@@ -404,17 +404,17 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         field(5079376; "BET FN Warehouse Value Sale"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Stock Value Entry"."Sales Stock Value" WHERE("Item No." = FIELD("No."),
-                                                                             "Posting Date" = FIELD(UPPERLIMIT("Date Filter")),
-                                                                             "Variant Code" = FIELD("Variant Filter"),
-                                                                             "Location Code" = FIELD("Location Filter")));
+            CalcFormula = sum("BET FN Stock Value Entry"."Sales Stock Value" where("Item No." = field("No."),
+                                                                             "Posting Date" = field(upperlimit("Date Filter")),
+                                                                             "Variant Code" = field("Variant Filter"),
+                                                                             "Location Code" = field("Location Filter")));
             Caption = 'Warehouse Value Sale';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079377; "BET FN Quantity Replenished"; Decimal)
         {
-            CalcFormula = Sum("BET FN Replenishment Line".Quantity WHERE("Item No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Replenishment Line".Quantity where("Item No." = field("No.")));
             Caption = 'Quantity Replenished';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -424,17 +424,17 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
 
             AutoFormatType = 1;
-            CalcFormula = - Sum("Value Entry"."BET FN Realized Gs Sales Amt" WHERE("Item Ledger Entry Type" = CONST(Sale),
-                                                                                  "Item No." = FIELD("No."),
-                                                                                  "Global Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
-                                                                                  "Global Dimension 2 Code" = FIELD("Global Dimension 2 Filter"),
-                                                                                  "Location Code" = FIELD("Location Filter"),
-                                                                                  "Drop Shipment" = FIELD("Drop Shipment Filter"),
-                                                                                  "Variant Code" = FIELD("Variant Filter"),
-                                                                                  "Posting Date" = FIELD("Date Filter"),
+            CalcFormula = - sum("Value Entry"."BET FN Realized Gs Sales Amt" where("Item Ledger Entry Type" = const(Sale),
+                                                                                  "Item No." = field("No."),
+                                                                                  "Global Dimension 1 Code" = field("Global Dimension 1 Filter"),
+                                                                                  "Global Dimension 2 Code" = field("Global Dimension 2 Filter"),
+                                                                                  "Location Code" = field("Location Filter"),
+                                                                                  "Drop Shipment" = field("Drop Shipment Filter"),
+                                                                                  "Variant Code" = field("Variant Filter"),
+                                                                                  "Posting Date" = field("Date Filter"),
                                                                                   "BET FN Colour" = FIELD("BET FN Colour Filter"),
-                                                                                  "BET FN Size Run" = FIELD("BET FN Size Run Filter"),
-                                                                                  "BET FN Size" = FIELD("BET FN Sizes Filter")));
+                                                                                  "BET FN Size Run" = field("BET FN Size Run Filter"),
+                                                                                  "BET FN Size" = field("BET FN Sizes Filter")));
             Caption = 'Gross Sales (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -442,19 +442,19 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         field(5079379; "BET FN Quantity On Purch Qte"; Decimal)
         {
 
-            CalcFormula = Sum("Purchase Line"."Outstanding Qty. (Base)" WHERE("Document Type" = CONST(Quote),
-                                                                               Type = CONST(Item),
-                                                                               "No." = FIELD("No."),
-                                                                               "Shortcut Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
-                                                                               "Shortcut Dimension 2 Code" = FIELD("Global Dimension 2 Filter"),
-                                                                               "Location Code" = FIELD("Location Filter"),
-                                                                               "Drop Shipment" = FIELD("Drop Shipment Filter"),
-                                                                               "Variant Code" = FIELD("Variant Filter"),
-                                                                               "Expected Receipt Date" = FIELD("Date Filter"),
-                                                                               "BET FN Colour" = FIELD("BET FN Colour Filter"),
-                                                                               "BET FN Size Run" = FIELD("BET FN Size Run Filter"),
-                                                                               "BET FN Size" = FIELD("BET FN Sizes Filter"),
-                                                                               "BET FN Order Season" = FIELD("BET FN Season Filter")));
+            CalcFormula = sum("Purchase Line"."Outstanding Qty. (Base)" where("Document Type" = const(Quote),
+                                                                               Type = const(Item),
+                                                                               "No." = field("No."),
+                                                                               "Shortcut Dimension 1 Code" = field("Global Dimension 1 Filter"),
+                                                                               "Shortcut Dimension 2 Code" = field("Global Dimension 2 Filter"),
+                                                                               "Location Code" = field("Location Filter"),
+                                                                               "Drop Shipment" = field("Drop Shipment Filter"),
+                                                                               "Variant Code" = field("Variant Filter"),
+                                                                               "Expected Receipt Date" = field("Date Filter"),
+                                                                               "BET FN Colour" = field("BET FN Colour Filter"),
+                                                                               "BET FN Size Run" = field("BET FN Size Run Filter"),
+                                                                               "BET FN Size" = field("BET FN Sizes Filter"),
+                                                                               "BET FN Order Season" = field("BET FN Season Filter")));
             Caption = 'Qty. on Purch. Quote';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -462,10 +462,10 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5079380; "BET FN Reduction Expected"; Decimal)
         {
-            CalcFormula = Sum("BET FN Stock Value Entry"."Reduction (Expected)" WHERE("Item No." = FIELD("No."),
-                                                                                "Posting Date" = FIELD("Date Filter"),
-                                                                                "Variant Code" = FIELD("Variant Filter"),
-                                                                                "Location Code" = FIELD("Location Filter")));
+            CalcFormula = sum("BET FN Stock Value Entry"."Reduction (Expected)" where("Item No." = field("No."),
+                                                                                "Posting Date" = field("Date Filter"),
+                                                                                "Variant Code" = field("Variant Filter"),
+                                                                                "Location Code" = field("Location Filter")));
             Caption = 'Reduction (Expected)';
             Editable = false;
             FieldClass = FlowField;
@@ -473,10 +473,10 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         field(5079381; "BET FN Reduction Actual"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Stock Value Entry"."Reduction (Actual)" WHERE("Item No." = FIELD("No."),
-                                                                              "Posting Date" = FIELD("Date Filter"),
-                                                                              "Variant Code" = FIELD("Variant Filter"),
-                                                                              "Location Code" = FIELD("Location Filter")));
+            CalcFormula = sum("BET FN Stock Value Entry"."Reduction (Actual)" where("Item No." = field("No."),
+                                                                              "Posting Date" = field("Date Filter"),
+                                                                              "Variant Code" = field("Variant Filter"),
+                                                                              "Location Code" = field("Location Filter")));
             Caption = 'Reduction (Actual)';
             Editable = false;
             FieldClass = FlowField;
@@ -497,21 +497,21 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             Caption = 'Colour Filter';
             FieldClass = FlowFilter;
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."));
         }
         field(5079391; "BET FN Size Run Filter"; Code[10])
         {
             Caption = 'Size Run Filter';
             FieldClass = FlowFilter;
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."));
         }
         field(5079392; "BET FN Sizes Filter"; Code[10])
         {
             Caption = 'Sizes Filter';
             FieldClass = FlowFilter;
-            TableRelation = if ("BET FN Size Run Filter" = FILTER(= '')) "BET FN Sizes Assigned".Size
+            TableRelation = if ("BET FN Size Run Filter" = filter(= '')) "BET FN Sizes Assigned".Size
             else
-            if ("BET FN Size Run Filter" = FILTER(<> '')) "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run Filter"));
+            if ("BET FN Size Run Filter" = filter(<> '')) "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run Filter"));
         }
         field(5079393; "BET FN Entry Type Filter"; Option)
         {
@@ -581,12 +581,12 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         field(5079442; "BET FN Keep in Stock"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Keep In Stock Qties"."Keep in Stock Quantity" WHERE("Variant Code" = FIELD("No."),
-                                                                                         "Location Code" = FIELD("Location Filter"),
-                                                                                         "Item No." = FIELD("Variant Filter"),
-                                                                                         "Starting Date" = FIELD("Date Filter"),
-                                                                                         "Size Run" = FIELD("BET FN Size Run Filter"),
-                                                                                         Size = FIELD("BET FN Sizes Filter")));
+            CalcFormula = sum("BET FN Keep In Stock Qties"."Keep in Stock Quantity" where("Variant Code" = field("No."),
+                                                                                         "Location Code" = field("Location Filter"),
+                                                                                         "Item No." = field("Variant Filter"),
+                                                                                         "Starting Date" = field("Date Filter"),
+                                                                                         "Size Run" = field("BET FN Size Run Filter"),
+                                                                                         Size = field("BET FN Sizes Filter")));
             Caption = 'Keep in Stock Quantity';
             Editable = false;
             FieldClass = FlowField;
@@ -594,7 +594,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         field(5079443; "BET FN Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
@@ -622,7 +622,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5079451; "BET FN FDim1 Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Fashion Dimension 1".Description WHERE(Code = FIELD("BET FN FDim1")));
+            CalcFormula = lookup("BET FN Fashion Dimension 1".Description where(Code = field("BET FN FDim1")));
             CaptionClass = '12,1,9';
             Caption = 'Fashion Dimension 1 Description';
             Editable = false;
@@ -630,7 +630,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5079452; "BET FN FDim2 Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Fashion Dimension 2".Description WHERE(Code = FIELD("BET FN FDim2")));
+            CalcFormula = lookup("BET FN Fashion Dimension 2".Description where(Code = field("BET FN FDim2")));
             CaptionClass = '12,2,9';
             Caption = 'Fashion Dimension 2 Description';
             Editable = false;
@@ -638,7 +638,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5079453; "BET FN FDim3 Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Fashion Dimension 3".Description WHERE(Code = FIELD("BET FN FDim3")));
+            CalcFormula = lookup("BET FN Fashion Dimension 3".Description where(Code = field("BET FN FDim3")));
             CaptionClass = '12,3,9';
             Caption = 'Fashion Dimension 3 Description';
             Editable = false;
@@ -646,7 +646,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5079454; "BET FN FDim4 Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Fashion Dimension 4".Description WHERE(Code = FIELD("BET FN FDim4")));
+            CalcFormula = lookup("BET FN Fashion Dimension 4".Description where(Code = field("BET FN FDim4")));
             CaptionClass = '12,4,9';
             Caption = 'Fashion Dimension 4 Description';
             Editable = false;
@@ -654,7 +654,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5079455; "BET FN FDim5 Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Fashion Dimension 5".Description WHERE(Code = FIELD("BET FN FDim5")));
+            CalcFormula = lookup("BET FN Fashion Dimension 5".Description where(Code = field("BET FN FDim5")));
             CaptionClass = '12,5,9';
             Caption = 'Fashion Dimension 5 Description';
             Editable = false;
@@ -662,7 +662,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5079456; "BET FN FDim6 Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Fashion Dimension 6".Description WHERE(Code = FIELD("BET FN FDim6")));
+            CalcFormula = lookup("BET FN Fashion Dimension 6".Description where(Code = field("BET FN FDim6")));
             CaptionClass = '12,6,9';
             Caption = 'Fashion Dimension 6 Description';
             Editable = false;
@@ -670,7 +670,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5079457; "BET FN FDim7 Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Fashion Dimension 7".Description WHERE(Code = FIELD("BET FN FDim7")));
+            CalcFormula = lookup("BET FN Fashion Dimension 7".Description where(Code = field("BET FN FDim7")));
             CaptionClass = '12,7,9';
             Caption = 'Fashion Dimension 7 Description';
             Editable = false;
@@ -678,7 +678,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5079458; "BET FN FDim8 Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Fashion Dimension 8".Description WHERE(Code = FIELD("BET FN FDim8")));
+            CalcFormula = lookup("BET FN Fashion Dimension 8".Description where(Code = field("BET FN FDim8")));
             CaptionClass = '12,8,9';
             Caption = 'Fashion Dimension 8 Description';
             Editable = false;
@@ -686,7 +686,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5079459; "BET FN FDim9 Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Fashion Dimension 9".Description WHERE(Code = FIELD("BET FN FDim9")));
+            CalcFormula = lookup("BET FN Fashion Dimension 9".Description where(Code = field("BET FN FDim9")));
             CaptionClass = '12,9,9';
             Caption = 'Fashion Dimension 9 Description';
             Editable = false;
@@ -694,7 +694,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5079460; "BET FN FDim10 Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Fashion Dimension 10".Description WHERE(Code = FIELD("BET FN FDim10")));
+            CalcFormula = lookup("BET FN Fashion Dimension 10".Description where(Code = field("BET FN FDim10")));
             CaptionClass = '12,10,9';
             Caption = 'Fashion Dimension 10 Description';
             Editable = false;
@@ -736,8 +736,8 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         #region [fashion-documents]
         field(5138670; "BET FN Attachments"; Boolean)
         {
-            CalcFormula = Exist("BET FN Fashion Document" WHERE("Source Table" = CONST(27),
-                                                          "Source SystemId" = FIELD(SystemId)));
+            CalcFormula = exist("BET FN Fashion Document" where("Source Table" = const(27),
+                                                          "Source SystemId" = field(SystemId)));
             Caption = 'Attachments';
             Editable = false;
             FieldClass = FlowField;
@@ -745,35 +745,35 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         #endregion [fashion-documents]
         field(5138671; "BET FN Workflow"; Boolean)
         {
-            CalcFormula = Exist("BET FN Model Procedure Line" WHERE("Item No." = FIELD("No.")));
+            CalcFormula = exist("BET FN Model Procedure Line" where("Item No." = field("No.")));
             Caption = 'Process Chain';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5138672; "BET FN Properties"; Boolean)
         {
-            CalcFormula = Exist("BET FN Model Property" WHERE("Item No." = FIELD("No.")));
+            CalcFormula = exist("BET FN Model Property" where("Item No." = field("No.")));
             Caption = 'Properties';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5138673; "BET FN Colour Break Down"; Boolean)
         {
-            CalcFormula = Exist("BET FN Colour Position" WHERE("Item No." = FIELD("No.")));
+            CalcFormula = exist("BET FN Colour Position" WHERE("Item No." = field("No.")));
             Caption = 'Colour Break Down';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5138674; "BET FN Admeasurement Scale"; Boolean)
         {
-            CalcFormula = Exist("BET FN Admeasurement Scale" WHERE("Item No." = FIELD("No.")));
+            CalcFormula = exist("BET FN Admeasurement Scale" where("Item No." = field("No.")));
             Caption = 'Admeasurements Scales';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5138675; "BET FN Calculations"; Boolean)
         {
-            CalcFormula = Exist("BET FN Calculation Header" WHERE("Item No." = FIELD("No.")));
+            CalcFormula = exist("BET FN Calculation Header" where("Item No." = field("No.")));
             Caption = 'Calculations';
             Editable = false;
             FieldClass = FlowField;
@@ -785,14 +785,14 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5138677; "BET FN No Of Washing Labels"; Integer)
         {
-            CalcFormula = Count("BET FN Washing Labels Assigned" WHERE("Item No." = FIELD("No.")));
+            CalcFormula = count("BET FN Washing Labels Assigned" where("Item No." = field("No.")));
             Caption = 'Nos. of Washing Labels';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5138682; "BET FN Price Classification"; Code[10])
         {
-            CalcFormula = lookup("Item Category"."BET FN Price Class Code" WHERE(Code = field("Item Category Code")));
+            CalcFormula = lookup("Item Category"."BET FN Price Class Code" where(Code = field("Item Category Code")));
             Caption = 'Price Classification';
             Editable = false;
             FieldClass = FlowField;
@@ -864,7 +864,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Providing Unit of Measure';
-            TableRelation = if ("No." = FILTER(<> '')) "Item Unit of Measure".Code WHERE("Item No." = FIELD("No."))
+            TableRelation = if ("No." = filter(<> '')) "Item Unit of Measure".Code where("Item No." = field("No."))
             else
             "Unit of Measure";
         }
@@ -873,13 +873,13 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             Editable = false;
             FieldClass = FlowField;
-            CalcFormula = Sum("Transfer Line"."Outstanding Quantity" WHERE("Derived From Line No." = CONST(0),
-                                                                            "Item No." = FIELD("No."),
-                                                                            "Transfer-to Code" = FIELD("Location Filter"),
-                                                                            "Variant Code" = FIELD("Variant Filter"),
-                                                                            "Shortcut Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
-                                                                            "Shortcut Dimension 2 Code" = FIELD("Global Dimension 2 Filter"),
-                                                                            "Receipt Date" = FIELD("Date Filter")));
+            CalcFormula = sum("Transfer Line"."Outstanding Quantity" where("Derived From Line No." = const(0),
+                                                                            "Item No." = field("No."),
+                                                                            "Transfer-to Code" = field("Location Filter"),
+                                                                            "Variant Code" = field("Variant Filter"),
+                                                                            "Shortcut Dimension 1 Code" = field("Global Dimension 1 Filter"),
+                                                                            "Shortcut Dimension 2 Code" = field("Global Dimension 2 Filter"),
+                                                                            "Receipt Date" = field("Date Filter")));
         }
     }
 

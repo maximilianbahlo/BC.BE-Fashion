@@ -89,7 +89,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Attached to Block Order No.';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
         }
         field(5079243; "BET FN Only One Shpt Allowd"; Boolean)
         {
@@ -122,7 +122,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer Cust. Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
 
             trigger OnValidate()
             var
@@ -139,8 +139,8 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Customer Condition';
-            TableRelation = "BET FN Supplier Condition".Code WHERE(Type = CONST(Customer),
-                                                             "Source No." = FIELD("Sell-to Customer No."));
+            TableRelation = "BET FN Supplier Condition".Code where(Type = const(Customer),
+                                                             "Source No." = field("Sell-to Customer No."));
 
             trigger OnValidate()
             var
@@ -354,7 +354,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
 
             trigger OnValidate()
             var
@@ -633,8 +633,8 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Sales Line".Quantity WHERE("Document Type" = FIELD("Document Type"),
-                                                           "Document No." = FIELD("No.")));
+            CalcFormula = sum("Sales Line".Quantity where("Document Type" = field("Document Type"),
+                                                           "Document No." = field("No.")));
             Caption = 'Order Quantity';
             DecimalPlaces = 0 : 3;
             Editable = false;
@@ -644,8 +644,8 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Sales Line"."Outstanding Quantity" WHERE("Document Type" = FIELD("Document Type"),
-                                                                         "Document No." = FIELD("No.")));
+            CalcFormula = sum("Sales Line"."Outstanding Quantity" where("Document Type" = field("Document Type"),
+                                                                         "Document No." = field("No.")));
             Caption = 'Outstanding Order Quantity';
             DecimalPlaces = 0 : 3;
             Editable = false;
@@ -654,8 +654,8 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         field(5079383; "BET FN Order Amount"; Decimal)
         {
 
-            CalcFormula = Sum("Sales Line".Amount WHERE("Document Type" = FIELD("Document Type"),
-                                                         "Document No." = FIELD("No.")));
+            CalcFormula = sum("Sales Line".Amount where("Document Type" = field("Document Type"),
+                                                         "Document No." = field("No.")));
             Caption = 'Order Amount';
             Editable = false;
             FieldClass = FlowField;
@@ -663,8 +663,8 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         field(5079384; "BET FN Net Outstanding Ord Amt"; Decimal)
         {
 
-            CalcFormula = Sum("Sales Line"."BET FN Net Outstanding Amount" WHERE("Document Type" = FIELD("Document Type"),
-                                                                           "Document No." = FIELD("No.")));
+            CalcFormula = sum("Sales Line"."BET FN Net Outstanding Amount" where("Document Type" = field("Document Type"),
+                                                                           "Document No." = field("No.")));
             Caption = 'Net Outstanding Order Amount';
             Editable = false;
             FieldClass = FlowField;
@@ -672,9 +672,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         field(5079385; "BET FN Outstanding Qty Base"; Decimal)
         {
 
-            CalcFormula = Sum("Sales Line"."Outstanding Qty. (Base)" WHERE("Document Type" = FIELD("Document Type"),
-                                                                            "Document No." = FIELD("No."),
-                                                                            "Location Code" = FIELD("Location Filter")));
+            CalcFormula = sum("Sales Line"."Outstanding Qty. (Base)" where("Document Type" = field("Document Type"),
+                                                                            "Document No." = field("No."),
+                                                                            "Location Code" = field("Location Filter")));
             Caption = 'Outstanding Qty. (Base)';
             Editable = false;
             FieldClass = FlowField;
@@ -683,8 +683,8 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
 
             AutoFormatType = 1;
-            CalcFormula = Sum("Sales Line"."Outstanding Amount (LCY)" WHERE("Document Type" = FIELD("Document Type"),
-                                                                             "Document No." = FIELD("No.")));
+            CalcFormula = sum("Sales Line"."Outstanding Amount (LCY)" where("Document Type" = field("Document Type"),
+                                                                             "Document No." = field("No.")));
             Caption = 'Outstanding Amt.incl. VAT(LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -692,9 +692,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         field(5079387; "BET FN Amount To Inv Incl VAT"; Decimal)
         {
 
-            CalcFormula = Sum("Sales Line".Amount WHERE("Document Type" = FIELD("Document Type"),
-                                                         "Document No." = FIELD("No."),
-                                                         "Location Code" = FIELD("Location Filter")));
+            CalcFormula = sum("Sales Line".Amount where("Document Type" = field("Document Type"),
+                                                         "Document No." = field("No."),
+                                                         "Location Code" = field("Location Filter")));
             Caption = 'Amount to invoice incl VAT';
             Editable = false;
             FieldClass = FlowField;
@@ -702,9 +702,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         field(5079388; "BET FN Amt To Inv Incl VAT LCY"; Decimal)
         {
 
-            CalcFormula = Sum("Sales Line".Amount WHERE("Document Type" = FIELD("Document Type"),
-                                                         "Document No." = FIELD("No."),
-                                                         "Location Code" = FIELD("Location Filter")));
+            CalcFormula = sum("Sales Line".Amount where("Document Type" = field("Document Type"),
+                                                         "Document No." = field("No."),
+                                                         "Location Code" = field("Location Filter")));
             Caption = 'Amount to invoice inc VAT(LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -730,8 +730,8 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'From Return Order';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST("Return Order"),
-                                                        "No." = FIELD("BET FN From Return Order No"));
+            TableRelation = "Sales Header"."No." where("Document Type" = CONST("Return Order"),
+                                                        "No." = field("BET FN From Return Order No"));
         }
         field(5079449; "BET FN Last Modn User ID"; Code[50])
         {
@@ -768,8 +768,8 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         field(5079453; "BET FN Customer Comment"; Boolean)
         {
 
-            CalcFormula = Exist("Comment Line" WHERE("Table Name" = CONST(Customer),
-                                                      "No." = FIELD("Sell-to Customer No.")));
+            CalcFormula = exist("Comment Line" where("Table Name" = const(Customer),
+                                                      "No." = field("Sell-to Customer No.")));
             Caption = 'Comment';
             Editable = false;
             FieldClass = FlowField;
@@ -777,7 +777,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         field(5079490; "BET FN Payment Terms Desc"; Text[100])
         {
 
-            CalcFormula = Lookup("Payment Terms".Description WHERE(Code = FIELD("Payment Terms Code")));
+            CalcFormula = lookup("Payment Terms".Description where(Code = field("Payment Terms Code")));
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
@@ -785,7 +785,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         field(5079491; "BET FN Shipment Method Desc"; Text[100])
         {
 
-            CalcFormula = Lookup("Shipment Method".Description WHERE(Code = FIELD("Shipment Method Code")));
+            CalcFormula = lookup("Shipment Method".Description where(Code = field("Shipment Method Code")));
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
@@ -793,7 +793,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         field(5079492; "BET FN Payment Method Desc"; Text[100])
         {
 
-            CalcFormula = Lookup("Payment Method".Description WHERE(Code = FIELD("Payment Method Code")));
+            CalcFormula = lookup("Payment Method".Description where(Code = field("Payment Method Code")));
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;
@@ -933,7 +933,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         field(5407706; "BET FN Customer Block Rsn Desc"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Customer Block Reason".Description WHERE(Code = FIELD("BET FN Customer Block Rsn Code")));
+            CalcFormula = lookup("BET FN Customer Block Reason".Description where(Code = field("BET FN Customer Block Rsn Code")));
             Caption = 'Customer Block Reason Description';
             Editable = false;
             FieldClass = FlowField;

@@ -25,7 +25,7 @@ table 5407728 "BET FN Factories Assigned"
             DataClassification = CustomerContent;
             Caption = 'Factory No.';
             NotBlank = true;
-            TableRelation = Vendor WHERE("BET FN Vendor Type" = CONST(Factory));
+            TableRelation = Vendor where("BET FN Vendor Type" = const(Factory));
 
             trigger OnValidate()
             var
@@ -39,7 +39,7 @@ table 5407728 "BET FN Factories Assigned"
         field(3; "Factory Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Factory No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Factory No.")));
             Caption = 'Factory Name';
             Editable = false;
             FieldClass = FlowField;
@@ -52,7 +52,7 @@ table 5407728 "BET FN Factories Assigned"
         field(5; "Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;

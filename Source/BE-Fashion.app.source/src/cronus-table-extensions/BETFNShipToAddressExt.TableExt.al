@@ -62,16 +62,16 @@ tableextension 5232677 "BET FN Ship To Address Ext" extends "Ship-to Address"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Ship-to Code';
-            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("Customer No."));
+            TableRelation = "Ship-to Address".Code where("Customer No." = field("Customer No."));
         }
         #endregion [customer-structure]
         #region [edi]
         field(5079441; "BET FN No Of GLN"; Integer)
         {
 
-            CalcFormula = Count("BET FN GLN Participants" WHERE("Source Type" = CONST("Ship-to Address"),
-                                                          "Source No." = FIELD("Customer No."),
-                                                          "Source No. 2" = FIELD(Code)));
+            CalcFormula = count("BET FN GLN Participants" where("Source Type" = const("Ship-to Address"),
+                                                          "Source No." = field("Customer No."),
+                                                          "Source No. 2" = field(Code)));
             Caption = 'No. of GLN';
             Editable = false;
             FieldClass = FlowField;

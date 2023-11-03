@@ -50,7 +50,7 @@ table 5079211 "BET FN Lot Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             begin
@@ -104,9 +104,9 @@ table 5079211 "BET FN Lot Header"
         field(10; "Quantity per Lot"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Lot Line"."Qty. per Lot Colour" WHERE("Item No." = FIELD("Item No."),
-                                                                      "Lot Code" = FIELD("Lot Code"),
-                                                                      "Line Type" = CONST(Colour)));
+            CalcFormula = sum("BET FN Lot Line"."Qty. per Lot Colour" where("Item No." = FIELD("Item No."),
+                                                                      "Lot Code" = field("Lot Code"),
+                                                                      "Line Type" = const(Colour)));
             Caption = 'Quantity per Lot';
             DecimalPlaces = 0 : 3;
             Editable = false;
@@ -115,8 +115,8 @@ table 5079211 "BET FN Lot Header"
         field(11; "No. of Colours"; Integer)
         {
 
-            CalcFormula = Sum("BET FN Lot Detail Line"."Colour Counter" WHERE("Item No." = FIELD("Item No."),
-                                                                        "Lot Code" = FIELD("Lot Code")));
+            CalcFormula = sum("BET FN Lot Detail Line"."Colour Counter" where("Item No." = field("Item No."),
+                                                                        "Lot Code" = field("Lot Code")));
             Caption = 'Nos. of colours';
             Description = 'BEDAV THK 13.04.16 Berechnung auf Lot Detailzeilen umgestellt';
             Editable = false;
@@ -125,8 +125,8 @@ table 5079211 "BET FN Lot Header"
         field(12; "Total Quantity (Base)"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Lot Detail Line".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                "Lot Code" = FIELD("Lot Code")));
+            CalcFormula = sum("BET FN Lot Detail Line".Quantity where("Item No." = field("Item No."),
+                                                                "Lot Code" = field("Lot Code")));
             Caption = 'Total Quantity (Base)';
             DecimalPlaces = 0 : 3;
             Description = 'BEDAV THK 13.04.16 Berechnung auf Lot Detailzeilen umgestellt';
@@ -136,9 +136,9 @@ table 5079211 "BET FN Lot Header"
         field(13; "Total Amount"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Lot Line"."Sales Amount (Colour,Base)" WHERE("Item No." = FIELD("Item No."),
-                                                                             "Lot Code" = FIELD("Lot Code"),
-                                                                             "Line Type" = CONST(Colour)));
+            CalcFormula = sum("BET FN Lot Line"."Sales Amount (Colour,Base)" where("Item No." = field("Item No."),
+                                                                             "Lot Code" = field("Lot Code"),
+                                                                             "Line Type" = const(Colour)));
             Caption = 'Total Amount';
             Editable = false;
             FieldClass = FlowField;
@@ -146,8 +146,8 @@ table 5079211 "BET FN Lot Header"
         field(14; "No. of Lots"; Integer)
         {
 
-            CalcFormula = Count("BET FN Lot Header" WHERE("Item No." = FIELD("Item No."),
-                                                    "Lot Code" = FILTER(<> '')));
+            CalcFormula = count("BET FN Lot Header" where("Item No." = FIELD("Item No."),
+                                                    "Lot Code" = filter(<> '')));
             Caption = 'Nos. of Lots';
             Editable = false;
             FieldClass = FlowField;
@@ -165,7 +165,7 @@ table 5079211 "BET FN Lot Header"
 
             Caption = 'Size Filter';
             FieldClass = FlowFilter;
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(18; "Date Filter"; Date)
         {
@@ -208,7 +208,7 @@ table 5079211 "BET FN Lot Header"
             DataClassification = CustomerContent;
             Caption = 'Created From Order No.';
             Description = 'Fashion EKM';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
     }
 

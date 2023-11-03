@@ -17,7 +17,7 @@ report 5079376 "BET FN Physical Invt Lt FN"
     {
         dataitem("Item Journal Batch"; "Item Journal Batch")
         {
-            DataItemTableView = SORTING("Journal Template Name", Name);
+            DataItemTableView = sorting("Journal Template Name", Name);
             column(COMPANYNAME; CompanyName())
             {
             }
@@ -59,8 +59,8 @@ report 5079376 "BET FN Physical Invt Lt FN"
             }
             dataitem("Item Journal Line"; "Item Journal Line")
             {
-                DataItemLink = "Journal Template Name" = FIELD("Journal Template Name"), "Journal Batch Name" = FIELD(Name);
-                DataItemTableView = SORTING("Journal Template Name", "Journal Batch Name", "Line No.");
+                DataItemLink = "Journal Template Name" = field("Journal Template Name"), "Journal Batch Name" = field(Name);
+                DataItemTableView = sorting("Journal Template Name", "Journal Batch Name", "Line No.");
                 RequestFilterFields = "Location Code";
                 column(Item_Journal_Batch__GETFILTERS____; '(' + "Item Journal Batch".GetFilters() + ')')
                 {

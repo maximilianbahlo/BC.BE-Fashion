@@ -79,8 +79,8 @@ page 5079390 "BET FN Consignment Invoice Ent"
                     ToolTip = 'Item Ledger Entries';
                     Image = ItemLedger;
                     RunObject = Page "Item Ledger Entries";
-                    RunPageLink = "Entry No." = FIELD("Item Ledger Entry No.");
-                    RunPageView = SORTING("Entry No.");
+                    RunPageLink = "Entry No." = field("Item Ledger Entry No.");
+                    RunPageView = sorting("Entry No.");
                 }
             }
         }

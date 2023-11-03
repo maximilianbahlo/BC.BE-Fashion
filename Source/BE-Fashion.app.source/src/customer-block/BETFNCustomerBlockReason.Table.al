@@ -57,7 +57,7 @@ table 5407716 "BET FN Customer Block Reason"
         field(100; "No. of Customers"; Integer)
         {
 
-            CalcFormula = Count(Customer WHERE("BET FN Customer Block Rsn Code" = FIELD(Code)));
+            CalcFormula = count(Customer where("BET FN Customer Block Rsn Code" = field(Code)));
             Caption = 'No. of Customers';
             Editable = false;
             FieldClass = FlowField;

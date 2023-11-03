@@ -27,7 +27,7 @@ table 5407721 "BET FN EDI Partner IN Ord Typ"
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
         }
         field(4; "Transfer Customer"; Boolean)
         {
@@ -38,7 +38,7 @@ table 5407721 "BET FN EDI Partner IN Ord Typ"
         {
             DataClassification = CustomerContent;
             Caption = 'Preorder Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
         }
         field(6; "Preorder Date Calculation"; DateFormula)
         {

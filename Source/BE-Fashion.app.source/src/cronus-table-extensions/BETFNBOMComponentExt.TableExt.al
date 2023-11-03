@@ -16,7 +16,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
         {
             DataClassification = CustomerContent;
             Caption = 'Parent Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Parent Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Parent Item No."));
 
             trigger OnValidate()
             var
@@ -29,7 +29,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
         {
             DataClassification = CustomerContent;
             Caption = 'Parent Colour';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Parent Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Parent Item No."));
 
             trigger OnValidate()
             var
@@ -42,7 +42,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
         {
             DataClassification = CustomerContent;
             Caption = 'Parent Size Run';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Parent Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Parent Item No."));
 
             trigger OnValidate()
             var
@@ -55,7 +55,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
         {
             DataClassification = CustomerContent;
             Caption = 'Parent Size';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Parent Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Parent Size Run"));
 
             trigger OnValidate()
             var
@@ -68,7 +68,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
         {
             DataClassification = CustomerContent;
             Caption = 'Comp. Colour';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."));
 
             trigger OnValidate()
             var
@@ -81,7 +81,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
         {
             DataClassification = CustomerContent;
             Caption = 'Comp. Size Run';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."));
 
             trigger OnValidate()
             var
@@ -94,7 +94,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
         {
             DataClassification = CustomerContent;
             Caption = 'Comp. Size';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Component Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Component Size Run"));
 
             trigger OnValidate()
             var
@@ -142,7 +142,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
         field(5079231; "BET FN Parent Item No 2"; Code[20])
         {
 
-            CalcFormula = Lookup(Item."No. 2" WHERE("No." = FIELD("Parent Item No.")));
+            CalcFormula = lookup(Item."No. 2" where("No." = field("Parent Item No.")));
             Caption = 'Parent Item No. 2';
             FieldClass = FlowField;
 

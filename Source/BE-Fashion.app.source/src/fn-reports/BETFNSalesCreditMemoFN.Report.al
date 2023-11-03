@@ -34,7 +34,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
     {
         dataitem("Sales Cr.Memo Header"; "Sales Cr.Memo Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.", "Sell-to Customer No.", "No. Printed";
             RequestFilterHeading = 'Posted Sales Credit Memo';
             column(No_SalesCrMemoHeader; "No.")
@@ -42,13 +42,13 @@ report 5079403 "BET FN Sales Credit Memo FN"
             }
             dataitem(CopyLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(Number_CopyLoop; Number)
                 {
                 }
                 dataitem(SendHeaderFields; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(DocCaptnCopyTxt; GetDocumentCaption())
                     {
                     }
@@ -446,7 +446,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
                 dataitem(DimensionLoop1; "Integer")
                 {
                     DataItemLinkReference = "Sales Cr.Memo Header";
-                    DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                    DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                     column(DimText; DimText)
                     {
                     }
@@ -490,9 +490,9 @@ report 5079403 "BET FN Sales Credit Memo FN"
                 }
                 dataitem("Sales Comment Line"; "Sales Comment Line")
                 {
-                    DataItemLink = "No." = FIELD("No.");
+                    DataItemLink = "No." = field("No.");
                     DataItemLinkReference = "Sales Cr.Memo Header";
-                    DataItemTableView = SORTING("No.", "Document Line No.", "Line No.", "Document Type") WHERE("Document Type" = CONST("Posted Credit Memo"), "Document Line No." = CONST(0));
+                    DataItemTableView = sorting("No.", "Document Line No.", "Line No.", "Document Type") where("Document Type" = const("Posted Credit Memo"), "Document Line No." = const(0));
                     column(LineNo_SalesCommentLine; "Line No.")
                     {
                     }
@@ -502,9 +502,9 @@ report 5079403 "BET FN Sales Credit Memo FN"
                 }
                 dataitem("Sales Cr.Memo Line"; "Sales Cr.Memo Line")
                 {
-                    DataItemLink = "Document No." = FIELD("No.");
+                    DataItemLink = "Document No." = field("No.");
                     DataItemLinkReference = "Sales Cr.Memo Header";
-                    DataItemTableView = SORTING("Document No.", "Line No.");
+                    DataItemTableView = sorting("Document No.", "Line No.");
                     column(LineAmt_SalesCrMemoLine; "Line Amount")
                     {
                         AutoFormatExpression = "Sales Cr.Memo Line".GetCurrencyCode();
@@ -613,7 +613,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
                     }
                     dataitem("Sales Shipment Buffer"; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         column(TempSalesShipmentBufferPostingDate; Format(TempSalesShipmentBuffer."Posting Date"))
                         {
                         }
@@ -637,7 +637,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
                     }
                     dataitem(DimensionLoop2; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                         column(Number_DimensionLoop2; Number)
                         {
                         }
@@ -683,8 +683,8 @@ report 5079403 "BET FN Sales Credit Memo FN"
                     }
                     dataitem("Sales Comment Line 2"; "Sales Comment Line")
                     {
-                        DataItemLink = "No." = FIELD("Document No."), "Document Line No." = FIELD("Line No.");
-                        DataItemTableView = SORTING("No.", "Document Line No.", "Line No.", "Document Type") WHERE("Document Type" = CONST("Posted Credit Memo"), "BET FN Credit Memo" = CONST(true));
+                        DataItemLink = "No." = field("Document No."), "Document Line No." = field("Line No.");
+                        DataItemTableView = sorting("No.", "Document Line No.", "Line No.", "Document Type") where("Document Type" = const("Posted Credit Memo"), "BET FN Credit Memo" = const(true));
                         column(LineNo_SalesCommentLine2; "Line No.")
                         {
                         }
@@ -1254,14 +1254,14 @@ report 5079403 "BET FN Sales Credit Memo FN"
                     }
                     dataitem("Print Matrix Entry Loop"; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         PrintOnlyIfDetail = true;
                         column(MatrixLine_Size_SalesCrMemoLine; SalesCrMemoLine_GT."BET FN Size")
                         {
                         }
                         dataitem("Sales Shipment Buffer 2"; "Integer")
                         {
-                            DataItemTableView = SORTING(Number);
+                            DataItemTableView = sorting(Number);
                             column(MatrixLine_SalesShpBufferPostingDate; Format(TempSalesShipmentBuffer."Posting Date"))
                             {
                             }
@@ -1285,7 +1285,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
                         }
                         dataitem(DimensionLoop3; "Integer")
                         {
-                            DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                            DataItemTableView = sorting(Number) WHERE(Number = filter(1 ..));
                             column(Number_DimensionLoop3; Number)
                             {
                             }
@@ -1331,7 +1331,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
                         }
                         dataitem("Sales Comment Line 3"; "Sales Comment Line")
                         {
-                            DataItemTableView = SORTING("No.", "Document Line No.", "Line No.", "Document Type");
+                            DataItemTableView = sorting("No.", "Document Line No.", "Line No.", "Document Type");
                             column(SizeFromComment; SizeFromComment_G)
                             {
                             }
@@ -1378,7 +1378,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
                     }
                     dataitem("Print Matrix Reference Loop"; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         column(SalesCrMemoLineMatrixEntry_Size; SalesCrMemoLine_GT."BET FN Size")
                         {
                         }
@@ -1493,7 +1493,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
                 }
                 dataitem(VATCounter; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(VATAmtLineVATBase; TempVATAmountLine."VAT Base")
                     {
                         AutoFormatExpression = "Sales Cr.Memo Header"."Currency Code";
@@ -1539,7 +1539,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
                 }
                 dataitem(VATClauseEntryCounter; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(VATClauseVATIdentifier; TempVATAmountLine."VAT Identifier")
                     {
                     }
@@ -1574,7 +1574,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
                 }
                 dataitem(VATCounterLCY; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(VALSpecLCYHeader; VALSpecLCYHeader)
                     {
                     }
@@ -1634,11 +1634,11 @@ report 5079403 "BET FN Sales Credit Memo FN"
                 }
                 dataitem(Total; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                 }
                 dataitem(Total2; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(SelltoCustNo_SalesCrMemoHeader; "Sales Cr.Memo Header"."Sell-to Customer No.")
                     {
                     }

@@ -50,7 +50,7 @@ table 5407804 "BET FN Regd Invt Rstkg Lns"
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
             Description = 'AC FLB 210207';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(11; "Item Category Code"; Code[20])
         {
@@ -84,21 +84,21 @@ table 5407804 "BET FN Regd Invt Rstkg Lns"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'AC FLB 220207';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(16; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             Description = 'AC FLB 220207';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(17; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             Description = 'AC FLB 220207';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(18; "Colour Text"; Text[50])
         {

@@ -57,7 +57,7 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
         {
             DataClassification = CustomerContent;
             Caption = 'Journal Batch Name';
-            TableRelation = "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("Journal Template Name"));
+            TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("Journal Template Name"));
         }
         field(6; "Stocktaking with Corrections"; Boolean)
         {
@@ -75,7 +75,7 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
         field(11; "Calculated Quantity"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Stock Shlf Prot Ent".Quantity WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Stock Shlf Prot Ent".Quantity where("Document No." = field("No.")));
             Caption = 'Calculated Quantity';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -85,7 +85,7 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
         {
             DataClassification = CustomerContent;
             Caption = 'Journal Batch Name';
-            TableRelation = "Item Journal Template".Name WHERE(Type = CONST("Phys. Inventory"));
+            TableRelation = "Item Journal Template".Name where(Type = const("Phys. Inventory"));
         }
         field(13; Transferred; Boolean)
         {

@@ -111,9 +111,9 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
             part(Lines_Ctrl; "BET FN Admeas Prod Rcdg Ln")
             {
                 ApplicationArea = All;
-                SubPageLink = "Admeas. Prod. Dev. Doc. No." = FIELD("Admeas. Prod. Dev. Doc. No."),
-                              "Recording No." = FIELD("Recording No."),
-                              "Line Type" = CONST(Admeasurement);
+                SubPageLink = "Admeas. Prod. Dev. Doc. No." = field("Admeas. Prod. Dev. Doc. No."),
+                              "Recording No." = field("Recording No."),
+                              "Line Type" = const(Admeasurement);
             }
         }
         area(factboxes)
@@ -121,9 +121,9 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
             part(Control5079230; "BET FN Fashion Doc Prevw Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "Source Table" = CONST(5138689),
-                              "Source SystemId" = FIELD(SystemId),
-                              "Default Picture" = CONST(true);
+                SubPageLink = "Source Table" = const(5138689),
+                              "Source SystemId" = field(SystemId),
+                              "Default Picture" = const(true);
             }
             systempart(Control5079215; Links)
             {
@@ -149,7 +149,7 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                     Tooltip = 'Admeasurement Scale (Model)';
                     Image = ViewPage;
                     RunObject = Page "BET FN Admeasurement Scale";
-                    RunPageLink = "No." = FIELD("Admeasurement Scale No.");
+                    RunPageLink = "No." = field("Admeasurement Scale No.");
                 }
                 action(Text)
                 {
@@ -157,8 +157,8 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                     Tooltip = 'Text';
                     Image = Text;
                     RunObject = Page "BET FN Admeas Prod Rec Txt";
-                    RunPageLink = "Admeas. Prod. Dev. Doc. No." = FIELD("Admeas. Prod. Dev. Doc. No."),
-                                  "Recording No." = FIELD("Recording No.");
+                    RunPageLink = "Admeas. Prod. Dev. Doc. No." = field("Admeas. Prod. Dev. Doc. No."),
+                                  "Recording No." = field("Recording No.");
                 }
             }
         }

@@ -26,7 +26,7 @@ table 5407521 "BET FN Related Customers Buf"
         field(3; "Customer Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Customer.Name WHERE("No." = FIELD("Customer No.")));
+            CalcFormula = lookup(Customer.Name where("No." = field("Customer No.")));
             Caption = 'Customer Name';
             Editable = false;
             FieldClass = FlowField;

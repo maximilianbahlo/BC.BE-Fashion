@@ -58,7 +58,7 @@ page 5079447 "BET FN Calendar"
             part(KalenderSubform; "BET FN Calendar Subpage")
             {
                 ApplicationArea = All;
-                SubPageView = SORTING("Period Type", "Period Start");
+                SubPageView = sorting("Period Type", "Period Start");
             }
         }
         area(factboxes)
@@ -128,7 +128,7 @@ page 5079447 "BET FN Calendar"
                     Tooltip = 'Maintain Base Calendar Changes';
                     Image = Calendar;
                     RunObject = Page "Base Calendar Changes";
-                    RunPageLink = "Base Calendar Code" = FIELD("Primary Key");
+                    RunPageLink = "Base Calendar Code" = field("Primary Key");
                 }
             }
         }

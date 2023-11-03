@@ -63,7 +63,7 @@ page 5232546 "BET FN Location Group"
                     Caption = 'Locations';
                     Image = View;
                     RunObject = Page "BET FN Location Assigned";
-                    RunPageLink = "Location Group Code" = FIELD(Code);
+                    RunPageLink = "Location Group Code" = field(Code);
                 }
             }
         }

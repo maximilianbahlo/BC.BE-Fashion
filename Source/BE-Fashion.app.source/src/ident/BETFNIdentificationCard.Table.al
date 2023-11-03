@@ -57,20 +57,20 @@ table 5079201 "BET FN Identification Card"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(8; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(9; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(10; "Date Filter"; Date)
         {
@@ -88,11 +88,11 @@ table 5079201 "BET FN Identification Card"
         field(12; "Sum Inventory"; Decimal)
         {
 
-            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Lot No" = FIELD("Main Ident No."),
-                                                                                "Posting Date" = FIELD(UPPERLIMIT("Date Filter")),
-                                                                                "Location Code" = FIELD("Location Filter"),
-                                                                                "Item No." = FIELD("Item No."),
-                                                                                "Variant Code" = FIELD("Variant Code")));
+            CalcFormula = sum("Value Entry"."Item Ledger Entry Quantity" where("BET FN Lot No" = field("Main Ident No."),
+                                                                                "Posting Date" = field(upperlimit("Date Filter")),
+                                                                                "Location Code" = field("Location Filter"),
+                                                                                "Item No." = field("Item No."),
+                                                                                "Variant Code" = field("Variant Code")));
             Caption = 'Sum Inventory';
             DecimalPlaces = 0 : 3;
             Editable = false;
@@ -101,12 +101,12 @@ table 5079201 "BET FN Identification Card"
         field(13; "Sum Purchases (Qty.)"; Decimal)
         {
 
-            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Lot No" = FIELD("Main Ident No."),
-                                                                                "Posting Date" = FIELD("Date Filter"),
-                                                                                "Location Code" = FIELD("Location Filter"),
-                                                                                "Item Ledger Entry Type" = CONST(Purchase),
-                                                                                "Item No." = FIELD("Item No."),
-                                                                                "Variant Code" = FIELD("Variant Code")));
+            CalcFormula = sum("Value Entry"."Item Ledger Entry Quantity" where("BET FN Lot No" = field("Main Ident No."),
+                                                                                "Posting Date" = field("Date Filter"),
+                                                                                "Location Code" = field("Location Filter"),
+                                                                                "Item Ledger Entry Type" = const(Purchase),
+                                                                                "Item No." = field("Item No."),
+                                                                                "Variant Code" = field("Variant Code")));
             Caption = 'Sum Purchases (Qty.)';
             DecimalPlaces = 0 : 3;
             Editable = false;
@@ -115,12 +115,12 @@ table 5079201 "BET FN Identification Card"
         field(14; "Sum Sales (Qty.)"; Decimal)
         {
 
-            CalcFormula = - Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Lot No" = FIELD("Main Ident No."),
-                                                                                 "Posting Date" = FIELD("Date Filter"),
-                                                                                 "Location Code" = FIELD("Location Filter"),
-                                                                                 "Item Ledger Entry Type" = CONST(Sale),
-                                                                                 "Item No." = FIELD("Item No."),
-                                                                                 "Variant Code" = FIELD("Variant Code")));
+            CalcFormula = - sum("Value Entry"."Item Ledger Entry Quantity" where("BET FN Lot No" = field("Main Ident No."),
+                                                                                 "Posting Date" = field("Date Filter"),
+                                                                                 "Location Code" = field("Location Filter"),
+                                                                                 "Item Ledger Entry Type" = const(Sale),
+                                                                                 "Item No." = field("Item No."),
+                                                                                 "Variant Code" = field("Variant Code")));
             Caption = 'Sum Sales (Qty.)';
             DecimalPlaces = 0 : 3;
             Editable = false;
@@ -141,16 +141,16 @@ table 5079201 "BET FN Identification Card"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(22; "Serial No. Inventory"; Decimal)
         {
 
-            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Serial No" = FIELD("No."),
-                                                                                "Posting Date" = FIELD(UPPERLIMIT("Date Filter")),
-                                                                                "Location Code" = FIELD("Location Filter"),
-                                                                                "Item No." = FIELD("Item No."),
-                                                                                "Variant Code" = FIELD("Variant Code")));
+            CalcFormula = sum("Value Entry"."Item Ledger Entry Quantity" where("BET FN Serial No" = field("No."),
+                                                                                "Posting Date" = field(upperlimit("Date Filter")),
+                                                                                "Location Code" = field("Location Filter"),
+                                                                                "Item No." = field("Item No."),
+                                                                                "Variant Code" = field("Variant Code")));
             Caption = 'Serial No. Inventory';
             DecimalPlaces = 0 : 3;
             Editable = false;
@@ -159,12 +159,12 @@ table 5079201 "BET FN Identification Card"
         field(23; "Serial No. Purchases (Qty.)"; Decimal)
         {
 
-            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Serial No" = FIELD("No."),
-                                                                                "Posting Date" = FIELD("Date Filter"),
-                                                                                "Location Code" = FIELD("Location Filter"),
-                                                                                "Item Ledger Entry Type" = CONST(Purchase),
-                                                                                "Item No." = FIELD("Item No."),
-                                                                                "Variant Code" = FIELD("Variant Code")));
+            CalcFormula = sum("Value Entry"."Item Ledger Entry Quantity" where("BET FN Serial No" = field("No."),
+                                                                                "Posting Date" = field("Date Filter"),
+                                                                                "Location Code" = field("Location Filter"),
+                                                                                "Item Ledger Entry Type" = const(Purchase),
+                                                                                "Item No." = field("Item No."),
+                                                                                "Variant Code" = field("Variant Code")));
             Caption = 'Sum Purchases (Qty.)';
             Editable = false;
             FieldClass = FlowField;
@@ -172,12 +172,12 @@ table 5079201 "BET FN Identification Card"
         field(24; "Serial No. Sales (Qty.)"; Decimal)
         {
 
-            CalcFormula = - Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Serial No" = FIELD("No."),
-                                                                                 "Posting Date" = FIELD("Date Filter"),
-                                                                                 "Location Code" = FIELD("Location Filter"),
-                                                                                 "Item Ledger Entry Type" = CONST(Sale),
-                                                                                 "Item No." = FIELD("Item No."),
-                                                                                 "Variant Code" = FIELD("Variant Code")));
+            CalcFormula = - sum("Value Entry"."Item Ledger Entry Quantity" where("BET FN Serial No" = field("No."),
+                                                                                 "Posting Date" = field("Date Filter"),
+                                                                                 "Location Code" = field("Location Filter"),
+                                                                                 "Item Ledger Entry Type" = const(Sale),
+                                                                                 "Item No." = field("Item No."),
+                                                                                 "Variant Code" = field("Variant Code")));
             Caption = 'Serial No. Sales (Qty.)';
             Editable = false;
             FieldClass = FlowField;
@@ -185,12 +185,12 @@ table 5079201 "BET FN Identification Card"
         field(26; "Sum Pos Adjmt. (Qty.)"; Decimal)
         {
 
-            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Lot No" = FIELD("Main Ident No."),
-                                                                                "Posting Date" = FIELD("Date Filter"),
-                                                                                "Location Code" = FIELD("Location Filter"),
-                                                                                "Item Ledger Entry Type" = CONST("Positive Adjmt."),
-                                                                                "Item No." = FIELD("Item No."),
-                                                                                "Variant Code" = FIELD("Variant Code")));
+            CalcFormula = sum("Value Entry"."Item Ledger Entry Quantity" where("BET FN Lot No" = field("Main Ident No."),
+                                                                                "Posting Date" = field("Date Filter"),
+                                                                                "Location Code" = field("Location Filter"),
+                                                                                "Item Ledger Entry Type" = const("Positive Adjmt."),
+                                                                                "Item No." = field("Item No."),
+                                                                                "Variant Code" = field("Variant Code")));
             Caption = 'Sum Pos Adjmt. (Qty.)';
             DecimalPlaces = 0 : 3;
             Editable = false;
@@ -199,12 +199,12 @@ table 5079201 "BET FN Identification Card"
         field(27; "Sum Neg Adjmt. (Qty.)"; Decimal)
         {
 
-            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Lot No" = FIELD("Main Ident No."),
-                                                                                "Posting Date" = FIELD("Date Filter"),
-                                                                                "Location Code" = FIELD("Location Filter"),
-                                                                                "Item Ledger Entry Type" = CONST("Negative Adjmt."),
-                                                                                "Item No." = FIELD("Item No."),
-                                                                                "Variant Code" = FIELD("Variant Code")));
+            CalcFormula = sum("Value Entry"."Item Ledger Entry Quantity" where("BET FN Lot No" = field("Main Ident No."),
+                                                                                "Posting Date" = field("Date Filter"),
+                                                                                "Location Code" = field("Location Filter"),
+                                                                                "Item Ledger Entry Type" = const("Negative Adjmt."),
+                                                                                "Item No." = field("Item No."),
+                                                                                "Variant Code" = field("Variant Code")));
             Caption = 'Sum Neg Adjmt. (Qty.)';
             DecimalPlaces = 0 : 3;
             Editable = false;
@@ -213,12 +213,12 @@ table 5079201 "BET FN Identification Card"
         field(28; "Serial No. Pos Adjmt. (Qty)"; Decimal)
         {
 
-            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Serial No" = FIELD("No."),
-                                                                                "Posting Date" = FIELD("Date Filter"),
-                                                                                "Location Code" = FIELD("Location Filter"),
-                                                                                "Item Ledger Entry Type" = CONST("Positive Adjmt."),
-                                                                                "Item No." = FIELD("Item No."),
-                                                                                "Variant Code" = FIELD("Variant Code")));
+            CalcFormula = sum("Value Entry"."Item Ledger Entry Quantity" where("BET FN Serial No" = field("No."),
+                                                                                "Posting Date" = field("Date Filter"),
+                                                                                "Location Code" = field("Location Filter"),
+                                                                                "Item Ledger Entry Type" = const("Positive Adjmt."),
+                                                                                "Item No." = field("Item No."),
+                                                                                "Variant Code" = field("Variant Code")));
             Caption = 'Serial No. Pos Adjmt. (Qty)';
             DecimalPlaces = 0 : 3;
             Editable = false;
@@ -227,12 +227,12 @@ table 5079201 "BET FN Identification Card"
         field(29; "Serial No. Neg Adjmt. (Qty)"; Decimal)
         {
 
-            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Serial No" = FIELD("No."),
-                                                                                "Posting Date" = FIELD("Date Filter"),
-                                                                                "Location Code" = FIELD("Location Filter"),
-                                                                                "Item Ledger Entry Type" = CONST("Negative Adjmt."),
-                                                                                "Item No." = FIELD("Item No."),
-                                                                                "Variant Code" = FIELD("Variant Code")));
+            CalcFormula = sum("Value Entry"."Item Ledger Entry Quantity" where("BET FN Serial No" = field("No."),
+                                                                                "Posting Date" = field("Date Filter"),
+                                                                                "Location Code" = field("Location Filter"),
+                                                                                "Item Ledger Entry Type" = const("Negative Adjmt."),
+                                                                                "Item No." = field("Item No."),
+                                                                                "Variant Code" = field("Variant Code")));
             Caption = 'Serial No. Neg Adjmt. (Qty)';
             DecimalPlaces = 0 : 3;
             Editable = false;
@@ -241,12 +241,12 @@ table 5079201 "BET FN Identification Card"
         field(30; "Sum Transfer (Qty.)"; Decimal)
         {
 
-            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Lot No" = FIELD("Main Ident No."),
-                                                                                "Posting Date" = FIELD("Date Filter"),
-                                                                                "Location Code" = FIELD("Location Filter"),
-                                                                                "Item Ledger Entry Type" = CONST(Transfer),
-                                                                                "Item No." = FIELD("Item No."),
-                                                                                "Variant Code" = FIELD("Variant Code")));
+            CalcFormula = sum("Value Entry"."Item Ledger Entry Quantity" where("BET FN Lot No" = field("Main Ident No."),
+                                                                                "Posting Date" = field("Date Filter"),
+                                                                                "Location Code" = field("Location Filter"),
+                                                                                "Item Ledger Entry Type" = const(Transfer),
+                                                                                "Item No." = field("Item No."),
+                                                                                "Variant Code" = field("Variant Code")));
             Caption = 'Sum Transfer (Qty.)';
             DecimalPlaces = 0 : 3;
             Editable = false;
@@ -255,12 +255,12 @@ table 5079201 "BET FN Identification Card"
         field(31; "Serial No. Transfer (Qty.)"; Decimal)
         {
 
-            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Serial No" = FIELD("No."),
-                                                                                "Posting Date" = FIELD("Date Filter"),
-                                                                                "Location Code" = FIELD("Location Filter"),
-                                                                                "Item Ledger Entry Type" = CONST(Transfer),
-                                                                                "Item No." = FIELD("Item No."),
-                                                                                "Variant Code" = FIELD("Variant Code")));
+            CalcFormula = sum("Value Entry"."Item Ledger Entry Quantity" where("BET FN Serial No" = field("No."),
+                                                                                "Posting Date" = field("Date Filter"),
+                                                                                "Location Code" = field("Location Filter"),
+                                                                                "Item Ledger Entry Type" = const(Transfer),
+                                                                                "Item No." = field("Item No."),
+                                                                                "Variant Code" = field("Variant Code")));
             Caption = 'Serial No. Transfer (Qty.)';
             DecimalPlaces = 0 : 3;
             Editable = false;

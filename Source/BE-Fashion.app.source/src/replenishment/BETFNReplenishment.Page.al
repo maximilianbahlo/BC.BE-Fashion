@@ -104,7 +104,7 @@ page 5079363 "BET FN Replenishment"
             part(Control5079209; "BET FN Replenishment Line Subp")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             group(Information)
             {
@@ -169,7 +169,7 @@ page 5079363 "BET FN Replenishment"
             {
                 ApplicationArea = All;
                 Provider = Control5079209;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
@@ -177,21 +177,21 @@ page 5079363 "BET FN Replenishment"
                 ApplicationArea = All;
                 Provider = Control5079209;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field(Colour);
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field(Colour);
             }
             part(Control5079233; "BET FN Model Assgd Colrs FactB")
             {
                 ApplicationArea = All;
                 Provider = Control5079209;
-                SubPageLink = "Item No." = FIELD("Item No.");
+                SubPageLink = "Item No." = field("Item No.");
                 Visible = true;
             }
             part(Control5079232; "BET FN Model Variants FactB")
             {
                 ApplicationArea = All;
                 Provider = Control5079209;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = true;
             }
             systempart(Control5079230; Notes)
@@ -221,7 +221,7 @@ page 5079363 "BET FN Replenishment"
                     Tooltip = 'Statistic';
                     Image = Statistics;
                     RunObject = Page "BET FN Replenishment Statistic";
-                    RunPageLink = "No." = FIELD("No.");
+                    RunPageLink = "No." = field("No.");
                     ShortCutKey = 'F7';
                 }
                 action("Purchase Orders")
@@ -231,8 +231,8 @@ page 5079363 "BET FN Replenishment"
                     Tooltip = 'Purchase Orders';
                     Image = Document;
                     RunObject = Page "Purchase List";
-                    RunPageLink = "Document Type" = CONST(Order),
-                                  "BET FN Replenishment No" = FIELD("No.");
+                    RunPageLink = "Document Type" = const(Order),
+                                  "BET FN Replenishment No" = field("No.");
                     Visible = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22079 Pending removal - action will be removed in future.';
@@ -245,8 +245,8 @@ page 5079363 "BET FN Replenishment"
                     Tooltip = 'Purchase Orders';
                     Image = Document;
                     RunObject = Page "Purchase Order List";
-                    RunPageLink = "Document Type" = CONST(Order),
-                                  "BET FN Replenishment No" = FIELD("No.");
+                    RunPageLink = "Document Type" = const(Order),
+                                  "BET FN Replenishment No" = field("No.");
                 }
                 action("Transfer Orders")
                 {
@@ -255,8 +255,8 @@ page 5079363 "BET FN Replenishment"
                     Tooltip = 'Transfer Orders';
                     Image = Document;
                     RunObject = Page "Transfer Orders";
-                    RunPageLink = "BET FN Source Type" = CONST(5079396),
-                                  "BET FN Source No" = FIELD("No.");
+                    RunPageLink = "BET FN Source Type" = const(5079396),
+                                  "BET FN Source No" = field("No.");
                 }
                 action("Sales Orders")
                 {

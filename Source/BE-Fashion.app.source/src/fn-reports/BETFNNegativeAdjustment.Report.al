@@ -14,7 +14,7 @@ report 5079383 "BET FN Negative Adjustment"
     {
         dataitem("Item Ledger Entry"; "Item Ledger Entry")
         {
-            DataItemTableView = SORTING("Entry Type", "Posting Date", "Location Code", "Item No.", "Variant Code") ORDER(Ascending) WHERE("Entry Type" = CONST("Negative Adjmt."));
+            DataItemTableView = SORTING("Entry Type", "Posting Date", "Location Code", "Item No.", "Variant Code") order(ascending) where("Entry Type" = CONST("Negative Adjmt."));
             RequestFilterFields = "Posting Date", "Location Code", "Item No.";
             column(GETFILTERS; GetFilters())
             {

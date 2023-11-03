@@ -42,8 +42,8 @@ page 5079235 "BET FN Rounded Prices"
             part(Control9; "BET FN Rounded Prices Lines")
             {
                 ApplicationArea = All;
-                SubPageLink = "Rounded Price Code" = FIELD(Code);
-                SubPageView = SORTING("Rounded Price Code", "Price To");
+                SubPageLink = "Rounded Price Code" = field(Code);
+                SubPageView = sorting("Rounded Price Code", "Price To");
             }
         }
         area(factboxes)

@@ -14,7 +14,7 @@ report 5138632 "BET FN Planning Document Cmpsn"
     {
         dataitem("Planning View"; "BET FN Planning View")
         {
-            DataItemTableView = SORTING("View Entry No.");
+            DataItemTableView = sorting("View Entry No.");
             column(PlanDocNo1; PlanDocNo1_G)
             {
             }

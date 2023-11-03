@@ -20,7 +20,7 @@ report 5079232 "BET FN Warehouse Receipt FN"
     {
         dataitem("Warehouse Receipt Header"; "Warehouse Receipt Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.";
             column(No_WhseRcptHeader; "No.")
             {
@@ -28,7 +28,7 @@ report 5079232 "BET FN Warehouse Receipt FN"
             }
             dataitem(SendHeaderFields; "Integer")
             {
-                DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                DataItemTableView = sorting(Number) where(Number = const(1));
                 column(CompanyName; CompanyName())
                 {
                 }
@@ -52,8 +52,8 @@ report 5079232 "BET FN Warehouse Receipt FN"
             }
             dataitem("Warehouse Comment Line"; "Warehouse Comment Line")
             {
-                DataItemLink = "No." = FIELD("No.");
-                DataItemTableView = SORTING("Table Name", Type, "No.", "Line No.") WHERE("Table Name" = CONST("Whse. Receipt"), Type = CONST(" "));
+                DataItemLink = "No." = field("No.");
+                DataItemTableView = SORTING("Table Name", Type, "No.", "Line No.") where("Table Name" = const("Whse. Receipt"), Type = const(" "));
                 column(LineNo_WarehouseCommentLine; "Line No.")
                 {
                 }
@@ -63,9 +63,9 @@ report 5079232 "BET FN Warehouse Receipt FN"
             }
             dataitem("Warehouse Receipt Line"; "Warehouse Receipt Line")
             {
-                DataItemLink = "No." = FIELD("No.");
+                DataItemLink = "No." = field("No.");
                 DataItemLinkReference = "Warehouse Receipt Header";
-                DataItemTableView = SORTING("No.", "Line No.");
+                DataItemTableView = sorting("No.", "Line No.");
                 column(LineNo_WarehouseReceiptLine; "Line No.")
                 {
                 }
@@ -158,7 +158,7 @@ report 5079232 "BET FN Warehouse Receipt FN"
             }
             dataitem("Print Matrix Loop"; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.")
                 {
                 }
@@ -437,7 +437,7 @@ report 5079232 "BET FN Warehouse Receipt FN"
                 }
                 dataitem("Print Matrix Entry Loop"; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(Number_PrintMatrixEntryLoop; Number)
                     {
                     }

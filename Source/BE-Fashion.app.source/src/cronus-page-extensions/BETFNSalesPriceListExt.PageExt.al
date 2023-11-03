@@ -65,7 +65,7 @@ pageextension 5079264 "BET FN Sales Price List Ext" extends "Sales Price List"
 
     local procedure SetShowBETFNSourceType()
     begin
-        If Rec."BET FN Source Type" <> Rec."BET FN Source Type"::" " then
+        if Rec."BET FN Source Type" <> Rec."BET FN Source Type"::" " then
             ShowBETFNSourceType := true
         else
             ShowBETFNSourceType := false;

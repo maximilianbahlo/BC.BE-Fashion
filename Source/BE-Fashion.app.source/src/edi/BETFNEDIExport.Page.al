@@ -117,7 +117,7 @@ page 5407770 "BET FN EDI Export"
             part(Control71510; "BET FN EDI Export Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
         }
     }
@@ -171,10 +171,10 @@ page 5407770 "BET FN EDI Export"
                 Tooltip = 'OUT Documents';
                 Image = Document;
                 RunObject = Page "BET FN EDI Export Handler List";
-                RunPageLink = "Source Type" = CONST(5407711),
-                              "Source Subtype" = FIELD("Document Type"),
-                              "Source No." = FIELD("No.");
-                RunPageView = SORTING("Source No.", "Source Type", "Source Subtype");
+                RunPageLink = "Source Type" = const(5407711),
+                              "Source Subtype" = field("Document Type"),
+                              "Source No." = field("No.");
+                RunPageView = sorting("Source No.", "Source Type", "Source Subtype");
             }
         }
     }

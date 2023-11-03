@@ -52,9 +52,9 @@ pageextension 5407748 "BET FN Pstd Purch Cr Memo Ext" extends "Posted Purch. Cr.
                 Tooltip = 'Commission Lines';
                 Image = LineDiscount;
                 RunObject = Page "BET FN Posted Doc Comm Lns";
-                RunPageLink = Type = CONST(Purchase),
-                                  "Posted Document No." = FIELD("Document No."),
-                                  "Posted Document Line No." = FIELD("Line No.");
+                RunPageLink = Type = const(Purchase),
+                                  "Posted Document No." = field("Document No."),
+                                  "Posted Document Line No." = field("Line No.");
                 RunPageMode = View;
             }
         }

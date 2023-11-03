@@ -33,7 +33,7 @@ table 5079336 "BET FN Document Commission Ln"
             DataClassification = CustomerContent;
             Caption = 'Document No.';
             NotBlank = true;
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = FIELD("Document Type"));
+            TableRelation = "Sales Header"."No." where("Document Type" = field("Document Type"));
         }
         field(4; "Document Line No."; Integer)
         {
@@ -51,7 +51,7 @@ table 5079336 "BET FN Document Commission Ln"
         field(7; "Agent Name"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Agent".Description WHERE(Code = FIELD("Agent No.")));
+            CalcFormula = lookup("BET FN Agent".Description where(Code = field("Agent No.")));
             Caption = 'Agent Name';
             Editable = false;
             FieldClass = FlowField;

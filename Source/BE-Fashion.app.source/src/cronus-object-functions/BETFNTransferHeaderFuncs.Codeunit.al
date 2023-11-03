@@ -92,7 +92,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         FashionSetup_LT.Get();
         IsHandled := false;
         OnCheckDirectTransferOnBeforeCheckFNDirTransfer(TransferHeader_PT, FashionSetup_LT, IsHandled);
-        If IsHandled then
+        if IsHandled then
             exit;
         if FashionSetup_LT."Post direct Transfer with FN" then
             TransferHeader_PT.Validate("Direct Transfer", true);

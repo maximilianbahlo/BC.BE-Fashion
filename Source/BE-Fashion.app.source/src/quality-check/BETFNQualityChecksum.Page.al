@@ -140,7 +140,7 @@ page 5232670 "BET FN Quality Checksum"
             part(Control5079202; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
             }
             systempart(Control5079201; Links)
             {

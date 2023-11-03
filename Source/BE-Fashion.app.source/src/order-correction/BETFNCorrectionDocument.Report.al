@@ -14,7 +14,7 @@ report 5079261 "BET FN Correction Document"
     {
         dataitem("Order Correction Header"; "BET FN Order Correction Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.";
             column(CompanyInfo_GT__Bank_Account_No__; CompanyInfo_GT."Bank Account No.")
             {
@@ -156,8 +156,8 @@ report 5079261 "BET FN Correction Document"
             }
             dataitem("Order Correction Line"; "BET FN Order Correction Line")
             {
-                DataItemLink = "Document No." = FIELD("No.");
-                DataItemTableView = SORTING("Document No.", "Line No.");
+                DataItemLink = "Document No." = field("No.");
+                DataItemTableView = sorting("Document No.", "Line No.");
                 column(Order_Correction_Line__Substitute_Size_; "Substitute Size")
                 {
                 }

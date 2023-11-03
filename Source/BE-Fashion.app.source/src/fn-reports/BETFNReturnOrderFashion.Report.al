@@ -22,7 +22,7 @@ report 5079321 "BET FN Return Order Fashion"
     {
         dataitem("Purchase Header"; "Purchase Header")
         {
-            DataItemTableView = SORTING("Document Type", "No.") WHERE("Document Type" = CONST("Return Order"));
+            DataItemTableView = sorting("Document Type", "No.") where("Document Type" = const("Return Order"));
             RequestFilterFields = "No.", "Buy-from Vendor No.", "No. Printed";
             RequestFilterHeading = 'Purchase Return Order';
             column(No_PurchHdr; "No.")
@@ -30,13 +30,13 @@ report 5079321 "BET FN Return Order Fashion"
             }
             dataitem(CopyLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(Number_CopyLoop; Number)
                 {
                 }
                 dataitem(SendHeaderFields; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(ReturnOrderCopyText; StrSubstNo(ReturnOrderLbl, CopyText))
                     {
                     }
@@ -167,7 +167,7 @@ report 5079321 "BET FN Return Order Fashion"
                 dataitem(DimensionLoop1; "Integer")
                 {
                     DataItemLinkReference = "Purchase Header";
-                    DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                    DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                     column(DimText; DimText)
                     {
                     }
@@ -214,9 +214,9 @@ report 5079321 "BET FN Return Order Fashion"
                 }
                 dataitem("Purch. Comment Line"; "Purch. Comment Line")
                 {
-                    DataItemLink = "Document Type" = FIELD("Document Type"), "No." = FIELD("No.");
+                    DataItemLink = "Document Type" = field("Document Type"), "No." = field("No.");
                     DataItemLinkReference = "Purchase Header";
-                    DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", "Line No.") WHERE("Document Line No." = CONST(0));
+                    DataItemTableView = sorting("Document Type", "No.", "Document Line No.", "Line No.") where("Document Line No." = const(0));
                     column(LineNo_PurchCommentLine; "Line No.")
                     {
                     }
@@ -226,9 +226,9 @@ report 5079321 "BET FN Return Order Fashion"
                 }
                 dataitem("Purchase Line"; "Purchase Line")
                 {
-                    DataItemLink = "Document Type" = FIELD("Document Type"), "Document No." = FIELD("No.");
+                    DataItemLink = "Document Type" = field("Document Type"), "Document No." = field("No.");
                     DataItemLinkReference = "Purchase Header";
-                    DataItemTableView = SORTING("Document Type", "Document No.", "Line No.");
+                    DataItemTableView = sorting("Document Type", "Document No.", "Line No.");
 
                     trigger OnPreDataItem()
                     begin
@@ -237,7 +237,7 @@ report 5079321 "BET FN Return Order Fashion"
                 }
                 dataitem(RoundLoop; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(TypeInt; TypeInt)
                     {
                     }
@@ -417,7 +417,7 @@ report 5079321 "BET FN Return Order Fashion"
                     }
                     dataitem(DimensionLoop2; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                         column(DimText1; DimText)
                         {
                         }
@@ -466,7 +466,7 @@ report 5079321 "BET FN Return Order Fashion"
                     }
                     dataitem("Purch. Comment Line 2"; "Purch. Comment Line")
                     {
-                        DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", "Line No.");
+                        DataItemTableView = sorting("Document Type", "No.", "Document Line No.", "Line No.");
                         column(LineNo_PurchCommentLine2; "Line No.")
                         {
                         }
@@ -582,7 +582,7 @@ report 5079321 "BET FN Return Order Fashion"
                 }
                 dataitem("Print Matrix Loop"; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.")
                     {
                     }
@@ -973,13 +973,13 @@ report 5079321 "BET FN Return Order Fashion"
                     }
                     dataitem("Print Matrix Entry Loop"; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         column(MatrixLine_Size_TempPurchLine; TempPurchLine."BET FN Size")
                         {
                         }
                         dataitem(DimensionLoop3; "Integer")
                         {
-                            DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                            DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                             column(DimText3; DimText)
                             {
                             }
@@ -1028,7 +1028,7 @@ report 5079321 "BET FN Return Order Fashion"
                         }
                         dataitem("Purch. Comment Line 3"; "Purch. Comment Line")
                         {
-                            DataItemTableView = SORTING("No.", "Document Line No.", "Line No.", "Document Type") WHERE("Document Type" = CONST("Return Order"));
+                            DataItemTableView = sorting("No.", "Document Line No.", "Line No.", "Document Type") where("Document Type" = const("Return Order"));
                             column(LineNo_PurchCommentLine3; "Line No.")
                             {
                             }
@@ -1112,7 +1112,7 @@ report 5079321 "BET FN Return Order Fashion"
                             Item_GT.Get(TempPrintMatrixContainer_GTT."No.");
                             //BEDAV HW 09.09.16...
 
-                            If PrintItemPicture_G then begin
+                            if PrintItemPicture_G then begin
                                 RecRef_LTR.GetTable(Item_GT);
                                 if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
                                     TempBlob_GC.CreateInStream(InStream_L);
@@ -1178,7 +1178,7 @@ report 5079321 "BET FN Return Order Fashion"
                 }
                 dataitem(VATCounter; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(VATAmtLineVATBase; TempVATAmountLine."VAT Base")
                     {
                         AutoFormatExpression = "Purchase Header"."Currency Code";
@@ -1253,7 +1253,7 @@ report 5079321 "BET FN Return Order Fashion"
                 }
                 dataitem(VATCounterLCY; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(VALExchRate; VALExchRate)
                     {
                     }
@@ -1324,7 +1324,7 @@ report 5079321 "BET FN Return Order Fashion"
                 }
                 dataitem(Total; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = SORTING(Number) where(Number = const(1));
 
                     trigger OnPreDataItem()
                     begin
@@ -1334,7 +1334,7 @@ report 5079321 "BET FN Return Order Fashion"
                 }
                 dataitem(Total2; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(SelltoCustNo_PurchHdr; "Purchase Header"."Sell-to Customer No.")
                     {
                     }

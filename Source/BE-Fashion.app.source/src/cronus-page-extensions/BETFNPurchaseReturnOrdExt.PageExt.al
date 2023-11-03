@@ -147,7 +147,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
             {
                 ApplicationArea = All;
                 Provider = PurchLines;
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
@@ -155,8 +155,8 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                 ApplicationArea = All;
                 Provider = PurchLines;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("No."),
-                              "Colour Code" = Field("BET FN Colour");
+                SubPageLink = "Item No." = field("No."),
+                              "Colour Code" = field("BET FN Colour");
             }
         }
     }

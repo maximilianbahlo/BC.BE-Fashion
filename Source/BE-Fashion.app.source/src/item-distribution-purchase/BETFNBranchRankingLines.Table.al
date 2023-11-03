@@ -66,7 +66,7 @@ table 5079278 "BET FN Branch Ranking Lines"
         field(9; Name; Text[100])
         {
 
-            CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("Location Code")));
             Caption = 'Name';
             Editable = false;
             FieldClass = FlowField;
@@ -79,7 +79,7 @@ table 5079278 "BET FN Branch Ranking Lines"
         field(100; "Location Active"; Boolean)
         {
 
-            CalcFormula = Lookup(Location."BET FN Active" WHERE(Code = FIELD("Location Code")));
+            CalcFormula = lookup(Location."BET FN Active" where(Code = field("Location Code")));
             Caption = 'Location Activ';
             Description = 'MTH 29.06.15';
             Editable = false;

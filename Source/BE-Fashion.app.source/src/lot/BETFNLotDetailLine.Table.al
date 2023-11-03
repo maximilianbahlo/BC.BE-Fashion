@@ -24,14 +24,14 @@ table 5079210 "BET FN Lot Detail Line"
             DataClassification = CustomerContent;
             Caption = 'Lot Code';
             NotBlank = true;
-            TableRelation = "BET FN Lot Header"."Lot Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = FIELD("Item No."));
         }
         field(3; "Variant Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
             NotBlank = true;
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -70,19 +70,19 @@ table 5079210 "BET FN Lot Detail Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(7; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(8; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(9; "Size Sequence"; Integer)
         {
@@ -101,7 +101,7 @@ table 5079210 "BET FN Lot Detail Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Lot Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(12; "Colour Counter"; Integer)
         {

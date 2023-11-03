@@ -18,8 +18,8 @@ page 5079212 "BET FN Lot Line Subpage"
     PageType = ListPart;
     SourceTable = "BET FN Lot Line";
     SourceTableTemporary = true;
-    SourceTableView = SORTING("Item No.", "Lot Code", "Line No.")
-                      WHERE("Line Type" = FILTER(<> Size));
+    SourceTableView = sorting("Item No.", "Lot Code", "Line No.")
+                      where("Line Type" = filter(<> Size));
 
     layout
     {

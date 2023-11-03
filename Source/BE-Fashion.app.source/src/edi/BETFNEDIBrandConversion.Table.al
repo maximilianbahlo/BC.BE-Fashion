@@ -25,12 +25,12 @@ table 5079449 "BET FN EDI Brand Conversion"
             DataClassification = CustomerContent;
             Caption = 'Brand (internal)';
             Description = 'USC 30.11.11 Text => Code';
-            TableRelation = "BET FN Brands Assigned"."Brand Code" WHERE("Vendor No." = FIELD("Vendor No. internal"));
+            TableRelation = "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Vendor No. internal"));
         }
         field(320; "Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No. internal")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No. internal")));
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;

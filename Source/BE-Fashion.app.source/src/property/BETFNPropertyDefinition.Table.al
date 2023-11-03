@@ -36,11 +36,11 @@ table 5138683 "BET FN Property Definition"
         {
             DataClassification = CustomerContent;
             Caption = 'Property Class';
-            TableRelation = if (Type = CONST(Accessoire)) "BET FN Accessory Class"
+            TableRelation = if (Type = const(Accessoire)) "BET FN Accessory Class"
             else
-            if (Type = CONST(Material)) "BET FN Material Classification"
+            if (Type = const(Material)) "BET FN Material Classification"
             else
-            if (Type = CONST(Text)) "BET FN Property Text Class";
+            if (Type = const(Text)) "BET FN Property Text Class";
 
             trigger OnValidate()
             begin

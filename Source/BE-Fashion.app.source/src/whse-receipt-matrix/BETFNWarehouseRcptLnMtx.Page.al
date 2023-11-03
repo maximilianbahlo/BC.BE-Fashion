@@ -90,11 +90,11 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
             part(SubForm; "BET FN Warehouse Rcpt Mtx Subp")
             {
                 ApplicationArea = All;
-                SubPageLink = "Warehouse Receipt No." = FIELD("No."),
-                              "Item No." = FIELD("Item No."),
-                              "Size Run" = FIELD("BET FN Size Run");
-                SubPageView = SORTING("Warehouse Receipt No.", "Line No.")
-                              WHERE("Line Type" = FILTER(<> Size));
+                SubPageLink = "Warehouse Receipt No." = field("No."),
+                              "Item No." = field("Item No."),
+                              "Size Run" = field("BET FN Size Run");
+                SubPageView = sorting("Warehouse Receipt No.", "Line No.")
+                              where("Line Type" = filter(<> Size));
             }
             group("Filter")
             {

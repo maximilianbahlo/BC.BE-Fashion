@@ -33,13 +33,13 @@ tableextension 5232577 "BET FN Transfer Shpt Hdr Ext" extends "Transfer Shipment
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer-from Zone Code';
-            TableRelation = Zone.Code WHERE("Location Code" = FIELD("Transfer-from Code"));
+            TableRelation = Zone.Code where("Location Code" = field("Transfer-from Code"));
         }
         field(5232664; "BET FN Transfer To Zone Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer-to Zone Code';
-            TableRelation = Zone.Code WHERE("Location Code" = FIELD("Transfer-to Code"));
+            TableRelation = Zone.Code where("Location Code" = field("Transfer-to Code"));
         }
         field(5232667; "BET FN General Bus Post Gr"; Code[20])
         {

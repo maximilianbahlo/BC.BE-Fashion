@@ -133,7 +133,7 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
         IsHandled: Boolean;
     begin
         OnBeforeGetAddressDateFromWhseShpmtHeader(WarehouseShipmentHeader, TempBETSALShLabelBufHeader, IsHandled);
-        If IsHandled then
+        if IsHandled then
             exit;
         WarehouseShipmentHeader.TestField("No.");
 

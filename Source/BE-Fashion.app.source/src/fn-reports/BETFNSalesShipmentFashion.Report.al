@@ -28,7 +28,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
     {
         dataitem("Sales Shipment Header"; "Sales Shipment Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.", "Sell-to Customer No.", "No. Printed";
             RequestFilterHeading = 'Posted Sales Shipment';
             column(No_SalesShptHeader; "No.")
@@ -36,13 +36,13 @@ report 5079402 "BET FN Sales Shipment Fashion"
             }
             dataitem(CopyLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(Number_CopyLoop; Number)
                 {
                 }
                 dataitem(SendHeaderFields; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(CompanyInfo2Picture; CompanyInfo2.Picture)
                     {
                     }
@@ -236,7 +236,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
                 dataitem(DimensionLoop1; "Integer")
                 {
                     DataItemLinkReference = "Sales Shipment Header";
-                    DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                    DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                     column(Number_DimensionLoop1; Number)
                     {
                     }
@@ -283,9 +283,9 @@ report 5079402 "BET FN Sales Shipment Fashion"
                 }
                 dataitem("Sales Comment Line"; "Sales Comment Line")
                 {
-                    DataItemLink = "No." = FIELD("No.");
+                    DataItemLink = "No." = field("No.");
                     DataItemLinkReference = "Sales Shipment Header";
-                    DataItemTableView = SORTING("No.", "Document Line No.", "Line No.", "Document Type") WHERE("Document Type" = CONST(Shipment), "Document Line No." = CONST(0), "BET FN Delivery Note" = CONST(true));
+                    DataItemTableView = sorting("No.", "Document Line No.", "Line No.", "Document Type") where("Document Type" = const(Shipment), "Document Line No." = const(0), "BET FN Delivery Note" = const(true));
                     column(LineNo_SalesCommentLine; "Line No.")
                     {
                     }
@@ -295,9 +295,9 @@ report 5079402 "BET FN Sales Shipment Fashion"
                 }
                 dataitem("Sales Shipment Line"; "Sales Shipment Line")
                 {
-                    DataItemLink = "Document No." = FIELD("No.");
+                    DataItemLink = "Document No." = field("No.");
                     DataItemLinkReference = "Sales Shipment Header";
-                    DataItemTableView = SORTING("Document No.", "Line No.");
+                    DataItemTableView = sorting("Document No.", "Line No.");
                     column(Description_SalesShptLine; Description)
                     {
                     }
@@ -390,7 +390,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
                     }
                     dataitem(DimensionLoop2; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = FILTER(1 ..));
                         column(Number_DimensionLoop2; Number)
                         {
                         }
@@ -437,7 +437,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
                     }
                     dataitem(DisplayAsmInfo; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         column(PostedAsmLineItemNo; BlanksForIndent() + PostedAsmLine."No.")
                         {
                         }
@@ -481,8 +481,8 @@ report 5079402 "BET FN Sales Shipment Fashion"
                     }
                     dataitem("Sales Comment Line 2"; "Sales Comment Line")
                     {
-                        DataItemLink = "No." = FIELD("Document No."), "Document Line No." = FIELD("Line No.");
-                        DataItemTableView = SORTING("No.", "Document Line No.", "Line No.", "Document Type") WHERE("Document Type" = CONST(Shipment), "BET FN Delivery Note" = CONST(true));
+                        DataItemLink = "No." = field("Document No."), "Document Line No." = field("Line No.");
+                        DataItemTableView = sorting("No.", "Document Line No.", "Line No.", "Document Type") where("Document Type" = const(Shipment), "BET FN Delivery Note" = const(true));
                         column(LineNo_SalesCommentLine2; "Line No.")
                         {
                         }
@@ -581,7 +581,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
                 }
                 dataitem("Print Matrix Loop"; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.")
                     {
                     }
@@ -915,13 +915,13 @@ report 5079402 "BET FN Sales Shipment Fashion"
                     }
                     dataitem("Print Matrix Entry Loop"; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         column(MartixLine_Size_SalesShipmentLine; SalesShipmentLine_GT."BET FN Size")
                         {
                         }
                         dataitem(DimensionLoop3; "Integer")
                         {
-                            DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                            DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                             column(Number_DimensionLoop3; Number)
                             {
                             }
@@ -970,7 +970,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
                         }
                         dataitem(DisplayAsmInfo2; "Integer")
                         {
-                            DataItemTableView = SORTING(Number);
+                            DataItemTableView = sorting(Number);
                             column(PostedAsmLineItemNo2; BlanksForIndent() + PostedAsmLine."No.")
                             {
                             }
@@ -1014,7 +1014,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
                         }
                         dataitem("Sales Comment Line 3"; "Sales Comment Line")
                         {
-                            DataItemTableView = SORTING("No.", "Document Line No.", "Line No.", "Document Type");
+                            DataItemTableView = sorting("No.", "Document Line No.", "Line No.", "Document Type");
                             column(SizeFromComment; SizeFromComment_G)
                             {
                             }
@@ -1147,11 +1147,11 @@ report 5079402 "BET FN Sales Shipment Fashion"
                 }
                 dataitem(Total; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                 }
                 dataitem(Total2; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(BilltoCustNo_SalesShptHeader; "Sales Shipment Header"."Bill-to Customer No.")
                     {
                     }
@@ -1194,7 +1194,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
                 }
                 dataitem(ItemTrackingLine; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(TempTrackingSpecBuffer_GTTNo; TempTrackingSpecBuffer_GTT."Item No.")
                     {
                     }
@@ -1233,7 +1233,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
                     }
                     dataitem(TotalItemTracking; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                        DataItemTableView = sorting(Number) where(Number = const(1));
                         column(Quantity1; TotalQty)
                         {
                         }

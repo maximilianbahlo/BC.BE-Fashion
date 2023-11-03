@@ -70,10 +70,10 @@ page 5079352 "BET FN Stock Depr Item Cat"
             part(Control11; "BET FN Stock Depr Item Cat Prd")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("No."),
-                              "Stocktaking Date" = FIELD("Stocktaking Date"),
-                              "Item Category Code" = FIELD("Item Category Code");
-                SubPageView = SORTING("No.", "Stocktaking Date", "Item Category Code", "Season Age Group");
+                SubPageLink = "No." = field("No."),
+                              "Stocktaking Date" = field("Stocktaking Date"),
+                              "Item Category Code" = field("Item Category Code");
+                SubPageView = sorting("No.", "Stocktaking Date", "Item Category Code", "Season Age Group");
             }
         }
     }

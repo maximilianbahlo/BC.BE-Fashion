@@ -13,7 +13,7 @@ page 5079345 "BET FN Assigned Washing Labels"
     DataCaptionFields = "Item No.", "Washing Label Code";
     PageType = List;
     SourceTable = "BET FN Washing Labels Assigned";
-    SourceTableView = SORTING(Sequence);
+    SourceTableView = sorting(Sequence);
 
     layout
     {

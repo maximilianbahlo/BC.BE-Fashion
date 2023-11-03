@@ -25,7 +25,7 @@ table 5232654 "BET FN Zone Group"
         {
 
             BlankZero = true;
-            CalcFormula = Count("BET FN Zone Assigned" WHERE("Zone Group" = FIELD(Code)));
+            CalcFormula = Count("BET FN Zone Assigned" WHERE("Zone Group" = field(Code)));
             Caption = 'No. of Zones assigned';
             Editable = false;
             FieldClass = FlowField;

@@ -391,7 +391,7 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         SalesLine.SetFilter(Type, '<>%1', SalesLine.Type::" ");
         SalesLine.SetFilter(Quantity, '>0');
         SalesLine.SetRange("Drop Shipment", false);
-        If SalesLine.IsEmpty() then
+        if SalesLine.IsEmpty() then
             exit;
 
         if not (SalesHeader."Document Type" in [SalesHeader."Document Type"::Order, SalesHeader."Document Type"::"Return Order"]) then

@@ -37,7 +37,7 @@ table 5138718 "BET FN Sample Type"
             DataClassification = CustomerContent;
             Caption = 'Order Type Code';
             NotBlank = true;
-            TableRelation = "BET FN Order Type".Code WHERE(Type = FIELD("Sample Order Type"));
+            TableRelation = "BET FN Order Type".Code where(Type = field("Sample Order Type"));
         }
     }
 

@@ -37,7 +37,7 @@ table 5232726 "BET FN Picking Prpsl Pres Fltr"
 
             Caption = 'Location Code';
             FieldClass = FlowFilter;
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(103; Colour; Code[35])
         {
@@ -72,7 +72,7 @@ table 5232726 "BET FN Picking Prpsl Pres Fltr"
 
             Caption = 'No.';
             FieldClass = FlowFilter;
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = FILTER(Order));
+            TableRelation = "Sales Header"."No." where("Document Type" = filter(Order));
         }
         field(201; "Sell-to Customer No."; Code[20])
         {
@@ -114,7 +114,7 @@ table 5232726 "BET FN Picking Prpsl Pres Fltr"
 
             Caption = 'Order Type (variable)';
             FieldClass = FlowFilter;
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
         }
         field(207; "Currency Code"; Code[10])
         {

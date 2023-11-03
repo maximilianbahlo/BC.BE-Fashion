@@ -29,13 +29,13 @@ table 5232655 "BET FN Zone Assigned"
             DataClassification = CustomerContent;
             Caption = 'Zone Code';
             NotBlank = true;
-            TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"));
+            TableRelation = Zone.Code where("Location Code" = field("Location Code"));
         }
         field(4; "Zone Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Zone.Description WHERE("Location Code" = FIELD("Location Code"),
-                                                         Code = FIELD("Zone Code")));
+            CalcFormula = lookup(Zone.Description where("Location Code" = field("Location Code"),
+                                                         Code = field("Zone Code")));
             Caption = 'Zone Description';
             Editable = false;
             FieldClass = FlowField;

@@ -108,7 +108,7 @@ page 5079450 "BET FN IN PRICAT"
             part(Control7; "BET FN IN PRICAT Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
         }
         area(factboxes)
@@ -118,17 +118,17 @@ page 5079450 "BET FN IN PRICAT"
                 ApplicationArea = All;
                 Caption = 'EDI Sender Information';
                 Provider = Control7;
-                SubPageLink = GLN = FIELD("GLN Vendor"),
-                              "Source Type" = CONST(Vendor),
-                              "Source No." = FIELD("Vendor No.");
+                SubPageLink = GLN = field("GLN Vendor"),
+                              "Source Type" = const(Vendor),
+                              "Source No." = field("Vendor No.");
             }
             part("EDI ungemappte Informationen"; "BET FN EDI Unmapped Info")
             {
                 ApplicationArea = All;
                 Caption = 'EDI ungemappte Informationen';
                 Provider = Control7;
-                SubPageLink = GLN = FIELD("GLN Vendor"),
-                              "Source Type" = CONST(Vendor);
+                SubPageLink = GLN = field("GLN Vendor"),
+                              "Source Type" = const(Vendor);
             }
             part("EDI Pricat FactBox"; "BET FN EDI PRICAT FactBox")
             {
@@ -136,23 +136,23 @@ page 5079450 "BET FN IN PRICAT"
                 Caption = 'EDI Pricat FactBox';
                 Provider = Control7;
                 SubPageLink = "Document No." = FIELD("Document No."),
-                              "Line No." = FIELD("Line No.");
+                              "Line No." = field("Line No.");
             }
             part("EDI Error Code FactBox"; "BET FN EDI Error Codes Assgd")
             {
                 ApplicationArea = All;
                 Caption = 'EDI Error Code FactBox';
                 Provider = Control7;
-                SubPageLink = "Source Type" = CONST(5079451),
-                              "Source No." = FIELD("Document No."),
-                              "Source Line No." = FIELD("Line No.");
+                SubPageLink = "Source Type" = const(5079451),
+                              "Source No." = field("Document No."),
+                              "Source Line No." = field("Line No.");
             }
             part("EDI Item Information"; "BET FN EDI Item Information")
             {
                 ApplicationArea = All;
                 Caption = 'EDI Item Information';
                 Provider = Control7;
-                SubPageLink = Code = FIELD("EAN (internal)");
+                SubPageLink = Code = field("EAN (internal)");
             }
             systempart(Control1900383207; Links)
             {
@@ -307,7 +307,7 @@ page 5079450 "BET FN IN PRICAT"
                     ToolTip = 'Item Categories';
                     Image = ItemGroup;
                     RunObject = Page "BET FN EDI Item Category Conv";
-                    RunPageView = SORTING("Vendor No. internal", "Vendor Item Category Code", "BTE Item Category Code", "MODA Item Category Code");
+                    RunPageView = sorting("Vendor No. internal", "Vendor Item Category Code", "BTE Item Category Code", "MODA Item Category Code");
                     ShortCutKey = 'Ctrl+3';
                 }
                 action("&Sizes")
@@ -317,8 +317,8 @@ page 5079450 "BET FN IN PRICAT"
                     ToolTip = 'Sizes';
                     Image = Segment;
                     RunObject = Page "BET FN EDI Size Conversion";
-                    RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
-                    RunPageView = SORTING("Vendor No. internal", "Vendor Size Run", "Vendor Size");
+                    RunPageLink = "Vendor No. internal" = field("Vendor No.");
+                    RunPageView = sorting("Vendor No. internal", "Vendor Size Run", "Vendor Size");
                     ShortCutKey = 'Ctrl+4';
                 }
                 action("&Brands")
@@ -328,8 +328,8 @@ page 5079450 "BET FN IN PRICAT"
                     ToolTip = 'Brands';
                     Image = Relationship;
                     RunObject = Page "BET FN EDI Brand Conversion";
-                    RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
-                    RunPageView = SORTING("Vendor No. internal", "Vendor Brand");
+                    RunPageLink = "Vendor No. internal" = field("Vendor No.");
+                    RunPageView = sorting("Vendor No. internal", "Vendor Brand");
                     ShortCutKey = 'Ctrl+5';
                 }
                 action("Seas&ons")
@@ -339,8 +339,8 @@ page 5079450 "BET FN IN PRICAT"
                     ToolTip = 'Seasons';
                     Image = Calendar;
                     RunObject = Page "BET FN EDI Season Conversion";
-                    RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
-                    RunPageView = SORTING("Vendor No. internal", "Vendor Season");
+                    RunPageLink = "Vendor No. internal" = field("Vendor No.");
+                    RunPageView = sorting("Vendor No. internal", "Vendor Season");
                     ShortCutKey = 'Ctrl+6';
                 }
                 action("&Colours")
@@ -350,8 +350,8 @@ page 5079450 "BET FN IN PRICAT"
                     ToolTip = 'Colours';
                     Image = Category;
                     RunObject = Page "BET FN EDI Colour Conversion";
-                    RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
-                    RunPageView = SORTING("Vendor No. internal", "Vendor Colour", "Vendor Colour Text");
+                    RunPageLink = "Vendor No. internal" = field("Vendor No.");
+                    RunPageView = sorting("Vendor No. internal", "Vendor Colour", "Vendor Colour Text");
                     ShortCutKey = 'Ctrl+7';
                 }
             }

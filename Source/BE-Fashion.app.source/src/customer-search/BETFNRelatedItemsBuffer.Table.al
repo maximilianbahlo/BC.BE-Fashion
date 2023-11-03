@@ -46,7 +46,7 @@ table 5407527 "BET FN Related Items Buffer"
         field(4; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -78,7 +78,7 @@ table 5407527 "BET FN Related Items Buffer"
         field(9; "Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
@@ -86,7 +86,7 @@ table 5407527 "BET FN Related Items Buffer"
         field(10; "Item Category Description"; Text[100])
         {
 
-            CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
+            CalcFormula = lookup("Item Category".Description where(Code = field("Item Category Code")));
             Caption = 'Item Category Description';
             Editable = false;
             FieldClass = FlowField;
@@ -94,10 +94,10 @@ table 5407527 "BET FN Related Items Buffer"
         field(11; "No. of Orders"; Integer)
         {
 
-            CalcFormula = Count("Sales Line" WHERE("Sell-to Customer No." = FIELD("Customer No."),
-                                                    Type = CONST(Item),
-                                                    "No." = FIELD("Item No."),
-                                                    "Outstanding Quantity" = FILTER(<> 0)));
+            CalcFormula = count("Sales Line" where("Sell-to Customer No." = field("Customer No."),
+                                                    Type = const(Item),
+                                                    "No." = field("Item No."),
+                                                    "Outstanding Quantity" = filter(<> 0)));
             Caption = 'No. of Order Lines';
             Editable = false;
             FieldClass = FlowField;

@@ -56,9 +56,9 @@ table 5232662 "BET FN OUT RECADV Header"
             DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
-            TableRelation = if ("Source Type" = CONST("Purchase Receipt")) "Purch. Rcpt. Header"."No."
+            TableRelation = if ("Source Type" = const("Purchase Receipt")) "Purch. Rcpt. Header"."No."
             else
-            if ("Source Type" = CONST("Posted Warehouse Receipt")) "Posted Whse. Receipt Header"."No.";
+            if ("Source Type" = const("Posted Warehouse Receipt")) "Posted Whse. Receipt Header"."No.";
         }
         field(10; "Creation Date"; Date)
         {

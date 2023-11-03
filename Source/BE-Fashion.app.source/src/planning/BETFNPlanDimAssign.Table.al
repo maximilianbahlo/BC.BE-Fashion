@@ -16,7 +16,7 @@ table 5079371 "BET FN Plan. Dim. Assign."
         {
             Caption = 'Purchaser Code';
             DataClassification = CustomerContent;
-            TableRelation = "Salesperson/Purchaser".Code WHERE("BET FN Purchaser Yes No" = CONST(true));
+            TableRelation = "Salesperson/Purchaser".Code where("BET FN Purchaser Yes No" = const(true));
         }
         field(10; "Vendor No."; Code[20])
         {

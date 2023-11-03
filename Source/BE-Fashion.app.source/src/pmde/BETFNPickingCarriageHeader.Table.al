@@ -47,19 +47,19 @@ table 5407682 "BET FN Picking Carriage Header"
         {
             Caption = 'Warehouse Activity Header No.';
             DataClassification = CustomerContent;
-            TableRelation = "Warehouse Activity Header"."No." WHERE(Type = FIELD("Warehouse Activity Header Type"));
+            TableRelation = "Warehouse Activity Header"."No." where(Type = field("Warehouse Activity Header Type"));
         }
         field(50; "No. Of Container"; Integer)
         {
-            CalcFormula = Count("BET FN Picking Carriage Line" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = count("BET FN Picking Carriage Line" where("Document No." = field("No.")));
             Caption = 'No. Of Container';
             Editable = false;
             FieldClass = FlowField;
         }
         field(51; "No. Of Container in Used"; Integer)
         {
-            CalcFormula = Count("BET FN Picking Carriage Line" WHERE("Document No." = FIELD("No."),
-                                                               "Package Header exists" = CONST(true)));
+            CalcFormula = count("BET FN Picking Carriage Line" where("Document No." = field("No."),
+                                                               "Package Header exists" = const(true)));
             Caption = 'No. Of Container in Used';
             Editable = false;
             FieldClass = FlowField;

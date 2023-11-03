@@ -52,7 +52,7 @@ table 5232714 "BET FN Picking Proposal Header"
         {
 
             BlankZero = true;
-            CalcFormula = Count("Warehouse Shipment Header" WHERE("BET FN Allocation Document No" = FIELD("No.")));
+            CalcFormula = count("Warehouse Shipment Header" where("BET FN Allocation Document No" = field("No.")));
             Caption = 'Whse. Shipments';
             Description = 'Flow';
             Editable = false;
@@ -62,7 +62,7 @@ table 5232714 "BET FN Picking Proposal Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Picking Proposal Line".Quantity WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Picking Proposal Line".Quantity where("Document No." = field("No.")));
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
             Description = 'Flow';
@@ -74,7 +74,7 @@ table 5232714 "BET FN Picking Proposal Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Picking Proposal Line"."Source Quantity" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Picking Proposal Line"."Source Quantity" where("Document No." = field("No.")));
             Caption = 'Source Quantity';
             DecimalPlaces = 0 : 5;
             Description = 'Flow';
@@ -86,7 +86,7 @@ table 5232714 "BET FN Picking Proposal Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Picking Proposal Line"."Outst. Qty. in Whse. Shipment" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Picking Proposal Line"."Outst. Qty. in Whse. Shipment" where("Document No." = field("No.")));
             Caption = 'Outst. Qty. in Whse. Shipment';
             DecimalPlaces = 0 : 5;
             Description = 'Flow';
@@ -97,7 +97,7 @@ table 5232714 "BET FN Picking Proposal Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Picking Proposal Line"."Qty. not allocated" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Picking Proposal Line"."Qty. not allocated" where("Document No." = field("No.")));
             Caption = 'Qty. not allocated';
             DecimalPlaces = 0 : 5;
             Description = 'Flow';
@@ -194,9 +194,9 @@ table 5232714 "BET FN Picking Proposal Header"
         field(60; "No. fixed shipment date"; Integer)
         {
 
-            CalcFormula = Count("BET FN Picking Proposal Presel" WHERE("Document No." = FIELD("No."),
-                                                                       "Line Type" = CONST("Sales Order"),
-                                                                       "Fixed Shipment Date" = CONST(true)));
+            CalcFormula = count("BET FN Picking Proposal Presel" where("Document No." = field("No."),
+                                                                       "Line Type" = const("Sales Order"),
+                                                                       "Fixed Shipment Date" = const(true)));
             Caption = 'No. fixed shipment date';
             Editable = false;
             FieldClass = FlowField;
@@ -218,7 +218,7 @@ table 5232714 "BET FN Picking Proposal Header"
         field(80; "Allocable Amount (LCY)"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Picking Proposal Line"."Amount (LCY)" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Picking Proposal Line"."Amount (LCY)" where("Document No." = field("No.")));
             Caption = 'Allocable Amount (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -226,7 +226,7 @@ table 5232714 "BET FN Picking Proposal Header"
         field(90; "Allocable Quantity"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Picking Proposal Line".Quantity WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Picking Proposal Line".Quantity where("Document No." = field("No.")));
             Caption = 'Allocable Quantity';
             Editable = false;
             FieldClass = FlowField;
@@ -234,7 +234,7 @@ table 5232714 "BET FN Picking Proposal Header"
         field(100; "Not Allocable Amount (LCY)"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Picking Proposal Line"."Amount (LCY) not allocated" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Picking Proposal Line"."Amount (LCY) not allocated" where("Document No." = field("No.")));
             Caption = 'Not Allocable Amount (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -242,7 +242,7 @@ table 5232714 "BET FN Picking Proposal Header"
         field(110; "Not Allocable Quantity"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Picking Proposal Line"."Qty. not allocated" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Picking Proposal Line"."Qty. not allocated" where("Document No." = field("No.")));
             Caption = 'Not Allocable Quantity';
             Editable = false;
             FieldClass = FlowField;
@@ -255,8 +255,8 @@ table 5232714 "BET FN Picking Proposal Header"
         field(130; "Whs.Ship.Created Amount (LCY)"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Picking Proposal Line"."Amount (LCY)" WHERE("Document No." = FIELD("No."),
-                                                                            "To Delete" = CONST(true)));
+            CalcFormula = sum("BET FN Picking Proposal Line"."Amount (LCY)" where("Document No." = field("No."),
+                                                                            "To Delete" = const(true)));
             Caption = 'Whs. Ship. Created Amount (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -264,8 +264,8 @@ table 5232714 "BET FN Picking Proposal Header"
         field(140; "Whs.Ship.Created Quantity"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Picking Proposal Line".Quantity WHERE("Document No." = FIELD("No."),
-                                                                      "To Delete" = CONST(true)));
+            CalcFormula = sum("BET FN Picking Proposal Line".Quantity where("Document No." = field("No."),
+                                                                      "To Delete" = const(true)));
             Caption = 'Whs. Ship. Created Quantity';
             Editable = false;
             FieldClass = FlowField;
@@ -297,7 +297,7 @@ table 5232714 "BET FN Picking Proposal Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
-            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("Customer No. Filter"));
+            TableRelation = "Ship-to Address".Code where("Customer No." = field("Customer No. Filter"));
         }
         field(200; "Country Filter"; Code[50])
         {

@@ -10,32 +10,32 @@ tableextension 5079209 "BET FN Price List Line Ext" extends "Price List Line"
         field(5079355; "BET FN Colour Code"; Code[35])
         {
 
-            CalcFormula = Lookup("Item Variant"."BET FN Colour" WHERE("Item No." = FIELD("Asset No."),
-                                                              Code = FIELD("Variant Code")));
+            CalcFormula = lookup("Item Variant"."BET FN Colour" where("Item No." = field("Asset No."),
+                                                              Code = field("Variant Code")));
             Caption = 'Colour Code';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079356; "BET FN Colour Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Asset No."),
-                                                                                "Colour Code" = FIELD("BET FN Colour Code")));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Asset No."),
+                                                                                "Colour Code" = field("BET FN Colour Code")));
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079357; "BET FN Size Run"; Code[10])
         {
-            CalcFormula = Lookup("Item Variant"."BET FN Size Run" WHERE("Item No." = FIELD("Asset No."),
-                                                                  Code = FIELD("Variant Code")));
+            CalcFormula = lookup("Item Variant"."BET FN Size Run" where("Item No." = field("Asset No."),
+                                                                  Code = field("Variant Code")));
             Caption = 'Size Run Code';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079358; "BET FN Size"; Code[10])
         {
-            CalcFormula = Lookup("Item Variant"."BET FN Size" WHERE("Item No." = FIELD("Asset No."),
-                                                            Code = FIELD("Variant Code")));
+            CalcFormula = lookup("Item Variant"."BET FN Size" where("Item No." = field("Asset No."),
+                                                            Code = field("Variant Code")));
             Caption = 'Size Code';
             Editable = false;
             FieldClass = FlowField;

@@ -20,7 +20,7 @@ report 5407612 "BET FN Brief InFormation Dyn"
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING(Number);
+            DataItemTableView = sorting(Number);
             MaxIteration = 1;
             column(ReportName; ReportName)
             {
@@ -37,7 +37,7 @@ report 5407612 "BET FN Brief InFormation Dyn"
         }
         dataitem("Param. Brief Info Dynamic"; "BET FN Parameter Brf Info Dyn")
         {
-            DataItemTableView = SORTING("Request ID");
+            DataItemTableView = sorting("Request ID");
             column(ShowQuota; ShowQuota)
             {
             }
@@ -94,8 +94,8 @@ report 5407612 "BET FN Brief InFormation Dyn"
             }
             dataitem("Results Brief Info Dynamic"; "BET FN Results Brief Info Dyn")
             {
-                DataItemLink = "Request ID" = FIELD("Request ID");
-                DataItemTableView = SORTING("Rec ID");
+                DataItemLink = "Request ID" = field("Request ID");
+                DataItemTableView = sorting("Rec ID");
                 column(RecIDResults; "Results Brief Info Dynamic"."Rec ID")
                 {
                 }

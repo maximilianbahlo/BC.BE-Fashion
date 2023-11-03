@@ -80,7 +80,7 @@ query 5407540 "BET FN Transfer Order Stats"
             dataitem(Transfer_Line; "Transfer Line")
             {
                 DataItemLink = "Document No." = Transfer_Header."No.";
-                DataItemTableFilter = "Derived From Line No." = CONST(0);
+                DataItemTableFilter = "Derived From Line No." = const(0);
                 filter(ItemNo_Filter; "Item No.")
                 {
                 }

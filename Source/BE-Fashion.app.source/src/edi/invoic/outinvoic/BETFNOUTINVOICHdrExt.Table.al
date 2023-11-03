@@ -35,7 +35,7 @@ table 5079497 "BET FN OUT INVOIC Hdr Ext"
             Editable = false;
             TableRelation = if ("Source Type" = CONST("Sales Invoice")) "Sales Invoice Header"."No."
             else
-            if ("Source Type" = CONST("Sales Credit Memo")) "Sales Cr.Memo Header"."No.";
+            if ("Source Type" = const("Sales Credit Memo")) "Sales Cr.Memo Header"."No.";
         }
         field(8; "Source Subtype"; Integer)
         {

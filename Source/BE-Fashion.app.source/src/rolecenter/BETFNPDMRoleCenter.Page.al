@@ -211,7 +211,7 @@ page 5232618 "BET FN PDM Role Center"
                 Caption = 'Balance';
                 Image = Balance;
                 RunObject = Page "Customer List";
-                RunPageView = WHERE("Balance (LCY)" = FILTER(<> 0));
+                RunPageView = where("Balance (LCY)" = filter(<> 0));
                 ToolTip = 'Balance';
             }
             action("Purchase Orders")

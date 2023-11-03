@@ -100,7 +100,7 @@ page 5079475 "BET FN OUT INVRPT"
             part(Control6; "BET FN OUT INVRPT Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             group("Header Data")
             {

@@ -28,7 +28,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(5; "Line No."; Integer)
         {
@@ -46,7 +46,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(8; "Location Code"; Code[10])
         {
@@ -278,9 +278,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 1"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 1"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -288,9 +288,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 1"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 1"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -298,9 +298,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 2"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 2"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -308,8 +308,8 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 2"),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 2"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
             FieldClass = FlowField;
@@ -318,7 +318,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
                                                                            "Variant Code" = FIELD("Variant 3"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -328,9 +328,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 3"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 3"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -338,9 +338,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 4"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 4"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -348,9 +348,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 4"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 4"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -358,9 +358,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 5"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 5"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -368,9 +368,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 5"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 5"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -378,8 +378,8 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 6"),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = field("Variant 6"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
             FieldClass = FlowField;
@@ -388,9 +388,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 6"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 6"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -398,9 +398,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 7"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = field("Variant 7"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -408,8 +408,8 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 7"),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 7"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
             FieldClass = FlowField;
@@ -418,9 +418,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 8"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 8"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -428,9 +428,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 8"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 8"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -438,8 +438,8 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 9"),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 9"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
             FieldClass = FlowField;
@@ -448,9 +448,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 9"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 9"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -458,9 +458,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 10"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 10"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -468,9 +468,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 10"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 10"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -478,9 +478,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 11"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 11"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -488,9 +488,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 11"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 11"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -498,9 +498,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 12"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 12"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -508,9 +508,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 12"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 12"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -518,9 +518,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 13"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 13"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -528,9 +528,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 13"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 13"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -538,9 +538,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 14"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 14"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -548,9 +548,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 14"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 14"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -558,9 +558,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 15"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 15"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -568,9 +568,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 15"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 15"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -578,9 +578,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 16"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = field("Variant 16"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -588,9 +588,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 16"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 16"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -598,9 +598,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 17"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 17"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -608,9 +608,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 17"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 17"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -618,9 +618,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
                                                                            "Variant Code" = FIELD("Variant 18"),
-                                                                           "From Location" = FIELD("Location Code")));
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -628,9 +628,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 18"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 18"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -638,9 +638,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 19"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 19"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -648,9 +648,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 19"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 19"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -658,9 +658,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 20"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 20"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -668,9 +668,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 20"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 20"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -678,9 +678,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 21"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 21"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -688,9 +688,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 21"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 21"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -698,9 +698,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 22"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 22"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -708,9 +708,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 22"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 22"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -718,9 +718,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 23"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 23"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -728,9 +728,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 23"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 23"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -738,9 +738,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 24"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 24"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -748,9 +748,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 24"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 24"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -758,9 +758,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 25"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 25"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -768,9 +768,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 25"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 25"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -778,9 +778,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 26"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 26"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -788,9 +788,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 26"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 26"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -798,9 +798,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 27"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 27"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -808,7 +808,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
                                                                            "Variant Code" = FIELD("Variant 27"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -818,9 +818,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 28"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 28"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -828,9 +828,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 28"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 28"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -838,9 +838,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 29"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 29"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -848,9 +848,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 29"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = FIELD("Item No."),
+                                                                           "Variant Code" = field("Variant 29"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -858,9 +858,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 30"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 30"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -868,9 +868,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 30"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 30"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -878,9 +878,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 31"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 31"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -888,9 +888,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 31"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 31"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -898,9 +898,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 32"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 32"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -908,9 +908,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 32"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 32"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -918,9 +918,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 33"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 33"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -928,9 +928,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 33"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 33"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -938,8 +938,8 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 34"),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 34"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
             FieldClass = FlowField;
@@ -948,9 +948,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 34"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 34"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -958,9 +958,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 35"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 35"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -968,9 +968,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 35"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 35"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -978,9 +978,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 36"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 36"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -988,9 +988,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 36"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 36"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -998,9 +998,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 37"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 37"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1008,9 +1008,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 37"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 37"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1018,9 +1018,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 38"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 38"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1028,9 +1028,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 38"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 38"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1038,9 +1038,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 39"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 39"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1048,9 +1048,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 39"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 39"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1058,9 +1058,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 40"),
-                                                                           "From Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 40"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -1068,9 +1068,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 40"),
-                                                                           "To Location" = FIELD("Location Code")));
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+                                                                           "Variant Code" = field("Variant 40"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }

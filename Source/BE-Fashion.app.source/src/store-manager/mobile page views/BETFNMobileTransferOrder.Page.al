@@ -33,7 +33,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                 field("Transfer-from Code"; Rec."Transfer-from Code")
                 {
                     ApplicationArea = Location;
-                    Editable = (Rec.Status = Rec.Status::Open) AND EnableTransferFields;
+                    Editable = (Rec.Status = Rec.Status::Open) and EnableTransferFields;
                     Importance = Promoted;
                     ToolTip = 'Specifies the code of the location that items are transferred from.';
 
@@ -47,7 +47,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                 field("Transfer-to Code"; Rec."Transfer-to Code")
                 {
                     ApplicationArea = Location;
-                    Editable = (Rec.Status = Rec.Status::Open) AND EnableTransferFields;
+                    Editable = (Rec.Status = Rec.Status::Open) and EnableTransferFields;
                     Importance = Promoted;
                     ToolTip = 'Specifies the code of the location that the items are transferred to.';
 
@@ -60,7 +60,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                 field("Direct Transfer"; Rec."Direct Transfer")
                 {
                     ApplicationArea = Location;
-                    Editable = (Rec.Status = Rec.Status::Open) AND EnableTransferFields;
+                    Editable = (Rec.Status = Rec.Status::Open) and EnableTransferFields;
                     Importance = Promoted;
                     ToolTip = 'Specifies that the transfer does not use an in-transit location. When you transfer directly, the Qty. to Receive field will be locked with the same value as the quantity to ship.';
 
@@ -143,8 +143,8 @@ page 5407574 "BET FN Mobile Transfer Order"
             part(TransferLines; "Transfer Order Subform")
             {
                 ApplicationArea = Location;
-                SubPageLink = "Document No." = FIELD("No."),
-                              "Derived From Line No." = CONST(0);
+                SubPageLink = "Document No." = field("No."),
+                              "Derived From Line No." = const(0);
                 UpdatePropagation = Both;
             }
             group("BET FN Item")
@@ -212,7 +212,7 @@ page 5407574 "BET FN Mobile Transfer Order"
             {
                 ApplicationArea = All;
                 Provider = TransferLines;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
@@ -220,14 +220,14 @@ page 5407574 "BET FN Mobile Transfer Order"
                 ApplicationArea = All;
                 Provider = TransferLines;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field("BET FN Colour");
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field("BET FN Colour");
             }
             part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
                 Provider = TransferLines;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = false;
             }
         }
@@ -248,7 +248,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                     Image = Statistics;
                     Visible = false;
                     RunObject = Page "Transfer Statistics";
-                    RunPageLink = "No." = FIELD("No.");
+                    RunPageLink = "No." = field("No.");
                     ShortCutKey = 'F7';
                     ToolTip = 'View statistical information about the transfer order, such as the quantity and total weight transferred.';
                 }
@@ -259,8 +259,8 @@ page 5407574 "BET FN Mobile Transfer Order"
                     Image = ViewComments;
                     Visible = false;
                     RunObject = Page "Inventory Comment Sheet";
-                    RunPageLink = "Document Type" = CONST("Transfer Order"),
-                                  "No." = FIELD("No.");
+                    RunPageLink = "Document Type" = const("Transfer Order"),
+                                  "No." = field("No.");
                     ToolTip = 'View or add comments for the record.';
                 }
                 action(Dimensions)
@@ -291,7 +291,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                     Image = Shipment;
                     Visible = false;
                     RunObject = Page "Posted Transfer Shipments";
-                    RunPageLink = "Transfer Order No." = FIELD("No.");
+                    RunPageLink = "Transfer Order No." = field("No.");
                     ToolTip = 'View related posted transfer shipments.';
                 }
                 action("Re&ceipts")
@@ -301,7 +301,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                     Image = PostedReceipts;
                     Visible = false;
                     RunObject = Page "Posted Transfer Receipts";
-                    RunPageLink = "Transfer Order No." = FIELD("No.");
+                    RunPageLink = "Transfer Order No." = field("No.");
                     ToolTip = 'View related posted transfer receipts.';
                 }
             }
@@ -316,10 +316,10 @@ page 5407574 "BET FN Mobile Transfer Order"
                     Image = Shipment;
                     Visible = false;
                     RunObject = Page "Whse. Shipment Lines";
-                    RunPageLink = "Source Type" = CONST(5741),
-                                  "Source Subtype" = CONST("0"),
-                                  "Source No." = FIELD("No.");
-                    RunPageView = SORTING("Source Type", "Source Subtype", "Source No.", "Source Line No.");
+                    RunPageLink = "Source Type" = const(5741),
+                                  "Source Subtype" = const("0"),
+                                  "Source No." = field("No.");
+                    RunPageView = sorting("Source Type", "Source Subtype", "Source No.", "Source Line No.");
                     ToolTip = 'View outbound items that have been shipped with warehouse activities for the transfer order.';
                 }
                 action("&Whse. Receipts")
@@ -329,10 +329,10 @@ page 5407574 "BET FN Mobile Transfer Order"
                     Image = Receipt;
                     Visible = false;
                     RunObject = Page "Whse. Receipt Lines";
-                    RunPageLink = "Source Type" = CONST(5741),
-                                  "Source Subtype" = CONST("1"),
-                                  "Source No." = FIELD("No.");
-                    RunPageView = SORTING("Source Type", "Source Subtype", "Source No.", "Source Line No.");
+                    RunPageLink = "Source Type" = const(5741),
+                                  "Source Subtype" = const("1"),
+                                  "Source No." = field("No.");
+                    RunPageView = sorting("Source Type", "Source Subtype", "Source No.", "Source Line No.");
                     ToolTip = 'View inbound items that have been received with warehouse activities for the transfer order.';
                 }
                 action("In&vt. Put-away/Pick Lines")
@@ -342,9 +342,9 @@ page 5407574 "BET FN Mobile Transfer Order"
                     Image = PickLines;
                     Visible = false;
                     RunObject = Page "Warehouse Activity List";
-                    RunPageLink = "Source Document" = FILTER("Inbound Transfer" | "Outbound Transfer"),
-                                  "Source No." = FIELD("No.");
-                    RunPageView = SORTING("Source Document", "Source No.", "Location Code");
+                    RunPageLink = "Source Document" = filter("Inbound Transfer" | "Outbound Transfer"),
+                                  "Source No." = field("No.");
+                    RunPageView = sorting("Source Document", "Source No.", "Location Code");
                     ToolTip = 'View items that are inbound or outbound on inventory put-away or inventory pick documents for the transfer order.';
                 }
             }

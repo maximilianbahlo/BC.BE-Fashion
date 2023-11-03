@@ -49,7 +49,7 @@ page 5079226 "BET FN Brands List"
             part(Control1906398807; "BET FN Brand Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = Code = FIELD(Code);
+                SubPageLink = Code = field(Code);
                 Visible = true;
             }
             systempart(Control1900383207; Links)
@@ -107,8 +107,8 @@ page 5079226 "BET FN Brands List"
                 Caption = 'Vendors';
                 Image = Vendor;
                 RunObject = Page "BET FN Brands Assigned";
-                RunPageLink = "Brand Code" = FIELD(Code);
-                RunPageView = SORTING("Brand Code");
+                RunPageLink = "Brand Code" = field(Code);
+                RunPageView = sorting("Brand Code");
                 ToolTip = 'Vendors';
             }
 

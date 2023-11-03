@@ -26,7 +26,7 @@ codeunit 5232579 "BET FN Job Queue Functions"
             // statt:  if JobQueueEntry."No. of Minutes between Runs" > 0 then
             //           NewRunDateTime := TypeHelper.AddMinutesToDateTime(StartingDateTime,JobQueueEntry."No. of Minutes between Runs")
             //         else begin
-            if (JobQueueEntry."No. of Minutes between Runs" > 0) OR (JobQueueEntry."BET FN No of Sec betw Runs" > 0) then begin
+            if (JobQueueEntry."No. of Minutes between Runs" > 0) or (JobQueueEntry."BET FN No of Sec betw Runs" > 0) then begin
                 NewRunDateTime := AddMinutesToDateTime(StartingDateTime, JobQueueEntry."No. of Minutes between Runs");
                 NewRunDateTime += (JobQueueEntry."BET FN No of Sec betw Runs" * 1000);
             end else begin

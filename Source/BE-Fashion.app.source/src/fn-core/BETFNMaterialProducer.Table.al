@@ -31,7 +31,7 @@ table 5138705 "BET FN Material Producer"
         field(4; "Buy-From Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Buy-From Vendor No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Buy-From Vendor No.")));
             Caption = 'Buy-From Vendor Name';
             Editable = false;
             FieldClass = FlowField;

@@ -4,7 +4,7 @@
 /// </summary>
 query 5407544 "BET FN Phys Post Invt Dev Loop"
 {
-    OrderBy = Ascending(ItemCategoryCode), Ascending(ItemNo), Ascending(Colour);
+    OrderBy = ascending(ItemCategoryCode), ascending(ItemNo), ascending(Colour);
 
     elements
     {

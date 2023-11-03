@@ -40,7 +40,7 @@ table 5232589 "BET FN Stock Value Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(5; "Location Code"; Code[10])
         {
@@ -147,14 +147,14 @@ table 5232589 "BET FN Stock Value Entry"
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             Description = 'BEDAV SF 23.04.15';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(32; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV SF 23.04.15, BEDAV USC 21.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(33; "EAN-Code"; Code[20])
         {

@@ -27,7 +27,7 @@ table 5138643 "BET FN Planning Document Level"
         field(4; "Planning Document Description"; Text[100])
         {
 
-            CalcFormula = Lookup("BET FN Planning Document".Description WHERE("No." = FIELD("Planning Document No.")));
+            CalcFormula = lookup("BET FN Planning Document".Description where("No." = field("Planning Document No.")));
             Caption = 'Planning Document Description';
             Editable = false;
             FieldClass = FlowField;

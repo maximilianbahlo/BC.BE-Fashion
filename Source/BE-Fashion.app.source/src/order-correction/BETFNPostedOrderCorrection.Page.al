@@ -99,7 +99,7 @@ page 5232570 "BET FN Posted Order Correction"
             part(DocLines; "BET FN Posted Order Cor Subp")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
         }
         area(factboxes)
@@ -128,8 +128,8 @@ page 5232570 "BET FN Posted Order Correction"
                 ToolTip = 'Entries';
                 Image = Entries;
                 RunObject = Page "BET FN Order Correction Entrs";
-                RunPageLink = "Posted Corr. Document No." = FIELD("No.");
-                RunPageView = SORTING("Posted Corr. Document No.", "Posted Corr. Document Line No.");
+                RunPageLink = "Posted Corr. Document No." = field("No.");
+                RunPageView = sorting("Posted Corr. Document No.", "Posted Corr. Document Line No.");
             }
         }
         area(processing)

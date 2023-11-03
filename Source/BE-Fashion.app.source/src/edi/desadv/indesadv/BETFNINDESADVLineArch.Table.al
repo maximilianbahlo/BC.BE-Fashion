@@ -19,7 +19,7 @@ table 5079484 "BET FN IN DESADV Line Arch"
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';
-            TableRelation = "BET FN IN DESADV Header Arch"."No." WHERE("Version No." = FIELD("Version No."));
+            TableRelation = "BET FN IN DESADV Header Arch"."No." where("Version No." = field("Version No."));
         }
         field(2; "Line No."; Integer)
         {
@@ -34,10 +34,10 @@ table 5079484 "BET FN IN DESADV Line Arch"
         field(4; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup("BET FN EDI Error Codes  Arch"."Error Description" WHERE("Source Type" = CONST(5079482),
-                                                                                           "Source No." = FIELD("Document No."),
-                                                                                           "Source Line No." = FIELD("Line No."),
-                                                                                           "Version No." = FIELD("Version No.")));
+            CalcFormula = lookup("BET FN EDI Error Codes  Arch"."Error Description" where("Source Type" = CONST(5079482),
+                                                                                           "Source No." = field("Document No."),
+                                                                                           "Source Line No." = field("Line No."),
+                                                                                           "Version No." = field("Version No.")));
             Caption = 'Error Text';
             Description = '80 -> 250 BEDAV CZ 12.02.16, beterna BL 16.03.2017';
             Editable = false;
@@ -57,7 +57,7 @@ table 5079484 "BET FN IN DESADV Line Arch"
         {
             DataClassification = CustomerContent;
             Caption = 'Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(1001; "Record Key"; Text[6])
         {
@@ -244,7 +244,7 @@ table 5079484 "BET FN IN DESADV Line Arch"
             DataClassification = CustomerContent;
             Caption = 'Variant Code (internal)';
             Description = 'BEDAV CZ 12.02.16';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No. (internal)"));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No. (internal)"));
         }
         field(5407703; "EDI Partner Code"; Code[10])
         {
@@ -257,7 +257,7 @@ table 5079484 "BET FN IN DESADV Line Arch"
             DataClassification = CustomerContent;
             Caption = 'Purchase Order No. (int.)';
             Description = 'BEDAV CZ 12.02.16';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -307,7 +307,7 @@ table 5079484 "BET FN IN DESADV Line Arch"
         field(5407712; "Location Name (int.)"; Text[100])
         {
 
-            CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("Location Code (internal)")));
+            CalcFormula = lookup(Location.Name where(Code = field("Location Code (internal)")));
             Caption = 'Location Name (int.)';
             Description = 'BEDAV CZ 12.02.16';
             Editable = false;

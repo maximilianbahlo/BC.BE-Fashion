@@ -643,7 +643,7 @@ table 5079452 "BET FN IN PRICAT Line Archive"
             DataClassification = CustomerContent;
             Caption = 'Variant Code (internal)';
             Description = 'BEDAV CZ 11.02.16';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No. (internal)"));
+            TableRelation = "Item Variant".Code WHERE("Item No." = field("Item No. (internal)"));
         }
         field(5407703; "Size Run (internal)"; Code[10])
         {
@@ -769,7 +769,7 @@ table 5079452 "BET FN IN PRICAT Line Archive"
         field(5407723; "EDI Partner Description"; Text[80])
         {
 
-            CalcFormula = Lookup("BET FN EDI Partner".Description WHERE(Code = FIELD("EDI Partner Code")));
+            CalcFormula = Lookup("BET FN EDI Partner".Description where(Code = field("EDI Partner Code")));
             Caption = 'EDI Partner Description';
             Description = 'BEDAV CZ 11.02.16';
             Editable = false;

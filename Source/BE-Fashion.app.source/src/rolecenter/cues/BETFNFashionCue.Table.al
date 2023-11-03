@@ -21,8 +21,8 @@ table 5232580 "BET FN Fashion Cue"
         field(2; "Released Sales Quotes"; Integer)
         {
 
-            CalcFormula = Count("Sales Header" WHERE("Document Type" = CONST(Quote),
-                                                      Status = FILTER(Released)));
+            CalcFormula = count("Sales Header" where("Document Type" = CONST(Quote),
+                                                      Status = filter(Released)));
             Caption = 'Released Sales Quotes';
             Editable = false;
             FieldClass = FlowField;
@@ -30,8 +30,8 @@ table 5232580 "BET FN Fashion Cue"
         field(3; "Open Sales Orders"; Integer)
         {
 
-            CalcFormula = Count("Sales Header" WHERE("Document Type" = CONST(Order),
-                                                      Status = FILTER(Open)));
+            CalcFormula = count("Sales Header" where("Document Type" = const(Order),
+                                                      Status = filter(Open)));
             Caption = 'Open Sales Orders';
             Editable = false;
             FieldClass = FlowField;
@@ -39,8 +39,8 @@ table 5232580 "BET FN Fashion Cue"
         field(4; "Released Sales Orders"; Integer)
         {
 
-            CalcFormula = Count("Sales Header" WHERE("Document Type" = CONST(Order),
-                                                      Status = FILTER(Released)));
+            CalcFormula = count("Sales Header" where("Document Type" = const(Order),
+                                                      Status = filter(Released)));
             Caption = 'Released Sales Orders';
             Editable = false;
             FieldClass = FlowField;
@@ -48,8 +48,8 @@ table 5232580 "BET FN Fashion Cue"
         field(5; "Released Purchase Orders"; Integer)
         {
 
-            CalcFormula = Count("Purchase Header" WHERE("Document Type" = CONST(Order),
-                                                         Status = FILTER(Released)));
+            CalcFormula = count("Purchase Header" where("Document Type" = const(Order),
+                                                         Status = filter(Released)));
             Caption = 'Released Purchase Orders';
             Editable = false;
             FieldClass = FlowField;
@@ -57,9 +57,9 @@ table 5232580 "BET FN Fashion Cue"
         field(6; "Overdue Sales Invoices"; Integer)
         {
 
-            CalcFormula = Count("Cust. Ledger Entry" WHERE("Document Type" = FILTER(Invoice | "Credit Memo"),
-                                                            "Due Date" = FIELD("Overdue Date Filter"),
-                                                            Open = CONST(true)));
+            CalcFormula = count("Cust. Ledger Entry" where("Document Type" = filter(Invoice | "Credit Memo"),
+                                                            "Due Date" = field("Overdue Date Filter"),
+                                                            Open = const(true)));
             Caption = 'Overdue Sales Invoices';
             Editable = false;
             FieldClass = FlowField;
@@ -67,9 +67,9 @@ table 5232580 "BET FN Fashion Cue"
         field(7; "SOs Shipped Not Invoiced"; Integer)
         {
 
-            CalcFormula = Count("Sales Header" WHERE("Document Type" = CONST(Order),
-                                                      "Completely Shipped" = CONST(true),
-                                                      Invoice = CONST(false)));
+            CalcFormula = count("Sales Header" where("Document Type" = const(Order),
+                                                      "Completely Shipped" = const(true),
+                                                      Invoice = const(false)));
             Caption = 'SOs Shipped Not Invoiced';
             Editable = false;
             FieldClass = FlowField;
@@ -77,7 +77,7 @@ table 5232580 "BET FN Fashion Cue"
         field(8; "Customers - Blocked"; Integer)
         {
 
-            CalcFormula = Count(Customer WHERE(Blocked = FILTER(<> " ")));
+            CalcFormula = count(Customer where(Blocked = filter(<> " ")));
             Caption = 'Customers - Blocked';
             Editable = false;
             FieldClass = FlowField;
@@ -85,9 +85,9 @@ table 5232580 "BET FN Fashion Cue"
         field(9; "Purchase Invoices Due Today"; Integer)
         {
 
-            CalcFormula = Count("Vendor Ledger Entry" WHERE("Document Type" = FILTER(Invoice | "Credit Memo"),
-                                                             "Due Date" = FIELD("Due Date Filter"),
-                                                             Open = CONST(true)));
+            CalcFormula = count("Vendor Ledger Entry" where("Document Type" = filter(Invoice | "Credit Memo"),
+                                                             "Due Date" = field("Due Date Filter"),
+                                                             Open = const(true)));
             Caption = 'Purchase Invoices Due Today';
             Editable = false;
             FieldClass = FlowField;
@@ -95,7 +95,7 @@ table 5232580 "BET FN Fashion Cue"
         field(10; "Vendors - Payment on Hold"; Integer)
         {
 
-            CalcFormula = Count(Vendor WHERE(Blocked = FILTER(Payment)));
+            CalcFormula = count(Vendor where(Blocked = filter(Payment)));
             Caption = 'Vendors - Payment on Hold';
             Editable = false;
             FieldClass = FlowField;
@@ -103,8 +103,8 @@ table 5232580 "BET FN Fashion Cue"
         field(22; "Open Purchase Orders"; Integer)
         {
 
-            CalcFormula = Count("Purchase Header" WHERE("Document Type" = CONST(Order),
-                                                         Status = FILTER(Open)));
+            CalcFormula = count("Purchase Header" where("Document Type" = const(Order),
+                                                         Status = filter(Open)));
             Caption = 'Open Purchase Orders';
             Editable = false;
             FieldClass = FlowField;
@@ -112,10 +112,10 @@ table 5232580 "BET FN Fashion Cue"
         field(23; "Released Sales Orders - Today"; Integer)
         {
 
-            CalcFormula = Count("Sales Header" WHERE("Document Type" = FILTER(Order),
-                                                      Status = FILTER(Released),
-                                                      "Shipment Date" = FIELD("Date Filter"),
-                                                      "Location Code" = FIELD("Location Filter")));
+            CalcFormula = count("Sales Header" where("Document Type" = filter(Order),
+                                                      Status = filter(Released),
+                                                      "Shipment Date" = field("Date Filter"),
+                                                      "Location Code" = field("Location Filter")));
             Caption = 'Released Sales Orders - Today';
             Editable = false;
             FieldClass = FlowField;
@@ -123,8 +123,8 @@ table 5232580 "BET FN Fashion Cue"
         field(24; "Posted Sales Shipments - Today"; Integer)
         {
 
-            CalcFormula = Count("Sales Shipment Header" WHERE("Posting Date" = FIELD("Date Filter2"),
-                                                               "Location Code" = FIELD("Location Filter")));
+            CalcFormula = count("Sales Shipment Header" where("Posting Date" = field("Date Filter2"),
+                                                               "Location Code" = field("Location Filter")));
             Caption = 'Posted Sales Shipments - Today';
             Editable = false;
             FieldClass = FlowField;
@@ -132,9 +132,9 @@ table 5232580 "BET FN Fashion Cue"
         field(25; "Expected Purch. Orders - Today"; Integer)
         {
 
-            CalcFormula = Count("Purchase Header" WHERE("Document Type" = FILTER(Order),
+            CalcFormula = count("Purchase Header" where("Document Type" = filter(Order),
                                                          Status = FILTER(Released),
-                                                         "Expected Receipt Date" = FIELD("Date Filter"),
+                                                         "Expected Receipt Date" = field("Date Filter"),
                                                          "Location Code" = FIELD("Location Filter")));
             Caption = 'Expected Purchase Orders - Today';
             Editable = false;
@@ -143,7 +143,7 @@ table 5232580 "BET FN Fashion Cue"
         field(26; "Posted Purch. Receipts - Today"; Integer)
         {
 
-            CalcFormula = Count("Purch. Rcpt. Header" WHERE("Posting Date" = FIELD("Date Filter2"),
+            CalcFormula = count("Purch. Rcpt. Header" WHERE("Posting Date" = FIELD("Date Filter2"),
                                                              "Location Code" = FIELD("Location Filter")));
             Caption = 'Posted Purchase Receipts - Today';
             Editable = false;
@@ -152,9 +152,9 @@ table 5232580 "BET FN Fashion Cue"
         field(27; "Inventory Picks - Today"; Integer)
         {
 
-            CalcFormula = Count("Warehouse Activity Header" WHERE(Type = FILTER("Invt. Pick"),
-                                                                   "Shipment Date" = FIELD("Date Filter"),
-                                                                   "Location Code" = FIELD("Location Filter")));
+            CalcFormula = count("Warehouse Activity Header" where(Type = filter("Invt. Pick"),
+                                                                   "Shipment Date" = field("Date Filter"),
+                                                                   "Location Code" = field("Location Filter")));
             Caption = 'Inventory Picks - Today';
             Editable = false;
             FieldClass = FlowField;
@@ -162,9 +162,9 @@ table 5232580 "BET FN Fashion Cue"
         field(28; "Inventory Put-aways - Today"; Integer)
         {
 
-            CalcFormula = Count("Warehouse Activity Header" WHERE(Type = FILTER("Invt. Put-away"),
-                                                                   "Shipment Date" = FIELD("Date Filter"),
-                                                                   "Location Code" = FIELD("Location Filter")));
+            CalcFormula = count("Warehouse Activity Header" WHERE(Type = filter("Invt. Put-away"),
+                                                                   "Shipment Date" = field("Date Filter"),
+                                                                   "Location Code" = field("Location Filter")));
             Caption = 'Inventory Put-aways - Today';
             Editable = false;
             FieldClass = FlowField;
@@ -172,7 +172,7 @@ table 5232580 "BET FN Fashion Cue"
         field(32; "Open Phys. Invt. Orders"; Integer)
         {
 
-            CalcFormula = Count("Phys. Invt. Order Header" WHERE(Status = CONST(Open)));
+            CalcFormula = count("Phys. Invt. Order Header" WHERE(Status = const(Open)));
             Caption = 'Open Phys. Invt. Orders';
             Editable = false;
             FieldClass = FlowField;
@@ -180,8 +180,8 @@ table 5232580 "BET FN Fashion Cue"
         field(33; "Shipments - Today"; Integer)
         {
 
-            CalcFormula = Count("Warehouse Shipment Header" WHERE("Shipment Date" = FIELD("Date Filter"),
-                                                                   "Location Code" = FIELD("Location Filter")));
+            CalcFormula = count("Warehouse Shipment Header" where("Shipment Date" = field("Date Filter"),
+                                                                   "Location Code" = field("Location Filter")));
             Caption = 'Shipments - Today';
             Editable = false;
             FieldClass = FlowField;
@@ -189,8 +189,8 @@ table 5232580 "BET FN Fashion Cue"
         field(34; "Posted Shipments - Today"; Integer)
         {
 
-            CalcFormula = Count("Posted Whse. Shipment Header" WHERE("Posting Date" = FIELD("Date Filter"),
-                                                                      "Location Code" = FIELD("Location Filter")));
+            CalcFormula = count("Posted Whse. Shipment Header" where("Posting Date" = field("Date Filter"),
+                                                                      "Location Code" = field("Location Filter")));
             Caption = 'Posted Shipments - Today';
             Editable = false;
             FieldClass = FlowField;
@@ -198,10 +198,10 @@ table 5232580 "BET FN Fashion Cue"
         field(35; "Expected Purchase Orders"; Integer)
         {
 
-            CalcFormula = Count("Purchase Header" WHERE("Document Type" = FILTER(Order),
-                                                         Status = FILTER(Released),
-                                                         "Expected Receipt Date" = FIELD("Date Filter"),
-                                                         "Location Code" = FIELD("Location Filter")));
+            CalcFormula = count("Purchase Header" where("Document Type" = FILTER(Order),
+                                                         Status = filter(Released),
+                                                         "Expected Receipt Date" = field("Date Filter"),
+                                                         "Location Code" = field("Location Filter")));
             Caption = 'Expected Purchase Orders';
             Editable = false;
             FieldClass = FlowField;
@@ -209,7 +209,7 @@ table 5232580 "BET FN Fashion Cue"
         field(36; Arrivals; Integer)
         {
 
-            CalcFormula = Count("Warehouse Receipt Header" WHERE("Location Code" = FIELD("Location Filter")));
+            CalcFormula = count("Warehouse Receipt Header" where("Location Code" = field("Location Filter")));
             Caption = 'Arrivals';
             Editable = false;
             FieldClass = FlowField;
@@ -217,8 +217,8 @@ table 5232580 "BET FN Fashion Cue"
         field(37; "Posted Receipts - Today"; Integer)
         {
 
-            CalcFormula = Count("Posted Whse. Receipt Header" WHERE("Posting Date" = FIELD("Date Filter2"),
-                                                                     "Location Code" = FIELD("Location Filter")));
+            CalcFormula = count("Posted Whse. Receipt Header" where("Posting Date" = field("Date Filter2"),
+                                                                     "Location Code" = field("Location Filter")));
             Caption = 'Posted Receipts - Today';
             Editable = false;
             FieldClass = FlowField;
@@ -226,9 +226,9 @@ table 5232580 "BET FN Fashion Cue"
         field(38; "Picked Shipments - Today"; Integer)
         {
 
-            CalcFormula = Count("Warehouse Shipment Header" WHERE("Shipment Date" = FIELD("Date Filter"),
-                                                                   "Location Code" = FIELD("Location Filter"),
-                                                                   "Document Status" = FILTER("Partially Picked" | "Completely Picked")));
+            CalcFormula = count("Warehouse Shipment Header" where("Shipment Date" = field("Date Filter"),
+                                                                   "Location Code" = field("Location Filter"),
+                                                                   "Document Status" = filter("Partially Picked" | "Completely Picked")));
             Caption = 'Picked Shipments - Today';
             Editable = false;
             FieldClass = FlowField;
@@ -236,7 +236,7 @@ table 5232580 "BET FN Fashion Cue"
         field(39; "Return Orders"; Integer)
         {
 
-            CalcFormula = Count("Purchase Header" WHERE("Document Type" = CONST("Return Order")));
+            CalcFormula = count("Purchase Header" where("Document Type" = const("Return Order")));
             Caption = 'Return Orders';
             Editable = false;
             FieldClass = FlowField;
@@ -279,9 +279,9 @@ table 5232580 "BET FN Fashion Cue"
         field(300; "No. of Errors EMail Invoiced"; Integer)
         {
 
-            CalcFormula = Count("BET FN Email Document Entry" WHERE("Source Type" = CONST(112),
-                                                                 "Email Sent" = CONST(false),
-                                                                 "Error Email Sent" = CONST(true)));
+            CalcFormula = count("BET FN Email Document Entry" where("Source Type" = const(112),
+                                                                 "Email Sent" = const(false),
+                                                                 "Error Email Sent" = const(true)));
             Caption = 'No. of Errors EMail Invoiced';
             Editable = false;
             FieldClass = FlowField;
@@ -289,9 +289,9 @@ table 5232580 "BET FN Fashion Cue"
         field(301; "No. of Errors EMail CrMemo"; Integer)
         {
 
-            CalcFormula = Count("BET FN Email Document Entry" WHERE("Source Type" = CONST(114),
-                                                                 "Email Sent" = CONST(false),
-                                                                 "Error Email Sent" = CONST(true)));
+            CalcFormula = Count("BET FN Email Document Entry" where("Source Type" = const(114),
+                                                                 "Email Sent" = const(false),
+                                                                 "Error Email Sent" = const(true)));
             Caption = 'No. of Errors EMail CrMemo';
             Editable = false;
             FieldClass = FlowField;
@@ -299,9 +299,9 @@ table 5232580 "BET FN Fashion Cue"
         field(302; "No. of Open EMail Invoiced"; Integer)
         {
 
-            CalcFormula = Count("BET FN Email Document Entry" WHERE("Source Type" = CONST(112),
-                                                                 "Email Sent" = CONST(false),
-                                                                 "Error Email Sent" = CONST(false)));
+            CalcFormula = count("BET FN Email Document Entry" where("Source Type" = const(112),
+                                                                 "Email Sent" = const(false),
+                                                                 "Error Email Sent" = const(false)));
             Caption = 'No. of Open EMail Invoiced';
             Editable = false;
             FieldClass = FlowField;
@@ -309,9 +309,9 @@ table 5232580 "BET FN Fashion Cue"
         field(303; "No. of Open EMail Credit Memo"; Integer)
         {
 
-            CalcFormula = Count("BET FN Email Document Entry" WHERE("Source Type" = CONST(114),
-                                                                 "Email Sent" = CONST(false),
-                                                                 "Error Email Sent" = CONST(false)));
+            CalcFormula = count("BET FN Email Document Entry" where("Source Type" = const(114),
+                                                                 "Email Sent" = const(false),
+                                                                 "Error Email Sent" = const(false)));
             Caption = 'No. of Open EMail Credit Memo';
             Editable = false;
             FieldClass = FlowField;
@@ -319,7 +319,7 @@ table 5232580 "BET FN Fashion Cue"
         field(1000; Campaigns; Integer)
         {
 
-            CalcFormula = Count(Campaign);
+            CalcFormula = count(Campaign);
             Caption = 'Campaigns';
             Editable = false;
             FieldClass = FlowField;
@@ -327,7 +327,7 @@ table 5232580 "BET FN Fashion Cue"
         field(1001; Salesperson; Integer)
         {
 
-            CalcFormula = Count("Salesperson/Purchaser");
+            CalcFormula = count("Salesperson/Purchaser");
             Caption = 'Salesperson';
             Editable = false;
             FieldClass = FlowField;
@@ -335,7 +335,7 @@ table 5232580 "BET FN Fashion Cue"
         field(2000; "Job Que Entry Ready"; Integer)
         {
 
-            CalcFormula = Count("Job Queue Entry" WHERE(Status = FILTER(Ready)));
+            CalcFormula = count("Job Queue Entry" where(Status = filter(Ready)));
             Caption = 'Job Que Entry Ready';
             Description = 'FN IT';
             Editable = false;
@@ -344,7 +344,7 @@ table 5232580 "BET FN Fashion Cue"
         field(2001; "Job Que Entry On Hold"; Integer)
         {
 
-            CalcFormula = Count("Job Queue Entry" WHERE(Status = FILTER("On Hold")));
+            CalcFormula = count("Job Queue Entry" where(Status = filter("On Hold")));
             Caption = 'Job Que Entry On Hold';
             Description = 'FN IT';
             Editable = false;
@@ -353,7 +353,7 @@ table 5232580 "BET FN Fashion Cue"
         field(2002; "Job Que Entry Error"; Integer)
         {
 
-            CalcFormula = Count("Job Queue Entry" WHERE(Status = FILTER(Error)));
+            CalcFormula = count("Job Queue Entry" where(Status = filter(Error)));
             Caption = 'Job Que Entry Error';
             Description = 'FN IT';
             Editable = false;
@@ -362,7 +362,7 @@ table 5232580 "BET FN Fashion Cue"
         field(2003; "Job Que Entry In Process"; Integer)
         {
 
-            CalcFormula = Count("Job Queue Entry" WHERE(Status = FILTER("In Process")));
+            CalcFormula = count("Job Queue Entry" where(Status = filter("In Process")));
             Caption = 'Job Que Entry In Process';
             Description = 'FN IT';
             Editable = false;
@@ -371,7 +371,7 @@ table 5232580 "BET FN Fashion Cue"
         field(2100; "Active Sessions"; Integer)
         {
 
-            CalcFormula = Count("Active Session" WHERE("Client Type" = CONST("Windows Client")));
+            CalcFormula = count("Active Session" where("Client Type" = const("Windows Client")));
             Caption = 'Active Sessions';
             Description = 'FN IT BEDAV SF 22.04.15';
             Editable = false;

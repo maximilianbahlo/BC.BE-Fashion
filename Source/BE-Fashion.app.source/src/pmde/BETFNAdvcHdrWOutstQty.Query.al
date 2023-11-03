@@ -3,13 +3,13 @@
 /// </summary>
 query 5407681 "BET FN Advc Hdr W Outst Qty"
 {
-    OrderBy = Ascending(Location_Code), Ascending(Expected_Receipt_Date), Ascending(Buy_from_Vendor_No);
+    OrderBy = ascending(Location_Code), ascending(Expected_Receipt_Date), ascending(Buy_from_Vendor_No);
 
     elements
     {
         dataitem(Advice_Line; "BET FN Advice Line")
         {
-            DataItemTableFilter = "Outstanding Quantity" = FILTER(> 0);
+            DataItemTableFilter = "Outstanding Quantity" = filter(> 0);
             filter(Target_Location_Code_Filter; "Target Location Code")
             {
             }

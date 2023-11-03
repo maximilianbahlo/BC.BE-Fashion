@@ -59,7 +59,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -86,7 +86,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
 
             trigger OnValidate()
             var
@@ -106,7 +106,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
             var
@@ -134,7 +134,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
             TableRelation = if ("Item No." = const('')) "BET FN EAN" else
-            "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."));
+            "BET FN EAN".Code where("Item No." = field("Item No."));
             ValidateTableRelation = false;
 
             trigger OnValidate()
@@ -188,8 +188,8 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         field(5079228; "BET FN Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD("BET FN Colour")));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field("BET FN Colour")));
             Caption = 'Farbtext';
             Editable = false;
             FieldClass = FlowField;
@@ -231,7 +231,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         field(5079235; "BET FN No 2"; Code[20])
         {
 
-            CalcFormula = Lookup(Item."No. 2" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item."No. 2" where("No." = field("Item No.")));
             Caption = 'No. 2';
             Editable = false;
             FieldClass = FlowField;

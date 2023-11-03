@@ -45,7 +45,7 @@ table 5079398 "BET FN NOS Sales Ent To Rplnsh"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(7; "Size Run"; Code[10])
         {
@@ -57,14 +57,14 @@ table 5079398 "BET FN NOS Sales Ent To Rplnsh"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(9; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 29.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(10; "Location Code"; Code[10])
         {

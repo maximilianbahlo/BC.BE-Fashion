@@ -7,7 +7,7 @@ query 5407636 "BET FN Advanced Invt Info PRO"
     // BEDAV SCH ASH 151209 : HEader mit eingebaut für Beschreibung
 
     Caption = 'Advanced Inv. Information Production Order';
-    OrderBy = Ascending(Location_Code), Ascending(Due_Date), Ascending(Prod_Order_No);
+    OrderBy = ascending(Location_Code), ascending(Due_Date), ascending(Prod_Order_No);
 
     elements
     {

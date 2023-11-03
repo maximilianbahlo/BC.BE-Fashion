@@ -14,7 +14,7 @@ report 5079340 "BET FN Item Label"
     {
         dataitem("Label Print Job Line"; "BET FN Label Print Job Line")
         {
-            DataItemTableView = SORTING("Document No.", "Location Code", "Zone Code", "Bin Code", "Item No.", Colour, "Size Run", "Size Sequence", Size) ORDER(Ascending);
+            DataItemTableView = sorting("Document No.", "Location Code", "Zone Code", "Bin Code", "Item No.", Colour, "Size Run", "Size Sequence", Size) order(ascending);
             dataitem("Integer"; "Integer")
             {
                 column(ItemColour_; ItemColour_G)

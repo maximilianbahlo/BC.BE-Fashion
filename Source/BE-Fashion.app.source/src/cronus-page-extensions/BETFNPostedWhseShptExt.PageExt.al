@@ -255,7 +255,7 @@ pageextension 5407862 "BET FN Posted Whse Shpt Ext" extends "Posted Whse. Shipme
             {
                 ApplicationArea = All;
                 Provider = WhseShptLines;
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
                 Visible = not UseAssignedColours;
             }
 
@@ -264,15 +264,15 @@ pageextension 5407862 "BET FN Posted Whse Shpt Ext" extends "Posted Whse. Shipme
                 ApplicationArea = All;
                 Provider = WhseShptLines;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field("BET FN Colour");
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field("BET FN Colour");
             }
 
             part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
                 Provider = WhseShptLines;
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
                 Visible = true;
             }
         }
@@ -315,8 +315,8 @@ pageextension 5407862 "BET FN Posted Whse Shpt Ext" extends "Posted Whse. Shipme
                 Tooltip = 'OUT DESADV';
                 Image = View;
                 RunObject = Page "BET FN EDI Export Handler List";
-                RunPageLink = "Source Type" = CONST(7322),
-                                  "Source No." = FIELD("No.");
+                RunPageLink = "Source Type" = const(7322),
+                                  "Source No." = field("No.");
             }
             action("BET FN Archived Packages")
             {
@@ -325,8 +325,8 @@ pageextension 5407862 "BET FN Posted Whse Shpt Ext" extends "Posted Whse. Shipme
                 Tooltip = 'Archived Packages';
                 Image = Archive;
                 RunObject = Page "BET FN Package Archive List";
-                RunPageLink = "Shipment No." = FIELD("Whse. Shipment No.");
-                RunPageView = SORTING("Shipment No.");
+                RunPageLink = "Shipment No." = field("Whse. Shipment No.");
+                RunPageView = sorting("Shipment No.");
             }
             action("BET FN Posted Warehouse Additional Costs")
             {
@@ -335,7 +335,7 @@ pageextension 5407862 "BET FN Posted Whse Shpt Ext" extends "Posted Whse. Shipme
                 Tooltip = 'Posted Whse. Additional Costs';
                 Image = ViewPage;
                 RunObject = Page "BET FN Posted Whse Add Cst";
-                RunPageLink = "Posted Warehouse Shipment No." = FIELD("No.");
+                RunPageLink = "Posted Warehouse Shipment No." = field("No.");
             }
         }
 

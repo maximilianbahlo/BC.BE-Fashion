@@ -170,8 +170,8 @@ page 5079394 "BET FN Receipt Book List"
                 ToolTip = 'Deficiency Lists';
                 Image = CheckList;
                 RunObject = Page "BET FN Deficiency List";
-                RunPageLink = "Source Type" = CONST(5079390),
-                              "Source No." = FIELD("No.");
+                RunPageLink = "Source Type" = const(5079390),
+                              "Source No." = field("No.");
             }
         }
         area(Promoted)

@@ -18,7 +18,7 @@ report 5079468 "BET FN Item Proposal PRICAT"
     {
         dataitem("Item Ledger Entry"; "Item Ledger Entry")
         {
-            DataItemTableView = SORTING("Item No.", "Posting Date");
+            DataItemTableView = sorting("Item No.", "Posting Date");
             RequestFilterFields = "Posting Date";
 
             trigger OnAfterGetRecord()

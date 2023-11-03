@@ -9,8 +9,8 @@ tableextension 5079207 "BET FN Production Order Ext" extends "Production Order"
         field(5138661; "BET FN Remaining Quantity Base"; Decimal)
         {
 
-            CalcFormula = Sum("Prod. Order Line"."Remaining Qty. (Base)" WHERE(Status = FIELD(Status),
-                                                                                "Prod. Order No." = FIELD("No.")));
+            CalcFormula = sum("Prod. Order Line"."Remaining Qty. (Base)" where(Status = field(Status),
+                                                                                "Prod. Order No." = field("No.")));
             Caption = 'Remaining Qty. (Base)';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -19,8 +19,8 @@ tableextension 5079207 "BET FN Production Order Ext" extends "Production Order"
         field(5138662; "BET FN Finished Quantity Base"; Decimal)
         {
 
-            CalcFormula = Sum("Prod. Order Line"."Finished Qty. (Base)" WHERE(Status = FIELD(Status),
-                                                                               "Prod. Order No." = FIELD("No.")));
+            CalcFormula = sum("Prod. Order Line"."Finished Qty. (Base)" where(Status = field(Status),
+                                                                               "Prod. Order No." = field("No.")));
             Caption = 'Finished Qty. (Base)';
             DecimalPlaces = 0 : 5;
             Editable = false;

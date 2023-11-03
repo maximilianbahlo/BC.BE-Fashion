@@ -94,7 +94,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             Editable = false;
-            TableRelation = "BET FN Size Runs Assigned" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned" where("Item No." = field("Item No."));
         }
         field(7; Colour; Code[35])
         {
@@ -102,7 +102,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             Editable = false;
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(8; "Distribute from Location Code"; Code[10])
         {
@@ -163,7 +163,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
         field(25; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -171,8 +171,8 @@ table 5079291 "BET FN Distribution Hdr Sale"
         field(26; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD(Colour)));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = field("Item No."),
+                                                                                "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
@@ -197,7 +197,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             DataClassification = CustomerContent;
             Caption = 'Document No.';
             Editable = false;
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = FIELD("Document Type"));
+            TableRelation = "Sales Header"."No." where("Document Type" = field("Document Type"));
 
             trigger OnValidate()
             var
@@ -259,7 +259,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
         field(106; "Item No. 2"; Code[20])
         {
 
-            CalcFormula = Lookup(Item."No. 2" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."No. 2" where("No." = field("Item No.")));
             Caption = 'Item No. 2';
             Editable = false;
             FieldClass = FlowField;
@@ -267,9 +267,9 @@ table 5079291 "BET FN Distribution Hdr Sale"
         field(107; "Orders created"; Boolean)
         {
 
-            CalcFormula = Exist("BET FN Distribution Line Sale" WHERE("Allocation Type" = FIELD("Allocation Type"),
-                                                                "Distribution No." = FIELD("No."),
-                                                                "Order Created" = FILTER(true)));
+            CalcFormula = exist("BET FN Distribution Line Sale" where("Allocation Type" = field("Allocation Type"),
+                                                                "Distribution No." = field("No."),
+                                                                "Order Created" = filter(true)));
             Caption = 'Orders created';
             Editable = false;
             FieldClass = FlowField;
@@ -277,7 +277,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
         field(108; "Sell-to Customer Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Customer.Name WHERE("No." = FIELD("Sell-to Customer No.")));
+            CalcFormula = lookup(Customer.Name where("No." = field("Sell-to Customer No.")));
             Caption = 'Sell-to Customer Name';
             Editable = false;
             FieldClass = FlowField;

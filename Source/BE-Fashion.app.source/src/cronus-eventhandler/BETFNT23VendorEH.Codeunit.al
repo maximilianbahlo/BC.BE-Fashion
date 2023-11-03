@@ -14,7 +14,7 @@ codeunit 5407810 "BET FN T23VendorEH"
         VendorFunctions_LC: Codeunit "BET FN Vendor Functions";
     begin
         // [cronus-object-functions] Check if deletion of vendor is allowed.
-        If RunTrigger then
+        if RunTrigger then
             VendorFunctions_LC.CheckIfDeletionIsAllowed(Rec);
     end;
 

@@ -268,8 +268,8 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
             {
                 ApplicationArea = All;
                 Provider = MatrixSub;
-                SubPageLink = "No." = FIELD("Item No.");
-                SubPageView = SORTING("No.");
+                SubPageLink = "No." = field("Item No.");
+                SubPageView = sorting("No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
@@ -277,22 +277,22 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                 ApplicationArea = All;
                 Provider = MatrixSub;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field(Colour);
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field(Colour);
             }
             part(Control5079240; "BET FN Fashion Item Dtl Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("No."),
-                              "Date Filter" = FIELD("Date Filter"),
-                              "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
-                              "Global Dimension 2 Filter" = FIELD("Global Dimension 1 Filter"),
-                              "Location Filter" = FIELD("Location Filter"),
-                              "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
-                              "Bin Filter" = FIELD("Bin Filter"),
-                              "Variant Filter" = FIELD("Variant Filter"),
-                              "Lot No. Filter" = FIELD("Lot No. Filter"),
-                              "Serial No. Filter" = FIELD("Serial No. Filter");
+                SubPageLink = "No." = field("No."),
+                              "Date Filter" = field("Date Filter"),
+                              "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
+                              "Global Dimension 2 Filter" = field("Global Dimension 1 Filter"),
+                              "Location Filter" = field("Location Filter"),
+                              "Drop Shipment Filter" = field("Drop Shipment Filter"),
+                              "Bin Filter" = field("Bin Filter"),
+                              "Variant Filter" = field("Variant Filter"),
+                              "Lot No. Filter" = field("Lot No. Filter"),
+                              "Serial No. Filter" = field("Serial No. Filter");
             }
         }
     }
@@ -557,7 +557,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
         Restacking_Quantity := 1;
         CurrPage.MatrixSub.Page.SetRestacking(Restacking_Type, Restacking_Quantity);
         ShowInventory_G := true;
-        
+
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
             UseAssignedColours := true

@@ -31,7 +31,7 @@ table 5079202 "BET FN Matrix Buffer"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ValidateTableRelation = false;
         }
         field(4; "Size Run"; Code[10])
@@ -65,7 +65,7 @@ table 5079202 "BET FN Matrix Buffer"
         {
             DataClassification = CustomerContent;
             Caption = 'Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(9; "Delivery Date 2"; Date)
         {
@@ -411,8 +411,8 @@ table 5079202 "BET FN Matrix Buffer"
         field(24; "Item No. (Old)"; Code[20])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Item No." WHERE("Item No." = FIELD("Item No."),
-                                                                      "Colour Code" = FIELD(Colour)));
+            CalcFormula = lookup("BET FN Colours Assigned"."Item No." where("Item No." = field("Item No."),
+                                                                      "Colour Code" = field(Colour)));
             Caption = 'Item No. (Old)';
             Description = 'Fashion EKM';
             Editable = false;
@@ -439,7 +439,7 @@ table 5079202 "BET FN Matrix Buffer"
             Caption = 'Colour Filter';
             Description = 'Fashion EKM BEDAV USC 15.10.15 Code10 => Code35';
             FieldClass = FlowFilter;
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(28; "Size Run Group"; Code[10])
         {
@@ -450,7 +450,7 @@ table 5079202 "BET FN Matrix Buffer"
         field(29; "Statistic Colour Code"; Code[10])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Statistic Colour Code" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = lookup("BET FN Colours Assigned"."Statistic Colour Code" where("Item No." = FIELD("Item No."),
                                                                                    "Colour Code" = FIELD(Colour)));
             Caption = 'Statistic Colour Code';
             Description = 'BEDAV USC 15.10.15';

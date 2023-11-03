@@ -150,9 +150,9 @@ page 5407749 "BET FN Item Cost Tracing"
                     ToolTip = 'Item Ledger Entries';
                     Image = ItemLedger;
                     RunObject = Page "Item Ledger Entries";
-                    RunPageLink = "Item No." = FIELD("Item No."),
-                                  "Variant Code" = FIELD("Variant Code");
-                    RunPageView = SORTING("Item No.");
+                    RunPageLink = "Item No." = field("Item No."),
+                                  "Variant Code" = field("Variant Code");
+                    RunPageView = sorting("Item No.");
                     ShortCutKey = 'Ctrl+F7';
                 }
                 action("&Value Entries")
@@ -162,8 +162,8 @@ page 5407749 "BET FN Item Cost Tracing"
                     ToolTip = 'Value Entries';
                     Image = ValueLedger;
                     RunObject = Page "Value Entries";
-                    RunPageLink = "Item Ledger Entry No." = FIELD("Item Ledger Entry No.");
-                    RunPageView = SORTING("Item No.");
+                    RunPageLink = "Item Ledger Entry No." = field("Item Ledger Entry No.");
+                    RunPageView = sorting("Item No.");
                 }
                 action("Average Cost Calc. Overview")
                 {

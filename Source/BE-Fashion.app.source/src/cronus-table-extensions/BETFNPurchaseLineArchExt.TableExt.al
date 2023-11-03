@@ -43,17 +43,17 @@ tableextension 5232572 "BET FN Purchase Line Arch Ext" extends "Purchase Line Ar
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = if (Type = CONST(Item),
-                                "No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."))
+            TableRelation = if (Type = const(Item),
+                                "No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."))
             else
-            if (Type = CONST(Item),
-                                         "No." = FILTER(= '')) "BET FN Size Runs Total";
+            if (Type = const(Item),
+                                         "No." = filter(= '')) "BET FN Size Runs Total";
         }
         field(5079207; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
         }
         field(5079214; "BET FN Statistic Colour Code"; Code[10])
         {
@@ -65,17 +65,17 @@ tableextension 5232572 "BET FN Purchase Line Arch Ext" extends "Purchase Line Ar
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = if (Type = CONST(Item),
-                                "No." = FILTER(<> '')) "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."))
+            TableRelation = if (Type = const(Item),
+                                "No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = FIELD("No."))
             else
-            if (Type = CONST(Item),
+            if (Type = const(Item),
                                          "No." = FILTER(= '')) "BET FN Colour";
         }
         field(5079217; "BET FN Lot Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Lot Code';
-            TableRelation = "BET FN Lot Header"."Lot Code" WHERE("Item No." = FIELD("No."));
+            TableRelation = "BET FN Lot Header"."Lot Code" WHERE("Item No." = field("No."));
         }
         field(5079218; "BET FN Lot Quantity"; Decimal)
         {
@@ -95,11 +95,11 @@ tableextension 5232572 "BET FN Purchase Line Arch Ext" extends "Purchase Line Ar
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            TableRelation = if (Type = CONST(Item),
-                                "No." = FILTER(<> '')) "BET FN EAN".Code WHERE("Item No." = FIELD("No."))
+            TableRelation = if (Type = const(Item),
+                                "No." = filter(<> '')) "BET FN EAN".Code where("Item No." = field("No."))
             else
-            if (Type = CONST(Item),
-                                         "No." = FILTER(= '')) "BET FN EAN".Code;
+            if (Type = const(Item),
+                                         "No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
         }
         field(5079221; "BET FN Lot Quantity Base"; Decimal)
@@ -138,7 +138,7 @@ tableextension 5232572 "BET FN Purchase Line Arch Ext" extends "Purchase Line Ar
         {
             DataClassification = CustomerContent;
             Caption = 'Attached to Order No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
         field(5079256; "BET FN Order Season"; Code[10])
         {
@@ -195,7 +195,7 @@ tableextension 5232572 "BET FN Purchase Line Arch Ext" extends "Purchase Line Ar
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Purchase));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
         }
         field(5079280; "BET FN Division"; Code[10])
         {
@@ -334,12 +334,12 @@ tableextension 5232572 "BET FN Purchase Line Arch Ext" extends "Purchase Line Ar
         {
 
             BlankZero = true;
-            CalcFormula = Count("BET FN Document Comm Ln Arch" WHERE(Type = CONST(Purchase),
-                                                                     "Document Type" = FIELD("Document Type"),
-                                                                     "Document No." = FIELD("Document No."),
-                                                                     "Document Line No." = FIELD("Line No."),
-                                                                     "Doc. No. Occurrence" = FIELD("Doc. No. Occurrence"),
-                                                                     "Version No." = FIELD("Version No.")));
+            CalcFormula = Count("BET FN Document Comm Ln Arch" where(Type = const(Purchase),
+                                                                     "Document Type" = field("Document Type"),
+                                                                     "Document No." = field("Document No."),
+                                                                     "Document Line No." = field("Line No."),
+                                                                     "Doc. No. Occurrence" = field("Doc. No. Occurrence"),
+                                                                     "Version No." = field("Version No.")));
             Caption = 'No. of Commission Lines';
             Editable = false;
             FieldClass = FlowField;
@@ -458,15 +458,15 @@ tableextension 5232572 "BET FN Purchase Line Arch Ext" extends "Purchase Line Ar
             DataClassification = CustomerContent;
             Caption = 'Sales Order No. Order Proposal';
             Editable = false;
-            TableRelation = if ("Drop Shipment" = CONST(true)) "Sales Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = if ("Drop Shipment" = const(true)) "Sales Header"."No." where("Document Type" = CONST(Order));
         }
         field(5079391; "BET FN Sales Ord LnNo OrdPrpsl"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Sales Order Line No. Order Proposal';
             Editable = false;
-            TableRelation = if ("Drop Shipment" = CONST(true)) "Sales Line"."Line No." WHERE("Document Type" = CONST(Order),
-                                                                                            "Document No." = FIELD("Sales Order No."));
+            TableRelation = if ("Drop Shipment" = const(true)) "Sales Line"."Line No." where("Document Type" = const(Order),
+                                                                                            "Document No." = field("Sales Order No."));
         }
         field(5079393; "BET FN Posted Whse Rcpt No"; Code[20])
         {
@@ -485,7 +485,7 @@ tableextension 5232572 "BET FN Purchase Line Arch Ext" extends "Purchase Line Ar
             DataClassification = CustomerContent;
             Caption = 'Vendor Colour Code';
             Editable = true;
-            TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
+            TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" where("Vendor No." = field("Buy-from Vendor No."));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;

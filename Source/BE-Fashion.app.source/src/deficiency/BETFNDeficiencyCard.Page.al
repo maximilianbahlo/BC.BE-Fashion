@@ -73,7 +73,7 @@ page 5594090 "BET FN Deficiency Card"
             {
                 ApplicationArea = All;
                 Caption = 'Lines';
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             group(Information)
             {
@@ -191,9 +191,9 @@ page 5594090 "BET FN Deficiency Card"
                 Tooltip = 'Credit Memos';
                 Image = CreditMemo;
                 RunObject = Page "Purchase Credit Memos";
-                RunPageLink = "Document Type" = CONST("Credit Memo"),
-                              "BET FN Source Type" = CONST(5594090),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "Document Type" = const("Credit Memo"),
+                              "BET FN Source Type" = const(5594090),
+                              "BET FN Source No" = field("No.");
             }
             action("Posted Purch. Credit Memos")
             {
@@ -202,8 +202,8 @@ page 5594090 "BET FN Deficiency Card"
                 Tooltip = 'Posted Purch. Credit Memos';
                 Image = PostedMemo;
                 RunObject = Page "Posted Purchase Credit Memos";
-                RunPageLink = "BET FN Source Type" = CONST(5594090),
-                              "BET FN Source No" = FIELD("No.");
+                RunPageLink = "BET FN Source Type" = const(5594090),
+                              "BET FN Source No" = field("No.");
             }
             action(BETFNExtDocsNew)
             {

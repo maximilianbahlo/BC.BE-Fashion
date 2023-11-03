@@ -14,7 +14,7 @@ report 5079377 "BET FN Phys Invt Loc Item Cat"
     {
         dataitem(Location; Location)
         {
-            DataItemTableView = SORTING(Code) WHERE("BET FN Active" = CONST(true));
+            DataItemTableView = sorting(Code) where("BET FN Active" = const(true));
             PrintOnlyIfDetail = true;
             RequestFilterFields = "Code";
             column(USERID; UserId())
@@ -82,7 +82,7 @@ report 5079377 "BET FN Phys Invt Loc Item Cat"
             }
             dataitem("Item Category"; "Item Category")
             {
-                DataItemTableView = SORTING(Code);
+                DataItemTableView = sorting(Code);
                 PrintOnlyIfDetail = true;
                 column(ExpPurchAmount_G; ExpPurchAmount_G)
                 {
@@ -115,8 +115,8 @@ report 5079377 "BET FN Phys Invt Loc Item Cat"
                 }
                 dataitem("Item Journal Line"; "Item Journal Line")
                 {
-                    DataItemLink = "Item Category Code" = FIELD(Code);
-                    DataItemTableView = SORTING("Journal Template Name", "Journal Batch Name", "Line No.") WHERE("Phys. Inventory" = CONST(true));
+                    DataItemLink = "Item Category Code" = field(Code);
+                    DataItemTableView = sorting("Journal Template Name", "Journal Batch Name", "Line No.") where("Phys. Inventory" = const(true));
                     column(Item_Category_Code________Item_Category__Description; "Item Category Code" + '  ' + "Item Category".Description)
                     {
                     }

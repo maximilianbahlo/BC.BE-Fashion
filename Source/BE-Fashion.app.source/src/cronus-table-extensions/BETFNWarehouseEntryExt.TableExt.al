@@ -22,8 +22,8 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
         field(5232651; "BET FN EAN Code"; Code[20])
         {
 
-            CalcFormula = Lookup("BET FN EAN".Code WHERE("Item No." = FIELD("Item No."),
-                                                 "Variant Code" = FIELD("Variant Code")));
+            CalcFormula = lookup("BET FN EAN".Code where("Item No." = field("Item No."),
+                                                 "Variant Code" = field("Variant Code")));
             Caption = 'EAN Code';
             Editable = false;
             FieldClass = FlowField;
@@ -74,8 +74,8 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
         field(5232660; "BET FN Source Type Name"; Text[30])
         {
 
-            CalcFormula = Lookup(AllObjWithCaption."Object Name" WHERE("Object Type" = CONST(Table),
-                                                    "Object ID" = FIELD("Source Type")));
+            CalcFormula = lookup(AllObjWithCaption."Object Name" where("Object Type" = const(Table),
+                                                    "Object ID" = field("Source Type")));
             Caption = 'Source Type Name';
             Editable = false;
             FieldClass = FlowField;
@@ -95,19 +95,19 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(5232671; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
         }
         field(5232672; "BET FN Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
     }
 

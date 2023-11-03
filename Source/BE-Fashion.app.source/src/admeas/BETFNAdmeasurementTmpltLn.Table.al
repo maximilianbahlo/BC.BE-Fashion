@@ -25,7 +25,7 @@ table 5138698 "BET FN Admeasurement Tmplt Ln"
         field(2; "Template Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Admeasurement Template".Description WHERE("Template Name" = FIELD("Template Name")));
+            CalcFormula = lookup("BET FN Admeasurement Template".Description where("Template Name" = field("Template Name")));
             Caption = 'Template Description';
             Description = 'beterna FD 21.06.17 Length 30->50';
             Editable = false;
@@ -292,7 +292,7 @@ table 5138698 "BET FN Admeasurement Tmplt Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Gradin Reference Size';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Gradin Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Gradin Size Run"));
         }
     }
 

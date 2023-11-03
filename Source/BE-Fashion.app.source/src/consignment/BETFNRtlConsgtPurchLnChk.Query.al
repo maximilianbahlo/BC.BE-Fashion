@@ -9,7 +9,7 @@ query 5407703 "BET FN Rtl Consgt Purch Ln Chk"
     {
         dataitem(Purchase_Line; "Purchase Line")
         {
-            DataItemTableFilter = Type = CONST(Item), "No." = FILTER(<> '');
+            DataItemTableFilter = Type = const(Item), "No." = filter(<> '');
             filter(Document_Type_Filter; "Document Type")
             {
             }

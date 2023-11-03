@@ -92,7 +92,7 @@ page 5138724 "BET FN Collections List"
                     Tooltip = 'Delivery Date';
                     Image = Calendar;
                     RunObject = Page "BET FN Collection Delivery Tms";
-                    RunPageLink = "Collection Code" = FIELD("No.");
+                    RunPageLink = "Collection Code" = field("No.");
                 }
                 action("Status Controlling")
                 {

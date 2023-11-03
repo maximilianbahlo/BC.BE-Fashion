@@ -16,7 +16,7 @@ report 5079327 "BET FN Commission Calcu Agt"
         dataitem("Commission Calculation Header"; "BET FN Commission Calcu Hdr")
         {
             CalcFields = "Agent Name";
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.", "Agent No.", "Payment Status";
             column(No_CommissionCalculationHeader; "No.")
             {
@@ -53,8 +53,8 @@ report 5079327 "BET FN Commission Calcu Agt"
             dataitem("Commission Calculation Line"; "BET FN Commission Calcu Ln")
             {
                 CalcFields = "Sell-to Customer Name";
-                DataItemLink = "Document No." = FIELD("No.");
-                DataItemTableView = SORTING("Document No.", "Line No.");
+                DataItemLink = "Document No." = field("No.");
+                DataItemTableView = sorting("Document No.", "Line No.");
                 column(AmountIncludingVATLCY_CommissionCalculationLine; "Amount Including VAT (LCY)")
                 {
                     IncludeCaption = true;

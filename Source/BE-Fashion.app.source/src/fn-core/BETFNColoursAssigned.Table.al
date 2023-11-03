@@ -109,7 +109,7 @@ table 5079216 "BET FN Colours Assigned"
         field(5; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -163,8 +163,8 @@ table 5079216 "BET FN Colours Assigned"
         field(31; "Nos. Seasons"; Integer)
         {
 
-            CalcFormula = Count("BET FN Season Colour" WHERE("Item No." = FIELD("Item No."),
-                                                       "Colour Code" = FIELD("Colour Code")));
+            CalcFormula = count("BET FN Season Colour" where("Item No." = field("Item No."),
+                                                       "Colour Code" = field("Colour Code")));
             Caption = 'Season Colours';
             Editable = false;
             FieldClass = FlowField;
@@ -172,8 +172,8 @@ table 5079216 "BET FN Colours Assigned"
         field(32; "Last Season"; Code[10])
         {
 
-            CalcFormula = Max("BET FN Season Colour"."Season Code" WHERE("Item No." = FIELD("Item No."),
-                                                                   "Colour Code" = FIELD("Colour Code")));
+            CalcFormula = max("BET FN Season Colour"."Season Code" where("Item No." = field("Item No."),
+                                                                   "Colour Code" = field("Colour Code")));
             Caption = 'Last Season';
             Editable = false;
             FieldClass = FlowField;

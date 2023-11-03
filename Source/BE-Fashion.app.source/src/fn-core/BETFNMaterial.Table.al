@@ -55,8 +55,8 @@ table 5138681 "BET FN Material"
         field(13; "Nos. Description Lines"; Integer)
         {
 
-            CalcFormula = Count("BET FN Material Description" WHERE("Source Code" = FIELD(Code),
-                                                              Type = CONST(Material)));
+            CalcFormula = count("BET FN Material Description" where("Source Code" = field(Code),
+                                                              Type = const(Material)));
             Caption = 'Nos. Description Lines';
             Editable = false;
             FieldClass = FlowField;

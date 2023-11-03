@@ -7,13 +7,13 @@ query 5407633 "BET FN Advanced Invt Info AO"
     // BEDAV SCH ASH 160120 : "Option Order"
 
     Caption = 'Advanced Inv. Information Assembly Output';
-    OrderBy = Ascending(Location_Code), Ascending(Due_Date), Ascending(Document_No);
+    OrderBy = ascending(Location_Code), ascending(Due_Date), ascending(Document_No);
 
     elements
     {
         dataitem(AssemblyHeader; "Assembly Header")
         {
-            DataItemTableFilter = "Document Type" = CONST(Order);
+            DataItemTableFilter = "Document Type" = const(Order);
             filter(Document_No_Filter; "No.")
             {
             }

@@ -90,11 +90,11 @@ table 5079320 "BET FN Label Print Job Header"
         {
             Caption = 'Sales Code';
             DataClassification = CustomerContent;
-            TableRelation = if ("Sales Type" = CONST("Customer Price Group")) "Customer Price Group"
+            TableRelation = if ("Sales Type" = const("Customer Price Group")) "Customer Price Group"
             else
-            if ("Sales Type" = CONST(Customer)) Customer
+            if ("Sales Type" = const(Customer)) Customer
             else
-            if ("Sales Type" = CONST(Campaign)) Campaign;
+            if ("Sales Type" = const(Campaign)) Campaign;
 
             trigger OnValidate()
             var
@@ -147,7 +147,7 @@ table 5079320 "BET FN Label Print Job Header"
         }
         field(15; "Label Type Description"; Text[30])
         {
-            CalcFormula = Lookup("BET FN Label Type".Description WHERE(Code = FIELD("Label Type")));
+            CalcFormula = lookup("BET FN Label Type".Description where(Code = field("Label Type")));
             Caption = 'Label Type Description';
             Editable = false;
             FieldClass = FlowField;

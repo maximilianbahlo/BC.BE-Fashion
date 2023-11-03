@@ -249,9 +249,9 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 Tooltip = 'Condition';
                 Image = ApplicationWorksheet;
                 RunObject = Page "BET FN Supplier Conditions";
-                RunPageLink = "Source No." = FIELD("No.");
-                RunPageView = SORTING(Type, "Source No.", Code)
-                                  WHERE(Type = CONST(Customer));
+                RunPageLink = "Source No." = field("No.");
+                RunPageView = sorting(Type, "Source No.", Code)
+                                  where(Type = const(Customer));
             }
             action("BET FN Value Added Services")
             {
@@ -318,7 +318,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 Tooltip = 'Customer Block Changelog Entries';
                 Image = ChangeLog;
                 RunObject = Page "BET FN Cust Blk Chglog Entrs";
-                RunPageLink = "Customer No." = FIELD("No.");
+                RunPageLink = "Customer No." = field("No.");
             }
         }
         addlast(Documents)
@@ -330,8 +330,8 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 ToolTip = 'View the list of ongoing warehouse shipments.';
                 Image = Shipment;
                 RunObject = Page "Warehouse Shipment List";
-                RunPageLink = "BET FN Destination Type" = CONST(Customer),
-                                  "BET FN Destination No" = FIELD("No.");
+                RunPageLink = "BET FN Destination Type" = const(Customer),
+                                  "BET FN Destination No" = field("No.");
             }
         }
         addlast("Issued Documents")
@@ -347,8 +347,8 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                     Tooltip = 'Posted Invoices';
                     Image = PostedTaxInvoice;
                     RunObject = Page "Posted Sales Invoices";
-                    RunPageLink = "Sell-to Customer No." = FIELD("No.");
-                    RunPageView = SORTING("Sell-to Customer No.", "No.");
+                    RunPageLink = "Sell-to Customer No." = field("No.");
+                    RunPageView = sorting("Sell-to Customer No.", "No.");
                 }
                 action("BET FN Posted Warehouse Shipments")
                 {
@@ -357,8 +357,8 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                     Tooltip = 'Posted Whs. Shipments';
                     Image = PostedShipment;
                     RunObject = Page "Posted Whse. Shipment List";
-                    RunPageLink = "BET FN Destination Type" = CONST(Customer),
-                                      "BET FN Destination No" = FIELD("No.");
+                    RunPageLink = "BET FN Destination Type" = const(Customer),
+                                      "BET FN Destination No" = field("No.");
                 }
                 action("BET FN Posted Sales Shipment")
                 {
@@ -367,8 +367,8 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                     Tooltip = 'Posted Sales Shipment';
                     Image = SalesShipment;
                     RunObject = Page "Posted Sales Shipments";
-                    RunPageLink = "Sell-to Customer No." = FIELD("No.");
-                    RunPageView = SORTING("Sell-to Customer No.", "No.");
+                    RunPageLink = "Sell-to Customer No." = field("No.");
+                    RunPageView = sorting("Sell-to Customer No.", "No.");
                 }
                 action("BET FN Posted Credit Memos")
                 {
@@ -377,8 +377,8 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                     Tooltip = 'Posted Credit Memos';
                     Image = PostedCreditMemo;
                     RunObject = Page "Posted Sales Credit Memos";
-                    RunPageLink = "Sell-to Customer No." = FIELD("No.");
-                    RunPageView = SORTING("Sell-to Customer No.", "No.");
+                    RunPageLink = "Sell-to Customer No." = field("No.");
+                    RunPageView = sorting("Sell-to Customer No.", "No.");
                 }
                 action("BET FN Posted Return Receipt")
                 {
@@ -387,8 +387,8 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                     Tooltip = 'Posted Return Receipt';
                     Image = PostedReturnReceipt;
                     RunObject = Page "Posted Return Receipts";
-                    RunPageLink = "Sell-to Customer No." = FIELD("No.");
-                    RunPageView = SORTING("Sell-to Customer No.", "External Document No.");
+                    RunPageLink = "Sell-to Customer No." = field("No.");
+                    RunPageView = sorting("Sell-to Customer No.", "External Document No.");
                 }
             }
             action("BET FN Sales Order Archive")
@@ -398,8 +398,8 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 Tooltip = 'Sales Order Archive';
                 Image = Archive;
                 RunObject = Page "Sales Order Archives";
-                RunPageLink = "Sell-to Customer No." = FIELD("No.");
-                RunPageView = SORTING("Sell-to Customer No.", "No.");
+                RunPageLink = "Sell-to Customer No." = field("No.");
+                RunPageView = sorting("Sell-to Customer No.", "No.");
             }
         }
         addlast(Category_Process)

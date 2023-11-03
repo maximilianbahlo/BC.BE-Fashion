@@ -148,9 +148,9 @@ page 5079310 "BET FN Item Distribution"
             part(DistribSubform; "BET FN Item Distribution Lines")
             {
                 ApplicationArea = All;
-                SubPageLink = "Allocation Type" = FIELD("Allocation Type"),
-                              "Distribution No." = FIELD("No.");
-                SubPageView = SORTING("Attached to");
+                SubPageLink = "Allocation Type" = field("Allocation Type"),
+                              "Distribution No." = field("No.");
+                SubPageView = sorting("Attached to");
             }
         }
         area(factboxes)
@@ -158,20 +158,20 @@ page 5079310 "BET FN Item Distribution"
             part(Control5079203; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
                 ApplicationArea = All;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field(Colour);
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field(Colour);
             }
             part(Control5079202; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = true;
             }
             systempart(Control5079201; Links)
@@ -396,9 +396,9 @@ page 5079310 "BET FN Item Distribution"
                 Visible = false;
                 Enabled = false;
                 RunObject = Page "BET FN Distribution Entry List";
-                RunPageLink = "Distribution No." = FIELD("No."),
-                              "Allocation Type" = FIELD("Allocation Type");
-                RunPageView = SORTING("Distribution No.", "Item No.", "Variant Code", "Allocation Type");
+                RunPageLink = "Distribution No." = field("No."),
+                              "Allocation Type" = field("Allocation Type");
+                RunPageView = sorting("Distribution No.", "Item No.", "Variant Code", "Allocation Type");
             }
             action("Distribution Entries")
             {
@@ -407,9 +407,9 @@ page 5079310 "BET FN Item Distribution"
                 Tooltip = 'Distribution Entries.';
                 Image = Entries;
                 RunObject = Page "BET FN Distribution Entry List";
-                RunPageLink = "Distribution No." = FIELD("No."),
-                              "Allocation Type" = FIELD("Allocation Type");
-                RunPageView = SORTING("Distribution No.", "Item No.", "Variant Code", "Allocation Type");
+                RunPageLink = "Distribution No." = field("No."),
+                              "Allocation Type" = field("Allocation Type");
+                RunPageView = sorting("Distribution No.", "Item No.", "Variant Code", "Allocation Type");
             }
         }
         area(Promoted)

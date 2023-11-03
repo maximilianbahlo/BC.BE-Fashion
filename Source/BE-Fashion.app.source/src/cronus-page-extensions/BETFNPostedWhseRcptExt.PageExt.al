@@ -167,7 +167,7 @@ pageextension 5407824 "BET FN Posted Whse Rcpt Ext" extends "Posted Whse. Receip
             {
                 ApplicationArea = All;
                 Provider = PostedWhseRcptLines;
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
                 Visible = true;
             }
         }
@@ -208,7 +208,7 @@ pageextension 5407824 "BET FN Posted Whse Rcpt Ext" extends "Posted Whse. Receip
                 Tooltip = 'Quality Checks';
                 Image = Documents;
                 RunObject = Page "BET FN Quality Checksum";
-                RunPageLink = "Posted Whse. Receipt No." = FIELD("No.");
+                RunPageLink = "Posted Whse. Receipt No." = field("No.");
             }
         }
 

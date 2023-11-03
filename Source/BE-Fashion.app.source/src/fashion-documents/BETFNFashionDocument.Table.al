@@ -71,7 +71,7 @@ table 5232722 "BET FN Fashion Document"
             DataClassification = CustomerContent;
             Caption = 'Source Table';
             Editable = false;
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = const(Table));
+            TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
         }
         field(15; "Colour Code"; Code[35])
         {
@@ -185,7 +185,7 @@ table 5232722 "BET FN Fashion Document"
         {
             DataClassification = CustomerContent;
             Caption = 'Attachment Type';
-            TableRelation = "BET FN Fashion Doc Typ Assgd"."Attachment Type" WHERE("Source Table" = FIELD("Source Table"));
+            TableRelation = "BET FN Fashion Doc Typ Assgd"."Attachment Type" where("Source Table" = field("Source Table"));
 
             trigger OnValidate()
             var
@@ -217,7 +217,7 @@ table 5232722 "BET FN Fashion Document"
         }
         field(20; "Attachment Type Description"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Attachment Type".Description WHERE(Code = FIELD("Attachment Type")));
+            CalcFormula = lookup("BET FN Attachment Type".Description where(Code = field("Attachment Type")));
             Caption = 'Attachment Type Description';
             Editable = false;
             FieldClass = FlowField;

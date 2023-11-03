@@ -10,7 +10,7 @@ page 5407517 "BET FN Scanpage Package Trkg"
     ModifyAllowed = false;
     PageType = CardPart;
     SourceTable = "Integer";
-    SourceTableView = WHERE(Number = CONST(1));
+    SourceTableView = where(Number = const(1));
 
     layout
     {

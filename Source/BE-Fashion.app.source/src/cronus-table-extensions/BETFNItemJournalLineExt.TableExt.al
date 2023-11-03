@@ -47,7 +47,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -64,7 +64,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = FIELD("BET FN Size Run"));
 
             trigger OnValidate()
             var
@@ -81,7 +81,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -541,9 +541,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = if ("Entry Type" = CONST(Purchase)) "BET FN Order Type".Code WHERE(Type = CONST(Purchase))
+            TableRelation = if ("Entry Type" = CONST(Purchase)) "BET FN Order Type".Code where(Type = CONST(Purchase))
             else
-            if ("Entry Type" = CONST(Sale)) "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            if ("Entry Type" = CONST(Sale)) "BET FN Order Type".Code where(Type = const(Sale));
         }
         field(5079368; "BET FN Discount Amount Gs LCY"; Decimal)
         {
@@ -669,7 +669,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             Caption = 'Zone Code';
             Editable = false;
             NotBlank = true;
-            TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"));
+            TableRelation = Zone.Code where("Location Code" = field("Location Code"));
         }
         field(5232658; "BET FN Item No 2"; Code[20])
         {
@@ -744,7 +744,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             Caption = 'New Zone Code';
             Editable = false;
             NotBlank = true;
-            TableRelation = Zone.Code WHERE("Location Code" = FIELD("New Location Code"));
+            TableRelation = Zone.Code where("Location Code" = field("New Location Code"));
         }
         #region FN LDIFF 
         field(5232680; "BET FN Origin Purchase Ord No"; Code[20])

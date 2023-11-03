@@ -22,13 +22,13 @@ table 5079348 "BET FN Sales Bonus Item"
         {
             DataClassification = CustomerContent;
             Caption = 'Code';
-            TableRelation = if (Type = CONST(Item)) Item
+            TableRelation = if (Type = const(Item)) Item
             else
-            if (Type = CONST(Brand)) "BET FN Brand"
+            if (Type = const(Brand)) "BET FN Brand"
             else
-            if (Type = CONST(Vendor)) Vendor
+            if (Type = const(Vendor)) Vendor
             else
-            if (Type = CONST("Sales Person")) "Salesperson/Purchaser";
+            if (Type = const("Sales Person")) "Salesperson/Purchaser";
 
             trigger OnValidate()
             begin
@@ -47,7 +47,7 @@ table 5079348 "BET FN Sales Bonus Item"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD(Code));
+            TableRelation = "Item Variant".Code where("Item No." = field(Code));
 
             trigger OnValidate()
             var
@@ -66,7 +66,7 @@ table 5079348 "BET FN Sales Bonus Item"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 27.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD(Code));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field(Code));
 
             trigger OnValidate()
             begin
@@ -77,7 +77,7 @@ table 5079348 "BET FN Sales Bonus Item"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD(Code));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field(Code));
 
             trigger OnValidate()
             begin
@@ -88,7 +88,7 @@ table 5079348 "BET FN Sales Bonus Item"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
 
             trigger OnValidate()
             begin
@@ -112,11 +112,11 @@ table 5079348 "BET FN Sales Bonus Item"
         {
             DataClassification = CustomerContent;
             Caption = 'Sub Code';
-            TableRelation = if (Subtype = CONST(Division)) "BET FN Division"
+            TableRelation = if (Subtype = const(Division)) "BET FN Division"
             else
-            if (Subtype = CONST("Main Waregroup")) "BET FN Main Waregroup"
+            if (Subtype = const("Main Waregroup")) "BET FN Main Waregroup"
             else
-            if (Subtype = CONST("Item Category")) "Item Category";
+            if (Subtype = const("Item Category")) "Item Category";
         }
         field(10; "Location Code"; Code[10])
         {
@@ -133,7 +133,7 @@ table 5079348 "BET FN Sales Bonus Item"
         field(13; "Bonus Amount"; Decimal)
         {
 
-            CalcFormula = Lookup("BET FN Sales Bonus".Amount WHERE(Code = FIELD("Bonus Code")));
+            CalcFormula = lookup("BET FN Sales Bonus".Amount where(Code = field("Bonus Code")));
             Caption = 'Bonus Amount';
             Editable = false;
             FieldClass = FlowField;
@@ -162,7 +162,7 @@ table 5079348 "BET FN Sales Bonus Item"
         }
         field(17; "Sales Bonus Type"; Enum "BET FN Sales Bonus Type")
         {
-            CalcFormula = Lookup("BET FN Sales Bonus"."Sales Bonus Type" WHERE(Code = FIELD("Bonus Code")));
+            CalcFormula = Lookup("BET FN Sales Bonus"."Sales Bonus Type" where(Code = field("Bonus Code")));
             Caption = 'Sales Bonus Type';
             Editable = false;
             FieldClass = FlowField;

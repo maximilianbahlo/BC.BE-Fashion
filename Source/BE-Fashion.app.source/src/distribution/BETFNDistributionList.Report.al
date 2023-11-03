@@ -14,7 +14,7 @@ report 5079310 "BET FN Distribution List"
     {
         dataitem(DistributionHeader; "BET FN Distribution Hdr Purch")
         {
-            DataItemTableView = SORTING("Allocation Type", "No.");
+            DataItemTableView = sorting("Allocation Type", "No.");
             RequestFilterFields = "Allocation Type", "No.";
             column(DistributionHeader_Description; Description)
             {
@@ -96,8 +96,8 @@ report 5079310 "BET FN Distribution List"
             }
             dataitem(DistributionLine; "BET FN Distribution Line Purch")
             {
-                DataItemLink = "Allocation Type" = FIELD("Allocation Type"), "Distribution No." = FIELD("No.");
-                DataItemTableView = SORTING("Allocation Type", "Distribution No.", "Line No.", "Line Type");
+                DataItemLink = "Allocation Type" = field("Allocation Type"), "Distribution No." = field("No.");
+                DataItemTableView = sorting("Allocation Type", "Distribution No.", "Line No.", "Line Type");
                 column(SizeLine_GT__Field_15_; SizeLine_GT."Field 15")
                 {
                 }

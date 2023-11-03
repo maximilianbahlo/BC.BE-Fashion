@@ -117,8 +117,8 @@ page 5079328 "BET FN Commission Calculation"
             {
                 ApplicationArea = All;
                 ShowFilter = false;
-                SubPageLink = "Document No." = FIELD("No.");
-                SubPageView = SORTING("Source Document Type", "Source Document No.", "Source Document Line No.");
+                SubPageLink = "Document No." = field("No.");
+                SubPageView = sorting("Source Document Type", "Source Document No.", "Source Document Line No.");
             }
         }
         area(factboxes)

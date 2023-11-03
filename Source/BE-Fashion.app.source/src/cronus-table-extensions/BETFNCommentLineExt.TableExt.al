@@ -15,29 +15,29 @@ tableextension 5407684 "BET FN Comment Line Ext" extends "Comment Line"
     {
         modify("No.")
         {
-            TableRelation = if ("Table Name" = CONST("G/L Account")) "G/L Account"
+            TableRelation = if ("Table Name" = const("G/L Account")) "G/L Account"
             else
-            if ("Table Name" = CONST(Customer)) Customer
+            if ("Table Name" = const(Customer)) Customer
             else
-            if ("Table Name" = CONST(Vendor)) Vendor
+            if ("Table Name" = const(Vendor)) Vendor
             else
-            if ("Table Name" = CONST(Item)) Item
+            if ("Table Name" = const(Item)) Item
             else
-            if ("Table Name" = CONST(Resource)) Resource
+            if ("Table Name" = const(Resource)) Resource
             else
-            if ("Table Name" = CONST(Job)) Job
+            if ("Table Name" = const(Job)) Job
             else
-            if ("Table Name" = CONST("Resource Group")) "Resource Group"
+            if ("Table Name" = const("Resource Group")) "Resource Group"
             else
-            if ("Table Name" = CONST("Bank Account")) "Bank Account"
+            if ("Table Name" = const("Bank Account")) "Bank Account"
             else
-            if ("Table Name" = CONST(Campaign)) Campaign
+            if ("Table Name" = const(Campaign)) Campaign
             else
-            if ("Table Name" = CONST("Fixed Asset")) "Fixed Asset"
+            if ("Table Name" = const("Fixed Asset")) "Fixed Asset"
             else
             if ("Table Name" = CONST(Insurance)) Insurance
             else
-            if ("Table Name" = CONST("IC Partner")) "IC Partner";
+            if ("Table Name" = const("IC Partner")) "IC Partner";
         }
         field(5079200; "BET FN Picking Document"; Boolean)
         {

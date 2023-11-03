@@ -30,7 +30,7 @@ table 5079446 "BET FN EDI Season Conversion"
         field(320; "Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No. internal")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No. internal")));
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;

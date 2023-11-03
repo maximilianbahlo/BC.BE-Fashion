@@ -388,15 +388,15 @@ page 5407529 "BET FN Customer Structure List"
             part(Control71017; "Customer Statistics FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Customer No.");
-                SubPageView = SORTING("No.");
+                SubPageLink = "No." = field("Customer No.");
+                SubPageView = sorting("No.");
                 Visible = true;
             }
             part(Control71016; "Customer Details FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Customer No.");
-                SubPageView = SORTING("No.");
+                SubPageLink = "No." = field("Customer No.");
+                SubPageView = sorting("No.");
             }
             systempart(Control71010; Links)
             {

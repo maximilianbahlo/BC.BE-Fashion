@@ -82,7 +82,7 @@ table 5079251 "BET FN Price Mgt Header"
         field(10; "Expected Reduction Amount"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Price Mgt Detail Line"."Exp. Reduction Amount" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Price Mgt Detail Line"."Exp. Reduction Amount" where("Document No." = field("No.")));
             Caption = 'Expected Reduction Amount';
             Editable = false;
             FieldClass = FlowField;
@@ -90,7 +90,7 @@ table 5079251 "BET FN Price Mgt Header"
         field(11; "Reduction Amount"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Price Mgt Detail Line"."Reduction Amount" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Price Mgt Detail Line"."Reduction Amount" where("Document No." = FIELD("No.")));
             Caption = 'Reduction Amount';
             Editable = false;
             FieldClass = FlowField;
@@ -98,7 +98,7 @@ table 5079251 "BET FN Price Mgt Header"
         field(12; "Expected Inventory Sales Value"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Price Mgt Detail Line"."Exp. Inventory Sales Value" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Price Mgt Detail Line"."Exp. Inventory Sales Value" where("Document No." = field("No.")));
             Caption = 'Inventory Sales Value';
             Editable = false;
             FieldClass = FlowField;
@@ -106,7 +106,7 @@ table 5079251 "BET FN Price Mgt Header"
         field(13; "Inventory Sales Value"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Price Mgt Detail Line"."Inventory Sales Value" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Price Mgt Detail Line"."Inventory Sales Value" where("Document No." = field("No.")));
             Caption = 'Gross Sales Amount before Reduction';
             Editable = false;
             FieldClass = FlowField;
@@ -214,7 +214,7 @@ table 5079251 "BET FN Price Mgt Header"
         }
         field(30; "Expected Quantity"; Decimal)
         {
-            CalcFormula = Sum("BET FN Price Mgt Detail Line"."Expected Quantity" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Price Mgt Detail Line"."Expected Quantity" where("Document No." = field("No.")));
             Caption = 'Expected Quantity';
             DecimalPlaces = 0 : 5;
             Editable = false;

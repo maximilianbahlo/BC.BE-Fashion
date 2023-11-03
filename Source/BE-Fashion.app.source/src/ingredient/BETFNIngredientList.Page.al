@@ -15,7 +15,7 @@ page 5232585 "BET FN Ingredient List"
     Editable = false;
     PageType = List;
     SourceTable = Item;
-    SourceTableView = WHERE("BET FN Ingredient" = CONST(true));
+    SourceTableView = where("BET FN Ingredient" = const(true));
     UsageCategory = Lists;
 
     layout
@@ -213,19 +213,19 @@ page 5232585 "BET FN Ingredient List"
             part(Control50001; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("No.");
-                SubPageView = SORTING("No.");
+                SubPageLink = "No." = field("No.");
+                SubPageView = sorting("No.");
             }
             part(Control5079262; "BET FN Model Assgd Colrs FactB")
             {
                 ApplicationArea = All;
-                SubPageLink = "Item No." = FIELD("No.");
+                SubPageLink = "Item No." = field("No.");
                 Visible = true;
             }
             part(Control5079260; "BET FN Model Variants FactB")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
                 Visible = true;
             }
             systempart(Control1905767507; Notes)
@@ -255,8 +255,8 @@ page 5232585 "BET FN Ingredient List"
                     ToolTip = 'Stockkeeping Units';
                     Image = SKU;
                     RunObject = Page "Stockkeeping Unit List";
-                    RunPageLink = "Item No." = FIELD("No.");
-                    RunPageView = SORTING("Item No.");
+                    RunPageLink = "Item No." = field("No.");
+                    RunPageView = sorting("Item No.");
                 }
                 action("&Bin Contents")
                 {
@@ -265,9 +265,9 @@ page 5232585 "BET FN Ingredient List"
                     ToolTip = 'Bin Contents';
                     Image = BinContent;
                     RunObject = Page "Bin Content";
-                    RunPageLink = "Item No." = FIELD("No."),
-                                  "Unit of Measure Code" = FIELD("Base Unit of Measure");
-                    RunPageView = SORTING("Item No.");
+                    RunPageLink = "Item No." = field("No."),
+                                  "Unit of Measure Code" = field("Base Unit of Measure");
+                    RunPageView = sorting("Item No.");
                 }
                 action("Co&mments")
                 {
@@ -276,8 +276,8 @@ page 5232585 "BET FN Ingredient List"
                     ToolTip = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Comment Sheet";
-                    RunPageLink = "Table Name" = CONST(Item),
-                                  "No." = FIELD("No.");
+                    RunPageLink = "Table Name" = const(Item),
+                                  "No." = field("No.");
                 }
                 group("E&ntries")
                 {
@@ -290,8 +290,8 @@ page 5232585 "BET FN Ingredient List"
                         ToolTip = 'Ledger Entries';
                         Image = ItemLedger;
                         RunObject = Page "Item Ledger Entries";
-                        RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.");
+                        RunPageLink = "Item No." = field("No.");
+                        RunPageView = sorting("Item No.");
                         ShortCutKey = 'Ctrl+F7';
                     }
                     action("&Reservation Entries")
@@ -301,9 +301,9 @@ page 5232585 "BET FN Ingredient List"
                         ToolTip = 'Reservation Entries';
                         Image = ReservationLedger;
                         RunObject = Page "Reservation Entries";
-                        RunPageLink = "Reservation Status" = CONST(Reservation),
-                                      "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Reservation Status", "Item No.", "Variant Code", "Location Code");
+                        RunPageLink = "Reservation Status" = const(Reservation),
+                                      "Item No." = field("No.");
+                        RunPageView = sorting("Reservation Status", "Item No.", "Variant Code", "Location Code");
                     }
                     action("&Phys. Inventory Ledger Entries")
                     {
@@ -312,8 +312,8 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Phys. Inventory Ledger Entries';
                         Image = PhysicalInventoryLedger;
                         RunObject = Page "Phys. Inventory Ledger Entries";
-                        RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.");
+                        RunPageLink = "Item No." = field("No.");
+                        RunPageView = sorting("Item No.");
                     }
                     action("&Value Entries")
                     {
@@ -322,8 +322,8 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Value Entries';
                         Image = ValueLedger;
                         RunObject = Page "Value Entries";
-                        RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.");
+                        RunPageLink = "Item No." = field("No.");
+                        RunPageView = sorting("Item No.");
                     }
                     action("Item &Tracking Entries")
                     {
@@ -388,13 +388,13 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Entry Statistics';
                         Image = EntryStatistics;
                         RunObject = Page "Item Entry Statistics";
-                        RunPageLink = "No." = FIELD("No."),
-                                      "Date Filter" = FIELD("Date Filter"),
-                                      "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
-                                      "Global Dimension 2 Filter" = FIELD("Global Dimension 2 Filter"),
-                                      "Location Filter" = FIELD("Location Filter"),
-                                      "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
-                                      "Variant Filter" = FIELD("Variant Filter");
+                        RunPageLink = "No." = field("No."),
+                                      "Date Filter" = field("Date Filter"),
+                                      "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
+                                      "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
+                                      "Location Filter" = field("Location Filter"),
+                                      "Drop Shipment Filter" = field("Drop Shipment Filter"),
+                                      "Variant Filter" = field("Variant Filter");
                     }
                     action("T&urnover")
                     {
@@ -403,12 +403,12 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Turnover';
                         Image = Turnover;
                         RunObject = Page "Item Turnover";
-                        RunPageLink = "No." = FIELD("No."),
-                                      "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
-                                      "Global Dimension 2 Filter" = FIELD("Global Dimension 2 Filter"),
-                                      "Location Filter" = FIELD("Location Filter"),
-                                      "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
-                                      "Variant Filter" = FIELD("Variant Filter");
+                        RunPageLink = "No." = field("No."),
+                                      "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
+                                      "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
+                                      "Location Filter" = field("Location Filter"),
+                                      "Drop Shipment Filter" = field("Drop Shipment Filter"),
+                                      "Variant Filter" = field("Variant Filter");
                     }
                 }
                 group(Inventory)
@@ -474,12 +474,12 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Period';
                         Image = ItemAvailabilitybyPeriod;
                         RunObject = Page "Item Availability by Periods";
-                        RunPageLink = "No." = FIELD("No."),
+                        RunPageLink = "No." = field("No."),
                                       "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
-                                      "Global Dimension 2 Filter" = FIELD("Global Dimension 2 Filter"),
-                                      "Location Filter" = FIELD("Location Filter"),
-                                      "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
-                                      "Variant Filter" = FIELD("Variant Filter");
+                                      "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
+                                      "Location Filter" = field("Location Filter"),
+                                      "Drop Shipment Filter" = field("Drop Shipment Filter"),
+                                      "Variant Filter" = field("Variant Filter");
                     }
                     action(Variant)
                     {
@@ -488,11 +488,11 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Variant';
                         Image = ItemAvailability;
                         RunObject = Page "Item Availability by Variant";
-                        RunPageLink = "No." = FIELD("No."),
-                                      "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
-                                      "Global Dimension 2 Filter" = FIELD("Global Dimension 2 Filter"),
-                                      "Location Filter" = FIELD("Location Filter"),
-                                      "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
+                        RunPageLink = "No." = field("No."),
+                                      "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
+                                      "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
+                                      "Location Filter" = field("Location Filter"),
+                                      "Drop Shipment Filter" = field("Drop Shipment Filter"),
                                       "Variant Filter" = FIELD("Variant Filter");
                     }
                     action(Location)
@@ -502,12 +502,12 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Location';
                         Image = ItemAvailbyLoc;
                         RunObject = Page "Item Availability by Location";
-                        RunPageLink = "No." = FIELD("No."),
-                                      "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
-                                      "Global Dimension 2 Filter" = FIELD("Global Dimension 2 Filter"),
-                                      "Location Filter" = FIELD("Location Filter"),
-                                      "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
-                                      "Variant Filter" = FIELD("Variant Filter");
+                        RunPageLink = "No." = field("No."),
+                                      "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
+                                      "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
+                                      "Location Filter" = field("Location Filter"),
+                                      "Drop Shipment Filter" = field("Drop Shipment Filter"),
+                                      "Variant Filter" = field("Variant Filter");
                     }
                     action("Item Availibilitymatrix")
                     {
@@ -537,7 +537,7 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Colours';
                         Image = Category;
                         RunObject = Page "BET FN Assigned Colours";
-                        RunPageLink = "Item No." = FIELD("No.");
+                        RunPageLink = "Item No." = field("No.");
                     }
                     action("Size Runs")
                     {
@@ -546,7 +546,7 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Size Runs';
                         Image = ShowMatrix;
                         RunObject = Page "BET FN Assigned Size Runs";
-                        RunPageLink = "Item No." = FIELD("No.");
+                        RunPageLink = "Item No." = field("No.");
                     }
                     action(EAN)
                     {
@@ -555,8 +555,8 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'EAN';
                         Image = BarCode;
                         RunObject = Page "BET FN EAN List";
-                        RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.");
+                        RunPageLink = "Item No." = field("No.");
+                        RunPageView = sorting("Item No.");
                     }
                     action(Dimensions)
                     {
@@ -565,8 +565,8 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Dimensions';
                         Image = Dimensions;
                         RunObject = Page "Default Dimensions";
-                        RunPageLink = "Table ID" = CONST(27),
-                                      "No." = FIELD("No.");
+                        RunPageLink = "Table ID" = const(27),
+                                      "No." = field("No.");
                         ShortCutKey = 'Shift+Ctrl+D';
                     }
                     action("&Picture")
@@ -576,13 +576,13 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Picture';
                         Image = Picture;
                         RunObject = Page "BET FN Item Picture Part";
-                        RunPageLink = "No." = FIELD("No."),
-                                      "Date Filter" = FIELD("Date Filter"),
-                                      "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
-                                      "Global Dimension 2 Filter" = FIELD("Global Dimension 2 Filter"),
-                                      "Location Filter" = FIELD("Location Filter"),
-                                      "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
-                                      "Variant Filter" = FIELD("Variant Filter");
+                        RunPageLink = "No." = field("No."),
+                                      "Date Filter" = field("Date Filter"),
+                                      "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
+                                      "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
+                                      "Location Filter" = field("Location Filter"),
+                                      "Drop Shipment Filter" = field("Drop Shipment Filter"),
+                                      "Variant Filter" = field("Variant Filter");
                     }
                     action("Keep in Stock Quantities")
                     {
@@ -591,8 +591,8 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Keep in Stock Quantities';
                         Image = SKU;
                         RunObject = Page "BET FN Keep In Stock Qty Lt";
-                        RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.", "Variant Code", "Location Code", "Starting Date");
+                        RunPageLink = "Item No." = field("No.");
+                        RunPageView = sorting("Item No.", "Variant Code", "Location Code", "Starting Date");
                     }
                     action("&Units of Measure")
                     {
@@ -601,7 +601,7 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Units of Measure';
                         Image = UnitOfMeasure;
                         RunObject = Page "Item Units of Measure";
-                        RunPageLink = "Item No." = FIELD("No.");
+                        RunPageLink = "Item No." = field("No.");
                     }
                     action("Va&riants")
                     {
@@ -610,7 +610,7 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Item Variants';
                         Image = ItemVariant;
                         RunObject = Page "Item Variants";
-                        RunPageLink = "Item No." = FIELD("No.");
+                        RunPageLink = "Item No." = field("No.");
                     }
                     action(Identifiers)
                     {
@@ -619,8 +619,8 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Identifiers';
                         Image = BarCode;
                         RunObject = Page "Item Identifiers";
-                        RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.", "Variant Code", "Unit of Measure Code");
+                        RunPageLink = "Item No." = field("No.");
+                        RunPageView = sorting("Item No.", "Variant Code", "Unit of Measure Code");
                     }
                     action("Item Refe&rences")
                     {
@@ -639,8 +639,8 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Substitutions';
                         Image = ItemSubstitution;
                         RunObject = Page "Item Substitution Entry";
-                        RunPageLink = Type = CONST(Item),
-                                      "No." = FIELD("No.");
+                        RunPageLink = Type = const(Item),
+                                      "No." = field("No.");
                     }
                     action("Nonstoc&k Items")
                     {
@@ -657,7 +657,7 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Translations';
                         Image = Translations;
                         RunObject = Page "Item Translations";
-                        RunPageLink = "Item No." = FIELD("No.");
+                        RunPageLink = "Item No." = field("No.");
                     }
                     action(AdvancedTexts)
                     {
@@ -706,7 +706,7 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Bill of Materials';
                         Image = BOM;
                         RunObject = Page "Assembly BOM";
-                        RunPageLink = "Parent Item No." = FIELD("No.");
+                        RunPageLink = "Parent Item No." = field("No.");
                     }
                     action("Where-Used List")
                     {
@@ -715,9 +715,9 @@ page 5232585 "BET FN Ingredient List"
                         Tooltip = 'Where-Used List';
                         Image = Track;
                         RunObject = Page "Where-Used List";
-                        RunPageLink = Type = CONST(Item),
-                                      "No." = FIELD("No.");
-                        RunPageView = SORTING(Type, "No.");
+                        RunPageLink = Type = const(Item),
+                                      "No." = field("No.");
+                        RunPageView = sorting(Type, "No.");
                     }
                 }
                 group("Manufa&cturing")
@@ -765,8 +765,8 @@ page 5232585 "BET FN Ingredient List"
                     Tooltip = 'Vendors';
                     Image = Vendor;
                     RunObject = Page "Item Vendor Catalog";
-                    RunPageLink = "Item No." = FIELD("No.");
-                    RunPageView = SORTING("Item No.");
+                    RunPageLink = "Item No." = field("No.");
+                    RunPageView = sorting("Item No.");
                 }
                 action(PurchPriceLists)
                 {
@@ -809,9 +809,9 @@ page 5232585 "BET FN Ingredient List"
                     Tooltip = 'Purchase Orders';
                     Image = Document;
                     RunObject = Page "Purchase Orders";
-                    RunPageLink = Type = CONST(Item),
-                                  "No." = FIELD("No.");
-                    RunPageView = SORTING("Document Type", Type, "No.");
+                    RunPageLink = Type = const(Item),
+                                  "No." = field("No.");
+                    RunPageView = sorting("Document Type", Type, "No.");
                 }
                 action(Shipments)
                 {
@@ -820,8 +820,8 @@ page 5232585 "BET FN Ingredient List"
                     Tooltip = 'Shipments';
                     Image = ShipmentLines;
                     RunObject = Page "Posted Purchase Receipt Lines";
-                    RunPageLink = Type = CONST(Item),
-                                  "No." = FIELD("No.");
+                    RunPageLink = Type = const(Item),
+                                  "No." = field("No.");
                 }
                 action(Invoices)
                 {
@@ -830,8 +830,8 @@ page 5232585 "BET FN Ingredient List"
                     Tooltip = 'Invoices';
                     Image = PostedVendorBill;
                     RunObject = Page "Posted Purchase Invoice Lines";
-                    RunPageLink = Type = CONST(Item),
-                                  "No." = FIELD("No.");
+                    RunPageLink = Type = const(Item),
+                                  "No." = field("No.");
                 }
                 action("Return Orders")
                 {
@@ -840,9 +840,9 @@ page 5232585 "BET FN Ingredient List"
                     ToolTip = 'Open the list of ongoing return orders.';
                     Image = ReturnOrder;
                     RunObject = Page "Purchase Return Orders";
-                    RunPageLink = Type = CONST(Item),
-                                  "No." = FIELD("No.");
-                    RunPageView = SORTING("Document Type", Type, "No.");
+                    RunPageLink = Type = const(Item),
+                                  "No." = field("No.");
+                    RunPageView = sorting("Document Type", Type, "No.");
                     Visible = false;
                 }
                 action("Credit Memos")
@@ -852,7 +852,7 @@ page 5232585 "BET FN Ingredient List"
                     Tooltip = 'Credit Memos';
                     Image = PostedCreditMemo;
                     RunObject = Page "Posted Purchase Cr. Memo Lines";
-                    RunPageLink = Type = CONST(Item),
+                    RunPageLink = Type = const(Item),
                                   "No." = FIELD("No.");
                 }
             }

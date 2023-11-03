@@ -1144,8 +1144,8 @@ page 5079419 "BET FN Prod BOM Size Matrix"
             part(Control5079202; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Model No.");
-                SubPageView = SORTING("No.");
+                SubPageLink = "No." = field("Model No.");
+                SubPageView = sorting("No.");
             }
             systempart(Control5079201; Links)
             {

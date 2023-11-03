@@ -19,7 +19,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
     {
         dataitem("Posted Whse. Receipt Header"; "Posted Whse. Receipt Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.";
             column(No_PostedWhseRcpHeader; "No.")
             {
@@ -27,7 +27,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
             }
             dataitem(SendHeaderFields; "Integer")
             {
-                DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                DataItemTableView = sorting(Number) where(Number = const(1));
                 column(CompanyName; CompanyName())
                 {
                 }
@@ -51,8 +51,8 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
             }
             dataitem("Warehouse Comment Line"; "Warehouse Comment Line")
             {
-                DataItemLink = "No." = FIELD("No.");
-                DataItemTableView = SORTING("Table Name", Type, "No.", "Line No.") WHERE("Table Name" = CONST("Posted Whse. Receipt"), Type = CONST(" "));
+                DataItemLink = "No." = field("No.");
+                DataItemTableView = sorting("Table Name", Type, "No.", "Line No.") where("Table Name" = const("Posted Whse. Receipt"), Type = const(" "));
                 column(LineNo_WarehouseCommentLine; "Line No.")
                 {
                 }
@@ -64,7 +64,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
             {
                 DataItemLink = "No." = FIELD("No.");
                 DataItemLinkReference = "Posted Whse. Receipt Header";
-                DataItemTableView = SORTING("No.", "Line No.");
+                DataItemTableView = sorting("No.", "Line No.");
                 column(LineNo_PostedWhseReceiptLine; "Line No.")
                 {
                 }
@@ -145,7 +145,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
             }
             dataitem("Print Matrix Loop"; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.")
                 {
                 }
@@ -424,7 +424,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
                 }
                 dataitem("Print Matrix Entry Loop"; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(Number_PrintMatrixEntryLoop; Number)
                     {
                     }

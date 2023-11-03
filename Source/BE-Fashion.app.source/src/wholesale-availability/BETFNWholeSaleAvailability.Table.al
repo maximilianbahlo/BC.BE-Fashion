@@ -23,14 +23,14 @@ table 5079306 "BET FN Whole Sale Availability"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(3; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(4; "Line Type"; Option)
         {
@@ -78,7 +78,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(13; "Item No. 2 FlowField"; Code[20])
         {
 
-            CalcFormula = Lookup(Item."No. 2" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."No. 2" where("No." = field("Item No.")));
             Caption = 'Item No. 2';
             Editable = false;
             FieldClass = FlowField;
@@ -495,11 +495,11 @@ table 5079306 "BET FN Whole Sale Availability"
         {
             DataClassification = CustomerContent;
             Caption = 'Destination No.';
-            TableRelation = if ("Destination Type" = CONST(Customer)) Customer."No."
+            TableRelation = if ("Destination Type" = const(Customer)) Customer."No."
             else
-            if ("Destination Type" = CONST(Vendor)) Vendor."No."
+            if ("Destination Type" = const(Vendor)) Vendor."No."
             else
-            if ("Destination Type" = CONST(Location)) Location.Code;
+            if ("Destination Type" = const(Location)) Location.Code;
         }
         field(1001; "Item No. Filter"; Code[50])
         {

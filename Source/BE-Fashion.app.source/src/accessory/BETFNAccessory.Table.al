@@ -49,7 +49,7 @@ table 5138701 "BET FN Accessory"
         field(5; "Producer Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD(Producer)));
+            CalcFormula = lookup(Vendor.Name where("No." = field(Producer)));
             Caption = 'Producer Name';
             Editable = false;
             FieldClass = FlowField;
@@ -74,8 +74,8 @@ table 5138701 "BET FN Accessory"
         field(13; "Nos. Description Lines"; Integer)
         {
 
-            CalcFormula = Count("BET FN Material Description" WHERE("Source Code" = FIELD(Code),
-                                                              Type = CONST(Accessoire)));
+            CalcFormula = count("BET FN Material Description" where("Source Code" = field(Code),
+                                                              Type = const(Accessoire)));
             Caption = 'Nos. Description Lines';
             Editable = false;
             FieldClass = FlowField;

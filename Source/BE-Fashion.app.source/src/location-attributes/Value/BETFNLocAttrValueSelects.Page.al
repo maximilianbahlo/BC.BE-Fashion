@@ -19,7 +19,7 @@ page 5079397 "BET FN Loc Attr Value Selects"
                     ApplicationArea = Basic, Suite;
                     AssistEdit = false;
                     Caption = 'Attribute';
-                    TableRelation = "BET FN Location Attribute".Name WHERE(Blocked = CONST(false));
+                    TableRelation = "BET FN Location Attribute".Name where(Blocked = const(false));
                     ToolTip = 'Specifies the Location attribute.';
 
                     trigger OnValidate()
@@ -55,8 +55,8 @@ page 5079397 "BET FN Loc Attr Value Selects"
                 {
                     ApplicationArea = Basic, Suite;
                     Caption = 'Value';
-                    TableRelation = if ("Attribute Type" = CONST(Option)) "BET FN Loc Attr Value".Value WHERE("Attribute ID" = FIELD("Attribute ID"),
-                                                                                                                Blocked = CONST(false));
+                    TableRelation = if ("Attribute Type" = const(Option)) "BET FN Loc Attr Value".Value where("Attribute ID" = field("Attribute ID"),
+                                                                                                                Blocked = const(false));
                     ToolTip = 'Specifies the value of the Location attribute.';
 
                     trigger OnValidate()

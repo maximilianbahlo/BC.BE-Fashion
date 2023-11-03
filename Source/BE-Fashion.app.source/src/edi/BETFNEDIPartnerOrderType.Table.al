@@ -28,7 +28,7 @@ table 5407707 "BET FN EDI Partner Order Type"
             DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
-            TableRelation = "BET FN Order Type".Code WHERE(Type = FIELD("Order Type"));
+            TableRelation = "BET FN Order Type".Code where(Type = field("Order Type"));
         }
         field(5; "OUT ORDERS Code"; Code[3])
         {

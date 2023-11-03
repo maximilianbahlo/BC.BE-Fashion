@@ -192,8 +192,8 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Location Price Group';
-            TableRelation = "Customer Price Group".Code WHERE("BET FN Currency Code" = FILTER(= ''),
-                                                               "Price Includes VAT" = CONST(true));
+            TableRelation = "Customer Price Group".Code where("BET FN Currency Code" = filter(= ''),
+                                                               "Price Includes VAT" = const(true));
         }
         field(5079352; "BET FN Posting Not Allowed"; Boolean)
         {
@@ -203,7 +203,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         field(5079377; "BET FN Replenished Quantity"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Replenishment Line".Quantity WHERE("Location Code" = FIELD(Code)));
+            CalcFormula = sum("BET FN Replenishment Line".Quantity where("Location Code" = field(Code)));
             Caption = 'Replenished Qty.';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -212,13 +212,13 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         field(5079378; "BET FN Sales Quantity"; Decimal)
         {
 
-            CalcFormula = - Sum("Item Ledger Entry".Quantity WHERE("Location Code" = FIELD(Code),
-                                                                   "Posting Date" = FIELD("BET FN Date Filter"),
+            CalcFormula = - sum("Item Ledger Entry".Quantity where("Location Code" = field(Code),
+                                                                   "Posting Date" = field("BET FN Date Filter"),
                                                                    "Item Category Code" = FIELD("BET FN Item Category Filter"),
-                                                                   "BET FN Colour" = FIELD("BET FN Colour Filter"),
-                                                                   "BET FN Size Run" = FIELD("BET FN Size Run Filter"),
-                                                                   "BET FN Size" = FIELD("BET FN Size Filter"),
-                                                                   "Entry Type" = CONST(Sale)));
+                                                                   "BET FN Colour" = field("BET FN Colour Filter"),
+                                                                   "BET FN Size Run" = field("BET FN Size Run Filter"),
+                                                                   "BET FN Size" = field("BET FN Size Filter"),
+                                                                   "Entry Type" = const(Sale)));
             Caption = 'Sales (Quantity)';
             Editable = false;
             FieldClass = FlowField;
@@ -272,7 +272,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Advice Default Target Location';
-            TableRelation = Location.Code WHERE("BET FN Advice Location" = CONST(false));
+            TableRelation = Location.Code where("BET FN Advice Location" = const(false));
 
             trigger OnValidate()
             var
@@ -311,8 +311,8 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         field(5079401; "BET FN No Of GLN"; Integer)
         {
 
-            CalcFormula = Count("BET FN GLN Participants" WHERE("Source Type" = FILTER(Location),
-                                                          "Source No." = FIELD(Code)));
+            CalcFormula = count("BET FN GLN Participants" where("Source Type" = filter(Location),
+                                                          "Source No." = field(Code)));
             Caption = 'No. of GLNs';
             Editable = false;
             FieldClass = FlowField;
@@ -364,7 +364,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Shipping Agent Service Code';
-            TableRelation = "Shipping Agent Services".Code WHERE("Shipping Agent Code" = FIELD("BET FN Shipping Agent Code"));
+            TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("BET FN Shipping Agent Code"));
         }
         field(5079405; "BET FN No Check Unit Cost Nec"; Boolean)
         {
@@ -385,7 +385,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             DataClassification = CustomerContent;
             CaptionClass = '1,1,1';
             Caption = 'Global Dimension 1 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
 
             trigger OnValidate()
             var
@@ -399,7 +399,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             DataClassification = CustomerContent;
             CaptionClass = '1,1,2';
             Caption = 'Global Dimension 2 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
 
             trigger OnValidate()
             var
@@ -437,13 +437,13 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Purchase Return Bin Code';
-            TableRelation = Bin.Code WHERE("Location Code" = FIELD(Code));
+            TableRelation = Bin.Code where("Location Code" = field(Code));
         }
         field(5232651; "BET FN Sales Return Bin Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Sales Return Bin Code';
-            TableRelation = Bin.Code WHERE("Location Code" = FIELD(Code));
+            TableRelation = Bin.Code where("Location Code" = field(Code));
         }
         field(5232684; "BET FN Avail Loc Gr Pos Trans"; Code[10])
         {
@@ -571,7 +571,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = '2 St. Multip. Pick from Zone';
-            TableRelation = Zone.Code WHERE("Location Code" = FIELD(Code));
+            TableRelation = Zone.Code where("Location Code" = field(Code));
             ObsoleteState = Removed;
             ObsoleteReason = 'Removed';
             ObsoleteTag = '23.0';
@@ -586,7 +586,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Buy-from Vendor No.';
-            TableRelation = Vendor WHERE(Blocked = CONST(" "));
+            TableRelation = Vendor where(Blocked = const(" "));
 
             trigger OnValidate()
             var
@@ -629,7 +629,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         }
         field(5232707; "BET FN Area Name"; Text[50])
         {
-            CalcFormula = Lookup(Area.Text WHERE(Code = FIELD("BET FN Area")));
+            CalcFormula = lookup(Area.Text where(Code = field("BET FN Area")));
             Caption = 'Area Name';
             Editable = false;
             FieldClass = FlowField;

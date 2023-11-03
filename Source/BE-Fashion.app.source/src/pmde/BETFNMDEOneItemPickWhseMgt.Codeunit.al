@@ -218,7 +218,7 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
     var
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
     begin
-        If not BETFNMDEGeneralMgt.CheckScanValueFormat(Value, ErrorText) then
+        if not BETFNMDEGeneralMgt.CheckScanValueFormat(Value, ErrorText) then
             exit(false);
 
         BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(Value);

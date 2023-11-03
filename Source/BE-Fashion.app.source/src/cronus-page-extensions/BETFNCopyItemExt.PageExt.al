@@ -105,7 +105,7 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
                 ApplicationArea = All;
                 Editable = false;
                 Enabled = true;
-                SubPageLink = "Item No." = FIELD("Source Item No.");
+                SubPageLink = "Item No." = field("Source Item No.");
                 Caption = 'Item Variant Selection';
                 ShowFilter = true;
             }

@@ -482,7 +482,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         ReturnValue: Code[20];
     begin
         OnBeforeCollectWhseShipmentsForMultiPicking(PickingCarriageHeader_PT, LocationCode_P, ReturnValue, IsHandled);
-        If IsHandled then
+        if IsHandled then
             exit(ReturnValue);
         //Am Status WA Picking Typ, wird erkannt, ob ein WA Multi ist oder nicht
         //Der Status kann manuell bzw. wird noch automatisch bei Freigabe gerechnet anhand Parameter
@@ -773,7 +773,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
     begin
-        If not BETFNMDEGeneralMgtGlobal.CheckScanValueFormat(Value, ErrorText) then
+        if not BETFNMDEGeneralMgtGlobal.CheckScanValueFormat(Value, ErrorText) then
             exit(false);
 
         BETFNMDEScannedValue := BETFNMDEGeneralMgtGlobal.WhatIsScanned(Value);

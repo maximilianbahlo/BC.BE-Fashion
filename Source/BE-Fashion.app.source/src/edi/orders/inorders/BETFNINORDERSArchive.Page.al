@@ -146,8 +146,8 @@ page 5407784 "BET FN IN ORDERS Archive"
             part(Control59; "BET FN IN ORDERS Archive Subp")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
-                SubPageView = SORTING("Document No.", "Line No.");
+                SubPageLink = "Document No." = field("No.");
+                SubPageView = sorting("Document No.", "Line No.");
             }
             group("Header Data")
             {

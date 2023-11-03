@@ -15,7 +15,7 @@ report 5232714 "BET FN Picking Proposal Presel"
     {
         dataitem("Picking Proposal Pres. Filter"; "BET FN Picking Prpsl Pres Fltr")
         {
-            DataItemTableView = SORTING("Picking Proposal No.");
+            DataItemTableView = sorting("Picking Proposal No.");
             RequestFilterFields = "Shipment Date", "Order Season", "Item No.", "Item No. 2", Colour, "Size Run", Size, "Location Code", "Sales Document No.", "Sell-to Customer No.",
                                   "Customer Group", "Ship-to Country/Region Code", "Shipping Agent Code", "Order Type (variable)", "Currency Code", "Final Customer No.",
                                   "Final Sales Order No.";

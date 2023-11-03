@@ -47,15 +47,15 @@ table 5232582 "BET FN PDM Cue"
         }
         field(51; "Warehouse Receipts"; Integer)
         {
-            CalcFormula = Count("Warehouse Receipt Header" WHERE("Location Code" = FIELD("Location Filter")));
+            CalcFormula = count("Warehouse Receipt Header" where("Location Code" = field("Location Filter")));
             Caption = 'Warehouse Receipts';
             Editable = false;
             FieldClass = FlowField;
         }
         field(62; "Not Relased QC Documents"; Integer)
         {
-            CalcFormula = Count("BET FN Quality Check Header" WHERE("QM Released (Yes/No)" = CONST(false),
-                                                              Finished = CONST(false)));
+            CalcFormula = count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(false),
+                                                              Finished = const(false)));
             Caption = 'Not Relased QC Documents';
             Description = 'BEDAV SF 30.05.16';
             Editable = false;
@@ -63,8 +63,8 @@ table 5232582 "BET FN PDM Cue"
         }
         field(63; "Not Finished QC Documents"; Integer)
         {
-            CalcFormula = Count("BET FN Quality Check Header" WHERE("QM Released (Yes/No)" = CONST(true),
-                                                              Finished = CONST(false)));
+            CalcFormula = Count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(true),
+                                                              Finished = const(false)));
             Caption = 'Not Finished QC Documents';
             Description = 'BEDAV SF 30.05.16';
             Editable = false;
@@ -72,8 +72,8 @@ table 5232582 "BET FN PDM Cue"
         }
         field(100; "Models - All"; Integer)
         {
-            CalcFormula = Count(Item WHERE("BET FN Ingredient" = CONST(false),
-                                            "BET FN Item Type" = CONST(Production)));
+            CalcFormula = count(Item where("BET FN Ingredient" = const(false),
+                                            "BET FN Item Type" = const(Production)));
             Caption = 'Models - All';
             Description = 'BEDAV USC 13.07.16';
             Editable = false;
@@ -81,7 +81,7 @@ table 5232582 "BET FN PDM Cue"
         }
         field(101; "Ingredients - All"; Integer)
         {
-            CalcFormula = Count(Item WHERE("BET FN Ingredient" = CONST(true)));
+            CalcFormula = count(Item where("BET FN Ingredient" = const(true)));
             Caption = 'Ingredients - All';
             Description = 'BEDAV USC 13.07.16';
             Editable = false;
@@ -89,7 +89,7 @@ table 5232582 "BET FN PDM Cue"
         }
         field(102; "Production BOM - All"; Integer)
         {
-            CalcFormula = Count("Production BOM Header");
+            CalcFormula = count("Production BOM Header");
             Caption = 'Production BOM - All';
             Description = 'BEDAV USC 13.07.16';
             Editable = false;
@@ -97,7 +97,7 @@ table 5232582 "BET FN PDM Cue"
         }
         field(103; "Calculations - All"; Integer)
         {
-            CalcFormula = Count("BET FN Calculation Header");
+            CalcFormula = count("BET FN Calculation Header");
             Caption = 'Calculations - All';
             Description = 'BEDAV USC 13.07.16';
             Editable = false;
@@ -105,7 +105,7 @@ table 5232582 "BET FN PDM Cue"
         }
         field(104; "Sample Orders"; Integer)
         {
-            CalcFormula = Count("Purchase Header" WHERE("BET FN Order Type Variable" = CONST('SAMPLE')));
+            CalcFormula = count("Purchase Header" where("BET FN Order Type Variable" = const('SAMPLE')));
             Caption = 'Sample Orders';
             Description = 'BEDAV USC 13.07.16';
             Editable = false;
@@ -113,7 +113,7 @@ table 5232582 "BET FN PDM Cue"
         }
         field(105; "QC Documents All"; Integer)
         {
-            CalcFormula = Count("BET FN Quality Check Header");
+            CalcFormula = count("BET FN Quality Check Header");
             Caption = 'QC Documents - All';
             Description = 'BEDAV USC 13.07.16';
             Editable = false;
@@ -121,8 +121,8 @@ table 5232582 "BET FN PDM Cue"
         }
         field(106; "Model Procedure Tasks open"; Integer)
         {
-            CalcFormula = Count("BET FN Model Procedure Line" WHERE("Item No." = FILTER(<> ''),
-                                                              Status = CONST(Open),
+            CalcFormula = count("BET FN Model Procedure Line" where("Item No." = filter(<> ''),
+                                                              Status = const(Open),
                                                               Responsibility = field("Salesperson Filter")));
             Caption = 'Model Procedure Tasks - Open';
             Description = 'BEDAV USC 13.07.16';
@@ -131,27 +131,27 @@ table 5232582 "BET FN PDM Cue"
         }
         field(107; "Models - Sale"; Integer)
         {
-            CalcFormula = Count(Item WHERE("BET FN Ingredient" = CONST(false),
-                                           "BET FN Item Type" = CONST(Production),
-                                           "BET FN Model Status" = CONST(Sale)));
+            CalcFormula = Count(Item where("BET FN Ingredient" = const(false),
+                                           "BET FN Item Type" = const(Production),
+                                           "BET FN Model Status" = const(Sale)));
             Caption = 'Models - Sale';
             Editable = false;
             FieldClass = FlowField;
         }
         field(108; "Models - Preparation"; Integer)
         {
-            CalcFormula = Count(Item WHERE("BET FN Ingredient" = CONST(false),
-                                           "BET FN Item Type" = CONST(Production),
-                                           "BET FN Model Status" = CONST(Preparation)));
+            CalcFormula = count(Item where("BET FN Ingredient" = const(false),
+                                           "BET FN Item Type" = const(Production),
+                                           "BET FN Model Status" = const(Preparation)));
             Caption = 'Models - Preparation';
             Editable = false;
             FieldClass = FlowField;
         }
         field(109; "Models - Production"; Integer)
         {
-            CalcFormula = Count(Item WHERE("BET FN Ingredient" = CONST(false),
-                                           "BET FN Item Type" = CONST(Production),
-                                           "BET FN Model Status" = CONST(Production)));
+            CalcFormula = count(Item where("BET FN Ingredient" = const(false),
+                                           "BET FN Item Type" = const(Production),
+                                           "BET FN Model Status" = const(Production)));
             Caption = 'Models - Production';
             Editable = false;
             FieldClass = FlowField;

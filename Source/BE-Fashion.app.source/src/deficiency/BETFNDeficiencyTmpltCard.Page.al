@@ -42,7 +42,7 @@ page 5594093 "BET FN Deficiency Tmplt Card"
             {
                 ApplicationArea = All;
                 Caption = 'Lines';
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
         }
         area(factboxes)

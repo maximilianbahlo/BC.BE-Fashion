@@ -20,14 +20,14 @@ tableextension 5232676 "BET FN Job Queue Entry Ext" extends "Job Queue Entry"
             DataClassification = CustomerContent;
             Caption = 'Error Notification';
             Description = 'FN NOT';
-            TableRelation = "BET FN Notification Use Setup".Code WHERE("Type of Use" = CONST("Job Queue"));
+            TableRelation = "BET FN Notification Use Setup".Code where("Type of Use" = const("Job Queue"));
         }
         field(5079301; "BET FN Success Notification"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Success Notification';
             Description = 'FN NOT';
-            TableRelation = "BET FN Notification Use Setup".Code WHERE("Type of Use" = CONST("Job Queue"));
+            TableRelation = "BET FN Notification Use Setup".Code where("Type of Use" = const("Job Queue"));
         }
         field(5079302; "BET FN Next Start Calculation"; DateFormula)
         {

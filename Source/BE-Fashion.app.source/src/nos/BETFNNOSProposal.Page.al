@@ -75,7 +75,7 @@ page 5079374 "BET FN NOS Proposal"
             part(Zeilen; "BET FN NOS Proposal Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
         }
     }

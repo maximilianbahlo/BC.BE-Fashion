@@ -131,8 +131,8 @@ table 5079258 "BET FN Posted Price Mgt Ln"
         field(50; "Expected Quantity"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Posted Price Mgt Dtl Ln"."Expected Quantity" WHERE("Document No." = FIELD("Document No."),
-                                                                                        "Line No." = FIELD("Line No.")));
+            CalcFormula = sum("BET FN Posted Price Mgt Dtl Ln"."Expected Quantity" where("Document No." = field("Document No."),
+                                                                                        "Line No." = field("Line No.")));
             Caption = 'Expected Quantity';
             Editable = false;
             FieldClass = FlowField;
@@ -140,8 +140,8 @@ table 5079258 "BET FN Posted Price Mgt Ln"
         field(51; "Exp. Inventory Sales Value"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Posted Price Mgt Dtl Ln"."Exp. Inventory Sales Value" WHERE("Document No." = FIELD("Document No."),
-                                                                                                 "Line No." = FIELD("Line No.")));
+            CalcFormula = sum("BET FN Posted Price Mgt Dtl Ln"."Exp. Inventory Sales Value" where("Document No." = field("Document No."),
+                                                                                                 "Line No." = field("Line No.")));
             Caption = 'Exp. Inventory Sales Value';
             Editable = false;
             FieldClass = FlowField;
@@ -149,8 +149,8 @@ table 5079258 "BET FN Posted Price Mgt Ln"
         field(52; "Exp. New Inventory Sales Value"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Posted Price Mgt Dtl Ln"."Exp. New Inventory Sales Value" WHERE("Document No." = FIELD("Document No."),
-                                                                                                     "Line No." = FIELD("Line No.")));
+            CalcFormula = sum("BET FN Posted Price Mgt Dtl Ln"."Exp. New Inventory Sales Value" where("Document No." = field("Document No."),
+                                                                                                     "Line No." = field("Line No.")));
             Caption = 'Exp. New Inventory Sales Value';
             Editable = false;
             FieldClass = FlowField;
@@ -158,8 +158,8 @@ table 5079258 "BET FN Posted Price Mgt Ln"
         field(53; "Exp. Reduction Amount"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Posted Price Mgt Dtl Ln"."Exp. Reduction Amount" WHERE("Document No." = FIELD("Document No."),
-                                                                                            "Line No." = FIELD("Line No.")));
+            CalcFormula = sum("BET FN Posted Price Mgt Dtl Ln"."Exp. Reduction Amount" where("Document No." = field("Document No."),
+                                                                                            "Line No." = field("Line No.")));
             Caption = 'Exp. Reduction Amount';
             Editable = false;
             FieldClass = FlowField;
@@ -167,8 +167,8 @@ table 5079258 "BET FN Posted Price Mgt Ln"
         field(60; "Inventory Sales Value"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Posted Price Mgt Dtl Ln"."Inventory Sales Value" WHERE("Document No." = FIELD("Document No."),
-                                                                                            "Line No." = FIELD("Line No.")));
+            CalcFormula = sum("BET FN Posted Price Mgt Dtl Ln"."Inventory Sales Value" where("Document No." = field("Document No."),
+                                                                                            "Line No." = field("Line No.")));
             Caption = 'Inventory Sales Value';
             Editable = false;
             FieldClass = FlowField;
@@ -176,8 +176,8 @@ table 5079258 "BET FN Posted Price Mgt Ln"
         field(61; Quantity; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Posted Price Mgt Dtl Ln".Quantity WHERE("Document No." = FIELD("Document No."),
-                                                                             "Line No." = FIELD("Line No.")));
+            CalcFormula = sum("BET FN Posted Price Mgt Dtl Ln".Quantity where("Document No." = field("Document No."),
+                                                                             "Line No." = field("Line No.")));
             Caption = 'Quantity';
             Editable = false;
             FieldClass = FlowField;
@@ -185,8 +185,8 @@ table 5079258 "BET FN Posted Price Mgt Ln"
         field(62; "New Inventory Sales Value"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Posted Price Mgt Dtl Ln"."New Inventory Sales Value" WHERE("Document No." = FIELD("Document No."),
-                                                                                                "Line No." = FIELD("Line No.")));
+            CalcFormula = sum("BET FN Posted Price Mgt Dtl Ln"."New Inventory Sales Value" where("Document No." = field("Document No."),
+                                                                                                "Line No." = field("Line No.")));
             Caption = 'New Inventory Sales Value';
             Editable = false;
             FieldClass = FlowField;
@@ -194,8 +194,8 @@ table 5079258 "BET FN Posted Price Mgt Ln"
         field(63; "Reduction Amount"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Posted Price Mgt Dtl Ln"."Reduction Amount" WHERE("Document No." = FIELD("Document No."),
-                                                                                       "Line No." = FIELD("Line No.")));
+            CalcFormula = sum("BET FN Posted Price Mgt Dtl Ln"."Reduction Amount" where("Document No." = field("Document No."),
+                                                                                       "Line No." = field("Line No.")));
             Caption = 'Reduction Amount';
             Editable = false;
             FieldClass = FlowField;
@@ -226,8 +226,8 @@ table 5079258 "BET FN Posted Price Mgt Ln"
         field(68; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD("Colour Code")));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field("Colour Code")));
             Caption = 'Colour Description';
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
@@ -236,7 +236,7 @@ table 5079258 "BET FN Posted Price Mgt Ln"
         field(69; "Vendor Item No."; Text[50])
         {
 
-            CalcFormula = Lookup(Item."Vendor Item No." WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."Vendor Item No." where("No." = field("Item No.")));
             Caption = 'Vendor Item No.';
             Editable = false;
             FieldClass = FlowField;

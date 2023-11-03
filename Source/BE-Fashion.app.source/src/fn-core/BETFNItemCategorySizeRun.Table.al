@@ -30,7 +30,7 @@ table 5079209 "BET FN Item Category Size Run"
         field(4; "Description Size Run"; Text[30])
         {
 
-            CalcFormula = Lookup("BET FN Size Runs Total".Description WHERE(Code = FIELD("Size Run")));
+            CalcFormula = lookup("BET FN Size Runs Total".Description where(Code = field("Size Run")));
             Caption = 'Description Size Run';
             Description = 'nicht benutzt';
             Editable = false;

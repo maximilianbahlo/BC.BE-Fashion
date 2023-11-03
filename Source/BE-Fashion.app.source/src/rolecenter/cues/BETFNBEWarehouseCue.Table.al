@@ -32,9 +32,9 @@ table 5232651 "BET FN BE Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count("Purchase Header" WHERE(Status = FILTER(>= Released),
-                                                         "Expected Receipt Date" = FIELD("Date Filter"),
-                                                         "Location Code" = FIELD("Location Filter")));
+            CalcFormula = count("Purchase Header" where(Status = filter(>= Released),
+                                                         "Expected Receipt Date" = field("Date Filter"),
+                                                         "Location Code" = field("Location Filter")));
             Caption = 'Purchase Orders';
             Editable = false;
             FieldClass = FlowField;
@@ -43,8 +43,8 @@ table 5232651 "BET FN BE Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count("BET FN Advice Header" WHERE("Expected Receipt Date" = FIELD("Date Filter"),
-                                                       "Location Code" = FIELD("Location Filter")));
+            CalcFormula = count("BET FN Advice Header" where("Expected Receipt Date" = field("Date Filter"),
+                                                       "Location Code" = field("Location Filter")));
             Caption = 'Advices';
             Editable = false;
             FieldClass = FlowField;
@@ -53,8 +53,8 @@ table 5232651 "BET FN BE Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count("Warehouse Receipt Header" WHERE("BET FN Expected Receipt Date" = FIELD("Date Filter"),
-                                                                  "Location Code" = FIELD("Location Filter")));
+            CalcFormula = count("Warehouse Receipt Header" where("BET FN Expected Receipt Date" = field("Date Filter"),
+                                                                  "Location Code" = field("Location Filter")));
             Caption = 'Whse. Receipt Documents';
             Editable = false;
             FieldClass = FlowField;
@@ -63,8 +63,8 @@ table 5232651 "BET FN BE Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count("Sales Header" WHERE("Shipment Date" = FIELD("Date Filter"),
-                                                      "Location Code" = FIELD("Location Filter")));
+            CalcFormula = count("Sales Header" where("Shipment Date" = field("Date Filter"),
+                                                      "Location Code" = field("Location Filter")));
             Caption = 'Sales Orders';
             Editable = false;
             FieldClass = FlowField;
@@ -73,8 +73,8 @@ table 5232651 "BET FN BE Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count("Warehouse Shipment Header" WHERE("Shipment Date" = FIELD("Date Filter"),
-                                                                   "Location Code" = FIELD("Location Filter")));
+            CalcFormula = count("Warehouse Shipment Header" where("Shipment Date" = field("Date Filter"),
+                                                                   "Location Code" = field("Location Filter")));
             Caption = 'Whse. Shipments Documents';
             Editable = false;
             FieldClass = FlowField;
@@ -83,8 +83,8 @@ table 5232651 "BET FN BE Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count("Transfer Header" WHERE("Shipment Date" = FIELD("Date Filter"),
-                                                         "Transfer-from Code" = FIELD("Location Filter")));
+            CalcFormula = count("Transfer Header" where("Shipment Date" = field("Date Filter"),
+                                                         "Transfer-from Code" = field("Location Filter")));
             Caption = 'Transfer Orders';
             Editable = false;
             FieldClass = FlowField;
@@ -93,8 +93,8 @@ table 5232651 "BET FN BE Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count("Transfer Header" WHERE("Shipment Date" = FIELD("Date Filter"),
-                                                         "Transfer-to Code" = FIELD("Location Filter")));
+            CalcFormula = count("Transfer Header" where("Shipment Date" = field("Date Filter"),
+                                                         "Transfer-to Code" = field("Location Filter")));
             Caption = 'Transfer Orders';
             Editable = false;
             FieldClass = FlowField;
@@ -103,8 +103,8 @@ table 5232651 "BET FN BE Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count("Warehouse Activity Header" WHERE(Type = FILTER(Movement),
-                                                                   "Location Code" = FIELD("Location Filter")));
+            CalcFormula = count("Warehouse Activity Header" where(Type = filter(Movement),
+                                                                   "Location Code" = field("Location Filter")));
             Caption = 'Whse. Activities';
             Editable = false;
             FieldClass = FlowField;
@@ -113,9 +113,9 @@ table 5232651 "BET FN BE Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count("Warehouse Activity Header" WHERE(Type = CONST(Movement),
-                                                                   "BET FN Process Type" = CONST(Stacking),
-                                                                   "BET FN Warehouse Status" = CONST(Open)));
+            CalcFormula = count("Warehouse Activity Header" where(Type = const(Movement),
+                                                                   "BET FN Process Type" = const(Stacking),
+                                                                   "BET FN Warehouse Status" = const(Open)));
             Caption = 'No. of Open Stacking Whs. Movements';
             Editable = false;
             FieldClass = FlowField;
@@ -124,9 +124,9 @@ table 5232651 "BET FN BE Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count("Warehouse Activity Header" WHERE(Type = CONST(Movement),
-                                                                   "BET FN Process Type" = CONST(Stacking),
-                                                                   "BET FN Warehouse Status" = CONST("Released for Stacking")));
+            CalcFormula = count("Warehouse Activity Header" where(Type = const(Movement),
+                                                                   "BET FN Process Type" = const(Stacking),
+                                                                   "BET FN Warehouse Status" = const("Released for Stacking")));
             Caption = 'No. of Released Stacking Whs. Movements';
             Editable = false;
             FieldClass = FlowField;

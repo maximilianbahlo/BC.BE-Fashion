@@ -15,7 +15,7 @@ report 5138645 "BET FN Admeasurement Scale"
     {
         dataitem("Admeasurement Scale"; "BET FN Admeasurement Scale")
         {
-            DataItemTableView = SORTING("Item No.", "Size Run");
+            DataItemTableView = sorting("Item No.", "Size Run");
             RequestFilterFields = "Item No.";
             column(Item_Description; "Admeasurement Scale".Description)
             {
@@ -61,8 +61,8 @@ report 5138645 "BET FN Admeasurement Scale"
             }
             dataitem("Admeasurement Scale Line"; "BET FN Admeasurement Scale Ln")
             {
-                DataItemLink = "Document No." = FIELD("No.");
-                DataItemTableView = SORTING("Item No.", "Size Run", "Line Type", "Line No.");
+                DataItemLink = "Document No." = field("No.");
+                DataItemTableView = sorting("Item No.", "Size Run", "Line Type", "Line No.");
                 column(LineType_AdmeasurementScaleLine; LineTypeOption_G)
                 {
                 }
@@ -244,8 +244,8 @@ report 5138645 "BET FN Admeasurement Scale"
             }
             dataitem("Admeasurement Scale Text"; "BET FN Admeasurement Scale Txt")
             {
-                DataItemLink = "Item No." = FIELD("Item No."), "Size Run" = FIELD("Size Run");
-                DataItemTableView = SORTING("Item No.", "Size Run", "Line No.");
+                DataItemLink = "Item No." = field("Item No."), "Size Run" = field("Size Run");
+                DataItemTableView = sorting("Item No.", "Size Run", "Line No.");
                 column(Admeasurement_Scale_Text__Admeasurement_Scale_Text__Description; "Admeasurement Scale Text".Description)
                 {
                 }

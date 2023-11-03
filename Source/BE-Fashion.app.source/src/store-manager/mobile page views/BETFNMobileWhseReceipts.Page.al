@@ -108,9 +108,9 @@ page 5407557 "BET FN Mobile Whse Receipts"
                     Caption = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Warehouse Comment Sheet";
-                    RunPageLink = "Table Name" = CONST("Whse. Receipt"),
-                                  Type = CONST(" "),
-                                  "No." = FIELD("No.");
+                    RunPageLink = "Table Name" = const("Whse. Receipt"),
+                                  Type = const(" "),
+                                  "No." = field("No.");
                     ToolTip = 'View or add comments for the record.';
                 }
                 action("Posted &Whse. Receipts")
@@ -119,8 +119,8 @@ page 5407557 "BET FN Mobile Whse Receipts"
                     Caption = 'Posted Whse. Receipts';
                     Image = PostedReceipts;
                     RunObject = Page "Posted Whse. Receipt List";
-                    RunPageLink = "Whse. Receipt No." = FIELD("No.");
-                    RunPageView = SORTING("Whse. Receipt No.");
+                    RunPageLink = "Whse. Receipt No." = field("No.");
+                    RunPageView = sorting("Whse. Receipt No.");
                     ToolTip = 'View the quantity that has been posted as received.';
                 }
             }
@@ -131,7 +131,7 @@ page 5407557 "BET FN Mobile Whse Receipts"
                 Image = ShowList;
                 RunObject = Page "BET FN Scan Check List";
                 RunPageLink = "Source No." = field("No.");
-                RunPageView = SORTING("Source No.", "Source Type", "Source Subtype", "Source Batch Name");
+                RunPageView = sorting("Source No.", "Source Type", "Source Subtype", "Source Batch Name");
             }
         }
         area(Promoted)

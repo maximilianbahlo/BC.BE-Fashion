@@ -82,8 +82,8 @@ page 5079293 "BET FN Distribution Order"
             part(DistributionLineSub; "BET FN Distribution Order Subp")
             {
                 ApplicationArea = All;
-                SubPageLink = "Distribution No." = FIELD("No.");
-                SubPageView = SORTING("Distribution No.", "Line No.");
+                SubPageLink = "Distribution No." = field("No.");
+                SubPageView = sorting("Distribution No.", "Line No.");
             }
         }
         area(factboxes)
@@ -115,8 +115,8 @@ page 5079293 "BET FN Distribution Order"
                     Tooltip = 'Overview of all distributions';
                     Image = List;
                     RunObject = Page "BET FN Distribution Shipment D";
-                    RunPageLink = "Allocation Type" = CONST(Receivable);
-                    RunPageView = SORTING("No.");
+                    RunPageLink = "Allocation Type" = const(Receivable);
+                    RunPageView = sorting("No.");
                     ShortCutKey = 'Shift+Ctrl+L';
                 }
                 action(Orders)

@@ -15,7 +15,7 @@ page 5232622 "BET FN Posted Price Mgt"
     InsertAllowed = false;
     PageType = Document;
     SourceTable = "BET FN Posted Price Mgt Header";
-    SourceTableView = SORTING("No.");
+    SourceTableView = sorting("No.");
     UsageCategory = None;
 
     layout
@@ -70,7 +70,7 @@ page 5232622 "BET FN Posted Price Mgt"
             part(Subf; "BET FN Posted Price Mgt Subp")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
         }
         area(factboxes)
@@ -102,8 +102,8 @@ page 5232622 "BET FN Posted Price Mgt"
                     Tooltip = 'Entries';
                     Image = EntriesList;
                     RunObject = Page "BET FN Price Mgt Entries";
-                    RunPageLink = "Document No." = FIELD("No.");
-                    RunPageView = SORTING("Entry No.");
+                    RunPageLink = "Document No." = field("No.");
+                    RunPageView = sorting("Entry No.");
                 }
                 action("Price Notifications")
                 {
@@ -113,7 +113,7 @@ page 5232622 "BET FN Posted Price Mgt"
                     Image = ExportMessage;
                     Visible = UsePriceNotifEntry;
                     RunObject = Page "BET FN Price Notif. Entries";
-                    RunPageLink = "Document No." = FIELD("Source Document No.");
+                    RunPageLink = "Document No." = field("Source Document No.");
                 }
                 action("Location Messages")
                 {
@@ -123,7 +123,7 @@ page 5232622 "BET FN Posted Price Mgt"
                     Image = ExportMessage;
                     Visible = not UsePriceNotifEntry;
                     RunObject = Page "BET FN Price Mgt Locs";
-                    RunPageLink = "Document No." = FIELD("Source Document No.");
+                    RunPageLink = "Document No." = field("Source Document No.");
                 }
             }
         }

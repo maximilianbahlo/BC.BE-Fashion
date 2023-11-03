@@ -85,7 +85,7 @@ table 5079214 "BET FN Vendor Colour"
         field(7; "Statistic Colour Code"; Code[10])
         {
 
-            CalcFormula = Lookup("BET FN Colour"."Statistic Colour Code" WHERE(Code = FIELD("Colour Code")));
+            CalcFormula = lookup("BET FN Colour"."Statistic Colour Code" where(Code = field("Colour Code")));
             Caption = 'Statistic Colour Code';
             Editable = false;
             FieldClass = FlowField;
@@ -100,7 +100,7 @@ table 5079214 "BET FN Vendor Colour"
         field(9; "Statistic Colour Description"; Text[30])
         {
 
-            CalcFormula = Lookup("BET FN Statistic Colour".Description WHERE(Code = FIELD("Edit Statistic Colour Code")));
+            CalcFormula = lookup("BET FN Statistic Colour".Description where(Code = field("Edit Statistic Colour Code")));
             Caption = 'Statistic Colour Description';
             Editable = false;
             FieldClass = FlowField;

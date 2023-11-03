@@ -34,10 +34,10 @@ table 5407723 "BET FN IN ORDERS Line Archive"
         field(4; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup("BET FN EDI Error Codes  Arch"."Error Description" WHERE("Source Type" = CONST(5079457),
-                                                                                           "Source No." = FIELD("Document No."),
-                                                                                           "Source Line No." = FIELD("Line No."),
-                                                                                           "Version No." = FIELD("Version No.")));
+            CalcFormula = lookup("BET FN EDI Error Codes  Arch"."Error Description" where("Source Type" = CONST(5079457),
+                                                                                           "Source No." = field("Document No."),
+                                                                                           "Source Line No." = field("Line No."),
+                                                                                           "Version No." = field("Version No.")));
             Caption = 'Error Text';
             Description = 'BEDAV BL 05.04.2016 80 -> 250, FlowField, beterna BL 16.03.2017 CalcFormula ang.';
             Editable = false;
@@ -78,7 +78,7 @@ table 5407723 "BET FN IN ORDERS Line Archive"
             DataClassification = CustomerContent;
             Caption = 'Variant Code (internal)';
             Description = 'BEDAV BL 18.04.2016 (aus Huber)';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No. (internal)"));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No. (internal)"));
         }
         field(106; "Delivery Date (internal)"; Date)
         {

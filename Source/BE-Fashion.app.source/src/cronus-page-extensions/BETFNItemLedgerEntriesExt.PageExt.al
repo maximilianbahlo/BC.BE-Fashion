@@ -75,8 +75,8 @@ pageextension 5407712 "BET FN Item Ledger Entries Ext" extends "Item Ledger Entr
                 ToolTip = 'Sales Value Entries';
                 Image = ValueLedger;
                 RunObject = Page "BET FN Stock Value Entries";
-                RunPageLink = "Item Ledger Entry No." = FIELD("Entry No.");
-                RunPageView = SORTING("Item Ledger Entry No.", Adjustment, "Posting Date");
+                RunPageLink = "Item Ledger Entry No." = field("Entry No.");
+                RunPageView = sorting("Item Ledger Entry No.", Adjustment, "Posting Date");
                 ShortCutKey = 'Ctrl+F6';
             }
         }

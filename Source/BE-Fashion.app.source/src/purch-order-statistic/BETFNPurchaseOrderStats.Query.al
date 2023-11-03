@@ -77,7 +77,7 @@ query 5407541 "BET FN Purchase Order Stats"
             dataitem(Purchase_Line; "Purchase Line")
             {
                 DataItemLink = "Document Type" = Purchase_Header."Document Type", "Document No." = Purchase_Header."No.";
-                DataItemTableFilter = Type = CONST(Item);
+                DataItemTableFilter = Type = const(Item);
                 filter(ItemNo_Filter; "No.")
                 {
                 }

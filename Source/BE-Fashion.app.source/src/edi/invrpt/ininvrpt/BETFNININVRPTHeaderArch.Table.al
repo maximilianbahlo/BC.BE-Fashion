@@ -43,10 +43,10 @@ table 5407719 "BET FN IN INVRPT Header Arch"
         field(5; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup("BET FN EDI Error Codes  Arch"."Error Description" WHERE("Source Type" = CONST(5079465),
-                                                                                           "Source No." = FIELD("No."),
-                                                                                           "Source Line No." = CONST(0),
-                                                                                           "Version No." = FIELD("Version No.")));
+            CalcFormula = lookup("BET FN EDI Error Codes  Arch"."Error Description" where("Source Type" = const(5079465),
+                                                                                           "Source No." = field("No."),
+                                                                                           "Source Line No." = const(0),
+                                                                                           "Version No." = field("Version No.")));
             Caption = 'Error Text';
             Description = 'beterna BL 16.03.2017 CalcFormula ang.';
             Editable = false;
@@ -102,7 +102,7 @@ table 5407719 "BET FN IN INVRPT Header Arch"
         {
             DataClassification = CustomerContent;
             Caption = 'Item Jnl. Name';
-            TableRelation = "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("Item Jnl. Templ."));
+            TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("Item Jnl. Templ."));
         }
         field(100; "Document Date (internal)"; Date)
         {

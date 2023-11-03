@@ -16,10 +16,10 @@ report 5079335 "BET FN Create Consignment Inv"
             RequestFilterFields = "No.";
             dataitem(Item; Item)
             {
-                DataItemTableView = SORTING("No.");
+                DataItemTableView = sorting("No.");
                 dataitem("Purch. Rcpt. Line"; "Purch. Rcpt. Line")
                 {
-                    DataItemTableView = SORTING("Document No.", "Line No.");
+                    DataItemTableView = sorting("Document No.", "Line No.");
 
                     trigger OnAfterGetRecord()
                     var

@@ -28,14 +28,14 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
     {
         dataitem("Posted Whse. Shipment Header"; "Posted Whse. Shipment Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.";
             column(No_PostedWhseShptHeader; "No.")
             {
             }
             dataitem(SendHeaderFields; "Integer")
             {
-                DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                DataItemTableView = sorting(Number) where(Number = CONST(1));
                 column(ShipToAddr1; ShipToAddr_G[1])
                 {
                 }
@@ -207,9 +207,9 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
             }
             dataitem("Posted Whse. Shipment Line"; "Posted Whse. Shipment Line")
             {
-                DataItemLink = "No." = FIELD("No.");
+                DataItemLink = "No." = field("No.");
                 DataItemLinkReference = "Posted Whse. Shipment Header";
-                DataItemTableView = SORTING("No.", "Line No.");
+                DataItemTableView = sorting("No.", "Line No.");
                 column(LineNo_PostedWhseShipmentLine; "Line No.")
                 {
                 }
@@ -332,7 +332,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
             }
             dataitem(PrintMatrixContainerLines; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.")
                 {
                 }

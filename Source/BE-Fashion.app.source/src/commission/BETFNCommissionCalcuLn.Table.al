@@ -188,9 +188,9 @@ table 5079328 "BET FN Commission Calcu Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Document No.';
-            TableRelation = if ("Source Document Type" = CONST("Sales Invoice")) "Sales Invoice Header"
+            TableRelation = if ("Source Document Type" = const("Sales Invoice")) "Sales Invoice Header"
             else
-            if ("Source Document Type" = CONST("Sales Credit Memo")) "Sales Cr.Memo Header";
+            if ("Source Document Type" = const("Sales Credit Memo")) "Sales Cr.Memo Header";
         }
         field(24; "Source Document Line No."; Integer)
         {
@@ -201,7 +201,7 @@ table 5079328 "BET FN Commission Calcu Ln"
         field(25; "Sell-to Customer Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Customer.Name WHERE("No." = FIELD("Sell-to Customer No.")));
+            CalcFormula = lookup(Customer.Name WHERE("No." = field("Sell-to Customer No.")));
             Caption = 'Sell-to Customer Name';
             Editable = false;
             FieldClass = FlowField;
@@ -263,26 +263,26 @@ table 5079328 "BET FN Commission Calcu Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(40; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(41; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(42; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(43; "Order Season"; Code[10])
         {

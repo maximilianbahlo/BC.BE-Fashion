@@ -37,7 +37,7 @@ table 5079334 "BET FN Price Notif. Buffer"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = field("Item No."));
         }
         field(6; Inventory; Decimal)
         {
@@ -90,7 +90,7 @@ table 5079334 "BET FN Price Notif. Buffer"
         }
         field(15; "Item No. 2"; Code[20])
         {
-            CalcFormula = Lookup(Item."No. 2" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."No. 2" where("No." = field("Item No.")));
             Caption = 'No. 2';
             Editable = false;
             FieldClass = FlowField;

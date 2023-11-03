@@ -198,8 +198,8 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
                 Caption = 'Bin Content';
                 Image = BinContent;
                 RunObject = Page "BET FN MDE Bin Content PI";
-                RunPageLink = "Location Code" = FIELD("Location Code"),
-                              "Bin Code" = FIELD("Bin Code");
+                RunPageLink = "Location Code" = field("Location Code"),
+                              "Bin Code" = field("Bin Code");
                 ToolTip = 'Show the current Bin Content.';
             }
         }

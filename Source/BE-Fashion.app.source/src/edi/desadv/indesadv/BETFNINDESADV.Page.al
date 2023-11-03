@@ -111,7 +111,7 @@ page 5079493 "BET FN IN DESADV"
             part(Control1000000042; "BET FN IN DESADV Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             group("Internal Fields")
             {
@@ -195,39 +195,39 @@ page 5079493 "BET FN IN DESADV"
                 ApplicationArea = All;
                 Caption = 'EDI Sender Information';
                 Provider = Control1000000042;
-                SubPageLink = GLN = FIELD("GLN Vendor"),
-                              "Source Type" = CONST(Vendor);
+                SubPageLink = GLN = field("GLN Vendor"),
+                              "Source Type" = const(Vendor);
             }
             part("EDI Error Code Header FactBox"; "BET FN EDI Error Codes Assgd")
             {
                 ApplicationArea = All;
                 Caption = 'EDI Error Code Header FactBox';
-                SubPageLink = "Source Type" = CONST(5079481),
-                              "Source No." = FIELD("No.");
+                SubPageLink = "Source Type" = const(5079481),
+                              "Source No." = field("No.");
             }
             part("EDI Error Code Line FactBox"; "BET FN EDI Error Codes Assgd")
             {
                 ApplicationArea = All;
                 Caption = 'EDI Error Code Line FactBox';
                 Provider = Control1000000042;
-                SubPageLink = "Source Type" = CONST(5079482),
-                              "Source No." = FIELD("Document No."),
-                              "Source Line No." = FIELD("Line No.");
+                SubPageLink = "Source Type" = const(5079482),
+                              "Source No." = field("Document No."),
+                              "Source Line No." = field("Line No.");
             }
             part("EDI Item Information"; "BET FN EDI Item Information")
             {
                 ApplicationArea = All;
                 Caption = 'EDI Item Information';
                 Provider = Control1000000042;
-                SubPageLink = Code = FIELD("EAN (internal)");
+                SubPageLink = Code = field("EAN (internal)");
             }
             part(Control71507; "BET FN Fashion Item Dtl Part")
             {
                 ApplicationArea = All;
                 Provider = Control1000000042;
-                SubPageLink = "No." = FIELD("Item No. (internal)"),
-                              "Variant Filter" = FIELD(FILTER("Variant Code (internal)")),
-                              "Location Filter" = FIELD(FILTER("Location Code (internal)"));
+                SubPageLink = "No." = field("Item No. (internal)"),
+                              "Variant Filter" = field(filter("Variant Code (internal)")),
+                              "Location Filter" = field(filter("Location Code (internal)"));
             }
             systempart(Control1900383207; Links)
             {
@@ -452,7 +452,7 @@ page 5079493 "BET FN IN DESADV"
                 Tooltip = 'VERPAC';
                 Image = List;
                 RunObject = Page "BET FN VERPAC";
-                RunPageLink = "Document No." = FIELD("No.");
+                RunPageLink = "Document No." = field("No.");
             }
         }
         area(Promoted)

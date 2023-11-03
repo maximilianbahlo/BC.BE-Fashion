@@ -40,9 +40,9 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         field(5079202; "BET FN Sales Order Outstd Qty"; Decimal)
         {
 
-            CalcFormula = Sum("Sales Line"."Outstanding Quantity" WHERE("Document Type" = CONST(Order),
-                                                                         "Document No." = FIELD("Source No."),
-                                                                         "Line No." = FIELD("Source Line No.")));
+            CalcFormula = sum("Sales Line"."Outstanding Quantity" where("Document Type" = const(Order),
+                                                                         "Document No." = field("Source No."),
+                                                                         "Line No." = field("Source Line No.")));
             Caption = 'Sales Order Outst. Qty.';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -52,7 +52,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -65,7 +65,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
 
             trigger OnValidate()
             var
@@ -86,7 +86,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -107,10 +107,10 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."),
-                                            "Colour Code" = FIELD("BET FN Colour"),
-                                            "Size Run" = FIELD("BET FN Size Run"),
-                                            Size = FIELD("BET FN Size"));
+            TableRelation = "BET FN EAN".Code where("Item No." = field("Item No."),
+                                            "Colour Code" = field("BET FN Colour"),
+                                            "Size Run" = field("BET FN Size Run"),
+                                            Size = field("BET FN Size"));
         }
         field(5079224; "BET FN Item Category Code"; Code[20])
         {
@@ -141,9 +141,9 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         field(5079229; "BET FN Comment"; Boolean)
         {
 
-            CalcFormula = Exist("Sales Comment Line" WHERE("Document Type" = CONST(Order),
-                                                            "No." = FIELD("Source No."),
-                                                            "Document Line No." = FIELD("Source Line No.")));
+            CalcFormula = exist("Sales Comment Line" where("Document Type" = const(Order),
+                                                            "No." = field("Source No."),
+                                                            "Document Line No." = field("Source Line No.")));
             Caption = 'Comment';
             Editable = false;
             FieldClass = FlowField;
@@ -213,8 +213,8 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         field(5079238; "BET FN Quantity In Package"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Package Line".Quantity WHERE("Shipment No." = FIELD("No."),
-                                                             "Shipment Line No." = FIELD("Line No.")));
+            CalcFormula = sum("BET FN Package Line".Quantity where("Shipment No." = field("No."),
+                                                             "Shipment Line No." = field("Line No.")));
             Caption = 'Quantity in Package';
             Editable = false;
             FieldClass = FlowField;
@@ -275,13 +275,13 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         {
             DataClassification = CustomerContent;
             Caption = 'Zone for Picking';
-            TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"));
+            TableRelation = Zone.Code where("Location Code" = field("Location Code"));
         }
         field(5232651; "BET FN Assigned User ID"; Code[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Assigned User ID';
-            TableRelation = "Warehouse Employee" WHERE("Location Code" = FIELD("Location Code"));
+            TableRelation = "Warehouse Employee" where("Location Code" = field("Location Code"));
         }
         field(5407507; "BET FN Item No 2"; Code[20])
         {

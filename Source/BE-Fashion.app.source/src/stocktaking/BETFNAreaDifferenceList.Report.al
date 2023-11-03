@@ -45,7 +45,7 @@ report 5079285 "BET FN Area Difference List"
             dataitem("Stockt. Shelf Protocol Line"; "BET FN Stock Shlf Prot Ln")
             {
                 CalcFields = Quantity;
-                DataItemLink = "Document No." = FIELD("No.");
+                DataItemLink = "Document No." = field("No.");
                 column(Stockt__Shelf_Protocol_Line_Quantity; Quantity)
                 {
                 }
@@ -63,7 +63,7 @@ report 5079285 "BET FN Area Difference List"
                 }
                 dataitem("Stockt. Shelf Protocol Entry"; "BET FN Stock Shlf Prot Ent")
                 {
-                    DataItemLink = "Document No." = FIELD("Document No."), "Shelf/Bin No." = FIELD("Shelf/Bin No.");
+                    DataItemLink = "Document No." = field("Document No."), "Shelf/Bin No." = field("Shelf/Bin No.");
                     column(Stockt__Shelf_Protocol_Entry_Quantity; Quantity)
                     {
                     }

@@ -34,17 +34,17 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         end;
 
         // Search level 2: Item reference
-        If not FoundItemVariant then begin
+        if not FoundItemVariant then begin
             ItemReference.Reset();
             ItemReference.SetRange("Reference No.", BETFNMobileItemInfScn.Barcode);
             ItemReference.SetFilter("Variant Code", '<>''''');
-            If ItemReference.FindFirst() then begin
+            if ItemReference.FindFirst() then begin
                 ItemVariant.Get(ItemReference."Item No.", ItemReference."Variant Code");
                 FoundItemVariant := true;
             end else begin
                 // fall back to item level if no item variant has been found
                 ItemReference.SetRange("Variant Code");
-                If ItemReference.FindFirst() then begin
+                if ItemReference.FindFirst() then begin
                     ItemVariant.Reset();
                     ItemVariant.SetRange("Item No.", ItemReference."Item No.");
                     if not ItemVariant.FindFirst() then
@@ -55,7 +55,7 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         end;
 
         // Search level 3: item "Vendor Item No".
-        If not FoundItemVariant then begin
+        if not FoundItemVariant then begin
             Item.Reset();
             Item.SetRange("Vendor Item No.", BETFNMobileItemInfScn.Barcode);
             ItemVariant.Reset();

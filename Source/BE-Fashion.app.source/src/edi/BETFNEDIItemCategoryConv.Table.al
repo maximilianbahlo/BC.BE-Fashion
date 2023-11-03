@@ -62,7 +62,7 @@ table 5079443 "BET FN EDI Item Category Conv"
         field(320; "Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No. internal")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No. internal")));
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;

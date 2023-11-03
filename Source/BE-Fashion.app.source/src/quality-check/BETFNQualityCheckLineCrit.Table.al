@@ -45,7 +45,7 @@ table 5407595 "BET FN Quality Check Line Crit"
         field(11; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -59,19 +59,19 @@ table 5407595 "BET FN Quality Check Line Crit"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(14; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(15; "Colour Text"; Text[60])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Colour Code" = FIELD(Colour),
-                                                                                "Item No." = FIELD("Item No.")));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Colour Code" = field(Colour),
+                                                                                "Item No." = field("Item No.")));
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
@@ -153,7 +153,7 @@ table 5407595 "BET FN Quality Check Line Crit"
         field(38; "Measured by Name"; Text[50])
         {
 
-            CalcFormula = Lookup("Salesperson/Purchaser".Name WHERE(Code = FIELD("Measured By Code")));
+            CalcFormula = lookup("Salesperson/Purchaser".Name where(Code = field("Measured By Code")));
             Caption = 'Measured by Name';
             Editable = false;
             FieldClass = FlowField;
@@ -173,7 +173,7 @@ table 5407595 "BET FN Quality Check Line Crit"
         field(51; "Approved By Name"; Text[50])
         {
 
-            CalcFormula = Lookup("Salesperson/Purchaser".Name WHERE(Code = FIELD("Approved By Code")));
+            CalcFormula = lookup("Salesperson/Purchaser".Name where(Code = field("Approved By Code")));
             Caption = 'Approved By Name';
             Editable = false;
             FieldClass = FlowField;
@@ -187,7 +187,7 @@ table 5407595 "BET FN Quality Check Line Crit"
         field(61; "Quality Check Criteria Descr."; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Quality Check Criteria".Description WHERE(Code = FIELD("Quality Check Criteria")));
+            CalcFormula = lookup("BET FN Quality Check Criteria".Description where(Code = field("Quality Check Criteria")));
             Caption = 'Quality Check Criteria Description';
             Editable = false;
             FieldClass = FlowField;
@@ -209,13 +209,13 @@ table 5407595 "BET FN Quality Check Line Crit"
         {
             DataClassification = CustomerContent;
             Caption = 'Assigned Doc. No.';
-            TableRelation = if ("Assigned Document Type" = CONST(Item)) Item
+            TableRelation = if ("Assigned Document Type" = const(Item)) Item
             else
-            if ("Assigned Document Type" = CONST("Purch. Order")) "Purchase Header"."No." WHERE("Document Type" = CONST(Order))
+            if ("Assigned Document Type" = const("Purch. Order")) "Purchase Header"."No." where("Document Type" = const(Order))
             else
-            if ("Assigned Document Type" = CONST("Whs. Receipt")) "Warehouse Receipt Line"."No."
+            if ("Assigned Document Type" = const("Whs. Receipt")) "Warehouse Receipt Line"."No."
             else
-            if ("Assigned Document Type" = CONST(Job)) Job;
+            if ("Assigned Document Type" = const(Job)) Job;
         }
         field(112; Comment; Text[250])
         {

@@ -112,8 +112,8 @@ page 5232713 "BET FN Order Proposal"
             {
                 ApplicationArea = All;
                 Caption = 'Lines';
-                SubPageLink = "Order Proposal No." = FIELD("No.");
-                SubPageView = SORTING("Order Proposal No.", "Line No.");
+                SubPageLink = "Order Proposal No." = field("No.");
+                SubPageView = sorting("Order Proposal No.", "Line No.");
             }
             group(Information)
             {
@@ -159,7 +159,7 @@ page 5232713 "BET FN Order Proposal"
             {
                 ApplicationArea = All;
                 Provider = Sub;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
@@ -167,14 +167,14 @@ page 5232713 "BET FN Order Proposal"
                 ApplicationArea = All;
                 Provider = Sub;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field(Colour);
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field(Colour);
             }
             part(Control5079203; "BET FN Model Assgd Colrs FactB")
             {
                 ApplicationArea = All;
                 Provider = Sub;
-                SubPageLink = "Item No." = FIELD("Item No.");
+                SubPageLink = "Item No." = field("Item No.");
                 Visible = true;
             }
             part(Control5079202; "BET FN Model Variants FactB")

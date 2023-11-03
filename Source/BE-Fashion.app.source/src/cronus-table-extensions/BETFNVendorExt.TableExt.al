@@ -42,33 +42,33 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
         {
             DataClassification = CustomerContent;
             Caption = 'Def. Condition';
-            TableRelation = "BET FN Supplier Condition".Code WHERE(Type = CONST(Vendor),
-                                                             "Source No." = FIELD("No."));
+            TableRelation = "BET FN Supplier Condition".Code where(Type = const(Vendor),
+                                                             "Source No." = field("No."));
         }
         field(5079203; "BET FN Payment Terms Desc"; Text[100])
         {
-            CalcFormula = Lookup("Payment Terms".Description WHERE(Code = FIELD("Payment Terms Code")));
+            CalcFormula = lookup("Payment Terms".Description where(Code = field("Payment Terms Code")));
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079204; "BET FN Payment Method Desc"; Text[100])
         {
-            CalcFormula = Lookup("Payment Method".Description WHERE(Code = FIELD("Payment Method Code")));
+            CalcFormula = lookup("Payment Method".Description where(Code = field("Payment Method Code")));
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079205; "BET FN Shipping Agent Name"; Text[50])
         {
-            CalcFormula = Lookup("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
+            CalcFormula = lookup("Shipping Agent".Name where(Code = field("Shipping Agent Code")));
             Caption = 'Shipping Agent Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079206; "BET FN Shipment Method Desc"; Text[100])
         {
-            CalcFormula = Lookup("Shipment Method".Description WHERE(Code = FIELD("Shipment Method Code")));
+            CalcFormula = lookup("Shipment Method".Description where(Code = field("Shipment Method Code")));
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
@@ -100,8 +100,8 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
         field(5079446; "BET FN No Of Vendor GLN"; Integer)
         {
 
-            CalcFormula = Count("BET FN GLN Participants" WHERE("Source Type" = CONST(Vendor),
-                                                          "Source No." = FIELD("No.")));
+            CalcFormula = count("BET FN GLN Participants" where("Source Type" = const(Vendor),
+                                                          "Source No." = field("No.")));
             Caption = 'No. of Vendor GLN';
             Editable = false;
             FieldClass = FlowField;
@@ -197,14 +197,14 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
         }
         field(5407705; "BET FN No Of Factories Assgd"; Integer)
         {
-            CalcFormula = Count("BET FN Factories Assigned" WHERE("Vendor No." = FIELD("No.")));
+            CalcFormula = count("BET FN Factories Assigned" where("Vendor No." = field("No.")));
             Caption = 'No. of Factories assigned';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5407706; "BET FN No Of Agencies Assigned"; Integer)
         {
-            CalcFormula = Count("BET FN Agencies Assigned" WHERE("Vendor No." = FIELD("No.")));
+            CalcFormula = count("BET FN Agencies Assigned" where("Vendor No." = field("No.")));
             Caption = 'No. of Agencies assigned';
             Editable = false;
             FieldClass = FlowField;

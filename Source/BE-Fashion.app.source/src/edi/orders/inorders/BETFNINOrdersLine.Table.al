@@ -33,9 +33,9 @@ table 5079457 "BET FN IN Orders Line"
         field(4; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup("BET FN EDI Error Codes Assgd"."Error Description" WHERE("Source Type" = CONST(5079457),
-                                                                                       "Source No." = FIELD("Document No."),
-                                                                                       "Source Line No." = FIELD("Line No.")));
+            CalcFormula = lookup("BET FN EDI Error Codes Assgd"."Error Description" where("Source Type" = const(5079457),
+                                                                                       "Source No." = field("Document No."),
+                                                                                       "Source Line No." = field("Line No.")));
             Caption = 'Error Text';
             Description = 'BEDAV BL 05.04.2016 80 -> 250, FlowField';
             Editable = false;
@@ -76,7 +76,7 @@ table 5079457 "BET FN IN Orders Line"
             DataClassification = CustomerContent;
             Caption = 'Variant Code (internal)';
             Description = 'BEDAV BL 11.04.2016 (aus Huber)';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No. (internal)"));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No. (internal)"));
         }
         field(106; "Delivery Date (internal)"; Date)
         {

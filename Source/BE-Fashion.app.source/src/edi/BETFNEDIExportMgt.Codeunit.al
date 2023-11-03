@@ -59,7 +59,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         IsHandled: Boolean;
     begin
         OnBeforeSendSalesHeaderAsEDI(SalesHeader_LT, IsHandled);
-        If IsHandled then
+        if IsHandled then
             exit;
         // BEDAV BL 18.03.2016
         // EDI Exportposten erstellen (OUT PRICAT, OUT ORDRSP)

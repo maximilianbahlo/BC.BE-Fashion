@@ -13,7 +13,7 @@ page 5138632 "BET FN Fashion Statistic Entrs"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Fashion Statistic Entry";
-    SourceTableView = SORTING("Entry No.");
+    SourceTableView = sorting("Entry No.");
 
     layout
     {

@@ -19,7 +19,7 @@ report 5079399 "BET FN Transfer Receipt FN"
     {
         dataitem("Transfer Receipt Header"; "Transfer Receipt Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.", "Transfer-from Code";
             RequestFilterHeading = 'Posted Transfer Receipt';
             column(No_TransRcptHdr; "No.")
@@ -27,13 +27,13 @@ report 5079399 "BET FN Transfer Receipt FN"
             }
             dataitem(CopyLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(OutputNo; Number)
                 {
                 }
                 dataitem(SendHeaderFields; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(CopyText; StrSubstNo(TransferReceiptLbl, CopyText))
                     {
                     }
@@ -99,7 +99,7 @@ report 5079399 "BET FN Transfer Receipt FN"
                 dataitem(DimensionLoop1; "Integer")
                 {
                     DataItemLinkReference = "Transfer Receipt Header";
-                    DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                    DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                     column(DimText; DimText)
                     {
                     }
@@ -146,9 +146,9 @@ report 5079399 "BET FN Transfer Receipt FN"
                 }
                 dataitem("Transfer Receipt Line"; "Transfer Receipt Line")
                 {
-                    DataItemLink = "Document No." = FIELD("No.");
+                    DataItemLink = "Document No." = field("No.");
                     DataItemLinkReference = "Transfer Receipt Header";
-                    DataItemTableView = SORTING("Document No.", "Line No.");
+                    DataItemTableView = sorting("Document No.", "Line No.");
                     column(LineNo_TransRcpLine; "Line No.")
                     {
                     }
@@ -189,7 +189,7 @@ report 5079399 "BET FN Transfer Receipt FN"
                     }
                     dataitem(DimensionLoop2; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = FILTER(1 ..));
                         column(DimText2; DimText)
                         {
                         }
@@ -304,7 +304,7 @@ report 5079399 "BET FN Transfer Receipt FN"
                 }
                 dataitem(PrintMatrixLoop; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.")
                     {
                     }
@@ -580,10 +580,10 @@ report 5079399 "BET FN Transfer Receipt FN"
                     }
                     dataitem(PrintMatrixEntryLoop; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         dataitem(DimensionLoop3; "Integer")
                         {
-                            DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                            DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                             column(DimText3; DimText)
                             {
                             }

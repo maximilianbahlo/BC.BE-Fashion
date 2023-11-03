@@ -139,8 +139,8 @@ page 5079481 "BET FN IN ORDRSP Archive"
             {
                 ApplicationArea = All;
                 Editable = false;
-                SubPageLink = "Document No." = FIELD("No."),
-                              "Version No." = FIELD("Version No.");
+                SubPageLink = "Document No." = field("No."),
+                              "Version No." = field("Version No.");
             }
             group("Internal Fields")
             {

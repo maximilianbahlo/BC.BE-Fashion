@@ -89,9 +89,9 @@ table 5079351 "BET FN Stock Depr Item Cat Prd"
         }
         field(7; Quantity; Decimal)
         {
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt".Quantity WHERE("No." = FIELD("No."),
-                                                                        "Item Category Code" = FIELD("Item Category Code"),
-                                                                        "Season Age Group" = FIELD("Season Age Group")));
+            CalcFormula = sum("BET FN Stocktaking Depr Invt".Quantity where("No." = field("No."),
+                                                                        "Item Category Code" = field("Item Category Code"),
+                                                                        "Season Age Group" = field("Season Age Group")));
             Caption = 'Quantity';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -99,34 +99,34 @@ table 5079351 "BET FN Stock Depr Item Cat Prd"
         }
         field(8; "Value before Depreciation"; Decimal)
         {
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value before Depreciation" WHERE("No." = FIELD("No."),
-                                                                                           "Item Category Code" = FIELD("Item Category Code"),
-                                                                                           "Season Age Group" = FIELD("Season Age Group")));
+            CalcFormula = sum("BET FN Stocktaking Depr Invt"."Value before Depreciation" where("No." = field("No."),
+                                                                                           "Item Category Code" = field("Item Category Code"),
+                                                                                           "Season Age Group" = field("Season Age Group")));
             Caption = 'Value before Depreciation';
             Editable = false;
             FieldClass = FlowField;
         }
         field(9; "Value after Depreciation"; Decimal)
         {
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value after Depreciation" WHERE("No." = FIELD("No."),
-                                                                                          "Item Category Code" = FIELD("Item Category Code"),
-                                                                                          "Season Age Group" = FIELD("Season Age Group")));
+            CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value after Depreciation" where("No." = field("No."),
+                                                                                          "Item Category Code" = field("Item Category Code"),
+                                                                                          "Season Age Group" = field("Season Age Group")));
             Caption = 'Value after Depreciation';
             Editable = false;
             FieldClass = FlowField;
         }
         field(10; "Depreciation Amount"; Decimal)
         {
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Depreciation Amount" WHERE("No." = FIELD("No."),
-                                                                                     "Item Category Code" = FIELD("Item Category Code"),
-                                                                                     "Season Age Group" = FIELD("Season Age Group")));
+            CalcFormula = sum("BET FN Stocktaking Depr Invt"."Depreciation Amount" where("No." = field("No."),
+                                                                                     "Item Category Code" = field("Item Category Code"),
+                                                                                     "Season Age Group" = field("Season Age Group")));
             Caption = 'Amount of Decrepation';
             Editable = false;
             FieldClass = FlowField;
         }
         field(11; Description; Text[100])
         {
-            CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
+            CalcFormula = lookup("Item Category".Description where(Code = field("Item Category Code")));
             Caption = 'Description';
             Editable = false;
             FieldClass = FlowField;

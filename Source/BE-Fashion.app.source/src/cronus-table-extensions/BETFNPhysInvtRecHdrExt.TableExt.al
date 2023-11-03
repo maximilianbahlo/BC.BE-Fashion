@@ -25,7 +25,7 @@ tableextension 5407871 "BET FN Phys Invt Rec Hdr Ext" extends "Phys. Invt. Recor
         field(5079200; "BET FN Person Responsible Name"; Text[30])
         {
 
-            CalcFormula = Lookup(Employee."Last Name" WHERE("No." = FIELD("Person Responsible")));
+            CalcFormula = lookup(Employee."Last Name" where("No." = field("Person Responsible")));
             Caption = 'Person Responsible Name';
             Editable = false;
             FieldClass = FlowField;
@@ -33,8 +33,8 @@ tableextension 5407871 "BET FN Phys Invt Rec Hdr Ext" extends "Phys. Invt. Recor
         field(5079201; "BET FN Total Quantity Recorded"; Decimal)
         {
 
-            CalcFormula = Sum("Phys. Invt. Record Line".Quantity WHERE("Order No." = FIELD("Order No."),
-                                                                        "Recording No." = FIELD("Recording No.")));
+            CalcFormula = sum("Phys. Invt. Record Line".Quantity where("Order No." = field("Order No."),
+                                                                        "Recording No." = field("Recording No.")));
             Caption = 'Total Qty. Recorded';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -119,8 +119,8 @@ tableextension 5407871 "BET FN Phys Invt Rec Hdr Ext" extends "Phys. Invt. Recor
         field(5407893; "BET FN Total Quantity MDE"; Integer)
         {
 
-            CalcFormula = Count("Phys. Invt. Record Line" WHERE("Order No." = FIELD("Order No."),
-                                                                 "Recording No." = FIELD("Recording No.")));
+            CalcFormula = count("Phys. Invt. Record Line" where("Order No." = field("Order No."),
+                                                                 "Recording No." = field("Recording No.")));
             Caption = 'No. of Lines';
             FieldClass = FlowField;
         }

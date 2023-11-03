@@ -87,7 +87,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                 Tooltip = 'Agencies';
                 Image = CalculateRemainingUsage;
                 RunObject = Page "BET FN Agencies Assigned";
-                RunPageLink = "Vendor No." = FIELD("No.");
+                RunPageLink = "Vendor No." = field("No.");
             }
             action("BET FN Factories")
             {
@@ -96,7 +96,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                 Tooltip = 'Factories';
                 Image = Production;
                 RunObject = Page "BET FN Factories Assigned";
-                RunPageLink = "Vendor No." = FIELD("No.");
+                RunPageLink = "Vendor No." = field("No.");
             }
         }
 
@@ -113,7 +113,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                     Ellipsis = true;
                     Image = Statistics;
                     RunObject = Page "BET FN Purchase Ord Stats Fltr";
-                    RunPageLink = "Buy-from Vendor No. Filter" = FIELD("No.");
+                    RunPageLink = "Buy-from Vendor No. Filter" = field("No.");
                 }
                 action("BET FN Purchase Lines Selection")
                 {
@@ -123,7 +123,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                     Ellipsis = true;
                     Image = GetLines;
                     RunObject = Page "BET FN Purchase Lines Selctn";
-                    RunPageLink = "Buy-from Vendor No." = FIELD("No.");
+                    RunPageLink = "Buy-from Vendor No." = field("No.");
                 }
                 action("BET FN Inventory Information Matrix")
                 {
@@ -132,7 +132,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                     Tooltip = 'Inventory Information Matrix';
                     Image = ItemTrackingLines;
                     RunObject = Page "BET FN Inventory Matrix";
-                    RunPageLink = "Vendor Filter" = FIELD("No.");
+                    RunPageLink = "Vendor Filter" = field("No.");
                 }
             }
         }
@@ -166,7 +166,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                 Tooltip = 'Consignment Condition';
                 Image = VendorLedger;
                 RunObject = Page "BET FN Vendor Consgt Condition";
-                RunPageLink = "Vendor No." = FIELD("No.");
+                RunPageLink = "Vendor No." = field("No.");
                 Visible = ConsignmentVendor;
             }
         }

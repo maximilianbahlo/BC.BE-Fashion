@@ -50,7 +50,7 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
             BETFNMDEScannedValue::Location]) then begin
 
             ErrorText := BETFNMDEGeneralMgt.GetScanValueNotValid(Value);
-            exit(False);
+            exit(false);
         end;
 
         case BETFNMDEScannedValue of

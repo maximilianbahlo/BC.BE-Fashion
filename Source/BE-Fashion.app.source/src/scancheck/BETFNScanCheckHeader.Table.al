@@ -163,17 +163,17 @@ table 5407678 "BET FN Scan Check Header"
         }
         field(100; "No. of Difference Lines"; Integer)
         {
-            CalcFormula = Count("BET FN Scan Check Line" WHERE("Document No." = FIELD("Document No."),
-                                                         "Has Difference" = CONST(true),
-                                                         "Line Type" = CONST(SKU)));
+            CalcFormula = count("BET FN Scan Check Line" where("Document No." = field("Document No."),
+                                                         "Has Difference" = const(true),
+                                                         "Line Type" = const(SKU)));
             Caption = 'No. of Difference Lines';
             Editable = false;
             FieldClass = FlowField;
         }
         field(101; "Qty. Expected"; Decimal)
         {
-            CalcFormula = Sum("BET FN Scan Check Line"."Qty. Expected" WHERE("Document No." = FIELD("Document No."),
-                                                                       "Line Type" = CONST(SKU)));
+            CalcFormula = sum("BET FN Scan Check Line"."Qty. Expected" where("Document No." = field("Document No."),
+                                                                       "Line Type" = const(SKU)));
             Caption = 'Qty. Expected';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -181,8 +181,8 @@ table 5407678 "BET FN Scan Check Header"
         }
         field(102; "Qty. Recorded"; Decimal)
         {
-            CalcFormula = Sum("BET FN Scan Check Line"."Qty. Recorded" WHERE("Document No." = FIELD("Document No."),
-                                                                       "Line Type" = CONST(SKU)));
+            CalcFormula = sum("BET FN Scan Check Line"."Qty. Recorded" where("Document No." = field("Document No."),
+                                                                       "Line Type" = const(SKU)));
             Caption = 'Qty. Recorded';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -190,8 +190,8 @@ table 5407678 "BET FN Scan Check Header"
         }
         field(103; "Qty. Difference"; Decimal)
         {
-            CalcFormula = Sum("BET FN Scan Check Line"."Qty. Difference" WHERE("Document No." = FIELD("Document No."),
-                                                                         "Line Type" = CONST(SKU)));
+            CalcFormula = sum("BET FN Scan Check Line"."Qty. Difference" where("Document No." = field("Document No."),
+                                                                         "Line Type" = const(SKU)));
             Caption = 'Qty. Difference';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -199,21 +199,21 @@ table 5407678 "BET FN Scan Check Header"
         }
         field(110; "Document Location Name"; Text[100])
         {
-            CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("Document Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("Document Location Code")));
             Caption = 'Lagerortname Beleg';
             Editable = false;
             FieldClass = FlowField;
         }
         field(111; "New Document Location Name"; Text[100])
         {
-            CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("New Document Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("New Document Location Code")));
             Caption = 'Neuer Lagerortname Beleg';
             Editable = false;
             FieldClass = FlowField;
         }
         field(112; "Store Location Name"; Text[100])
         {
-            CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("Store Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("Store Location Code")));
             Caption = 'Filial-Lagerortname';
             Editable = false;
             FieldClass = FlowField;

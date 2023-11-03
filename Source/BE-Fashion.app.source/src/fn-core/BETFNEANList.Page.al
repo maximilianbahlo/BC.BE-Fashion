@@ -104,20 +104,20 @@ page 5079221 "BET FN EAN List"
             part(Control1902175407; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
                 ApplicationArea = All;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
+                SubPageLink = "Item No." = field("Item No."),
                               "Colour Code" = Field("Colour Code");
             }
             part(Control1903326807; "Item Replenishment FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = true;
             }
             systempart(Control1900383207; Links)
@@ -147,10 +147,10 @@ page 5079221 "BET FN EAN List"
                     Tooltip = 'Show Ledger Entries';
                     Image = ItemLedger;
                     RunObject = Page "BET FN EAN Remaining Quantity";
-                    RunPageLink = "Item No." = FIELD("Item No."),
-                                  "Variant Code" = FIELD("Variant Code"),
-                                  Open = CONST(true);
-                    RunPageView = SORTING("Item No.", Open, "Variant Code", Positive, "Location Code", "Posting Date");
+                    RunPageLink = "Item No." = field("Item No."),
+                                  "Variant Code" = field("Variant Code"),
+                                  Open = const(true);
+                    RunPageView = sorting("Item No.", Open, "Variant Code", Positive, "Location Code", "Posting Date");
                     ShortCutKey = 'Ctrl+F7';
                 }
             }

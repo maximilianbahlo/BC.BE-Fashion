@@ -343,7 +343,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
             exit;
 
         if SalesHeader_PT."Document Type" = "Sales Document Type"::"Return Order" then begin
-            If not ConfirmDialog(HideDialog_L, ReturnOrderLbl, SalesHeader_PT."No.") then
+            if not ConfirmDialog(HideDialog_L, ReturnOrderLbl, SalesHeader_PT."No.") then
                 exit;
         end else
             if not ConfirmDialog(HideDialog_L, SalesOrderLbl, SalesHeader_PT."No.") then
@@ -1146,7 +1146,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     var
         NextLineNo_L: Integer;
     begin
-        if (LotNo_P <> '') OR (SerialNo_P <> '') then begin
+        if (LotNo_P <> '') or (SerialNo_P <> '') then begin
             NextLineNo_L := GetLastLabelPrintJobTrackingLineNo(LabelPrintJobLine_PT);
             LabelPrintJobTrackingLine_PT.Init();
             LabelPrintJobTrackingLine_PT."Document No." := LabelPrintJobLine_PT."Document No.";

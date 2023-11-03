@@ -99,7 +99,7 @@ table 5407529 "BET FN Customer Structure Buf"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Ship-to Code';
-            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("Customer No."));
+            TableRelation = "Ship-to Address".Code where("Customer No." = field("Customer No."));
         }
         field(32; "Country/Region Code"; Code[10])
         {
@@ -111,7 +111,7 @@ table 5407529 "BET FN Customer Structure Buf"
         {
             DataClassification = CustomerContent;
             Caption = 'Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(34; "Phone No."; Text[30])
         {
@@ -163,7 +163,7 @@ table 5407529 "BET FN Customer Structure Buf"
         field(47; "Agent Name"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Agent".Description WHERE(Code = FIELD("Agent No.")));
+            CalcFormula = lookup("BET FN Agent".Description where(Code = field("Agent No.")));
             Caption = 'Agent Name';
             Editable = false;
             FieldClass = FlowField;
@@ -203,9 +203,9 @@ table 5407529 "BET FN Customer Structure Buf"
         {
             DataClassification = CustomerContent;
             Caption = 'Post Code';
-            TableRelation = if ("Country/Region Code" = CONST('')) "Post Code"
+            TableRelation = if ("Country/Region Code" = const('')) "Post Code"
             else
-            if ("Country/Region Code" = FILTER(<> '')) "Post Code" WHERE("Country/Region Code" = FIELD("Country/Region Code"));
+            if ("Country/Region Code" = filter(<> '')) "Post Code" where("Country/Region Code" = field("Country/Region Code"));
             ValidateTableRelation = false;
         }
         field(59; "Payment Terms Code"; Code[10])

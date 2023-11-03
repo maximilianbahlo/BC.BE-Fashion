@@ -267,8 +267,8 @@ page 5232714 "BET FN Picking Proposal Lines"
             part(Control5079234; "BET FN Pickg Prpsl Line FactB")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("Document No."),
-                              "Line No." = FIELD("Line No.");
+                SubPageLink = "Document No." = field("Document No."),
+                              "Line No." = field("Line No.");
             }
         }
     }
@@ -287,7 +287,7 @@ page 5232714 "BET FN Picking Proposal Lines"
                     Tooltip = 'Show Document';
                     Image = View;
                     RunObject = Page "BET FN Picking Proposal";
-                    RunPageLink = "No." = FIELD("Document No.");
+                    RunPageLink = "No." = field("Document No.");
                     ShortCutKey = 'Shift+F7';
                 }
             }

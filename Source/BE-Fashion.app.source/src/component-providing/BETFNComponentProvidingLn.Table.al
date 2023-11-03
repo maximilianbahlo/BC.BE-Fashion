@@ -108,7 +108,7 @@ table 5407833 "BET FN Component Providing Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -146,7 +146,7 @@ table 5407833 "BET FN Component Providing Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = field("Item No."));
 
             trigger OnValidate()
             begin
@@ -158,9 +158,9 @@ table 5407833 "BET FN Component Providing Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = if ("Size Run" = FILTER(<> '')) "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"))
+            TableRelation = if ("Size Run" = filter(<> '')) "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"))
             else
-            if ("Size Run" = FILTER(= '')) "BET FN Sizes Total".Code;
+            if ("Size Run" = filter(= '')) "BET FN Sizes Total".Code;
 
             trigger OnValidate()
             begin
@@ -172,7 +172,7 @@ table 5407833 "BET FN Component Providing Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -194,7 +194,7 @@ table 5407833 "BET FN Component Providing Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Providing Unit of Measure';
-            TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
         }
         field(31; "Qty. per Unit of Measure"; Decimal)
         {

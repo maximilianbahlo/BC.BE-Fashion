@@ -55,9 +55,9 @@ table 5079388 "BET FN Sales Zone"
         field(100; "Sales Area"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Sales Area".Area WHERE("Area Code" = FIELD(Code),
-                                                       "Location Code" = FIELD("Location Filter"),
-                                                       "Start Date" = FIELD("Date Filter")));
+            CalcFormula = sum("BET FN Sales Area".Area where("Area Code" = field(Code),
+                                                       "Location Code" = field("Location Filter"),
+                                                       "Start Date" = field("Date Filter")));
             Caption = 'Sales Area';
             Editable = false;
             FieldClass = FlowField;

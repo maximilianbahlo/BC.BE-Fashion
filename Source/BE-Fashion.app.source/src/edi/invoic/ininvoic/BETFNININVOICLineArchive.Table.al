@@ -461,7 +461,7 @@ table 5079478 "BET FN IN INVOIC Line Archive"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code (internal)';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No. (internal)"));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No. (internal)"));
         }
         field(5407703; "Delivery Receipt No. (int.)"; Code[35])
         {

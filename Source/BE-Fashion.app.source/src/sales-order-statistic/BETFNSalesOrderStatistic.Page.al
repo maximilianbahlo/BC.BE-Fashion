@@ -10,7 +10,7 @@ page 5232541 "BET FN Sales Order Statistic"
     Editable = false;
     PageType = Worksheet;
     SourceTable = "BET FN Sales Order Statistic";
-    SourceTableView = SORTING("Document No.", "Sell-to Customer No.");
+    SourceTableView = sorting("Document No.", "Sell-to Customer No.");
 
     layout
     {

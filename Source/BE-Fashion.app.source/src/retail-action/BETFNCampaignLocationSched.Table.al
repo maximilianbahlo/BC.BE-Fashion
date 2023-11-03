@@ -25,7 +25,7 @@ table 5407732 "BET FN Campaign Location Sched"
             DataClassification = CustomerContent;
             Caption = 'Location Code';
             NotBlank = true;
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false),
+            TableRelation = Location where("Use As In-Transit" = const(false),
                                             "BET FN Shop" = CONST(true));
         }
         field(3; "Starting Date"; Date)
@@ -86,7 +86,7 @@ table 5407732 "BET FN Campaign Location Sched"
         field(10; "Location Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("Location Code")));
+            CalcFormula = Lookup(Location.Name where(Code = field("Location Code")));
             Caption = 'Location Name';
             Editable = false;
             FieldClass = FlowField;
@@ -94,7 +94,7 @@ table 5407732 "BET FN Campaign Location Sched"
         field(11; "Campaign Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Campaign.Description WHERE("No." = FIELD("Campaign No.")));
+            CalcFormula = lookup(Campaign.Description where("No." = field("Campaign No.")));
             Caption = 'Campaign Description';
             Editable = false;
             FieldClass = FlowField;

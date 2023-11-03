@@ -239,9 +239,9 @@ page 5232558 "BET FN Advice Lines Subpage"
                     Tooltip = 'Purchase Orders';
                     Image = Purchasing;
                     RunObject = Page "Purchase Lines";
-                    RunPageLink = "Document Type" = CONST(Order),
-                                  "Document No." = FIELD("Source No."),
-                                  "Line No." = FIELD("Source Line No.");
+                    RunPageLink = "Document Type" = const(Order),
+                                  "Document No." = field("Source No."),
+                                  "Line No." = field("Source Line No.");
                 }
                 action("Whs. Receipt Lines")
                 {
@@ -250,9 +250,9 @@ page 5232558 "BET FN Advice Lines Subpage"
                     Tooltip = 'Whs. Receipt Lines';
                     Image = ReceiptLines;
                     RunObject = Page "Whse. Receipt Lines";
-                    RunPageLink = "Source Type" = CONST(5079407),
-                                  "Source No." = FIELD("Document No."),
-                                  "Source Line No." = FIELD("Line No.");
+                    RunPageLink = "Source Type" = const(5079407),
+                                  "Source No." = field("Document No."),
+                                  "Source Line No." = field("Line No.");
                 }
             }
         }

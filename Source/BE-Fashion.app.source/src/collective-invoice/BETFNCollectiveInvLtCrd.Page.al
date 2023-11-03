@@ -71,7 +71,7 @@ page 5407840 "BET FN Collective Inv Lt Crd"
             {
                 ApplicationArea = All;
                 Editable = Rec.Status = Rec.Status::Open;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             group(Cancel)
             {

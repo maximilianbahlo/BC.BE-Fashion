@@ -42,10 +42,10 @@ table 5079471 "BET FN IN ORDRSP Hdr Archive"
         field(5; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup("BET FN EDI Error Codes  Arch"."Error Description" WHERE("Source Type" = CONST(5079469),
-                                                                                           "Source No." = FIELD("No."),
-                                                                                           "Source Line No." = CONST(0),
-                                                                                           "Version No." = FIELD("Version No.")));
+            CalcFormula = lookup("BET FN EDI Error Codes  Arch"."Error Description" where("Source Type" = const(5079469),
+                                                                                           "Source No." = field("No."),
+                                                                                           "Source Line No." = const(0),
+                                                                                           "Version No." = field("Version No.")));
             Caption = 'Error Text';
             Description = '80 -> 250 FlowField, beterna BL 16.03.2017 CalcFormula ang.';
             Editable = false;
@@ -65,7 +65,7 @@ table 5079471 "BET FN IN ORDRSP Hdr Archive"
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = FIELD("Document Type"));
+            TableRelation = "Purchase Header"."No." where("Document Type" = field("Document Type"));
         }
         field(9; "Document Creation Date"; Date)
         {
@@ -201,7 +201,7 @@ table 5079471 "BET FN IN ORDRSP Hdr Archive"
         field(5407702; "EDI Partner Description"; Text[80])
         {
 
-            CalcFormula = Lookup("BET FN EDI Partner".Description WHERE(Code = FIELD("EDI Partner Code")));
+            CalcFormula = lookup("BET FN EDI Partner".Description where(Code = field("EDI Partner Code")));
             Caption = 'EDI Partner Description';
             Description = 'BEDAV CZ 12.02.16';
             Editable = false;
@@ -210,7 +210,7 @@ table 5079471 "BET FN IN ORDRSP Hdr Archive"
         field(5407703; "Receiver Name"; Text[100])
         {
 
-            CalcFormula = Lookup("BET FN GLN Participants"."Source Name" WHERE(GLN = FIELD("ID Receiver")));
+            CalcFormula = lookup("BET FN GLN Participants"."Source Name" where(GLN = field("ID Receiver")));
             Caption = 'Receiver Name';
             Description = 'BEDAV CZ 12.02.16';
             Editable = false;
@@ -231,8 +231,8 @@ table 5079471 "BET FN IN ORDRSP Hdr Archive"
         field(5407706; "GLN Participant Name"; Text[100])
         {
 
-            CalcFormula = Lookup("BET FN GLN Participants"."Source Name" WHERE(GLN = FIELD("GLN Vendor (internal)"),
-                                                                         "Source Type" = CONST(Vendor)));
+            CalcFormula = lookup("BET FN GLN Participants"."Source Name" where(GLN = field("GLN Vendor (internal)"),
+                                                                         "Source Type" = const(Vendor)));
             Caption = 'GLN Participant Name';
             Description = 'BEDAV CZ 12.02.16';
             Editable = false;

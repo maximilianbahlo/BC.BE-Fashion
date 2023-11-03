@@ -137,7 +137,7 @@ page 5407596 "BET FN Store S. Return Order"
             {
                 ApplicationArea = All;
                 Caption = 'Lines';
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
                 UpdatePropagation = Both;
             }
         }

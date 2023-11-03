@@ -20,7 +20,7 @@ page 5079242 "BET FN Item Category Tree List"
     RefreshOnActivate = true;
     SourceTable = "Item Category";
     SourceTableTemporary = true;
-    SourceTableView = SORTING("Presentation Order");
+    SourceTableView = sorting("Presentation Order");
 
     layout
     {
@@ -168,8 +168,8 @@ page 5079242 "BET FN Item Category Tree List"
                     Visible = false;
                     Enabled = false;
                     RunObject = Page "Default Dimensions";
-                    RunPageLink = "Table ID" = CONST(5722),
-                                  "No." = FIELD(Code);
+                    RunPageLink = "Table ID" = const(5722),
+                                  "No." = field(Code);
                 }
                 action("&Properties")
                 {
@@ -183,9 +183,9 @@ page 5079242 "BET FN Item Category Tree List"
                     Visible = false;
                     Enabled = false;
                     RunObject = Page "BET FN Fashion Default Dims";
-                    RunPageLink = "Table ID" = CONST(5722),
-                                  "No." = FIELD(Code);
-                    RunPageView = SORTING("Table ID", "No.", "Dimension Code");
+                    RunPageLink = "Table ID" = const(5722),
+                                  "No." = field(Code);
+                    RunPageView = sorting("Table ID", "No.", "Dimension Code");
                 }
                 action("Size Runs")
                 {
@@ -199,7 +199,7 @@ page 5079242 "BET FN Item Category Tree List"
                     Visible = false;
                     Enabled = false;
                     RunObject = Page "BET FN Item Category Size Runs";
-                    RunPageLink = "Item Category Code" = FIELD(Code);
+                    RunPageLink = "Item Category Code" = field(Code);
                 }
                 action(Vendors)
                 {
@@ -213,8 +213,8 @@ page 5079242 "BET FN Item Category Tree List"
                     Visible = false;
                     Enabled = false;
                     RunObject = Page "BET FN Item Category Vendor";
-                    RunPageLink = "Item Category Code" = FIELD(Code);
-                    RunPageView = SORTING("Item Category Code", "Vendor No.");
+                    RunPageLink = "Item Category Code" = field(Code);
+                    RunPageView = sorting("Item Category Code", "Vendor No.");
                 }
             }
             group("Item Category Group")
@@ -228,7 +228,7 @@ page 5079242 "BET FN Item Category Tree List"
                     Enabled = IsItemCatetory;
                     Image = Dimensions;
                     RunObject = Page "Default Dimensions";
-                    RunPageLink = "Table ID" = CONST(5722),
+                    RunPageLink = "Table ID" = const(5722),
                                   "No." = FIELD(Code);
                     Visible = false;
                 }
@@ -240,9 +240,9 @@ page 5079242 "BET FN Item Category Tree List"
                     Enabled = IsItemCatetory;
                     Image = DimensionSets;
                     RunObject = Page "BET FN Fashion Default Dims";
-                    RunPageLink = "Table ID" = CONST(5722),
-                                  "No." = FIELD(Code);
-                    RunPageView = SORTING("Table ID", "No.", "Dimension Code");
+                    RunPageLink = "Table ID" = const(5722),
+                                  "No." = field(Code);
+                    RunPageView = sorting("Table ID", "No.", "Dimension Code");
                 }
                 action("Size Runs2")
                 {
@@ -252,7 +252,7 @@ page 5079242 "BET FN Item Category Tree List"
                     Enabled = IsItemCatetory;
                     Image = ShowMatrix;
                     RunObject = Page "BET FN Item Category Size Runs";
-                    RunPageLink = "Item Category Code" = FIELD(Code);
+                    RunPageLink = "Item Category Code" = field(Code);
                 }
                 action(Vendors2)
                 {
@@ -262,8 +262,8 @@ page 5079242 "BET FN Item Category Tree List"
                     Enabled = IsItemCatetory;
                     Image = Shipment;
                     RunObject = Page "BET FN Item Category Vendor";
-                    RunPageLink = "Item Category Code" = FIELD(Code);
-                    RunPageView = SORTING("Item Category Code", "Vendor No.");
+                    RunPageLink = "Item Category Code" = field(Code);
+                    RunPageView = sorting("Item Category Code", "Vendor No.");
                 }
             }
             group(NOS)
@@ -278,8 +278,8 @@ page 5079242 "BET FN Item Category Tree List"
                     Enabled = IsItemCatetory;
                     Image = ViewDetails;
                     RunObject = Page "BET FN NOS Correction Factor";
-                    RunPageLink = Division = FIELD(Code);
-                    RunPageView = SORTING(Division, "Main Waregroup", "Item Category Code", "Item No.");
+                    RunPageLink = Division = field(Code);
+                    RunPageView = sorting(Division, "Main Waregroup", "Item Category Code", "Item No.");
                 }
                 action("NOS &Default Quantities")
                 {

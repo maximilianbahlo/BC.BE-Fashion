@@ -28,7 +28,7 @@ tableextension 5407849 "BET FN Contact Ext" extends Contact
         field(5079205; "BET FN Turnover As Customer"; Decimal)
         {
 
-            CalcFormula = Sum("Value Entry"."BET FN Realized Gs Sales Amt" WHERE("Source Type" = CONST(Customer),
+            CalcFormula = sum("Value Entry"."BET FN Realized Gs Sales Amt" where("Source Type" = const(Customer),
                                                                                  "Source No." = FIELD("BET FN Customer Number"),
                                                                                  "Posting Date" = FIELD("Date Filter")));
             Caption = 'Turnover as Customer';
@@ -37,7 +37,7 @@ tableextension 5407849 "BET FN Contact Ext" extends Contact
         }
         field(5079206; "BET FN Salutation Description"; Text[100])
         {
-            CalcFormula = lookup(Salutation.Description WHERE(Code = FIELD("Salutation Code")));
+            CalcFormula = lookup(Salutation.Description where(Code = field("Salutation Code")));
             Caption = 'Salutation Description';
             Editable = false;
             FieldClass = FlowField;
@@ -46,11 +46,11 @@ tableextension 5407849 "BET FN Contact Ext" extends Contact
         {
             DataClassification = CustomerContent;
             Caption = 'Default Shop';
-            TableRelation = Location WHERE("BET FN Shop" = CONST(true));
+            TableRelation = Location where("BET FN Shop" = const(true));
         }
         field(5079210; "BET FN Retail Actions"; Integer)
         {
-            CalcFormula = Count("Segment Line" WHERE("Contact No." = FIELD("No.")));
+            CalcFormula = Count("Segment Line" WHERE("Contact No." = field("No.")));
             Caption = 'Retail Actions';
             Editable = false;
             FieldClass = FlowField;

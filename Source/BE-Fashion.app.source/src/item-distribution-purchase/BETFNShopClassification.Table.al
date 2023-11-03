@@ -45,7 +45,7 @@ table 5079312 "BET FN Shop Classification"
         field(100; "Share Total %"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Shop Classification"."Share of Branches %");
+            CalcFormula = sum("BET FN Shop Classification"."Share of Branches %");
             Caption = 'Share Total %';
             Editable = false;
             FieldClass = FlowField;

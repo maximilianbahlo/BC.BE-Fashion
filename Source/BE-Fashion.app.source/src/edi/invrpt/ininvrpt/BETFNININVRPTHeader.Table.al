@@ -45,9 +45,9 @@ table 5079465 "BET FN IN INVRPT Header"
         field(5; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup("BET FN EDI Error Codes Assgd"."Error Description" WHERE("Source No." = FIELD("No."),
-                                                                                       "Source Type" = CONST(5079465),
-                                                                                       "Source Line No." = CONST(0)));
+            CalcFormula = lookup("BET FN EDI Error Codes Assgd"."Error Description" where("Source No." = FIELD("No."),
+                                                                                       "Source Type" = const(5079465),
+                                                                                       "Source Line No." = const(0)));
             Caption = 'Error Text';
             Editable = false;
             FieldClass = FlowField;
@@ -102,7 +102,7 @@ table 5079465 "BET FN IN INVRPT Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Item Jnl. Name';
-            TableRelation = "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("Item Jnl. Templ."));
+            TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("Item Jnl. Templ."));
 
             trigger OnValidate()
             begin
@@ -112,8 +112,8 @@ table 5079465 "BET FN IN INVRPT Header"
         field(22; "No. of Sales Headers"; Integer)
         {
 
-            CalcFormula = Count("Sales Header" WHERE("BET FN Source Type" = CONST(5079465),
-                                                      "BET FN Source No" = FIELD("No.")));
+            CalcFormula = count("Sales Header" where("BET FN Source Type" = const(5079465),
+                                                      "BET FN Source No" = field("No.")));
             Caption = 'No. of Sales Headers';
             Editable = false;
             FieldClass = FlowField;
@@ -121,8 +121,8 @@ table 5079465 "BET FN IN INVRPT Header"
         field(23; "No. of Sales Shipments"; Integer)
         {
 
-            CalcFormula = Count("Sales Shipment Header" WHERE("BET FN Source Type" = CONST(5079465),
-                                                               "BET FN Source No" = FIELD("No.")));
+            CalcFormula = count("Sales Shipment Header" where("BET FN Source Type" = const(5079465),
+                                                               "BET FN Source No" = field("No.")));
             Caption = 'No. of Sales Shipments';
             Editable = false;
             FieldClass = FlowField;
@@ -130,8 +130,8 @@ table 5079465 "BET FN IN INVRPT Header"
         field(24; "No. of Sales Invoices"; Integer)
         {
 
-            CalcFormula = Count("Sales Invoice Header" WHERE("BET FN Source Type" = CONST(5079465),
-                                                              "BET FN Source No" = FIELD("No.")));
+            CalcFormula = count("Sales Invoice Header" where("BET FN Source Type" = const(5079465),
+                                                              "BET FN Source No" = field("No.")));
             Caption = 'No. of Sales Invoices';
             Editable = false;
             FieldClass = FlowField;
@@ -139,8 +139,8 @@ table 5079465 "BET FN IN INVRPT Header"
         field(25; "No. of Return Receipts"; Integer)
         {
 
-            CalcFormula = Count("Return Receipt Header" WHERE("BET FN Source Type" = CONST(5079465),
-                                                               "BET FN Source No" = FIELD("No.")));
+            CalcFormula = count("Return Receipt Header" where("BET FN Source Type" = const(5079465),
+                                                               "BET FN Source No" = field("No.")));
             Caption = 'No. of Return Receipts';
             Editable = false;
             FieldClass = FlowField;
@@ -148,8 +148,8 @@ table 5079465 "BET FN IN INVRPT Header"
         field(26; "No. of Sales Cr. Memos"; Integer)
         {
 
-            CalcFormula = Count("Sales Cr.Memo Header" WHERE("BET FN Source Type" = CONST(5079465),
-                                                              "BET FN Source No" = FIELD("No.")));
+            CalcFormula = count("Sales Cr.Memo Header" where("BET FN Source Type" = const(5079465),
+                                                              "BET FN Source No" = field("No.")));
             Caption = 'No. of Sales Cr. Memos';
             Editable = false;
             FieldClass = FlowField;
@@ -157,8 +157,8 @@ table 5079465 "BET FN IN INVRPT Header"
         field(27; "No. of Phys. Invt. Orders"; Integer)
         {
 
-            CalcFormula = Count("Phys. Invt. Order Header" WHERE("BET FN Source Type" = CONST(5079465),
-                                                                  "BET FN Source No" = FIELD("No.")));
+            CalcFormula = count("Phys. Invt. Order Header" where("BET FN Source Type" = const(5079465),
+                                                                  "BET FN Source No" = field("No.")));
             Caption = 'No. of Phys. Inventory Orders';
             Editable = false;
             FieldClass = FlowField;
@@ -166,8 +166,8 @@ table 5079465 "BET FN IN INVRPT Header"
         field(28; "No. of Post Phys. Invt. Orders"; Integer)
         {
 
-            CalcFormula = Count("Pstd. Phys. Invt. Order Hdr" WHERE("BET FN Source Type" = CONST(5079465),
-                                                                     "BET FN Source No" = FIELD("No.")));
+            CalcFormula = count("Pstd. Phys. Invt. Order Hdr" where("BET FN Source Type" = const(5079465),
+                                                                     "BET FN Source No" = field("No.")));
             Caption = 'No. of Posted Phys. Inventory Orders';
             Editable = false;
             FieldClass = FlowField;
@@ -175,8 +175,8 @@ table 5079465 "BET FN IN INVRPT Header"
         field(29; "No. of Phys. Invt. Recordings"; Integer)
         {
 
-            CalcFormula = Count("Phys. Invt. Record Header" WHERE("BET FN Source Type" = CONST(5079465),
-                                                                   "BET FN Source No" = FIELD("No.")));
+            CalcFormula = count("Phys. Invt. Record Header" where("BET FN Source Type" = const(5079465),
+                                                                   "BET FN Source No" = field("No.")));
             Caption = 'No. of Phys. Invt. Recordings';
             Editable = false;
             FieldClass = FlowField;
@@ -184,8 +184,8 @@ table 5079465 "BET FN IN INVRPT Header"
         field(30; "No. of Post Phys. Invt. Rec."; Integer)
         {
 
-            CalcFormula = Count("Pstd. Phys. Invt. Record Hdr" WHERE("BET FN Source Type" = CONST(5079465),
-                                                                      "BET FN Source No" = FIELD("No.")));
+            CalcFormula = count("Pstd. Phys. Invt. Record Hdr" where("BET FN Source Type" = const(5079465),
+                                                                      "BET FN Source No" = field("No.")));
             Caption = 'No. of Posted Phys. Inventory Recordings';
             Editable = false;
             FieldClass = FlowField;

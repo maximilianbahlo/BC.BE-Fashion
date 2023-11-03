@@ -18,7 +18,7 @@ report 5079395 "BET FN NOS Order Matrix"
         dataitem("Purchase Header"; "Purchase Header")
         {
             CalcFields = Amount, "Amount Including VAT";
-            DataItemTableView = SORTING("Document Type", "No.") WHERE("Document Type" = CONST(Order));
+            DataItemTableView = sorting("Document Type", "No.") where("Document Type" = const(Order));
             RequestFilterFields = "No.", "Order Date";
             column(NUMMER_____DELCHR_DELCHR_DELCHR_DELCHR_Vendor_GT__Fax_No_____________________________________________; '@@NUMMER ' + DelChr(DelChr(DelChr(DelChr(Vendor_GT."Fax No.", '=', '-'), '=', '/'), '=', ' '), '=', '\') + '@@')
             {
@@ -172,11 +172,11 @@ report 5079395 "BET FN NOS Order Matrix"
             }
             dataitem("Größen"; "Integer")
             {
-                DataItemTableView = SORTING(Number) ORDER(Ascending);
+                DataItemTableView = sorting(Number) order(ascending);
                 MaxIteration = 10000;
                 dataitem(Mengen; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) ORDER(Ascending);
+                    DataItemTableView = sorting(Number) order(ascending);
                     MaxIteration = 10000;
                     column(CompanyInfo_GT_Name_Control268; CompanyInfo_GT.Name)
                     {
@@ -996,8 +996,8 @@ report 5079395 "BET FN NOS Order Matrix"
             }
             dataitem(Textnummer; "Purchase Line")
             {
-                DataItemLink = "Document Type" = FIELD("Document Type"), "Document No." = FIELD("No.");
-                DataItemTableView = SORTING("Document Type", "Document No.", Type, "No.", "BET FN Size Run", "BET FN Size", "BET FN Colour", "Location Code") WHERE(Type = CONST(" "), "No." = FILTER(<> ''));
+                DataItemLink = "Document Type" = field("Document Type"), "Document No." = field("No.");
+                DataItemTableView = sorting("Document Type", "Document No.", Type, "No.", "BET FN Size Run", "BET FN Size", "BET FN Colour", "Location Code") where(Type = const(" "), "No." = filter(<> ''));
                 column(Textnummer_Document_Type; "Document Type")
                 {
                 }
@@ -1009,8 +1009,8 @@ report 5079395 "BET FN NOS Order Matrix"
                 }
                 dataitem(Textzeile; "Purchase Line")
                 {
-                    DataItemLink = "Document Type" = FIELD("Document Type"), "Document No." = FIELD("Document No."), "Line No." = FIELD("Line No.");
-                    DataItemTableView = SORTING("Document Type", "Document No.", "Line No.") WHERE(Type = CONST(" "));
+                    DataItemLink = "Document Type" = field("Document Type"), "Document No." = FIELD("Document No."), "Line No." = field("Line No.");
+                    DataItemTableView = sorting("Document Type", "Document No.", "Line No.") where(Type = const(" "));
                     column(Textzeile_Description; Description)
                     {
                     }
@@ -1027,9 +1027,9 @@ report 5079395 "BET FN NOS Order Matrix"
             }
             dataitem(Sachzeile; "Purchase Line")
             {
-                DataItemLink = "Document Type" = FIELD("Document Type"), "Document No." = FIELD("No.");
+                DataItemLink = "Document Type" = field("Document Type"), "Document No." = field("No.");
                 DataItemLinkReference = "Purchase Header";
-                DataItemTableView = SORTING("Document Type", "Document No.", "Line No.") WHERE(Type = CONST("G/L Account"));
+                DataItemTableView = sorting("Document Type", "Document No.", "Line No.") where(Type = const("G/L Account"));
                 column(Wert___CurrencyText_G_Control153; 'Wert ' + CurrencyText_G)
                 {
                 }
@@ -1085,7 +1085,7 @@ report 5079395 "BET FN NOS Order Matrix"
             }
             dataitem(FaxFooter; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 MaxIteration = 1;
                 column(JOBENDE___; '@@JOBENDE@@')
                 {

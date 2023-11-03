@@ -16,7 +16,7 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
         {
             DataClassification = CustomerContent;
             Caption = 'Model No.';
-            TableRelation = Item WHERE("BET FN Ingredient" = CONST(false));
+            TableRelation = Item where("BET FN Ingredient" = const(false));
 
             trigger OnValidate()
             var
@@ -54,7 +54,7 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
         field(5138664; "BET FN Nos Of Prod BOM"; Integer)
         {
 
-            CalcFormula = Count("Production BOM Header" WHERE("BET FN Model No" = FIELD("BET FN Model No")));
+            CalcFormula = count("Production BOM Header" where("BET FN Model No" = field("BET FN Model No")));
             Caption = 'Nos. of Production BOM';
             Editable = false;
             FieldClass = FlowField;
@@ -64,30 +64,30 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
 
             Caption = 'Model Variant Filter';
             FieldClass = FlowFilter;
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("BET FN Model No"));
+            TableRelation = "Item Variant".Code where("Item No." = field("BET FN Model No"));
         }
         field(5138666; "BET FN Model Size Run Filter"; Code[10])
         {
 
             Caption = 'Model Size Run Filter';
             FieldClass = FlowFilter;
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("BET FN Model No"));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("BET FN Model No"));
         }
         field(5138667; "BET FN Model Size Filter"; Code[10])
         {
 
             Caption = 'Model Size Filter';
             FieldClass = FlowFilter;
-            TableRelation = if ("BET FN Model Size Run Filter" = CONST('')) "BET FN Sizes Total".Code
+            TableRelation = if ("BET FN Model Size Run Filter" = const('')) "BET FN Sizes Total".Code
             else
-            if ("BET FN Model Size Run Filter" = CONST('')) "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Model Size Run Filter"));
+            if ("BET FN Model Size Run Filter" = const('')) "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Model Size Run Filter"));
         }
         field(5138668; "BET FN Model Colour Filter"; Code[35])
         {
 
             Caption = 'Model Colour Filter';
             FieldClass = FlowFilter;
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("BET FN Model No"));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("BET FN Model No"));
         }
         field(5138669; "BET FN Is Template"; Boolean)
         {
@@ -97,7 +97,7 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
         field(5138670; "BET FN Model Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("BET FN Model No")));
+            CalcFormula = lookup(Item.Description where("No." = field("BET FN Model No")));
             Caption = 'Model Description';
             Editable = false;
             FieldClass = FlowField;

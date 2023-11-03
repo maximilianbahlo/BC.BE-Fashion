@@ -11,7 +11,7 @@ page 5232638 "BET FN Advanced Text Mgt"
     DataCaptionExpression = Caption();
     PageType = ListPlus;
     SourceTable = "BET FN Advanced Text Mgt Hdr";
-    SourceTableView = SORTING("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4", "Language Code", "All Language Codes", "Starting Date", "Ending Date");
+    SourceTableView = sorting("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4", "Language Code", "All Language Codes", "Starting Date", "Ending Date");
 
     layout
     {
@@ -206,7 +206,7 @@ page 5232638 "BET FN Advanced Text Mgt"
             part(FashionExtendedTextLines; "BET FN Advanced Text Mgt Lns")
             {
                 ApplicationArea = All;
-                SubPageLink = "Advanced Text Mgt. No." = FIELD("Entry No.");
+                SubPageLink = "Advanced Text Mgt. No." = field("Entry No.");
             }
         }
         area(factboxes)

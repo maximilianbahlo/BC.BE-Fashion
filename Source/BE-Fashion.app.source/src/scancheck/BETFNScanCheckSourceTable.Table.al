@@ -14,7 +14,7 @@ table 5407680 "BET FN Scan Check Source Table"
             BlankZero = true;
             Caption = 'Source Table No.';
             NotBlank = true;
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
+            TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
             DataClassification = CustomerContent;
 
             trigger OnValidate()
@@ -148,7 +148,7 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Infofeldnr. 1';
             Description = 'Infofeld';
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Source Table No."));
+            TableRelation = Field."No." where(TableNo = field("Source Table No."));
             DataClassification = CustomerContent;
 
             trigger OnValidate()
@@ -166,7 +166,7 @@ table 5407680 "BET FN Scan Check Source Table"
         field(32; "Info Field No. 2"; Integer)
         {
             Caption = 'Infofeldnr. 2';
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Source Table No."));
+            TableRelation = Field."No." where(TableNo = field("Source Table No."));
             DataClassification = CustomerContent;
 
             trigger OnValidate()
@@ -183,7 +183,7 @@ table 5407680 "BET FN Scan Check Source Table"
         field(34; "Info Field No. 3"; Integer)
         {
             Caption = 'Infofeldnr. 3';
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Source Table No."));
+            TableRelation = Field."No." where(TableNo = field("Source Table No."));
             DataClassification = CustomerContent;
 
             trigger OnValidate()
@@ -200,7 +200,7 @@ table 5407680 "BET FN Scan Check Source Table"
         field(36; "Info Field No. 4"; Integer)
         {
             Caption = 'Infofeldnr. 4';
-            TableRelation = Field."No." WHERE(TableNo = FIELD("Source Table No."));
+            TableRelation = Field."No." where(TableNo = field("Source Table No."));
             DataClassification = CustomerContent;
 
             trigger OnValidate()
@@ -225,7 +225,7 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Correction Journal Batch';
             Description = 'Vorgabe Korrekturbuchblatt (u.a. Abschlussfunktion Umlagerungseingang)';
-            TableRelation = "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("Correction Journal Template"));
+            TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("Correction Journal Template"));
             DataClassification = CustomerContent;
         }
     }

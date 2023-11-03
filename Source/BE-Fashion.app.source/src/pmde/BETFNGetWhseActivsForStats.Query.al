@@ -9,7 +9,7 @@ query 5407663 "BET FN Get Whse ActivsForStats"
     {
         dataitem(Warehouse_Activity_Header; "Warehouse Activity Header")
         {
-            DataItemTableFilter = Type = CONST(Pick);
+            DataItemTableFilter = Type = const(Pick);
             filter(Filter_Location_Code; "Location Code")
             {
             }

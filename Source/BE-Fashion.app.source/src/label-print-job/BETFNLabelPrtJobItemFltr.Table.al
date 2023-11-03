@@ -19,25 +19,25 @@ table 5079323 "BET FN Label Prt Job Item Fltr"
         {
             Caption = 'Variant Code';
             DataClassification = CustomerContent;
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(3; Colour; Code[35])
         {
             Caption = 'Colour Code';
             DataClassification = CustomerContent;
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(4; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             DataClassification = CustomerContent;
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(5; Size; Code[10])
         {
             Caption = 'Size Code';
             DataClassification = CustomerContent;
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(6; "Location Code"; Code[10])
         {
@@ -49,13 +49,13 @@ table 5079323 "BET FN Label Prt Job Item Fltr"
         {
             Caption = 'Zone Code';
             DataClassification = CustomerContent;
-            TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"));
+            TableRelation = Zone.Code where("Location Code" = field("Location Code"));
         }
         field(8; "Bin Code"; Code[20])
         {
             Caption = 'Bin Code';
             DataClassification = CustomerContent;
-            TableRelation = Bin.Code WHERE("Location Code" = FIELD("Location Code"));
+            TableRelation = Bin.Code where("Location Code" = field("Location Code"));
         }
         field(9; "Serial No."; Code[50])
         {

@@ -13,7 +13,7 @@ page 5079311 "BET FN Item Distribution Lines"
     PageType = ListPart;
     RefreshOnActivate = true;
     SourceTable = "BET FN Distribution Line Purch";
-    SourceTableView = SORTING("Allocation Type", "Distribution No.", "Line No.", "Line Type");
+    SourceTableView = sorting("Allocation Type", "Distribution No.", "Line No.", "Line Type");
 
     layout
     {
@@ -540,11 +540,11 @@ page 5079311 "BET FN Item Distribution Lines"
                     Caption = 'Show Keep in Stock Qty.';
                     Tooltip = 'Show Keep in Stock Qty.';
                     RunObject = Page "BET FN Keep In Stock Qty Lt";
-                    RunPageLink = "Item No." = FIELD("Item No."),
-                                  Colour = FIELD(Colour),
-                                  "Size Run" = FIELD("Size Run"),
-                                  "Location Code" = FIELD("Location Code");
-                    RunPageView = SORTING("Item No.", Colour, "Location Code");
+                    RunPageLink = "Item No." = field("Item No."),
+                                  Colour = field(Colour),
+                                  "Size Run" = field("Size Run"),
+                                  "Location Code" = field("Location Code");
+                    RunPageView = sorting("Item No.", Colour, "Location Code");
                     Image = ShowInventoryPeriods;
                 }
             }

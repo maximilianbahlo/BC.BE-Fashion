@@ -45,8 +45,8 @@ page 5232656 "BET FN Zone Group"
                 Caption = 'Allocated Zones';
                 Image = Line;
                 RunObject = Page "BET FN Zone Assigned";
-                RunPageLink = "Zone Group" = FIELD(Code);
-                RunPageView = SORTING("Zone Group", "Location Code");
+                RunPageLink = "Zone Group" = field(Code);
+                RunPageView = sorting("Zone Group", "Location Code");
                 ToolTip = 'Allocated Zones';
             }
         }

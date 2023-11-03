@@ -23,7 +23,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Table';
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
+            TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
 
             trigger OnValidate()
             begin
@@ -155,7 +155,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         {
             DataClassification = CustomerContent;
             Caption = 'Category Code';
-            TableRelation = "BET FN Adv Txt Mgt Tab Cat"."Category Code" WHERE("Source Table" = FIELD("Source Table"));
+            TableRelation = "BET FN Adv Txt Mgt Tab Cat"."Category Code" where("Source Table" = field("Source Table"));
 
             trigger OnLookup()
             var
@@ -182,7 +182,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         field(23; "Text Category Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Advanced Text Mgt Cat".Description WHERE(Code = FIELD("Text Category Code")));
+            CalcFormula = lookup("BET FN Advanced Text Mgt Cat".Description where(Code = field("Text Category Code")));
             Caption = 'Text Category Description';
             Editable = false;
             FieldClass = FlowField;
@@ -196,7 +196,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         {
             DataClassification = CustomerContent;
             Caption = 'Originally Table No.';
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
+            TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
         }
         field(101; "Sales Quote"; Boolean)
         {

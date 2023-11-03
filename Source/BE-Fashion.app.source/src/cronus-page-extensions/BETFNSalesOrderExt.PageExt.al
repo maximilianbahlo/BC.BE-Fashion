@@ -519,8 +519,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             {
                 ApplicationArea = All;
                 Provider = SalesLines;
-                SubPageLink = "No." = FIELD("No.");
-                SubPageView = SORTING("No.");
+                SubPageLink = "No." = field("No.");
+                SubPageView = sorting("No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
@@ -528,8 +528,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 ApplicationArea = All;
                 Provider = SalesLines;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("No."),
-                              "Colour Code" = Field("BET FN Colour");
+                SubPageLink = "Item No." = field("No."),
+                              "Colour Code" = field("BET FN Colour");
             }
             part("BET FN ICDS Factbox"; "BET FN ICDS Factbox")
             {
@@ -561,7 +561,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 RunObject = Page "BET FN Label Print Jobs";
                 RunPageLink = "Source Type" = CONST(36),
                                   "Source Subtype" = CONST(1),
-                                  "Source No." = FIELD("No.");
+                                  "Source No." = field("No.");
                 ToolTip = 'Shows all label print jobs that were created from this sales order.';
             }
             action("BET FN &External Procedures")
@@ -652,9 +652,9 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     Tooltip = 'Distribution for this Order';
                     Image = Track;
                     RunObject = Page "BET FN Distribution Order List";
-                    RunPageLink = "Document Type" = CONST(Order),
-                                  "Document No." = FIELD("No."),
-                                  "Sell-to Customer No." = FIELD("Sell-to Customer No.");
+                    RunPageLink = "Document Type" = const(Order),
+                                  "Document No." = field("No."),
+                                  "Sell-to Customer No." = field("Sell-to Customer No.");
                 }
                 action("BET FN Distribution &Shipment Dates")
                 {
@@ -705,8 +705,8 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     ToolTip = 'Distribution Assigned Orders';
                     Image = View;
                     RunObject = Page "Sales List";
-                    RunPageLink = "Document Type" = FIELD("Document Type"),
-                                  "BET FN Attached To Blk Ord No" = FIELD("No.");
+                    RunPageLink = "Document Type" = field("Document Type"),
+                                  "BET FN Attached To Blk Ord No" = field("No.");
                     RunPageMode = View;
                 }
             }
@@ -720,10 +720,10 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     Tooltip = 'OUT ORDRSP';
                     Image = View;
                     RunObject = Page "BET FN EDI Export Handler List";
-                    RunPageLink = "Source Type" = CONST(36),
-                                  "Source Subtype" = FIELD("Document Type"),
-                                  "Source No." = FIELD("No."),
-                                  "EDI Document Type" = CONST("OUT ORDRSP");
+                    RunPageLink = "Source Type" = const(36),
+                                  "Source Subtype" = field("Document Type"),
+                                  "Source No." = field("No."),
+                                  "EDI Document Type" = const("OUT ORDRSP");
                 }
             }
         }

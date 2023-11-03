@@ -29,7 +29,7 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
         field(5232655; "BET FN Transport Medium Desc"; Text[30])
         {
 
-            CalcFormula = Lookup("BET FN Transport Medium".Description WHERE(Code = FIELD("BET FN Transport Medium")));
+            CalcFormula = Lookup("BET FN Transport Medium".Description where(Code = field("BET FN Transport Medium")));
             Caption = 'Transport Medium Description';
             Description = 'FN MDE';
             Editable = false;
@@ -52,8 +52,8 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
         field(5232657; "BET FN No Of Whse Activ Rqsts"; Integer)
         {
             BlankZero = true;
-            CalcFormula = Count("BET FN Regd Whse Activ Rqst" WHERE("Activity Type" = FIELD(Type),
-                                                                        "No." = FIELD("No.")));
+            CalcFormula = count("BET FN Regd Whse Activ Rqst" where("Activity Type" = field(Type),
+                                                                        "No." = field("No.")));
             Caption = 'No. of Whse. Activity Requests';
             Description = 'FN MDE';
             Editable = false;
@@ -71,7 +71,7 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
         {
             DataClassification = CustomerContent;
             Caption = 'Whse. Replenishment from Zone';
-            TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"));
+            TableRelation = Zone.Code where("Location Code" = field("Location Code"));
         }
         field(5232690; "BET FN Registering Time"; Time)
         {
@@ -85,8 +85,8 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
         }
         field(5407519; "BET FN Total Quantity Outstd"; Decimal)
         {
-            CalcFormula = Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE("Activity Type" = FIELD(Type),
-                                                                                  "No." = FIELD("No.")));
+            CalcFormula = sum("Warehouse Activity Line"."Qty. Outstanding" where("Activity Type" = field(Type),
+                                                                                  "No." = field("No.")));
             Caption = 'Total Quantity Outstanding';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -95,7 +95,7 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
         field(5407520; "BET FN Total Quantity"; Decimal)
         {
             BlankZero = true;
-            CalcFormula = Sum("Warehouse Activity Line".Quantity WHERE("Activity Type" = FIELD(Type),
+            CalcFormula = Sum("Warehouse Activity Line".Quantity WHERE("Activity Type" = field(Type),
                                                                         "No." = FIELD("No.")));
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 5;
@@ -107,12 +107,12 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
             DataClassification = CustomerContent;
             AccessByPermission = TableData "Warehouse Source Filter" = R;
             Caption = 'Pick to Bin Code';
-            TableRelation = Bin.Code WHERE("Location Code" = FIELD("Location Code"));
+            TableRelation = Bin.Code where("Location Code" = field("Location Code"));
         }
         field(5407528; "BET FN No Of 2MP Whse Shpt Doc"; Integer)
         {
             BlankZero = true;
-            CalcFormula = Count("Warehouse Shipment Header" WHERE("BET FN 2MP Whse Activ Doc" = FIELD("Whse. Activity No.")));
+            CalcFormula = count("Warehouse Shipment Header" where("BET FN 2MP Whse Activ Doc" = field("Whse. Activity No.")));
             Caption = 'No. of 2. Step Whse. Shpt. Doc';
             Editable = false;
             FieldClass = FlowField;
@@ -141,18 +141,18 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
             Caption = 'Whse. Document No.';
             DataClassification = CustomerContent;
             Editable = false;
-            TableRelation = if ("BET FN Whse Document Type" = CONST(Receipt)) "Posted Whse. Receipt Header"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
+            TableRelation = if ("BET FN Whse Document Type" = const(Receipt)) "Posted Whse. Receipt Header"."No." where("No." = field("BET FN Whse Document No"))
             else
-            if ("BET FN Whse Document Type" = CONST(Shipment)) "Warehouse Shipment Header"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
+            if ("BET FN Whse Document Type" = const(Shipment)) "Warehouse Shipment Header"."No." where("No." = field("BET FN Whse Document No"))
             else
-            if ("BET FN Whse Document Type" = CONST("Internal Put-away")) "Whse. Internal Put-away Header"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
+            if ("BET FN Whse Document Type" = const("Internal Put-away")) "Whse. Internal Put-away Header"."No." where("No." = field("BET FN Whse Document No"))
             else
-            if ("BET FN Whse Document Type" = CONST("Internal Pick")) "Whse. Internal Pick Header"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
+            if ("BET FN Whse Document Type" = const("Internal Pick")) "Whse. Internal Pick Header"."No." where("No." = field("BET FN Whse Document No"))
             else
-            if ("BET FN Whse Document Type" = CONST(Production)) "Production Order"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
+            if ("BET FN Whse Document Type" = const(Production)) "Production Order"."No." where("No." = field("BET FN Whse Document No"))
             else
-            if ("BET FN Whse Document Type" = CONST(Assembly)) "Assembly Header"."No." WHERE("Document Type" = CONST(Order),
-                                                                                                           "No." = FIELD("BET FN Whse Document No"));
+            if ("BET FN Whse Document Type" = const(Assembly)) "Assembly Header"."No." where("Document Type" = const(Order),
+                                                                                                           "No." = field("BET FN Whse Document No"));
         }
         field(5407533; "BET FN Picking Carriage No"; Code[10])
         {

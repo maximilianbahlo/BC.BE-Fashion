@@ -24,7 +24,7 @@ table 5079413 "BET FN Sales Ords Shp Stats"
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = FIELD("Document Type"));
+            TableRelation = "Sales Header"."No." where("Document Type" = field("Document Type"));
         }
         field(4; "Bill-to Customer No."; Code[20])
         {
@@ -89,8 +89,8 @@ table 5079413 "BET FN Sales Ords Shp Stats"
         field(150; "Sell-to Customer Name"; Text[100])
         {
 
-            CalcFormula = Lookup("Sales Header"."Sell-to Customer Name" WHERE("Document Type" = CONST(Order),
-                                                                               "No." = FIELD("Document No.")));
+            CalcFormula = lookup("Sales Header"."Sell-to Customer Name" where("Document Type" = const(Order),
+                                                                               "No." = field("Document No.")));
             Caption = 'Sell-to Customer Name';
             Editable = false;
             FieldClass = FlowField;
@@ -98,8 +98,8 @@ table 5079413 "BET FN Sales Ords Shp Stats"
         field(151; "Bill-to Customer Name"; Text[100])
         {
 
-            CalcFormula = Lookup("Sales Header"."Bill-to Name" WHERE("Document Type" = CONST(Order),
-                                                                      "No." = FIELD("Document No.")));
+            CalcFormula = lookup("Sales Header"."Bill-to Name" where("Document Type" = const(Order),
+                                                                      "No." = field("Document No.")));
             Caption = 'Bill-to Customer Name';
             Editable = false;
             FieldClass = FlowField;
@@ -124,7 +124,7 @@ table 5079413 "BET FN Sales Ords Shp Stats"
         field(166; "Agent Name"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Agent".Description WHERE(Code = FIELD("Agent No.")));
+            CalcFormula = lookup("BET FN Agent".Description where(Code = field("Agent No.")));
             Caption = 'Agent Name';
             Editable = false;
             FieldClass = FlowField;

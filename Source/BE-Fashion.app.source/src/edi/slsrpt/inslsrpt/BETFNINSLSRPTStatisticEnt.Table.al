@@ -40,7 +40,7 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
         {
             DataClassification = CustomerContent;
             Caption = 'Line No.';
-            TableRelation = "BET FN IN SLSRPT Line"."Line No." WHERE("Document No." = FIELD("IN SLSRPT Document No."));
+            TableRelation = "BET FN IN SLSRPT Line"."Line No." where("Document No." = field("IN SLSRPT Document No."));
         }
         field(7; "IN SLSPRT Position No."; Text[6])
         {
@@ -56,7 +56,7 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = FIELD("Destination Document Type"));
+            TableRelation = "Sales Header"."No." where("Document Type" = field("Destination Document Type"));
         }
         field(11; "Destination Line No."; Integer)
         {
@@ -114,25 +114,25 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(22; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(23; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(24; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(25; EAN; Code[20])
         {

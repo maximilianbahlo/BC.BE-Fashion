@@ -26,9 +26,9 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = if ("Item No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
+            TableRelation = if ("Item No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."))
             else
-            if ("Item No." = FILTER('')) "BET FN Size Runs Total";
+            if ("Item No." = filter('')) "BET FN Size Runs Total";
 
             trigger OnValidate()
             var
@@ -44,7 +44,7 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
 
             trigger OnValidate()
             var
@@ -65,7 +65,7 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -92,8 +92,8 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
         field(5079370; "BET FN Inventory"; Decimal)
         {
 
-            CalcFormula = Sum("Item Ledger Entry".Quantity WHERE("Item No." = FIELD("Item No."),
-                                                                  "Variant Code" = FIELD(Code)));
+            CalcFormula = sum("Item Ledger Entry".Quantity where("Item No." = field("Item No."),
+                                                                  "Variant Code" = field(Code)));
             Caption = 'Inventory';
             Editable = false;
             FieldClass = FlowField;
@@ -173,8 +173,8 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
         field(5232650; "BET FN Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD("BET FN Colour")));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field("BET FN Colour")));
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;

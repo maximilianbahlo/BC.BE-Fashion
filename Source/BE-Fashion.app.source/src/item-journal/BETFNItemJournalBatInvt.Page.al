@@ -10,7 +10,7 @@ page 5232658 "BET FN Item Journal Bat Invt"
     DataCaptionExpression = DataCaption();
     PageType = List;
     SourceTable = "Item Journal Batch";
-    SourceTableView = WHERE("Template Type" = CONST("Phys. Inventory"));
+    SourceTableView = where("Template Type" = const("Phys. Inventory"));
 
     layout
     {

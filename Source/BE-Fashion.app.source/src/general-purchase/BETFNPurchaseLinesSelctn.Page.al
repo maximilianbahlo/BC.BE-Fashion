@@ -66,7 +66,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No. Filter.';
                     Caption = 'Doc. No. Filter';
-                    TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+                    TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
 
                     trigger OnValidate()
                     begin
@@ -78,7 +78,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Vendor Order No. Filter.';
                     Caption = 'Vendor Order No. Filter';
-                    TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+                    TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
 
                     trigger OnValidate()
                     begin
@@ -113,8 +113,8 @@ page 5232542 "BET FN Purchase Lines Selctn"
                     Tooltip = 'Specifies the Location Filter.';
                     Caption = 'Location Filter';
                     Editable = LocationFilterEditable;
-                    TableRelation = Location WHERE("Use As In-Transit" = CONST(false),
-                                                    "BET FN Active" = CONST(true));
+                    TableRelation = Location where("Use As In-Transit" = const(false),
+                                                    "BET FN Active" = const(true));
 
                     trigger OnValidate()
                     begin

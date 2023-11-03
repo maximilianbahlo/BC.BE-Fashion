@@ -37,7 +37,7 @@ table 5407530 "BET FN Item Inventory Built"
         {
             DataClassification = CustomerContent;
             Caption = 'Journal Batch Name';
-            TableRelation = "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("Journal Template Name"));
+            TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("Journal Template Name"));
         }
         field(6; "Document No."; Code[20])
         {

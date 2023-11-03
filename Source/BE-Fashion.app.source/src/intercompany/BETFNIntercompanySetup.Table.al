@@ -63,7 +63,7 @@ table 5232605 "BET FN Intercompany Setup"
         {
             Caption = 'Order Type (variable)';
             DataClassification = CustomerContent;
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Purchase));
+            TableRelation = "BET FN Order Type".Code WHERE(Type = const(Purchase));
         }
         field(16; "Ignore Invoicing Sequence"; Boolean)
         {

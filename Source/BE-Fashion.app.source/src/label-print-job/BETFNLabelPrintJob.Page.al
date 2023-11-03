@@ -118,7 +118,7 @@ page 5079321 "BET FN Label Print Job"
             part(Control5079218; "BET FN Label Print Job Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
         }
         area(factboxes)

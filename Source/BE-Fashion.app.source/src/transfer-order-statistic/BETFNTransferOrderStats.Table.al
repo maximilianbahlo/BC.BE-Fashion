@@ -25,7 +25,7 @@ table 5407540 "BET FN Transfer Order Stats"
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer-from Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(21; "Transfer-from Name"; Text[50])
         {
@@ -53,7 +53,7 @@ table 5407540 "BET FN Transfer Order Stats"
             Caption = 'Transfer-from Post Code';
             TableRelation = if ("Trsf.-from Country/Region Code" = CONST('')) "Post Code"
             else
-            if ("Trsf.-from Country/Region Code" = FILTER(<> '')) "Post Code" WHERE("Country/Region Code" = FIELD("Trsf.-from Country/Region Code"));
+            if ("Trsf.-from Country/Region Code" = filter(<> '')) "Post Code" where("Country/Region Code" = field("Trsf.-from Country/Region Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -62,9 +62,9 @@ table 5407540 "BET FN Transfer Order Stats"
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer-from City';
-            TableRelation = if ("Trsf.-from Country/Region Code" = CONST('')) "Post Code".City
+            TableRelation = if ("Trsf.-from Country/Region Code" = const('')) "Post Code".City
             else
-            if ("Trsf.-from Country/Region Code" = FILTER(<> '')) "Post Code".City WHERE("Country/Region Code" = FIELD("Trsf.-from Country/Region Code"));
+            if ("Trsf.-from Country/Region Code" = filter(<> '')) "Post Code".City where("Country/Region Code" = field("Trsf.-from Country/Region Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -79,7 +79,7 @@ table 5407540 "BET FN Transfer Order Stats"
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer-to Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(31; "Transfer-to Name"; Text[50])
         {
@@ -114,9 +114,9 @@ table 5407540 "BET FN Transfer Order Stats"
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer-to City';
-            TableRelation = if ("Trsf.-to Country/Region Code" = CONST('')) "Post Code".City
+            TableRelation = if ("Trsf.-to Country/Region Code" = const('')) "Post Code".City
             else
-            if ("Trsf.-to Country/Region Code" = FILTER(<> '')) "Post Code".City WHERE("Country/Region Code" = FIELD("Trsf.-to Country/Region Code"));
+            if ("Trsf.-to Country/Region Code" = filter(<> '')) "Post Code".City where("Country/Region Code" = field("Trsf.-to Country/Region Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -166,14 +166,14 @@ table 5407540 "BET FN Transfer Order Stats"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(105; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(106; "Colour Description"; Text[50])
         {
@@ -259,14 +259,14 @@ table 5407540 "BET FN Transfer Order Stats"
 
             Caption = 'Transfer-from Code';
             FieldClass = FlowFilter;
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(1002; "Transfer-to Code Filter"; Code[10])
         {
 
             Caption = 'Transfer-to Code';
             FieldClass = FlowFilter;
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(1003; "Shipment Date Filter"; Date)
         {
@@ -313,7 +313,7 @@ table 5407540 "BET FN Transfer Order Stats"
 
             Caption = 'Size Run Filter';
             FieldClass = FlowFilter;
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No. Filter"));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No. Filter"));
         }
         field(1013; "Colour Filter"; Code[35])
         {
@@ -321,7 +321,7 @@ table 5407540 "BET FN Transfer Order Stats"
             Caption = 'Colour Filter';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             FieldClass = FlowFilter;
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No. Filter"));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No. Filter"));
         }
         field(1014; "Item No. 2 Filter"; Code[50])
         {

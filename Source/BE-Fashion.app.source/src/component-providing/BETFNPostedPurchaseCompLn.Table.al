@@ -39,7 +39,7 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
 
             Caption = 'Variant Code';
             DataClassification = CustomerContent;
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(12; "Component Buy-from Vendor No."; Code[20])
         {
@@ -51,7 +51,7 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Unit of Measure Code';
-            TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Unit of Measure".Code WHERE("Item No." = field("Item No."));
         }
         field(14; "Qty. per Unit of Measure"; Decimal)
         {
@@ -65,13 +65,13 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(16; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD("Colour Code")));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field("Colour Code")));
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
@@ -80,13 +80,13 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(18; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(19; "Ident Numbers Type"; Option)
         {
@@ -108,7 +108,7 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
 
             Caption = 'Production BOM Version Code';
             DataClassification = CustomerContent;
-            TableRelation = "Production BOM Version"."Version Code" WHERE("Production BOM No." = FIELD("Production BOM No."));
+            TableRelation = "Production BOM Version"."Version Code" where("Production BOM No." = field("Production BOM No."));
         }
         field(22; "Production BOM Line No."; Integer)
         {
@@ -285,7 +285,7 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
 
             Caption = 'Model Variant Code';
             DataClassification = CustomerContent;
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Model No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Model No."));
         }
         field(100; "Source Type"; Integer)
         {

@@ -14,7 +14,7 @@ report 5079412 "BET FN Sales Ords Shp Stats"
     {
         dataitem(PrintSOToShip; "Integer")
         {
-            DataItemTableView = SORTING(Number);
+            DataItemTableView = sorting(Number);
             column(CompInfo_GT_Picture; CompInfo_GT.Picture)
             {
             }

@@ -187,7 +187,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
                 begin
                     OnProcessInputPutAwayWhseReceiptOnBeforeProcessScanState1(BETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
                     if IsHandled then
-                        exit(Not HasError);
+                        exit(not HasError);
                     //2. Stellplatz
 
                     if BETFNMDEScannedValue <> BETFNMDEScannedValue::Bin then

@@ -103,7 +103,7 @@ page 5079359 "BET FN Stocktaking Depr Crd"
                     ToolTip = 'Division';
                     Image = Help;
                     RunObject = Page "BET FN Stocktaking Depr Div Lt";
-                    RunPageLink = "No." = FIELD("No.");
+                    RunPageLink = "No." = field("No.");
                 }
                 action("Item &Category")
                 {
@@ -112,8 +112,8 @@ page 5079359 "BET FN Stocktaking Depr Crd"
                     ToolTip = 'Item Category';
                     Image = Category;
                     RunObject = Page "BET FN Stock Depr Item Cat Lt";
-                    RunPageLink = "No." = FIELD("No."),
-                                  "Stocktaking Date" = FIELD("Stocktaking Date");
+                    RunPageLink = "No." = field("No."),
+                                  "Stocktaking Date" = field("Stocktaking Date");
                 }
                 action("&Items")
                 {
@@ -122,7 +122,7 @@ page 5079359 "BET FN Stocktaking Depr Crd"
                     ToolTip = 'Items';
                     Image = Item;
                     RunObject = Page "BET FN Stocktaking Depr Invt";
-                    RunPageLink = "No." = FIELD("No.");
+                    RunPageLink = "No." = field("No.");
                 }
             }
         }

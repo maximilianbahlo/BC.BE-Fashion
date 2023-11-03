@@ -18,7 +18,7 @@ report 5079375 "BET FN Physical Invt Diff Lt"
     {
         dataitem("Item Journal Line"; "Item Journal Line")
         {
-            DataItemTableView = SORTING("Journal Template Name", "Journal Batch Name", "Item Category Code", "Location Code") WHERE("Phys. Inventory" = CONST(true));
+            DataItemTableView = sorting("Journal Template Name", "Journal Batch Name", "Item Category Code", "Location Code") where("Phys. Inventory" = const(true));
             RequestFilterFields = "Item Category Code";
             column(COMPANYNAME; CompanyName())
             {

@@ -71,10 +71,10 @@ pageextension 5407884 "BET FN Purch Cr Memo Subp Ext" extends "Purch. Cr. Memo S
                 Tooltip = 'Commission Lines';
                 Image = LineDiscount;
                 RunObject = Page "BET FN Document Commission Lns";
-                RunPageLink = Type = CONST(Purchase),
-                                  "Document Type" = FIELD("Document Type"),
-                                  "Document No." = FIELD("Document No."),
-                                  "Document Line No." = FIELD("Line No.");
+                RunPageLink = Type = const(Purchase),
+                                  "Document Type" = field("Document Type"),
+                                  "Document No." = field("Document No."),
+                                  "Document Line No." = field("Line No.");
                 RunPageMode = View;
             }
         }

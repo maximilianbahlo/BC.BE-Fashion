@@ -81,7 +81,7 @@ page 5232731 "BET FN Mobile Contact Creation"
                         Editable = false;
                         ShowCaption = false;
                         Style = StrongAccent;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                         ToolTip = 'Specifies the contact''s address on your preferred map website.';
 
                         trigger OnDrillDown()

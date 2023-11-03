@@ -10,14 +10,14 @@ report 5581062 "BET FN Whse Rcpt Freight List"
     {
         dataitem("BET FN Whse. Rcpt. Freight H."; "BET FN Whse. Rcpt. Freight H.")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.";
             column(FreightListNo; "No.")
             {
             }
             dataitem(SendHeaderFields; "Integer")
             {
-                DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                DataItemTableView = SORTING(Number) WHERE(Number = const(1));
                 column(ShipToAddr1; BuyfromAddr[1])
                 {
                 }
@@ -184,9 +184,9 @@ report 5581062 "BET FN Whse Rcpt Freight List"
             }
             dataitem("BET FN Whse. Rcpt. Freight L."; "BET FN Whse. Rcpt. Freight L.")
             {
-                DataItemLink = "Document No." = FIELD("No.");
+                DataItemLink = "Document No." = field("No.");
                 DataItemLinkReference = "BET FN Whse. Rcpt. Freight H.";
-                DataItemTableView = SORTING("Document No.", "Line No.");
+                DataItemTableView = sorting("Document No.", "Line No.");
 
                 column(Line_No_; "Line No.")
                 {
@@ -202,7 +202,7 @@ report 5581062 "BET FN Whse Rcpt Freight List"
                 {
                     DataItemLinkReference = "BET FN Whse. Rcpt. Freight L.";
                     DataItemLink = "Document No." = field("Whse. Rcpt. Package No.");
-                    DataItemTableView = SORTING("Document No.", "Line No.");
+                    DataItemTableView = sorting("Document No.", "Line No.");
 
                     column(PackageLine_No_; "Line No.")
                     {

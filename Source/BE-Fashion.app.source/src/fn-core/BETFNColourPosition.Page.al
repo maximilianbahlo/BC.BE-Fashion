@@ -72,9 +72,9 @@ page 5138679 "BET FN Colour Position"
                     ToolTip = 'Text';
                     Image = Text;
                     RunObject = Page "BET FN Colour Position Text";
-                    RunPageLink = "Item No." = FIELD("Item No."),
-                                  "Colour Position" = FIELD("Colour Position");
-                    RunPageView = SORTING("Item No.", "Colour Position", "Line No.");
+                    RunPageLink = "Item No." = field("Item No."),
+                                  "Colour Position" = field("Colour Position");
+                    RunPageView = sorting("Item No.", "Colour Position", "Line No.");
                 }
             }
         }

@@ -13,7 +13,7 @@ page 5079252 "BET FN Price Mgt"
     Caption = 'Price Management';
     PageType = Document;
     SourceTable = "BET FN Price Mgt Header";
-    SourceTableView = SORTING("No.");
+    SourceTableView = sorting("No.");
     UsageCategory = None;
 
     layout
@@ -122,7 +122,7 @@ page 5079252 "BET FN Price Mgt"
             part(Subpage; "BET FN Price Mgt Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
         }
         area(factboxes)
@@ -131,7 +131,7 @@ page 5079252 "BET FN Price Mgt"
             {
                 ApplicationArea = All;
                 Provider = Subpage;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
@@ -139,8 +139,8 @@ page 5079252 "BET FN Price Mgt"
                 ApplicationArea = All;
                 Provider = Subpage;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field("Colour Code");
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field("Colour Code");
             }
             systempart(Control5079209; Links)
             {
@@ -285,7 +285,7 @@ page 5079252 "BET FN Price Mgt"
                     Image = ExportMessage;
                     Visible = UsePriceNotifEntry;
                     RunObject = Page "BET FN Price Notif. Entries";
-                    RunPageLink = "Document No." = FIELD("No.");
+                    RunPageLink = "Document No." = field("No.");
                 }
                 action("Location Messages")
                 {
@@ -295,7 +295,7 @@ page 5079252 "BET FN Price Mgt"
                     Image = ExportMessage;
                     Visible = not UsePriceNotifEntry;
                     RunObject = Page "BET FN Price Mgt Locs";
-                    RunPageLink = "Document No." = FIELD("No.");
+                    RunPageLink = "Document No." = field("No.");
                 }
             }
             group("Print Jobs")

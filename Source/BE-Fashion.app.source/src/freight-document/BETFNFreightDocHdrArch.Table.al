@@ -37,12 +37,12 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
 
             Caption = 'Shipping Agent Service Code';
             DataClassification = CustomerContent;
-            TableRelation = "Shipping Agent Services".Code WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"));
+            TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("Shipping Agent Code"));
         }
         field(7; "Shipping Agent Name"; Text[50])
         {
 
-            CalcFormula = Lookup("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
+            CalcFormula = lookup("Shipping Agent".Name where(Code = field("Shipping Agent Code")));
             Caption = 'Shipping Agent Name';
             Editable = false;
             FieldClass = FlowField;
@@ -51,7 +51,7 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Freight Doc Ln Arch".Weight WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Freight Doc Ln Arch".Weight where("Document No." = field("No.")));
             Caption = 'Total Weight';
             Editable = false;
             FieldClass = FlowField;
@@ -60,7 +60,7 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Freight Doc Ln Arch".Quantity WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Freight Doc Ln Arch".Quantity where("Document No." = field("No.")));
             Caption = 'Total Quantity';
             Editable = false;
             FieldClass = FlowField;
@@ -259,9 +259,9 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
 
             Caption = 'City';
             DataClassification = CustomerContent;
-            TableRelation = if ("Sender Country/Region Code" = CONST('')) "Post Code".City
+            TableRelation = if ("Sender Country/Region Code" = const('')) "Post Code".City
             else
-            if ("Sender Country/Region Code" = FILTER(<> '')) "Post Code".City WHERE("Country/Region Code" = FIELD("Sender Country/Region Code"));
+            if ("Sender Country/Region Code" = filter(<> '')) "Post Code".City where("Country/Region Code" = field("Sender Country/Region Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -304,9 +304,9 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
 
             Caption = 'Post Code';
             DataClassification = CustomerContent;
-            TableRelation = if ("Sender Country/Region Code" = CONST('')) "Post Code".Code
+            TableRelation = if ("Sender Country/Region Code" = const('')) "Post Code".Code
             else
-            if ("Sender Country/Region Code" = FILTER(<> '')) "Post Code".Code WHERE("Country/Region Code" = FIELD("Sender Country/Region Code"));
+            if ("Sender Country/Region Code" = filter(<> '')) "Post Code".Code where("Country/Region Code" = field("Sender Country/Region Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -365,8 +365,8 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
         field(1003; "All Lines are posted"; Boolean)
         {
 
-            CalcFormula = - Exist("BET FN Freight Doc Ln Arch" WHERE("Document No." = FIELD("No."),
-                                                                    "Logistic Document posted" = CONST(false)));
+            CalcFormula = - exist("BET FN Freight Doc Ln Arch" where("Document No." = field("No."),
+                                                                    "Logistic Document posted" = const(false)));
             Caption = 'All Lines are posted';
             Description = 'FF, beterna CLI 19.05.21';
             Editable = false;
@@ -375,7 +375,7 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
         field(1004; "Error in Lines"; Boolean)
         {
 
-            CalcFormula = Exist("BET FN Freight Doc Ln Arch" WHERE("Document No." = FIELD("No."),
+            CalcFormula = exist("BET FN Freight Doc Ln Arch" where("Document No." = field("No."),
                                                                        "Error by Posting" = CONST(true)));
             Caption = 'Error in Lines';
             Description = 'FF';

@@ -14,7 +14,7 @@ report 5138644 "BET FN Cost Of BOM"
     {
         dataitem(Item; Item)
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             column(Text000___FORMAT__Calc_Date__; AsOfLbl + Format("Calc.Date"))
             {
             }
@@ -74,10 +74,10 @@ report 5138644 "BET FN Cost Of BOM"
             }
             dataitem(BOMLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 dataitem("Integer"; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     MaxIteration = 1;
                     column(BomComponent_Level___No__; BomComponent[Level]."No.")
                     {
@@ -286,7 +286,7 @@ report 5138644 "BET FN Cost Of BOM"
         }
         dataitem(CalcUnitCost; "Integer")
         {
-            DataItemTableView = SORTING(Number);
+            DataItemTableView = sorting(Number);
 
             trigger OnAfterGetRecord()
             var
@@ -360,7 +360,7 @@ report 5138644 "BET FN Cost Of BOM"
         }
         dataitem(PrintCost; "Integer")
         {
-            DataItemTableView = SORTING(Number);
+            DataItemTableView = sorting(Number);
             column(PADSTR____CostOfBOMTmp_GT_Level________FORMAT_CostOfBOMTmp_GT_Level_; PadStr('', TempCostOfBOM_GTT.Level, ' ') + Format(TempCostOfBOM_GTT.Level))
             {
             }

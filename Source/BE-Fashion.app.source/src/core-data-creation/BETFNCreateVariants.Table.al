@@ -24,7 +24,7 @@ table 5079203 "BET FN Create Variants"
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             NotBlank = true;
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(3; Colour; Code[35])
         {
@@ -32,7 +32,7 @@ table 5079203 "BET FN Create Variants"
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             Numeric = true;
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(101; "Size 1"; Code[10])
         {

@@ -38,8 +38,8 @@ page 5079391 "BET FN Loc Attr Values"
                     Caption = 'Translations';
                     Image = Translations;
                     RunObject = Page "BET FN Loc Attr Val Trans";
-                    RunPageLink = "Attribute ID" = FIELD("Attribute ID"),
-                                  ID = FIELD(ID);
+                    RunPageLink = "Attribute ID" = field("Attribute ID"),
+                                  ID = field(ID);
                     ToolTip = 'Opens a window in which you can specify the translations of the selected location attribute value.';
                 }
             }

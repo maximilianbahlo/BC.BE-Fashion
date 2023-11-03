@@ -79,7 +79,7 @@ table 5079219 "BET FN Event Subscription Buf"
         field(13; "Publisher Object Name"; Text[249])
         {
 
-            CalcFormula = Lookup(AllObjWithCaption."Object Caption" WHERE("Object Type" = FIELD("Publisher Object Type"),
+            CalcFormula = lookup(AllObjWithCaption."Object Caption" where("Object Type" = field("Publisher Object Type"),
                                                                            "Object ID" = FIELD("Publisher Object ID")));
             Caption = 'Publisher Object Name';
             Editable = false;
@@ -88,8 +88,8 @@ table 5079219 "BET FN Event Subscription Buf"
         field(14; "Subscriber Object Name"; Text[249])
         {
 
-            CalcFormula = Lookup(AllObjWithCaption."Object Name" WHERE("Object Type" = CONST(Codeunit),
-                                                                        "Object ID" = FIELD("Subscriber Codeunit ID")));
+            CalcFormula = lookup(AllObjWithCaption."Object Name" where("Object Type" = const(Codeunit),
+                                                                        "Object ID" = field("Subscriber Codeunit ID")));
             Caption = 'Subscriber Object Name';
             Editable = false;
             FieldClass = FlowField;

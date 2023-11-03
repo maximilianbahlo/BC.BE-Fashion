@@ -128,8 +128,8 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
             {
                 ApplicationArea = All;
                 Editable = false;
-                SubPageLink = "Document No." = FIELD("No."),
-                              "Line Type" = CONST(Admeasurement);
+                SubPageLink = "Document No." = field("No."),
+                              "Line Type" = const(Admeasurement);
             }
         }
         area(factboxes)
@@ -137,9 +137,9 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
             part(Control5079200; "BET FN Fashion Doc Prevw Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "Source Table" = CONST(5138689),
-                              "Source SystemId" = FIELD(SystemId),
-                              "Default Picture" = CONST(true);
+                SubPageLink = "Source Table" = const(5138689),
+                              "Source SystemId" = field(SystemId),
+                              "Default Picture" = const(true);
             }
             systempart(Control1900383207; Links)
             {
@@ -167,9 +167,9 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     Tooltip = 'Admeasurement Scale (Model)';
                     Image = ViewPage;
                     RunObject = Page "BET FN Admeasurement Scale Lt";
-                    RunPageLink = "Item No." = FIELD("Item No."),
-                                  "Size Run" = FIELD("Size Run"),
-                                  "Template Name" = FIELD("Template Name");
+                    RunPageLink = "Item No." = field("Item No."),
+                                  "Size Run" = field("Size Run"),
+                                  "Template Name" = field("Template Name");
                 }
                 action(Text)
                 {
@@ -178,7 +178,7 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     Tooltip = 'Text';
                     Image = Text;
                     RunObject = Page "BET FN Admeasurement Scale Txt";
-                    RunPageLink = "Document No." = FIELD("Admeasurement Scale No.");
+                    RunPageLink = "Document No." = field("Admeasurement Scale No.");
                 }
                 action(Recordings)
                 {
@@ -187,7 +187,7 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     Tooltip = 'Recordings';
                     Image = Documents;
                     RunObject = Page "BET FN Admeas Prod Rcdg Lt";
-                    RunPageLink = "Admeas. Prod. Dev. Doc. No." = FIELD("No.");
+                    RunPageLink = "Admeas. Prod. Dev. Doc. No." = field("No.");
                 }
             }
         }

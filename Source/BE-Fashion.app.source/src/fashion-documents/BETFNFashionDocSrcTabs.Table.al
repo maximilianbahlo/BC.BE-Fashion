@@ -15,19 +15,19 @@ table 5232724 "BET FN Fashion Doc Src Tabs"
             BlankZero = true;
             Caption = 'Source Table No.';
             NotBlank = true;
-            TableRelation = AllObjWithCaption."Object ID" WHERE("Object Type" = const(Table));
+            TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Table));
         }
         field(2; "Source Table Name"; Text[30])
         {
             Caption = 'Table Name';
-            CalcFormula = Lookup(AllObj."Object Name" WHERE("Object ID" = FIELD("Source Table No.")));
+            CalcFormula = lookup(AllObj."Object Name" where("Object ID" = field("Source Table No.")));
             Editable = false;
             FieldClass = FlowField;
         }
         field(3; "No. of Assigned Att. Types"; Integer)
         {
             Caption = 'No. of Assigned Att. Types';
-            CalcFormula = Count("BET FN Fashion Doc Typ Assgd" WHERE("Source Table" = FIELD("Source Table No.")));
+            CalcFormula = count("BET FN Fashion Doc Typ Assgd" WHERE("Source Table" = field("Source Table No.")));
             Editable = false;
             FieldClass = FlowField;
         }

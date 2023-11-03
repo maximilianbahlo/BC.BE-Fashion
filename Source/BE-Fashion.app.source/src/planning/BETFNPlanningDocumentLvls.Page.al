@@ -13,7 +13,7 @@ page 5138644 "BET FN Planning Document Lvls"
     PageType = List;
     ShowFilter = false;
     SourceTable = "BET FN Planning Document Level";
-    SourceTableView = SORTING("Planning Document No.", "Planning Document Level Index");
+    SourceTableView = sorting("Planning Document No.", "Planning Document Level Index");
 
     layout
     {
@@ -220,7 +220,7 @@ page 5138644 "BET FN Planning Document Lvls"
                     Image = DataEntry;
                     Enabled = false;
                     RunObject = Page "BET FN Planning Document D Ref";
-                    RunPageLink = "Planning Document No." = FIELD("Planning Document No.");
+                    RunPageLink = "Planning Document No." = field("Planning Document No.");
                     Visible = false;
                 }
             }

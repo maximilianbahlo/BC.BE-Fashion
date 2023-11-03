@@ -74,7 +74,7 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
             Caption = 'Colour Code';
             Description = 'beterna FD 04.09.18 Code10 => Code35';
             Editable = false;
-            TableRelation = if ("Item No." = FILTER(<> '')) "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = if ("Item No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             begin
@@ -90,7 +90,7 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             Editable = false;
-            TableRelation = if ("Item No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = if ("Item No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(5; Year; Integer)
         {
@@ -825,7 +825,7 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
         field(523; "Campaign Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Campaign.Description WHERE("No." = FIELD("Campaign No.")));
+            CalcFormula = lookup(Campaign.Description where("No." = field("Campaign No.")));
             Caption = 'Description';
             Description = 'beterna FD 04.09.18';
             Editable = false;

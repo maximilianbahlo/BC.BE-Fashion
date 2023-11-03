@@ -76,7 +76,7 @@ table 5138661 "BET FN PDM Setup"
             DataClassification = CustomerContent;
             Caption = 'Production BOM Template';
             NotBlank = true;
-            TableRelation = "Production BOM Header" WHERE("BET FN Is Template" = CONST(true));
+            TableRelation = "Production BOM Header" where("BET FN Is Template" = const(true));
         }
         field(22; Ingredients; Code[20])
         {

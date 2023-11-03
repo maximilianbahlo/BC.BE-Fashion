@@ -86,7 +86,7 @@ codeunit 5079298 "BET FN Item Request Process"
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
     begin
-        If TransferLine."BET FN Source Type" <> Database::"BET FN Item Request Line" then
+        if TransferLine."BET FN Source Type" <> Database::"BET FN Item Request Line" then
             exit;
 
         BETFNItemRequestLine.LockTable();
@@ -110,7 +110,7 @@ codeunit 5079298 "BET FN Item Request Process"
     var
         BETFNItemRequestLine: Record "BET FN Item Request Line";
     begin
-        If TransferLine."BET FN Source Type" <> Database::"BET FN Item Request Line" then
+        if TransferLine."BET FN Source Type" <> Database::"BET FN Item Request Line" then
             exit;
 
         BETFNItemRequestLine.LockTable();

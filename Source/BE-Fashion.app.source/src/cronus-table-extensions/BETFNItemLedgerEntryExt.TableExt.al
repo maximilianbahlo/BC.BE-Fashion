@@ -32,13 +32,13 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
         }
         field(5079215; "BET FN Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(5079220; "BET FN EAN Code"; Code[20])
         {
@@ -110,7 +110,7 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
         }
         field(5079316; "BET FN Realized Gs Sales Amt"; Decimal)
         {
-            CalcFormula = - Sum("Value Entry"."BET FN Realized Gs Sales Amt" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
+            CalcFormula = - sum("Value Entry"."BET FN Realized Gs Sales Amt" where("Item Ledger Entry No." = field("Entry No.")));
             Caption = 'Realized Gross Sales Amount';
             Editable = false;
             FieldClass = FlowField;
@@ -146,9 +146,9 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = if ("Entry Type" = CONST(Purchase)) "BET FN Order Type".Code WHERE(Type = CONST(Purchase))
+            TableRelation = if ("Entry Type" = const(Purchase)) "BET FN Order Type".Code where(Type = const(Purchase))
             else
-            if ("Entry Type" = CONST(Sale)) "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            if ("Entry Type" = const(Sale)) "BET FN Order Type".Code where(Type = const(Sale));
         }
         field(5079371; "BET FN Salesperson Purchr Code"; Code[20])
         {
@@ -177,7 +177,7 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
         }
         field(5079384; "BET FN Sales Stock Value"; Decimal)
         {
-            CalcFormula = Sum("BET FN Stock Value Entry"."Sales Stock Value" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
+            CalcFormula = sum("BET FN Stock Value Entry"."Sales Stock Value" where("Item Ledger Entry No." = field("Entry No.")));
             Caption = 'Sales Stock Value';
             Editable = false;
             FieldClass = FlowField;

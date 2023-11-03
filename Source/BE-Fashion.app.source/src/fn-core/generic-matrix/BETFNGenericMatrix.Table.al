@@ -24,7 +24,7 @@ table 5079295 "BET FN Generic Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Location';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(4; "Item No."; Code[20])
         {
@@ -48,7 +48,7 @@ table 5079295 "BET FN Generic Matrix"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ValidateTableRelation = false;
         }
         field(8; "Colour Description"; Text[50])

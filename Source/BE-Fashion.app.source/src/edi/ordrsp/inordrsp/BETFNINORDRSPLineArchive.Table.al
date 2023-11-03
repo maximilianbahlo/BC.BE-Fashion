@@ -17,7 +17,7 @@ table 5079472 "BET FN IN ORDRSP Line Archive"
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';
-            TableRelation = "BET FN IN ORDRSP Hdr Archive"."No." WHERE("Version No." = FIELD("Version No."));
+            TableRelation = "BET FN IN ORDRSP Hdr Archive"."No." where("Version No." = field("Version No."));
         }
         field(2; "Line No."; Integer)
         {
@@ -32,10 +32,10 @@ table 5079472 "BET FN IN ORDRSP Line Archive"
         field(4; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup("BET FN EDI Error Codes  Arch"."Error Description" WHERE("Source Type" = CONST(5079470),
-                                                                                           "Source No." = FIELD("Document No."),
-                                                                                           "Source Line No." = FIELD("Line No."),
-                                                                                           "Version No." = FIELD("Version No.")));
+            CalcFormula = lookup("BET FN EDI Error Codes  Arch"."Error Description" where("Source Type" = const(5079470),
+                                                                                           "Source No." = field("Document No."),
+                                                                                           "Source Line No." = field("Line No."),
+                                                                                           "Version No." = field("Version No.")));
             Caption = 'Error Text';
             Description = '80 -> 250 BEDAV CZ 12.02.16 FlowField, beterna BL 16.03.2017 CalcFormula ang.';
             Editable = false;
@@ -60,7 +60,7 @@ table 5079472 "BET FN IN ORDRSP Line Archive"
         {
             DataClassification = CustomerContent;
             Caption = 'Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(105; "Order Quantity (internal)"; Decimal)
         {
@@ -303,7 +303,7 @@ table 5079472 "BET FN IN ORDRSP Line Archive"
             DataClassification = CustomerContent;
             Caption = 'Variant Code (internal)';
             Description = 'BEDAV CZ 12.02.16';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No. (internal)"));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No. (internal)"));
         }
         field(5407703; "EDI Partner Code"; Code[10])
         {
@@ -338,7 +338,7 @@ table 5079472 "BET FN IN ORDRSP Line Archive"
         field(5407708; "Location Name (int.)"; Text[100])
         {
 
-            CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("Location Code")));
+            CalcFormula = lookup(Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Name (int.)';
             Description = 'BEDAV CZ 12.02.16';
             Editable = false;

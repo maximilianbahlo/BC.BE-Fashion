@@ -262,7 +262,7 @@ table 5232710 "BET FN Order Proposal Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Order Proposal Line"."Replenishment Qty." WHERE("Order Proposal No." = FIELD("No."),
+            CalcFormula = sum("BET FN Order Proposal Line"."Replenishment Qty." WHERE("Order Proposal No." = FIELD("No."),
                                                                                 Sum = CONST(false)));
             Caption = 'Replenishment Qty.';
             DecimalPlaces = 0 : 5;

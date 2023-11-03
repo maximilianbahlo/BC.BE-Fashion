@@ -24,13 +24,13 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Type.';
-                Editable = True;
+                Editable = true;
             }
             field("BET FN Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Order Season.';
-                Editable = True;
+                Editable = true;
             }
         }
         addfirst("Sell-to")

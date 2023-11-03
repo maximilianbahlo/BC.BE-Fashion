@@ -33,7 +33,7 @@ table 5407590 "BET FN Quality Check Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Purchase Order No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
 
             trigger OnValidate()
             var
@@ -140,7 +140,7 @@ table 5407590 "BET FN Quality Check Header"
         field(22; "Pre Measured by Name"; Text[50])
         {
 
-            CalcFormula = Lookup("Salesperson/Purchaser".Name WHERE(Code = FIELD("Pre Measured by Code")));
+            CalcFormula = lookup("Salesperson/Purchaser".Name where(Code = FIELD("Pre Measured by Code")));
             Caption = 'Pre Measured by Name';
             Editable = false;
             FieldClass = FlowField;
@@ -171,7 +171,7 @@ table 5407590 "BET FN Quality Check Header"
         field(30; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -186,11 +186,11 @@ table 5407590 "BET FN Quality Check Header"
         field(32; "First Sales Shipment Date"; Date)
         {
 
-            CalcFormula = Min("Sales Line"."Shipment Date" WHERE("Document Type" = CONST(Order),
-                                                                  Type = CONST(Item),
-                                                                  "No." = FIELD("Item No."),
-                                                                  "BET FN Order Type Variable" = FILTER('VORORDER' | 'SOFORT'),
-                                                                  "Outstanding Quantity" = FILTER(> 0)));
+            CalcFormula = min("Sales Line"."Shipment Date" where("Document Type" = const(Order),
+                                                                  Type = const(Item),
+                                                                  "No." = field("Item No."),
+                                                                  "BET FN Order Type Variable" = filter('VORORDER' | 'SOFORT'),
+                                                                  "Outstanding Quantity" = filter(> 0)));
             Caption = 'Shipment Date';
             Editable = false;
             FieldClass = FlowField;
@@ -211,12 +211,12 @@ table 5407590 "BET FN Quality Check Header"
             DataClassification = CustomerContent;
             Caption = 'Factory No.';
             Description = 'beterna FD 09.03.17 Code50 < Code20';
-            TableRelation = "BET FN Factories Assigned"."Factory No." WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
+            TableRelation = "BET FN Factories Assigned"."Factory No." where("Vendor No." = field("Buy-from Vendor No."));
         }
         field(36; "Factory Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Factory No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Factory No.")));
             Caption = 'Factory Name';
             Editable = false;
             FieldClass = FlowField;
@@ -235,7 +235,7 @@ table 5407590 "BET FN Quality Check Header"
         field(39; "Quality Check Rating Descr."; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Quality Check Rating".Description WHERE(Code = FIELD("Quality Check Rating")));
+            CalcFormula = lookup("BET FN Quality Check Rating".Description where(Code = field("Quality Check Rating")));
             Caption = 'Quality Check Rating Descr.';
             Editable = false;
             FieldClass = FlowField;
@@ -275,12 +275,12 @@ table 5407590 "BET FN Quality Check Header"
             DataClassification = CustomerContent;
             Caption = 'Agency No.';
             Description = 'beterna FD 09.03.17';
-            TableRelation = "BET FN Agencies Assigned"."Agency No." WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
+            TableRelation = "BET FN Agencies Assigned"."Agency No." where("Vendor No." = field("Buy-from Vendor No."));
         }
         field(48; "Agency Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Agency No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Agency No.")));
             Caption = 'Agency Name';
             Description = 'beterna FD 09.03.17';
             Editable = false;
@@ -294,7 +294,7 @@ table 5407590 "BET FN Quality Check Header"
         field(80; FDim1; Code[20])
         {
 
-            CalcFormula = Lookup(Item."BET FN FDim1" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."BET FN FDim1" where("No." = field("Item No.")));
             CaptionClass = '12,1,1';
             Caption = 'FDim1';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -304,7 +304,7 @@ table 5407590 "BET FN Quality Check Header"
         field(81; FDim2; Code[20])
         {
 
-            CalcFormula = Lookup(Item."BET FN FDim2" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."BET FN FDim2" where("No." = field("Item No.")));
             CaptionClass = '12,2,1';
             Caption = 'FDim2';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -314,7 +314,7 @@ table 5407590 "BET FN Quality Check Header"
         field(82; FDim3; Code[20])
         {
 
-            CalcFormula = Lookup(Item."BET FN FDim3" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."BET FN FDim3" where("No." = FIELD("Item No.")));
             CaptionClass = '12,3,1';
             Caption = 'FDim3';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -324,7 +324,7 @@ table 5407590 "BET FN Quality Check Header"
         field(83; FDim4; Code[20])
         {
 
-            CalcFormula = Lookup(Item."BET FN FDim4" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."BET FN FDim4" where("No." = field("Item No.")));
             CaptionClass = '12,4,1';
             Caption = 'FDim4';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -334,7 +334,7 @@ table 5407590 "BET FN Quality Check Header"
         field(84; FDim5; Code[20])
         {
 
-            CalcFormula = Lookup(Item."BET FN FDim5" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."BET FN FDim5" where("No." = field("Item No.")));
             CaptionClass = '12,5,1';
             Caption = 'FDim5';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -344,7 +344,7 @@ table 5407590 "BET FN Quality Check Header"
         field(85; FDim6; Code[20])
         {
 
-            CalcFormula = Lookup(Item."BET FN FDim6" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item."BET FN FDim6" where("No." = field("Item No.")));
             CaptionClass = '12,6,1';
             Caption = 'FDim6';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -354,7 +354,7 @@ table 5407590 "BET FN Quality Check Header"
         field(86; FDim7; Code[20])
         {
 
-            CalcFormula = Lookup(Item."BET FN FDim7" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."BET FN FDim7" where("No." = field("Item No.")));
             CaptionClass = '12,7,1';
             Caption = 'FDim7';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -364,7 +364,7 @@ table 5407590 "BET FN Quality Check Header"
         field(87; FDim8; Code[20])
         {
 
-            CalcFormula = Lookup(Item."BET FN FDim8" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."BET FN FDim8" WHERE("No." = field("Item No.")));
             CaptionClass = '12,8,1';
             Caption = 'FDim8';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -374,7 +374,7 @@ table 5407590 "BET FN Quality Check Header"
         field(88; FDim9; Code[20])
         {
 
-            CalcFormula = Lookup(Item."BET FN FDim9" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."BET FN FDim9" where("No." = field("Item No.")));
             CaptionClass = '12,9,1';
             Caption = 'FDim9';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -384,7 +384,7 @@ table 5407590 "BET FN Quality Check Header"
         field(89; FDim10; Code[20])
         {
 
-            CalcFormula = Lookup(Item."BET FN FDim10" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."BET FN FDim10" where("No." = field("Item No.")));
             CaptionClass = '12,10,1';
             Caption = 'FDim10';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -394,8 +394,8 @@ table 5407590 "BET FN Quality Check Header"
         field(100; "At least one piece is blocked"; Boolean)
         {
 
-            CalcFormula = Exist("BET FN Quality Check Line" WHERE("Document No." = FIELD("No."),
-                                                            Released = CONST(false)));
+            CalcFormula = exist("BET FN Quality Check Line" where("Document No." = field("No."),
+                                                            Released = const(false)));
             Caption = 'At least one piece is blocked';
             Editable = false;
             FieldClass = FlowField;
@@ -403,7 +403,7 @@ table 5407590 "BET FN Quality Check Header"
         field(101; "Total Qty. Received"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Quality Check Line"."Qty. Received" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Quality Check Line"."Qty. Received" where("Document No." = field("No.")));
             Caption = 'Total Qty. Received';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -412,7 +412,7 @@ table 5407590 "BET FN Quality Check Header"
         field(102; "Quality Check Qty."; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Quality Check Line".Quantity WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Quality Check Line".Quantity where("Document No." = field("No.")));
             Caption = 'Quality Check Qty.';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -421,8 +421,8 @@ table 5407590 "BET FN Quality Check Header"
         field(103; "Short Comment"; Text[100])
         {
 
-            CalcFormula = Lookup("BET FN Quality Check Line"."Short Comment" WHERE("Document No." = FIELD("No."),
-                                                                             "Short Comment" = FILTER(<> '')));
+            CalcFormula = lookup("BET FN Quality Check Line"."Short Comment" where("Document No." = field("No."),
+                                                                             "Short Comment" = filter(<> '')));
             Caption = 'Short Comment';
             Editable = false;
             FieldClass = FlowField;
@@ -430,7 +430,7 @@ table 5407590 "BET FN Quality Check Header"
         field(104; "Release Reason"; Code[10])
         {
 
-            CalcFormula = Max("BET FN Quality Check Line"."Release Reason" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = max("BET FN Quality Check Line"."Release Reason" where("Document No." = FIELD("No.")));
             Caption = 'Release Reason';
             Editable = false;
             FieldClass = FlowField;
@@ -438,7 +438,7 @@ table 5407590 "BET FN Quality Check Header"
         field(105; "Withdrawal exists"; Boolean)
         {
 
-            CalcFormula = Exist("BET FN Quality Check Line" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = exist("BET FN Quality Check Line" where("Document No." = field("No.")));
             Caption = 'Withdrawal exists';
             Editable = false;
             FieldClass = FlowField;
@@ -446,8 +446,8 @@ table 5407590 "BET FN Quality Check Header"
         field(106; "Comments Exists"; Boolean)
         {
 
-            CalcFormula = Exist("BET FN Quality Check Cmt Ln" WHERE("No." = FIELD("No."),
-                                                                    "Document Line No." = CONST(0)));
+            CalcFormula = exist("BET FN Quality Check Cmt Ln" where("No." = field("No."),
+                                                                    "Document Line No." = const(0)));
             Caption = 'Comments Exists';
             Editable = false;
             FieldClass = FlowField;

@@ -14,16 +14,16 @@ report 5079351 "BET FN Calculate Stock Depr"
     {
         dataitem(StocktakingDepreciation; "BET FN Stocktaking Depr")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.";
             dataitem(StocktDeprItemCategory; "BET FN Stock Depr Item Cat")
             {
-                DataItemLink = "No." = FIELD("No."), "Stocktaking Date" = FIELD("Stocktaking Date");
-                DataItemTableView = SORTING("No.", "Stocktaking Date", "Item Category Code");
+                DataItemLink = "No." = field("No."), "Stocktaking Date" = field("Stocktaking Date");
+                DataItemTableView = sorting("No.", "Stocktaking Date", "Item Category Code");
                 dataitem(ItemLedgerEntryTab; "Item Ledger Entry")
                 {
-                    DataItemLink = "Item Category Code" = FIELD("Item Category Code");
-                    DataItemTableView = SORTING("Entry No.");
+                    DataItemLink = "Item Category Code" = field("Item Category Code");
+                    DataItemTableView = sorting("Entry No.");
 
                     trigger OnAfterGetRecord()
                     var
@@ -156,8 +156,8 @@ report 5079351 "BET FN Calculate Stock Depr"
                 }
                 dataitem("Phys. Inventory Ledger Entry"; "Phys. Inventory Ledger Entry")
                 {
-                    DataItemLink = "BET FN Item Category Code" = FIELD("Item Category Code");
-                    DataItemTableView = SORTING("Entry No.");
+                    DataItemLink = "BET FN Item Category Code" = field("Item Category Code");
+                    DataItemTableView = sorting("Entry No.");
 
                     trigger OnAfterGetRecord()
                     begin

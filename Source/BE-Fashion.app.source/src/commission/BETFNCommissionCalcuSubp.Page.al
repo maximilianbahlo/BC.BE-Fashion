@@ -12,7 +12,7 @@ page 5079329 "BET FN Commission Calcu Subp"
     PageType = ListPart;
     ShowFilter = false;
     SourceTable = "BET FN Commission Calcu Ln";
-    SourceTableView = SORTING("Source Document Type", "Source Document No.", "Source Document Line No.");
+    SourceTableView = sorting("Source Document Type", "Source Document No.", "Source Document Line No.");
 
     layout
     {

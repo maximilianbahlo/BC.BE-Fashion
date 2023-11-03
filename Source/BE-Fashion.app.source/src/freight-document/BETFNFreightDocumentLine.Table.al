@@ -53,8 +53,8 @@ table 5079333 "BET FN Freight Document Line"
         field(9; "Source Type Name"; Text[249])
         {
 
-            CalcFormula = Lookup(AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Table),
-                                                                           "Object ID" = FIELD("Source Type")));
+            CalcFormula = lookup(AllObjWithCaption."Object Caption" where("Object Type" = const(Table),
+                                                                           "Object ID" = field("Source Type")));
             Caption = 'Source Type Name';
             Editable = false;
             FieldClass = FlowField;
@@ -75,7 +75,7 @@ table 5079333 "BET FN Freight Document Line"
         field(12; "Destination Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Customer.Name WHERE("No." = FIELD("Destination No.")));
+            CalcFormula = lookup(Customer.Name where("No." = field("Destination No.")));
             Caption = 'Destination Name';
             Editable = false;
             FieldClass = FlowField;

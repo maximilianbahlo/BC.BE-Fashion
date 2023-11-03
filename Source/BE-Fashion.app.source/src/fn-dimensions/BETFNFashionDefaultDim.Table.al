@@ -16,45 +16,45 @@ table 5079368 "BET FN Fashion Default Dim"
             DataClassification = CustomerContent;
             Caption = 'Table ID';
             NotBlank = true;
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
+            TableRelation = AllObj."Object ID" WHERE("Object Type" = const(Table));
         }
         field(2; "No."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'No.';
-            TableRelation = if ("Table ID" = CONST(13)) "Salesperson/Purchaser"
+            TableRelation = if ("Table ID" = const(13)) "Salesperson/Purchaser"
             else
-            if ("Table ID" = CONST(15)) "G/L Account"
+            if ("Table ID" = const(15)) "G/L Account"
             else
-            if ("Table ID" = CONST(18)) Customer
+            if ("Table ID" = const(18)) Customer
             else
-            if ("Table ID" = CONST(23)) Vendor
+            if ("Table ID" = const(23)) Vendor
             else
-            if ("Table ID" = CONST(27)) Item
+            if ("Table ID" = const(27)) Item
             else
-            if ("Table ID" = CONST(152)) "Resource Group"
+            if ("Table ID" = const(152)) "Resource Group"
             else
-            if ("Table ID" = CONST(156)) Resource
+            if ("Table ID" = const(156)) Resource
             else
-            if ("Table ID" = CONST(167)) Job
+            if ("Table ID" = const(167)) Job
             else
-            if ("Table ID" = CONST(270)) "Bank Account"
+            if ("Table ID" = const(270)) "Bank Account"
             else
-            if ("Table ID" = CONST(406)) "IC Partner"
+            if ("Table ID" = const(406)) "IC Partner"
             else
-            if ("Table ID" = CONST(5071)) Campaign
+            if ("Table ID" = const(5071)) Campaign
             else
-            if ("Table ID" = CONST(5200)) Employee
+            if ("Table ID" = const(5200)) Employee
             else
-            if ("Table ID" = CONST(5600)) "Fixed Asset"
+            if ("Table ID" = const(5600)) "Fixed Asset"
             else
-            if ("Table ID" = CONST(5628)) Insurance
+            if ("Table ID" = const(5628)) Insurance
             else
-            if ("Table ID" = CONST(5903)) "Service Order Type"
+            if ("Table ID" = const(5903)) "Service Order Type"
             else
-            if ("Table ID" = CONST(5904)) "Service Item Group"
+            if ("Table ID" = const(5904)) "Service Item Group"
             else
-            if ("Table ID" = CONST(5940)) "Service Item";
+            if ("Table ID" = const(5940)) "Service Item";
         }
         field(3; "Dimension Code"; Code[20])
         {
@@ -207,8 +207,8 @@ table 5079368 "BET FN Fashion Default Dim"
         field(6; "Table Name"; Text[249])
         {
 
-            CalcFormula = Lookup(AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Table),
-                                                                           "Object ID" = FIELD("Table ID")));
+            CalcFormula = lookup(AllObjWithCaption."Object Caption" where("Object Type" = const(Table),
+                                                                           "Object ID" = field("Table ID")));
             Caption = 'Table Name';
             Editable = false;
             FieldClass = FlowField;
@@ -216,7 +216,7 @@ table 5079368 "BET FN Fashion Default Dim"
         field(11; "Dimension Name"; Text[80])
         {
 
-            CalcFormula = Lookup("BET FN Fashion Dimensions".Name WHERE(Code = FIELD("Dimension Code")));
+            CalcFormula = lookup("BET FN Fashion Dimensions".Name where(Code = field("Dimension Code")));
             Caption = 'Dimension Name';
             Editable = false;
             FieldClass = FlowField;

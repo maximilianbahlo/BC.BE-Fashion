@@ -51,7 +51,7 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
         field(5079292; "BET FN Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("BET FN Vendor No")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("BET FN Vendor No")));
             Caption = 'Name';
             Editable = false;
             FieldClass = FlowField;
@@ -187,11 +187,11 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
         {
             DataClassification = CustomerContent;
             Caption = 'Destination No.';
-            TableRelation = if ("BET FN Destination Type" = CONST(Customer)) Customer."No."
+            TableRelation = if ("BET FN Destination Type" = const(Customer)) Customer."No."
             else
-            if ("BET FN Destination Type" = CONST(Vendor)) Vendor."No."
+            if ("BET FN Destination Type" = const(Vendor)) Vendor."No."
             else
-            if ("BET FN Destination Type" = CONST(Location)) Location.Code;
+            if ("BET FN Destination Type" = const(Location)) Location.Code;
 
             trigger OnValidate()
             var
@@ -236,7 +236,7 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
         #region [advice]
         field(5079315; "BET FN Transport Method Desc"; Text[100])
         {
-            CalcFormula = Lookup("Transport Method".Description WHERE(Code = FIELD("BET FN Transport Method")));
+            CalcFormula = lookup("Transport Method".Description where(Code = field("BET FN Transport Method")));
             Caption = 'Transport Method Description';
             Editable = false;
             FieldClass = FlowField;
@@ -245,7 +245,7 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
         field(5079442; "BET FN Total Quantity"; Decimal)
         {
             BlankZero = true;
-            CalcFormula = Sum("Warehouse Receipt Line"."Qty. Outstanding" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("Warehouse Receipt Line"."Qty. Outstanding" where("No." = field("No.")));
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -253,14 +253,14 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
         }
         field(5079443; "BET FN Total Amount"; Decimal)
         {
-            CalcFormula = Sum("Warehouse Receipt Line"."BET FN Amount" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("Warehouse Receipt Line"."BET FN Amount" where("No." = field("No.")));
             Caption = 'Total Amount';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079444; "BET FN Total Amount LCY"; Decimal)
         {
-            CalcFormula = Sum("Warehouse Receipt Line"."BET FN Amount LCY" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("Warehouse Receipt Line"."BET FN Amount LCY" where("No." = field("No.")));
             Caption = 'Total Amount (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -268,7 +268,7 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
         field(5079445; "BET FN Total Quantity To Rc"; Decimal)
         {
             BlankZero = true;
-            CalcFormula = Sum("Warehouse Receipt Line"."Qty. to Receive" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("Warehouse Receipt Line"."Qty. to Receive" where("No." = field("No.")));
             Caption = 'Total Quantity To Receive';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -276,14 +276,14 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
         }
         field(5079446; "BET FN Total Amount To Receive"; Decimal)
         {
-            CalcFormula = Sum("Warehouse Receipt Line"."BET FN Amount Quantity To Rc" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("Warehouse Receipt Line"."BET FN Amount Quantity To Rc" where("No." = field("No.")));
             Caption = 'Total Amount  To Receive';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079447; "BET FN Total Amount LCY To Rc"; Decimal)
         {
-            CalcFormula = Sum("Warehouse Receipt Line"."BET FN Amount LCY Qty To Rc" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("Warehouse Receipt Line"."BET FN Amount LCY Qty To Rc" where("No." = field("No.")));
             Caption = 'Total Amount (LCY)  To Receive';
             Editable = false;
             FieldClass = FlowField;
@@ -315,7 +315,7 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
         field(5079451; "BET FN TO Source Type2"; Enum "BET FN Trans Order Source Type")
         {
             FieldClass = FlowField;
-            CalcFormula = Lookup("Transfer Header"."BET FN Source Type2" WHERE("No." = FIELD("BET FN Source No")));
+            CalcFormula = lookup("Transfer Header"."BET FN Source Type2" where("No." = field("BET FN Source No")));
             Caption = 'Transfer Order Source Type';
             Editable = false;
         }

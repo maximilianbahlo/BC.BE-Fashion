@@ -57,8 +57,8 @@ page 5138697 "BET FN Admeasurement Col Tmplt"
                 Tooltip = 'Columns';
                 Image = Column;
                 RunObject = Page "BET FN Admeas Col Tmplt Ln";
-                RunPageLink = "Admeas. Template Column Header" = FIELD(Code);
-                RunPageView = SORTING("Admeas. Template Column Header", Caption);
+                RunPageLink = "Admeas. Template Column Header" = field(Code);
+                RunPageView = sorting("Admeas. Template Column Header", Caption);
             }
         }
         area(Promoted)

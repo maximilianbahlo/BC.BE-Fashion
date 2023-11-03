@@ -91,13 +91,13 @@ table 5407709 "BET FN EDI Export Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer-from Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = CONST(false));
         }
         field(52; "Transfer-to Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer-to Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(53; "OUT INVRPT Document Type"; Code[3])
         {
@@ -114,7 +114,7 @@ table 5407709 "BET FN EDI Export Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(102; "Vendor Item No."; Code[35])
         {
@@ -141,13 +141,13 @@ table 5407709 "BET FN EDI Export Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(112; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(114; "Vendor No."; Code[20])
         {
@@ -221,9 +221,9 @@ table 5407709 "BET FN EDI Export Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'OUT SLSRPT No.';
-            TableRelation = if ("EDI Export Entry Type" = CONST("OUT SLSRPT")) "BET FN OUT SLSRPT Header"
+            TableRelation = if ("EDI Export Entry Type" = const("OUT SLSRPT")) "BET FN OUT SLSRPT Header"
             else
-            if ("EDI Export Entry Type" = CONST("OUT INVRPT")) "BET FN OUT INVRPT Header";
+            if ("EDI Export Entry Type" = const("OUT INVRPT")) "BET FN OUT INVRPT Header";
         }
         field(513; "OUT Document Creation Date"; Date)
         {

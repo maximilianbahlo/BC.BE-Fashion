@@ -73,7 +73,7 @@ page 5079215 "BET FN Colours"
                 Caption = 'Color Picker';
                 ApplicationArea = All;
                 Visible = true;
-                SubPageLink = Code = FIELD(Code);
+                SubPageLink = Code = field(Code);
             }
             systempart(Control1900383207; Links)
             {
@@ -102,8 +102,8 @@ page 5079215 "BET FN Colours"
                     Tooltip = 'Vendor Colours';
                     Image = Category;
                     RunObject = Page "BET FN Vendor Colours";
-                    RunPageLink = "Colour Code" = FIELD(Code);
-                    RunPageView = SORTING("Colour Code");
+                    RunPageLink = "Colour Code" = field(Code);
+                    RunPageView = sorting("Colour Code");
                     Visible = true;
                 }
             }

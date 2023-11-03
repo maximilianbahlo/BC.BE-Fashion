@@ -53,7 +53,7 @@ query 5407669 "BET FN GetBinCtntForPhysInvt"
             dataitem(Location; Location)
             {
                 DataItemLink = Code = Warehouse_Entry."Location Code";
-                DataItemTableFilter = "Bin Mandatory" = CONST(true);
+                DataItemTableFilter = "Bin Mandatory" = const(true);
             }
         }
     }

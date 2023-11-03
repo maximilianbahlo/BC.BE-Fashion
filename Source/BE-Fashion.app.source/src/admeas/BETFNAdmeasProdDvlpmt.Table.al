@@ -40,7 +40,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(3; Description; Text[100])
         {
@@ -52,7 +52,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             DataClassification = CustomerContent;
             Caption = 'Template Name';
             Editable = false;
-            TableRelation = "BET FN Admeasurement Template"."Template Name" WHERE("Gradin Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Admeasurement Template"."Template Name" where("Gradin Size Run" = field("Size Run"));
 
             trigger OnValidate()
             begin
@@ -62,7 +62,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         field(5; "Template Description"; Text[100])
         {
 
-            CalcFormula = Lookup("BET FN Admeasurement Template".Description WHERE("Template Name" = FIELD("Template Name")));
+            CalcFormula = lookup("BET FN Admeasurement Template".Description where("Template Name" = field("Template Name")));
             Caption = 'Template Description';
             Editable = false;
             FieldClass = FlowField;
@@ -70,7 +70,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         field(6; "Gradin Size Run"; Code[10])
         {
 
-            CalcFormula = Lookup("BET FN Admeasurement Template"."Gradin Size Run" WHERE("Template Name" = FIELD("Template Name")));
+            CalcFormula = lookup("BET FN Admeasurement Template"."Gradin Size Run" where("Template Name" = field("Template Name")));
             Caption = 'Gradin Size Run';
             Editable = false;
             FieldClass = FlowField;
@@ -80,7 +80,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         {
             DataClassification = CustomerContent;
             Caption = 'Gradin Reference Size';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Gradin Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Gradin Size Run"));
 
             trigger OnValidate()
             begin
@@ -138,8 +138,8 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             DataClassification = CustomerContent;
             Caption = 'Admeasurement Scale No.';
             Description = 'beterna FD 21.06.17';
-            TableRelation = "BET FN Admeasurement Scale"."No." WHERE("Item No." = FIELD("Item No."),
-                                                               "Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Admeasurement Scale"."No." where("Item No." = field("Item No."),
+                                                               "Size Run" = field("Size Run"));
 
             trigger OnValidate()
             var
@@ -192,7 +192,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         field(17; "No. of Recordings"; Integer)
         {
 
-            CalcFormula = Count("BET FN Admeas Prod Rcdg Hdr" WHERE("Admeas. Prod. Dev. Doc. No." = FIELD("No.")));
+            CalcFormula = count("BET FN Admeas Prod Rcdg Hdr" where("Admeas. Prod. Dev. Doc. No." = field("No.")));
             Caption = 'No. of Recordings';
             Description = 'beterna FD 22.06.17';
             Editable = false;

@@ -55,7 +55,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -78,7 +78,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
 
             trigger OnValidate()
             var
@@ -101,7 +101,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -173,7 +173,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             DataClassification = CustomerContent;
             CaptionClass = '5079200,2,1,New';
             Caption = 'New Shortcut Dimension 1 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
 
             trigger OnValidate()
             begin
@@ -185,7 +185,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             DataClassification = CustomerContent;
             CaptionClass = '5079200,2,2,New';
             Caption = 'New Shortcut Dimension 2 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
 
             trigger OnValidate()
             begin
@@ -197,7 +197,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             DataClassification = CustomerContent;
             CaptionClass = '5079200,2,1,Transit';
             Caption = 'Transit Shortcut Dimension 1 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = CONST(1));
 
             trigger OnValidate()
             begin
@@ -287,8 +287,8 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         field(5232651; "BET FN Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD("BET FN Colour")));
+            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = field("Item No."),
+                                                                                "Colour Code" = field("BET FN Colour")));
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
@@ -296,9 +296,9 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         field(5232652; "BET FN Inventory Quantity"; Decimal)
         {
 
-            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Variant Code" = FIELD("Variant Code"),
-                                                                                "Location Code" = FIELD("Transfer-from Code")));
+            CalcFormula = sum("Value Entry"."Item Ledger Entry Quantity" where("Item No." = field("Item No."),
+                                                                                "Variant Code" = field("Variant Code"),
+                                                                                "Location Code" = field("Transfer-from Code")));
             Caption = 'Inventory Quantiy';
             Editable = false;
             FieldClass = FlowField;

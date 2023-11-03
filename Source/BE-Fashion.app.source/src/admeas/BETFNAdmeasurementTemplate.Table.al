@@ -44,7 +44,7 @@ table 5138697 "BET FN Admeasurement Template"
         {
             DataClassification = CustomerContent;
             Caption = 'Gradin Reference Size';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Gradin Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Gradin Size Run"));
 
             trigger OnValidate()
             begin

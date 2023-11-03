@@ -41,7 +41,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer Cust. Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = CONST(false));
 
             trigger OnValidate()
             begin
@@ -131,7 +131,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Organization Unit No.';
-            TableRelation = Customer."No." WHERE("BET FN Is Organization Unit" = CONST(true));
+            TableRelation = Customer."No." where("BET FN Is Organization Unit" = const(true));
 
             trigger OnValidate()
             var
@@ -166,7 +166,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Sales Cr. Memo Sending Type';
-            TableRelation = "BET FN Type Of Send Document" WHERE(Type = CONST("Sales Cr.Memo"));
+            TableRelation = "BET FN Type Of Send Document" where(Type = const("Sales Cr.Memo"));
 
             trigger OnValidate()
             var
@@ -191,7 +191,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Sales Invoice Sending Type';
-            TableRelation = "BET FN Type Of Send Document" WHERE(Type = CONST("Sales Invoice"));
+            TableRelation = "BET FN Type Of Send Document" where(Type = const("Sales Invoice"));
 
             trigger OnValidate()
             var
@@ -243,7 +243,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Head Establishment No.';
-            TableRelation = Customer."No." WHERE("BET FN Is Head Establishment" = CONST(true));
+            TableRelation = Customer."No." where("BET FN Is Head Establishment" = const(true));
 
             trigger OnValidate()
             var
@@ -279,7 +279,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         field(5079368; "BET FN Get Invoice From"; Integer)
         {
 
-            CalcFormula = Count(Customer WHERE("Bill-to Customer No." = FIELD("No.")));
+            CalcFormula = count(Customer where("Bill-to Customer No." = field("No.")));
             Caption = 'Get Invoice from';
             Editable = false;
             FieldClass = FlowField;
@@ -287,7 +287,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         field(5079369; "BET FN No Of Ship To Addresses"; Integer)
         {
 
-            CalcFormula = Count("Ship-to Address" WHERE("Customer No." = FIELD("No.")));
+            CalcFormula = count("Ship-to Address" where("Customer No." = field("No.")));
             Caption = 'Nos. Shipp-To-Addresses';
             Editable = false;
             FieldClass = FlowField;
@@ -296,14 +296,14 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Def. Ship-To-Address';
-            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("No."));
+            TableRelation = "Ship-to Address".Code where("Customer No." = field("No."));
         }
         field(5079371; "BET FN Def Condition"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Def. Condition';
-            TableRelation = "BET FN Supplier Condition".Code WHERE(Type = CONST(Customer),
-                                                             "Source No." = FIELD("No."));
+            TableRelation = "BET FN Supplier Condition".Code where(Type = const(Customer),
+                                                             "Source No." = field("No."));
         }
         field(5079373; "BET FN Block Order"; Boolean)
         {
@@ -313,7 +313,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         field(5079374; "BET FN No Of Branches"; Integer)
         {
 
-            CalcFormula = Count(Customer WHERE("BET FN Head Establishment No" = FIELD("No.")));
+            CalcFormula = count(Customer where("BET FN Head Establishment No" = field("No.")));
             Caption = 'Nos.of Branches';
             Editable = false;
             FieldClass = FlowField;
@@ -333,7 +333,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         field(5079379; "BET FN Customer Group Desc"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Customer Group".Description WHERE(Code = FIELD("BET FN Customer Group")));
+            CalcFormula = lookup("BET FN Customer Group".Description where(Code = field("BET FN Customer Group")));
             Caption = 'Customer Group Description';
             Editable = false;
             FieldClass = FlowField;
@@ -341,7 +341,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         field(5079380; "BET FN Payment Terms Desc"; Text[100])
         {
 
-            CalcFormula = Lookup("Payment Terms".Description WHERE(Code = FIELD("Payment Terms Code")));
+            CalcFormula = lookup("Payment Terms".Description where(Code = field("Payment Terms Code")));
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
@@ -349,7 +349,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         field(5079381; "BET FN Payment Method Desc"; Text[100])
         {
 
-            CalcFormula = Lookup("Payment Method".Description WHERE(Code = FIELD("Payment Method Code")));
+            CalcFormula = lookup("Payment Method".Description where(Code = field("Payment Method Code")));
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;
@@ -357,7 +357,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         field(5079382; "BET FN Shipping Agent Name"; Text[50])
         {
 
-            CalcFormula = Lookup("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
+            CalcFormula = lookup("Shipping Agent".Name where(Code = field("Shipping Agent Code")));
             Caption = 'Shipping Agent Name';
             Editable = false;
             FieldClass = FlowField;
@@ -365,7 +365,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         field(5079383; "BET FN Transfer Cust Loc Desc"; Text[100])
         {
 
-            CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("BET FN Transfer Cust Loc Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("BET FN Transfer Cust Loc Code")));
             Caption = 'Transfer Cust. Location Descr.';
             Editable = false;
             FieldClass = FlowField;
@@ -373,7 +373,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         field(5079384; "BET FN Shipment Method Desc"; Text[100])
         {
 
-            CalcFormula = Lookup("Shipment Method".Description WHERE(Code = FIELD("Shipment Method Code")));
+            CalcFormula = lookup("Shipment Method".Description where(Code = field("Shipment Method Code")));
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
@@ -381,7 +381,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         field(5079385; "BET FN Sales Person Name"; Text[50])
         {
 
-            CalcFormula = Lookup("Salesperson/Purchaser".Name WHERE(Code = FIELD("Salesperson Code")));
+            CalcFormula = lookup("Salesperson/Purchaser".Name where(Code = field("Salesperson Code")));
             Caption = 'Sales Person Name';
             Editable = false;
             FieldClass = FlowField;
@@ -390,8 +390,8 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         field(5079459; "BET FN No Of Customer GLN"; Integer)
         {
 
-            CalcFormula = Count("BET FN GLN Participants" WHERE("Source Type" = FILTER(Customer),
-                                                          "Source No." = FIELD("No.")));
+            CalcFormula = count("BET FN GLN Participants" where("Source Type" = filter(Customer),
+                                                          "Source No." = field("No.")));
             Caption = 'No. of Customer GLN';
             Editable = false;
             FieldClass = FlowField;
@@ -429,7 +429,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         }
         field(5407702; "BET FN Customer Block Rsn Desc"; Text[50])
         {
-            CalcFormula = Lookup("BET FN Customer Block Reason".Description WHERE(Code = FIELD("BET FN Customer Block Rsn Code")));
+            CalcFormula = lookup("BET FN Customer Block Reason".Description where(Code = field("BET FN Customer Block Rsn Code")));
             Caption = 'Customer Block Reason Description';
             Editable = false;
             FieldClass = FlowField;

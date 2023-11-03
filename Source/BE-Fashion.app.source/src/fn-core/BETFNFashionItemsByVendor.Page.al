@@ -15,8 +15,8 @@ page 5079420 "BET FN Fashion Items By Vendor"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = Item;
-    SourceTableView = SORTING("Vendor Item No.", "Vendor No.")
-                      ORDER(Ascending);
+    SourceTableView = sorting("Vendor Item No.", "Vendor No.")
+                      order(ascending);
 
     layout
     {

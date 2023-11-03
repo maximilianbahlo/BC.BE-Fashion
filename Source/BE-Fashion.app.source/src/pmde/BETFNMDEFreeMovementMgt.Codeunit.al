@@ -49,7 +49,7 @@ codeunit 5407669 "BET FN MDE Free Movement Mgt"
             exit(false);
 
         BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(Value);
-        if not (BETFNMDEScannedValue IN [BETFNMDEScannedValue::Bin
+        if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::Bin
                                         , BETFNMDEScannedValue::EAN
                                         , BETFNMDEScannedValue::Location
                                         ])

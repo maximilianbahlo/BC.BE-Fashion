@@ -30,9 +30,9 @@ table 5079461 "BET FN IN SLSRPT Line"
         field(4; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup("BET FN EDI Error Codes Assgd"."Error Description" WHERE("Source Type" = CONST(5079461),
-                                                                                       "Source No." = FIELD("Document No."),
-                                                                                       "Source Line No." = FIELD("Line No.")));
+            CalcFormula = lookup("BET FN EDI Error Codes Assgd"."Error Description" where("Source Type" = const(5079461),
+                                                                                       "Source No." = field("Document No."),
+                                                                                       "Source Line No." = field("Line No.")));
             Caption = 'Error Text';
             Editable = false;
             FieldClass = FlowField;
@@ -185,7 +185,7 @@ table 5079461 "BET FN IN SLSRPT Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code (internal)';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No. (internal)"));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No. (internal)"));
         }
         field(5407704; "SLSRPT Price Type"; Option)
         {
@@ -238,7 +238,7 @@ table 5079461 "BET FN IN SLSRPT Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Destination Document No.';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = FIELD("Destination Document Type"));
+            TableRelation = "Sales Header"."No." where("Document Type" = field("Destination Document Type"));
         }
         field(5407712; "Document Creation Date"; Date)
         {
@@ -250,8 +250,8 @@ table 5079461 "BET FN IN SLSRPT Line"
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Destination Document Line No.';
-            TableRelation = "Sales Line"."Line No." WHERE("Document Type" = FIELD("Destination Document Type"),
-                                                           "Document No." = FIELD("Destination Document No."));
+            TableRelation = "Sales Line"."Line No." where("Document Type" = field("Destination Document Type"),
+                                                           "Document No." = field("Destination Document No."));
         }
         field(5407714; "Real. Gross Sales Price (int.)"; Decimal)
         {

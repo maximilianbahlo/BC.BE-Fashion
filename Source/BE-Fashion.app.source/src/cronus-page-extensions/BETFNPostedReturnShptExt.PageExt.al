@@ -20,8 +20,8 @@ pageextension 5407810 "BET FN Posted Return Shpt Ext" extends "Posted Return Shi
                 Tooltip = 'OUT DESADV';
                 Image = View;
                 RunObject = Page "BET FN EDI Export Handler List";
-                RunPageLink = "Source Type" = CONST(6650),
-                                  "Source No." = FIELD("No.");
+                RunPageLink = "Source Type" = const(6650),
+                                  "Source No." = field("No.");
             }
         }
 

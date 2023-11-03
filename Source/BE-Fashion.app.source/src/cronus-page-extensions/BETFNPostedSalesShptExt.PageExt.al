@@ -44,9 +44,9 @@ pageextension 5407818 "BET FN Posted Sales Shpt Ext" extends "Posted Sales Shipm
                     Tooltip = 'OUT DESADV';
                     Image = View;
                     RunObject = Page "BET FN EDI Export Handler List";
-                    RunPageLink = "Source Type" = CONST(110),
-                                  "Source No." = FIELD("No."),
-                                  "EDI Document Type" = CONST("OUT DESADV");
+                    RunPageLink = "Source Type" = const(110),
+                                  "Source No." = field("No."),
+                                  "EDI Document Type" = const("OUT DESADV");
                 }
             }
         }

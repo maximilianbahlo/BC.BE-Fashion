@@ -44,7 +44,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
     {
         dataitem("Sales Invoice Header"; "Sales Invoice Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.", "Sell-to Customer No.", "No. Printed";
             RequestFilterHeading = 'Posted Sales Invoice';
             column(No_SalesInvHdr; "No.")
@@ -52,13 +52,13 @@ report 5079401 "BET FN Sales Invoice Fashion"
             }
             dataitem(CopyLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(Number_CopyLoop; Number)
                 {
                 }
                 dataitem(SendHeaderFields; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(CompanyInfo2Picture; CompanyInfo2.Picture)
                     {
                     }
@@ -506,7 +506,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 dataitem(DimensionLoop1; "Integer")
                 {
                     DataItemLinkReference = "Sales Invoice Header";
-                    DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                    DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                     column(DimText; DimText)
                     {
                     }
@@ -550,9 +550,9 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 }
                 dataitem("Sales Comment Line"; "Sales Comment Line")
                 {
-                    DataItemLink = "No." = FIELD("No.");
+                    DataItemLink = "No." = field("No.");
                     DataItemLinkReference = "Sales Invoice Header";
-                    DataItemTableView = SORTING("No.", "Document Line No.", "Line No.", "Document Type") WHERE("Document Type" = CONST("Posted Invoice"), "Document Line No." = CONST(0), "BET FN Invoice" = CONST(true));
+                    DataItemTableView = sorting("No.", "Document Line No.", "Line No.", "Document Type") where("Document Type" = const("Posted Invoice"), "Document Line No." = const(0), "BET FN Invoice" = const(true));
                     column(LineNo_SalesCommentLine; "Line No.")
                     {
                     }
@@ -562,9 +562,9 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 }
                 dataitem("Sales Invoice Line"; "Sales Invoice Line")
                 {
-                    DataItemLink = "Document No." = FIELD("No.");
+                    DataItemLink = "Document No." = field("No.");
                     DataItemLinkReference = "Sales Invoice Header";
-                    DataItemTableView = SORTING("Document No.", "Line No.");
+                    DataItemTableView = sorting("Document No.", "Line No.");
                     column(LineAmt_SalesInvoiceLine; "Line Amount")
                     {
                         AutoFormatExpression = "Sales Invoice Line".GetCurrencyCode();
@@ -708,7 +708,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                     }
                     dataitem("Sales Shipment Buffer"; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         column(SalesShpBufferPostingDate; Format(TempSalesShipmentBuffer."Posting Date"))
                         {
                         }
@@ -735,7 +735,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                     }
                     dataitem(DimensionLoop2; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = FILTER(1 ..));
                         column(Number_DimensionLoop2; Number)
                         {
                         }
@@ -781,7 +781,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                     }
                     dataitem(AsmLoop; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         column(TempPostedAsmLineUOMCode; GetUOMText(TempPostedAsmLine."Unit of Measure Code"))
                         {
                         }
@@ -827,8 +827,8 @@ report 5079401 "BET FN Sales Invoice Fashion"
                     }
                     dataitem("Sales Comment Line 2"; "Sales Comment Line")
                     {
-                        DataItemLink = "No." = FIELD("Document No."), "Document Line No." = FIELD("Line No.");
-                        DataItemTableView = SORTING("No.", "Document Line No.", "Line No.", "Document Type") WHERE("Document Type" = CONST("Posted Invoice"), "BET FN Invoice" = CONST(true));
+                        DataItemLink = "No." = field("Document No."), "Document Line No." = field("Line No.");
+                        DataItemTableView = sorting("No.", "Document Line No.", "Line No.", "Document Type") where("Document Type" = const("Posted Invoice"), "BET FN Invoice" = const(true));
                         column(LineNo_SalesCommentLine2; "Line No.")
                         {
                         }
@@ -1028,9 +1028,9 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 }
                 dataitem("Payment Terms"; "Payment Terms")
                 {
-                    DataItemLink = Code = FIELD("Payment Terms Code");
+                    DataItemLink = Code = field("Payment Terms Code");
                     DataItemLinkReference = "Sales Invoice Header";
-                    DataItemTableView = SORTING(Code);
+                    DataItemTableView = sorting(Code);
                     column(LCY_GLSetup; CurrencyCode_G)
                     {
                     }
@@ -1133,7 +1133,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 }
                 dataitem("Print Matrix Loop"; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.")
                     {
                     }
@@ -1626,14 +1626,14 @@ report 5079401 "BET FN Sales Invoice Fashion"
                     }
                     dataitem("Print Matrix Entry Loop"; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         PrintOnlyIfDetail = true;
                         column(MatrixLine_Size_SalesInvoiceLine; SalesInvoiceLine_GT."BET FN Size")
                         {
                         }
                         dataitem("Sales Shipment Buffer 2"; "Integer")
                         {
-                            DataItemTableView = SORTING(Number);
+                            DataItemTableView = sorting(Number);
                             column(MatrixLine_SalesShpBufferPostingDate; Format(TempSalesShipmentBuffer."Posting Date"))
                             {
                             }
@@ -1660,7 +1660,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                         }
                         dataitem(DimensionLoop3; "Integer")
                         {
-                            DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                            DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                             column(Number_DimensionLoop3; Number)
                             {
                             }
@@ -1706,7 +1706,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                         }
                         dataitem(AsmLoop2; "Integer")
                         {
-                            DataItemTableView = SORTING(Number);
+                            DataItemTableView = sorting(Number);
                             column(MatrixLine_TempPostedAsmLineUOMCode; GetUOMText(TempPostedAsmLine."Unit of Measure Code"))
                             {
                             }
@@ -1799,7 +1799,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                     }
                     dataitem("Print Matrix Reference Loop"; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         column(SalesInvoiceLineMatrixEntry_Size; SalesInvoiceLine_GT."BET FN Size")
                         {
                         }
@@ -1923,7 +1923,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 }
                 dataitem(VATCounter; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(VATAmountLineVATBase; TempVATAmountLine."VAT Base")
                     {
                         AutoFormatExpression = "Sales Invoice Line".GetCurrencyCode();
@@ -1969,7 +1969,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 }
                 dataitem(VATClauseEntryCounter; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(VATClauseVATIdentifier; TempVATAmountLine."VAT Identifier")
                     {
                     }
@@ -2004,7 +2004,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 }
                 dataitem(VatCounterLCY; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(VALSpecLCYHeader; VALSpecLCYHeader)
                     {
                     }
@@ -2061,7 +2061,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 }
                 dataitem(TariffNoLoop; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(TariffLoopTable_Caption; TariffTableLbl)
                     {
                     }
@@ -2119,11 +2119,11 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 }
                 dataitem(Total; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                 }
                 dataitem(Total2; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(BillToCustNo_SalesInvHdr2; "Sales Invoice Header"."Bill-to Customer No.")
                     {
                     }

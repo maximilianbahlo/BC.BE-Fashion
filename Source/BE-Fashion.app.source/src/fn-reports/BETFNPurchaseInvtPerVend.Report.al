@@ -14,7 +14,7 @@ report 5079366 "BET FN Purchase Invt Per Vend"
     {
         dataitem("Purchase Header"; "Purchase Header")
         {
-            DataItemTableView = SORTING("Buy-from Vendor No.") WHERE("Document Type" = CONST(Order));
+            DataItemTableView = sorting("Buy-from Vendor No.") where("Document Type" = const(Order));
             PrintOnlyIfDetail = true;
             RequestFilterFields = "Expected Receipt Date", "Buy-from Vendor No.", "No.";
             column(FORMAT_WORKDATE_0_4_; Format(WorkDate(), 0, 4))
@@ -100,8 +100,8 @@ report 5079366 "BET FN Purchase Invt Per Vend"
             }
             dataitem("Purchase Line"; "Purchase Line")
             {
-                DataItemLink = "Document Type" = FIELD("Document Type"), "Document No." = FIELD("No.");
-                DataItemTableView = SORTING("Document Type", "Document No.", Type, "No.", "BET FN Size Run", "BET FN Size", "BET FN Colour") WHERE("Document Type" = CONST(Order), Type = CONST(Item), "Outstanding Quantity" = FILTER(<> 0));
+                DataItemLink = "Document Type" = field("Document Type"), "Document No." = field("No.");
+                DataItemTableView = sorting("Document Type", "Document No.", Type, "No.", "BET FN Size Run", "BET FN Size", "BET FN Colour") where("Document Type" = const(Order), Type = const(Item), "Outstanding Quantity" = filter(<> 0));
                 column(Purchase_Line__GETFILTERS; "Purchase Line".GetFilters())
                 {
                 }

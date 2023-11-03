@@ -178,7 +178,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                 Tooltip = 'E-Mail Entries';
                 Image = Entries;
                 RunObject = Page "BET FN Email Document Entries";
-                RunPageLink = "Source Type" = CONST(112), "Source SystemId" = field(SystemId);
+                RunPageLink = "Source Type" = const(112), "Source SystemId" = field(SystemId);
             }
         }
 
@@ -194,9 +194,9 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                     Tooltip = 'OUT INVOIC';
                     Image = List;
                     RunObject = Page "BET FN EDI Export Handler List";
-                    RunPageLink = "Source Type" = CONST(112),
-                                  "Source No." = FIELD("No."),
-                                  "Source Subtype" = CONST(0);
+                    RunPageLink = "Source Type" = const(112),
+                                  "Source No." = field("No."),
+                                  "Source Subtype" = const(0);
                     RunPageView = SORTING("Entry No.");
                 }
             }
@@ -211,8 +211,8 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                 Tooltip = 'Show the assigned emails for this document.';
                 Image = Email;
                 RunObject = Page "BET FN Email Document Entries";
-                RunPageLink = "Source Type" = CONST(112),
-                              "Source SystemId" = FIELD(SystemId);
+                RunPageLink = "Source Type" = const(112),
+                              "Source SystemId" = field(SystemId);
             }
         }
         addfirst(Category_Process)

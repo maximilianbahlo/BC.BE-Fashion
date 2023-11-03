@@ -96,7 +96,7 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         {
             DataClassification = CustomerContent;
             Caption = 'Shipping Agent Service Code';
-            TableRelation = "Shipping Agent Services".Code WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"));
+            TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("Shipping Agent Code"));
 
             trigger OnLookup()
             begin
@@ -175,10 +175,10 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         field(19; "Shipping Agent Service Desc."; Text[100])
         {
 
-            CalcFormula = Lookup("Shipping Agent Services".Description WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"),
-                                                                              Code = FIELD("Shipping Agent Service Code"),
-                                                                              "BET FN Country Region Code" = FIELD("Shipping Country/Region Code"),
-                                                                              "BET FN Exit Point Code" = FIELD("Exit Point")));
+            CalcFormula = lookup("Shipping Agent Services".Description where("Shipping Agent Code" = field("Shipping Agent Code"),
+                                                                              Code = field("Shipping Agent Service Code"),
+                                                                              "BET FN Country Region Code" = field("Shipping Country/Region Code"),
+                                                                              "BET FN Exit Point Code" = field("Exit Point")));
             Caption = 'Shipping Agent Service Description';
             Editable = false;
             FieldClass = FlowField;
@@ -186,7 +186,7 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         field(20; "Shipping Agent Name"; Text[50])
         {
 
-            CalcFormula = Lookup("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
+            CalcFormula = lookup("Shipping Agent".Name where(Code = field("Shipping Agent Code")));
             Caption = 'Shipping Agent Name';
             Editable = false;
             FieldClass = FlowField;

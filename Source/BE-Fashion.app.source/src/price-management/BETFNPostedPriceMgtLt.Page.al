@@ -83,8 +83,8 @@ page 5232621 "BET FN Posted Price Mgt Lt"
                     Tooltip = 'Entries';
                     Image = EntriesList;
                     RunObject = Page "BET FN Price Mgt Entries";
-                    RunPageLink = "Document No." = FIELD("No.");
-                    RunPageView = SORTING("Entry No.");
+                    RunPageLink = "Document No." = field("No.");
+                    RunPageView = sorting("Entry No.");
                 }
                 action("Price Notifications")
                 {
@@ -94,7 +94,7 @@ page 5232621 "BET FN Posted Price Mgt Lt"
                     Image = ExportMessage;
                     Visible = UsePriceNotifEntry;
                     RunObject = Page "BET FN Price Notif. Entries";
-                    RunPageLink = "Document No." = FIELD("Source Document No.");
+                    RunPageLink = "Document No." = field("Source Document No.");
                 }
                 action("Location Messages")
                 {
@@ -104,7 +104,7 @@ page 5232621 "BET FN Posted Price Mgt Lt"
                     Image = ExportMessage;
                     Visible = not UsePriceNotifEntry;
                     RunObject = Page "BET FN Price Mgt Locs";
-                    RunPageLink = "Document No." = FIELD("Source Document No.");
+                    RunPageLink = "Document No." = field("Source Document No.");
                 }
             }
         }

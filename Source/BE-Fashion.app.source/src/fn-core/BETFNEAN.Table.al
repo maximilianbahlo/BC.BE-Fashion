@@ -84,7 +84,7 @@ table 5079220 "BET FN EAN"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -112,7 +112,7 @@ table 5079220 "BET FN EAN"
         {
             DataClassification = CustomerContent;
             Caption = 'Unit of Measure Code';
-            TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Unit of Measure".Code where("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
             begin
@@ -140,7 +140,7 @@ table 5079220 "BET FN EAN"
         {
             DataClassification = CustomerContent;
             Caption = 'Lot Code';
-            TableRelation = "BET FN Lot Header"."Lot Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("Item No."));
         }
         field(10; "Item Category Code"; Code[20])
         {
@@ -153,17 +153,17 @@ table 5079220 "BET FN EAN"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = if ("Item No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
+            TableRelation = if ("Item No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."))
             else
-            if ("Item No." = FILTER(= '')) "BET FN Size Runs Total";
+            if ("Item No." = filter(= '')) "BET FN Size Runs Total";
         }
         field(13; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = if ("Size Run" = FILTER(<> '')) "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"))
+            TableRelation = if ("Size Run" = filter(<> '')) "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"))
             else
-            if ("Size Run" = FILTER(= '')) "BET FN Sizes Total".Code;
+            if ("Size Run" = filter(= '')) "BET FN Sizes Total".Code;
         }
         field(15; Season; Code[10])
         {
@@ -208,7 +208,7 @@ table 5079220 "BET FN EAN"
             DataClassification = CustomerContent;
             Caption = 'Vendor Colour';
             Description = 'Fashion Code 10 -> Code 35';
-            TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" WHERE("Vendor No." = FIELD("Vendor No."));
+            TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" where("Vendor No." = field("Vendor No."));
 
             trigger OnValidate()
             var
@@ -226,7 +226,7 @@ table 5079220 "BET FN EAN"
         field(23; "Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
@@ -420,10 +420,10 @@ table 5079220 "BET FN EAN"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = sum("Value Entry"."Item Ledger Entry Quantity" where("Item No." = field("Item No."),
                                                                                 "Location Code" = FIELD("Location Filter"),
-                                                                                "Posting Date" = FIELD(UPPERLIMIT("Date Filter")),
-                                                                                "Variant Code" = FIELD("Variant Code")));
+                                                                                "Posting Date" = field(upperlimit("Date Filter")),
+                                                                                "Variant Code" = field("Variant Code")));
             Caption = 'Inventory';
             DecimalPlaces = 0 : 2;
             Editable = false;
@@ -433,11 +433,11 @@ table 5079220 "BET FN EAN"
         {
 
             BlankZero = true;
-            CalcFormula = - Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Item Ledger Entry Type" = CONST(Sale),
-                                                                                 "Item No." = FIELD("Item No."),
-                                                                                 "Posting Date" = FIELD("Date Filter"),
-                                                                                 "Location Code" = FIELD("Location Filter"),
-                                                                                 "Variant Code" = FIELD("Variant Code")));
+            CalcFormula = - sum("Value Entry"."Item Ledger Entry Quantity" where("Item Ledger Entry Type" = const(Sale),
+                                                                                 "Item No." = field("Item No."),
+                                                                                 "Posting Date" = field("Date Filter"),
+                                                                                 "Location Code" = field("Location Filter"),
+                                                                                 "Variant Code" = field("Variant Code")));
             Caption = 'Sales (Qty.)';
             DecimalPlaces = 0 : 2;
             Editable = false;
@@ -447,11 +447,11 @@ table 5079220 "BET FN EAN"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Item Ledger Entry Type" = CONST(Purchase),
-                                                                                "Item No." = FIELD("Item No."),
-                                                                                "Posting Date" = FIELD("Date Filter"),
-                                                                                "Location Code" = FIELD("Location Filter"),
-                                                                                "Variant Code" = FIELD("Variant Code")));
+            CalcFormula = sum("Value Entry"."Item Ledger Entry Quantity" where("Item Ledger Entry Type" = const(Purchase),
+                                                                                "Item No." = field("Item No."),
+                                                                                "Posting Date" = field("Date Filter"),
+                                                                                "Location Code" = field("Location Filter"),
+                                                                                "Variant Code" = field("Variant Code")));
             Caption = 'Purchases (Qty.)';
             DecimalPlaces = 0 : 2;
             Editable = false;
@@ -460,7 +460,7 @@ table 5079220 "BET FN EAN"
         field(100; "Depository Item"; Boolean)
         {
 
-            CalcFormula = Lookup(Item."BET FN Depository Item" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."BET FN Depository Item" where("No." = FIELD("Item No.")));
             Caption = 'Depository Item';
             Editable = false;
             FieldClass = FlowField;

@@ -48,7 +48,7 @@ table 5079247 "BET FN Gratification Header"
         field(7; "No. Lines"; Integer)
         {
 
-            CalcFormula = Count("BET FN Gratification Line" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = count("BET FN Gratification Line" where("Document No." = field("No.")));
             Caption = 'No. Lines';
             Editable = false;
             FieldClass = FlowField;
@@ -56,7 +56,7 @@ table 5079247 "BET FN Gratification Header"
         field(8; "Calculated Grat. Amount (LCY)"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Gratification Dtl Lns"."Gratification Amount (LCY)" WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Gratification Dtl Lns"."Gratification Amount (LCY)" where("Document No." = field("No.")));
             Caption = 'Calculated Grat. Amount (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -72,8 +72,8 @@ table 5079247 "BET FN Gratification Header"
         field(16; "No. with Gratification"; Integer)
         {
 
-            CalcFormula = Count("BET FN Gratification Line" WHERE("Document No." = FIELD("No."),
-                                                            "Gratification Amount (LCY)" = FILTER(<> 0)));
+            CalcFormula = count("BET FN Gratification Line" where("Document No." = field("No."),
+                                                            "Gratification Amount (LCY)" = filter(<> 0)));
             Caption = 'Nos. wit Gratification';
             Editable = false;
             FieldClass = FlowField;
@@ -81,8 +81,8 @@ table 5079247 "BET FN Gratification Header"
         field(17; "No. without Gratification"; Integer)
         {
 
-            CalcFormula = Count("BET FN Gratification Line" WHERE("Document No." = FIELD("No."),
-                                                            "Gratification Amount (LCY)" = FILTER(= 0)));
+            CalcFormula = count("BET FN Gratification Line" where("Document No." = field("No."),
+                                                            "Gratification Amount (LCY)" = filter(= 0)));
             Caption = 'Nos. without Gratification';
             Editable = false;
             FieldClass = FlowField;

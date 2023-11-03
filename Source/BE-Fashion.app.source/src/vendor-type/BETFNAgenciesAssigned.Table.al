@@ -25,12 +25,12 @@ table 5407727 "BET FN Agencies Assigned"
             DataClassification = CustomerContent;
             Caption = 'Agency No.';
             NotBlank = true;
-            TableRelation = Vendor WHERE("BET FN Vendor Type" = CONST(Agency));
+            TableRelation = Vendor where("BET FN Vendor Type" = const(Agency));
         }
         field(3; "Agency Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Agency No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Agency No.")));
             Caption = 'Agency Name';
             Editable = false;
             FieldClass = FlowField;
@@ -43,7 +43,7 @@ table 5407727 "BET FN Agencies Assigned"
         field(5; "Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;

@@ -14,7 +14,7 @@ page 5079451 "BET FN IN PRICAT Subpage"
     InsertAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN IN PRICAT Line";
-    SourceTableView = SORTING("Document No.", "Line No.");
+    SourceTableView = sorting("Document No.", "Line No.");
 
     layout
     {
@@ -713,8 +713,8 @@ page 5079451 "BET FN IN PRICAT Subpage"
                     Tooltip = 'Open the list of EAN Codes.';
                     Image = ListPage;
                     RunObject = Page "BET FN EAN List";
-                    RunPageLink = "Item No." = FIELD("Item No. (internal)"),
-                                  "Variant Code" = FIELD("Variant Code (internal)");
+                    RunPageLink = "Item No." = field("Item No. (internal)"),
+                                  "Variant Code" = field("Variant Code (internal)");
                 }
             }
         }

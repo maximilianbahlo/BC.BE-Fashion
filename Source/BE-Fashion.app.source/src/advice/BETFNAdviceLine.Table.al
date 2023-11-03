@@ -72,7 +72,7 @@ table 5079407 "BET FN Advice Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
             begin
@@ -119,7 +119,7 @@ table 5079407 "BET FN Advice Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(11; "Qty. to Receive Total"; Decimal)
         {
@@ -190,7 +190,7 @@ table 5079407 "BET FN Advice Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             begin
@@ -201,7 +201,7 @@ table 5079407 "BET FN Advice Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             begin
@@ -212,7 +212,7 @@ table 5079407 "BET FN Advice Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
 
             trigger OnValidate()
             begin
@@ -223,8 +223,8 @@ table 5079407 "BET FN Advice Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order),
-                                                           "No." = FIELD("Source No."));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order),
+                                                           "No." = field("Source No."));
         }
         field(21; "Source Line No."; Integer)
         {
@@ -239,9 +239,9 @@ table 5079407 "BET FN Advice Line"
         field(23; "Purch. Order Outst. Quantity"; Decimal)
         {
 
-            CalcFormula = Sum("Purchase Line"."Outstanding Quantity" WHERE("Document Type" = CONST(Order),
-                                                                            "Document No." = FIELD("Source No."),
-                                                                            "Line No." = FIELD("Source Line No.")));
+            CalcFormula = sum("Purchase Line"."Outstanding Quantity" where("Document Type" = const(Order),
+                                                                            "Document No." = field("Source No."),
+                                                                            "Line No." = field("Source Line No.")));
             Caption = 'Purch. Order Outst. Quantity';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -260,9 +260,9 @@ table 5079407 "BET FN Advice Line"
         field(26; "Quantity (Order)"; Decimal)
         {
 
-            CalcFormula = Sum("Purchase Line".Quantity WHERE("Document Type" = CONST(Order),
-                                                              "Document No." = FIELD("Source No."),
-                                                              "Line No." = FIELD("Source Line No.")));
+            CalcFormula = sum("Purchase Line".Quantity where("Document Type" = CONST(Order),
+                                                              "Document No." = field("Source No."),
+                                                              "Line No." = field("Source Line No.")));
             Caption = 'Quantity (Order)';
             Editable = false;
             FieldClass = FlowField;
@@ -270,9 +270,9 @@ table 5079407 "BET FN Advice Line"
         field(27; "Quantity Canceled (Order)"; Decimal)
         {
 
-            CalcFormula = Sum("Purchase Line"."BET FN Canceled Quantity" WHERE("Document Type" = CONST(Order),
-                                                                         "Document No." = FIELD("Source No."),
-                                                                         "Line No." = FIELD("Source Line No.")));
+            CalcFormula = sum("Purchase Line"."BET FN Canceled Quantity" where("Document Type" = const(Order),
+                                                                         "Document No." = field("Source No."),
+                                                                         "Line No." = field("Source Line No.")));
             Caption = 'Quantity Canceled (Order)';
             Editable = false;
             FieldClass = FlowField;
@@ -281,10 +281,10 @@ table 5079407 "BET FN Advice Line"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Warehouse Receipt Line"."Qty. Outstanding (Base)" WHERE("Source Type" = CONST(5079407),
-                                                                                        "Source Subtype" = CONST("0"),
-                                                                                        "Source No." = FIELD("Document No."),
-                                                                                        "Source Line No." = FIELD("Line No.")));
+            CalcFormula = sum("Warehouse Receipt Line"."Qty. Outstanding (Base)" where("Source Type" = const(5079407),
+                                                                                        "Source Subtype" = const("0"),
+                                                                                        "Source No." = field("Document No."),
+                                                                                        "Source Line No." = field("Line No.")));
             Caption = 'Whse. Outstanding Qty. (Base)';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -323,8 +323,8 @@ table 5079407 "BET FN Advice Line"
         field(30; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD(Colour)));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
@@ -347,9 +347,9 @@ table 5079407 "BET FN Advice Line"
         field(33; Comment; Boolean)
         {
 
-            CalcFormula = Exist("Purch. Comment Line" WHERE("Document Type" = FILTER(Order),
-                                                             "No." = FIELD("Source No."),
-                                                             "Document Line No." = FIELD("Source Line No.")));
+            CalcFormula = exist("Purch. Comment Line" where("Document Type" = filter(Order),
+                                                             "No." = field("Source No."),
+                                                             "Document Line No." = field("Source Line No.")));
             Caption = 'Comment';
             Editable = false;
             FieldClass = FlowField;
@@ -358,14 +358,14 @@ table 5079407 "BET FN Advice Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Purchase));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
         }
         field(35; "Shortcut Dimension 1 Code"; Code[20])
         {
             DataClassification = CustomerContent;
             CaptionClass = '1,2,1';
             Caption = 'Shortcut Dimension 1 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
 
             trigger OnValidate()
             begin
@@ -377,7 +377,7 @@ table 5079407 "BET FN Advice Line"
             DataClassification = CustomerContent;
             CaptionClass = '1,2,2';
             Caption = 'Shortcut Dimension 2 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
 
             trigger OnValidate()
             begin
@@ -400,7 +400,7 @@ table 5079407 "BET FN Advice Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Receiving Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(39; Canceled; Boolean)
         {
@@ -482,7 +482,7 @@ table 5079407 "BET FN Advice Line"
             DataClassification = CustomerContent;
             Caption = 'Unit of Measure Code';
             Editable = false;
-            TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
         }
         field(50; "Qty. per Unit of Measure"; Decimal)
         {

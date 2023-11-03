@@ -150,7 +150,7 @@ page 5232629 "BET FN Posted Advice Lines"
                     Tooltip = 'Posted Advice';
                     Image = View;
                     RunObject = Page "BET FN Posted Advice";
-                    RunPageLink = "No." = FIELD("Document No.");
+                    RunPageLink = "No." = field("Document No.");
                     ShortCutKey = 'Shift+F7';
                 }
             }

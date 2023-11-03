@@ -30,7 +30,7 @@ table 5407652 "BET FN Purchase Order Spt Ent"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(5; Quantity; Decimal)
         {

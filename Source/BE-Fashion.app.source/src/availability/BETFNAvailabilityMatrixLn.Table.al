@@ -27,14 +27,14 @@ table 5079313 "BET FN Availability Matrix Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(3; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(4; "Line Type"; Option)
         {
@@ -125,7 +125,7 @@ table 5079313 "BET FN Availability Matrix Ln"
         field(21; "Main Waregroup Description"; Text[30])
         {
 
-            CalcFormula = Lookup("BET FN Main Waregroup".Description WHERE(Code = FIELD("Main Waregroup")));
+            CalcFormula = lookup("BET FN Main Waregroup".Description where(Code = field("Main Waregroup")));
             Caption = 'Main Waregroup Description';
             Editable = false;
             FieldClass = FlowField;
@@ -133,7 +133,7 @@ table 5079313 "BET FN Availability Matrix Ln"
         field(22; "Item Category Description"; Text[100])
         {
 
-            CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
+            CalcFormula = lookup("Item Category".Description where(Code = field("Item Category Code")));
             Caption = 'Item Category Description';
             Editable = false;
             FieldClass = FlowField;

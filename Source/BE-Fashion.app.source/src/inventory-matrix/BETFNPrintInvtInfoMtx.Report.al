@@ -14,7 +14,7 @@ report 5079316 "BET FN Print Invt Info Mtx"
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING(Number);
+            DataItemTableView = sorting(Number);
             column(COMPANYNAME; CompanyName())
             {
             }

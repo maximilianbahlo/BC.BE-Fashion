@@ -21,7 +21,7 @@ table 5407701 "BET FN GLN"
         {
 
             BlankZero = true;
-            CalcFormula = Count("BET FN GLN Participants" WHERE(GLN = FIELD(GLN)));
+            CalcFormula = count("BET FN GLN Participants" where(GLN = field(GLN)));
             Caption = 'No. of GLN Participants';
             Editable = false;
             FieldClass = FlowField;

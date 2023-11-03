@@ -68,16 +68,16 @@ tableextension 5407683 "BET FN Pstd Whse Shpt Hdr Ext" extends "Posted Whse. Shi
             DataClassification = CustomerContent;
             Caption = 'Destination No.';
             Editable = false;
-            TableRelation = if ("BET FN Destination Type" = CONST(Customer)) Customer."No."
+            TableRelation = if ("BET FN Destination Type" = const(Customer)) Customer."No."
             else
-            if ("BET FN Destination Type" = CONST(Vendor)) Vendor."No."
+            if ("BET FN Destination Type" = const(Vendor)) Vendor."No."
             else
-            if ("BET FN Destination Type" = CONST(Location)) Location.Code;
+            if ("BET FN Destination Type" = const(Location)) Location.Code;
         }
         field(5079218; "BET FN Customer Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Customer.Name WHERE("No." = FIELD("BET FN Destination No")));
+            CalcFormula = lookup(Customer.Name where("No." = field("BET FN Destination No")));
             Caption = 'Customer Name';
             Editable = false;
             FieldClass = FlowField;
@@ -86,7 +86,7 @@ tableextension 5407683 "BET FN Pstd Whse Shpt Hdr Ext" extends "Posted Whse. Shi
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Posted Whse. Shipment Line".Quantity WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("Posted Whse. Shipment Line".Quantity where("No." = field("No.")));
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -113,14 +113,14 @@ tableextension 5407683 "BET FN Pstd Whse Shpt Hdr Ext" extends "Posted Whse. Shi
         field(5079228; "BET FN Total Amount"; Decimal)
         {
 
-            CalcFormula = Sum("Posted Whse. Shipment Line"."BET FN Amount" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("Posted Whse. Shipment Line"."BET FN Amount" where("No." = field("No.")));
             Caption = 'Total Amount';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079229; "BET FN Total Amount LCY"; Decimal)
         {
-            CalcFormula = Sum("Posted Whse. Shipment Line"."BET FN Amount LCY" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("Posted Whse. Shipment Line"."BET FN Amount LCY" where("No." = field("No.")));
             Caption = 'Total Amount (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -144,7 +144,7 @@ tableextension 5407683 "BET FN Pstd Whse Shpt Hdr Ext" extends "Posted Whse. Shi
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
-            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("BET FN Destination No"));
+            TableRelation = "Ship-to Address".Code where("Customer No." = field("BET FN Destination No"));
         }
         #region [receiving-address]
         field(5079280; "BET FN Receiving Location Code"; Code[10])
@@ -243,7 +243,7 @@ tableextension 5407683 "BET FN Pstd Whse Shpt Hdr Ext" extends "Posted Whse. Shi
         field(5079303; "BET FN Prepayment Invoice No"; Code[20])
         {
 
-            CalcFormula = Lookup("Sales Invoice Header"."No." WHERE("BET FN Prepmt For Whse Shpt" = FIELD("Whse. Shipment No.")));
+            CalcFormula = lookup("Sales Invoice Header"."No." where("BET FN Prepmt For Whse Shpt" = field("Whse. Shipment No.")));
             Caption = 'Prepayment Posted Invoice No.';
             Editable = false;
             FieldClass = FlowField;
@@ -251,7 +251,7 @@ tableextension 5407683 "BET FN Pstd Whse Shpt Hdr Ext" extends "Posted Whse. Shi
         field(5079304; "BET FN Prepayment Cr Memo No"; Code[20])
         {
 
-            CalcFormula = Lookup("Sales Cr.Memo Header"."No." WHERE("BET FN Prepmt For Whse Shpt" = FIELD("Whse. Shipment No.")));
+            CalcFormula = lookup("Sales Cr.Memo Header"."No." where("BET FN Prepmt For Whse Shpt" = field("Whse. Shipment No.")));
             Caption = 'Prepayment Posted Cr. Memo No.';
             Editable = false;
             FieldClass = FlowField;
@@ -354,7 +354,7 @@ tableextension 5407683 "BET FN Pstd Whse Shpt Hdr Ext" extends "Posted Whse. Shi
         field(5407524; "BET FN 2MP Pstd Whse Activ Doc"; Integer)
         {
 
-            CalcFormula = Count("Registered Whse. Activity Hdr." WHERE("Whse. Activity No." = FIELD("BET FN 2MP Whse Activ Doc")));
+            CalcFormula = count("Registered Whse. Activity Hdr." where("Whse. Activity No." = field("BET FN 2MP Whse Activ Doc")));
             Caption = '2 Step Multip. - No. of posted Whse. Act. Doc.';
             Editable = false;
             FieldClass = FlowField;
@@ -363,7 +363,7 @@ tableextension 5407683 "BET FN Pstd Whse Shpt Hdr Ext" extends "Posted Whse. Shi
         {
             DataClassification = CustomerContent;
             Caption = '2 Step Multip. Pick From Bin';
-            TableRelation = Bin.Code WHERE("Location Code" = FIELD("Location Code"));
+            TableRelation = Bin.Code where("Location Code" = field("Location Code"));
         }
         field(5407527; "BET FN 1MP Document No"; Code[20])
         {

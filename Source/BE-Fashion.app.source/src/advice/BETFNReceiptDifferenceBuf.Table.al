@@ -51,12 +51,12 @@ table 5407691 "BET FN Receipt Difference Buf"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(8; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -66,13 +66,13 @@ table 5407691 "BET FN Receipt Difference Buf"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 19.04.16 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(10; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD(Colour)));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Description = 'BEDAV USC 19.04.16 Name und Caption geändert, Text30 => Text50';
             Editable = false;
@@ -82,13 +82,13 @@ table 5407691 "BET FN Receipt Difference Buf"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(12; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(13; "Qty. Overshipment"; Decimal)
         {
@@ -131,10 +131,10 @@ table 5407691 "BET FN Receipt Difference Buf"
         field(20; Invoiced; Boolean)
         {
 
-            CalcFormula = Exist("Purch. Inv. Line" WHERE("Order No." = FIELD("Order No."),
-                                                          Type = CONST(Item),
-                                                          "No." = FIELD("Item No."),
-                                                          "Variant Code" = FIELD("Variant Code")));
+            CalcFormula = exist("Purch. Inv. Line" where("Order No." = field("Order No."),
+                                                          Type = const(Item),
+                                                          "No." = field("Item No."),
+                                                          "Variant Code" = field("Variant Code")));
             Caption = 'Invoiced';
             Editable = false;
             FieldClass = FlowField;
@@ -197,7 +197,7 @@ table 5407691 "BET FN Receipt Difference Buf"
 
             Caption = 'Order No. Filter';
             FieldClass = FlowFilter;
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
         field(1001; "Buy-from Vendor No. Filter"; Code[20])
         {

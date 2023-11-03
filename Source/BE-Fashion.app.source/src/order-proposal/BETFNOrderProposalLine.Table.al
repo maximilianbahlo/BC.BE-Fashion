@@ -93,14 +93,14 @@ table 5232711 "BET FN Order Proposal Line"
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             Editable = false;
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(16; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             Editable = false;
-            TableRelation = if ("Size Run" = FILTER(<> '')) "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"))
+            TableRelation = if ("Size Run" = filter(<> '')) "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"))
             else
             if ("Size Run" = FILTER(= '')) "BET FN Sizes Total".Code;
         }
@@ -110,7 +110,7 @@ table 5232711 "BET FN Order Proposal Line"
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             Editable = false;
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = field("Item No."));
         }
         field(18; "Colour Description"; Text[50])
         {
@@ -124,7 +124,7 @@ table 5232711 "BET FN Order Proposal Line"
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
             Editable = false;
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(21; "Item Category Code"; Code[20])
         {
@@ -139,7 +139,7 @@ table 5232711 "BET FN Order Proposal Line"
             DataClassification = CustomerContent;
             Caption = 'Purch. Unit of Measure';
             Description = 'beterna MTH 10.09.18';
-            TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Unit of Measure".Code where("Item No." = FIELD("Item No."));
         }
         field(26; "Qty. per Unit of Measure"; Decimal)
         {
@@ -262,7 +262,7 @@ table 5232711 "BET FN Order Proposal Line"
             DataClassification = CustomerContent;
             Caption = 'Replenishment No.';
             Editable = false;
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = CONST(Order));
         }
         field(204; "Component Line"; Boolean)
         {

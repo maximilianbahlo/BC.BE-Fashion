@@ -202,7 +202,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             {
                 ApplicationArea = All;
                 Provider = TransferLines;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
@@ -210,8 +210,8 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                 ApplicationArea = All;
                 Provider = TransferLines;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field("BET FN Colour");
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field("BET FN Colour");
             }
             part("BET FN Item Replenishment FactBox"; "Item Replenishment FactBox")
             {
@@ -291,7 +291,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                 Image = ShowList;
                 RunObject = Page "BET FN Scan Check List";
                 RunPageLink = "Source No." = field("No.");
-                RunPageView = SORTING("Source No.", "Source Type", "Source Subtype", "Source Batch Name");
+                RunPageView = sorting("Source No.", "Source Type", "Source Subtype", "Source Batch Name");
             }
 
             #endregion [scancheck]

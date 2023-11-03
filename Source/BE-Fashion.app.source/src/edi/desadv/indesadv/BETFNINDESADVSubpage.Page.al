@@ -360,8 +360,8 @@ page 5079494 "BET FN IN DESADV Subpage"
                     Tooltip = 'Open the list of EAN Codes.';
                     Image = ListPage;
                     RunObject = Page "BET FN EAN List";
-                    RunPageLink = "Item No." = FIELD("Item No. (internal)"),
-                                  "Variant Code" = FIELD("Variant Code (internal)");
+                    RunPageLink = "Item No." = field("Item No. (internal)"),
+                                  "Variant Code" = field("Variant Code (internal)");
                 }
                 separator(Action5079205)
                 {
@@ -373,8 +373,8 @@ page 5079494 "BET FN IN DESADV Subpage"
                     Tooltip = 'IN ORDRSP';
                     Image = OrderList;
                     RunObject = Page "BET FN IN ORDRSP List";
-                    RunPageLink = "GLN Vendor (internal)" = FIELD("GLN Vendor"),
-                                  "Vendor Order No. (internal)" = FIELD("Vendor Order No.");
+                    RunPageLink = "GLN Vendor (internal)" = field("GLN Vendor"),
+                                  "Vendor Order No. (internal)" = field("Vendor Order No.");
                 }
                 action(SalesPriceLists)
                 {

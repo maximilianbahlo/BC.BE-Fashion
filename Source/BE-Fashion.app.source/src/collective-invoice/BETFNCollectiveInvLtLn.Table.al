@@ -35,9 +35,9 @@ table 5407838 "BET FN Collective Inv Lt Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Document No.';
-            TableRelation = if ("Source Document Type" = CONST(Invoice)) "Sales Invoice Header"
+            TableRelation = if ("Source Document Type" = const(Invoice)) "Sales Invoice Header"
             else
-            if ("Source Document Type" = CONST("Credit Memo")) "Sales Cr.Memo Header";
+            if ("Source Document Type" = const("Credit Memo")) "Sales Cr.Memo Header";
         }
         field(5; Amount; Decimal)
         {
@@ -86,7 +86,7 @@ table 5407838 "BET FN Collective Inv Lt Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Head Establishment No.';
-            TableRelation = Customer."No." WHERE("BET FN Is Head Establishment" = CONST(true));
+            TableRelation = Customer."No." where("BET FN Is Head Establishment" = const(true));
         }
         field(50; Canceled; Boolean)
         {

@@ -14,8 +14,8 @@ page 5232684 "BET FN In Season Loc Ctrlg Mtx"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN In Season Loc Cont Mtx";
-    SourceTableView = SORTING("Branch Sales Rate", "Location Code")
-                      ORDER(Descending);
+    SourceTableView = sorting("Branch Sales Rate", "Location Code")
+                      order(descending);
 
     layout
     {

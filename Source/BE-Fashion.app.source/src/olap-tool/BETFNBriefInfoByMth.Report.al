@@ -20,7 +20,7 @@ report 5407609 "BET FN Brief Info By Mth"
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING(Number);
+            DataItemTableView = sorting(Number);
             MaxIteration = 1;
             column(ReportName; ReportName)
             {
@@ -37,7 +37,7 @@ report 5407609 "BET FN Brief Info By Mth"
         }
         dataitem("Param. Brief Info by Month"; "BET FN Param Brf Info By Mth")
         {
-            DataItemTableView = SORTING("Request ID");
+            DataItemTableView = sorting("Request ID");
             column(RequestIDarameter; "Param. Brief Info by Month"."Request ID")
             {
             }
@@ -73,8 +73,8 @@ report 5407609 "BET FN Brief Info By Mth"
             }
             dataitem("Results Brief Info by Month"; "BET FN Results Brf Info By Mth")
             {
-                DataItemLink = "Request ID" = FIELD("Request ID");
-                DataItemTableView = SORTING("Rec ID");
+                DataItemLink = "Request ID" = field("Request ID");
+                DataItemTableView = sorting("Rec ID");
                 column(RecIDResults; "Results Brief Info by Month"."Rec ID")
                 {
                 }

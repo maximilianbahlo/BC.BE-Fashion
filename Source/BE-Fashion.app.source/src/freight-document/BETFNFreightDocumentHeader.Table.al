@@ -58,7 +58,7 @@ table 5079332 "BET FN Freight Document Header"
 
             Caption = 'Shipping Agent Service Code';
             DataClassification = CustomerContent;
-            TableRelation = "Shipping Agent Services".Code WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"));
+            TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("Shipping Agent Code"));
 
             trigger OnValidate()
             begin
@@ -68,7 +68,7 @@ table 5079332 "BET FN Freight Document Header"
         field(7; "Shipping Agent Name"; Text[50])
         {
 
-            CalcFormula = Lookup("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
+            CalcFormula = lookup("Shipping Agent".Name WHERE(Code = field("Shipping Agent Code")));
             Caption = 'Shipping Agent Name';
             Editable = false;
             FieldClass = FlowField;
@@ -77,7 +77,7 @@ table 5079332 "BET FN Freight Document Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Freight Document Line".Weight WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Freight Document Line".Weight where("Document No." = field("No.")));
             Caption = 'Total Weight';
             Editable = false;
             FieldClass = FlowField;
@@ -86,7 +86,7 @@ table 5079332 "BET FN Freight Document Header"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Freight Document Line".Quantity WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Freight Document Line".Quantity where("Document No." = field("No.")));
             Caption = 'Total Quantity';
             Editable = false;
             FieldClass = FlowField;
@@ -324,9 +324,9 @@ table 5079332 "BET FN Freight Document Header"
 
             Caption = 'City';
             DataClassification = CustomerContent;
-            TableRelation = if ("Sender Country/Region Code" = CONST('')) "Post Code".City
+            TableRelation = if ("Sender Country/Region Code" = const('')) "Post Code".City
             else
-            if ("Sender Country/Region Code" = FILTER(<> '')) "Post Code".City WHERE("Country/Region Code" = FIELD("Sender Country/Region Code"));
+            if ("Sender Country/Region Code" = filter(<> '')) "Post Code".City where("Country/Region Code" = field("Sender Country/Region Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
@@ -369,9 +369,9 @@ table 5079332 "BET FN Freight Document Header"
 
             Caption = 'Post Code';
             DataClassification = CustomerContent;
-            TableRelation = if ("Sender Country/Region Code" = CONST('')) "Post Code".Code
+            TableRelation = if ("Sender Country/Region Code" = const('')) "Post Code".Code
             else
-            if ("Sender Country/Region Code" = FILTER(<> '')) "Post Code".Code WHERE("Country/Region Code" = FIELD("Sender Country/Region Code"));
+            if ("Sender Country/Region Code" = filter(<> '')) "Post Code".Code where("Country/Region Code" = field("Sender Country/Region Code"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;

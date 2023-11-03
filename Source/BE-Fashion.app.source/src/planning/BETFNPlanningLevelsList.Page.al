@@ -13,7 +13,7 @@ page 5138657 "BET FN Planning Levels List"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Planning Level";
-    SourceTableView = SORTING("Index Code");
+    SourceTableView = sorting("Index Code");
 
     layout
     {

@@ -105,7 +105,7 @@ table 5232650 "BET FN BE Warehouse Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'MDE Whse. J. Batch Name';
-            TableRelation = "Warehouse Journal Batch".Name WHERE("Journal Template Name" = FIELD("MDE Whse. J. Template"));
+            TableRelation = "Warehouse Journal Batch".Name where("Journal Template Name" = field("MDE Whse. J. Template"));
         }
         field(120; "Show Message or Error in Page"; Boolean)
         {
@@ -236,14 +236,14 @@ table 5232650 "BET FN BE Warehouse Setup"
             Caption = 'Phys. Invt. Whse. Tmpl. Name';
             DataClassification = CustomerContent;
             Description = 'beterna THK 29.04.20 PMDE';
-            TableRelation = "Warehouse Journal Template" WHERE(Type = CONST("Physical Inventory"));
+            TableRelation = "Warehouse Journal Template" where(Type = const("Physical Inventory"));
         }
         field(33; "Phys. Invt. W. B. Name"; Code[10])
         {
             Caption = 'Phys. Invt. Whse. Jnl. Batch Name';
             DataClassification = CustomerContent;
             Description = 'beterna THK 29.04.20 PMDE';
-            TableRelation = "Warehouse Journal Batch".Name WHERE("Journal Template Name" = FIELD("Phys. Invt. W. T. Name"));
+            TableRelation = "Warehouse Journal Batch".Name where("Journal Template Name" = field("Phys. Invt. W. T. Name"));
         }
         field(34; "Item Jnl. Template Name"; Code[10])
         {
@@ -257,7 +257,7 @@ table 5232650 "BET FN BE Warehouse Setup"
             Caption = 'Item Jnl. Batch Name';
             DataClassification = CustomerContent;
             Description = 'beterna THK 06.05.20 PMDE';
-            TableRelation = "Item Journal Batch".Name WHERE("Journal Template Name" = FIELD("Item Jnl. Template Name"));
+            TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("Item Jnl. Template Name"));
         }
         field(36; "Whse. Cor. J. Template"; Code[10])
         {
@@ -271,7 +271,7 @@ table 5232650 "BET FN BE Warehouse Setup"
             Caption = 'MDE Whse. J. Batch Name';
             DataClassification = CustomerContent;
             Description = 'beterna THK 06.05.20 PMDE';
-            TableRelation = "Warehouse Journal Batch".Name WHERE("Journal Template Name" = FIELD("Whse. Cor. J. Template"));
+            TableRelation = "Warehouse Journal Batch".Name where("Journal Template Name" = field("Whse. Cor. J. Template"));
         }
         field(600; "Mulit Order Max.No.Of.Pos.Whse"; Integer)
         {

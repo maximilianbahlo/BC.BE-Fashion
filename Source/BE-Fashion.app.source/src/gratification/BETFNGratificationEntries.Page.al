@@ -87,8 +87,8 @@ page 5232702 "BET FN Gratification Entries"
                     Tooltip = 'Item Ledger Entry';
                     Image = ItemLedger;
                     RunObject = Page "Item Ledger Entries";
-                    RunPageLink = "Entry No." = FIELD("Item Ledger Entry No.");
-                    RunPageView = SORTING("Entry No.");
+                    RunPageLink = "Entry No." = field("Item Ledger Entry No.");
+                    RunPageView = sorting("Entry No.");
                 }
             }
         }

@@ -46,10 +46,10 @@ table 5407717 "BET FN IN SLSRPT Header Arch"
         field(5; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup("BET FN EDI Error Codes  Arch"."Error Description" WHERE("Source Type" = CONST(5079460),
+            CalcFormula = lookup("BET FN EDI Error Codes  Arch"."Error Description" where("Source Type" = const(5079460),
                                                                                            "Source No." = FIELD("No."),
-                                                                                           "Source Line No." = CONST(0),
-                                                                                           "Version No." = FIELD("Version No.")));
+                                                                                           "Source Line No." = const(0),
+                                                                                           "Version No." = field("Version No.")));
             Caption = 'Error Text';
             Description = '80 -> 250 BEDAV OL CZ 08.09.14 FlowField, beterna BL 16.03.2017 CalcFormula ang.';
             Editable = false;
@@ -69,7 +69,7 @@ table 5407717 "BET FN IN SLSRPT Header Arch"
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = FIELD("Document Type"));
+            TableRelation = "Sales Header"."No." where("Document Type" = field("Document Type"));
         }
         field(9; "Document Creation Date"; Date)
         {

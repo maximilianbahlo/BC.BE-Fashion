@@ -11,7 +11,7 @@ query 5407542 "BET FN Sales Order Statistic"
         dataitem(Sales_Header; "Sales Header")
         {
             SqlJoinType = LeftOuterJoin;
-            DataItemTableFilter = "Document Type" = CONST(Order);
+            DataItemTableFilter = "Document Type" = const(Order);
             filter(Document_Type_Filter; "Document Type")
             {
             }
@@ -78,7 +78,7 @@ query 5407542 "BET FN Sales Order Statistic"
             dataitem(Sales_Line; "Sales Line")
             {
                 DataItemLink = "Document Type" = Sales_Header."Document Type", "Document No." = Sales_Header."No.";
-                DataItemTableFilter = Type = CONST(Item);
+                DataItemTableFilter = Type = const(Item);
                 filter(ItemNo_Filter; "No.")
                 {
                 }

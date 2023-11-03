@@ -122,7 +122,7 @@ page 5079458 "BET FN IN ORDERS"
             part(Control59; "BET FN IN ORDERS Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
                 SubPageView = SORTING("Document No.", "Line No.");
             }
             group("Header Data")

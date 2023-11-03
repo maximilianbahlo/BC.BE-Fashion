@@ -9,7 +9,7 @@ query 5407634 "BET FN Advanced Invt Info TR"
 
     Caption = 'Advanced Inv. Information Transfer';
     Description = 'alte Sortierung: Transfer_from_Code=Ascending,Transfer_to_Code=Ascending,Shipment_Date=Ascending,Document_No=Ascending';
-    OrderBy = Ascending(Shipment_Date), Ascending(Document_No);
+    OrderBy = ascending(Shipment_Date), ascending(Document_No);
 
     elements
     {

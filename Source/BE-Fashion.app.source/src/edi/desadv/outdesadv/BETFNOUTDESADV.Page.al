@@ -105,7 +105,7 @@ page 5079496 "BET FN OUT DESADV"
             part(Control1000000042; "BET FN OUT DESADV Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
         }
         area(factboxes)
@@ -173,7 +173,7 @@ page 5079496 "BET FN OUT DESADV"
                 Tooltip = 'OUT VERPAC';
                 Image = List;
                 RunObject = Page "BET FN VERPAC";
-                RunPageLink = "Document No." = FIELD("No.");
+                RunPageLink = "Document No." = field("No.");
             }
         }
         area(Promoted)

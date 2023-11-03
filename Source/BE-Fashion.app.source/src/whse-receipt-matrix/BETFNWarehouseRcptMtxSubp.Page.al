@@ -12,8 +12,8 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
     InsertAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN Warehouse Rcpt Ln Mtx";
-    SourceTableView = SORTING("Warehouse Receipt No.", "Skip Line")
-                      WHERE("Skip Line" = CONST(false));
+    SourceTableView = sorting("Warehouse Receipt No.", "Skip Line")
+                      where("Skip Line" = const(false));
 
     layout
     {

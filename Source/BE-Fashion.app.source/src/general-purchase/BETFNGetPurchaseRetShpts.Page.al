@@ -178,7 +178,7 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                     Tooltip = 'Card';
                     Image = EditLines;
                     RunObject = Page "Posted Purchase Receipt";
-                    RunPageLink = "No." = FIELD("No.");
+                    RunPageLink = "No." = field("No.");
                     ShortCutKey = 'Shift+F7';
                 }
                 action(Statistics)
@@ -188,7 +188,7 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                     Tooltip = 'Statistics';
                     Image = Statistics;
                     RunObject = Page "Purchase Receipt Statistics";
-                    RunPageLink = "No." = FIELD("No.");
+                    RunPageLink = "No." = field("No.");
                     ShortCutKey = 'F7';
                 }
                 action("Co&mments")
@@ -198,8 +198,8 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                     ToolTip = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Purch. Comment Sheet";
-                    RunPageLink = "Document Type" = CONST(Receipt),
-                                  "No." = FIELD("No.");
+                    RunPageLink = "Document Type" = const(Receipt),
+                                  "No." = field("No.");
                 }
             }
         }

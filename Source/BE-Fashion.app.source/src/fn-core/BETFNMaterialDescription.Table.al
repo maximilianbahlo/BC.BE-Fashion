@@ -17,9 +17,9 @@ table 5138703 "BET FN Material Description"
             DataClassification = CustomerContent;
             Caption = 'Source Code';
             Description = 'BEDAV THK 10.05.16 Schreibfehler in Caption korrigiert';
-            TableRelation = if (Type = CONST(Material)) "BET FN Material"
+            TableRelation = if (Type = const(Material)) "BET FN Material"
             else
-            if (Type = CONST(Accessoire)) "BET FN Accessory";
+            if (Type = const(Accessoire)) "BET FN Accessory";
         }
         field(2; "Line No."; Integer)
         {

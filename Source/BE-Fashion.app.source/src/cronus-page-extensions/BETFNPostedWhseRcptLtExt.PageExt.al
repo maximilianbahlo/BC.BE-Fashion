@@ -154,7 +154,7 @@ pageextension 5407825 "BET FN Posted Whse Rcpt Lt Ext" extends "Posted Whse. Rec
                 Tooltip = 'Quality Checks';
                 Image = Documents;
                 RunObject = Page "BET FN Quality Checksum";
-                RunPageLink = "Posted Whse. Receipt No." = FIELD("No.");
+                RunPageLink = "Posted Whse. Receipt No." = field("No.");
             }
         }
     }

@@ -26,7 +26,7 @@ query 5407670 "BET FN GetWhseActivLnForStats"
             {
                 DataItemLink = "Activity Type" = Warehouse_Activity_Header.Type, "No." = Warehouse_Activity_Header."No.";
                 SqlJoinType = InnerJoin;
-                DataItemTableFilter = "Action Type" = CONST(Take);
+                DataItemTableFilter = "Action Type" = const(Take);
                 column(Count_)
                 {
                     Method = Count;

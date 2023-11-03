@@ -15,7 +15,7 @@ report 5138643 "BET FN BOM Selctor"
     {
         dataitem("Production BOM Header"; "Production BOM Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
 
             trigger OnAfterGetRecord()
             begin

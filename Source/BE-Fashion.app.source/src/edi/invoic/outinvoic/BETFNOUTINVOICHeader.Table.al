@@ -55,9 +55,9 @@ table 5079479 "BET FN OUT INVOIC Header"
             DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
-            TableRelation = if ("Source Type" = CONST(112)) "Sales Invoice Header"."No."
+            TableRelation = if ("Source Type" = const(112)) "Sales Invoice Header"."No."
             else
-            if ("Source Type" = CONST(114)) "Sales Cr.Memo Header"."No.";
+            if ("Source Type" = const(114)) "Sales Cr.Memo Header"."No.";
         }
         field(8; "Source Subtype"; Integer)
         {

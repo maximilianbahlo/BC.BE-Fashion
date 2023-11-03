@@ -110,7 +110,7 @@ page 5079478 "BET FN IN ORDRSP"
             part(Control1000000042; "BET FN IN ORDRSP Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             group("Internal Fields")
             {
@@ -224,32 +224,32 @@ page 5079478 "BET FN IN ORDRSP"
                 ApplicationArea = All;
                 Caption = 'EDI Sender Information';
                 Provider = Control1000000042;
-                SubPageLink = GLN = FIELD("GLN Vendor"),
-                              "Source Type" = CONST(Vendor);
+                SubPageLink = GLN = field("GLN Vendor"),
+                              "Source Type" = const(Vendor);
             }
             part("EDI Error Code Header FactBox"; "BET FN EDI Error Codes Assgd")
             {
                 ApplicationArea = All;
                 Caption = 'EDI Error Code Header FactBox';
-                SubPageLink = "Source Type" = CONST(5079469),
-                              "Source No." = FIELD("No."),
-                              "Source Line No." = CONST(0);
+                SubPageLink = "Source Type" = const(5079469),
+                              "Source No." = field("No."),
+                              "Source Line No." = const(0);
             }
             part("EDI Error Code Subfrom FactBox"; "BET FN EDI Error Codes Assgd")
             {
                 ApplicationArea = All;
                 Caption = 'EDI Error Code Lines FactBox';
                 Provider = Control1000000042;
-                SubPageLink = "Source Type" = CONST(5079470),
-                              "Source No." = FIELD("Document No."),
-                              "Source Line No." = FIELD("Line No.");
+                SubPageLink = "Source Type" = const(5079470),
+                              "Source No." = field("Document No."),
+                              "Source Line No." = field("Line No.");
             }
             part("EDI Item Information"; "BET FN EDI Item Information")
             {
                 ApplicationArea = All;
                 Caption = 'EDI Item Information';
                 Provider = Control1000000042;
-                SubPageLink = Code = FIELD("EAN (internal)");
+                SubPageLink = Code = field("EAN (internal)");
             }
             systempart(Control1900383207; Links)
             {

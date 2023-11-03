@@ -26,12 +26,12 @@ table 5232667 "BET FN Shipping Agent Serv Opt"
             DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
-            TableRelation = "Shipping Agent Services".Code WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"));
+            TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("Shipping Agent Code"));
         }
         field(3; Description; Text[100])
         {
-            CalcFormula = Lookup("Shipping Agent Services".Description WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"),
-                                                                              Code = FIELD(Code)));
+            CalcFormula = lookup("Shipping Agent Services".Description where("Shipping Agent Code" = field("Shipping Agent Code"),
+                                                                              Code = field(Code)));
             Caption = 'Description';
             Editable = false;
             FieldClass = FlowField;

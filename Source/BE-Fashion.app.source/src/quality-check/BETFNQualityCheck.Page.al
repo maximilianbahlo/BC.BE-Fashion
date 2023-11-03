@@ -139,16 +139,16 @@ page 5232671 "BET FN Quality Check"
             {
                 ApplicationArea = All;
                 Caption = 'Lines';
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             part(Zeilenkritieren; "BET FN Assgd Qlty Chk Ln Crit")
             {
                 ApplicationArea = All;
                 Caption = 'Zeilenkritieren';
                 Provider = QualityCheckSubpage;
-                SubPageLink = "Source Type" = CONST(5407591),
-                              "Source No." = FIELD("Document No."),
-                              "Source Line No." = FIELD("Line No.");
+                SubPageLink = "Source Type" = const(5407591),
+                              "Source No." = field("Document No."),
+                              "Source Line No." = field("Line No.");
             }
             group("Order")
             {
@@ -294,19 +294,19 @@ page 5232671 "BET FN Quality Check"
             part(Control5079204; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
             }
             part(Artikelfarben; "BET FN Model Assgd Colrs FactB")
             {
                 ApplicationArea = All;
                 Caption = 'Artikelfarben';
-                SubPageLink = "Item No." = FIELD("Item No.");
+                SubPageLink = "Item No." = field("Item No.");
             }
             part(Control5079261; "BET FN Assgd Wshg Lbls FactB")
             {
                 ApplicationArea = All;
                 Editable = false;
-                SubPageLink = "Item No." = FIELD("Item No.");
+                SubPageLink = "Item No." = field("Item No.");
             }
             systempart(Control5079201; Links)
             {
@@ -485,8 +485,8 @@ page 5232671 "BET FN Quality Check"
                     Tooltip = 'Transfer Orders';
                     Image = TransferOrder;
                     RunObject = Page "Transfer Orders";
-                    RunPageLink = "BET FN Source Type" = CONST(5407591),
-                                  "BET FN Source No" = FIELD("No.");
+                    RunPageLink = "BET FN Source Type" = const(5407591),
+                                  "BET FN Source No" = field("No.");
                 }
                 action("S&hipments")
                 {
@@ -495,7 +495,7 @@ page 5232671 "BET FN Quality Check"
                     ToolTip = 'Shipments';
                     Image = Shipment;
                     RunObject = Page "Posted Transfer Shipments";
-                    RunPageLink = "BET FN Source Type" = CONST(5407591),
+                    RunPageLink = "BET FN Source Type" = const(5407591),
                                   "BET FN Source No" = FIELD("No.");
                 }
                 action("Re&ceipts")
@@ -506,7 +506,7 @@ page 5232671 "BET FN Quality Check"
                     Image = PostedReceipts;
                     RunObject = Page "Posted Transfer Receipts";
                     RunPageLink = "BET FN Source Type" = CONST(5407591),
-                                  "BET FN Source No" = FIELD("No.");
+                                  "BET FN Source No" = field("No.");
                 }
                 action("Posted Whse. Receipt")
                 {

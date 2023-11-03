@@ -31,7 +31,7 @@ report 5079414 "BET FN Package Content List"
             }
             dataitem(SendHeaderFields; "Integer")
             {
-                DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                DataItemTableView = sorting(Number) where(Number = const(1));
                 column(Package_ContentCaption; Package_ContentCaptionLbl)
                 {
                 }
@@ -125,7 +125,7 @@ report 5079414 "BET FN Package Content List"
             }
             dataitem("Package Line"; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(Number_PackageLine; Number)
                 {
                 }
@@ -254,7 +254,7 @@ report 5079414 "BET FN Package Content List"
             }
             dataitem(PrintMatrixLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.")
                 {
                 }

@@ -18,14 +18,14 @@ table 5079490 "BET FN IN DESADV Cor Prot"
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
         field(3; "Source Line No."; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Line No.';
-            TableRelation = "Purchase Line"."Line No." WHERE("Document Type" = CONST(Order),
-                                                              "Document No." = FIELD("Source No."));
+            TableRelation = "Purchase Line"."Line No." where("Document Type" = const(Order),
+                                                              "Document No." = field("Source No."));
         }
         field(5; EAN; Code[20])
         {

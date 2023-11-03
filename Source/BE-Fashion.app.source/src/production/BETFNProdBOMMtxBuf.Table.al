@@ -28,26 +28,26 @@ table 5138664 "BET FN Prod BOM Mtx Buf"
         {
             DataClassification = CustomerContent;
             Caption = 'Ingredient Size Run';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Ingredient No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Ingredient No."));
         }
         field(4; "Ingredient Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Ingredient Size';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Ingredient Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Ingredient Size Run"));
         }
         field(5; "Ingredient Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Ingredient Colour';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Ingredient Colour"));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = field("Ingredient Colour"));
         }
         field(6; "Ingredient Unit of Measure"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Ingredient Unit of Measure';
-            TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Ingredient No."));
+            TableRelation = "Item Unit of Measure".Code where("Item No." = field("Ingredient No."));
         }
         field(7; "Prod. BOM No."; Code[20])
         {
@@ -74,7 +74,7 @@ table 5138664 "BET FN Prod BOM Mtx Buf"
         {
             DataClassification = CustomerContent;
             Caption = 'Model Size Run';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Model No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Model No."));
         }
         field(13; "Ingredient Variant"; Code[10])
         {
@@ -97,7 +97,7 @@ table 5138664 "BET FN Prod BOM Mtx Buf"
         field(503; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Ingredient No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Ingredient No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -105,8 +105,8 @@ table 5138664 "BET FN Prod BOM Mtx Buf"
         field(504; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Ingredient No."),
-                                                                                "Colour Code" = FIELD("Ingredient Colour")));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Ingredient No."),
+                                                                                "Colour Code" = field("Ingredient Colour")));
             Caption = 'Colour Description';
             Description = 'BEDAV USC 21.10.15 Text30 => Text50';
             Editable = false;

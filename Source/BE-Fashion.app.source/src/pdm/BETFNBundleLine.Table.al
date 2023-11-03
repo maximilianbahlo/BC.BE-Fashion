@@ -42,7 +42,7 @@ table 5138700 "BET FN Bundle Line"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -108,7 +108,7 @@ table 5138700 "BET FN Bundle Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -646,8 +646,8 @@ table 5138700 "BET FN Bundle Line"
         field(61; "Quantity per Lot"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Bundle Line"."Qty. per Lot Colour" WHERE("Bundle No." = FIELD("Bundle No."),
-                                                                         "Line Type" = CONST(Colour)));
+            CalcFormula = sum("BET FN Bundle Line"."Qty. per Lot Colour" where("Bundle No." = field("Bundle No."),
+                                                                         "Line Type" = const(Colour)));
             Caption = 'Quantity per Lot';
             DecimalPlaces = 0 : 3;
             Description = 'Anzahl=1 FF';
@@ -667,8 +667,8 @@ table 5138700 "BET FN Bundle Line"
 
             AutoFormatType = 2;
             BlankZero = true;
-            CalcFormula = Sum("BET FN Bundle Line"."Amount per Lot Colour" WHERE("Bundle No." = FIELD("Bundle No."),
-                                                                           "Line Type" = CONST(Colour)));
+            CalcFormula = sum("BET FN Bundle Line"."Amount per Lot Colour" WHERE("Bundle No." = field("Bundle No."),
+                                                                           "Line Type" = const(Colour)));
             Caption = 'Sales Amount per Lot';
             Description = 'Anzahl=1 FF';
             Editable = false;

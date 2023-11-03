@@ -57,8 +57,8 @@ table 5138687 "BET FN Property Template Line"
         field(8; "Property Class"; Code[10])
         {
 
-            CalcFormula = Lookup("BET FN Property Definition"."Property Class" WHERE(Property = FIELD(Property),
-                                                                                Type = FIELD(Type)));
+            CalcFormula = lookup("BET FN Property Definition"."Property Class" where(Property = field(Property),
+                                                                                Type = field(Type)));
             Caption = 'Property Class';
             Editable = false;
             FieldClass = FlowField;
@@ -66,7 +66,7 @@ table 5138687 "BET FN Property Template Line"
         field(9; "Property Group Description"; Text[30])
         {
 
-            CalcFormula = Lookup("BET FN Property Groups".Description WHERE(Code = FIELD("Property Group")));
+            CalcFormula = lookup("BET FN Property Groups".Description where(Code = field("Property Group")));
             Caption = 'Property Group Description';
             Editable = false;
             FieldClass = FlowField;
@@ -74,7 +74,7 @@ table 5138687 "BET FN Property Template Line"
         field(10; "Property Group Description 2"; Text[30])
         {
 
-            CalcFormula = Lookup("BET FN Property Definition".Description WHERE(Property = FIELD(Property)));
+            CalcFormula = lookup("BET FN Property Definition".Description where(Property = field(Property)));
             Caption = 'Property Group Description 2';
             Editable = false;
             FieldClass = FlowField;

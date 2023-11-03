@@ -64,7 +64,7 @@ page 5232581 "BET FN Assgd Wshg Lbls FactB"
                     Visible = false;
                     Enabled = false;
                     RunObject = Page "BET FN Assigned Washing Labels";
-                    RunPageLink = "Item No." = FIELD("Item No.");
+                    RunPageLink = "Item No." = field("Item No.");
                     RunPageMode = Create;
                 }
                 action(Edit)
@@ -79,7 +79,7 @@ page 5232581 "BET FN Assgd Wshg Lbls FactB"
                     Visible = false;
                     Enabled = false;
                     RunObject = Page "BET FN Assigned Washing Labels";
-                    RunPageLink = "Item No." = FIELD("Item No.");
+                    RunPageLink = "Item No." = field("Item No.");
                 }
             }
             group("Washing Labels")
@@ -92,7 +92,7 @@ page 5232581 "BET FN Assgd Wshg Lbls FactB"
                     Tooltip = 'New.';
                     Image = EditList;
                     RunObject = Page "BET FN Assigned Washing Labels";
-                    RunPageLink = "Item No." = FIELD("Item No.");
+                    RunPageLink = "Item No." = field("Item No.");
                     RunPageMode = Create;
                     Visible = false;
                 }
@@ -103,7 +103,7 @@ page 5232581 "BET FN Assgd Wshg Lbls FactB"
                     Tooltip = 'Edit.';
                     Image = EditList;
                     RunObject = Page "BET FN Assigned Washing Labels";
-                    RunPageLink = "Item No." = FIELD("Item No.");
+                    RunPageLink = "Item No." = field("Item No.");
                 }
             }
         }

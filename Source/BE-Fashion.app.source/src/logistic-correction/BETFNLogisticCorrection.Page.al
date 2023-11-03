@@ -89,7 +89,7 @@ page 5407658 "BET FN Logistic Correction"
             {
                 ApplicationArea = All;
                 Caption = 'Lines';
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             group(Item)
             {
@@ -259,8 +259,8 @@ page 5407658 "BET FN Logistic Correction"
                 ApplicationArea = All;
                 Provider = Lines;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field("Colour");
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field("Colour");
             }
             systempart(Control63015; Links)
             {

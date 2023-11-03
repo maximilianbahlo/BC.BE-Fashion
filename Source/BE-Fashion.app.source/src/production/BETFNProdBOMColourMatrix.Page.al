@@ -15,8 +15,8 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
     InsertAllowed = false;
     PageType = Worksheet;
     SourceTable = "Production BOM Line";
-    SourceTableView = SORTING(Type, "No.")
-                      WHERE(Type = CONST(Item));
+    SourceTableView = sorting(Type, "No.")
+                      where(Type = const(Item));
 
     layout
     {
@@ -306,15 +306,15 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
             {
                 ApplicationArea = All;
                 SubPageLink = "No." = field("BET FN Model No");
-                SubPageView = SORTING("No.");
+                SubPageView = sorting("No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
                 ApplicationArea = All;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("No."),
-                              "Colour Code" = Field("BET FN Model Colour");
+                SubPageLink = "Item No." = field("No."),
+                              "Colour Code" = field("BET FN Model Colour");
             }
             systempart(Control5079201; Links)
             {

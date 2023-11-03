@@ -30,7 +30,7 @@ table 5079227 "BET FN Brands Assigned"
         field(3; "Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
@@ -38,7 +38,7 @@ table 5079227 "BET FN Brands Assigned"
         field(4; "Brand Name"; Text[30])
         {
 
-            CalcFormula = Lookup("BET FN Brand".Description WHERE(Code = FIELD("Brand Code")));
+            CalcFormula = lookup("BET FN Brand".Description where(Code = field("Brand Code")));
             Caption = 'Brand Name';
             Description = 'USC 23.10.13';
             Editable = false;

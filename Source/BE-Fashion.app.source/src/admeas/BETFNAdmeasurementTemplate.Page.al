@@ -47,9 +47,9 @@ page 5138702 "BET FN Admeasurement Template"
             part(Control1117300006; "BET FN Admeasurement Tmplt Ln")
             {
                 ApplicationArea = All;
-                SubPageLink = "Template Name" = FIELD("Template Name"),
-                              "Line Type" = CONST(Admeasurement);
-                SubPageView = SORTING("Template Name", "Line No.");
+                SubPageLink = "Template Name" = field("Template Name"),
+                              "Line Type" = const(Admeasurement);
+                SubPageView = sorting("Template Name", "Line No.");
             }
         }
         area(factboxes)

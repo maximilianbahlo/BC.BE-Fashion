@@ -226,7 +226,7 @@ page 5079474 "BET FN IN INVRPT List"
             part(Control5079204; "BET FN IN INVRPT Stats FactB")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
             }
             systempart(Control1900383207; Links)
             {

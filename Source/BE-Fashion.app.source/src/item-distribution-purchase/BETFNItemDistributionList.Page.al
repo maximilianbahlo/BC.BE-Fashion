@@ -107,9 +107,9 @@ page 5079312 "BET FN Item Distribution List"
                 ObsoleteReason = '#22613 Pending removal - action will be replaced by new action Distribution Entries';
                 ObsoleteTag = '21.3';
                 RunObject = Page "BET FN Distribution Entry List";
-                RunPageLink = "Distribution No." = FIELD("No."),
-                              "Allocation Type" = FIELD("Allocation Type");
-                RunPageView = SORTING("Distribution No.", "Item No.", "Variant Code", "Allocation Type");
+                RunPageLink = "Distribution No." = field("No."),
+                              "Allocation Type" = field("Allocation Type");
+                RunPageView = sorting("Distribution No.", "Item No.", "Variant Code", "Allocation Type");
             }
             action("Distribution Entries")
             {
@@ -118,9 +118,9 @@ page 5079312 "BET FN Item Distribution List"
                 Tooltip = 'Distribution Entries';
                 Image = Entries;
                 RunObject = Page "BET FN Distribution Entry List";
-                RunPageLink = "Distribution No." = FIELD("No."),
-                              "Allocation Type" = FIELD("Allocation Type");
-                RunPageView = SORTING("Distribution No.", "Item No.", "Variant Code", "Allocation Type");
+                RunPageLink = "Distribution No." = field("No."),
+                              "Allocation Type" = field("Allocation Type");
+                RunPageView = sorting("Distribution No.", "Item No.", "Variant Code", "Allocation Type");
             }
         }
         area(Promoted)

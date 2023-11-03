@@ -14,7 +14,7 @@ report 5079349 "BET FN Sales Bonus Entries"
     {
         dataitem("Sales Bonus Entry"; "BET FN Sales Bonus Entry")
         {
-            DataItemTableView = SORTING("Salespers./Purch. Code", "Location Code", "Posting Date");
+            DataItemTableView = sorting("Salespers./Purch. Code", "Location Code", "Posting Date");
             RequestFilterFields = "Salespers./Purch. Code", "Posting Date", "Location Code", "Bonus Code", Status;
             column(FORMAT_TODAY_0_4_; Format(Today(), 0, 4))
             {

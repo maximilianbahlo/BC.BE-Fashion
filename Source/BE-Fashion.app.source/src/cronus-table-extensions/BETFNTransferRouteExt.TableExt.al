@@ -11,7 +11,7 @@ tableextension 5232672 "BET FN Transfer Route Ext" extends "Transfer Route"
         {
             DataClassification = CustomerContent;
             Caption = 'In-Transit Bin Code';
-            TableRelation = Bin.Code WHERE("Location Code" = FIELD("In-Transit Code"));
+            TableRelation = Bin.Code where("Location Code" = field("In-Transit Code"));
         }
     }
 }

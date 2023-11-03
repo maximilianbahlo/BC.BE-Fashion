@@ -33,7 +33,7 @@ table 5079410 "BET FN Purchase Order Stats"
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = FIELD("Document Type"));
+            TableRelation = "Purchase Header"."No." where("Document Type" = field("Document Type"));
         }
         field(12; "No."; Code[20])
         {
@@ -46,13 +46,13 @@ table 5079410 "BET FN Purchase Order Stats"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."));
         }
         field(14; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."));
         }
         field(50; "Buy-from Vendor No."; Code[20])
         {
@@ -70,7 +70,7 @@ table 5079410 "BET FN Purchase Order Stats"
         {
             DataClassification = CustomerContent;
             Caption = 'Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(53; Brand; Code[10])
         {
@@ -111,7 +111,7 @@ table 5079410 "BET FN Purchase Order Stats"
         {
             DataClassification = CustomerContent;
             Caption = 'Shipping Agent Service Code';
-            TableRelation = "Shipping Agent Services".Code WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"));
+            TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("Shipping Agent Code"));
         }
         field(71; "Shipping Time"; DateFormula)
         {
@@ -246,7 +246,7 @@ table 5079410 "BET FN Purchase Order Stats"
 
             Caption = 'Document No. Filter';
             FieldClass = FlowFilter;
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
         field(1009; "Item No. Filter"; Code[50])
         {
@@ -266,14 +266,14 @@ table 5079410 "BET FN Purchase Order Stats"
             Caption = 'Colour Filter';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             FieldClass = FlowFilter;
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No. Filter"));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No. Filter"));
         }
         field(1013; "Size Run Filter"; Code[10])
         {
 
             Caption = 'Size Run Filter';
             FieldClass = FlowFilter;
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No. Filter"));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No. Filter"));
         }
         field(1014; "Status Filter"; Option)
         {

@@ -50,9 +50,9 @@ page 5079342 "BET FN Material Card"
             part(Control5079209; "BET FN Material Description")
             {
                 ApplicationArea = All;
-                SubPageLink = "Source Code" = FIELD(Code);
-                SubPageView = SORTING(Type, "Source Code", "Line No.")
-                              WHERE(Type = CONST(Material));
+                SubPageLink = "Source Code" = field(Code);
+                SubPageView = sorting(Type, "Source Code", "Line No.")
+                              where(Type = const(Material));
             }
         }
         area(factboxes)
@@ -60,7 +60,7 @@ page 5079342 "BET FN Material Card"
             part(Control5079207; "BET FN Material Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = Code = FIELD(Code);
+                SubPageLink = Code = field(Code);
             }
             systempart(Control5079206; Links)
             {
@@ -107,8 +107,8 @@ page 5079342 "BET FN Material Card"
                     ToolTip = 'Season colours';
                     Image = Category;
                     RunObject = Page "BET FN Material Season Colours";
-                    RunPageLink = "Material Code" = FIELD(Code);
-                    RunPageView = SORTING("Material Code", Season, "Colour Description");
+                    RunPageLink = "Material Code" = field(Code);
+                    RunPageView = sorting("Material Code", Season, "Colour Description");
                 }
                 action("&Producer")
                 {
@@ -117,9 +117,9 @@ page 5079342 "BET FN Material Card"
                     ToolTip = 'Producer';
                     Image = Vendor;
                     RunObject = Page "BET FN Material Producer";
-                    RunPageLink = Type = CONST(Material),
-                                  Code = FIELD(Code);
-                    RunPageView = SORTING(Type, Code, "Start Date");
+                    RunPageLink = Type = const(Material),
+                                  Code = field(Code);
+                    RunPageView = sorting(Type, Code, "Start Date");
                 }
             }
         }

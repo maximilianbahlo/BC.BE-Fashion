@@ -17,14 +17,14 @@ report 5079201 "BET FN Get Source Advices"
     {
         dataitem("Warehouse Request"; "Warehouse Request")
         {
-            DataItemTableView = WHERE("Document Status" = CONST(Released), "Completely Handled" = FILTER(false));
+            DataItemTableView = where("Document Status" = const(Released), "Completely Handled" = filter(false));
             RequestFilterFields = "Source Document", "Source No.";
             dataitem("Advice Header"; "BET FN Advice Header")
             {
-                DataItemLink = "No." = FIELD("Source No.");
+                DataItemLink = "No." = field("Source No.");
                 dataitem("Advice Line"; "BET FN Advice Line")
                 {
-                    DataItemLink = "Document No." = FIELD("No.");
+                    DataItemLink = "Document No." = field("No.");
 
                     trigger OnAfterGetRecord()
                     var

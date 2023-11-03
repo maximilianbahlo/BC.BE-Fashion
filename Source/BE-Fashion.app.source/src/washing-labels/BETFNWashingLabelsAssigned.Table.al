@@ -41,14 +41,14 @@ table 5138714 "BET FN Washing Labels Assigned"
         }
         field(5; "Washing Label Type"; Enum "BET FN Washing Type")
         {
-            CalcFormula = Lookup("BET FN Washing Labels"."Washing Type" WHERE(Code = FIELD("Washing Label Code")));
+            CalcFormula = lookup("BET FN Washing Labels"."Washing Type" where(Code = field("Washing Label Code")));
             Caption = 'Type';
             Editable = false;
             FieldClass = FlowField;
         }
         field(6; "Washing Label Description"; Text[30])
         {
-            CalcFormula = Lookup("BET FN Washing Labels".Description WHERE(Code = FIELD("Washing Label Code")));
+            CalcFormula = lookup("BET FN Washing Labels".Description where(Code = field("Washing Label Code")));
             Caption = 'Washing Label Description';
             Editable = false;
             FieldClass = FlowField;

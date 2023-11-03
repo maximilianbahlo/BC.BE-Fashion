@@ -74,8 +74,8 @@ page 5079388 "BET FN Sales Zone"
                     Tooltip = 'Area';
                     Image = WorkCenter;
                     RunObject = Page "BET FN Sales Area";
-                    RunPageLink = "Area Code" = FIELD(Code);
-                    RunPageView = SORTING("Area Code", "Location Code", "Start Date", Type, Code);
+                    RunPageLink = "Area Code" = field(Code);
+                    RunPageView = sorting("Area Code", "Location Code", "Start Date", Type, Code);
                 }
             }
         }

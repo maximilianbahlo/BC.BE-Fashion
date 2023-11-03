@@ -229,7 +229,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
         field(12; "Agent Name"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Agent".Description WHERE(Code = FIELD("Agent No.")));
+            CalcFormula = lookup("BET FN Agent".Description where(Code = field("Agent No.")));
             Caption = 'Agent Name';
             Description = 'Flow';
             Editable = false;
@@ -308,8 +308,8 @@ table 5079327 "BET FN Commission Calcu Hdr"
 
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum("BET FN Commission Calcu Ln"."Commission (Agent)" WHERE("Document No." = FIELD("No."),
-                                                                                        Indentation = CONST(1)));
+            CalcFormula = sum("BET FN Commission Calcu Ln"."Commission (Agent)" where("Document No." = field("No."),
+                                                                                        Indentation = const(1)));
             Caption = 'Commission (Agent)';
             Description = 'BEDAV SF 22.04.15';
             Editable = false;

@@ -18,7 +18,7 @@ report 5079231 "BET FN Sales Return Receipt FN"
     {
         dataitem("Return Receipt Header"; "Return Receipt Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.", "Sell-to Customer No.", "No. Printed";
             RequestFilterHeading = 'Posted Return Receipt';
             column(No_ReturnRcptHeader; "No.")
@@ -26,13 +26,13 @@ report 5079231 "BET FN Sales Return Receipt FN"
             }
             dataitem(CopyLoop; "Integer")
             {
-                DataItemTableView = SORTING(Number);
+                DataItemTableView = sorting(Number);
                 column(Number_CopyLoop; Number)
                 {
                 }
                 dataitem(SendHeaderFields; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(CompanyInfo1Picture; CompanyInfo1.Picture)
                     {
                     }
@@ -169,7 +169,7 @@ report 5079231 "BET FN Sales Return Receipt FN"
                 dataitem(DimensionLoop1; "Integer")
                 {
                     DataItemLinkReference = "Return Receipt Header";
-                    DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                    DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                     column(DimText; DimText)
                     {
                     }
@@ -216,9 +216,9 @@ report 5079231 "BET FN Sales Return Receipt FN"
                 }
                 dataitem("Sales Comment Line"; "Sales Comment Line")
                 {
-                    DataItemLink = "No." = FIELD("No.");
+                    DataItemLink = "No." = field("No.");
                     DataItemLinkReference = "Return Receipt Header";
-                    DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", "Line No.") WHERE("Document Type" = CONST("Posted Return Receipt"), "Document Line No." = CONST(0));
+                    DataItemTableView = sorting("Document Type", "No.", "Document Line No.", "Line No.") where("Document Type" = const("Posted Return Receipt"), "Document Line No." = CONST(0));
                     column(LineNo_SalesCommentLine; "Line No.")
                     {
                     }
@@ -228,9 +228,9 @@ report 5079231 "BET FN Sales Return Receipt FN"
                 }
                 dataitem("Return Receipt Line"; "Return Receipt Line")
                 {
-                    DataItemLink = "Document No." = FIELD("No.");
+                    DataItemLink = "Document No." = field("No.");
                     DataItemLinkReference = "Return Receipt Header";
-                    DataItemTableView = SORTING("Document No.", "Line No.");
+                    DataItemTableView = sorting("Document No.", "Line No.");
                     column(TypeInt; TypeInt)
                     {
                     }
@@ -287,7 +287,7 @@ report 5079231 "BET FN Sales Return Receipt FN"
                     }
                     dataitem(DimensionLoop2; "Integer")
                     {
-                        DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                         column(DimText1; DimText)
                         {
                         }
@@ -334,8 +334,8 @@ report 5079231 "BET FN Sales Return Receipt FN"
                     }
                     dataitem("Sales Comment Line 2"; "Sales Comment Line")
                     {
-                        DataItemLink = "No." = FIELD("No."), "Line No." = FIELD("Line No.");
-                        DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", "Line No.") WHERE("Document Type" = CONST("Posted Return Receipt"));
+                        DataItemLink = "No." = field("No."), "Line No." = field("Line No.");
+                        DataItemTableView = sorting("Document Type", "No.", "Document Line No.", "Line No.") where("Document Type" = const("Posted Return Receipt"));
                         column(LineNo_SalesCommentLine2; "Line No.")
                         {
                         }
@@ -372,7 +372,7 @@ report 5079231 "BET FN Sales Return Receipt FN"
                             else begin
                                 RecRef_LTR.GetTable(Item_GT);
                                 FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR);
-                                If TempBlob_GC.HasValue() then begin
+                                if TempBlob_GC.HasValue() then begin
                                     TempBlob_GC.CreateInStream(InStream_L);
                                     TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
                                     CopyStream(OutStream_L, InStream_L);
@@ -403,7 +403,7 @@ report 5079231 "BET FN Sales Return Receipt FN"
                 }
                 dataitem("Print Matrix Loop"; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(MatrixLine_EntryNo; TempPrintMatrixContainer_GTT."Entry No.")
                     {
                     }
@@ -712,14 +712,14 @@ report 5079231 "BET FN Sales Return Receipt FN"
                     }
                     dataitem("Print Matrix Entry Loop"; "Integer")
                     {
-                        DataItemTableView = SORTING(Number);
+                        DataItemTableView = sorting(Number);
                         PrintOnlyIfDetail = true;
                         column(MatrixLine_Size_ReturnReceiptLine; ReturnReceiptLine_GT."BET FN Size")
                         {
                         }
                         dataitem(DimensionLoop3; "Integer")
                         {
-                            DataItemTableView = SORTING(Number) WHERE(Number = FILTER(1 ..));
+                            DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                             column(Number_DimensionLoop3; Number)
                             {
                             }
@@ -768,7 +768,7 @@ report 5079231 "BET FN Sales Return Receipt FN"
                         }
                         dataitem("Sales Comment Line 3"; "Sales Comment Line")
                         {
-                            DataItemTableView = SORTING("No.", "Document Line No.", "Line No.", "Document Type");
+                            DataItemTableView = sorting("No.", "Document Line No.", "Line No.", "Document Type");
                             column(SizeFromComment; SizeFromComment_G)
                             {
                             }
@@ -856,11 +856,11 @@ report 5079231 "BET FN Sales Return Receipt FN"
                 }
                 dataitem(Total; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                 }
                 dataitem(Total2; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = CONST(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(BilltoCustNo_ReturnRcptHdr; "Return Receipt Header"."Bill-to Customer No.")
                     {
                     }

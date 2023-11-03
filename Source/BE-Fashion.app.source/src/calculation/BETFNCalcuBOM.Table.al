@@ -33,13 +33,13 @@ table 5138670 "BET FN Calcu BOM"
         {
             DataClassification = CustomerContent;
             Caption = 'Type No.';
-            TableRelation = if (Type = CONST(Item)) Item
+            TableRelation = if (Type = const(Item)) Item
             else
-            if (Type = CONST("Item Category")) "Item Category" WHERE("BET FN Ingredient" = CONST(true))
+            if (Type = const("Item Category")) "Item Category" where("BET FN Ingredient" = const(true))
             else
-            if (Type = CONST(Material)) "BET FN Material".Code
+            if (Type = const(Material)) "BET FN Material".Code
             else
-            if (Type = CONST(Accessories)) "BET FN Accessory";
+            if (Type = const(Accessories)) "BET FN Accessory";
 
             trigger OnValidate()
             var

@@ -231,7 +231,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     begin
         if Value = '' then begin
             ErrorText := GetScanValueNotValid(Value);
-            exit(False);
+            exit(false);
         end;
 
         if StrLen(Value) > 20 then begin

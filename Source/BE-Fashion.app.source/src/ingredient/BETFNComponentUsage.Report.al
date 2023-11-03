@@ -14,7 +14,7 @@ report 5138646 "BET FN Component Usage"
     {
         dataitem("Integer"; "Integer")
         {
-            DataItemTableView = SORTING(Number);
+            DataItemTableView = sorting(Number);
             column(TempProdBOMLine_GTTmp__No____________Item_GT_Description; TempProdBOMLine_GTT."No." + '  ' + Item_GT.Description)
             {
             }

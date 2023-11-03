@@ -84,7 +84,7 @@ page 5079240 "BET FN Price Classification"
                     ToolTip = 'Track';
                     Image = ViewPage;
                     RunObject = Page "BET FN Price Class Rngs";
-                    RunPageLink = "Price Class Code" = FIELD(Code);
+                    RunPageLink = "Price Class Code" = field(Code);
                 }
             }
         }

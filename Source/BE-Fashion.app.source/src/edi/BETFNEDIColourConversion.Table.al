@@ -39,7 +39,7 @@ table 5079445 "BET FN EDI Colour Conversion"
         field(13; "Colour Text (internal)"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colour".Description WHERE(Code = FIELD("Colour (internal)")));
+            CalcFormula = lookup("BET FN Colour".Description where(Code = field("Colour (internal)")));
             Caption = 'Colour Text (internal)';
             Description = 'BEDAV USC 21.10.15 Text30 => Text50';
             Editable = false;
@@ -48,7 +48,7 @@ table 5079445 "BET FN EDI Colour Conversion"
         field(320; "Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No. internal")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No. internal")));
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;

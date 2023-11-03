@@ -88,7 +88,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         field(5232655; "BET FN Transport Medium Desc"; Text[30])
         {
 
-            CalcFormula = Lookup("BET FN Transport Medium".Description WHERE(Code = FIELD("BET FN Transport Medium")));
+            CalcFormula = lookup("BET FN Transport Medium".Description where(Code = field("BET FN Transport Medium")));
             Caption = 'Transport Medium Description';
             Description = 'FN MDE';
             Editable = false;
@@ -122,8 +122,8 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         {
 
             BlankZero = true;
-            CalcFormula = Count("BET FN Warehouse Activity Rqst" WHERE("Activity Type" = FIELD(Type),
-                                                                    "No." = FIELD("No.")));
+            CalcFormula = count("BET FN Warehouse Activity Rqst" where("Activity Type" = field(Type),
+                                                                    "No." = field("No.")));
             Caption = 'No. of Whse. Activity Requests';
             Description = 'FN MDE';
             Editable = false;
@@ -141,7 +141,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         {
             DataClassification = CustomerContent;
             Caption = 'Whse. Replenishment from Zone';
-            TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"));
+            TableRelation = Zone.Code where("Location Code" = field("Location Code"));
 
             trigger OnValidate()
             var
@@ -156,8 +156,8 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Warehouse Activity Rqst"."Qty. Outstanding" WHERE("Activity Type" = FIELD(Type),
-                                                                                     "No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Warehouse Activity Rqst"."Qty. Outstanding" where("Activity Type" = field(Type),
+                                                                                     "No." = field("No.")));
             Caption = 'Qty. of Whse. Activity Req.';
             DecimalPlaces = 0 : 2;
             Description = 'FN MDE';
@@ -177,8 +177,8 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         field(5407519; "BET FN Total Quantity Outstd"; Decimal)
         {
 
-            CalcFormula = Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE("Activity Type" = FIELD(Type),
-                                                                                  "No." = FIELD("No.")));
+            CalcFormula = sum("Warehouse Activity Line"."Qty. Outstanding" where("Activity Type" = field(Type),
+                                                                                  "No." = field("No.")));
             Caption = 'Total Quantity Outstanding';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -188,8 +188,8 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Warehouse Activity Line".Quantity WHERE("Activity Type" = FIELD(Type),
-                                                                        "No." = FIELD("No.")));
+            CalcFormula = sum("Warehouse Activity Line".Quantity where("Activity Type" = field(Type),
+                                                                        "No." = field("No.")));
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -198,8 +198,8 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         field(5407521; "BET FN Tot Qty Outstd Rplnsht"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Warehouse Activity Rqst"."Qty. Outstanding" WHERE("Activity Type" = FIELD(Type),
-                                                                                     "No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Warehouse Activity Rqst"."Qty. Outstanding" where("Activity Type" = field(Type),
+                                                                                     "No." = field("No.")));
             Caption = 'Total Quantity Outstanding Rep';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -209,8 +209,8 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Warehouse Activity Rqst".Quantity WHERE("Activity Type" = FIELD(Type),
-                                                                           "No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Warehouse Activity Rqst".Quantity where("Activity Type" = field(Type),
+                                                                           "No." = field("No.")));
             Caption = 'Total Quantity Repl.';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -220,9 +220,9 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Warehouse Activity Line".Quantity WHERE("Activity Type" = FIELD(Type),
-                                                                        "No." = FIELD("No."),
-                                                                        "Action Type" = CONST(Take)));
+            CalcFormula = sum("Warehouse Activity Line".Quantity where("Activity Type" = field(Type),
+                                                                        "No." = field("No."),
+                                                                        "Action Type" = const(Take)));
             Caption = 'Total Quantity Take';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -232,9 +232,9 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Warehouse Activity Line".Quantity WHERE("Activity Type" = FIELD(Type),
-                                                                        "No." = FIELD("No."),
-                                                                        "Action Type" = CONST(Place)));
+            CalcFormula = sum("Warehouse Activity Line".Quantity where("Activity Type" = field(Type),
+                                                                        "No." = field("No."),
+                                                                        "Action Type" = const(Place)));
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -244,9 +244,9 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE("Activity Type" = FIELD(Type),
-                                                                                  "No." = FIELD("No."),
-                                                                                  "Action Type" = CONST(Take)));
+            CalcFormula = sum("Warehouse Activity Line"."Qty. Outstanding" where("Activity Type" = field(Type),
+                                                                                  "No." = field("No."),
+                                                                                  "Action Type" = const(Take)));
             Caption = 'Total Quantity Outstand. Take';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -256,9 +256,9 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE("Activity Type" = FIELD(Type),
-                                                                                  "No." = FIELD("No."),
-                                                                                  "Action Type" = CONST(Place)));
+            CalcFormula = Sum("Warehouse Activity Line"."Qty. Outstanding" where("Activity Type" = field(Type),
+                                                                                  "No." = field("No."),
+                                                                                  "Action Type" = const(Place)));
             Caption = 'Total Quantity Outstand. Place';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -269,7 +269,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             DataClassification = CustomerContent;
             AccessByPermission = TableData "Warehouse Source Filter" = R;
             Caption = 'Pick to Bin Code';
-            TableRelation = Bin.Code WHERE("Location Code" = FIELD("Location Code"));
+            TableRelation = Bin.Code where("Location Code" = field("Location Code"));
 
             trigger OnValidate()
             begin
@@ -283,7 +283,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         {
 
             BlankZero = true;
-            CalcFormula = Count("Warehouse Shipment Header" WHERE("BET FN 2MP Whse Activ Doc" = FIELD("No.")));
+            CalcFormula = count("Warehouse Shipment Header" where("BET FN 2MP Whse Activ Doc" = field("No.")));
             Caption = 'No. of 2. Step Whse. Shpt. Doc';
             Editable = false;
             FieldClass = FlowField;
@@ -312,18 +312,18 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             Caption = 'Whse. Document No.';
             DataClassification = CustomerContent;
             Editable = false;
-            TableRelation = if ("BET FN Whse Document Type" = CONST(Receipt)) "Posted Whse. Receipt Header"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
+            TableRelation = if ("BET FN Whse Document Type" = const(Receipt)) "Posted Whse. Receipt Header"."No." where("No." = FIELD("BET FN Whse Document No"))
             else
-            if ("BET FN Whse Document Type" = CONST(Shipment)) "Warehouse Shipment Header"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
+            if ("BET FN Whse Document Type" = const(Shipment)) "Warehouse Shipment Header"."No." where("No." = field("BET FN Whse Document No"))
             else
-            if ("BET FN Whse Document Type" = CONST("Internal Put-away")) "Whse. Internal Put-away Header"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
+            if ("BET FN Whse Document Type" = const("Internal Put-away")) "Whse. Internal Put-away Header"."No." where("No." = field("BET FN Whse Document No"))
             else
-            if ("BET FN Whse Document Type" = CONST("Internal Pick")) "Whse. Internal Pick Header"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
+            if ("BET FN Whse Document Type" = const("Internal Pick")) "Whse. Internal Pick Header"."No." where("No." = field("BET FN Whse Document No"))
             else
-            if ("BET FN Whse Document Type" = CONST(Production)) "Production Order"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
+            if ("BET FN Whse Document Type" = const(Production)) "Production Order"."No." where("No." = field("BET FN Whse Document No"))
             else
-            if ("BET FN Whse Document Type" = CONST(Assembly)) "Assembly Header"."No." WHERE("Document Type" = CONST(Order),
-                                                                                                           "No." = FIELD("BET FN Whse Document No"));
+            if ("BET FN Whse Document Type" = const(Assembly)) "Assembly Header"."No." where("Document Type" = const(Order),
+                                                                                                           "No." = field("BET FN Whse Document No"));
         }
         field(5407533; "BET FN Picking Carriage No"; Code[10])
         {

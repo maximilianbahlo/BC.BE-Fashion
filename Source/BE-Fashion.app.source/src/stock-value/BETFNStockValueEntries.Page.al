@@ -188,7 +188,7 @@ page 5232589 "BET FN Stock Value Entries"
                     ToolTip = 'Item Ledger Entries';
                     Image = ItemLedger;
                     RunObject = Page "Item Ledger Entries";
-                    RunPageLink = "Entry No." = FIELD("Item Ledger Entry No.");
+                    RunPageLink = "Entry No." = field("Item Ledger Entry No.");
                     ShortCutKey = 'Ctrl+F7';
                 }
                 action("&Value Entries")
@@ -198,8 +198,8 @@ page 5232589 "BET FN Stock Value Entries"
                     ToolTip = 'Value Entries';
                     Image = ValueLedger;
                     RunObject = Page "Value Entries";
-                    RunPageLink = "Item Ledger Entry No." = FIELD("Item Ledger Entry No.");
-                    RunPageView = SORTING("Item Ledger Entry No.");
+                    RunPageLink = "Item Ledger Entry No." = field("Item Ledger Entry No.");
+                    RunPageView = sorting("Item Ledger Entry No.");
                     ShortCutKey = 'Ctrl+F7';
                 }
             }

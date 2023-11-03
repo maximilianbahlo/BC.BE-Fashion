@@ -117,9 +117,9 @@ page 5079211 "BET FN Lot Card"
             part(SubForm; "BET FN Lot Line Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Lot Code" = FIELD("Lot Code");
-                SubPageView = SORTING("Item No.", "Lot Code");
+                SubPageLink = "Item No." = field("Item No."),
+                              "Lot Code" = field("Lot Code");
+                SubPageView = sorting("Item No.", "Lot Code");
             }
         }
         area(factboxes)

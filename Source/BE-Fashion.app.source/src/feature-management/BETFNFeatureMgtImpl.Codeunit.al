@@ -330,7 +330,7 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
     /// <returns>id of the scheduled task</returns>
     procedure CreateTask(var BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts") TaskId: Guid
     begin
-        CancelTask(BETFNFeatureDataUpdateSts, False);
+        CancelTask(BETFNFeatureDataUpdateSts, false);
         AdjustStartDateTime(BETFNFeatureDataUpdateSts);
         TaskId :=
             TaskScheduler.CreateTask(

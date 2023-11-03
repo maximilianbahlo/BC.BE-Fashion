@@ -13,7 +13,7 @@ page 5407739 "BET FN Regd WhseMvmt Rqst Pick"
     ModifyAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN Regd Whse Activ Rqst";
-    SourceTableView = SORTING("Activity Type", "No.", "Line No.");
+    SourceTableView = sorting("Activity Type", "No.", "Line No.");
 
     layout
     {

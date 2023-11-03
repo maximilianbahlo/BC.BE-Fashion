@@ -31,9 +31,9 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
         field(5079202; "BET FN Purchase Ord Outstd Qty"; Decimal)
         {
 
-            CalcFormula = Sum("Purchase Line"."Outstanding Quantity" WHERE("Document Type" = CONST(Order),
-                                                                            "Document No." = FIELD("Source No."),
-                                                                            "Line No." = FIELD("Source Line No.")));
+            CalcFormula = sum("Purchase Line"."Outstanding Quantity" where("Document Type" = const(Order),
+                                                                            "Document No." = field("Source No."),
+                                                                            "Line No." = field("Source Line No.")));
             Caption = 'Purch. Order Outst. Qty.';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -43,7 +43,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -59,7 +59,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
 
             trigger OnValidate()
             var
@@ -81,7 +81,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -108,10 +108,10 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."),
-                                            "Colour Code" = FIELD("BET FN Colour"),
-                                            "Size Run" = FIELD("BET FN Size Run"),
-                                            Size = FIELD("BET FN Size"));
+            TableRelation = "BET FN EAN".Code where("Item No." = field("Item No."),
+                                            "Colour Code" = field("BET FN Colour"),
+                                            "Size Run" = field("BET FN Size Run"),
+                                            Size = field("BET FN Size"));
         }
         field(5079291; "BET FN Vendor No"; Code[20])
         {
@@ -357,7 +357,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
 
             Caption = 'Document No. Filter';
             FieldClass = FlowFilter;
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
         field(5079306; "BET FN Item No 2"; Code[20])
         {
@@ -396,7 +396,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
         {
             DataClassification = CustomerContent;
             Caption = 'Purchase Order No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
         field(5079308; "BET FN Order Line No"; Integer)
         {
@@ -414,7 +414,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             DataClassification = CustomerContent;
             Caption = 'Vendor Colour Code';
             Editable = true;
-            TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" WHERE("Vendor No." = FIELD("BET FN Vendor No"));
+            TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" where("Vendor No." = field("BET FN Vendor No"));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;

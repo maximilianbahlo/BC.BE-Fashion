@@ -41,8 +41,8 @@ page 5407546 "BET FN Notification Tmplt Crd"
                 {
                     ApplicationArea = All;
                     Caption = 'Receiver';
-                    SubPageLink = "Notification Template Code" = FIELD(Code);
-                    SubPageView = SORTING("Notification Template Code", "Line No.");
+                    SubPageLink = "Notification Template Code" = field(Code);
+                    SubPageView = sorting("Notification Template Code", "Line No.");
                 }
             }
         }

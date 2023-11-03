@@ -10,8 +10,8 @@ page 5079318 "BET FN Bundle List"
     Editable = false;
     PageType = List;
     SourceTable = Item;
-    SourceTableView = WHERE("BET FN Ingredient" = CONST(false),
-                            "BET FN Item Type" = CONST(Bundle));
+    SourceTableView = where("BET FN Ingredient" = const(false),
+                            "BET FN Item Type" = const(Bundle));
     UsageCategory = Lists;
 
     layout
@@ -234,7 +234,7 @@ page 5079318 "BET FN Bundle List"
                     Image = SKU;
                     RunObject = Page "Stockkeeping Unit List";
                     RunPageLink = "Item No." = FIELD("No.");
-                    RunPageView = SORTING("Item No.");
+                    RunPageView = sorting("Item No.");
                 }
                 group("E&ntries")
                 {
@@ -249,8 +249,8 @@ page 5079318 "BET FN Bundle List"
                         //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                         //PromotedCategory = Process;
                         RunObject = Page "Item Ledger Entries";
-                        RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.");
+                        RunPageLink = "Item No." = field("No.");
+                        RunPageView = sorting("Item No.");
                         ShortCutKey = 'Ctrl+F7';
                     }
                     action("&Reservation Entries")
@@ -260,9 +260,9 @@ page 5079318 "BET FN Bundle List"
                         ToolTip = 'Reservation Entries';
                         Image = ReservationLedger;
                         RunObject = Page "Reservation Entries";
-                        RunPageLink = "Reservation Status" = CONST(Reservation),
-                                      "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.", "Variant Code", "Location Code", "Reservation Status");
+                        RunPageLink = "Reservation Status" = const(Reservation),
+                                      "Item No." = field("No.");
+                        RunPageView = sorting("Item No.", "Variant Code", "Location Code", "Reservation Status");
                     }
                     action("&Phys. Inventory Ledger Entries")
                     {
@@ -271,8 +271,8 @@ page 5079318 "BET FN Bundle List"
                         ToolTip = 'Phys. Inventory Ledger Entries';
                         Image = PhysicalInventoryLedger;
                         RunObject = Page "Phys. Inventory Ledger Entries";
-                        RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.");
+                        RunPageLink = "Item No." = field("No.");
+                        RunPageView = sorting("Item No.");
                     }
                     action("&Value Entries")
                     {
@@ -281,8 +281,8 @@ page 5079318 "BET FN Bundle List"
                         ToolTip = 'Value Entries';
                         Image = ValueLedger;
                         RunObject = Page "Value Entries";
-                        RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.");
+                        RunPageLink = "Item No." = field("No.");
+                        RunPageView = sorting("Item No.");
                     }
                     action("Item &Tracking Entries")
                     {
@@ -305,8 +305,8 @@ page 5079318 "BET FN Bundle List"
                         ToolTip = 'Warehouse Entries';
                         Image = BinLedger;
                         RunObject = Page "Warehouse Entries";
-                        RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.", "Bin Code", "Location Code", "Variant Code", "Unit of Measure Code", "Lot No.", "Serial No.", "Entry Type", Dedicated);
+                        RunPageLink = "Item No." = field("No.");
+                        RunPageView = sorting("Item No.", "Bin Code", "Location Code", "Variant Code", "Unit of Measure Code", "Lot No.", "Serial No.", "Entry Type", Dedicated);
                     }
                     action("Application Worksheet")
                     {
@@ -315,7 +315,7 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Application Worksheet';
                         Image = ApplicationWorksheet;
                         RunObject = Page "Application Worksheet";
-                        RunPageLink = "Item No." = FIELD("No.");
+                        RunPageLink = "Item No." = field("No.");
                     }
                     separator(Action1117300080)
                     {
@@ -327,7 +327,7 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Deducer Entries';
                         Image = ValueLedger;
                         RunObject = Page "Value Entries";
-                        RunPageLink = "Item No." = FIELD("No.");
+                        RunPageLink = "Item No." = field("No.");
                     }
                     action("Sales Bonus Entries")
                     {
@@ -336,7 +336,7 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Sales Bonus Entries';
                         Image = EntriesList;
                         RunObject = Page "BET FN Sales Bonus Entries";
-                        RunPageLink = "Item No." = FIELD("No.");
+                        RunPageLink = "Item No." = field("No.");
                     }
                     action("Correction Entries")
                     {
@@ -345,8 +345,8 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Correction Entries';
                         Image = EntriesList;
                         RunObject = Page "BET FN Correction Entry Item";
-                        RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.", "Correction Done");
+                        RunPageLink = "Item No." = field("No.");
+                        RunPageView = sorting("Item No.", "Correction Done");
                     }
                 }
                 group(Action1117300076)
@@ -391,13 +391,13 @@ page 5079318 "BET FN Bundle List"
                         Visible = false;
                         Enabled = false;
                         RunObject = Page "Item Entry Statistics";
-                        RunPageLink = "No." = FIELD("No."),
-                                      "Date Filter" = FIELD("Date Filter"),
-                                      "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
-                                      "Global Dimension 2 Filter" = FIELD("Global Dimension 2 Filter"),
-                                      "Location Filter" = FIELD("Location Filter"),
-                                      "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
-                                      "Variant Filter" = FIELD("Variant Filter");
+                        RunPageLink = "No." = field("No."),
+                                      "Date Filter" = field("Date Filter"),
+                                      "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
+                                      "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
+                                      "Location Filter" = field("Location Filter"),
+                                      "Drop Shipment Filter" = field("Drop Shipment Filter"),
+                                      "Variant Filter" = field("Variant Filter");
                     }
                     action("T&urnover")
                     {
@@ -411,12 +411,12 @@ page 5079318 "BET FN Bundle List"
                         Visible = false;
                         Enabled = false;
                         RunObject = Page "Item Turnover";
-                        RunPageLink = "No." = FIELD("No."),
-                                      "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
-                                      "Global Dimension 2 Filter" = FIELD("Global Dimension 2 Filter"),
-                                      "Location Filter" = FIELD("Location Filter"),
-                                      "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
-                                      "Variant Filter" = FIELD("Variant Filter");
+                        RunPageLink = "No." = field("No."),
+                                      "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
+                                      "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
+                                      "Location Filter" = field("Location Filter"),
+                                      "Drop Shipment Filter" = field("Drop Shipment Filter"),
+                                      "Variant Filter" = field("Variant Filter");
                     }
                 }
                 group("Statistics Group")
@@ -446,13 +446,13 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Entry Statistics.';
                         Image = EntryStatistics;
                         RunObject = Page "Item Entry Statistics";
-                        RunPageLink = "No." = FIELD("No."),
-                                      "Date Filter" = FIELD("Date Filter"),
-                                      "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
-                                      "Global Dimension 2 Filter" = FIELD("Global Dimension 2 Filter"),
-                                      "Location Filter" = FIELD("Location Filter"),
-                                      "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
-                                      "Variant Filter" = FIELD("Variant Filter");
+                        RunPageLink = "No." = field("No."),
+                                      "Date Filter" = field("Date Filter"),
+                                      "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
+                                      "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
+                                      "Location Filter" = field("Location Filter"),
+                                      "Drop Shipment Filter" = field("Drop Shipment Filter"),
+                                      "Variant Filter" = field("Variant Filter");
                     }
                     action("T&urnover2")
                     {
@@ -461,12 +461,12 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Turnover.';
                         Image = Turnover;
                         RunObject = Page "Item Turnover";
-                        RunPageLink = "No." = FIELD("No."),
-                                      "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
+                        RunPageLink = "No." = field("No."),
+                                      "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
                                       "Global Dimension 2 Filter" = FIELD("Global Dimension 2 Filter"),
-                                      "Location Filter" = FIELD("Location Filter"),
-                                      "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
-                                      "Variant Filter" = FIELD("Variant Filter");
+                                      "Location Filter" = field("Location Filter"),
+                                      "Drop Shipment Filter" = field("Drop Shipment Filter"),
+                                      "Variant Filter" = field("Variant Filter");
                     }
                 }
                 group(Inventory)
@@ -528,12 +528,12 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Period';
                         Image = ItemAvailabilitybyPeriod;
                         RunObject = Page "Item Availability by Periods";
-                        RunPageLink = "No." = FIELD("No."),
+                        RunPageLink = "No." = field("No."),
                                       "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
-                                      "Global Dimension 2 Filter" = FIELD("Global Dimension 2 Filter"),
-                                      "Location Filter" = FIELD("Location Filter"),
-                                      "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
-                                      "Variant Filter" = FIELD("Variant Filter");
+                                      "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
+                                      "Location Filter" = field("Location Filter"),
+                                      "Drop Shipment Filter" = field("Drop Shipment Filter"),
+                                      "Variant Filter" = field("Variant Filter");
                     }
                     action(ItemAvailability)
                     {
@@ -542,12 +542,12 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'ItemAvailability';
                         Image = ItemVariant;
                         RunObject = Page "Item Availability by Variant";
-                        RunPageLink = "No." = FIELD("No."),
-                                      "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
-                                      "Global Dimension 2 Filter" = FIELD("Global Dimension 2 Filter"),
-                                      "Location Filter" = FIELD("Location Filter"),
-                                      "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
-                                      "Variant Filter" = FIELD("Variant Filter");
+                        RunPageLink = "No." = field("No."),
+                                      "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
+                                      "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
+                                      "Location Filter" = field("Location Filter"),
+                                      "Drop Shipment Filter" = field("Drop Shipment Filter"),
+                                      "Variant Filter" = field("Variant Filter");
                     }
                     action(Location)
                     {
@@ -556,12 +556,12 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Location';
                         Image = ItemAvailbyLoc;
                         RunObject = Page "Item Availability by Location";
-                        RunPageLink = "No." = FIELD("No."),
-                                      "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
-                                      "Global Dimension 2 Filter" = FIELD("Global Dimension 2 Filter"),
-                                      "Location Filter" = FIELD("Location Filter"),
-                                      "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
-                                      "Variant Filter" = FIELD("Variant Filter");
+                        RunPageLink = "No." = field("No."),
+                                      "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
+                                      "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
+                                      "Location Filter" = field("Location Filter"),
+                                      "Drop Shipment Filter" = field("Drop Shipment Filter"),
+                                      "Variant Filter" = field("Variant Filter");
                     }
                     action("BOM Level")
                     {
@@ -597,8 +597,8 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Calculated';
                         Image = ItemAvailability;
                         RunObject = Page "BET FN Whole Sale Availability";
-                        RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.", "Colour Code");
+                        RunPageLink = "Item No." = field("No.");
+                        RunPageView = sorting("Item No.", "Colour Code");
                     }
                     action("Item Availibilitymatrix")
                     {
@@ -627,8 +627,8 @@ page 5079318 "BET FN Bundle List"
                     ToolTip = 'Comments';
                     Image = ViewComments;
                     RunObject = Page "Comment Sheet";
-                    RunPageLink = "Table Name" = CONST(Item),
-                                  "No." = FIELD("No.");
+                    RunPageLink = "Table Name" = const(Item),
+                                  "No." = field("No.");
                 }
                 group("Fashion Details")
                 {
@@ -641,8 +641,8 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'EAN';
                         Image = BarCode;
                         RunObject = Page "BET FN EAN List";
-                        RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.");
+                        RunPageLink = "Item No." = field("No.");
+                        RunPageView = sorting("Item No.");
                     }
                     action("Retail Actions")
                     {
@@ -651,8 +651,8 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Retail Actions';
                         Image = Action;
                         RunObject = Page "BET FN Retail Actions";
-                        RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.", Action);
+                        RunPageLink = "Item No." = field("No.");
+                        RunPageView = sorting("Item No.", Action);
                     }
                 }
                 separator(Action1117300054)
@@ -665,7 +665,7 @@ page 5079318 "BET FN Bundle List"
                     ToolTip = 'Units of Measure';
                     Image = UnitOfMeasure;
                     RunObject = Page "Item Units of Measure";
-                    RunPageLink = "Item No." = FIELD("No.");
+                    RunPageLink = "Item No." = field("No.");
                 }
                 action("Item Refe&rences")
                 {
@@ -673,7 +673,7 @@ page 5079318 "BET FN Bundle List"
                     Caption = 'Item References';
                     Image = Change;
                     RunObject = Page "Item Reference Entries";
-                    RunPageLink = "Item No." = FIELD("No.");
+                    RunPageLink = "Item No." = field("No.");
                     Scope = Repeater;
                     ToolTip = 'Set up a customer''s or vendor''s own identification of the selected item. Cross-references to the customer''s item number means that the item number is automatically shown on sales documents instead of the number that you use.';
                 }
@@ -684,8 +684,8 @@ page 5079318 "BET FN Bundle List"
                     ToolTip = 'Substitutions';
                     Image = ItemSubstitution;
                     RunObject = Page "Item Substitution Entry";
-                    RunPageLink = Type = CONST(Item),
-                                  "No." = FIELD("No.");
+                    RunPageLink = Type = const(Item),
+                                  "No." = field("No.");
                 }
                 action("Nonstoc&k Items")
                 {
@@ -705,7 +705,7 @@ page 5079318 "BET FN Bundle List"
                     Tooltip = 'Translations';
                     Image = Translations;
                     RunObject = Page "Item Translations";
-                    RunPageLink = "Item No." = FIELD("No.");
+                    RunPageLink = "Item No." = field("No.");
                 }
                 action("E&xtended Texts")
                 {
@@ -714,9 +714,9 @@ page 5079318 "BET FN Bundle List"
                     ToolTip = 'Extended Texts';
                     Image = Text;
                     RunObject = Page "Extended Text List";
-                    RunPageLink = "Table Name" = CONST(Item),
-                                  "No." = FIELD("No.");
-                    RunPageView = SORTING("Table Name", "No.", "Language Code", "All Language Codes", "Starting Date", "Ending Date");
+                    RunPageLink = "Table Name" = const(Item),
+                                  "No." = field("No.");
+                    RunPageView = sorting("Table Name", "No.", "Language Code", "All Language Codes", "Starting Date", "Ending Date");
                 }
             }
             group("Bill of Material")
@@ -768,7 +768,7 @@ page 5079318 "BET FN Bundle List"
                         Visible = false;
                         Enabled = false;
                         RunObject = Page "Assembly BOM";
-                        RunPageLink = "Parent Item No." = FIELD("No.");
+                        RunPageLink = "Parent Item No." = field("No.");
                     }
                     action("Assembly BOM")
                     {
@@ -777,7 +777,7 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Assembly BOM.';
                         Image = BOM;
                         RunObject = Page "Assembly BOM";
-                        RunPageLink = "Parent Item No." = FIELD("No.");
+                        RunPageLink = "Parent Item No." = field("No.");
                     }
                     action("Where-Used")
                     {
@@ -786,9 +786,9 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Where-Used';
                         Image = Track;
                         RunObject = Page "Where-Used List";
-                        RunPageLink = Type = CONST(Item),
-                                      "No." = FIELD("No.");
-                        RunPageView = SORTING(Type, "No.");
+                        RunPageLink = Type = const(Item),
+                                      "No." = field("No.");
+                        RunPageView = sorting(Type, "No.");
                     }
                     action("Calc. Stan&dard Cost")
                     {
@@ -828,7 +828,7 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Production BOM';
                         Image = BOM;
                         RunObject = Page "Production BOM";
-                        RunPageLink = "No." = FIELD("No.");
+                        RunPageLink = "No." = field("No.");
                     }
                     action(Action1117300036)
                     {
@@ -943,7 +943,7 @@ page 5079318 "BET FN Bundle List"
                     ToolTip = 'Prepayment Percentages';
                     Image = PrepaymentPercentages;
                     RunObject = Page "Sales Prepayment Percentages";
-                    RunPageLink = "Item No." = FIELD("No.");
+                    RunPageLink = "Item No." = field("No.");
                 }
                 group(Documents)
                 {
@@ -956,9 +956,9 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Sales Orders';
                         Image = "Order";
                         RunObject = Page "Sales Orders";
-                        RunPageLink = Type = CONST(Item),
-                                      "No." = FIELD("No.");
-                        RunPageView = SORTING("Document Type", Type, "No.");
+                        RunPageLink = Type = const(Item),
+                                      "No." = field("No.");
+                        RunPageView = sorting("Document Type", Type, "No.");
                     }
                     action("Return Orders")
                     {
@@ -967,9 +967,9 @@ page 5079318 "BET FN Bundle List"
                         ToolTip = 'Open the list of ongoing return orders.';
                         Image = ReturnOrder;
                         RunObject = Page "Sales Return Orders";
-                        RunPageLink = Type = CONST(Item),
+                        RunPageLink = Type = const(Item),
                                       "No." = FIELD("No.");
-                        RunPageView = SORTING("Document Type", Type, "No.");
+                        RunPageView = sorting("Document Type", Type, "No.");
                         Visible = false;
                     }
                     separator(Action1117300027)
@@ -984,8 +984,8 @@ page 5079318 "BET FN Bundle List"
                         //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                         //PromotedCategory = Process;
                         RunObject = Page "Whse. Shipment Lines";
-                        RunPageLink = "Item No." = FIELD("No.");
-                        RunPageView = SORTING("Item No.", "Location Code", "Variant Code", "Due Date");
+                        RunPageLink = "Item No." = field("No.");
+                        RunPageView = sorting("Item No.", "Location Code", "Variant Code", "Due Date");
                     }
                 }
                 group("Posted Documents")
@@ -999,7 +999,7 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Posted Whs. Shipments';
                         Image = PostedShipment;
                         RunObject = Page "Posted Whse. Shipment Lines";
-                        RunPageLink = "Item No." = FIELD("No.");
+                        RunPageLink = "Item No." = field("No.");
                     }
                     action("Sales Shipments")
                     {
@@ -1008,8 +1008,8 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Sales Shipments';
                         Image = SalesShipment;
                         RunObject = Page "Posted Sales Shipment Lines";
-                        RunPageLink = Type = CONST(Item),
-                                      "No." = FIELD("No.");
+                        RunPageLink = Type = const(Item),
+                                      "No." = field("No.");
                     }
                     action("Posted Invoices")
                     {
@@ -1018,8 +1018,8 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Posted Invoices';
                         Image = PostedTaxInvoice;
                         RunObject = Page "Posted Sales Invoice Lines";
-                        RunPageLink = Type = CONST(Item),
-                                      "No." = FIELD("No.");
+                        RunPageLink = Type = const(Item),
+                                      "No." = field("No.");
                     }
                     action("Posted Credit Memos")
                     {
@@ -1028,8 +1028,8 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Posted Credit Memos';
                         Image = PostedCreditMemo;
                         RunObject = Page "Posted Sales Credit Memo Lines";
-                        RunPageLink = Type = CONST(Item),
-                                      "No." = FIELD("No.");
+                        RunPageLink = Type = const(Item),
+                                      "No." = field("No.");
                     }
                 }
             }
@@ -1044,8 +1044,8 @@ page 5079318 "BET FN Bundle List"
                     ToolTip = 'Vendors';
                     Image = Vendor;
                     RunObject = Page "Item Vendor Catalog";
-                    RunPageLink = "Item No." = FIELD("No.");
-                    RunPageView = SORTING("Item No.");
+                    RunPageLink = "Item No." = field("No.");
+                    RunPageView = sorting("Item No.");
                 }
                 action(PurchPriceLists)
                 {
@@ -1124,9 +1124,9 @@ page 5079318 "BET FN Bundle List"
                         Visible = false;
                         Enabled = false;
                         RunObject = Page "Purchase Orders";
-                        RunPageLink = Type = CONST(Item),
-                                      "No." = FIELD("No.");
-                        RunPageView = SORTING("Document Type", Type, "No.");
+                        RunPageLink = Type = const(Item),
+                                      "No." = field("No.");
+                        RunPageView = sorting("Document Type", Type, "No.");
                     }
                     action(Action1117300013)
                     {
@@ -1140,9 +1140,9 @@ page 5079318 "BET FN Bundle List"
                         Visible = false;
                         Enabled = false;
                         RunObject = Page "Purchase Return Orders";
-                        RunPageLink = Type = CONST(Item),
-                                      "No." = FIELD("No.");
-                        RunPageView = SORTING("Document Type", Type, "No.");
+                        RunPageLink = Type = const(Item),
+                                      "No." = field("No.");
+                        RunPageView = sorting("Document Type", Type, "No.");
                     }
                 }
                 group("Documents Group")
@@ -1156,9 +1156,9 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Purchase Orders.';
                         Image = Document;
                         RunObject = Page "Purchase Orders";
-                        RunPageLink = Type = CONST(Item),
-                                      "No." = FIELD("No.");
-                        RunPageView = SORTING("Document Type", Type, "No.");
+                        RunPageLink = Type = const(Item),
+                                      "No." = field("No.");
+                        RunPageView = sorting("Document Type", Type, "No.");
                     }
                     action("Return Orders2")
                     {
@@ -1167,9 +1167,9 @@ page 5079318 "BET FN Bundle List"
                         ToolTip = 'Return Orders.';
                         Image = ReturnOrder;
                         RunObject = Page "Purchase Return Orders";
-                        RunPageLink = Type = CONST(Item),
-                                      "No." = FIELD("No.");
-                        RunPageView = SORTING("Document Type", Type, "No.");
+                        RunPageLink = Type = const(Item),
+                                      "No." = field("No.");
+                        RunPageView = sorting("Document Type", Type, "No.");
                         Visible = false;
                     }
                 }
@@ -1194,9 +1194,9 @@ page 5079318 "BET FN Bundle List"
                         Visible = false;
                         Enabled = false;
                         RunObject = Page "Posted Purchase Invoice Lines";
-                        RunPageLink = Type = CONST(Item),
-                                      "No." = FIELD("No.");
-                        RunPageView = SORTING(Type, "No.", "Variant Code");
+                        RunPageLink = Type = const(Item),
+                                      "No." = field("No.");
+                        RunPageView = sorting(Type, "No.", "Variant Code");
                     }
                     action(Action1117300007)
                     {
@@ -1210,8 +1210,8 @@ page 5079318 "BET FN Bundle List"
                         Visible = false;
                         Enabled = false;
                         RunObject = Page "Posted Purchase Cr. Memo Lines";
-                        RunPageLink = Type = CONST(Item),
-                                      "No." = FIELD("No.");
+                        RunPageLink = Type = const(Item),
+                                      "No." = field("No.");
                     }
                 }
                 group("Posted Documents Group")
@@ -1226,7 +1226,7 @@ page 5079318 "BET FN Bundle List"
                         Image = Receipt;
                         RunObject = Page "Posted Purchase Receipt Lines";
                         RunPageLink = Type = CONST(Item),
-                                      "No." = FIELD("No.");
+                                      "No." = field("No.");
                     }
                     action("Posted Invoices2")
                     {
@@ -1235,9 +1235,9 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Posted Invoices.';
                         Image = Invoice;
                         RunObject = Page "Posted Purchase Invoice Lines";
-                        RunPageLink = Type = CONST(Item),
-                                      "No." = FIELD("No.");
-                        RunPageView = SORTING(Type, "No.", "Variant Code");
+                        RunPageLink = Type = const(Item),
+                                      "No." = field("No.");
+                        RunPageView = sorting(Type, "No.", "Variant Code");
                     }
                     action("Posted Credit Memos2")
                     {
@@ -1246,8 +1246,8 @@ page 5079318 "BET FN Bundle List"
                         Tooltip = 'Posted Credit Memos.';
                         Image = CreditMemo;
                         RunObject = Page "Posted Purchase Cr. Memo Lines";
-                        RunPageLink = Type = CONST(Item),
-                                      "No." = FIELD("No.");
+                        RunPageLink = Type = const(Item),
+                                      "No." = field("No.");
                     }
                 }
             }
@@ -1264,8 +1264,8 @@ page 5079318 "BET FN Bundle List"
                     ToolTip = 'Create Bundles';
                     Image = New;
                     RunObject = Page "BET FN Bundle Line";
-                    RunPageLink = "Bundle No." = FIELD("No.");
-                    RunPageView = SORTING("Bundle No.", "Item No.", "Line No.");
+                    RunPageLink = "Bundle No." = field("No.");
+                    RunPageView = sorting("Bundle No.", "Item No.", "Line No.");
                 }
             }
         }

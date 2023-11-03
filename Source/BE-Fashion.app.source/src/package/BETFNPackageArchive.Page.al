@@ -182,7 +182,7 @@ page 5232567 "BET FN Package Archive"
             part(Control5079213; "BET FN Package Lines Arch Subp")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             group(Shipmentaddress)
             {
@@ -389,8 +389,8 @@ page 5232567 "BET FN Package Archive"
                     Tooltip = 'Posted Whs. Shipment';
                     Image = PostedShipment;
                     RunObject = Page "Posted Whse. Shipment";
-                    RunPageLink = "Whse. Shipment No." = FIELD("Shipment No.");
-                    RunPageView = SORTING("Whse. Shipment No.");
+                    RunPageLink = "Whse. Shipment No." = field("Shipment No.");
+                    RunPageView = sorting("Whse. Shipment No.");
                 }
             }
             group("&Print")

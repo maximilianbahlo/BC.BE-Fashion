@@ -53,8 +53,8 @@ page 5079207 "BET FN Size Run Card"
             part(Control11; "BET FN Sizes Assigned Subpage")
             {
                 ApplicationArea = All;
-                SubPageLink = "Size Run" = FIELD(Code);
-                SubPageView = SORTING("Size Run", Sequence, Size);
+                SubPageLink = "Size Run" = field(Code);
+                SubPageView = sorting("Size Run", Sequence, Size);
             }
         }
         area(factboxes)
@@ -83,7 +83,7 @@ page 5079207 "BET FN Size Run Card"
                 Tooltip = 'Country Size Translation';
                 Image = CountryRegion;
                 RunObject = Page "BET FN Country Size Tranln";
-                RunPageLink = "Size Run" = FIELD(Code);
+                RunPageLink = "Size Run" = field(Code);
             }
         }
         area(Promoted)

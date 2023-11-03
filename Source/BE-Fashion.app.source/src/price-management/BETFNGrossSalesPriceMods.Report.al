@@ -18,7 +18,7 @@ report 5079252 "BET FN Gross Sales Price Mods"
     {
         dataitem("Price Management"; "BET FN Price Mgt Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "No.", Status;
             column(No_PriceManagement; "No.")
             {

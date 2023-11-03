@@ -265,7 +265,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
             {
                 ApplicationArea = All;
                 Provider = SubForm;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
@@ -273,8 +273,8 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                 ApplicationArea = All;
                 Provider = SubForm;
                 Visible = UseAssignedColours;
-                SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field(Colour);
+                SubPageLink = "Item No." = field("Item No."),
+                              "Colour Code" = field(Colour);
             }
         }
     }

@@ -15,7 +15,7 @@ report 5407835 "BET FN Get Retail Action Items"
     {
         dataitem(Campaign; Campaign)
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             dataitem(Item; Item)
             {
                 RequestFilterFields = "No.", "Item Category Code", "BET FN Season";

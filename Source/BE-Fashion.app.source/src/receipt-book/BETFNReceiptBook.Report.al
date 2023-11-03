@@ -14,7 +14,7 @@ report 5079390 "BET FN Receipt Book"
     {
         dataitem("Receipt Book1"; "BET FN Receipt Book")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             RequestFilterFields = "Receipt Date", "No.";
             column(FORMAT_TODAY_0_4_; Format(Today(), 0, 4))
             {

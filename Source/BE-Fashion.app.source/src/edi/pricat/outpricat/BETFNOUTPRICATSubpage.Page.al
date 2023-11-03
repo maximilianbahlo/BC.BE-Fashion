@@ -13,7 +13,7 @@ page 5079454 "BET FN OUT PRICAT Subpage"
     ModifyAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN OUT PRICAT Line";
-    SourceTableView = SORTING("Document No.", "Line No.");
+    SourceTableView = sorting("Document No.", "Line No.");
 
     layout
     {

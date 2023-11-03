@@ -94,7 +94,7 @@ page 5407719 "BET FN MDE Picking Carriages"
                 Caption = 'Picks';
                 Image = PickLines;
                 RunObject = Page "Warehouse Activity List";
-                RunPageLink = "BET FN Picking Carriage No" = FIELD("No.");
+                RunPageLink = "BET FN Picking Carriage No" = field("No.");
                 ToolTip = 'View the related picks.';
             }
         }

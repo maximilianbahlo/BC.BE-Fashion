@@ -39,13 +39,13 @@ table 5138666 "BET FN Calculation Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Item No.';
-            TableRelation = Item WHERE("BET FN Ingredient" = CONST(false),
-                                        "BET FN Item Type" = CONST(Production));
+            TableRelation = Item where("BET FN Ingredient" = const(false),
+                                        "BET FN Item Type" = const(Production));
         }
         field(4; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -66,7 +66,7 @@ table 5138666 "BET FN Calculation Header"
         field(8; "Season Description"; Text[30])
         {
 
-            CalcFormula = Lookup("BET FN Season".Description WHERE(Code = FIELD(Season)));
+            CalcFormula = lookup("BET FN Season".Description where(Code = field(Season)));
             Caption = 'Season Description';
             Editable = false;
             FieldClass = FlowField;
@@ -122,11 +122,11 @@ table 5138666 "BET FN Calculation Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Compare Code 1';
-            TableRelation = if ("Compare Type" = CONST(Vendor)) Vendor
+            TableRelation = if ("Compare Type" = const(Vendor)) Vendor
             else
-            if ("Compare Type" = CONST(Country)) "Country/Region"
+            if ("Compare Type" = const(Country)) "Country/Region"
             else
-            if ("Compare Type" = CONST(Colour)) "BET FN Colour"
+            if ("Compare Type" = const(Colour)) "BET FN Colour"
             else
             if ("Compare Type" = CONST(Material)) "BET FN Material"
             else
@@ -181,15 +181,15 @@ table 5138666 "BET FN Calculation Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Compare Code 2';
-            TableRelation = if ("Compare Type" = CONST(Vendor)) Vendor
+            TableRelation = if ("Compare Type" = const(Vendor)) Vendor
             else
-            if ("Compare Type" = CONST(Country)) "Country/Region"
+            if ("Compare Type" = const(Country)) "Country/Region"
             else
-            if ("Compare Type" = CONST(Colour)) "BET FN Colour"
+            if ("Compare Type" = const(Colour)) "BET FN Colour"
             else
-            if ("Compare Type" = CONST(Material)) "BET FN Material"
+            if ("Compare Type" = const(Material)) "BET FN Material"
             else
-            if ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
+            if ("Compare Type" = const("Shipping Method")) "Shipment Method";
 
             trigger OnValidate()
             var
@@ -240,15 +240,15 @@ table 5138666 "BET FN Calculation Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Compare Code 3';
-            TableRelation = if ("Compare Type" = CONST(Vendor)) Vendor
+            TableRelation = if ("Compare Type" = const(Vendor)) Vendor
             else
-            if ("Compare Type" = CONST(Country)) "Country/Region"
+            if ("Compare Type" = const(Country)) "Country/Region"
             else
-            if ("Compare Type" = CONST(Colour)) "BET FN Colour"
+            if ("Compare Type" = const(Colour)) "BET FN Colour"
             else
-            if ("Compare Type" = CONST(Material)) "BET FN Material"
+            if ("Compare Type" = const(Material)) "BET FN Material"
             else
-            if ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
+            if ("Compare Type" = const("Shipping Method")) "Shipment Method";
 
             trigger OnValidate()
             var
@@ -299,15 +299,15 @@ table 5138666 "BET FN Calculation Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Compare Code 4';
-            TableRelation = if ("Compare Type" = CONST(Vendor)) Vendor
+            TableRelation = if ("Compare Type" = const(Vendor)) Vendor
             else
-            if ("Compare Type" = CONST(Country)) "Country/Region"
+            if ("Compare Type" = const(Country)) "Country/Region"
             else
-            if ("Compare Type" = CONST(Colour)) "BET FN Colour"
+            if ("Compare Type" = const(Colour)) "BET FN Colour"
             else
-            if ("Compare Type" = CONST(Material)) "BET FN Material"
+            if ("Compare Type" = const(Material)) "BET FN Material"
             else
-            if ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
+            if ("Compare Type" = const("Shipping Method")) "Shipment Method";
 
             trigger OnValidate()
             var
@@ -358,15 +358,15 @@ table 5138666 "BET FN Calculation Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Compare Code 5';
-            TableRelation = if ("Compare Type" = CONST(Vendor)) Vendor
+            TableRelation = if ("Compare Type" = const(Vendor)) Vendor
             else
-            if ("Compare Type" = CONST(Country)) "Country/Region"
+            if ("Compare Type" = const(Country)) "Country/Region"
             else
-            if ("Compare Type" = CONST(Colour)) "BET FN Colour"
+            if ("Compare Type" = const(Colour)) "BET FN Colour"
             else
-            if ("Compare Type" = CONST(Material)) "BET FN Material"
+            if ("Compare Type" = const(Material)) "BET FN Material"
             else
-            if ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
+            if ("Compare Type" = const("Shipping Method")) "Shipment Method";
 
             trigger OnValidate()
             var
@@ -448,7 +448,7 @@ table 5138666 "BET FN Calculation Header"
         field(200; "Total BOM Amount (LCY) 1"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Calcu BOM"."Amount (LCY) 1" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Calcu BOM"."Amount (LCY) 1" where("No." = field("No.")));
             Caption = 'Total BOM Amount (LCY) 1';
             Editable = false;
             FieldClass = FlowField;
@@ -456,7 +456,7 @@ table 5138666 "BET FN Calculation Header"
         field(201; "Total BOM Amount (LCY) 2"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Calcu BOM"."Amount (LCY) 2" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Calcu BOM"."Amount (LCY) 2" where("No." = field("No.")));
             Caption = 'Total BOM Amount (LCY) 2';
             Editable = false;
             FieldClass = FlowField;
@@ -464,7 +464,7 @@ table 5138666 "BET FN Calculation Header"
         field(202; "Total BOM Amount (LCY) 3"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Calcu BOM"."Amount (LCY) 3" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Calcu BOM"."Amount (LCY) 3" where("No." = field("No.")));
             Caption = 'Total BOM Amount (LCY) 3';
             Editable = false;
             FieldClass = FlowField;
@@ -472,7 +472,7 @@ table 5138666 "BET FN Calculation Header"
         field(203; "Total BOM Amount (LCY) 4"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Calcu BOM"."Amount (LCY) 4" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Calcu BOM"."Amount (LCY) 4" where("No." = field("No.")));
             Caption = 'Total BOM Amount (LCY) 4';
             Editable = false;
             FieldClass = FlowField;
@@ -480,7 +480,7 @@ table 5138666 "BET FN Calculation Header"
         field(204; "Total BOM Amount (LCY) 5"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Calcu BOM"."Amount (LCY) 5" WHERE("No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Calcu BOM"."Amount (LCY) 5" where("No." = field("No.")));
             Caption = 'Total BOM Amount (LCY) 5';
             Editable = false;
             FieldClass = FlowField;
@@ -488,8 +488,8 @@ table 5138666 "BET FN Calculation Header"
         field(500; "No. of Calc. per Item Season"; Integer)
         {
 
-            CalcFormula = Count("BET FN Calculation Header" WHERE("Item No." = FIELD("Item No."),
-                                                            Season = FIELD(Season)));
+            CalcFormula = count("BET FN Calculation Header" where("Item No." = field("Item No."),
+                                                            Season = field(Season)));
             Caption = 'No. of Calc. per Item Season';
             Editable = false;
             FieldClass = FlowField;
@@ -497,7 +497,7 @@ table 5138666 "BET FN Calculation Header"
         field(503; "Item Size Run"; Code[10])
         {
 
-            CalcFormula = Lookup("BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No.")));
+            CalcFormula = lookup("BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No.")));
             Caption = 'Item Size Run';
             Editable = false;
             FieldClass = FlowField;
@@ -512,7 +512,7 @@ table 5138666 "BET FN Calculation Header"
         field(505; "Vendor No."; Code[20])
         {
 
-            CalcFormula = Lookup(Item."Vendor No." WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."Vendor No." where("No." = field("Item No.")));
             Caption = 'Vendor No.';
             Editable = false;
             FieldClass = FlowField;
@@ -563,8 +563,8 @@ table 5138666 "BET FN Calculation Header"
         {
 
             BlankZero = true;
-            CalcFormula = Lookup("BET FN Calculation Line"."Calculation 1" WHERE("No." = FIELD("No."),
-                                                                           "For Calc.List is Purch Price" = FILTER(true)));
+            CalcFormula = lookup("BET FN Calculation Line"."Calculation 1" where("No." = field("No."),
+                                                                           "For Calc.List is Purch Price" = filter(true)));
             Caption = 'Purchase Price';
             Description = 'BEDAV SF 18.07.16';
             Editable = false;
@@ -574,8 +574,8 @@ table 5138666 "BET FN Calculation Header"
         {
 
             BlankZero = true;
-            CalcFormula = Lookup("BET FN Calculation Line"."Calculation 1" WHERE("No." = FIELD("No."),
-                                                                           "For Calc.List is Sales Price" = FILTER(true)));
+            CalcFormula = lookup("BET FN Calculation Line"."Calculation 1" where("No." = field("No."),
+                                                                           "For Calc.List is Sales Price" = filter(true)));
             Caption = 'Sales Price';
             Description = 'BEDAV SF 18.07.16';
             Editable = false;
@@ -585,8 +585,8 @@ table 5138666 "BET FN Calculation Header"
         {
 
             BlankZero = true;
-            CalcFormula = Lookup("BET FN Calculation Line"."Calculation 1" WHERE("No." = FIELD("No."),
-                                                                           "For Calc.List is GrSales Price" = FILTER(true)));
+            CalcFormula = lookup("BET FN Calculation Line"."Calculation 1" where("No." = field("No."),
+                                                                           "For Calc.List is GrSales Price" = filter(true)));
             Caption = 'Gross Sales Price';
             Description = 'BEDAV SF 18.07.16';
             Editable = false;
@@ -596,8 +596,8 @@ table 5138666 "BET FN Calculation Header"
         {
 
             BlankZero = true;
-            CalcFormula = Lookup("BET FN Calculation Line"."Calculation 1" WHERE("No." = FIELD("No."),
-                                                                           "For Calc.List is Margin" = FILTER(true)));
+            CalcFormula = lookup("BET FN Calculation Line"."Calculation 1" where("No." = field("No."),
+                                                                           "For Calc.List is Margin" = filter(true)));
             Caption = 'Margin';
             Description = 'BEDAV SF 18.07.16';
             FieldClass = FlowField;

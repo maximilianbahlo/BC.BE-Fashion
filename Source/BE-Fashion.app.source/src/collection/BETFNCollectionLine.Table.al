@@ -31,11 +31,11 @@ table 5138709 "BET FN Collection Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Code';
-            TableRelation = if ("Source Typ" = CONST(Abteilung)) "BET FN Division"
+            TableRelation = if ("Source Typ" = const(Abteilung)) "BET FN Division"
             else
-            if ("Source Typ" = CONST(Haupwarengruppe)) "BET FN Main Waregroup"
+            if ("Source Typ" = const(Haupwarengruppe)) "BET FN Main Waregroup"
             else
-            if ("Source Typ" = CONST(Warengruppe)) "Item Category";
+            if ("Source Typ" = const(Warengruppe)) "Item Category";
 
             trigger OnValidate()
             var
@@ -142,7 +142,7 @@ table 5138709 "BET FN Collection Line"
         field(16; "Buy-from Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Buy-from Vendor No.")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Buy-from Vendor No.")));
             Caption = 'Buy-from Vendor Name';
             Editable = false;
             FieldClass = FlowField;

@@ -519,20 +519,20 @@ page 5407555 "BET FN Item Search Mobile"
             part(Control5079203; "BET FN Item Picture Part")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
             }
             part(Variant_Ctrl; "BET FN Item Search Vrnts FactB")
             {
                 ApplicationArea = All;
-                SubPageLink = "Item No." = FIELD("Item No.");
-                SubPageView = SORTING("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
+                SubPageLink = "Item No." = field("Item No.");
+                SubPageView = sorting("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
                 Visible = false;
                 Enabled = false;
             }
             part(EAN_Ctrl; "BET FN Item Search EAN FactBox")
             {
                 ApplicationArea = All;
-                SubPageLink = "Item No." = FIELD("Item No.");
+                SubPageLink = "Item No." = field("Item No.");
                 Visible = false;
                 Enabled = false;
             }
@@ -737,7 +737,7 @@ page 5407555 "BET FN Item Search Mobile"
                 Caption = 'GTINs';
                 Tooltip = 'Open the list of GTIN.';
                 RunObject = Page "BET FN EAN List";
-                RunPageLink = "Item No." = FIELD("Item No.");
+                RunPageLink = "Item No." = field("Item No.");
                 Image = BarCode;
             }
             action("Washing Labels")
@@ -747,7 +747,7 @@ page 5407555 "BET FN Item Search Mobile"
                 Tooltip = 'Washing Labels';
                 Image = Picture;
                 RunObject = Page "BET FN Assigned Washing Labels";
-                RunPageLink = "Item No." = FIELD("Item No.");
+                RunPageLink = "Item No." = field("Item No.");
             }
         }
         area(processing)

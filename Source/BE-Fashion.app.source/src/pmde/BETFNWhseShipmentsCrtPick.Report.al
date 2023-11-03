@@ -16,8 +16,8 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
         {
             dataitem("Warehouse Shipment Line"; "Warehouse Shipment Line")
             {
-                DataItemLink = "No." = FIELD("No.");
-                DataItemTableView = SORTING("No.", "Line No.");
+                DataItemLink = "No." = field("No.");
+                DataItemTableView = sorting("No.", "Line No.");
 
                 trigger OnAfterGetRecord()
                 var

@@ -19,7 +19,7 @@ tableextension 5407842 "BET FN Assembly Line Ext" extends "Assembly Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."));
 
             trigger OnValidate()
             var
@@ -31,8 +31,8 @@ tableextension 5407842 "BET FN Assembly Line Ext" extends "Assembly Line"
         field(5079201; "BET FN Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("No."),
-                                                                                "Colour Code" = FIELD("BET FN Colour")));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("No."),
+                                                                                "Colour Code" = field("BET FN Colour")));
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
@@ -41,7 +41,7 @@ tableextension 5407842 "BET FN Assembly Line Ext" extends "Assembly Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."));
 
             trigger OnValidate()
             var
@@ -54,7 +54,7 @@ tableextension 5407842 "BET FN Assembly Line Ext" extends "Assembly Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
 
             trigger OnValidate()
             var
@@ -67,10 +67,10 @@ tableextension 5407842 "BET FN Assembly Line Ext" extends "Assembly Line"
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("No."),
-                                            "Colour Code" = FIELD("BET FN Colour"),
-                                            "Size Run" = FIELD("BET FN Size Run"),
-                                            Size = FIELD("BET FN Size"));
+            TableRelation = "BET FN EAN".Code where("Item No." = field("No."),
+                                            "Colour Code" = field("BET FN Colour"),
+                                            "Size Run" = field("BET FN Size Run"),
+                                            Size = field("BET FN Size"));
             ValidateTableRelation = false;
 
             trigger OnValidate()

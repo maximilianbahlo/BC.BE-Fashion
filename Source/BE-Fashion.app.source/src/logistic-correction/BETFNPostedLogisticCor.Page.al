@@ -83,7 +83,7 @@ page 5407661 "BET FN Posted Logistic Cor"
             {
                 ApplicationArea = All;
                 Caption = 'Zeilen';
-                SubPageLink = "Document No." = FIELD("No.");
+                SubPageLink = "Document No." = field("No.");
             }
             group(Informationen)
             {
@@ -162,7 +162,7 @@ page 5407661 "BET FN Posted Logistic Cor"
                 Provider = Zeilen;
                 Visible = UseAssignedColours;
                 SubPageLink = "Item No." = FIELD("Item No."),
-                              "Colour Code" = Field(Colour);
+                              "Colour Code" = field(Colour);
             }
             systempart(Control63003; Links)
             {

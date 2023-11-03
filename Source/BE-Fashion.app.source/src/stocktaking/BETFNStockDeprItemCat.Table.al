@@ -34,7 +34,7 @@ table 5079352 "BET FN Stock Depr Item Cat"
         }
         field(4; Description; Text[100])
         {
-            CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
+            CalcFormula = lookup("Item Category".Description where(Code = field("Item Category Code")));
             Caption = 'Description';
             Editable = false;
             FieldClass = FlowField;
@@ -47,8 +47,8 @@ table 5079352 "BET FN Stock Depr Item Cat"
         }
         field(7; Quantity; Decimal)
         {
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt".Quantity WHERE("No." = FIELD("No."),
-                                                                        "Item Category Code" = FIELD("Item Category Code")));
+            CalcFormula = sum("BET FN Stocktaking Depr Invt".Quantity where("No." = field("No."),
+                                                                        "Item Category Code" = field("Item Category Code")));
             Caption = 'Quantity';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -56,24 +56,24 @@ table 5079352 "BET FN Stock Depr Item Cat"
         }
         field(8; "Value before Depreciation"; Decimal)
         {
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value before Depreciation" WHERE("No." = FIELD("No."),
-                                                                                           "Item Category Code" = FIELD("Item Category Code")));
+            CalcFormula = sum("BET FN Stocktaking Depr Invt"."Value before Depreciation" where("No." = field("No."),
+                                                                                           "Item Category Code" = field("Item Category Code")));
             Caption = 'Value before Stocktaking';
             Editable = false;
             FieldClass = FlowField;
         }
         field(9; "Value after Depreciation"; Decimal)
         {
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value after Depreciation" WHERE("No." = FIELD("No."),
-                                                                                          "Item Category Code" = FIELD("Item Category Code")));
+            CalcFormula = sum("BET FN Stocktaking Depr Invt"."Value after Depreciation" where("No." = field("No."),
+                                                                                          "Item Category Code" = field("Item Category Code")));
             Caption = 'Value after Stocktaking';
             Editable = false;
             FieldClass = FlowField;
         }
         field(10; "Depreciation Amount"; Decimal)
         {
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Depreciation Amount" WHERE("No." = FIELD("No."),
-                                                                                     "Item Category Code" = FIELD("Item Category Code")));
+            CalcFormula = sum("BET FN Stocktaking Depr Invt"."Depreciation Amount" where("No." = field("No."),
+                                                                                     "Item Category Code" = field("Item Category Code")));
             Caption = 'Depreciation Amount';
             Editable = false;
             FieldClass = FlowField;

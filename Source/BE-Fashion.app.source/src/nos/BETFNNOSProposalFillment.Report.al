@@ -13,7 +13,7 @@ report 5079284 "BET FN NOS Proposal Fillment"
     {
         dataitem("NOS Proposal Header"; "BET FN NOS Proposal Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
             dataitem(Item; Item)
             {
                 RequestFilterFields = "No.", "Item Category Code", "BET FN Season";

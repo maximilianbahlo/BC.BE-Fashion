@@ -31,17 +31,17 @@ tableextension 5232562 "BET FN Return Shipment Ln Ext" extends "Return Shipment 
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = if (Type = CONST(Item),
-                                "No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."))
+            TableRelation = if (Type = const(Item),
+                                "No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."))
             else
-            if (Type = CONST(Item),
-                                         "No." = FILTER(= '')) "BET FN Size Runs Total";
+            if (Type = const(Item),
+                                         "No." = filter(= '')) "BET FN Size Runs Total";
         }
         field(5079207; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
         }
         field(5079214; "BET FN Statistic Colour Code"; Code[10])
         {
@@ -53,17 +53,17 @@ tableextension 5232562 "BET FN Return Shipment Ln Ext" extends "Return Shipment 
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = if (Type = CONST(Item),
-                                "No." = FILTER(<> '')) "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."))
+            TableRelation = if (Type = const(Item),
+                                "No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = FIELD("No."))
             else
-            if (Type = CONST(Item),
+            if (Type = const(Item),
                                          "No." = FILTER(= '')) "BET FN Colour";
         }
         field(5079217; "BET FN Lot Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Lot Code';
-            TableRelation = "BET FN Lot Header"."Lot Code" WHERE("Item No." = FIELD("No."));
+            TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = FIELD("No."));
         }
         field(5079218; "BET FN Lot Quantity"; Decimal)
         {
@@ -83,11 +83,11 @@ tableextension 5232562 "BET FN Return Shipment Ln Ext" extends "Return Shipment 
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            TableRelation = if (Type = CONST(Item),
-                                "No." = FILTER(<> '')) "BET FN EAN".Code WHERE("Item No." = FIELD("No."))
+            TableRelation = if (Type = const(Item),
+                                "No." = filter(<> '')) "BET FN EAN".Code where("Item No." = field("No."))
             else
-            if (Type = CONST(Item),
-                                         "No." = FILTER(= '')) "BET FN EAN".Code;
+            if (Type = const(Item),
+                                         "No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
         }
         field(5079221; "BET FN Lot Quantity Base"; Decimal)
@@ -106,11 +106,11 @@ tableextension 5232562 "BET FN Return Shipment Ln Ext" extends "Return Shipment 
         field(5079227; "BET FN Advertised Quantity"; Decimal)
         {
 
-            CalcFormula = Sum("Warehouse Receipt Line"."Qty. to Receive" WHERE("Source Type" = CONST(39),
-                                                                                "Source Subtype" = CONST("1"),
-                                                                                "Source No." = FIELD("Document No."),
-                                                                                "Source Document" = CONST("Purchase Order"),
-                                                                                "Source Line No." = FIELD("Line No.")));
+            CalcFormula = sum("Warehouse Receipt Line"."Qty. to Receive" where("Source Type" = const(39),
+                                                                                "Source Subtype" = const("1"),
+                                                                                "Source No." = field("Document No."),
+                                                                                "Source Document" = const("Purchase Order"),
+                                                                                "Source Line No." = field("Line No.")));
             Caption = 'Advertised Quantity';
             DecimalPlaces = 0 : 3;
             Editable = false;
@@ -146,7 +146,7 @@ tableextension 5232562 "BET FN Return Shipment Ln Ext" extends "Return Shipment 
         {
             DataClassification = CustomerContent;
             Caption = 'Attached to Order No.';
-            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
         field(5079256; "BET FN Order Season"; Code[10])
         {
@@ -163,7 +163,7 @@ tableextension 5232562 "BET FN Return Shipment Ln Ext" extends "Return Shipment 
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Purchase));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
         }
         field(5079280; "BET FN Division"; Code[10])
         {
@@ -361,7 +361,7 @@ tableextension 5232562 "BET FN Return Shipment Ln Ext" extends "Return Shipment 
             DataClassification = CustomerContent;
             Caption = 'Vendor Colour Code';
             Editable = true;
-            TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
+            TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" where("Vendor No." = field("Buy-from Vendor No."));
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;

@@ -239,8 +239,8 @@ page 5079438 "BET FN Identification Card"
                     Tooltip = 'Statistics';
                     Image = Statistics;
                     RunObject = Page "BET FN ID Crd Stats";
-                    RunPageLink = "No." = FIELD("No.");
-                    RunPageView = SORTING("No.");
+                    RunPageLink = "No." = field("No.");
+                    RunPageView = sorting("No.");
                     ShortCutKey = 'F7';
                 }
                 group(Entries)

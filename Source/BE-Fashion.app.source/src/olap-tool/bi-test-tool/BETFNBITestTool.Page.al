@@ -199,23 +199,23 @@ page 5407618 "BET FN BI Test Tool"
             part(Control5079217; "BET FN BI Test Tool ListPart")
             {
                 ApplicationArea = All;
-                SubPageLink = "Request ID" = FIELD("Request ID");
+                SubPageLink = "Request ID" = field("Request ID");
                 Caption = 'BET FN BI Test Tool ListPart';
             }
             part(Control5079221; "BET FN BI Test Tool CardPart")
             {
                 ApplicationArea = All;
                 Provider = Control5079217;
-                SubPageLink = "Rec ID" = FIELD("Rec ID"),
-                              "Request ID" = FIELD("Request ID");
+                SubPageLink = "Rec ID" = field("Rec ID"),
+                              "Request ID" = field("Request ID");
                 Caption = 'BET FN BI Test Tool CardPart';
             }
             part(Control5079222; "BET FN BI Test Tool CardPart 2")
             {
                 ApplicationArea = All;
                 Provider = Control5079217;
-                SubPageLink = "Rec ID" = FIELD("Rec ID"),
-                              "Request ID" = FIELD("Request ID");
+                SubPageLink = "Rec ID" = field("Rec ID"),
+                              "Request ID" = field("Request ID");
                 Caption = 'BET FN BI Test Tool CardPart 2';
             }
         }

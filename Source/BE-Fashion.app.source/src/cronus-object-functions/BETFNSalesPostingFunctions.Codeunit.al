@@ -309,7 +309,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
             exit;
 
         // beterna CLI 07.05.2020 #1355...
-        if ReturnRecHeader."BET FN Source Type" IN [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
+        if ReturnRecHeader."BET FN Source Type" in [Database::"BET FN IN SLSRPT Header", Database::"BET FN IN INVRPT Header"] then
             exit;
         // ...beterna CLI 07.05.2020
 

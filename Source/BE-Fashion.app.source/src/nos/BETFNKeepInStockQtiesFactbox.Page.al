@@ -87,7 +87,7 @@ page 5407556 "BET FN Keep In Stock Qty FactB"
                 Image = List;
                 RunObject = Page "BET FN Keep In Stock Qty Lt";
 
-                RunPageLink = "Item No." = FIELD("Item No."), "Location Code" = field("Location Code");
+                RunPageLink = "Item No." = field("Item No."), "Location Code" = field("Location Code");
             }
             action(ShowVariantsForLocation)
             {
@@ -97,7 +97,7 @@ page 5407556 "BET FN Keep In Stock Qty FactB"
                 Image = List;
                 RunObject = Page "BET FN Keep In Stock Qty Lt";
 
-                RunPageLink = "Item No." = FIELD("Item No."), "Location Code" = field("Location Code"), "Variant Code" = field("Variant Code");
+                RunPageLink = "Item No." = field("Item No."), "Location Code" = field("Location Code"), "Variant Code" = field("Variant Code");
             }
         }
     }

@@ -56,7 +56,7 @@ report 5079362 "BET FN Item Variant Info"
             }
             dataitem("Item Variant"; "Item Variant")
             {
-                DataItemLink = "Item No." = FIELD("No.");
+                DataItemLink = "Item No." = field("No.");
                 DataItemTableView = SORTING("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
                 RequestFilterFields = "BET FN Size Run", "BET FN Colour";
                 column(Item_Variant_Code; Code)

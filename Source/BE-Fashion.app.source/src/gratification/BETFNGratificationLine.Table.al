@@ -42,8 +42,8 @@ table 5079248 "BET FN Gratification Line"
         {
 
             AutoFormatType = 2;
-            CalcFormula = Sum("BET FN Gratification Dtl Lns"."Sales (LCY)" WHERE("Document No." = FIELD("Document No."),
-                                                                                "Contact No." = FIELD("Contact No.")));
+            CalcFormula = sum("BET FN Gratification Dtl Lns"."Sales (LCY)" where("Document No." = field("Document No."),
+                                                                                "Contact No." = field("Contact No.")));
             Caption = 'Sales (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -67,7 +67,7 @@ table 5079248 "BET FN Gratification Line"
         field(10; Name; Text[100])
         {
 
-            CalcFormula = Lookup(Contact.Name WHERE("No." = FIELD("Contact No.")));
+            CalcFormula = lookup(Contact.Name where("No." = field("Contact No.")));
             Caption = 'Name';
             Editable = false;
             FieldClass = FlowField;
@@ -75,7 +75,7 @@ table 5079248 "BET FN Gratification Line"
         field(11; City; Text[30])
         {
 
-            CalcFormula = Lookup(Contact.City WHERE("No." = FIELD("Contact No.")));
+            CalcFormula = lookup(Contact.City where("No." = field("Contact No.")));
             Caption = 'City';
             Editable = false;
             FieldClass = FlowField;
@@ -83,8 +83,8 @@ table 5079248 "BET FN Gratification Line"
         field(16; "No. of Detail Lines"; Integer)
         {
 
-            CalcFormula = Count("BET FN Gratification Dtl Lns" WHERE("Document No." = FIELD("Document No."),
-                                                                    "Contact No." = FIELD("Contact No.")));
+            CalcFormula = count("BET FN Gratification Dtl Lns" where("Document No." = field("Document No."),
+                                                                    "Contact No." = field("Contact No.")));
             Caption = 'Nos. Entries';
             Editable = false;
             FieldClass = FlowField;
@@ -99,8 +99,8 @@ table 5079248 "BET FN Gratification Line"
         field(27; "Calculated Gratification %"; Decimal)
         {
 
-            CalcFormula = Average("BET FN Gratification Dtl Lns"."Gratification %" WHERE("Document No." = FIELD("Document No."),
-                                                                                        "Contact No." = FIELD("Contact No.")));
+            CalcFormula = Average("BET FN Gratification Dtl Lns"."Gratification %" where("Document No." = field("Document No."),
+                                                                                        "Contact No." = field("Contact No.")));
             Caption = 'Calculated Gratification %';
             DecimalPlaces = 0 : 2;
             Editable = false;
@@ -109,8 +109,8 @@ table 5079248 "BET FN Gratification Line"
         field(28; "Calculated Grat. Amount (LCY)"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Gratification Dtl Lns"."Gratification Amount (LCY)" WHERE("Document No." = FIELD("Document No."),
-                                                                                               "Contact No." = FIELD("Contact No.")));
+            CalcFormula = sum("BET FN Gratification Dtl Lns"."Gratification Amount (LCY)" WHERE("Document No." = field("Document No."),
+                                                                                               "Contact No." = field("Contact No.")));
             Caption = 'Calculated Grat. Amount (LCY)';
             Editable = false;
             FieldClass = FlowField;

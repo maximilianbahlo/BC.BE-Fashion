@@ -32,10 +32,10 @@ table 5407718 "BET FN IN SLSRPT Line Archive"
         field(4; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup("BET FN EDI Error Codes  Arch"."Error Description" WHERE("Source Type" = CONST(5079461),
-                                                                                           "Source No." = FIELD("Document No."),
-                                                                                           "Source Line No." = FIELD("Line No."),
-                                                                                           "Version No." = FIELD("Version No.")));
+            CalcFormula = lookup("BET FN EDI Error Codes  Arch"."Error Description" where("Source Type" = const(5079461),
+                                                                                           "Source No." = field("Document No."),
+                                                                                           "Source Line No." = field("Line No."),
+                                                                                           "Version No." = field("Version No.")));
             Caption = 'Error Text';
             Description = '80 -> 250 BEDAV OL CZ 08.09.14 FlowField, beterna BL 16.03.2017 CalcFormula ang.';
             Editable = false;
@@ -213,7 +213,7 @@ table 5407718 "BET FN IN SLSRPT Line Archive"
             DataClassification = CustomerContent;
             Caption = 'Variant Code (internal)';
             Description = 'BEDAV BL 01.02.2017';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No. (internal)"));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No. (internal)"));
         }
         field(5407704; "SLSRPT Price Type"; Option)
         {
@@ -274,7 +274,7 @@ table 5407718 "BET FN IN SLSRPT Line Archive"
             DataClassification = CustomerContent;
             Caption = 'Destination Document No.';
             Description = 'BEDAV BL 01.02.2017';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = FIELD("Destination Document Type"));
+            TableRelation = "Sales Header"."No." where("Document Type" = FIELD("Destination Document Type"));
         }
         field(5407712; "Document Creation Date"; Date)
         {
@@ -288,8 +288,8 @@ table 5407718 "BET FN IN SLSRPT Line Archive"
             BlankZero = true;
             Caption = 'Destination Document Line No.';
             Description = 'BEDAV BL 01.02.2017';
-            TableRelation = "Sales Line"."Line No." WHERE("Document Type" = FIELD("Destination Document Type"),
-                                                           "Document No." = FIELD("Destination Document No."));
+            TableRelation = "Sales Line"."Line No." where("Document Type" = field("Destination Document Type"),
+                                                           "Document No." = field("Destination Document No."));
         }
         field(5407714; "Real. Gross Sales Price (int.)"; Decimal)
         {

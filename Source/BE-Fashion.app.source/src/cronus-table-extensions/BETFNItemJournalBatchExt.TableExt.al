@@ -16,7 +16,7 @@ tableextension 5407861 "BET FN Item Journal Batch Ext" extends "Item Journal Bat
         {
             DataClassification = CustomerContent;
             Caption = 'Location Code';
-            TableRelation = Location.Code WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location.Code where("Use As In-Transit" = const(false));
 
             trigger OnValidate()
             var

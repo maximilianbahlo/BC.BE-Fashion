@@ -12,7 +12,7 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
     PageType = Document;
     RefreshOnActivate = true;
     SourceTable = "Sales Header";
-    SourceTableView = WHERE("Document Type" = FILTER(Order));
+    SourceTableView = where("Document Type" = filter(Order));
     UsageCategory = None;
 
     layout
@@ -154,7 +154,7 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
             part(SalesHeader; "BET FN Distrn Assgd Sales Subp")
             {
                 ApplicationArea = All;
-                SubPageLink = "BET FN Attached To Blk Ord No" = FIELD("No.");
+                SubPageLink = "BET FN Attached To Blk Ord No" = field("No.");
             }
             group(Invoicing)
             {

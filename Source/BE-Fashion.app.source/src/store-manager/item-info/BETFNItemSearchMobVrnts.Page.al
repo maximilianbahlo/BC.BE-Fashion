@@ -12,8 +12,8 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
     PageType = List;
     UsageCategory = None;
     SourceTable = "Item Variant";
-    SourceTableView = SORTING("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size")
-                      ORDER(Ascending);
+    SourceTableView = sorting("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size")
+                      order(ascending);
 
     layout
     {

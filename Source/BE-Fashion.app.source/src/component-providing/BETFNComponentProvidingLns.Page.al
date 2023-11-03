@@ -149,7 +149,7 @@ page 5407837 "BET FN Component Providing Lns"
                 Tooltip = 'Card';
                 Image = View;
                 RunObject = Page "BET FN Component Providing Crd";
-                RunPageLink = "No." = FIELD("Document No.");
+                RunPageLink = "No." = field("Document No.");
             }
         }
         area(Promoted)

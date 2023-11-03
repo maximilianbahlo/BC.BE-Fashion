@@ -13,7 +13,7 @@ page 5407575 "BET FN Mobile Transfer Orders"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "Transfer Header";
-    SourceTableView = SORTING("No.");
+    SourceTableView = sorting("No.");
     UsageCategory = None;
 
     layout

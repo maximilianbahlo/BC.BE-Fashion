@@ -37,11 +37,11 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = if (Type = CONST(Item),
-                                "No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."))
+            TableRelation = if (Type = const(Item),
+                                "No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."))
             else
-            if (Type = CONST(Item),
-                                         "No." = FILTER(= '')) "BET FN Size Runs Total";
+            if (Type = const(Item),
+                                         "No." = filter(= '')) "BET FN Size Runs Total";
 
             trigger OnValidate()
             var
@@ -62,7 +62,7 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
 
             trigger OnValidate()
             var
@@ -76,11 +76,11 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = if (Type = CONST(Item),
-                                "No." = FILTER(<> '')) "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."))
+            TableRelation = if (Type = const(Item),
+                                "No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."))
             else
-            if (Type = CONST(Item),
-                                         "No." = FILTER(= '')) "BET FN Colour";
+            if (Type = const(Item),
+                                         "No." = filter(= '')) "BET FN Colour";
 
             trigger OnValidate()
             var
@@ -94,13 +94,13 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Lot Code';
-            TableRelation = "BET FN Lot Header"."Lot Code" WHERE("Item No." = FIELD("No."));
+            TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("No."));
         }
         field(5079220; "BET FN EAN Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            TableRelation = "Item Identifier".Code WHERE("Item No." = FIELD("No."));
+            TableRelation = "Item Identifier".Code WHERE("Item No." = field("No."));
             ValidateTableRelation = false;
 
             trigger OnValidate()

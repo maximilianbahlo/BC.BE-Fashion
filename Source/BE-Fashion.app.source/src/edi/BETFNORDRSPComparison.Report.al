@@ -14,7 +14,7 @@ report 5079453 "BET FN ORDRSP Comparison"
     {
         dataitem("Purchase Header"; "Purchase Header")
         {
-            DataItemTableView = SORTING("Document Type", "No.") WHERE("Document Type" = CONST(Order));
+            DataItemTableView = sorting("Document Type", "No.") where("Document Type" = const(Order));
             RequestFilterFields = "No.";
             column(USERID; UserId())
             {
@@ -78,8 +78,8 @@ report 5079453 "BET FN ORDRSP Comparison"
             }
             dataitem("Purchase Line"; "Purchase Line")
             {
-                DataItemLink = "Document Type" = FIELD("Document Type"), "Document No." = FIELD("No.");
-                DataItemTableView = SORTING("Document Type", "Document No.", Type, "No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
+                DataItemLink = "Document Type" = field("Document Type"), "Document No." = field("No.");
+                DataItemTableView = sorting("Document Type", "Document No.", Type, "No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
                 column(Purchase_Line__No__; "No.")
                 {
                 }
@@ -145,7 +145,7 @@ report 5079453 "BET FN ORDRSP Comparison"
         }
         dataitem("IN ORDRSP Line"; "BET FN IN ORDRSP Line")
         {
-            DataItemTableView = SORTING("Document No.", "Line No.");
+            DataItemTableView = sorting("Document No.", "Line No.");
             column(USERID_Control1000000083; UserId())
             {
             }

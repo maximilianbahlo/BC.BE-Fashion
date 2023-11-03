@@ -226,9 +226,9 @@ page 5407831 "BET FN Purchase Component Subp"
                     Tooltip = 'Component Providing Lines';
                     Image = Line;
                     RunObject = Page "BET FN Component Providing Lns";
-                    RunPageLink = "Item No." = FIELD("Item No."),
-                                "Variant Code" = FIELD("Variant Code");
-                    RunPageView = SORTING("Item No.", "Variant Code");
+                    RunPageLink = "Item No." = field("Item No."),
+                                "Variant Code" = field("Variant Code");
+                    RunPageView = sorting("Item No.", "Variant Code");
                 }
                 action(CompDetailLines)
                 {
@@ -237,10 +237,10 @@ page 5407831 "BET FN Purchase Component Subp"
                     Tooltip = 'show the Component Providing Lines for this purchase order';
                     Image = Line;
                     RunObject = Page "BET FN Comp.Prov.Detail.Lines";
-                    RunPageLink = "Purch. Comp. Document Type" = FIELD("Document Type"),
-                                "Purch. Comp. Document No." = FIELD("Document No."),
-                                "Purch. Comp. Document Line No." = FIELD("Document Line No."),
-                                "Purch. Comp. Line No." = FIELD("Line No.");
+                    RunPageLink = "Purch. Comp. Document Type" = field("Document Type"),
+                                "Purch. Comp. Document No." = field("Document No."),
+                                "Purch. Comp. Document Line No." = field("Document Line No."),
+                                "Purch. Comp. Line No." = field("Line No.");
                 }
 
             }

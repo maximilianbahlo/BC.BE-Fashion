@@ -33,7 +33,7 @@ table 5079444 "BET FN EDI Size Conversion"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run (internal)';
-            TableRelation = "BET FN Item Category Size Run"."Size Run" WHERE("Item Category Code" = FIELD("Item Category Code"));
+            TableRelation = "BET FN Item Category Size Run"."Size Run" where("Item Category Code" = field("Item Category Code"));
 
             trigger OnValidate()
             var
@@ -62,7 +62,7 @@ table 5079444 "BET FN EDI Size Conversion"
         {
             DataClassification = CustomerContent;
             Caption = 'Size (internal)';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run (internal)"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run (internal)"));
         }
         field(40; "Vendor Item Category Code"; Code[35])
         {
@@ -79,7 +79,7 @@ table 5079444 "BET FN EDI Size Conversion"
         field(42; "Item Category Description"; Text[100])
         {
 
-            CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
+            CalcFormula = lookup("Item Category".Description where(Code = field("Item Category Code")));
             Caption = 'Item Category Description';
             Editable = false;
             FieldClass = FlowField;
@@ -104,7 +104,7 @@ table 5079444 "BET FN EDI Size Conversion"
         field(320; "Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No. internal")));
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No. internal")));
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;

@@ -89,7 +89,7 @@ table 5079423 "BET FN Package Header Archive"
         {
             DataClassification = CustomerContent;
             Caption = 'Shipping Agent Service Code';
-            TableRelation = "Shipping Agent Services".Code WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"));
+            TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("Shipping Agent Code"));
         }
         field(50; Volume; Decimal)
         {
@@ -103,7 +103,7 @@ table 5079423 "BET FN Package Header Archive"
         field(100; "Shipping Agent Name"; Text[50])
         {
 
-            CalcFormula = Lookup("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
+            CalcFormula = lookup("Shipping Agent".Name where(Code = field("Shipping Agent Code")));
             Caption = 'Shipping Agent Name';
             Description = 'FN, USC 28.02.18 Text30 => Text50';
             Editable = false;
@@ -112,8 +112,8 @@ table 5079423 "BET FN Package Header Archive"
         field(101; "Shipping Agent Service Descr."; Text[100])
         {
 
-            CalcFormula = Lookup("Shipping Agent Services".Description WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"),
-                                                                              Code = FIELD("Shipping Agent Service Code")));
+            CalcFormula = lookup("Shipping Agent Services".Description where("Shipping Agent Code" = field("Shipping Agent Code"),
+                                                                              Code = field("Shipping Agent Service Code")));
             Caption = 'Shipping Agent Service Description';
             Editable = false;
             FieldClass = FlowField;
@@ -307,7 +307,7 @@ table 5079423 "BET FN Package Header Archive"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Package Line Archive".Quantity WHERE("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Package Line Archive".Quantity where("Document No." = field("No.")));
             Caption = 'Quantity';
             DecimalPlaces = 0 : 2;
             Editable = false;
@@ -345,7 +345,7 @@ table 5079423 "BET FN Package Header Archive"
         field(5407565; "Ship. Consolidation No."; Code[10])
         {
 
-            CalcFormula = Lookup("Posted Whse. Shipment Header"."BET FN Shipment Consoldt No" WHERE("Whse. Shipment No." = FIELD("Shipment No.")));
+            CalcFormula = lookup("Posted Whse. Shipment Header"."BET FN Shipment Consoldt No" where("Whse. Shipment No." = field("Shipment No.")));
             Caption = 'Ship. Consolidation No.';
             Description = 'FN WHS';
             Editable = false;

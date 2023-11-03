@@ -88,9 +88,9 @@ table 5079354 "BET FN Stock Depr Div Prd"
         }
         field(7; Quantity; Decimal)
         {
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt".Quantity WHERE("No." = FIELD("No."),
-                                                                        Division = FIELD(Division),
-                                                                        "Season Age Group" = FIELD("Season Age Group")));
+            CalcFormula = sum("BET FN Stocktaking Depr Invt".Quantity where("No." = field("No."),
+                                                                        Division = field(Division),
+                                                                        "Season Age Group" = field("Season Age Group")));
             Caption = 'Quantity';
             DecimalPlaces = 0 : 0;
             Editable = false;
@@ -98,34 +98,34 @@ table 5079354 "BET FN Stock Depr Div Prd"
         }
         field(8; "Value before Depreciation"; Decimal)
         {
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value before Depreciation" WHERE("No." = FIELD("No."),
-                                                                                           Division = FIELD(Division),
-                                                                                           "Season Age Group" = FIELD("Season Age Group")));
+            CalcFormula = sum("BET FN Stocktaking Depr Invt"."Value before Depreciation" where("No." = field("No."),
+                                                                                           Division = field(Division),
+                                                                                           "Season Age Group" = field("Season Age Group")));
             Caption = 'Value before Depreciation';
             Editable = false;
             FieldClass = FlowField;
         }
         field(9; "Value after Depreciation"; Decimal)
         {
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value after Depreciation" WHERE("No." = FIELD("No."),
-                                                                                          Division = FIELD(Division),
-                                                                                          "Season Age Group" = FIELD("Season Age Group")));
+            CalcFormula = sum("BET FN Stocktaking Depr Invt"."Value after Depreciation" where("No." = field("No."),
+                                                                                          Division = field(Division),
+                                                                                          "Season Age Group" = field("Season Age Group")));
             Caption = 'Value after Depreciation';
             Editable = false;
             FieldClass = FlowField;
         }
         field(10; "Depreciation Amount"; Decimal)
         {
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Depreciation Amount" WHERE("No." = FIELD("No."),
-                                                                                     Division = FIELD(Division),
-                                                                                     "Season Age Group" = FIELD("Season Age Group")));
+            CalcFormula = sum("BET FN Stocktaking Depr Invt"."Depreciation Amount" where("No." = field("No."),
+                                                                                     Division = field(Division),
+                                                                                     "Season Age Group" = field("Season Age Group")));
             Caption = 'Depreciation Amount';
             Editable = false;
             FieldClass = FlowField;
         }
         field(11; Description; Text[30])
         {
-            CalcFormula = Lookup("BET FN Division".Description WHERE(Code = FIELD(Division)));
+            CalcFormula = lookup("BET FN Division".Description where(Code = field(Division)));
             Caption = 'Description';
             Editable = false;
             FieldClass = FlowField;

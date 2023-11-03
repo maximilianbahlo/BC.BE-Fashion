@@ -10,7 +10,7 @@ page 5079208 "BET FN Sizes Assigned"
     DataCaptionFields = "Size Run";
     PageType = List;
     SourceTable = "BET FN Sizes Assigned";
-    SourceTableView = SORTING("Size Run", Sequence, Size);
+    SourceTableView = sorting("Size Run", Sequence, Size);
 
     layout
     {

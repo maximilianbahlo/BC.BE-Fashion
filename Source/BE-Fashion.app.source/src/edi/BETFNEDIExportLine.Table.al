@@ -29,38 +29,38 @@ table 5407712 "BET FN EDI Export Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code WHERE("Item No." = field("Item No."));
         }
         field(22; "Vendor Item No."; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
-            TableRelation = Item."No. 2" WHERE("No." = FIELD("Item No."));
+            TableRelation = Item."No. 2" where("No." = field("Item No."));
         }
         field(23; "Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = if ("Item No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."))
+            TableRelation = if ("Item No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."))
             else
-            if ("Item No." = FILTER('')) "BET FN Size Runs Total";
+            if ("Item No." = filter('')) "BET FN Size Runs Total";
         }
         field(24; Size; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(26; Colour; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(27; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -68,8 +68,8 @@ table 5407712 "BET FN EDI Export Line"
         field(28; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
-                                                                                "Colour Code" = FIELD(Colour)));
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
+                                                                                "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
@@ -84,13 +84,13 @@ table 5407712 "BET FN EDI Export Line"
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."),
-                                            "Variant Code" = FIELD("Variant Code"));
+            TableRelation = "BET FN EAN".Code where("Item No." = field("Item No."),
+                                            "Variant Code" = field("Variant Code"));
         }
         field(31; Brand; Code[10])
         {
 
-            CalcFormula = Lookup(Item."BET FN Brand" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."BET FN Brand" where("No." = field("Item No.")));
             Caption = 'Brand Code';
             Editable = false;
             FieldClass = FlowField;
@@ -120,7 +120,7 @@ table 5407712 "BET FN EDI Export Line"
         field(51; "Location Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = FIELD("Location Code")));
             Caption = 'Location Name';
             Editable = false;
             FieldClass = FlowField;

@@ -18,7 +18,7 @@ page 5079412 "BET FN Sales Per Loc And Prd"
     SaveValues = true;
     ShowFilter = true;
     SourceTable = Location;
-    SourceTableView = WHERE("BET FN Active" = CONST(true));
+    SourceTableView = where("BET FN Active" = const(true));
     UsageCategory = None;
 
     layout
@@ -32,7 +32,7 @@ page 5079412 "BET FN Sales Per Loc And Prd"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Branch Filter.';
                     Caption = 'Branch Filter';
-                    TableRelation = Location WHERE("BET FN Active" = CONST(true));
+                    TableRelation = Location where("BET FN Active" = const(true));
 
                     trigger OnValidate()
                     begin

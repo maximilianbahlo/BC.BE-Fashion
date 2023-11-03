@@ -106,7 +106,7 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                 Caption = 'All Tables';
                 ToolTip = 'All Tables.';
                 RunObject = Page "All Objects";
-                RunPageLink = "Object Type" = CONST(Table);
+                RunPageLink = "Object Type" = const(Table);
                 Image = Table;
             }
             action("All Tables2")

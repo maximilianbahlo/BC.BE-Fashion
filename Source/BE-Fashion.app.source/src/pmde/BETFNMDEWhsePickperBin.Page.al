@@ -7,7 +7,7 @@ page 5407691 "BET FN MDE Whse Pick per Bin"
     Caption = 'Warehouse Pick per Bin';
     Editable = false;
     SourceTable = "Warehouse Activity Line";
-    SourceTableView = SORTING("Activity Type", "No.", "Sorting Sequence No.");
+    SourceTableView = sorting("Activity Type", "No.", "Sorting Sequence No.");
     UsageCategory = None;
 
     layout

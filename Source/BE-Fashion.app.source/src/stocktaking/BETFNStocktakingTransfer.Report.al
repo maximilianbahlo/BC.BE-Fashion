@@ -28,7 +28,7 @@ report 5079354 "BET FN Stocktaking Transfer"
                     {
                         ApplicationArea = All;
                         Caption = 'Journal Template Name';
-                        TableRelation = "Item Journal Template".Name WHERE(Type = CONST("Phys. Inventory"));
+                        TableRelation = "Item Journal Template".Name where(Type = const("Phys. Inventory"));
                         ToolTip = 'Specifies the Journal Template Name.';
                     }
                     field(JournalBatchName; JournalBatchName_G)

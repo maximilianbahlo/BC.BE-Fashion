@@ -122,7 +122,7 @@ page 5407562 "BET FN Mobile Contact Card"
                         Editable = false;
                         ShowCaption = false;
                         Style = StrongAccent;
-                        StyleExpr = TRUE;
+                        StyleExpr = true;
                         ToolTip = 'Specifies the contact''s address on your preferred map website.';
 
                         trigger OnDrillDown()
@@ -183,14 +183,14 @@ page 5407562 "BET FN Mobile Contact Card"
             {
                 ApplicationArea = RelationshipMgmt;
                 Caption = 'History';
-                SubPageLink = "Contact Company No." = FIELD("Company No."),
-                                "Contact No." = FIELD("No.");
+                SubPageLink = "Contact Company No." = field("Company No."),
+                                "Contact No." = field("No.");
             }
             part("Profile Questionnaire"; "Contact Card Subform")
             {
                 ApplicationArea = RelationshipMgmt;
                 Caption = 'Profile Questionnaire';
-                SubPageLink = "Contact No." = FIELD("No.");
+                SubPageLink = "Contact No." = field("No.");
             }
             part("Help And Chart Wrapper"; "Help And Chart Wrapper")
             {

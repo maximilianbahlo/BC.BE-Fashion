@@ -64,14 +64,14 @@ table 5079239 "BET FN Agent"
         {
             DataClassification = CustomerContent;
             Caption = 'Assigned No.';
-            TableRelation = if ("Accounting Type" = CONST("Purchase Invoice")) Vendor
+            TableRelation = if ("Accounting Type" = const("Purchase Invoice")) Vendor
             else
-            if ("Accounting Type" = CONST("Sales Credit Memo")) Customer;
+            if ("Accounting Type" = const("Sales Credit Memo")) Customer;
         }
         field(9; "No. of Sub Agents"; Integer)
         {
 
-            CalcFormula = Count("BET FN Agents Assigned" WHERE("Main Agent No." = FIELD(Code)));
+            CalcFormula = Count("BET FN Agents Assigned" WHERE("Main Agent No." = field(Code)));
             Caption = 'No. of Sub Agents';
             Editable = false;
             FieldClass = FlowField;

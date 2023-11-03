@@ -1313,8 +1313,8 @@ page 5232667 "BET FN Generic Matrix"
         MasterDataStyleTxt: Text;
         StyleTxt: Text;
         IsEditable: Boolean;
-        SizeCaptionArray: Array[40] of Text[50];
-        SizeSelectionCaptionArray: Array[40] of Text[50];
+        SizeCaptionArray: array[40] of Text[50];
+        SizeSelectionCaptionArray: array[40] of Text[50];
 
         isVisibleField01: boolean;
         isVisibleField02: boolean;

@@ -72,19 +72,19 @@ table 5079308 "BET FN Posting Order Cor Hdr"
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Sale));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
         }
         field(12; "From Order No."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'From Order No.';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Sales Header"."No." where("Document Type" = CONST(Order));
         }
         field(13; "To Order No."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'To Order No.';
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order));
+            TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
         }
         field(15; "Customer Filter"; Code[100])
         {
@@ -145,7 +145,7 @@ table 5079308 "BET FN Posting Order Cor Hdr"
         field(47; "Cancel Reason Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Cancel Reason".Description WHERE(Code = FIELD("Cancel Reason Code")));
+            CalcFormula = lookup("BET FN Cancel Reason".Description where(Code = field("Cancel Reason Code")));
             Caption = 'Cancel Reason Description';
             Editable = false;
             FieldClass = FlowField;
@@ -155,7 +155,7 @@ table 5079308 "BET FN Posting Order Cor Hdr"
         {
 
             BlankZero = true;
-            CalcFormula = Count("BET FN Posting Order Cor Ent" WHERE("Posted Corr. Document No." = FIELD("No.")));
+            CalcFormula = count("BET FN Posting Order Cor Ent" where("Posted Corr. Document No." = field("No.")));
             Caption = 'No. of Correction Entries';
             Editable = false;
             FieldClass = FlowField;

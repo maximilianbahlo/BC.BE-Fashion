@@ -74,15 +74,15 @@ page 5232717 "BET FN Picking Proposal"
             part(PickingProposalCustOrderSub; "BET FN PickgPrpsl CustOrd Subp")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
-                SubPageView = SORTING("Document No.");
+                SubPageLink = "Document No." = field("No.");
+                SubPageView = sorting("Document No.");
                 Visible = CustOrderVisible_G;
             }
             part(PickingProposalOrderSub; "BET FN Pickg Prpsl Order Subp")
             {
                 ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
-                SubPageView = SORTING("Document No.");
+                SubPageLink = "Document No." = field("No.");
+                SubPageView = sorting("Document No.");
                 Visible = OrderVisible_G;
             }
             group(Information)
@@ -116,7 +116,7 @@ page 5232717 "BET FN Picking Proposal"
             part(Control5079204; "BET FN Picking Proposal Dtls")
             {
                 ApplicationArea = All;
-                SubPageLink = "No." = FIELD("No.");
+                SubPageLink = "No." = field("No.");
             }
             systempart(Control5079203; Links)
             {
@@ -145,7 +145,7 @@ page 5232717 "BET FN Picking Proposal"
                     Tooltip = 'Statistics';
                     Image = Statistics;
                     RunObject = Page "BET FN Picking Proposal Stats";
-                    RunPageLink = "No." = FIELD("No.");
+                    RunPageLink = "No." = field("No.");
                     ShortCutKey = 'F7';
                 }
                 separator(Action1140032)
@@ -158,7 +158,7 @@ page 5232717 "BET FN Picking Proposal"
                     Tooltip = 'Whse. Shipments';
                     Image = View;
                     RunObject = Page "Warehouse Shipment List";
-                    RunPageLink = "BET FN Allocation Document No" = FIELD("No.");
+                    RunPageLink = "BET FN Allocation Document No" = field("No.");
                 }
             }
         }
@@ -176,7 +176,7 @@ page 5232717 "BET FN Picking Proposal"
                     Visible = false;
                     Enabled = false;
                     RunObject = Page "BET FN Pickg Prpsl Item Presel";
-                    RunPageLink = "Picking Proposal No." = FIELD("No.");
+                    RunPageLink = "Picking Proposal No." = field("No.");
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22616 Pending removal - action will be replaced by new action Pick. Prop. Preselection';
                     ObsoleteTag = '21.3';
@@ -188,7 +188,7 @@ page 5232717 "BET FN Picking Proposal"
                     Tooltip = 'Picking Proposal Preselection';
                     Image = PostedInventoryPick;
                     RunObject = Page "BET FN Pickg Prpsl Item Presel";
-                    RunPageLink = "Picking Proposal No." = FIELD("No.");
+                    RunPageLink = "Picking Proposal No." = field("No.");
                 }
                 action("Set Filters")
                 {

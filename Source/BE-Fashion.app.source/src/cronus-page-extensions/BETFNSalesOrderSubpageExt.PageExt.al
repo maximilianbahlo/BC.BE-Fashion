@@ -318,10 +318,10 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 Tooltip = 'Commission Lines';
                 Image = WageLines;
                 RunObject = Page "BET FN Document Commission Lns";
-                RunPageLink = Type = CONST(Sale),
-                                    "Document Type" = FIELD("Document Type"),
-                                    "Document No." = FIELD("Document No."),
-                                    "Document Line No." = FIELD("Line No.");
+                RunPageLink = Type = const(Sale),
+                                    "Document Type" = field("Document Type"),
+                                    "Document No." = field("Document No."),
+                                    "Document Line No." = field("Line No.");
                 RunPageMode = View;
             }
             action("BET FN Select Item Substitution")

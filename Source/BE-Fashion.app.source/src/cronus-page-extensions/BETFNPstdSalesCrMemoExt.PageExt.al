@@ -48,7 +48,7 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
                     Tooltip = 'E - Mail Entries';
                     Image = Entries;
                     RunObject = Page "BET FN Email Document Entries";
-                    RunPageLink = "Source Type" = CONST(114), "Source SystemId" = field(SystemId);
+                    RunPageLink = "Source Type" = const(114), "Source SystemId" = field(SystemId);
                 }
             }
             group("BET FN EDI")
@@ -62,10 +62,10 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
                     Description = 'FN EDI';
                     Image = List;
                     RunObject = Page "BET FN EDI Export Handler List";
-                    RunPageLink = "Source Type" = CONST(114),
-                                  "Source Subtype" = CONST(0),
-                                  "Source No." = FIELD("No.");
-                    RunPageView = SORTING("Entry No.");
+                    RunPageLink = "Source Type" = const(114),
+                                  "Source Subtype" = const(0),
+                                  "Source No." = field("No.");
+                    RunPageView = sorting("Entry No.");
                 }
             }
         }
@@ -101,8 +101,8 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
                 Tooltip = 'Show the assigned emails for this document.';
                 Image = Email;
                 RunObject = Page "BET FN Email Document Entries";
-                RunPageLink = "Source Type" = CONST(114),
-                              "Source SystemId" = FIELD(SystemId);
+                RunPageLink = "Source Type" = const(114),
+                              "Source SystemId" = field(SystemId);
             }
         }
         addfirst(Category_Process)
