@@ -180,7 +180,9 @@ report 5407805 "BET FN Transfer Receipt Barc"
                     {
                         DataItemLink = "Document No." = field("No.");
                         DataItemLinkReference = "Transfer Receipt Header";
+#pragma warning disable AL0254
                         DataItemTableView = sorting("Item Category Code");
+#pragma warning restore AL0254
                         column(ItemCat_CaptionLbl_TransferReceiptLine1; ItemCat_CaptionLbl)
                         {
                         }

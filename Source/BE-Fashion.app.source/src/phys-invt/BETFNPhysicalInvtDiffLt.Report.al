@@ -18,7 +18,10 @@ report 5079375 "BET FN Physical Invt Diff Lt"
     {
         dataitem("Item Journal Line"; "Item Journal Line")
         {
+
+#pragma warning disable AL0254            
             DataItemTableView = sorting("Journal Template Name", "Journal Batch Name", "Item Category Code", "Location Code") where("Phys. Inventory" = const(true));
+#pragma warning restore AL0254
             RequestFilterFields = "Item Category Code";
             column(COMPANYNAME; CompanyName())
             {

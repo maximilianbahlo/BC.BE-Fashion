@@ -75,7 +75,9 @@ report 5079373 "BET FN Commission List SalePn"
             dataitem("Value Entry"; "Value Entry")
             {
                 DataItemLink = "Salespers./Purch. Code" = field(Code);
+#pragma warning disable AL0254
                 DataItemTableView = sorting("Salespers./Purch. Code") where("Item Ledger Entry Type" = const(Sale));
+#pragma warning restore AL0254
                 column(Value_Entry__Posting_Date_; "Posting Date")
                 {
                 }
