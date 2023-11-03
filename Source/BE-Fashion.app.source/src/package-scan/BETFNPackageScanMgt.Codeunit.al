@@ -448,7 +448,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
                 if (SalesHeader."BET FN Sales Channel Code" <> '') then
                     BETFNSalesChannel.Get(SalesHeader."BET FN Sales Channel Code");
 
-            if not BETFNSalesChannel."Send E-Mails from BC" then
+            if not BETFNSalesChannel."Send Mails from BC" then
                 exit;
         end;
 

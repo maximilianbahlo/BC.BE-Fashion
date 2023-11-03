@@ -56,7 +56,7 @@ page 5232573 "BET FN Sales Channels"
                     ToolTip = 'Specifies the Shipping Agent Code to use when creating Sales Orders via this Sales Channel.';
                     ApplicationArea = All;
                 }
-                field("Send E-Mails from BC"; Rec."Send E-Mails from BC")
+                field("Send Mails from BC"; Rec."Send Mails from BC")
                 {
                     ToolTip = 'Specifies whether to send emails directly from Business Central.';
                     ApplicationArea = All;

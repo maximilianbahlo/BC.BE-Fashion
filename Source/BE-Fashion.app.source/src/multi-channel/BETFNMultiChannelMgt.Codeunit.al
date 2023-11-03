@@ -266,7 +266,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
             if (SalesHeader."BET FN Sales Channel Code" <> '') then
                 BETFNSalesChannel.Get(SalesHeader."BET FN Sales Channel Code");
 
-        if not (BETFNSalesChannel."Send E-Mails from BC" or ManualCall) then
+        if not (BETFNSalesChannel."Send Mails from BC" or ManualCall) then
             exit;
 
         if ManualCall then begin
@@ -310,7 +310,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
         if (SalesHeader."BET FN Sales Channel Code" <> '') then
             BETFNSalesChannel.Get(SalesHeader."BET FN Sales Channel Code");
 
-        if not (BETFNSalesChannel."Send E-Mails from BC" or ManualCall) then
+        if not (BETFNSalesChannel."Send Mails from BC" or ManualCall) then
             exit;
 
         if ManualCall then begin
