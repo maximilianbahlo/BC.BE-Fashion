@@ -15,8 +15,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     var
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
         BETFNEDISetup: Record "BET FN EDI Setup";
-        RecordVariant: Variant;
         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+        RecordVariant: Variant;
     begin
         //BatchProcessInDESADV(INDESADVHeader_LT, true);
         BETFNEDISetup.Get();
@@ -284,7 +284,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     procedure CheckINDESADV(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"): Boolean
     var
         INDESADVLine_LT: Record "BET FN IN DESADV Line";
-        WhseReceiptHeader_LT: Record "Warehouse Receipt Header";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
@@ -296,10 +296,10 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         ErrorText_L: Text;
         HasAtLeastOneError_L: Boolean;
         NoLinesFoundErr: Label 'No lines found';
-        ErrorInLineErr: Label 'Error in line %1', Comment = '%1';
+        ErrorInLineErr: Label 'Error in line %1', Comment = '%1: line number';
         XForDeliveryReceiptNoAlreadyExistingErr: Label '%1 for Delivery Rcpt. No. %2 already exists. Document No.: %3.', Comment = '%1 %2 %3';
         CheckLinesLbl: Label 'Check Lines: ';
-        FieldIsEmptyErr: Label 'Field %1 is empty.', Comment = '%1';
+        FieldIsEmptyErr: Label 'Field %1 is empty.', Comment = '%1: field name';
     begin
         //Neue Funktion zur Überprüfung der DESADV
         INDESADVHeader_PT."Has Error" := false;
@@ -393,14 +393,14 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
         if not INDESADVHeader_PT."Document created" then begin
             //Prüfung, ob Wareneingang bereits existiert...
-            WhseReceiptHeader_LT.Reset();
-            WhseReceiptHeader_LT.SetRange("BET FN Vendor No", INDESADVHeader_PT."Buy-from Vendor No.");
-            WhseReceiptHeader_LT.SetRange("Vendor Shipment No.", INDESADVHeader_PT."Delivery Receipt No. (int.)");
-            if WhseReceiptHeader_LT.FindFirst() then begin
+            WarehouseReceiptHeader.Reset();
+            WarehouseReceiptHeader.SetRange("BET FN Vendor No", INDESADVHeader_PT."Buy-from Vendor No.");
+            WarehouseReceiptHeader.SetRange("Vendor Shipment No.", INDESADVHeader_PT."Delivery Receipt No. (int.)");
+            if WarehouseReceiptHeader.FindFirst() then begin
                 INDESADVHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Header", INDESADVHeader_PT."No.", 0,
                                                     EDIErrorCodesSetup_LT."IN DESADV Existing Whse. Rcpt.",
-                                                    StrSubstNo(XForDeliveryReceiptNoAlreadyExistingErr, WhseReceiptHeader_LT.TableCaption(), INDESADVHeader_PT."Delivery Receipt No. (int.)", WhseReceiptHeader_LT."No."), INDESADVHeader_PT.FieldCaption("Delivery Receipt No. (int.)"));
+                                                    StrSubstNo(XForDeliveryReceiptNoAlreadyExistingErr, WarehouseReceiptHeader.TableCaption(), INDESADVHeader_PT."Delivery Receipt No. (int.)", WarehouseReceiptHeader."No."), INDESADVHeader_PT.FieldCaption("Delivery Receipt No. (int.)"));
             end;
 
             //Prüfung, ob geb. Wareneingang bereits existiert...
@@ -1105,7 +1105,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     procedure CreateWhseReceipts(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line")
     var
         TempINDESADVLine_LTT: Record "BET FN IN DESADV Line" temporary;
-        WhseRqst_LT: Record "Warehouse Request";
+        WarehouseRequest: Record "Warehouse Request";
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         GetSourceDocuments_LR: Report "Get Source Documents";
         BETFNSkipWhseRcptLineCr: Codeunit "BET FN Skip Whse Rcpt Line Cr";
@@ -1122,28 +1122,28 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                     Clear(GetSourceDocuments_LR);
 
                     //Suchen des Whse. Requests....
-                    WhseRqst_LT.Reset();
-                    WhseRqst_LT.SetRange(Type, WhseRqst_LT.Type::Inbound);
+                    WarehouseRequest.Reset();
+                    WarehouseRequest.SetRange(Type, WarehouseRequest.Type::Inbound);
 
                     //Herkunftstypen definieren, EK-Bestellzeile + EK-Bestellung + EK-Bestellnr...
-                    WhseRqst_LT.SetRange("Source Type", Database::"Purchase Line");
-                    WhseRqst_LT.SetRange("Source Subtype", 1);
-                    WhseRqst_LT.SetRange("Source No.", INDESADVLine_PT."Purchase Order No. (int.)");
+                    WarehouseRequest.SetRange("Source Type", Database::"Purchase Line");
+                    WarehouseRequest.SetRange("Source Subtype", 1);
+                    WarehouseRequest.SetRange("Source No.", INDESADVLine_PT."Purchase Order No. (int.)");
 
-                    WhseRqst_LT.SetRange("Location Code", INDESADVLine_PT."Location Code (internal)");
-                    WhseRqst_LT.SetRange("Document Status", WhseRqst_LT."Document Status"::Released);
-                    WhseRqst_LT.SetRange("Completely Handled", false);
+                    WarehouseRequest.SetRange("Location Code", INDESADVLine_PT."Location Code (internal)");
+                    WarehouseRequest.SetRange("Document Status", WarehouseRequest."Document Status"::Released);
+                    WarehouseRequest.SetRange("Completely Handled", false);
 
-                    WhseRqst_LT.SetRange("Destination Type", WhseRqst_LT."Destination Type"::Vendor);
-                    WhseRqst_LT.SetRange("Destination No.", INDESADVLine_PT."Vendor No. (int.)");
+                    WarehouseRequest.SetRange("Destination Type", WarehouseRequest."Destination Type"::Vendor);
+                    WarehouseRequest.SetRange("Destination No.", INDESADVLine_PT."Vendor No. (int.)");
 
-                    WhseRqst_LT.FindFirst();
+                    WarehouseRequest.FindFirst();
 
 
                     //Erstellung des WE-Kopfes mit Funktion aus Report 5753 + Holen des WE-Kopfes....
                     Clear(GetSourceDocuments_LR);
                     GetSourceDocuments_LR.UseRequestPage(false);
-                    GetSourceDocuments_LR.SetTableView(WhseRqst_LT);
+                    GetSourceDocuments_LR.SetTableView(WarehouseRequest);
                     GetSourceDocuments_LR.SetHideDialog(true);
                     GetSourceDocuments_LR.SetSuppressCommit(true);
 
@@ -1241,7 +1241,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
-        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt Ex";
+        BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
     begin
         //zugehörige Wareneingänge aus IN DESADV evtl. buchen,
         //siehe Einstellung EDI Partner Code
@@ -1258,12 +1258,12 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
             if WarehouseReceiptHeader_LT.FindSet() then
                 repeat
 
-                    Clear(WhsePostReceiptFN_LC);
+                    Clear(BETFNWarehousePostRcptEx);
                     WarehouseReceiptLine_LT.Reset();
                     WarehouseReceiptLine_LT.SetRange("No.", WarehouseReceiptHeader_LT."No.");
                     if WarehouseReceiptLine_LT.FindSet() then
                         // !ToDo WhsePostReceipt_LC.IsCalledFromDESADVPosting(true);    // wenn keine Scannzeilen vorhanden sind, dann hiermit keine Rückfrage ob gebucht werden soll --> analog IC Posting
-                        WhsePostReceiptFN_LC.Run(WarehouseReceiptLine_LT);
+                        BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine_LT);
                 until WarehouseReceiptHeader_LT.Next() = 0;
         end else
             OnAfterImportINDESADVWithoutWhseRecPosting(INDESADVHeader_PT);
@@ -1309,22 +1309,22 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         end;
     end;
 
-    procedure UpdateDESADV_FN(var WhseRcptHeader: Record "Warehouse Receipt Header")
+    procedure UpdateDESADV_FN(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     var
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
     begin
         // Zugehörige DESADV aktualisieren
-        if (WhseRcptHeader."BET FN Source Type" = Database::"BET FN IN DESADV Header") and (WhseRcptHeader."BET FN Source No" <> '') then begin
+        if (WarehouseReceiptHeader."BET FN Source Type" = Database::"BET FN IN DESADV Header") and (WarehouseReceiptHeader."BET FN Source No" <> '') then begin
             INDESADVHeader_LT.LockTable();
-            if INDESADVHeader_LT.Get(WhseRcptHeader."BET FN Source No") then begin
-                INDESADVHeader_LT."Posted Document No." := WhseRcptHeader."Last Receiving No.";
+            if INDESADVHeader_LT.Get(WarehouseReceiptHeader."BET FN Source No") then begin
+                INDESADVHeader_LT."Posted Document No." := WarehouseReceiptHeader."Last Receiving No.";
                 INDESADVHeader_LT.Modify();
 
                 WarehouseReceiptHeader_LT.Reset();
-                WarehouseReceiptHeader_LT.SetFilter("No.", '<>%1', WhseRcptHeader."No.");
+                WarehouseReceiptHeader_LT.SetFilter("No.", '<>%1', WarehouseReceiptHeader."No.");
                 WarehouseReceiptHeader_LT.SetRange("BET FN Source Type", Database::"BET FN IN DESADV Header");
-                WarehouseReceiptHeader_LT.SetRange("BET FN Source No", WhseRcptHeader."BET FN Source No");
+                WarehouseReceiptHeader_LT.SetRange("BET FN Source No", WarehouseReceiptHeader."BET FN Source No");
                 if WarehouseReceiptHeader_LT.IsEmpty() then
                     INDESADVHeader_LT.Delete(true);
 
@@ -1343,6 +1343,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                 INDESADVHeader_LT."Document created" := false;
                 INDESADVHeader_LT."Document No." := '';
                 INDESADVHeader_LT."Document Creation Date" := 0D;
+                INDESADVHeader_LT."Document Creation Time" := 0T;
                 INDESADVHeader_LT.Modify();
             end;
     end;
