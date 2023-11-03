@@ -1266,14 +1266,14 @@ codeunit 5079459 "BET FN EDI Mgt"
         Token_L: Text[250];
     begin
         if StrPos(Line_P, Separator_P) <> 0 then begin
-            Token_L := CopyStr(Line_P, 1, StrPos(Line_P, Separator_P) - StrLen(Separator_P));
-            Line_P := CopyStr(Line_P, StrPos(Line_P, Separator_P) + StrLen(Separator_P));
+            Token_L := CopyStr(CopyStr(Line_P, 1, StrPos(Line_P, Separator_P) - StrLen(Separator_P)), 1, MaxStrLen(Token_L));
+            Line_P := CopyStr(CopyStr(Line_P, StrPos(Line_P, Separator_P) + StrLen(Separator_P)), 1, MaxStrLen(Line_P));
         end else
             if StrLen(Line_P) > 0 then begin
-                Token_L := Line_P;
+                Token_L := CopyStr(Line_P, 1, MaxStrLen(Token_L));
                 Line_P := '';
             end else
-                Token_L := ''; // für fehlender Inhalt
+                Token_L := ''; // for missing content
         exit(Token_L);
     end;
 

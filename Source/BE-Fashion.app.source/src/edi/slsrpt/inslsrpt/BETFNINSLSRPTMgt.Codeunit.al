@@ -88,7 +88,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                     EDIMgt_LC.RemoveBOM(Line_L);
                 // ...BEDAV CZ 14.03.16
 
-                RecordKey_L := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                RecordKey_L := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(RecordKey_L));
 
                 if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyHeader_L)) or
@@ -112,11 +112,11 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                             INSLSRPTHeaderBuffer_LT."Event No." := EDIEventJournal_LT."Event No.";
 
                             INSLSRPTHeaderBuffer_LT."Record Key" := RecordKey_L;
-                            INSLSRPTHeaderBuffer_LT."Message Name" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTHeaderBuffer_LT."Message Version" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTHeaderBuffer_LT."Message Release" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTHeaderBuffer_LT."ID Receiver" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTHeaderBuffer_LT."ID Sender" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTHeaderBuffer_LT."Message Name" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeaderBuffer_LT."Message Name"));
+                            INSLSRPTHeaderBuffer_LT."Message Version" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeaderBuffer_LT."Message Version"));
+                            INSLSRPTHeaderBuffer_LT."Message Release" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeaderBuffer_LT."Message Release"));
+                            INSLSRPTHeaderBuffer_LT."ID Receiver" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeaderBuffer_LT."ID Receiver"));
+                            INSLSRPTHeaderBuffer_LT."ID Sender" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeaderBuffer_LT."ID Sender"));
                         end;
                     ConstKeyHeader_L:
                         begin
@@ -132,14 +132,14 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                             NextLineNo_L := 10000;
 
                             INSLSRPTHeader_LT."Record Key 2" := RecordKey_L;
-                            INSLSRPTHeader_LT."Salesreport No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTHeader_LT."Document Date" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTHeader_LT."Sales Period Beginning" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTHeader_LT."Sales Period End" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTHeader_LT."GLN Sender/Seller" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTHeader_LT."GLN Receiver/Supplier" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTHeader_LT."Currency Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTHeader_LT."Purchasing Department" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTHeader_LT."Salesreport No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeader_LT."Salesreport No."));
+                            INSLSRPTHeader_LT."Document Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeader_LT."Document Date"));
+                            INSLSRPTHeader_LT."Sales Period Beginning" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeader_LT."Sales Period Beginning"));
+                            INSLSRPTHeader_LT."Sales Period End" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeader_LT."Sales Period End"));
+                            INSLSRPTHeader_LT."GLN Sender/Seller" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeader_LT."GLN Sender/Seller"));
+                            INSLSRPTHeader_LT."GLN Receiver/Supplier" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeader_LT."GLN Receiver/Supplier"));
+                            INSLSRPTHeader_LT."Currency Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeader_LT."Currency Code"));
+                            INSLSRPTHeader_LT."Purchasing Department" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeader_LT."Purchasing Department"));
                             INSLSRPTHeader_LT.Modify();
                         end;
                     ConstKeyLine_L:
@@ -150,24 +150,24 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                             NextLineNo_L := NextLineNo_L + 10000;
 
                             INSLSRPTLine_LT."Record Key" := RecordKey_L;
-                            INSLSRPTLine_LT."GLN Point of Sale" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTLine_LT."Sales Period Beginning" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTLine_LT."Sales Period End" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTLine_LT."Position No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTLine_LT.EAN := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTLine_LT."Vendor Item No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTLine_LT."Customer Item No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTLine_LT.Size := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTLine_LT.Colour := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTLine_LT."Colour Description" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTLine_LT."Sales Quantity" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTLine_LT."Unit of Measure" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTLine_LT."Realized Sales Price" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTLine_LT."Original Sales Price" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTLine_LT."Sales Slip No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTLine_LT."Time (Sales Slip)" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTLine_LT."Customer No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            INSLSRPTLine_LT."Reduction Type" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            INSLSRPTLine_LT."GLN Point of Sale" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."GLN Point of Sale"));
+                            INSLSRPTLine_LT."Sales Period Beginning" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."Sales Period Beginning"));
+                            INSLSRPTLine_LT."Sales Period End" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."Sales Period End"));
+                            INSLSRPTLine_LT."Position No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."Position No."));
+                            INSLSRPTLine_LT.EAN := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT.EAN));
+                            INSLSRPTLine_LT."Vendor Item No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."Vendor Item No."));
+                            INSLSRPTLine_LT."Customer Item No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."Customer Item No."));
+                            INSLSRPTLine_LT.Size := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT.Size));
+                            INSLSRPTLine_LT.Colour := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT.Colour));
+                            INSLSRPTLine_LT."Colour Description" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."Colour Description"));
+                            INSLSRPTLine_LT."Sales Quantity" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."Sales Quantity"));
+                            INSLSRPTLine_LT."Unit of Measure" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."Unit of Measure"));
+                            INSLSRPTLine_LT."Realized Sales Price" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."Realized Sales Price"));
+                            INSLSRPTLine_LT."Original Sales Price" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."Original Sales Price"));
+                            INSLSRPTLine_LT."Sales Slip No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."Sales Slip No."));
+                            INSLSRPTLine_LT."Time (Sales Slip)" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."Time (Sales Slip)"));
+                            INSLSRPTLine_LT."Customer No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."Customer No."));
+                            INSLSRPTLine_LT."Reduction Type" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."Reduction Type"));
                             INSLSRPTLine_LT."Origin EAN" := INSLSRPTLine_LT.EAN;
                             INSLSRPTLine_LT.Insert();
                         end;

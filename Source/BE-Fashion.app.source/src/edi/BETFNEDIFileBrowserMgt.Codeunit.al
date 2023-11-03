@@ -126,9 +126,9 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
 
             BETFNEDIFileBrowser."File Name" := BETFNEDIStorage.GetFileName(FullFileName);
             BETFNEDIFileBrowser."Full File Name" := FullFileName;
-            BETFNEDIFileBrowser."Record Key" := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+            BETFNEDIFileBrowser."Record Key" := CopyStr(BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."Record Key"));
             if CopyStr(BETFNEDIFileBrowser."Record Key", 1, 3) = 'BTE' then begin
-                BETFNEDIFileBrowser."Message Name" := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+                BETFNEDIFileBrowser."Message Name" := CopyStr(BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."Message Name"));
 
                 if BETFNEDIFileBrowser."Message Name" in
                   [BETFNEDISetup."ORDERS Message name", BETFNEDISetup."SLSRPT Message name", BETFNEDISetup."INVRPT Message name"]
@@ -137,8 +137,8 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                     StringBuffer := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
                 end;
 
-                BETFNEDIFileBrowser."ID Receiver" := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
-                BETFNEDIFileBrowser."ID Sender" := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+                BETFNEDIFileBrowser."ID Receiver" := CopyStr(BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Receiver"));
+                BETFNEDIFileBrowser."ID Sender" := CopyStr(BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Sender"));
 
                 BETFNEDIFileBrowser."For Current Company" := (BETFNEDIFileBrowser."ID Receiver" = BETFNEDIMgt.GetGLN(5, '', '', '', ErrorText));    // Fashion CZ 23.05.16
 
@@ -190,9 +190,9 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
 
             BETFNEDIFileBrowser."File Name" := BETFNEDIStorage.GetFileName(FullFileName);
             BETFNEDIFileBrowser."Full File Name" := FullFileName;
-            BETFNEDIFileBrowser."Record Key" := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+            BETFNEDIFileBrowser."Record Key" := CopyStr(BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."Record Key"));
             if CopyStr(BETFNEDIFileBrowser."Record Key", 1, 3) = 'BTE' then begin
-                BETFNEDIFileBrowser."Message Name" := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+                BETFNEDIFileBrowser."Message Name" := CopyStr(BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."Message Name"));
 
                 if BETFNEDIFileBrowser."Message Name" in
                   [BETFNEDISetup."ORDERS Message name", BETFNEDISetup."SLSRPT Message name", BETFNEDISetup."INVRPT Message name"]
@@ -201,8 +201,8 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                     StringBuffer := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
                 end;
 
-                BETFNEDIFileBrowser."ID Receiver" := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
-                BETFNEDIFileBrowser."ID Sender" := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+                BETFNEDIFileBrowser."ID Receiver" := CopyStr(BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Receiver"));
+                BETFNEDIFileBrowser."ID Sender" := CopyStr(BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Sender"));
 
                 BETFNEDIFileBrowser."For Current Company" := (BETFNEDIFileBrowser."ID Receiver" = BETFNEDIMgt.GetGLN(5, '', '', '', ErrorText));    // Fashion CZ 23.05.16
 
