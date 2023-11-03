@@ -223,12 +223,14 @@ page 5079321 "BET FN Label Print Job"
             {
                 Caption = 'Process';
 
+#pragma warning disable AL0432
                 actionref(Freigeben_Promoted; Freigeben)
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22614 Pending removal - action will be replaced by new action Release';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref(Release_Promoted; Release)
                 {
                 }

@@ -57,7 +57,9 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
 
             trigger OnValidate()
             begin
+#pragma warning disable AL0432
                 CheckPercentage(true);
+#pragma warning restore AL0432
             end;
         }
         field(1009; Dummy; Boolean)
@@ -69,12 +71,14 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
 
     keys
     {
+#pragma warning disable AL0432
         key(Key1; "Planning Document No.", "Planning Document Level", "Index Code")
         {
             Clustered = true;
             MaintainSIFTIndex = false;
             SumIndexFields = Weight;
         }
+#pragma warning restore AL0432
     }
 
     fieldgroups
@@ -85,7 +89,7 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
     begin
         TestField("Index Code");
     end;
-    
+
     [Obsolete('Pending removal', '22.3')]
     procedure CheckPercentage(UseRecWeight_P: Boolean)
     var

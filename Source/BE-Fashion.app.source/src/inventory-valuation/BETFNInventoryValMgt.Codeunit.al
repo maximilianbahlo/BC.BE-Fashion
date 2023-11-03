@@ -175,8 +175,9 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         if IndividualLevelFound_L then begin
             if (InvValualtionIndividualLevel_LT."Depreciation Pctg" <> InvValuationLine_PT."Depreciation Pctg") and not IndividualLevelExceeded_L then begin
                 IsHandled := false;
+#pragma warning disable AL0432
                 OnBeforeValidateDepriciationPercentIndividualLevel(InvValuation_PT, InvValuationLevel_LT, InvValuationLine_PT, IsHandled);
-
+#pragma warning restore AL0432
                 if not IsHandled then begin
                     IsHandled := false;
                     OnBeforeValidateDepriciationPercentIndividualLevelEx(InvValuation_PT, InvValualtionIndividualLevel_LT, InvValuationLine_PT, IsHandled);

@@ -387,6 +387,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         DefaultValue_L: Decimal;
         RefRecNotFoundErr: Label 'Ref.-Record not found';
     begin
+#pragma warning disable AL0432
         PlanViewSum_LT.Init();
         //### Datum (View) --> kein Datum (Cube)
 
@@ -895,6 +896,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
             PlanCube_RT.Modify();
             if RefCube_RT.Next() = 0 then;
         end;
+#pragma warning restore AL0432
     end;
 
     procedure CalcTotalsPlan(PlanCube_PT: Record "BET FN Planning Value Cube"; PlanDoc_PT: Record "BET FN Planning Document"; PlanView_PT: Record "BET FN Planning View"; var Sum_Array_R: array[30] of Decimal)
@@ -1218,6 +1220,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         PlanCubePrev_LT: Record "BET FN Planning Value Cube";
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
     begin
+#pragma warning disable AL0432
         //### Ist-Zeilen bei Einkaufsplanungen nicht neu berechnen:
         if PlanDoc_LT.Get(PlanCube_RT."Planning Document No.") and
            (PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Control Document") and
@@ -1477,6 +1480,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
 
         PlanCube_RT."Time-Stamp" := datetime_P;
         PlanCube_RT.Modify();
+#pragma warning restore AL0432
     end;
 
     procedure DistributePlanFixed(var PlanCube_RT: Record "BET FN Planning Value Cube"; PlanView_PT: Record "BET FN Planning View"; lines_P: Integer; datetime_P: DateTime; NoOfDateRecords_P: Integer; SumArrayDelta_P: array[30] of Decimal; SumArrayDistr_P: array[30] of Decimal)
@@ -1485,6 +1489,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         PlanViewSum_LT: Record "BET FN Planning View";
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
     begin
+#pragma warning disable AL0432
         //### BEDAV LINK 120502_2...
 
         //### Ist-Zeilen bei Einkaufsplanungen nicht neu berechnen:
@@ -1685,6 +1690,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         PlanCube_RT.Modify();
 
         //### ...BEDAV LINK 120502_2
+#pragma warning restore AL0432
     end;
 
     procedure CalcInitialTopDown(PlanDoc_PT: Record "BET FN Planning Document")

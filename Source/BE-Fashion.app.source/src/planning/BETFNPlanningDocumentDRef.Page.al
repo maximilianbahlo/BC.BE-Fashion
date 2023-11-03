@@ -37,6 +37,7 @@ page 5138642 "BET FN Planning Document D Ref"
                     Tooltip = 'Specifies the Reference Date.';
                     Editable = false;
                 }
+#pragma warning disable AL0432
                 field(Weight; Rec.Weight)
                 {
                     ApplicationArea = All;
@@ -47,6 +48,8 @@ page 5138642 "BET FN Planning Document D Ref"
                         CurrPage.Update();
                     end;
                 }
+#pragma warning restore AL0432
+#pragma warning disable AL0432
                 field(Percentage; Rec.Percentage)
                 {
                     ApplicationArea = All;
@@ -58,6 +61,7 @@ page 5138642 "BET FN Planning Document D Ref"
                         CurrPage.Update();
                     end;
                 }
+#pragma warning restore AL0432
             }
         }
     }

@@ -163,12 +163,14 @@ page 5232724 "BET FN Pickg Prpsl Item Presel"
             {
                 Caption = 'Process';
 
+#pragma warning disable AL0432
                 actionref("Geb. Wareneingang holen_Promoted"; "Geb. Wareneingang holen")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22615 Pending removal - action will be replaced by new action Get Posted Whse. Receipt';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("Get Posted Whse. Receipt_Promoted"; "Get Posted Whse. Receipt")
                 {
                 }

@@ -2,6 +2,7 @@
 /// [fashion-statistic]
 /// Modules: 
 /// </summary>
+#pragma warning disable AL0432
 xmlport 5138632 "BET FN Fashion Statistic Entry"
 {
     Caption = 'Fashion Statistic Entry';

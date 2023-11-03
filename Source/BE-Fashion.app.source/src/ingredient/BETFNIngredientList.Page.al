@@ -960,12 +960,14 @@ page 5232585 "BET FN Ingredient List"
                 actionref("Create &EAN Numbers_Promoted"; "Create &EAN Numbers")
                 {
                 }
+#pragma warning disable AL0432
                 actionref(Action5079247_Promoted; Action5079247)
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22611 Pending removal - action will be replaced by new action Item Statistics';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("Item Statistics_Promoted"; "Item Statistics")
                 {
                 }

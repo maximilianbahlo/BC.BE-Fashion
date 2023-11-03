@@ -21,6 +21,7 @@ table 5232722 "BET FN Fashion Document"
             DataClassification = CustomerContent;
             Caption = 'Description';
         }
+#pragma warning disable AL0432
         field(4; "Storage Type"; Enum "BET FN FN Doc Stg Provider")
         {
             DataClassification = CustomerContent;
@@ -29,6 +30,7 @@ table 5232722 "BET FN Fashion Document"
             ObsoleteReason = 'Removed';
             ObsoleteTag = '23.0';
         }
+#pragma warning restore AL0432
         field(29; "Storage Type Ex"; Enum "BET FN FN Doc Stg Provider Ex")
         {
             DataClassification = CustomerContent;

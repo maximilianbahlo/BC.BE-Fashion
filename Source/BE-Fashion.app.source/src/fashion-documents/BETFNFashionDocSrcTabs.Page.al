@@ -135,9 +135,11 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                 actionref("All Tables_Promoted"; "All Tables")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("All Tables2_Promoted"; "All Tables2")
                 {
                 }
+#pragma warning restore AL0432
             }
         }
     }

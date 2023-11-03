@@ -328,12 +328,14 @@ page 5079480 "BET FN IN ORDRSP List"
                 actionref("2 - Check &IN ORDRSP (Selection)_Promoted"; "2 - Check &IN ORDRSP (Selection)")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("2 - &Verarbeite IN ORDRSP (Selection)_Promoted"; "2 - &Verarbeite IN ORDRSP (Selection)")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22597 Pending removal - action will be replaced by new action Process IN ORDRSP (Selection)';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("2 - &Process IN ORDRSP (Selection)_Promoted"; "2 - &Process IN ORDRSP (Selection)")
                 {
                 }

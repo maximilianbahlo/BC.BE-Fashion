@@ -887,12 +887,14 @@ page 5079489 "BET FN IN INVOIC"
             {
                 Caption = 'Documents', Comment = 'Generated from the PromotedActionCategories property index 3.';
 
+#pragma warning disable AL0432
                 actionref("Öffne EK-Rechnungen_Promoted"; "Öffne EK-Rechnungen")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Open Document';
                     ObsoleteTag = '21.4';
                 }
+#pragma warning restore AL0432
                 actionref("Open Document_Promoted"; "Open Document")
                 {
                 }

@@ -11,6 +11,7 @@ report 5079389 "BET FN Copy Keep In Stock Qty"
     ObsoleteState = Pending;
     ObsoleteReason = 'replaced by BETFNCopyKeepInStckQty.Report.al';
     ObsoleteTag = '21.5';
+#pragma warning disable AL0432
 
     dataset
     {

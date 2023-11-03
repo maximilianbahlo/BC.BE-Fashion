@@ -144,12 +144,14 @@ page 5079243 "BET FN Division"
             {
                 Caption = 'Process';
 
+#pragma warning disable AL0432
                 actionref("&Hierarchy_Promoted"; "&Hierarchy")
                 {
                 }
                 actionref(InventoryValuation_Promoted; InventoryValuation)
                 {
                 }
+#pragma warning restore AL0432
             }
         }
     }

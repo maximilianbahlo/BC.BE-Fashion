@@ -487,24 +487,27 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     begin
         // beterna SKe 28.01.2020
         if ItemJnlLine_PT."Item No." = '' then begin
+#pragma warning disable AL0432
             CreateNewDim_FN(
               ItemJnlLine_PT,
               Database::Item, ItemJnlLine_PT."Item No.",
               Database::"Salesperson/Purchaser", ItemJnlLine_PT."Salespers./Purch. Code",
               Database::"Work Center", ItemJnlLine_PT."Work Center No.",
               Database::Location, ItemJnlLine_PT."New Location Code");
+#pragma warning restore AL0432
             exit;
         end;
 
         if ((not (ItemJnlLine_PT."Order Type" in [ItemJnlLine_PT."Order Type"::Production, ItemJnlLine_PT."Order Type"::Assembly])) or (ItemJnlLine_PT."Order No." = '')) and not ItemJnlLine_PT."Phys. Inventory"
             then
+#pragma warning disable AL0432
             CreateNewDim_FN(
               ItemJnlLine_PT,
               Database::Item, ItemJnlLine_PT."Item No.",
               Database::"Salesperson/Purchaser", ItemJnlLine_PT."Salespers./Purch. Code",
               Database::"Work Center", ItemJnlLine_PT."Work Center No.",
               Database::Location, ItemJnlLine_PT."New Location Code");
-
+#pragma warning restore AL0432
     end;
 
     procedure FillGenBusPostingGroup(var ItemJnlLine_PT: Record "Item Journal Line");
@@ -599,25 +602,28 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         // beterna SKe 28.01.2020
         ItemJournalLine_PT.CreateDim(DefaultDimSource);
 
+#pragma warning disable AL0432
         CreateNewDim_FN(
           ItemJournalLine_PT,
           Database::Item, ItemJournalLine_PT."Item No.",
           Database::"Salesperson/Purchaser", ItemJournalLine_PT."Salespers./Purch. Code",
           Database::"Work Center", ItemJournalLine_PT."Work Center No.",
           Database::Location, ItemJournalLine_PT."New Location Code");
-
+#pragma warning restore AL0432
     end;
 
     [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreateDimensionsForSalespersPurchCode(var ItemJournalLine_PT: Record "Item Journal Line")
     begin
         // beterna SKe 28.01.2020
+#pragma warning disable AL0432
         CreateNewDim_FN(
               ItemJournalLine_PT,
               Database::"Salesperson/Purchaser", ItemJournalLine_PT."Salespers./Purch. Code",
               Database::Item, ItemJournalLine_PT."Item No.",
               Database::"Work Center", ItemJournalLine_PT."Work Center No.",
               Database::Location, ItemJournalLine_PT."New Location Code");
+#pragma warning restore AL0432
     end;
 
     [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
@@ -631,13 +637,14 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         // beterna SKe 28.01.2020
         ItemJournalLine_PT.CreateDim(DefaultDimSource);
 
+#pragma warning disable AL0432
         CreateNewDim_FN(
           ItemJournalLine_PT,
           Database::Item, ItemJournalLine_PT."Item No.",
           Database::"Salesperson/Purchaser", ItemJournalLine_PT."Salespers./Purch. Code",
           Database::"Work Center", ItemJournalLine_PT."Work Center No.",
           Database::Location, ItemJournalLine_PT."New Location Code");
-
+#pragma warning restore AL0432
     end;
 
     procedure CheckIfVariantBlockedForPurchase(var ItemJournalLine_PT: Record "Item Journal Line")
@@ -683,6 +690,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     begin
         // beterna SKe 28.01.2020
         if ItemJournalLine_PT."No." = '' then begin
+#pragma warning disable AL0432
             CreateNewDim_FN(
             ItemJournalLine_PT,
             Database::"Work Center", ItemJournalLine_PT."Work Center No.",
@@ -698,7 +706,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
              Database::Item, ItemJournalLine_PT."Item No.",
              Database::"Salesperson/Purchaser", ItemJournalLine_PT."Salespers./Purch. Code",
              Database::Location, ItemJournalLine_PT."New Location Code");
-
+#pragma warning restore AL0432
     end;
 
     procedure SetUnitCostforSerialNoAndLotNo(var ItemJournalLine: Record "Item Journal Line"; var UnitCost: Decimal; var IsHandled: Boolean)

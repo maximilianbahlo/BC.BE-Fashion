@@ -909,6 +909,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
                             if BETFNFashionSetup."Advanced Consignment Handling" then
                                 CreateInvoiceLinesFromSLSRPTEntryEx(PurchaseHeader_PT, TempEDIExportEntry_LTT)
                             else
+#pragma warning disable AL0432
                                 CreateInvoiceLinesFromSLSRPTEntry(PurchaseHeader_PT,                         // zugeh. EK-Rechnung
                                                                  TempEDIExportEntry_LTT,                     // zugeh. OUT SLSRPT Nr.
                                                                  '',                                         // zugeh. Buchungszeitraum
@@ -916,11 +917,12 @@ codeunit 5407705 "BET FN Consignment Mgt"
                                                                  TempPurchRcptLine_LTT,
                                                                  ShowRequest_P,
                                                                  CreateRcptReturnShptLines_P);               // zugeh. OUT SLSRPT Nr.);
-
+#pragma warning restore AL0432
                         PurchaseHeader_PT."Document Type"::"Credit Memo":
                             if BETFNFashionSetup."Advanced Consignment Handling" then
                                 CreateCrMemoLinesFromSLSRPTEntryEx(PurchaseHeader_PT, TempEDIExportEntry_LTT)
                             else
+#pragma warning disable AL0432
                                 CreateCrMemoLinesFromSLSRPTEntry(PurchaseHeader_PT,                          // zugeh. EK-Rechnung
                                                                  TempEDIExportEntry_LTT,                     // zugeh. OUT SLSRPT Nr.
                                                                  '',                                         // zugeh. Buchungszeitraum
@@ -928,6 +930,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
                                                                  TempReturnShipmentLine_LTT,
                                                                  ShowRequest_P,
                                                                  CreateRcptReturnShptLines_P);               // zugeh. OUT SLSRPT Nr.
+#pragma warning restore AL0432
                     end
                 else
                     // Nicht Bestandsgeführter Konsignationswarelieferant

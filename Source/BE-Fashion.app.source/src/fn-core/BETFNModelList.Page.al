@@ -1538,9 +1538,11 @@ page 5138689 "BET FN Model List"
                 actionref(Calc_Promoted; Calc)
                 {
                 }
+#pragma warning disable AL0432
                 actionref("Show Picture_Promoted"; "Show Picture")
                 {
                 }
+#pragma warning restore AL0432
                 actionref(AdvancedTexts_Promoted; AdvancedTexts)
                 {
                 }

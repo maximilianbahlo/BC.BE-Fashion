@@ -146,7 +146,9 @@ codeunit 5079252 "BET FN Price Mgt"
         PriceMgtDetailLine_LT."Customer Price Group" := PriceManagementLine_PT."Customer Price Group";
         RecalcDetailLine(PriceMgtDetailLine_LT, PriceManagementLine_PT);
 
+#pragma warning disable AL0432
         OnBeforeInsertItemVariant(PriceManagementLine_PT, PriceMgtDetailLine_LT);
+#pragma warning restore AL0432
         OnBeforeInsertItemVariantVar(PriceManagementLine_PT, PriceMgtDetailLine_LT);
         PriceMgtDetailLine_LT.Insert();
     end;
@@ -407,7 +409,9 @@ codeunit 5079252 "BET FN Price Mgt"
                             if BETFNFashionSetup."Use Price Notif. Entry" then
                                 CreatePriceNotificationForDetailLine(PriceMgtDetailLine_LT, NextEntryNo)
                             else
+#pragma warning disable AL0432
                                 CreatePriceMgtLocationForDetailLine(PriceMgtDetailLine_LT);
+#pragma warning restore AL0432
                             // Create sales prices
                             UpdatePriceTable(PriceMgtDetailLine_LT, Item, VATPostingSetup, BETFNPriceMgtLine, BETFNFashionSetup."Price Mgt Sales Price List", CustomerPriceGroup);
                             DialogMgt_LC.UpdateDialog(10);
@@ -518,7 +522,9 @@ codeunit 5079252 "BET FN Price Mgt"
         Location_LT: Record Location;
         ValueEntry_LT: Record "Value Entry";
         TransferRoute_LT: Record "Transfer Route";
+#pragma warning disable AL0432
         PriceMgtLocation_LT: Record "BET FN Price Mgt Location";
+#pragma warning restore AL0432
         Inventory_L: Decimal;
         TransferInventory_L: Decimal;
         IsHandled: Boolean;
@@ -583,7 +589,9 @@ codeunit 5079252 "BET FN Price Mgt"
                         PriceMgtLocation_LT."Current Gross Sales Price" := PriceMgtDetailLine_PT."Curr. Gross Sales Price (LCY)";
                         PriceMgtLocation_LT."New Gross Sales Price" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)";
 
+#pragma warning disable AL0432
                         OnBeforePriceMgtLocationInsert(PriceMgtLocation_LT, PriceMgtDetailLine_PT);
+#pragma warning restore AL0432
                         PriceMgtLocation_LT.Insert();
                     end;
                 end;
@@ -1893,7 +1901,9 @@ codeunit 5079252 "BET FN Price Mgt"
     /// </summary>
     procedure UpdatePriceMgtLocation()
     var
+#pragma warning disable AL0432
         BETFNPriceMgtLocation: Record "BET FN Price Mgt Location";
+#pragma warning restore AL0432
         BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
         EntryNo: Integer;
     begin
@@ -1969,21 +1979,25 @@ codeunit 5079252 "BET FN Price Mgt"
     begin
     end;
 
+#pragma warning disable AL0432
     [Obsolete('Table BET FN Price Mgt Location will be replaced with table BET FN Price Notif. Entry', '21.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforePriceMgtLocationInsert(PriceMgtLocation: Record "BET FN Price Mgt Location"; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
     begin
     end;
+#pragma warning restore AL0432
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePriceNotifEntryInsert(var PriceNotifEntry: Record "BET FN Price Notif. Entry"; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
     begin
     end;
 
+#pragma warning disable AL0432
     [IntegrationEvent(false, false)]
     local procedure OnAfterUpdatePriceTable(var PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
     begin
     end;
+#pragma warning restore AL0432
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertNewPriceIntoPriceMatrix(var MatrixBuffer: Record "BET FN Matrix Buffer" temporary; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")

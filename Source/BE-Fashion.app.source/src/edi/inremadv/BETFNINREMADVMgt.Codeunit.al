@@ -173,7 +173,7 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
 
     procedure CheckINREMADV(var INREMADVHeader_PT: Record "BET FN IN REMADV Header"): Boolean
     var
-        EDIParticipant_LT: Record "BET FN Job Queue Entry Cockpit";
+        EDIParticipant_LT: Record "BET FN GLN Participants";
         INREMADVLine_LT: Record "BET FN IN REMADV Line";
         SalesHeader_LT: Record "Sales Header";
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";

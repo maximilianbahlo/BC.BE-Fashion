@@ -2,6 +2,7 @@
 /// [planning]
 /// Modules: 
 /// </summary>
+#pragma warning disable AL0432
 codeunit 5138647 "BET FN Planning Functions"
 {
     // 080821 : beim aktivieren/deaktivieren der Bufferelemente evtl. zugehörige Bufferzeilen darunterliegender Ebenen akt./deakt.

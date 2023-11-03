@@ -209,12 +209,14 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                 actionref("Size &matrix_Promoted"; "Size &matrix")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("&Größenverbrauch_Promoted"; "&Größenverbrauch")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22621 Pending removal - action will be replaced by new action Sizes Consumption';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("Sizes Consumption_Promoted"; "Sizes Consumption")
                 {
                 }

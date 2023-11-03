@@ -48,7 +48,9 @@ table 5138647 "BET FN Planning Document D Ref"
 
             trigger OnValidate()
             begin
+#pragma warning disable AL0432
                 CheckPercentage();
+#pragma warning restore AL0432
             end;
         }
     }

@@ -1506,7 +1506,9 @@ page 5079307 "BET FN Whole Sale Availability"
             WarehouseShipmentLine_LT.SetRange("BET FN Header Status", WarehouseShipmentLine_LT."BET FN Header Status"::Released);
             WarehouseShipmentLine_LT.CalcSums("Qty. Outstanding");
             IsHandled := false;
+#pragma warning disable AL0432
             OnAfterWHSECalcSums(IsHandled);
+#pragma warning restore AL0432
             if not IsHandled then
                 L2_G[i_L] := WarehouseShipmentLine_LT."Qty. Outstanding";
             if L2_G[i_L] <> 0 then

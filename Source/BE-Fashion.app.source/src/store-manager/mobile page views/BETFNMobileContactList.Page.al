@@ -1130,7 +1130,7 @@ page 5407563 "BET FN Mobile Contact List"
                 group("Category_Office 365")
                 {
                     Caption = 'Office 365';
-
+#pragma warning disable AL0432
                     actionref(SyncWithExchange_Promoted; SyncWithExchange)
                     {
                         ObsoleteState = Pending;
@@ -1143,6 +1143,7 @@ page 5407563 "BET FN Mobile Contact List"
                         ObsoleteReason = '#26677 Pending - actionref will be removed in future updates';
                         ObsoleteTag = '22.2';
                     }
+#pragma warning restore AL0432
                 }
                 group(Category_Coupling)
                 {

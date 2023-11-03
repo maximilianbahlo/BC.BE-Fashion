@@ -2260,7 +2260,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 begin
                     OnBeforeTransferHeaderOptionSelection(SourceType, BETFNScanCheckProcessType, ScanDocumentNo, DefaultValue, Selection, HideDialog, Result, IsHandled);
                     // Obsolete:
+#pragma warning disable AL0432
                     OnBeforeSelectTransferHeaderOption(IsHandled, DefaultValue, HideDialog, Result);
+#pragma warning restore AL0432
                     if IsHandled then
                         exit(Result);
 
@@ -2308,8 +2310,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             Database::"Purchase Header":
                 begin
                     OnBeforePurchaseHeaderOptionSelection(SourceType, BETFNScanCheckProcessType, ScanDocumentNo, DefaultValue, Selection, HideDialog, Result, IsHandled);
-                    // Obsolete:
+#pragma warning disable AL0432
                     OnBeforeSelectPurchaseHeaderOption(IsHandled, DefaultValue, HideDialog, Result);
+#pragma warning restore AL0432
                     if IsHandled then
                         exit(Result);
 

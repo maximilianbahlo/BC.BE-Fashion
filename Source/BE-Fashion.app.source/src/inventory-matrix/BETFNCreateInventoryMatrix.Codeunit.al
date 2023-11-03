@@ -1500,6 +1500,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         FilterItemOfNoNecessaryErr: Label 'Filter item of no. or item category is necessary.';
         KeepInStockQuantitiesCopiedMsg: Label 'Keep in Stock Quantities copied to %1 item variants.', Comment = '%1';
     begin
+#pragma warning disable AL0432
         if not Confirm(StrSubstNo(CopyKeepInStockQuantitiesQst, InventoryMatrixRec_PT."Item No.", Item_PT.GetFilters())) then
             exit;
 
@@ -1594,6 +1595,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             Dialog_L.Close();
         end;
         Message(KeepInStockQuantitiesCopiedMsg, CountItemVariants_L);
+#pragma warning restore AL0432
     end;
 
     [Obsolete('Pending removal, replaced by CopyKeepInStockQty() in "BET FN Copy Keep In Stck Qty"', '21.5')]

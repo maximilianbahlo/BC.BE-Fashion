@@ -2,6 +2,7 @@
 /// [planning]
 /// Modules: 
 /// </summary>
+#pragma warning disable AL0432
 page 5138647 "BET FN Plng Doc Lvl Buf Edit"
 {
     ApplicationArea = All;

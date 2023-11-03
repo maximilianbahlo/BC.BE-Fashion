@@ -2,6 +2,7 @@
 /// [planning]
 /// Modules: 
 /// </summary>
+#pragma warning disable AL0432
 page 5138663 "BET FN Planning View OTB Subp"
 {
     Caption = 'Total View';

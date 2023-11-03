@@ -545,12 +545,14 @@ page 5079458 "BET FN IN ORDERS"
                 actionref("Check &IN ORDERS_Promoted"; "Check &IN ORDERS")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("&Verarbeite IN ORDERS_Promoted"; "&Verarbeite IN ORDERS")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22594 Pending removal - action will be replaced by new action Process IN ORDERS';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("&Process IN ORDERS_Promoted"; "&Process IN ORDERS")
                 {
                 }

@@ -144,9 +144,11 @@ page 5594121 "BET FN Restacking Qty. Stat."
             {
                 Caption = 'Process';
 
+#pragma warning disable AL0432
                 actionref(EditQuantities_Promoted; EditQuantities)
                 {
                 }
+#pragma warning restore AL0432
             }
         }
     }

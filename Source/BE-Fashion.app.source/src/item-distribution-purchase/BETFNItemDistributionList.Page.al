@@ -129,12 +129,14 @@ page 5079312 "BET FN Item Distribution List"
             {
                 Caption = 'Process';
 
+#pragma warning disable AL0432
                 actionref(Verteilerposten_Promoted; Verteilerposten)
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22613 Pending removal - action will be replaced by new action Distribution Entries';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("Distribution Entries_Promoted"; "Distribution Entries")
                 {
                 }

@@ -2,6 +2,7 @@
 /// [planning]
 /// Modules: 
 /// </summary>
+#pragma warning disable AL0432
 xmlport 5138633 "BET FN Planning Setup Complete"
 {
     Caption = 'Planning Setup Complete';

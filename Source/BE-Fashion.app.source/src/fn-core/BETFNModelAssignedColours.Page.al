@@ -248,12 +248,14 @@ page 5232578 "BET FN Model Assigned Colours"
                 actionref("&Season_Promoted"; "&Season")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("&External Dokumente_Promoted"; "&External Dokumente")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action External Documents';
                     ObsoleteTag = '21.4';
                 }
+#pragma warning restore AL0432
                 actionref("External Documents_Promoted"; "External Documents")
                 {
                 }

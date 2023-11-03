@@ -410,12 +410,14 @@ page 5407510 "BET FN Scanpage Return Scng"
                 actionref("Choose Package manually_Promoted"; "Choose Package manually")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("Paket &löschen_Promoted"; "Paket &löschen")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22626 Pending removal - action will be replaced by new action De&lete package';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("De&lete package_Promoted"; "De&lete package")
                 {
                 }

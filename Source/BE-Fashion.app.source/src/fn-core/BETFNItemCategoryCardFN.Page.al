@@ -313,10 +313,11 @@ page 5079410 "BET FN Item Category Card FN"
             group(Category_Process)
             {
                 Caption = 'Process';
-
+#pragma warning disable AL0432
                 actionref("&Hierarchy_Promoted"; "&Hierarchy")
                 {
                 }
+#pragma warning restore AL0432
                 actionref(InventoryValuation_Promoted; InventoryValuation)
                 {
                 }

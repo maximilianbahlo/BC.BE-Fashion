@@ -882,7 +882,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
+#pragma warning disable AL0432
         OnBeforeCreatePurchHeader(ReplenishmentHeader_PT, ReplenishmentLine_PT, PurchHeader_PT, LocationIsDirectShipment_P, IsHandled);
+#pragma warning restore AL0432
 
         if IsHandled then
             exit;
@@ -962,7 +964,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
         PurchLine_LT.SetRange("No.", ReplenishmentLine_PT."Item No.");
         PurchLine_LT.SetRange("Variant Code", ReplenishmentLine_PT."Variant Code");
-        
+
         if not PurchLine_LT.FindSet(true) then begin
             PurchLine_LT.Reset();
             PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");

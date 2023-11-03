@@ -3,7 +3,9 @@
 /// 
 /// Modules: [edi]
 /// </summary>
+#pragma warning disable AL0432
 codeunit 5079269 "BET FN FN Doc Database Storage" implements "BET FN Fashion Doc Storage"
+#pragma warning restore AL0432
 {
     ObsoleteState = Pending;
     ObsoleteReason = 'replaced by codeunit "BET FN FN Doc DB Storage Ex"';

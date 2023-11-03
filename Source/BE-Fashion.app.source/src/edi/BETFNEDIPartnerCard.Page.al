@@ -722,13 +722,14 @@ page 5407751 "BET FN EDI Partner Card"
             group(Category_Process)
             {
                 Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
-
+#pragma warning disable AL0432
                 actionref("Kopiere von EDI Partner_Promoted"; "Kopiere von EDI Partner")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22607 Pending removal - action will be replaced by new action Copy EDI Partner';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("Copy EDI Partner_Promoted"; "Copy EDI Partner")
                 {
                 }
@@ -740,13 +741,14 @@ page 5407751 "BET FN EDI Partner Card"
             group(Category_Category4)
             {
                 Caption = 'Process Types (Export)', Comment = 'Generated from the PromotedActionCategories property index 3.';
-
+#pragma warning disable AL0432
                 actionref("Order Types_Promoted"; "Order Types")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22607 Pending removal - action will be replaced by new action Order Types (out)';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning disable AL0432
                 actionref("Order Types(out)_Promoted"; "Order Types(out)")
                 {
                 }

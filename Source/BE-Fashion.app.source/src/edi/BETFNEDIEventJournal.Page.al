@@ -190,22 +190,25 @@ page 5079499 "BET FN EDI Event Journal"
             group(Category_Process)
             {
                 Caption = 'Process';
-
+#pragma warning disable AL0432
                 actionref("Öffne zugeh. Belege_Promoted"; "Öffne zugeh. Belege")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22604 Pending removal - action will be replaced by new action Open Assigned Documents';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("Open Assigned Documents_Promoted"; "Open Assigned Documents")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("Öffne archivierte Belege_Promoted"; "Öffne archivierte Belege")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22604 Pending removal - action will be replaced by new action Open Archived Documents';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("Open Archived Documents_Promoted"; "Open Archived Documents")
                 {
                 }

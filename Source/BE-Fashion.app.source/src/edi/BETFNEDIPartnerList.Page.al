@@ -215,13 +215,14 @@ page 5407750 "BET FN EDI Partner List"
             group(Category_Category4)
             {
                 Caption = 'Process Types (Export)', Comment = 'Generated from the PromotedActionCategories property index 3.';
-
+#pragma warning disable AL0432
                 actionref("Order Types_Promoted"; "Order Types")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22608 Pending removal - action will be replaced by new action Order Types (out)';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning disable AL0432
                 actionref("Order Types(out)_Promoted"; "Order Types(out)")
                 {
                 }

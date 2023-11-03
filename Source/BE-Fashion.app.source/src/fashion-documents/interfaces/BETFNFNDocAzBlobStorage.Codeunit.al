@@ -3,8 +3,10 @@
 /// 
 /// Modules: [fashion-documents]
 /// </summary>
+#pragma warning disable AL0432
 codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc Storage"
 {
+#pragma warning restore AL0432
     ObsoleteState = Pending;
     ObsoleteReason = 'replaced by codeunit "BET FN FN Doc Az Blob Stor. Ex"';
     ObsoleteTag = '20.4';

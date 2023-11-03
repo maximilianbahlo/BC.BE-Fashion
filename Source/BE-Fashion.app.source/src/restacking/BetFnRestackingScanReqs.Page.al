@@ -267,6 +267,7 @@ page 5594122 "BET FN Restacking Scan Reqs."
                 actionref("Finish Restacking Scan Request_Promoted"; "Finish Restacking Scan Request")
                 {
                 }
+#pragma warning disable AL0432
                 actionref(StartScan_Promoted; StartScan)
                 {
                     ObsoleteState = Pending;
@@ -276,6 +277,7 @@ page 5594122 "BET FN Restacking Scan Reqs."
                 actionref("BET FN Scan Documents_Promoted"; "BET FN Scan Documents")
                 {
                 }
+#pragma warning restore AL0432
             }
             group(Category_Report)
             {

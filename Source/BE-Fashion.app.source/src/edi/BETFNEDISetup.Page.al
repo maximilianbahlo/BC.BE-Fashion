@@ -895,13 +895,14 @@ page 5079440 "BET FN EDI Setup"
             group(Category_Process)
             {
                 Caption = 'Process';
-
+#pragma warning disable AL0432
                 actionref("EDI Fehlercodes initialisieren_Promoted"; "EDI Fehlercodes initialisieren")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22609 Pending removal - action will be replaced by new action Define EDI Error Codes';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning disable AL0432
                 actionref("Define EDI Error Codes_Promoted"; "Define EDI Error Codes")
                 {
                 }

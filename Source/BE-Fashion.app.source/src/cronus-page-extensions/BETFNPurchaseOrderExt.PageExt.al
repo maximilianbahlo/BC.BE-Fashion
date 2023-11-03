@@ -922,9 +922,11 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             actionref("BET FN &Distribute By Branch_Promoted"; "BET FN &Distribute By Branch")
             {
             }
+#pragma warning disable AL0432
             actionref("BET FN Create &Whse. Receipt_Promoted"; "BET FN Create &Whse. Receipt")
             {
             }
+#pragma warning restore AL0432
         }
         addafter(Category_Category8)
         {

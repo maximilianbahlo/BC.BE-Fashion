@@ -299,12 +299,14 @@ page 5079495 "BET FN IN DESADV List"
                 actionref("1 - Check &IN DESADV (Selection)_Promoted"; "1 - Check &IN DESADV (Selection)")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("2 - &Verarbeite IN DESADV (Selection)_Promoted"; "2 - &Verarbeite IN DESADV (Selection)")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action 2 - Process IN DESADV (Selection)';
                     ObsoleteTag = '21.4';
                 }
+#pragma warning restore AL0432
                 actionref("2 - Process IN DESADV (Selection)_Promoted"; "2 - Process IN DESADV (Selection)")
                 {
                 }

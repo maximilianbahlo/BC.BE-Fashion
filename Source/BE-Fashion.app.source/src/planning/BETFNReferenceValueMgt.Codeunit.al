@@ -2,6 +2,7 @@
 /// [planning]
 /// Modules: 
 /// </summary>
+#pragma warning disable AL0432
 codeunit 5138637 "BET FN Reference Value Mgt"
 {
     // 090612 : Hochrechnung der Anfangsbestände, wenn Plansaison noch nicht angefangen hat

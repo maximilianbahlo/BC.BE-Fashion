@@ -287,6 +287,7 @@ page 5079252 "BET FN Price Mgt"
                     RunObject = Page "BET FN Price Notif. Entries";
                     RunPageLink = "Document No." = field("No.");
                 }
+#pragma warning disable AL0432
                 action("Location Messages")
                 {
                     ApplicationArea = All;
@@ -297,6 +298,7 @@ page 5079252 "BET FN Price Mgt"
                     RunObject = Page "BET FN Price Mgt Locs";
                     RunPageLink = "Document No." = field("No.");
                 }
+#pragma warning restore AL0432
             }
             group("Print Jobs")
             {

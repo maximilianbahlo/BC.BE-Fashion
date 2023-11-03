@@ -2,6 +2,7 @@
 /// [planning]
 /// Modules: 
 /// </summary>
+#pragma warning disable AL0432
 table 5138649 "BET FN Planning View"
 {
     DrillDownPageID = "BET FN Model Card";

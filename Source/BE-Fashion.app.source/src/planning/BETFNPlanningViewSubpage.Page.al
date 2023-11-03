@@ -2,6 +2,7 @@
 /// [planning]
 /// Modules: 
 /// </summary>
+#pragma warning disable AL0432
 page 5138659 "BET FN Planning View Subpage"
 {
     // BEDAV ASH 160107 : Umsatzanteile

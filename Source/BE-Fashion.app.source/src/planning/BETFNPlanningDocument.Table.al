@@ -1879,7 +1879,9 @@ table 5138642 "BET FN Planning Document"
             PlanStat_LT.Insert();
         end;
 
+#pragma warning disable AL0432
         CopyLayoutFromTemplate(PlanDocLevel_LT, "Layout Template");
+#pragma warning restore AL0432
 
         "Auto Filter On Level Changing" := PlanSetup_LT."Auto Filter On Level Changing";    //### autom. Filterung bei Ebenenwechsel
     end;

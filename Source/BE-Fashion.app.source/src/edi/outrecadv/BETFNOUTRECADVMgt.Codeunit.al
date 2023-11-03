@@ -28,7 +28,7 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
     procedure CreateRECADVFromWhseReceipt(var PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header"; var OUTRECADVHeader_PT: Record "BET FN OUT RECADV Header")
     var
         EDISetup_LT: Record "BET FN EDI Setup";
-        EDIParticipant_LT: Record "BET FN Job Queue Entry Cockpit";
+        EDIParticipant_LT: Record "BET FN GLN Participants";
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         RecRef_LTR: RecordRef;
         Window_L: Dialog;
@@ -48,7 +48,7 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         PostedWhseReceiptLine_LT.Reset();
         PostedWhseReceiptLine_LT.SetRange("No.", PostedWhseReceiptHeader_PT."No.");
         if PostedWhseReceiptLine_LT.FindSet(false) then begin
-            CreateRECADVHeader(OUTRECADVHeader_PT, '', EDIParticipant_LT.ID, '', 1, PostedWhseReceiptHeader_PT."No.");
+            CreateRECADVHeader(OUTRECADVHeader_PT, '', EDIParticipant_LT.GLN, '', 1, PostedWhseReceiptHeader_PT."No.");
             Count_L := PostedWhseReceiptLine_LT.Count();
             repeat
                 NextLineNo_L := NextLineNo_L + 1;

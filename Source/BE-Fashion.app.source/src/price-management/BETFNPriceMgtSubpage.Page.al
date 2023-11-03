@@ -307,7 +307,9 @@ page 5079253 "BET FN Price Mgt Subpage"
     [Obsolete('Procedure is not used. It will be removed in the future.', '21.4')]
     procedure CallReductionLineLocations()
     var
+#pragma warning disable AL0432
         PriceMgtLocation_LT: Record "BET FN Price Mgt Location";
+#pragma warning restore AL0432
     begin
         PriceMgtLocation_LT.Reset();
         PriceMgtLocation_LT.SetRange("Document No.", Rec."Document No.");

@@ -86,7 +86,9 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         BETFNEDIAzBlobStorage: Codeunit "BET FN EDI Az Blob Storage";
     begin
+#pragma warning disable AL0432
         BETFNEDIAzBlobStorage.ArchiveFile(FullFileName, ArchivedFileName, ImportedFileName);
+ #pragma warning disable AL0432       
     end;
 
     procedure CalcCurrencyFactorPrice(EdiPartnerCode_P: Code[10]; CurrencyCode_P: Code[10]; Date_P: Date; CurrencyFactor_P: Decimal; DirectUnitCost_P: Decimal) DirectUnitCost_RP: Decimal

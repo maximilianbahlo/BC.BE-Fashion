@@ -379,12 +379,14 @@ page 5079450 "BET FN IN PRICAT"
                 actionref("Check &PRICAT_Promoted"; "Check &PRICAT")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("&Verarbeite IN PRICAT_Promoted"; "&Verarbeite IN PRICAT")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22598 Pending removal - action will be replaced by new action Process IN PRICAT';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("&Process IN PRICAT_Promoted"; "&Process IN PRICAT")
                 {
                 }

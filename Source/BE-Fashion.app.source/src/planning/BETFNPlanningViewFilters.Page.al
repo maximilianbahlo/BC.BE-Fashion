@@ -2,6 +2,7 @@
 /// [planning]
 /// Modules: 
 /// </summary>
+#pragma warning disable AL0432
 page 5138650 "BET FN Planning View Filters"
 {
 

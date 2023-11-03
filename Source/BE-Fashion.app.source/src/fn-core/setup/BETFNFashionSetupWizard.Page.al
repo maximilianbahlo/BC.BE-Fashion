@@ -177,7 +177,9 @@ page 5079276 "BET FN Fashion Setup Wizard"
 
                             trigger OnValidate()
                             begin
+#pragma warning disable AL0432
                                 BETFNFashionSetupWizardCodeunit.CreateOrderTypePurchase(CreateOrderTypePurchaseBooleanSettings);
+#pragma warning restore AL0432
                             end;
                         }
                         field("Use Order Type (Variable) Pur."; UseOrderTypePurchase)
@@ -190,8 +192,9 @@ page 5079276 "BET FN Fashion Setup Wizard"
                             begin
                                 if not UseOrderTypePurchase then
                                     CreatePurchaseDefaultSettings := false;
-
+#pragma warning disable AL0432
                                 BETFNFashionSetupWizardCodeunit.SetUseOrderTypePurchase(UseOrderTypePurchase, Rec);
+#pragma warning restore AL0432
                             end;
                         }
                         field("Check PO Exp. Rec. Date"; CheckPOExpRecDate)
@@ -278,7 +281,9 @@ page 5079276 "BET FN Fashion Setup Wizard"
                             ObsoleteTag = '22.5';
                             trigger OnValidate()
                             begin
+#pragma warning disable AL0432
                                 BETFNFashionSetupWizardCodeunit.CreateOrderTypeSales(CreateOrderTypeSaleBooleanSettings);
+#pragma warning restore AL0432
                             end;
                         }
                         field("Use Order Type (Variable) Sal."; UseOrderTypeSales)

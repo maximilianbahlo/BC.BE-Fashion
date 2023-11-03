@@ -245,13 +245,14 @@ page 5079433 "BET FN IN DESADV Archive List"
             group(Category_Process)
             {
                 Caption = 'Process';
-
+#pragma warning disable AL0432
                 actionref("Öffne Geb. Wareneingänge_Promoted"; "Öffne Geb. Wareneingänge")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Open posted Whse. Receipts';
                     ObsoleteTag = '21.4';
                 }
+#pragma warning restore AL0432
                 actionref("Open posted Whse. Receipts_Promoted"; "Open posted Whse. Receipts")
                 {
                 }

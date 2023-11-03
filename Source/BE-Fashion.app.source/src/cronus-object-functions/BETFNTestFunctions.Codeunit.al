@@ -142,8 +142,9 @@ codeunit 5407683 "BET FN Test Functions"
         MaxNoOfPostingEntriesPerItemVariant_LT.FindFirst();
         MaxQtyPerPosting_LT.FindFirst();
 
-
+#pragma warning disable AL0432
         Post_Random(ItemJournalLine_LT."Entry Type", Item_LT, Location_LT.Code, MaxNoOfItemVariants_LT.Number, MaxNoOfPostingEntriesPerItemVariant_LT.Number, MaxQtyPerPosting_LT.Number, true);
+#pragma warning restore AL0432
     end;
 
     [Obsolete('replaced with demo data module', '22.0')]

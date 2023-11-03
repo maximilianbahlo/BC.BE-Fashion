@@ -449,10 +449,11 @@ page 5407534 "BET FN Physical Inventory Devs"
                 actionref("Calculate Inventory Deviance_Promoted"; "Calculate Inventory Deviance")
                 {
                 }
-
+#pragma warning disable AL0432
                 actionref("Item Card_Promoted"; "Item Card")
                 {
                 }
+#pragma warning restore AL0432
             }
         }
     }

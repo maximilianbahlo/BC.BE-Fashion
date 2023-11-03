@@ -124,9 +124,14 @@ page 5232705 "BET FN Control Lines Job Queue"
             {
                 Caption = 'Process';
 
+#pragma warning disable AL0432
                 actionref("Job Queue Entries Cockpit_Promoted"; "Job Queue Entries Cockpit")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'module removed';
+                    ObsoleteTag = '23.0';
                 }
+#pragma warning restore AL0432
                 actionref("Update View_Promoted"; "Update View")
                 {
                 }

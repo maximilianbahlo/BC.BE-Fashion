@@ -438,18 +438,22 @@ page 5079257 "BET FN Retail Action"
                 actionref("&Activate Sales Prices_Promoted"; "&Activate Sales Prices")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("&Freigeben_Promoted"; "&Freigeben")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22624 Pending removal - action will be replaced by new action Release';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("%Release_Promoted"; "%Release")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("Status &zurücksetzen_Promoted"; "Status &zurücksetzen")
                 {
                 }
+#pragma warning restore AL0432
                 actionref(Card_Promoted; Card)
                 {
                 }

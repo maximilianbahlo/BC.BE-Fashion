@@ -1255,12 +1255,14 @@ page 5138672 "BET FN Ingredient Card"
                 actionref("Create &Variants_Promoted"; "Create &Variants")
                 {
                 }
+#pragma warning disable AL0432
                 actionref(Action5079245_Promoted; Action5079245)
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22610 Pending removal - action will be replaced by new action Item Statistics';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("Item Statistics_Promoted"; "Item Statistics")
                 {
                 }

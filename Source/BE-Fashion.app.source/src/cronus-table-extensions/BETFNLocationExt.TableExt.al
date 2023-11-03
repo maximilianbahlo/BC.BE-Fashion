@@ -123,7 +123,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                 CreateTransitLocationQst: Label 'Create Transit Location %1?', Comment = '%1';
             begin
                 IsHandled := false;
+#pragma warning disable AL0432
                 OnBeforeOnValidate_BETFNDeliverWithINTranst(Rec, IsHandled);
+#pragma warning restore AL0432
                 BETFNOnBeforeOnValidate_BETFNDeliverWithINTranst(Rec, IsHandled);
                 if IsHandled then
                     exit;

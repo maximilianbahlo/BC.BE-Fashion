@@ -372,12 +372,14 @@ page 5079474 "BET FN IN INVRPT List"
                 actionref("2 - Check &IN INVRPT (Selection)_Promoted"; "2 - Check &IN INVRPT (Selection)")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("2 - &Verarbeite IN INVRPT (Selection)_Promoted"; "2 - &Verarbeite IN INVRPT (Selection)")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22593 Pending removal - action will be replaced by new action 2 - &Process IN INVRPT (Selection)';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("2 - &Process IN INVRPT (Selection)_Promoted"; "2 - &Process IN INVRPT (Selection)")
                 {
                 }

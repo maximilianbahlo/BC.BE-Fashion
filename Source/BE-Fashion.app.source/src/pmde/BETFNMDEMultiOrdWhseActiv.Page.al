@@ -300,12 +300,14 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 actionref("Next SKU_Promoted"; "Next SKU")
                 {
                 }
+#pragma warning disable AL0432
                 actionref(Fehlmenge_Promoted; Fehlmenge)
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22617 Pending removal - action will be replaced by new action Missing Quantity';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("Missing Quantity_Promoted"; "Missing Quantity")
                 {
                 }

@@ -255,12 +255,14 @@ page 5232717 "BET FN Picking Proposal"
             {
                 Caption = 'Process';
 
+#pragma warning disable AL0432
                 actionref("Kom. Vorschl. Input_Promoted"; "Kom. Vorschl. Input")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22616 Pending removal - action will be replaced by new action Pick. Prop. Preselection';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("Pick. Prop. Preselection_Promoted"; "Pick. Prop. Preselection")
                 {
                 }

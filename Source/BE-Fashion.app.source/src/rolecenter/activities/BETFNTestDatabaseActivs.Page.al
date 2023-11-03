@@ -7,6 +7,11 @@ page 5407736 "BET FN Test Database Activs"
     Caption = 'Test DB Activities';
     Editable = false;
     PageType = CardPart;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'replaced by demo data/performance testing app.';
+    ObsoleteTag = '23.0';
+
+#pragma warning disable AL0432
 
     layout
     {

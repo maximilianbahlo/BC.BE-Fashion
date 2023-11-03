@@ -32,12 +32,15 @@ pageextension 5079246 "BET FN Job Queue Entries Ext" extends "Job Queue Entries"
         }
         addfirst(Category_Process)
         {
+#pragma warning disable AL0432
             actionref("BET FN Job Queue Entries Cockpit_Promoted"; "BET FN Job Queue Entries Cockpit")
             {
                 ObsoleteState = Pending;
                 ObsoleteReason = '#27632 - Job Queue Entries Cockpit will be removed.';
                 ObsoleteTag = '22.5';
+                Visible = false;
             }
         }
+#pragma warning restore AL0432
     }
 }

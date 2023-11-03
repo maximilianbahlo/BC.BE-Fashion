@@ -36,6 +36,7 @@ page 5138649 "BET FN Planning Type"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Layout Template.';
                 }
+#pragma warning disable AL0432
                 field("Company Plan"; Rec."Company Plan")
                 {
                     ApplicationArea = All;
@@ -50,6 +51,7 @@ page 5138649 "BET FN Planning Type"
                     Visible = false;
                     Editable = false;
                 }
+#pragma warning restore AL0432
                 field(Level1; Rec.Level1)
                 {
                     ApplicationArea = All;

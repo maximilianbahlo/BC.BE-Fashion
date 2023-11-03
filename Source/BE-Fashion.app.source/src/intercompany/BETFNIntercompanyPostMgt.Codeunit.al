@@ -813,7 +813,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         TempSalesInvoiceLine_LTT: Record "Sales Invoice Line" temporary;
         PurchGetReceipt_LC: Codeunit "Purch.-Get Receipt";
         ICInboxOutboxMgt_LC: Codeunit ICInboxOutboxMgt;
-        BETFNFunctions: Codeunit "BET FN Functions";
+        BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
         AtLeastOneLineCreated_L: Boolean;
         NextLineNo_L: Integer;
     begin
@@ -1052,8 +1052,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         if AtLeastOneLineCreated_L then begin
             ICSetup_LT.Get();
             if ICSetup_LT."Post Purchase Invoice" then begin
-                Clear(BETFNFunctions);
-                BETFNFunctions.CallPurchPostWithSupressedCommit(PurchHeader_LT);
+                Clear(BETFNPurchasePostingFuncs);
+                BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchHeader_LT);
             end;
         end;
     end;
@@ -1313,7 +1313,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         GLSetup_LT: Record "General Ledger Setup";
         PurchGetReturnShipments_LC: Codeunit "Purch.-Get Return Shipments";
         ICInboxOutboxMgt_LC: Codeunit ICInboxOutboxMgt;
-        BETFNFunctions: Codeunit "BET FN Functions";
+        BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
         AtLeastOneLineCreated_L: Boolean;
         NextLineNo_L: Integer;
     begin
@@ -1554,8 +1554,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         if AtLeastOneLineCreated_L then begin
             ICSetup_LT.Get();
             if ICSetup_LT."Post Purchase Credit Memo" then begin
-                Clear(BETFNFunctions);
-                BETFNFunctions.CallPurchPostWithSupressedCommit(PurchHeader_LT);
+                Clear(BETFNPurchasePostingFuncs);
+                BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchHeader_LT);
             end;
         end;
 

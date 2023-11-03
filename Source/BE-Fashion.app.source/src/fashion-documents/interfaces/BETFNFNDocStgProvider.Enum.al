@@ -3,8 +3,10 @@
 /// 
 /// Modules: [fashion-documents]
 /// </summary>
+#pragma warning disable AL0432
 enum 5079208 "BET FN FN Doc Stg Provider" implements "BET FN Fashion Doc Storage"
 {
+#pragma warning restore AL0432
     Extensible = true;
     DefaultImplementation = "BET FN Fashion Doc Storage" = "BET FN FN Doc Database Storage";
     UnknownValueImplementation = "BET FN Fashion Doc Storage" = "BET FN FN Doc Unknown Storage";

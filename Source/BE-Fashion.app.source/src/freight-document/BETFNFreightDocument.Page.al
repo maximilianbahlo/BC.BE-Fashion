@@ -475,12 +475,14 @@ page 5079332 "BET FN Freight Document"
                 actionref("Get Source Documents_Promoted"; "Get Source Documents")
                 {
                 }
+#pragma warning disable AL0432
                 actionref(Release_Promoted; Release)
                 {
                 }
                 actionref("Re&open_Promoted"; "Re&open")
                 {
                 }
+#pragma warning restore AL0432
                 actionref("&Register_Promoted"; "&Register")
                 {
                 }

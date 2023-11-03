@@ -2,6 +2,7 @@
 /// [fashion-statistic]
 /// Modules: 
 /// </summary>
+#pragma warning disable AL0432
 table 5138632 "BET FN Fashion Statistic Entry"
 {
     // beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)

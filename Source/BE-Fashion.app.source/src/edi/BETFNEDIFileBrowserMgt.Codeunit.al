@@ -77,7 +77,9 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                             ImportSingleEDIFile(BETFNEDISetup."REMADV Message Name", BETFNEDIFileBrowser."Full File Name");
                         else begin
                             IsHandled := false;
+#pragma warning disable AL0432
                             OnInitFileImportFromBrowserElseCase(TempBETFNEDIFileBrowser."Message Name", BETFNEDIFileBrowser."Full File Name", IsHandled);
+#pragma warning restore AL0432
                             OnInitFileImportFromBrowserElseCaseEx(TempBETFNEDIFileBrowser."Message Name", BETFNEDIFileBrowser."Full File Name", HideDialog, IsHandled);
 
                             if not IsHandled then begin

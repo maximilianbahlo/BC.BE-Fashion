@@ -184,12 +184,14 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
             {
                 Caption = 'Reports';
 
+#pragma warning disable AL0432
                 actionref(Statistik_Promoted; Statistik)
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22620 Pending removal - action will be replaced by new action Statistics';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref(Statistics_Promoted; Statistics)
                 {
                 }

@@ -108,21 +108,25 @@ page 5407754 "BET FN EDI Error Codes"
             {
                 Caption = 'Process';
 
+#pragma warning disable AL0432
                 actionref("EDI Fehlercodes initialisieren_Promoted"; "EDI Fehlercodes initialisieren")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22603 Pending removal - action will be replaced by new action Init EDI Error Codes';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("Init EDI Error Codes_Promoted"; "Init EDI Error Codes")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("EDI Fehlercodes Einrichtung_Promoted"; "EDI Fehlercodes Einrichtung")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22603 Pending removal - action will be replaced by new action EDI Error Codes Setup';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("EDI Error Codes Setup_Promoted"; "EDI Error Codes Setup")
                 {
                 }

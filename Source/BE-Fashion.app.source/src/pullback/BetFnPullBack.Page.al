@@ -433,12 +433,14 @@ page 5594100 "BET FN Pull Back"
             {
                 Caption = 'Reports';
 
+#pragma warning disable AL0432
                 actionref(Action71536_Promoted; Action71536)
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22622 Pending removal - action will be replaced by new action Statistics';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref(Statistics_Promoted; Statistics)
                 {
                 }

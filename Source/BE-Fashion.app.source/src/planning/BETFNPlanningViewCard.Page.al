@@ -3,6 +3,7 @@
 /// 
 /// Modules: [planning]
 /// </summary>
+#pragma warning disable AL0432
 page 5138652 "BET FN Planning View Card"
 {
     UsageCategory = None;

@@ -189,9 +189,11 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
 
             trigger OnValidate()
             begin
-                UpdateSalesLines(FieldCaption("BET FN Order Season"), false);
+                UpdateSalesLines(CopyStr(FieldCaption("BET FN Order Season"), 1, 100), false);
 
+#pragma warning disable AL0432
                 OnValidateOrderSeason(Rec, xRec);
+#pragma warning restore AL0432
                 BETFNOnValidateOrderSeason(Rec, xRec);
             end;
         }

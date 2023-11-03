@@ -282,13 +282,14 @@ page 5407766 "BET FN OUT SLSRPT Entries"
             group(Category_Process)
             {
                 Caption = 'Process';
-
+#pragma warning disable AL0432
                 actionref("Erstelle EK-Reklamationen für Kunderückgaben_Promoted"; "Erstelle EK-Reklamationen für Kunderückgaben")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22602 Pending removal - action will be replaced by new action Process IN SLSRPT (Selection)';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("Create Purch. Return Orders_Promoted"; "Create Purch. Return Orders")
                 {
                 }

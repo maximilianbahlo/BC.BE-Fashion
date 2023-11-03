@@ -26,11 +26,18 @@ page 5079299 "BET FN Transport Medium"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
+#pragma warning disable AL0432
                 field("In Use in Whse. Act. Header"; Rec."In Use in Whse. Act. Header")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Transport Medium is used in Warehouse Activity documents.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'field In Use in Whse. Act. Header removed';
+                    ObsoleteTag = '23.0';
+                    Enabled = false;
+                    visible = false;
                 }
+#pragma warning restore AL0432
             }
         }
         area(factboxes)

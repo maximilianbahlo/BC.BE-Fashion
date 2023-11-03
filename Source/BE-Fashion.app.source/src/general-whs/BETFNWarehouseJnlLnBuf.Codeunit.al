@@ -149,6 +149,7 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
         ItemTrackingMgt_LC: Codeunit "Item Tracking Management";
         NextLineNo_L: Integer;
     begin
+#pragma warning disable AL0432
         // beterna SKe 14.06.2019
         // Nachgelagerte Whse Buchung: Buffer füllen für WA-Buchung. Aufruf erfolgt in Purch-Post
         // Analog "Whse.-Post Receipt" PostWhseJnlLine()
@@ -194,6 +195,7 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
 
         TempWhseJnlLine_GTT.Reset();
         TempWhseJnlLine_GTT.DeleteAll();
+#pragma warning restore AL0432
     end;
 
     [Obsolete('replaced by C5407869', '21.0')]
@@ -236,6 +238,7 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
         BETFNWhsePostRcptFuncs: Codeunit "BET FN Whse Post Rcpt Funcs";
         WMSMgt_LC: Codeunit "WMS Management";
     begin
+#pragma warning disable AL0432
         // beterna SKe 14.06.2019
         // Analog "Whse.-Post Receipt" InsertTempWhseJnlLine()
         TempWhseJnlLine_GTT.Init();
@@ -309,6 +312,7 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
 
         CheckWhseJnlLine(TempWhseJnlLine_GTT);
         TempWhseJnlLine_GTT.Insert();
+#pragma warning restore AL0432
     end;
 
     local procedure CheckWhseJnlLine(var TempWhseJnlLine: Record "Warehouse Journal Line" temporary)
@@ -317,9 +321,11 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
         IsHandled: Boolean;
     begin
         IsHandled := false;
+#pragma warning disable AL0432
         OnBeforeCheckWhseJnlLine(TempWhseJnlLine, IsHandled);
         if IsHandled then
             exit;
+#pragma warning restore AL0432
 
         WMSMgt.CheckWhseJnlLine(TempWhseJnlLine, 0, 0, false);
     end;

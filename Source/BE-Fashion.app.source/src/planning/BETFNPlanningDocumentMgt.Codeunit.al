@@ -2,6 +2,7 @@
 /// [planning]
 /// Modules: 
 /// </summary>
+#pragma warning disable AL0432
 codeunit 5138633 "BET FN Planning Document Mgt"
 {
     trigger OnRun()

@@ -153,13 +153,14 @@ page 5079282 "BET FN Main Waregroup"
             group(Category_Process)
             {
                 Caption = 'Process';
-
+#pragma warning disable AL0432
                 actionref("&Hierarchy_Promoted"; "&Hierarchy")
                 {
                 }
                 actionref(InventoryValuation_Promoted; InventoryValuation)
                 {
                 }
+#pragma warning restore AL0432
             }
         }
     }

@@ -3,6 +3,7 @@
 /// 
 /// Modules: [planning]
 /// </summary>
+#pragma warning disable AL0432
 page 5138669 "BET FN Planning View OTB"
 {
     ApplicationArea = All;

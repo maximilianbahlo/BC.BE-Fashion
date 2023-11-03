@@ -697,6 +697,7 @@ page 5079316 "BET FN Inventory Matrix"
                     CurrPage.SubForm.Page.ActivateFirstLine();//BEDAV TK 05.04.2016 Ticket 658
                 end;
             }
+#pragma warning disable AL0432
             action("Copy &Keep in Stock Qties.")
             {
                 ApplicationArea = All;
@@ -727,6 +728,7 @@ page 5079316 "BET FN Inventory Matrix"
                     CopyKeepInStockQty_LR.RunModal();
                 end;
             }
+#pragma warning restore AL0432
             action("Copy Keep in Stock Qties.")
             {
                 ApplicationArea = All;
@@ -800,10 +802,12 @@ page 5079316 "BET FN Inventory Matrix"
                 actionref("Save keep in stock quantity_Promoted"; "Save keep in stock quantity")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("Copy &Keep in Stock Qties._Promoted"; "Copy &Keep in Stock Qties.")
                 {
                     Visible = false;
                 }
+#pragma warning restore AL0432
                 actionref("Copy Keep in Stock Qties._Promoted"; "Copy Keep in Stock Qties.")
                 {
                 }

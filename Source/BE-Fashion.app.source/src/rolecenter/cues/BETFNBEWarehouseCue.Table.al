@@ -109,6 +109,7 @@ table 5232651 "BET FN BE Warehouse Cue"
             Editable = false;
             FieldClass = FlowField;
         }
+#pragma warning disable AL0432
         field(123; "No. of Open Stacking Whs. Mov."; Integer)
         {
 
@@ -119,6 +120,9 @@ table 5232651 "BET FN BE Warehouse Cue"
             Caption = 'No. of Open Stacking Whs. Movements';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'field BET FN Warehouse Status removed.';
+            ObsoleteTag = '23.0';
         }
         field(124; "No. of Rel. Stacking Whs. Mov."; Integer)
         {
@@ -130,7 +134,11 @@ table 5232651 "BET FN BE Warehouse Cue"
             Caption = 'No. of Released Stacking Whs. Movements';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'field BET FN Warehouse Status removed.';
+            ObsoleteTag = '23.0';
         }
+#pragma warning restore AL0432
     }
 
     keys

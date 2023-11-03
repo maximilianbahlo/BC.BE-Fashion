@@ -202,12 +202,14 @@ page 5079202 "BET FN Identification Nos Lt"
                 actionref("&Statistics_Promoted"; "&Statistics")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("&Remaining Quantity_Promoted"; "&Remaining Quantity")
                 {
                 }
                 actionref("&All Entries_Promoted"; "&All Entries")
                 {
                 }
+#pragma warning restore AL0432
             }
         }
     }

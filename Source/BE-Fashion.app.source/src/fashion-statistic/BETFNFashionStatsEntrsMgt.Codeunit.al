@@ -2,6 +2,8 @@
 /// [fashion-statistic]
 /// Modules: 
 /// </summary>
+
+#pragma warning disable AL0432
 codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
 {
     // BEDAV ASH 130722 : Umstellung auf neues Postenmodell (Artikelposten und VK Lagerwertposten)

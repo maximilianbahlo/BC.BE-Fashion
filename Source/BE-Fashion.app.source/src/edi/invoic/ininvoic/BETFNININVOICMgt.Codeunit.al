@@ -1978,7 +1978,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         PurchaseHeader_LT: Record "Purchase Header";
         PurchPost_LC: Codeunit "Purch.-Post";
-        BETFNFunctions: Codeunit "BET FN Functions";
+        BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
     begin
         // MR CZ 21.07.15
         EDIPartner_LT.Get(ININVOICHeader_PT."EDI Partner Code");
@@ -1994,10 +1994,9 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
                 // Prüfen ob es Rechnungsdifferenzen gibt ...
                 if PurchaseHeader_LT."BET FN Invoice Amount Diff" = 0 then begin
-                    Clear(PurchPost_LC);
                     PurchaseHeader_LT.Invoice := true;
-                    Clear(BETFNFunctions);
-                    BETFNFunctions.CallPurchPostWithSupressedCommit(PurchaseHeader_LT);
+                    Clear(BETFNPurchasePostingFuncs);
+                    BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader_LT);
                 end;
 
             until PurchaseHeader_PT.Next() = 0;

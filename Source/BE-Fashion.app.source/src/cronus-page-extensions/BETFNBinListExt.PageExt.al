@@ -61,11 +61,17 @@ pageextension 5407689 "BET FN Bin List Ext" extends "Bin List"
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Time of the Last Physical Inventory.';
             }
+#pragma warning disable AL0432
             field("BET FN No Of Whse Shpt Doc"; Rec."BET FN No Of Whse Shpt Doc")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies number of assigned warehouse shipments.';
+                ObsoleteState = Pending;
+                ObsoleteReason = 'field BET FN 2MP Pick From Bin removed';
+                ObsoleteTag = '23.0';
+                Visible = false;
             }
+#pragma warning restore AL0432
         }
     }
 }

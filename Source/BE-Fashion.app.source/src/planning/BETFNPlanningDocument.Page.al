@@ -3,6 +3,7 @@
 /// 
 /// Modules: [planning]
 /// </summary>
+#pragma warning disable AL0432
 page 5138640 "BET FN Planning Document"
 {
     // BEDAV ASH 141104 : Funktion zum Aktualisieren der Beschreibungsfelder im Beleg
@@ -39,6 +40,7 @@ page 5138640 "BET FN Planning Document"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';
                 }
+#pragma warning disable AL0432
                 field("Document Type"; Rec."Document Type")
                 {
                     ApplicationArea = All;
@@ -46,6 +48,7 @@ page 5138640 "BET FN Planning Document"
                     Visible = false;
                     Editable = false;
                 }
+#pragma warning restore AL0432
                 field("Planning Type"; Rec."Planning Type")
                 {
                     ApplicationArea = All;
@@ -223,6 +226,7 @@ page 5138640 "BET FN Planning Document"
                         Tooltip = 'Specifies the Planning Values Exported.';
                         Editable = false;
                     }
+#pragma warning disable AL0432
                     field("Last Update Control Doc."; Rec."Last Update Control Doc.")
                     {
                         ApplicationArea = All;
@@ -230,6 +234,7 @@ page 5138640 "BET FN Planning Document"
                         Editable = false;
                         Visible = false;
                     }
+#pragma warning restore AL0432
                 }
             }
             group(Extra)
@@ -272,6 +277,7 @@ page 5138640 "BET FN Planning Document"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Use Global Layout.';
                 }
+#pragma warning disable AL0432
                 field("Calculation Type"; Rec."Calculation Type")
                 {
                     ApplicationArea = All;
@@ -279,6 +285,7 @@ page 5138640 "BET FN Planning Document"
                     Visible = false;
                     Editable = false;
                 }
+#pragma warning restore AL0432
                 field("Distribution Type"; Rec."Distribution Type")
                 {
                     ApplicationArea = All;
@@ -425,7 +432,9 @@ page 5138640 "BET FN Planning Document"
 
                     trigger OnAction()
                     begin
+#pragma warning disable AL0432
                         CreateControlDocument();
+#pragma warning restore AL0432
                     end;
                 }
                 action(UpdateDescriptionsAction)
@@ -551,12 +560,14 @@ page 5138640 "BET FN Planning Document"
                 actionref(ResetDoc_Promoted; ResetDoc)
                 {
                 }
+#pragma warning disable AL0432
                 actionref(CreateControlDoc_Promoted; CreateControlDoc)
                 {
                     ObsoleteState = Pending;
                     ObsoleteTag = '22.3';
                     ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
                 }
+#pragma warning restore AL0432
                 actionref(UpdateDescriptionsAction_Promoted; UpdateDescriptionsAction)
                 {
                 }
@@ -620,7 +631,9 @@ page 5138640 "BET FN Planning Document"
     var
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
     begin
+#pragma warning disable AL0432
         PlanDocMgmt_LC.CopyPlanningDocument(Rec, true);
+#pragma warning restore AL0432
     end;
 
     [Obsolete('Pending removal', '22.3')]

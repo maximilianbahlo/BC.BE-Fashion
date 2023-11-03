@@ -1278,9 +1278,11 @@ page 5079318 "BET FN Bundle List"
                 actionref("Create &Bundles_Promoted"; "Create &Bundles")
                 {
                 }
+#pragma warning disable AL0432
                 actionref(Statistics_Promoted; Statistics)
                 {
                 }
+#pragma warning restore AL0432
                 actionref("Items b&y colours and sizes_Promoted"; "Items b&y colours and sizes")
                 {
                 }

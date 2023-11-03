@@ -221,7 +221,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             exit;
 
         if ProvidingSetup_LT."Enable Standard Bom Component" then
-            CreatePurchCompFromBomComponent(BomComponent, PurchaseLine_PT, xPurchaseLine_PT, Item_LT)
+            CreatePurchCompFromBomComponent(BomComponent, PurchaseLine_PT, xPurchaseLine_PT)
         else
             CreatePurchCompFromProductionBOMHeader(ProductionBOMHeader_LT, ProductionBOMLine_LT, PurchaseLine_PT, xPurchaseLine_PT, Item_LT)
 
@@ -299,31 +299,32 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     procedure GetComponentProvidings(PurchaseHeader_PT: Record "Purchase Header")
     var
-        ComponentProvidingHeader_LT: Record "BET FN Component Providing Hdr";
-        CompProvidingDetailLine_LT: Record "BET FN Component Prov Dtl Ln";
+        BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr";
+        BETFNComponentProvDtlLn: Record "BET FN Component Prov Dtl Ln";
     begin
 
-        Clear(ComponentProvidingHeader_LT);
+        Clear(BETFNComponentProvidingHdr);
 
-        CompProvidingDetailLine_LT.Reset();
-        CompProvidingDetailLine_LT.SetCurrentKey("Document No.");
-        CompProvidingDetailLine_LT.SetRange("Purch. Comp. Document Type", PurchaseHeader_PT."Document Type");
-        CompProvidingDetailLine_LT.SetRange("Purch. Comp. Document No.", PurchaseHeader_PT."No.");
-        CompProvidingDetailLine_LT.FindSet(false);
+        BETFNComponentProvDtlLn.Reset();
+#pragma warning disable AA0210
+        BETFNComponentProvDtlLn.SetRange("Purch. Comp. Document Type", PurchaseHeader_PT."Document Type");
+        BETFNComponentProvDtlLn.SetRange("Purch. Comp. Document No.", PurchaseHeader_PT."No.");
+#pragma warning restore AA0210
+        BETFNComponentProvDtlLn.FindSet(false);
         repeat
-            CompProvidingDetailLine_LT.SetRange("Document No.", CompProvidingDetailLine_LT."Document No.");
+            BETFNComponentProvDtlLn.SetRange("Document No.", BETFNComponentProvDtlLn."Document No.");
 
-            ComponentProvidingHeader_LT.Get(CompProvidingDetailLine_LT."Document No.");
-            ComponentProvidingHeader_LT.Mark(true);
+            BETFNComponentProvidingHdr.Get(BETFNComponentProvDtlLn."Document No.");
+            BETFNComponentProvidingHdr.Mark(true);
 
-            CompProvidingDetailLine_LT.FindLast();
-            CompProvidingDetailLine_LT.SetRange("Document No.");
+            BETFNComponentProvDtlLn.FindLast();
+            BETFNComponentProvDtlLn.SetRange("Document No.");
 
-        until CompProvidingDetailLine_LT.Next() = 0;
+        until BETFNComponentProvDtlLn.Next() = 0;
 
-        ComponentProvidingHeader_LT.MarkedOnly(true);
+        BETFNComponentProvidingHdr.MarkedOnly(true);
 
-        Page.RunModal(0, ComponentProvidingHeader_LT);
+        Page.RunModal(0, BETFNComponentProvidingHdr);
     end;
 
     procedure GetPurchPrice(var PurchOrderComponent_PT: Record "BET FN Purchase Component Line"): Decimal
@@ -373,7 +374,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         Quantity_L: array[99] of Decimal;
         Level_L: Integer;
         NoListType_L: array[99] of Option Item,"Production BOM";
-        VersionCode_L: array[99] of Code[10];
+        VersionCode_L: array[99] of Code[20];
         NoList_L: array[99] of Code[20];
     begin
         Item_LT.Get(PurchOrderComponent_PT."Item No.");
@@ -403,7 +404,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             UnitCostLCY_R := GetPurchPrice(PurchOrderComponent_PT);
     end;
 
-    local procedure UnitCostBOMLoop(var Level_P: Integer; var ProductionBOMLine_PT: array[99] of Record "Production BOM Line"; var NoListType_P: array[99] of Option Item,"Production BOM"; var UpperLevelItem_PT: Record Item; var NoList_P: array[99] of Code[20]; var VersionCode_P: array[99] of Code[10]; PurchOrderComponent_PT: Record "BET FN Purchase Component Line"; Item_PT: Record Item; var Quantity_P: array[99] of Decimal; var UnitCostLCY_P: Decimal): Boolean
+    local procedure UnitCostBOMLoop(var Level_P: Integer; var ProductionBOMLine_PT: array[99] of Record "Production BOM Line"; var NoListType_P: array[99] of Option Item,"Production BOM"; var UpperLevelItem_PT: Record Item; var NoList_P: array[99] of Code[20]; var VersionCode_P: array[99] of Code[20]; PurchOrderComponent_PT: Record "BET FN Purchase Component Line"; Item_PT: Record Item; var Quantity_P: array[99] of Decimal; var UnitCostLCY_P: Decimal): Boolean
     var
         CompItem_LT: Record Item;
         VersionMgt_LC: Codeunit VersionManagement;
@@ -676,7 +677,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     procedure UpdatePurchaseComponentFromT38(var PurchaseHeader: Record "Purchase Header"; AskConfirm: Boolean)
     var
         PurchaseLine: Record "Purchase Line";
-        ConfirmUpdatePurchCompQST: Label 'Do you want to update the purchase components?';
+        ConfirmUpdatePurchCompQst: Label 'Do you want to update the purchase components?';
         CanceledbyUserErr: Label 'Canceled by User.';
         BomListWasUpdatedMsg: Label 'Purchase Components was updated';
     begin
@@ -755,9 +756,11 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         BETFNPurchaseComponentLine2.SetRange("Document Type", BETFNPurchaseComponentLine."Document Type");
         BETFNPurchaseComponentLine2.SetRange("Document No.", BETFNPurchaseComponentLine."Document No.");
         BETFNPurchaseComponentLine2.SetRange("Item No.", BETFNPurchaseComponentLine."Item No.");
+#pragma warning disable AA0210
         BETFNPurchaseComponentLine2.SetRange("Colour Code", BETFNPurchaseComponentLine."Colour Code");
         BETFNPurchaseComponentLine2.SetRange("Size Run", BETFNPurchaseComponentLine."Size Run");
         BETFNPurchaseComponentLine2.SetRange(Size, BETFNPurchaseComponentLine.Size);
+#pragma warning restore AA0210
         BETFNPurchaseComponentLine2.CalcSums(Quantity, "Quantity Provided");
 
         //check that nothing ist provided
@@ -890,7 +893,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         until ProductionBOMLine.Next() = 0;
     end;
 
-    local procedure CreatePurchCompFromBomComponent(var "BOMComponent": Record "BOM Component"; PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line"; Item: Record Item)
+    local procedure CreatePurchCompFromBomComponent(var "BOMComponent": Record "BOM Component"; PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line")
     var
         BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
         LineNo_L: Integer;

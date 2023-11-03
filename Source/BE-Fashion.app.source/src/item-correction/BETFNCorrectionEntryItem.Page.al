@@ -58,6 +58,7 @@ page 5232556 "BET FN Correction Entry Item"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the New Value.';
                 }
+#pragma warning disable AL0432
                 field("Change From User"; Rec."Change From User")
                 {
                     ApplicationArea = All;
@@ -79,6 +80,7 @@ page 5232556 "BET FN Correction Entry Item"
                     Enabled = false;
                     Visible = false;
                 }
+#pragma warning restore AL0432
                 field("System Created At"; Rec.SystemCreatedAt)
                 {
                     ApplicationArea = All;

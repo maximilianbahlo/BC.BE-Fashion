@@ -19,7 +19,9 @@ tableextension 5232686 "BET FN Unit Of Measure Ext" extends "Unit of Measure"
                 IsHandled: Boolean;
             begin
                 IsHandled := false;
+#pragma warning disable AL0432
                 OnBeforeValidate_EDIUnitOfMeasure_FN(Rec, xRec, CurrFieldNo, IsHandled);
+#pragma warning restore AL0432
                 BETFNOnBeforeValidate_EDIUnitOfMeasure_FN(Rec, xRec, CurrFieldNo, IsHandled);
                 if IsHandled then
                     exit;

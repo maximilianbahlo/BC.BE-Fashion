@@ -3,7 +3,9 @@
 /// 
 /// Modules: [fashion-documents]
 /// </summary>
+#pragma warning disable AL0432
 codeunit 5079274 "BET FN FN Doc Unknown Storage" implements "BET FN Fashion Doc Storage"
+#pragma warning restore AL0432
 {
     ObsoleteState = Pending;
     ObsoleteReason = 'replaced by codeunit "BET FN FN Doc Unknown Stor. Ex"';

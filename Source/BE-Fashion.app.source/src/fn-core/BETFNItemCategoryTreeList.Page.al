@@ -315,12 +315,14 @@ page 5079242 "BET FN Item Category Tree List"
                 actionref(Rebuilt_Promoted; Rebuilt)
                 {
                 }
+#pragma warning disable AL0432
                 actionref("Size Runs_Promoted"; "Size Runs")
                 {
                 }
                 actionref(Vendors_Promoted; Vendors)
                 {
                 }
+#pragma warning restore AL0432
                 actionref("NOS &Correction Factor_Promoted"; "NOS &Correction Factor")
                 {
                 }

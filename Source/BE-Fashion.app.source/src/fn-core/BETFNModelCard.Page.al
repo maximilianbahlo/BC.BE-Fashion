@@ -2076,6 +2076,7 @@ page 5138671 "BET FN Model Card"
                 actionref("&Item Card_Promoted"; "&Item Card")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("Show Picture_Promoted"; "Show Picture")
                 {
                 }
@@ -2085,6 +2086,7 @@ page 5138671 "BET FN Model Card"
                     ObsoleteReason = '#22612 Pending removal - action will be replaced by new action Item Statistics';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("Item Statistics_Promoted"; "Item Statistics")
                 {
                 }

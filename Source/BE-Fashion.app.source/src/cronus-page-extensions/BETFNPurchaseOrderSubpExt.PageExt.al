@@ -640,7 +640,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         else begin
             IsHandled := false;
 
+#pragma warning disable AL0432
             OnBETFNCreateItemBeforeTestfields(Rec, IsHandled);
+#pragma warning restore AL0432
             BETFNOnCreateItemBeforeTestfields(Rec, IsHandled);
 
             if not IsHandled then begin

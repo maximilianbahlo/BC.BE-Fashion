@@ -500,12 +500,14 @@ page 5079467 "BET FN IN SLSRPT"
                 actionref("Check &IN SLSRPT_Promoted"; "Check &IN SLSRPT")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("&Verarbeite IN SLSRPT_Promoted"; "&Verarbeite IN SLSRPT")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22600 Pending removal - action will be replaced by new action Process IN SLSRPT';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("&Process IN SLSRPT_Promoted"; "&Process IN SLSRPT")
                 {
                 }

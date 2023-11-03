@@ -233,9 +233,11 @@ page 5594120 "BET FN Restacking Col. To-Loca"
             {
                 Caption = 'Process';
 
+#pragma warning disable AL0432
                 actionref(UpdateSalesRateSequence_Promoted; UpdateSalesRateSequence)
                 {
                 }
+#pragma warning restore AL0432
             }
         }
     }

@@ -594,21 +594,26 @@ page 5079491 "BET FN IN INVOIC List"
                 actionref("1 - Check &IN INVOIC (Selection)_Promoted"; "1 - Check &IN INVOIC (Selection)")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("2 - &Verarbeite IN INVOIC (Selection)_Promoted"; "2 - &Verarbeite IN INVOIC (Selection)")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22592 Pending removal - action will be replaced by new action 2 - &Process IN INVOIC (Selection)';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning disable AL0432
                 actionref("2 - &Process IN INVOIC (Selection)_Promoted"; "2 - &Process IN INVOIC (Selection)")
                 {
                 }
+#pragma warning restore AL0432
+#pragma warning disable AL0432
                 actionref("Öffne EK-Rechnungen_Promoted"; "Öffne EK-Rechnungen")
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22592 Pending removal - action will be replaced by new actionOpen Document';
                     ObsoleteTag = '21.3';
                 }
+#pragma warning restore AL0432
                 actionref("Open Document_Promoted"; "Open Document")
                 {
                 }

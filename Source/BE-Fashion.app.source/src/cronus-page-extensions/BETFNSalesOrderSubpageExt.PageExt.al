@@ -492,7 +492,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         CurrPage.SetSelectionFilter(SalesLine_LT);
         if SalesLine_LT.FindFirst() then begin
             SalesHeader_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.");
+#pragma warning disable AL0432
             OnBETFNCancelSelectedLinesBeforeSlsHdrTestStatusOpen(SalesLine_LT, SalesHeader_LT, IsCancel_P);
+#pragma warning restore AL0432
             BETFNOnCancelSelectedLinesBeforeSlsHdrTestStatusOpen(SalesLine_LT, SalesHeader_LT, IsCancel_P);
             SalesHeader_LT.TestStatusOpen();
 

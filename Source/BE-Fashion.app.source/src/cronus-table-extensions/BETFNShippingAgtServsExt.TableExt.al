@@ -112,6 +112,7 @@ tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent S
             ObsoleteReason = 'Removed';
             ObsoleteTag = '23.0';
         }
+#pragma warning disable AL0432
         field(5079305; "BET FN DHL Notification"; Enum "BET FN Shpg Agt Lbl Notif")
         {
             DataClassification = CustomerContent;
@@ -120,6 +121,7 @@ tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent S
             ObsoleteReason = 'Removed';
             ObsoleteTag = '23.0';
         }
+#pragma warning restore AL0432
         field(5079306; "BET FN DHL Return Label"; Boolean)
         {
             DataClassification = CustomerContent;

@@ -592,6 +592,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 actionref("Propose Reduction_Promoted"; "Propose Reduction")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("Create Reductions_Promoted"; "Create Reductions")
                 {
                     Visible = false;
@@ -599,6 +600,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                     ObsoleteReason = '#27681 - Pending removal - Action has been moved to the subpage.';
                     ObsoleteTag = '23.0';
                 }
+#pragma warning restore AL0432
             }
         }
     }

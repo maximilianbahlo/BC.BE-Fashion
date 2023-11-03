@@ -27,6 +27,7 @@ page 5138643 "BET FN Planning Documents"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the No.';
                 }
+                #pragma warning disable AL0432
                 field("Document Type"; Rec."Document Type")
                 {
                     ApplicationArea = All;
@@ -34,6 +35,7 @@ page 5138643 "BET FN Planning Documents"
                     Visible = false;
                     Editable = false;
                 }
+                #pragma warning restore AL0432
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;

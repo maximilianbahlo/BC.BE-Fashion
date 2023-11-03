@@ -152,9 +152,11 @@ page 5407726 "BET FN MDE Picking Stats Info"
             {
                 Caption = 'Reports';
 
+#pragma warning disable AL0432
                 actionref(Positionen_Promoted; Positionen)
                 {
                 }
+#pragma warning restore AL0432
             }
         }
     }

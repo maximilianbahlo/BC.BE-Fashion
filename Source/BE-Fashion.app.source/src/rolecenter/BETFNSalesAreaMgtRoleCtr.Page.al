@@ -344,6 +344,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                 RunObject = Page "Transfer Orders";
                 ToolTip = 'Transfers';
             }
+#pragma warning disable AL0432
             action("Price Management Locations")
             {
                 ApplicationArea = All;
@@ -351,6 +352,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                 RunObject = Page "BET FN Price Mgt Locs";
                 ToolTip = 'Price Management Locations';
             }
+#pragma warning restore AL0432
             action("Price Notification Worksheet")
             {
                 ApplicationArea = All;
