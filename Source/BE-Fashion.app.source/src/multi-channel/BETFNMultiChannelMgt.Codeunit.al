@@ -21,6 +21,229 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
     end;
 
     /// <summary>
+    /// Get posted Whse. Shipment lines to reverse for a Sales Return Order.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    procedure GetSalesShipmentLinesToReverse(var SalesHeader: Record "Sales Header"; PostedWhseShipmentNo: Code[20]; EANCode: Code[20]; ShowRevLinesOnly: Boolean): Boolean
+    var
+        SalesShipmentLine: Record "Sales Shipment Line";
+        TempSalesShipmentLine: Record "Sales Shipment Line" temporary;
+        CopyDocumentMgt: Codeunit "Copy Document Mgt.";
+        BETFNSShptLnstoReverse: Page "BET FN S. Shpt Lns to Reverse";
+        LinesNotCopied: Integer;
+        LineCount: Integer;
+        MissingExCostRevLink: Boolean;
+        CustomerNecessaryErr: Label '%1 cannot be empty.', Comment = '%1: Customer No.';
+        NoLinesFoundErr: Label 'No posted lines were found for Customer %1 (Posted Whse. Shipment "%2", EAN "%3").', Comment = '%1: Customer No., %2: Posted Whse. Shipment No., %3: EAN Code';
+    begin
+        if SalesHeader."Sell-to Customer No." = '' then
+            Error(CustomerNecessaryErr, SalesHeader.FieldCaption("Sell-to Customer No."));
+
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetRange("Sell-to Customer No.", SalesHeader."Sell-to Customer No.");
+        SalesShipmentLine.SetRange(Type, SalesShipmentLine.Type::Item);
+
+        if PostedWhseShipmentNo <> '' then
+            SalesShipmentLine.SetRange("BET FN Posted Whse Shpt No", PostedWhseShipmentNo)
+        else
+            SalesShipmentLine.SetFilter("BET FN Posted Whse Shpt No", '<>%1', '');
+
+        if EANCode <> '' then
+            SalesShipmentLine.SetRange("BET FN EAN Code", EANCode);
+
+        if SalesShipmentLine.FindSet(false) then begin
+            repeat
+                TempSalesShipmentLine.Init();
+                TempSalesShipmentLine := SalesShipmentLine;
+                TempSalesShipmentLine.CalcShippedSaleNotReturned(TempSalesShipmentLine."BET FN Quantity To Package", TempSalesShipmentLine."Unit Cost (LCY)", true);
+                TempSalesShipmentLine.Insert(false);
+            until SalesShipmentLine.Next() = 0;
+
+            if ShowRevLinesOnly then
+                TempSalesShipmentLine.SetFilter("BET FN Quantity To Package", '<>%1', 0);
+        end;
+
+        LineCount := TempSalesShipmentLine.Count();
+
+        if (LineCount = 0) then
+            Error(NoLinesFoundErr, SalesHeader."Sell-to Customer No.", PostedWhseShipmentNo, EANCode)
+        else begin
+            if (LineCount > 1) then begin
+                BETFNSShptLnstoReverse.SetSourceRec(TempSalesShipmentLine);
+                BETFNSShptLnstoReverse.LookupMode(true);
+                if BETFNSShptLnstoReverse.RunModal() = Action::LookupOK then
+                    BETFNSShptLnstoReverse.SetSelectionFilter(TempSalesShipmentLine)
+                else
+                    exit(false);    //instead of error('')
+            end;
+
+            CopyDocumentMgt.SetProperties(false, false, false, false, true, true, false);
+            CopyDocumentMgt.CopySalesShptLinesToDoc(SalesHeader, TempSalesShipmentLine, LinesNotCopied, MissingExCostRevLink);
+
+            exit(true);
+        end;
+    end;
+
+    /// <summary>
+    /// Modify a Sales Return Order for store returns after having gotten the posted document lines to reverse.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    procedure ModifyStoreReturnAfterGettingLinesToReverse(var SalesHeader: Record "Sales Header"; ReturnReasonCode: Code[10])
+    var
+        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
+        OriginalSalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+    begin
+        if (SalesHeader."Location Code" = '') and (ReturnReasonCode = '') then
+            exit;
+
+        SalesLine.Reset();
+        SalesLine.SetCurrentKey("Document Type", "Document No.", Type);
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange(Type, SalesLine.Type::Item);
+        if SalesLine.FindSet(true) then begin
+            PostedWhseShipmentHeader.Get(SalesLine."BET FN Posted Whse Shpt No");
+            if OriginalSalesHeader.Get(PostedWhseShipmentHeader."BET FN Source Subtype", PostedWhseShipmentHeader."BET FN Source No") and
+              (OriginalSalesHeader."BET FN Sales Channel Code" <> '')
+            then begin
+                SalesHeader.Validate("Payment Method Code", OriginalSalesHeader."Payment Method Code");
+                SalesHeader."External Document No." := OriginalSalesHeader."External Document No.";
+                SalesHeader.Modify();
+            end;
+
+            repeat
+                if ReturnReasonCode <> '' then
+                    SalesLine."Return Reason Code" := ReturnReasonCode;
+
+                if SalesHeader."Location Code" = '' then
+                    SalesLine.Validate("Location Code", SalesHeader."Location Code");
+
+                SalesLine.Modify();
+            until SalesLine.Next() = 0;
+        end;
+    end;
+
+    /// <summary>
+    /// Finish a store return. Release and Post the document, optionally print the Credit Memo at the end.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    /// <returns>Return value of type Boolean. True if the return could be completed.</returns>
+    procedure FinishStoreReturn(var SalesHeader: Record "Sales Header"): Boolean;
+    var
+        Location: Record Location;
+        SalesLine: Record "Sales Line";
+        SalesHeader_CrMemo: Record "Sales Header";
+        ReleaseSalesDocument: Codeunit "Release Sales Document";
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
+        SalesPostPrint: Codeunit "Sales-Post + Print";
+        GetSourceDocInbound: Codeunit "Get Source Doc. Inbound";
+        ConfirmFinishQst: Label 'Finish the return process and post the sales credit memo?';
+        WithPrintQst: Label 'Print the Credit Memo?';
+        NoLinesErr: Label 'There are no lines to process.';
+    begin
+        if SalesHeader."Document Type" <> SalesHeader."Document Type"::"Return Order" then
+            exit;
+
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange(Type, SalesLine.Type::Item);
+        SalesLine.SetFilter(Quantity, '<>%1', 0);
+        if not SalesLine.FindFirst() then
+            Error(NoLinesErr);
+
+        if not Confirm(ConfirmFinishQst, false) then
+            exit;
+
+        Location.Get(SalesHeader."Location Code");
+
+        if SalesHeader.Status <> SalesHeader.Status::Released then
+            ReleaseSalesDocument.PerformManualRelease(SalesHeader);
+
+        if Location."Require Receive" then begin
+            Commit();
+
+            if GetSourceDocInbound.CreateFromSalesReturnOrderHideDialog(SalesHeader) then begin //contains Commit by default
+                PostWhseReceiptForFinishStoreReturn(SalesHeader);
+
+                FindAndPostSalesCrMemoForFinishStoreReturn(SalesHeader, SalesLine, SalesHeader_CrMemo);
+                Commit();
+
+                if Confirm(WithPrintQst, true) then
+                    SalesPostPrint.PrintCrMemo(SalesHeader_CrMemo);
+            end;
+        end else begin
+            Commit();
+            SalesHeader.Receive := true;
+            SalesHeader.Invoice := true;
+
+            Clear(BETFNSalesPostingFunctions);
+            BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader);
+            Commit();
+
+            if Confirm(WithPrintQst, true) then
+                SalesPostPrint.PrintCrMemo(SalesHeader);
+        end;
+
+        exit(true);
+    end;
+
+    /// <summary>
+    /// Post the latest existing Whse. Receipt for a Sales Return Order, inclusing the creation of an (unposted) Sales Cr. Memo.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    local procedure PostWhseReceiptForFinishStoreReturn(var SalesHeader: Record "Sales Header")
+    var
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
+    begin
+        WarehouseReceiptHeader.Reset();
+        WarehouseReceiptHeader.SetCurrentKey("BET FN Source Type", "BET FN Source Subtype", "BET FN Source No");
+        WarehouseReceiptHeader.SetRange("BET FN Source Type", Database::"Sales Line");
+        WarehouseReceiptHeader.SetRange("BET FN Source Subtype", SalesHeader."Document Type");
+        WarehouseReceiptHeader.SetRange("BET FN Source No", SalesHeader."No.");
+        WarehouseReceiptHeader.FindLast();
+
+        WarehouseReceiptHeader.Validate("BET FN Expected Receipt Date", WorkDate());
+        WarehouseReceiptHeader.Modify();
+
+        WarehouseReceiptLine.Reset();
+        WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeader."No.");
+        WarehouseReceiptLine.FindFirst();
+
+        BETFNWarehousePostRcptEx.SetCreateInvoice_FN(true);
+        BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine);
+    end;
+
+    /// <summary>
+    /// Find and Post the latest existing Sales Header of type "Credit Memo" for a Sales Return Order.
+    /// /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="SalesHeader_CrMemo">Found (unposted) Sales Cr. Memo.</param>
+    local procedure FindAndPostSalesCrMemoForFinishStoreReturn(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var SalesHeader_CrMemo: Record "Sales Header")
+    var
+        SalesLine_CrMemo: Record "Sales Line";
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
+    begin
+        SalesLine_CrMemo.Reset();
+        SalesLine_CrMemo.SetCurrentKey("BET FN Posted Whse Shpt No", "BET FN Posted Whse Shpt Ln No");
+        SalesLine_CrMemo.SetRange("Document Type", SalesLine_CrMemo."Document Type"::"Credit Memo");
+        SalesLine_CrMemo.SetRange("BET FN Posted Whse Shpt No", SalesLine."BET FN Posted Whse Shpt No");
+        SalesLine_CrMemo.SetRange("BET FN Posted Whse Shpt Ln No", SalesLine."BET FN Posted Whse Shpt Ln No");
+        SalesLine_CrMemo.FindLast();
+
+        SalesHeader_CrMemo.Get(SalesLine_CrMemo."Document Type", SalesLine_CrMemo."Document No.");
+        SalesHeader_CrMemo.Validate("Payment Method Code", SalesHeader."Payment Method Code");
+        SalesHeader_CrMemo.Modify();
+
+        Clear(BETFNSalesPostingFunctions);
+        BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader_CrMemo);
+    end;
+
+    /// <summary>
     /// Sends an e-mail to a customer to inform them that an order is ready for in-house collection.
     /// </summary>
     /// <param name="PostedWhseShipmentHeader">Posted Warehouse Shipment Header for which to send the e-mail.</param>
@@ -43,7 +266,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
             if (SalesHeader."BET FN Sales Channel Code" <> '') then
                 BETFNSalesChannel.Get(SalesHeader."BET FN Sales Channel Code");
 
-        if not (BETFNSalesChannel."Send Mails from BC" or ManualCall) then
+        if not (BETFNSalesChannel."Send E-Mails from BC" or ManualCall) then
             exit;
 
         if ManualCall then begin
@@ -87,7 +310,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
         if (SalesHeader."BET FN Sales Channel Code" <> '') then
             BETFNSalesChannel.Get(SalesHeader."BET FN Sales Channel Code");
 
-        if not (BETFNSalesChannel."Send Mails from BC" or ManualCall) then
+        if not (BETFNSalesChannel."Send E-Mails from BC" or ManualCall) then
             exit;
 
         if ManualCall then begin

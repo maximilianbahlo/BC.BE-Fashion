@@ -1,3 +1,7 @@
+/// <summary>
+/// [multi-channel]
+/// Modules: 
+/// </summary>
 report 5079211 "BET FN In-house Collection"
 {
     Caption = 'In-house Collection Info';

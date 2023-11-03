@@ -1,12 +1,12 @@
 /// <summary>
 /// [cronus-table-extensions]
-/// Modules: 
+/// Modules: [item-request] [consignment] [commission] [innercompany-posting] [intercompany] [return-registration]
 /// </summary>
 tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 {
 
     // 
-    // FK,[intercompany],KBS,[consignment],[commission],TB
+    // FK,KBS,TB
     // 
     // BEDAV USC 05.12.14 TableData Ship-to Address=rm
     // BEDAV LT 30.10.14 Preis von letzter Rechnung: Zeilenrabatt mit holen u. diesen nicht durch Kopfrabatt überschreiben
@@ -1057,8 +1057,12 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         }
         key("BET FN Key26"; "Purchase Order No.", "Purch. Order Line No.")
         {
-
         }
+        #region [multi-channel]
+        key("BET FN Key27"; "BET FN Posted Whse Shpt No", "BET FN Posted Whse Shpt Ln No")
+        {
+        }
+        #endregion [multi-channel]
     }
 
     var

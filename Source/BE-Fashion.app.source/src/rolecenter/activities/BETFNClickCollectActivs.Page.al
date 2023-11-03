@@ -69,6 +69,15 @@ page 5407576 "BET FN Click Collect Activs"
                                 BETFNPackageScanMgt.OpenNewScanPage(BETFNPackageScanType::"In-house Collect");
                             end;
                         }
+                        action("Return")
+                        {
+                            ApplicationArea = All;
+                            Caption = 'Return';
+                            Image = TileBrickNew;
+                            ToolTip = 'Create a sales return order for store returns.';
+                            RunObject = Page "BET FN Store S. Return Order";
+                            RunPageMode = Create;
+                        }
                     }
                 }
             }

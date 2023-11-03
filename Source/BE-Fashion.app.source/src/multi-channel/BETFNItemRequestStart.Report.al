@@ -1,3 +1,7 @@
+/// <summary>
+/// [multi-channel]
+/// Modules: [item-request]
+/// </summary>
 report 5079209 "BET FN Item Request Start"
 {
     Caption = 'Item Request Start';

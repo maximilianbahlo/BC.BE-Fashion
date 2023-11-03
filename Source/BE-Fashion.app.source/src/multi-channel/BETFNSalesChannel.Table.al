@@ -54,10 +54,10 @@ table 5079296 "BET FN Sales Channel"
             Caption = 'Default Shipping Agent Code';
             TableRelation = "Shipping Agent";
         }
-        field(16; "Send Mails from BC"; Boolean)
+        field(16; "Send E-Mails from BC"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Send Mails from Business Central';
+            Caption = 'Send Emails from Business Central';
         }
     }
     keys

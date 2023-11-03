@@ -1,3 +1,7 @@
+/// <summary>
+/// [multi-channel]
+/// Modules: [item-request]
+/// </summary>
 report 5079210 "BET FN Item Request Fail"
 {
     Caption = 'Item Request Fail';
