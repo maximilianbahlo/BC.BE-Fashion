@@ -233,7 +233,7 @@ table 5232722 "BET FN Fashion Document"
                 BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
                 BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
-                OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures', Comment = '%1';
+                OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures', Comment = '%1: Show in Colours Assigned';
                 ChooseColourCodeErr: Label 'Please choose a Colour Code first.';
             begin
                 // Colours assigned must be used with media fields
@@ -274,7 +274,7 @@ table 5232722 "BET FN Fashion Document"
             trigger OnValidate()
             var
                 BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
-                OnlyAllowedForTypeErr: Label 'The option ''%1'' is only allowed for pictures of type *.jpg and *.png.', Comment = '%1';
+                OnlyAllowedForTypeErr: Label 'The option ''%1'' is only allowed for pictures of type *.jpg and *.png.', Comment = '%1: Use for Factbox Scrolling';
             begin
                 if "Use for Factbox Scrolling" then
                     if (not IsNullGuid(Rec.Media.MediaId())) and (not BETFNTenantMediaMgt.IsPicture(Rec.Media.MediaId())) then ///

@@ -1,3 +1,6 @@
+/// <summary>
+/// This enum defines available item picture levels.
+/// </summary>
 enum 5079271 "BET FN Item Picture Level"
 {
     Extensible = true;

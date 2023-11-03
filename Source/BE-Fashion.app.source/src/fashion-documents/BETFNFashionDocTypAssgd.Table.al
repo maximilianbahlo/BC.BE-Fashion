@@ -50,12 +50,12 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             trigger OnValidate()
             var
                 BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
-                RecRef: RecordRef;
+                RecordRef: RecordRef;
             begin
                 if Rec."Storage Type" = Rec."Storage Type"::"Azure Blob Storage" then
                     if BETFNFashionDocSrcTabs.Get(Rec."Source Table") then begin
-                        RecRef.Open(Rec."Source Table");
-                        Rec."Az Storage Directory" := LowerCase(RecRef.Caption());
+                        RecordRef.Open(Rec."Source Table");
+                        Rec."Az Storage Directory" := CopyStr(LowerCase(RecordRef.Caption()), 1, MaxStrLen(Rec."Az Storage Directory"));
                     end;
             end;
         }
@@ -147,12 +147,12 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             trigger OnValidate()
             var
                 BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
-                RecRef: RecordRef;
+                RecordRef: RecordRef;
             begin
                 if Rec."Storage Type Ex" = Rec."Storage Type Ex"::"Azure Blob Storage" then
                     if BETFNFashionDocSrcTabs.Get(Rec."Source Table") then begin
-                        RecRef.Open(Rec."Source Table");
-                        Rec."Az Storage Directory" := LowerCase(RecRef.Caption());
+                        RecordRef.Open(Rec."Source Table");
+                        Rec."Az Storage Directory" := CopyStr(LowerCase(RecordRef.Caption()), 1, MaxStrLen(Rec."Az Storage Directory"));
                     end;
             end;
         }
@@ -161,7 +161,6 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             DataClassification = CustomerContent;
             Caption = 'Shrink Image';
         }
-
     }
 
     keys

@@ -155,14 +155,14 @@ page 5079273 "BET FN FN Doc Typ Assgd Part"
 
     trigger OnAfterGetRecord()
     begin
-        PageEdit := CurrPage.Editable;
+        PageEdit := CurrPage.Editable();
         AzSharedKey := Rec.GetAzSharedKey();
         AzSharedAccessSignature := Rec.GetAzSharedAccessSignature();
     end;
 
     trigger OnOpenPage()
     begin
-        PageEdit := CurrPage.Editable;
+        PageEdit := CurrPage.Editable();
     end;
 
     var

@@ -75,11 +75,11 @@ page 5232583 "BET FN Item Picture Part"
 
                 trigger OnAction()
                 var
-                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-                    RecRef_LRR: RecordRef;
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                    RecordRef: RecordRef;
                 begin
-                    RecRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditDocuments(RecRef_LRR);
+                    RecordRef.GetTable(Rec);
+                    BETFNFashionDocumentMgt.EditDocuments(RecordRef);
                 end;
             }
         }
@@ -87,7 +87,7 @@ page 5232583 "BET FN Item Picture Part"
 
     trigger OnAfterGetCurrRecord()
     begin
-        NoOfPicturesText := GetNoOfPicturesText();
+        NoOfPicturesText := CopyStr(GetNoOfPicturesText(), 1, MaxStrLen(NoOfPicturesText));
     end;
 
     trigger OnAfterGetRecord()
@@ -109,15 +109,14 @@ page 5232583 "BET FN Item Picture Part"
 
     procedure SetHideAttachment(HideAttachment: Boolean)
     begin
-        HideAttachment := HideAttachment;
+        UserHideAttachment := HideAttachment;
     end;
 
     local procedure GetNoOfPicturesText(): Text
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
-        NoOfPicturesTextLbl: Label 'Pictures: %1', Comment = '%1';
+        NoOfPicturesTextLbl: Label 'Pictures: %1', Comment = '%1: number of pictures';
     begin
-
         // Get no. of pictures for current item
         BETFNFashionDocument.Reset();
         BETFNFashionDocument.SetRange("Source Table", Database::Item);
@@ -133,6 +132,7 @@ page 5232583 "BET FN Item Picture Part"
         // Get image for item
         if UserHideAttachment then
             exit;
+
         // Show MediaSet field from item - bugged in bc16
         if IsNullGuid(Rec.Picture.MediaId()) then begin
             // Use fashion documents if item has no image on own record

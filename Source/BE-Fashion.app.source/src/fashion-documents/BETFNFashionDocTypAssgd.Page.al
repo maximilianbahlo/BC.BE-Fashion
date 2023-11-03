@@ -130,6 +130,7 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
                 }
             }
         }
+
         area(factboxes)
         {
             systempart(Control5079201; Links)

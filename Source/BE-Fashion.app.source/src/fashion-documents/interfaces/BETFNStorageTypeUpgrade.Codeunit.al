@@ -6,12 +6,12 @@ codeunit 5079314 "BET FN Storage Type Upgrade"
     var
         UpgradeTag: Codeunit "Upgrade Tag";
     begin
-        if UpgradeTag.HasUpgradeTag(StrSubstNo(ReasonLbl, CompanyName)) then
+        if UpgradeTag.HasUpgradeTag(StrSubstNo(ReasonLbl, CompanyName())) then
             exit;
 
         PerformUpgrade();
 
-        UpgradeTag.SetUpgradeTag(StrSubstNo(ReasonLbl, CompanyName));
+        UpgradeTag.SetUpgradeTag(StrSubstNo(ReasonLbl, CompanyName()));
     end;
 
     local procedure PerformUpgrade()
@@ -36,12 +36,14 @@ codeunit 5079314 "BET FN Storage Type Upgrade"
             until BETFNFashionDocTypAssgd.Next() = 0;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", "OnGetPerCompanyUpgradeTags", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyUpgradeTags(var PerCompanyUpgradeTags: List of [Code[250]]);
     begin
-        PerCompanyUpgradeTags.Add(StrSubstNo(ReasonLbl, CompanyName));
+        PerCompanyUpgradeTags.Add(StrSubstNo(ReasonLbl, CompanyName()));
     end;
 
     var
+#pragma warning disable AA0240
         ReasonLbl: Label '%1-StorageTypeUpgrade-Task20239-20221005', Locked = true;
+#pragma warning restore AA0240
 }

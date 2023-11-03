@@ -77,10 +77,10 @@ page 5079260 "BET FN Colours Assgd Pic Part"
                 trigger OnAction()
                 var
                     BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-                    RecRef: RecordRef;
+                    RecordRef: RecordRef;
                 begin
-                    RecRef.GetTable(Rec);
-                    BETFNFashionDocumentMgt.EditDocuments(RecRef);
+                    RecordRef.GetTable(Rec);
+                    BETFNFashionDocumentMgt.EditDocuments(RecordRef);
                 end;
             }
         }
@@ -88,7 +88,7 @@ page 5079260 "BET FN Colours Assgd Pic Part"
 
     trigger OnAfterGetCurrRecord()
     begin
-        NoOfPicturesText := GetNoOfPicturesText();
+        NoOfPicturesText := CopyStr(GetNoOfPicturesText(), 1, MaxStrLen(NoOfPicturesText));
     end;
 
     trigger OnAfterGetRecord()
@@ -116,7 +116,7 @@ page 5079260 "BET FN Colours Assgd Pic Part"
     local procedure GetNoOfPicturesText(): Text
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
-        NoOfPicturesTextLbl: Label 'Pictures: %1', Comment = '%1';
+        NoOfPicturesTextLbl: Label 'Pictures: %1', Comment = '%1: number of pictures';
     begin
 
         // Get no. of pictures for current item

@@ -15,6 +15,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         ABSOperationResponse: Codeunit "ABS Operation Response";
         TempBlob: Codeunit "Temp Blob";
         FileInStream: InStream;
+        FileName: Text;
         DialogTitleTxt: Label 'Download file';
     begin
         BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
@@ -23,9 +24,10 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         TempBlob.CreateInStream(FileInStream);
 
         ABSOperationResponse := ABSBlobClient.GetBlobAsStream(BETFNFashionDocument."File Name", FileInStream);
-        if (ABSOperationResponse.IsSuccessful()) then
-            DownloadFromStream(FileInStream, DialogTitleTxt, '', '', BETFNFashionDocument."File Name")
-        else
+        if (ABSOperationResponse.IsSuccessful()) then begin
+            DownloadFromStream(FileInStream, DialogTitleTxt, '', '', FileName);
+            BETFNFashionDocument."File Name" := CopyStr(FileName, 1, MaxStrLen(BETFNFashionDocument."File Name"));
+        end else
             Error(ABSOperationResponse.GetError());
     end;
 
@@ -52,9 +54,9 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
     var
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
         ABSBlobClient: Codeunit "ABS Blob Client";
-        OptionalParameters: Codeunit "ABS Optional Parameters";
+        ABSOptionalParameters: Codeunit "ABS Optional Parameters";
         ABSOperationResponse: Codeunit "ABS Operation Response";
-        SourceStream: InStream;
+        SourceInStream: InStream;
         FullBlobName: Text;
         FileName: Text;
         SelectPictureTxt: Label 'Select a file to upload';
@@ -63,9 +65,9 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
         InitializeABSClient(BETFNFashionDocTypAssgd, ABSBlobClient);
 
-        if UploadIntoStream(SelectPictureTxt, '', '', FileName, SourceStream) then begin
+        if UploadIntoStream(SelectPictureTxt, '', '', FileName, SourceInStream) then begin
             FullBlobName := GetSubDirectoryForBlob(BETFNFashionDocTypAssgd) + GetFullPrimaryKeyFriendlyName(BETFNFashionDocument) + '/' + FileName;
-            ABSOperationResponse := ABSBlobClient.PutBlobBlockBlobStream(FullBlobName, SourceStream, OptionalParameters);
+            ABSOperationResponse := ABSBlobClient.PutBlobBlockBlobStream(FullBlobName, SourceInStream, ABSOptionalParameters);
             UpdateFields(BETFNFashionDocument, BETFNFashionDocTypAssgd, FullBlobName, FileName);
             if (ABSOperationResponse.IsSuccessful()) then
                 BETFNFashionDocument.Modify(true)
@@ -170,24 +172,24 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
     var
         FileManagement: Codeunit "File Management";
     begin
-        BETFNFashionDocument."File Name" := FullBlobName;
-        BETFNFashionDocument."Original File Name" := FileName;
+        BETFNFashionDocument."File Name" := CopyStr(FullBlobName, 1, MaxStrLen(BETFNFashionDocument."File Name"));
+        BETFNFashionDocument."Original File Name" := CopyStr(FileName, 1, MaxStrLen(BETFNFashionDocument."Original File Name"));
         if BETFNFashionDocument.Description = '' then
             BETFNFashionDocument.Description := CopyStr(FileManagement.GetFileNameWithoutExtension(FileName), 1, MaxStrLen(BETFNFashionDocument.Description));
-        BETFNFashionDocument."Storage Pointer" := CreateURI(BETFNFashionDocTypAssgd."Az Storage Account", BETFNFashionDocTypAssgd."Az Storage Container", FullBlobName);
+        BETFNFashionDocument."Storage Pointer" := CopyStr(CreateURI(BETFNFashionDocTypAssgd."Az Storage Account", BETFNFashionDocTypAssgd."Az Storage Container", FullBlobName), 1, MaxStrLen(BETFNFashionDocument."Storage Pointer"));
     end;
 
     local procedure GetFullPrimaryKeyFriendlyName(BETFNFashionDocument: Record "BET FN Fashion Document"): Text
     var
         FileManagement: Codeunit "File Management";
-        RecRef: RecordRef;
+        RecordRef: RecordRef;
         FriendlyName: Text;
         P: Integer;
     begin
-        RecRef.Open(BETFNFashionDocument."Source Table");
-        RecRef.GetBySystemId(BETFNFashionDocument."Source SystemId");
-        FriendlyName := RecRef.GetPosition(true);
-        RecRef.Close();
+        RecordRef.Open(BETFNFashionDocument."Source Table");
+        RecordRef.GetBySystemId(BETFNFashionDocument."Source SystemId");
+        FriendlyName := RecordRef.GetPosition(true);
+        RecordRef.Close();
 
         // delete "()"
         FriendlyName := DelChr(FriendlyName, '=', '()');
@@ -273,11 +275,12 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         FileOutStream: OutStream;
         FileContent: Text;
         TempFileName: Text;
+        FileNameLbl: Label 'connection_test_%1.txt', Locked = true;
     begin
         Clear(TempBlob);
-        TempFileName := FileManagement.GetSafeFileName(StrSubstNo('connection_test_%1.txt', Format(CurrentDateTime)));
-        FileContent := Format(CurrentDateTime);
-        TempBlob.CreateOutStream(FileOutStream, TEXTENCODING::UTF8);
+        TempFileName := FileManagement.GetSafeFileName(StrSubstNo(FileNameLbl, Format(CurrentDateTime())));
+        FileContent := Format(CurrentDateTime());
+        TempBlob.CreateOutStream(FileOutStream, TextEncoding::UTF8);
         FileOutStream.WriteText(FileContent);
         TempBlob.CreateInStream(FileInStream);
         ABSOperationResponse := ABSBlobClient.PutBlobBlockBlobStream(TempFileName, FileInStream);
@@ -297,7 +300,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
     /// <returns>An account SAS authorization.</returns>
     procedure CreateAccountSAS(URL: Text): Interface "Storage Service Authorization"
     var
-        StorageServiceAuth: codeunit "BET FN Stor Serv Auth SAS URL";
+        BETFNStorServAuthSASURL: Codeunit "BET FN Stor Serv Auth SAS URL";
         List: List of [Text];
         Query: Text;
     begin
@@ -305,7 +308,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         List := URL.Split('?');
         Query := List.Get(2);
 
-        StorageServiceAuth.SetQuery(Query);
-        exit(StorageServiceAuth);
+        BETFNStorServAuthSASURL.SetQuery(Query);
+        exit(BETFNStorServAuthSASURL);
     end;
 }

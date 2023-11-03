@@ -35,22 +35,22 @@ codeunit 5079309 "BET FN FN Doc DB Storage Ex" implements "BET FN Fashion Doc St
         TenantMedia: Record "Tenant Media";
         DataCompression: Codeunit "Data Compression";
         TempBlob: Codeunit "Temp Blob";
-        PicInStream, ZipInStream : InStream;
+        PictureInStream, ZipInStream : InStream;
         ZipOutStream: OutStream;
         ZipFileName: Text;
-        PicCount: Integer;
+        PictureCount: Integer;
         DialogTitleTxt: Label 'Download zip file';
     begin
         ZipFileName := BETFNFashionDocument."File Name" + '.zip';
         DataCompression.CreateZipArchive();
 
         if BETFNFashionDocument.Media.Count() > 0 then begin
-            PicCount := PicCount + 1;
+            PictureCount := PictureCount + 1;
             if TenantMedia.Get(BETFNFashionDocument.Media.Item(1)) then begin
                 TenantMedia.CalcFields(Content);
                 if TenantMedia.Content.HasValue() then begin
-                    TenantMedia.Content.CreateInStream(PicInstream);
-                    DataCompression.AddEntry(PicInStream, BETFNFashionDocument."File Name");
+                    TenantMedia.Content.CreateInStream(PictureInStream);
+                    DataCompression.AddEntry(PictureInStream, BETFNFashionDocument."File Name");
                 end;
             end;
         end;
@@ -120,8 +120,8 @@ codeunit 5079309 "BET FN FN Doc DB Storage Ex" implements "BET FN Fashion Doc St
     var
         FileManagement: Codeunit "File Management";
     begin
-        BETFNFashionDocument."File Name" := FileName;
-        BETFNFashionDocument."Original File Name" := FileName;
+        BETFNFashionDocument."File Name" := CopyStr(FileName, 1, MaxStrLen(BETFNFashionDocument."File Name"));
+        BETFNFashionDocument."Original File Name" := CopyStr(FileName, 1, MaxStrLen(BETFNFashionDocument."Original File Name"));
         if BETFNFashionDocument.Description = '' then
             BETFNFashionDocument.Description := CopyStr(FileManagement.GetFileNameWithoutExtension(FileName), 1, MaxStrLen(BETFNFashionDocument.Description));
         BETFNFashionDocument."Storage Pointer" := '';

@@ -18,13 +18,13 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <summary>
     /// Creates a new fashion document.
     /// </summary>
-    /// <param name="RecRef">The RecordRef of the source table.</param>
+    /// <param name="RecordRef">The RecordRef of the source table.</param>
     /// <returns>The newly created fashion document.</returns>
-    procedure CreateDocument(RecRef: RecordRef) BETFNFashionDocument: Record "BET FN Fashion Document"
+    procedure CreateDocument(RecordRef: RecordRef) BETFNFashionDocument: Record "BET FN Fashion Document"
     begin
         BETFNFashionDocument.Init();
-        BETFNFashionDocument."Source Table" := RecRef.Number();
-        BETFNFashionDocument."Source SystemId" := RecRef.Field(RecRef.SystemIdNo()).Value();
+        BETFNFashionDocument."Source Table" := RecordRef.Number();
+        BETFNFashionDocument."Source SystemId" := RecordRef.Field(RecordRef.SystemIdNo()).Value();
         BETFNFashionDocument.Insert(true);
     end;
 
@@ -45,8 +45,8 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <summary>
     /// Creates a new fashion document from a camera upload.
     /// </summary>
-    /// <param name="RecRef">The RecordRef of the source table.</param>
-    procedure CreateDocumentFromCamera(RecRef: RecordRef)
+    /// <param name="RecordRef">The RecordRef of the source table.</param>
+    procedure CreateDocumentFromCamera(RecordRef: RecordRef)
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -55,13 +55,13 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         PictureInStream: InStream;
         PictureName: Text;
         CouldNotTakePictureErr: Label 'Could not take a picture. Please check your device settings and make sure you are logged-in via a secure connection (HTTPS).';
-        CamNotAvailableErr: Label 'Camera is not available. Please check your device settings and make sure you are logged-in via a secure connection (HTTPS).';
+        CameraNotAvailableErr: Label 'Camera is not available. Please check your device settings and make sure you are logged-in via a secure connection (HTTPS).';
     begin
         if not Camera.IsAvailable() then
-            Error(CamNotAvailableErr);
+            Error(CameraNotAvailableErr);
 
         if Camera.GetPicture(PictureInStream, PictureName) then begin
-            BETFNFashionDocument := CreateDocument(RecRef);
+            BETFNFashionDocument := CreateDocument(RecordRef);
 
             BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
             case BETFNFashionDocument."Source Table" of
@@ -114,28 +114,28 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <summary>
     /// Call the fashion document page.
     /// </summary>
-    /// <param name="RecRef">The RecRef of the record for which the fashion documents should be edited.</param>
-    procedure EditDocuments(RecRef: RecordRef)
+    /// <param name="RecordRef">The RecRef of the record for which the fashion documents should be edited.</param>
+    procedure EditDocuments(RecordRef: RecordRef)
     var
         BETFNFashionDocuments: Page "BET FN Fashion Documents";
     begin
-        BETFNFashionDocuments.SetSourceRef(RecRef);
-        BETFNFashionDocuments.ManageColumns(RecRef);
-        BETFNFashionDocuments.EditFashionDocuments(RecRef);
+        BETFNFashionDocuments.SetSourceRef(RecordRef);
+        BETFNFashionDocuments.ManageColumns(RecordRef);
+        BETFNFashionDocuments.EditFashionDocuments(RecordRef);
         BETFNFashionDocuments.Run();
     end;
 
     /// <summary>
     /// Call the fashion document page.
     /// </summary>
-    /// <param name="RecRef">The RecRef of the record for which the fashion documents should be edited.</param>
-    procedure OpenDocuments(RecRef: RecordRef)
+    /// <param name="RecordRef">The RecRef of the record for which the fashion documents should be edited.</param>
+    procedure OpenDocuments(RecordRef: RecordRef)
     var
         BETFNFashionDocuments: Page "BET FN Fashion Documents";
     begin
-        BETFNFashionDocuments.SetSourceRef(RecRef);
-        BETFNFashionDocuments.ManageColumns(RecRef);
-        BETFNFashionDocuments.EditFashionDocuments(RecRef);
+        BETFNFashionDocuments.SetSourceRef(RecordRef);
+        BETFNFashionDocuments.ManageColumns(RecordRef);
+        BETFNFashionDocuments.EditFashionDocuments(RecordRef);
         BETFNFashionDocuments.Editable := false;
         BETFNFashionDocuments.Run();
     end;
@@ -143,21 +143,21 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <summary>
     /// Checks if a fashion document exists.
     /// </summary>
-    /// <param name="RecRef">RecRef of source table that should be checked</param>
+    /// <param name="RecordRef">RecRef of source table that should be checked</param>
     /// <returns>True if one or more fashion documents exist. false otherwise.</returns>
-    procedure HasDocument(RecRef: RecordRef): Boolean
+    procedure HasDocument(RecordRef: RecordRef): Boolean
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
     begin
-        BETFNFashionDocument.SetRange("Source Table", RecRef.Number());
-        BETFNFashionDocument.SetRange("Source SystemId", RecRef.Field(RecRef.SystemIdNo()).Value());
+        BETFNFashionDocument.SetRange("Source Table", RecordRef.Number());
+        BETFNFashionDocument.SetRange("Source SystemId", RecordRef.Field(RecordRef.SystemIdNo()).Value());
 
         exit(not BETFNFashionDocument.IsEmpty());
     end;
 
     procedure RemoveDocumentEx(var BETFNFashionDocument: Record "BET FN Fashion Document"; Prompt: Boolean): Boolean
     var
-        RemoveQst: Label 'Do you want to remove %1?', Comment = '%1';
+        RemoveQst: Label 'Do you want to remove %1?', Comment = '%1: External Document';
         Remove: Boolean;
     begin
         BETFNFashionDocument.TestField("Delete Not Allowed", false);
@@ -182,17 +182,17 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <summary>
     /// Delete all fashion documents for a RecRef.
     /// </summary>
-    /// <param name="RecRef">The RecRef of the source table.</param>
+    /// <param name="RecordRef">The RecRef of the source table.</param>
     /// <param name="ShowWarning">True will ask for confirmation.</param>    
-    procedure RemoveDocumentsEx(RecRef: RecordRef; ShowWarning: Boolean)
+    procedure RemoveDocumentsEx(RecordRef: RecordRef; ShowWarning: Boolean)
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
         DeleteRecordAndAttachmentsQst: Label 'External Document found. Delete Record and Attachments?';
         ExistingDocumentsErr: Label 'Cancelled due to existing documents.';
         DocumentDeletionErr: Label 'Error while deleting the external document.';
     begin
-        BETFNFashionDocument.SetRange("Source Table", RecRef.Number());
-        BETFNFashionDocument.SetRange("Source SystemId", RecRef.Field(RecRef.SystemIdNo()).Value());
+        BETFNFashionDocument.SetRange("Source Table", RecordRef.Number());
+        BETFNFashionDocument.SetRange("Source SystemId", RecordRef.Field(RecordRef.SystemIdNo()).Value());
 
         if not BETFNFashionDocument.IsEmpty() then begin
             if ShowWarning then
@@ -221,9 +221,9 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     procedure GetColourPicture(ItemNo: Code[20]; ColourCode: Code[35]; var BETFNFashionDocument: Record "BET FN Fashion Document"): Boolean
     var
         Item: Record Item;
-        BETFNFashionDocumentSrcTabs: Record "BET FN Fashion Doc Src Tabs";
+        BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
-        RecRef: RecordRef;
+        RecordRef: RecordRef;
     begin
         if (ItemNo = '') and (ColourCode = '') then
             exit(false);
@@ -231,12 +231,12 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         // Get default picture for item no. if no colour is given
         if ColourCode = '' then begin
             Item.Get(ItemNo);
-            RecRef.GetTable(Item);
-            exit(GetDefaultPicture(RecRef, BETFNFashionDocument));
+            RecordRef.GetTable(Item);
+            exit(GetDefaultPicture(RecordRef, BETFNFashionDocument));
         end;
 
         // Check if Assigned Colour has a default picture
-        if BETFNFashionDocumentSrcTabs.Get(Database::"BET FN Colours Assigned") then begin
+        if BETFNFashionDocSrcTabs.Get(Database::"BET FN Colours Assigned") then begin
             BETFNFashionDocument.Reset();
             BETFNFashionDocument.SetRange("Source Table", Database::"BET FN Colours Assigned");
             BETFNColoursAssigned.Get(ItemNo, ColourCode);
@@ -257,22 +257,22 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
             exit(true)
         else begin
             Item.Get(ItemNo);
-            RecRef.GetTable(Item);
-            exit(GetDefaultPicture(RecRef, BETFNFashionDocument));
+            RecordRef.GetTable(Item);
+            exit(GetDefaultPicture(RecordRef, BETFNFashionDocument));
         end;
     end;
 
     /// <summary>
     /// Get default picture for RecRef.
     /// </summary>
-    /// <param name="RecRef">The RecRef for the source table</param>
+    /// <param name="RecordRef">The RecRef for the source table</param>
     /// <param name="BETFNFashionDocument">The fashion document/picture that might be found.</param>
     /// <returns>True if a default picture was found.</returns>
-    procedure GetDefaultPicture(RecRef: RecordRef; var BETFNFashionDocument: Record "BET FN Fashion Document"): Boolean
+    procedure GetDefaultPicture(RecordRef: RecordRef; var BETFNFashionDocument: Record "BET FN Fashion Document"): Boolean
     begin
         BETFNFashionDocument.Reset();
-        BETFNFashionDocument.SetRange("Source Table", RecRef.Number());
-        BETFNFashionDocument.SetRange("Source SystemId", RecRef.Field(RecRef.SystemIdNo()).Value());
+        BETFNFashionDocument.SetRange("Source Table", RecordRef.Number());
+        BETFNFashionDocument.SetRange("Source SystemId", RecordRef.Field(RecordRef.SystemIdNo()).Value());
         BETFNFashionDocument.SetRange("Default Picture", true);
 
         if BETFNFashionDocument.FindFirst() then begin
@@ -286,16 +286,16 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// Get default picture in temp blob.
     /// </summary>
     /// <param name="TempBlob">The temp blob which will contain the picture.</param>
-    /// <param name="SourceRecRef">The RecRef of the source table.</param>
+    /// <param name="RecordRef">The RecRef of the source table.</param>
     /// <returns></returns>
-    procedure GetPictureForRecord(var TempBlob: Codeunit "Temp Blob"; SourceRecRef: RecordRef): Boolean
+    procedure GetPictureForRecord(var TempBlob: Codeunit "Temp Blob"; RecordRef: RecordRef): Boolean
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
     begin
-        if not GetDefaultPicture(SourceRecRef, BETFNFashionDocument) then
+        if not GetDefaultPicture(RecordRef, BETFNFashionDocument) then
             // Check if default picture exists
-            if SourceRecRef.Number() = Database::Item then begin
-                GetPictureFromItem(SourceRecRef, TempBlob);
+            if RecordRef.Number() = Database::Item then begin
+                GetPictureFromItem(RecordRef, TempBlob);
                 exit(TempBlob.HasValue());
             end else
                 exit(false);
@@ -328,10 +328,10 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <summary>
     /// Stream Picture-MedieSet-field from Item in TempBlob.
     /// </summary>
-    /// <param name="RecRef"></param>
+    /// <param name="RecordRef"></param>
     /// <param name="TempBlob">The target temp blob in which the media field will be streamed.</param>
     /// <returns>True if TembBlob contains picture.</returns>
-    procedure GetPictureFromItem(RecRef: RecordRef; var TempBlob: Codeunit "Temp Blob"): Boolean
+    procedure GetPictureFromItem(RecordRef: RecordRef; var TempBlob: Codeunit "Temp Blob"): Boolean
     var
         TenantMediaSet: Record "Tenant Media Set";
         TenantMedia: Record "Tenant Media";
@@ -339,7 +339,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         InStream: InStream;
         OutStream: OutStream;
     begin
-        RecRef.SetTable(Item);
+        RecordRef.SetTable(Item);
         if Item.Picture.Count() <> 0 then begin
             TenantMediaSet.SetRange(ID, Item.Picture.MediaId());
             if TenantMediaSet.FindFirst() then
@@ -554,7 +554,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         //     DeleteTenantMediaSet(Item.Picture.MediaId());     
 
         Clear(Item.Picture);
-        if BETFNFashionDocument."Default Picture" and (BETFNFashionDocument.Media.Count = 1) then
+        if BETFNFashionDocument."Default Picture" and (BETFNFashionDocument.Media.Count() = 1) then
             Item.Picture.Insert(BETFNFashionDocument.Media.Item(1));
 
         Item.Modify();
@@ -607,7 +607,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNFashionDocument.SetRange("Source Table", BETFNFashionDocSrcTabs."Source Table No.");
         BETFNFashionDocument.Setrange("Default Picture", true);
         if BETFNFashionDocument.FindSet(true) then begin
-            BETFNDialogMgt.OpenDialog(BETFNFashionDocument.Count(), BETFNFashionDocument.TableCaption);
+            BETFNDialogMgt.OpenDialog(BETFNFashionDocument.Count(), CopyStr(BETFNFashionDocument.TableCaption(), 1, 100));
             repeat
                 BETFNDialogMgt.UpdateDialog(0);
                 UpdateMediaOnSourceTable(BETFNFashionDocSrcTabs, BETFNFashionDocument);
@@ -625,7 +625,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNFashionDocument.SetRange("Source Table", BETFNFashionDocSrcTabs."Source Table No.");
         BETFNFashionDocument.Setrange("Default Picture", true);
         if BETFNFashionDocument.FindSet(true) then begin
-            BETFNDialogMgt.OpenDialog(BETFNFashionDocument.Count(), BETFNFashionDocument.TableCaption);
+            BETFNDialogMgt.OpenDialog(BETFNFashionDocument.Count(), CopyStr(BETFNFashionDocument.TableCaption(), 1, 100));
             repeat
                 BETFNDialogMgt.UpdateDialog(0);
                 DeleteMediaOnSourceTable(BETFNFashionDocument);

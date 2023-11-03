@@ -16,23 +16,23 @@ codeunit 5079313 "BET FN FN Doc URL Storage Ex" implements "BET FN Fashion Doc S
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
         ResponseOutStream: OutStream;
         ResponseInStream: InStream;
-        Client: HttpClient;
-        Response: HttpResponseMessage;
-        HttpResponseErr: Label 'Http GET Error.', Comment = '%1';
-        HttpStatusErr: Label 'Http status: %1.', Comment = '%1';
+        HttpClient: HttpClient;
+        HttpResponseMessage: HttpResponseMessage;
+        HttpResponseErr: Label 'Http GET Error.';
+        HttpStatusErr: Label 'Http status: %1.', Comment = '%1: HTTP status';
     begin
-        Client.Clear();
+        HttpClient.Clear();
 
         if BETFNFashionDocTypAssgd.Timeout > 0 then
-            Client.Timeout(BETFNFashionDocTypAssgd.Timeout);
+            HttpClient.Timeout(BETFNFashionDocTypAssgd.Timeout);
 
-        if not Client.Get(BETFNFashionDocument."Storage Pointer", Response) then
+        if not HttpClient.Get(BETFNFashionDocument."Storage Pointer", HttpResponseMessage) then
             Error(HttpResponseErr);
 
-        if not Response.IsSuccessStatusCode() then
-            Error(HttpStatusErr, Response.HttpStatusCode());
+        if not HttpResponseMessage.IsSuccessStatusCode() then
+            Error(HttpStatusErr, HttpResponseMessage.HttpStatusCode());
 
-        Response.Content().ReadAs(ResponseInStream);
+        HttpResponseMessage.Content().ReadAs(ResponseInStream);
 
         // copy response to blob
         ResponseTempBlob.CreateOutStream(ResponseOutStream);
@@ -69,17 +69,17 @@ codeunit 5079313 "BET FN FN Doc URL Storage Ex" implements "BET FN Fashion Doc S
     procedure CheckConnection(BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd")
     var
         MyNotification: Notification;
-        Client: HttpClient;
-        Response: HttpResponseMessage;
+        HttpClient: HttpClient;
+        HttpResponseMessage: HttpResponseMessage;
         HttpResponseErr: Label 'Http GET Error.';
         HttpStatusErr: Label 'Http status: %1.', Comment = '%1: HTTP status';
         SucessfulMsg: Label 'Connection successful';
     begin
-        if not Client.Get('https://www.be-terna.com', Response) then
+        if not HttpClient.Get('https://www.be-terna.com', HttpResponseMessage) then
             Error(HttpResponseErr);
 
-        if not Response.IsSuccessStatusCode() then
-            Error(HttpStatusErr, Response.HttpStatusCode());
+        if not HttpResponseMessage.IsSuccessStatusCode() then
+            Error(HttpStatusErr, HttpResponseMessage.HttpStatusCode());
 
         MyNotification.Message(SucessfulMsg);
         MyNotification.Send();

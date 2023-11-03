@@ -199,7 +199,7 @@ page 5138707 "BET FN Fashion Documents"
                 var
                     BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 begin
-                    BETFNFashionDocumentMgt.CreateDocument(SourceRef);
+                    BETFNFashionDocumentMgt.CreateDocument(SourceRecordRef);
                 end;
             }
             action("Upload File Ex")
@@ -262,7 +262,7 @@ page 5138707 "BET FN Fashion Documents"
                 var
                     BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 begin
-                    BETFNFashionDocumentMgt.CreateDocumentFromCamera(SourceRef);
+                    BETFNFashionDocumentMgt.CreateDocumentFromCamera(SourceRecordRef);
                 end;
             }
         }
@@ -275,16 +275,16 @@ page 5138707 "BET FN Fashion Documents"
 
     trigger OnOpenPage()
     begin
-        if Format(SourceRef) <> '' then begin
+        if Format(SourceRecordRef) <> '' then begin
             SourceRefInitialized := true;
-            CurrPage.BETFNFNDocDragDropArea.Page.SetRecRef(SourceRef);
-            CurrPage.Caption(SourceRef.Caption() + ' - ' + Format(SourceRef.KeyIndex(1).FieldIndex(1).Value()));
+            CurrPage.BETFNFNDocDragDropArea.Page.SetRecRef(SourceRecordRef);
+            CurrPage.Caption(SourceRecordRef.Caption() + ' - ' + Format(SourceRecordRef.KeyIndex(1).FieldIndex(1).Value()));
         end;
         CurrPage."BET FN Fashion Doc Prevw Part".Page.SetNoOfAssignedDocumentsVisibility(true);
     end;
 
     var
-        SourceRef: RecordRef;
+        SourceRecordRef: RecordRef;
         ColourVisible: Boolean;
         OutputSequenceVisible: Boolean;
         SourceRefInitialized: Boolean;
@@ -294,27 +294,27 @@ page 5138707 "BET FN Fashion Documents"
     /// <summary>
     /// Sets the reference to the source table.
     /// </summary>
-    /// <param name="SourceRef">The RecordRef of the source table.</param>
-    procedure SetSourceRef(Source: RecordRef)
+    /// <param name="RecordRef">The RecordRef of the source table.</param>
+    procedure SetSourceRef(RecordRef: RecordRef)
     begin
-        SourceRef := Source;
+        SourceRecordRef := RecordRef;
     end;
 
-    procedure ManageColumns(RecRef: RecordRef)
+    procedure ManageColumns(RecordRef: RecordRef)
     var
         BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
         NoExternalDocsFoundForTableErr: Label 'No record was found in table "%1 %2" for source table "%3 %4".', Comment = '%1 = BETFNFashionDocSrcTabs.RecordId.TableNo, %2 = BETFNFashionDocSrcTabs.TableCaption, %3 = RecRef.Number, %4 = RecRef.Name';
     begin
-        if not BETFNFashionDocSrcTabs.Get(RecRef.Number()) then
-            Error(NoExternalDocsFoundForTableErr, BETFNFashionDocSrcTabs.RecordId.TableNo, BETFNFashionDocSrcTabs.TableCaption, RecRef.Number, RecRef.Name);
+        if not BETFNFashionDocSrcTabs.Get(RecordRef.Number()) then
+            Error(NoExternalDocsFoundForTableErr, BETFNFashionDocSrcTabs.RecordId.TableNo(), BETFNFashionDocSrcTabs.TableCaption(), RecordRef.Number(), RecordRef.Name());
 
         ColourVisible := BETFNFashionDocSrcTabs."Show Colour Code";
         OutputSequenceVisible := BETFNFashionDocSrcTabs."Show Output Sequence";
     end;
 
-    procedure EditFashionDocuments(RecRef: RecordRef)
+    procedure EditFashionDocuments(RecordRef: RecordRef)
     begin
-        Rec.SetRange("Source SystemId", RecRef.Field(RecRef.SystemIdNo()).Value());
+        Rec.SetRange("Source SystemId", RecordRef.Field(RecordRef.SystemIdNo()).Value());
     end;
 
     local procedure SetStoragePointEditableEx()
@@ -326,7 +326,6 @@ page 5138707 "BET FN Fashion Documents"
                 OnElseStoragePointerVisibleEx(Rec, StoragePointerVisibleEx);
         end;
     end;
-
 
     [IntegrationEvent(false, false)]
     [Obsolete('Replaced by event OnElseStoragePointerVisibleEx', '20.4')]

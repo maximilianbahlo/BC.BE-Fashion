@@ -27,7 +27,7 @@ table 5232724 "BET FN Fashion Doc Src Tabs"
         field(3; "No. of Assigned Att. Types"; Integer)
         {
             Caption = 'No. of Assigned Att. Types';
-            CalcFormula = count("BET FN Fashion Doc Typ Assgd" WHERE("Source Table" = field("Source Table No.")));
+            CalcFormula = count("BET FN Fashion Doc Typ Assgd" where("Source Table" = field("Source Table No.")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -69,8 +69,8 @@ table 5232724 "BET FN Fashion Doc Src Tabs"
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-        UpdateAllMediaFieldsQst: Label 'Do you want to update all pictures on the source table?', Comment = '%1';
-        ClearAllMediaFieldsQst: Label 'Do you want to clear all pictures on the source table?', Comment = '%1';
+        UpdateAllMediaFieldsQst: Label 'Do you want to update all pictures on the source table?';
+        ClearAllMediaFieldsQst: Label 'Do you want to clear all pictures on the source table?';
     begin
         if Rec."Use Media on Source Table" <> xRec."Use Media on Source Table" then
             if Rec."Use Media on Source Table" then begin

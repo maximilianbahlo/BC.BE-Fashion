@@ -5,7 +5,6 @@
 /// </summary>
 table 5138719 "BET FN Attachment Type"
 {
-
     Caption = 'Attachment Type';
     DrillDownPageID = "BET FN Attachment Type";
     LookupPageID = "BET FN Attachment Type";
@@ -41,7 +40,7 @@ table 5138719 "BET FN Attachment Type"
     trigger OnDelete()
     var
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
-        DocTypAssgdExistErr: Label 'Attachment type %1 is assigned to table %2 and therefore cannot be deleted.', Comment = '%1, %2';
+        DocTypAssgdExistErr: Label 'Attachment type %1 is assigned to table %2 and therefore cannot be deleted.', Comment = '%1: attachment type, %2: source table id';
     begin
         BETFNFashionDocTypAssgd.Reset();
         BETFNFashionDocTypAssgd.SetRange("Attachment Type", Code);

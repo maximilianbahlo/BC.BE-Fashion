@@ -32,7 +32,7 @@ page 5079270 "BET FN FNDoc DragDrop Area"
 
                 trigger OnFinalizeTransfer()
                 begin
-                    BETFNDragDropManagement.FinalizeTransfer(Enum::"BET FN DragDrop Area"::"Fashion Documents", RecRef);
+                    BETFNDragDropManagement.FinalizeTransfer(Enum::"BET FN DragDrop Area"::"Fashion Documents", RecordRef);
                 end;
             }
         }
@@ -44,15 +44,10 @@ page 5079270 "BET FN FNDoc DragDrop Area"
 
     var
         BETFNDragDropManagement: Codeunit "BET FN DragDrop Management";
-        RecRef: RecordRef;
+        RecordRef: RecordRef;
 
-    procedure SetRecRef(RecRef2: RecordRef)
+    procedure SetRecRef(RecordRef2: RecordRef)
     begin
-        RecRef := RecRef2;
-    end;
-
-    local procedure GetAttachmentType()
-    begin
-
+        RecordRef := RecordRef2;
     end;
 }

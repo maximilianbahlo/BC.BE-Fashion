@@ -5,7 +5,6 @@
 /// </summary>
 page 5079201 "BET FN Fashion Documents Pics"
 {
-
     AutoSplitKey = true;
     Caption = 'External Documents Pictures';
     DeleteAllowed = false;
@@ -197,15 +196,15 @@ page 5079201 "BET FN Fashion Documents Pics"
 
     trigger OnOpenPage()
     begin
-        if Format(SourceRef) <> '' then begin
+        if Format(SourceRecordRef) <> '' then begin
             SourceRefInitialized := true;
-            CurrPage.Caption(SourceRef.Caption() + ' - ' + Format(SourceRef.KeyIndex(1).FieldIndex(1).Value()));
+            CurrPage.Caption(SourceRecordRef.Caption() + ' - ' + Format(SourceRecordRef.KeyIndex(1).FieldIndex(1).Value()));
         end;
         CurrPage."BET FN Fashion Doc Prevw Part".Page.SetNoOfAssignedDocumentsVisibility(true);
     end;
 
     var
-        SourceRef: RecordRef;
+        SourceRecordRef: RecordRef;
         SourceRefInitialized: Boolean;
         ColourVisible: Boolean;
 
@@ -217,9 +216,9 @@ page 5079201 "BET FN Fashion Documents Pics"
     /// <summary>
     /// Sets the reference to the source table.
     /// </summary>
-    /// <param name="SourceRef">The RecordRef of the source table.</param>
-    procedure SetSourceRef(Source: RecordRef)
+    /// <param name="RecordRef">The RecordRef of the source table.</param>
+    procedure SetSourceRef(RecordRef: RecordRef)
     begin
-        SourceRef := Source;
+        SourceRecordRef := RecordRef;
     end;
 }

@@ -71,7 +71,7 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
     trigger OnAfterGetCurrRecord()
     begin
         if not HideNoOfAssignedDocuments then
-            PictureCountTxt := GetNoOfDocumentsText();
+            PictureCountTxt := CopyStr(GetNoOfDocumentsText(), 1, MaxStrLen(PictureCountTxt));
     end;
 
     trigger OnOpenPage()
@@ -147,5 +147,4 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
     local procedure OnBeforeOpenFashionDocuments(BETFNFashionDocument: Record "BET FN Fashion Document"; var IsHandled: Boolean)
     begin
     end;
-
 }
