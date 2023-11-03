@@ -7,7 +7,7 @@ tableextension 5232708 "BET FN Sales Cr Memo Line" extends "Sales Cr.Memo Line"
 
     // [intercompany], KBS, [consignment], [commission]
     // 
-    // BEDAV THK 12.06.14 Ergänzung Felder realisierter Brutto-VK und Rabatt
+    // BEDAV THK 12.06.14 Ergänzung Felder realisierter Brutto-VK-Preis und Rabatt
     // BEDAV SF 28.03.15 new fields 5079415..5079416
     // BEDAV LT 11.08.15 Field 5079417
     // BEDAV USC 14.10.15 Anpassungen an neues Farbdatenmodell

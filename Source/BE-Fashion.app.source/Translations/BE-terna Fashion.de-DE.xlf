@@ -4727,7 +4727,7 @@
         </trans-unit>
         <trans-unit id="Table 3832615925 - Field 3194054465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Realized Gross Sales Price</source>
-          <target state="translated">Erzielter Brutto-VK</target>
+          <target state="translated">Erzielter Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Availability Matrix Ln - Field Realized Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -6137,7 +6137,7 @@
         </trans-unit>
         <trans-unit id="Table 2809325083 - Field 2569149353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gross Sales Price</source>
-          <target state="translated">Brutto-VK</target>
+          <target state="translated">Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Bundle Line - Field Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -6599,7 +6599,7 @@
         </trans-unit>
         <trans-unit id="Table 4162803663 - Field 2569149353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gross Sales Price</source>
-          <target state="translated">Brutto-VK</target>
+          <target state="translated">Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Calculation Header - Field Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -12473,7 +12473,7 @@
         </trans-unit>
         <trans-unit id="Table 2350628311 - Field 1904382620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Distribution Entry - Field Gross Sales Price (LCY) - Property Caption</note>
         </trans-unit>
@@ -14795,7 +14795,7 @@
         </trans-unit>
         <trans-unit id="Table 2350315603 - Field 1904382620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gross Sales Amount (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EAN - Field Gross Sales Price (LCY) - Property Caption</note>
         </trans-unit>
@@ -16385,7 +16385,7 @@
         </trans-unit>
         <trans-unit id="Table 4265136149 - Field 3194054465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Realized Gross Sales Price</source>
-          <target state="translated">Erzielter Brutto-VK</target>
+          <target state="translated">Erzielter Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Export Entry - Field Realized Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -24665,7 +24665,7 @@
         </trans-unit>
         <trans-unit id="Table 70778287 - Field 1904382620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gross Sales Amount (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Identification Card - Field Gross Sales Price (LCY) - Property Caption</note>
         </trans-unit>
@@ -30539,13 +30539,13 @@
         </trans-unit>
         <trans-unit id="Table 612646063 - Field 4154736521 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Realized Gross Sales Price</source>
-          <target state="translated">Erzielter Brutto-VK</target>
+          <target state="translated">Erzielter Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVRPT Line - Field Real. Gross Sales Price (int.) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 612646063 - Field 3194054465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Realized Gross Sales Price</source>
-          <target state="translated">Erzielter Brutto-VK</target>
+          <target state="translated">Erzielter Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVRPT Line - Field Realized Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -30803,13 +30803,13 @@
         </trans-unit>
         <trans-unit id="Table 2669946497 - Field 4154736521 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Realized Gross Sales Price</source>
-          <target state="translated">Erzielter Brutto-VK</target>
+          <target state="translated">Erzielter Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVRPT Line Archive - Field Real. Gross Sales Price (int.) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2669946497 - Field 3194054465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Realized Gross Sales Price</source>
-          <target state="translated">Erzielter Brutto-VK</target>
+          <target state="translated">Erzielter Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN INVRPT Line Archive - Field Realized Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -32735,7 +32735,7 @@
         </trans-unit>
         <trans-unit id="Table 1811579942 - Field 898811692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gr. Sales Price (internal)</source>
-          <target state="translated">Brutto-VK (intern)</target>
+          <target state="translated">Brutto-VK-Preis (intern)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Line - Field Gr. Sales Price (internal) - Property Caption</note>
         </trans-unit>
@@ -33119,7 +33119,7 @@
         </trans-unit>
         <trans-unit id="Table 4292479428 - Field 898811692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gr. Sales Price (internal)</source>
-          <target state="translated">Brutto-VK (intern)</target>
+          <target state="translated">Brutto-VK-Preis (intern)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN ORDRSP Line Archive - Field Gr. Sales Price (internal) - Property Caption</note>
         </trans-unit>
@@ -36089,7 +36089,7 @@
         </trans-unit>
         <trans-unit id="Table 3713000362 - Field 1940373311 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>First Gross Sales Price</source>
-          <target state="translated">Brutto-VK (ursprünglich)</target>
+          <target state="translated">Erster Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN In Season Ctrlg Mtx - Field First Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -36653,7 +36653,7 @@
         </trans-unit>
         <trans-unit id="Table 1319727514 - Field 1904382620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN In Season Item Trkg - Field Gross Sales Price (LCY) - Property Caption</note>
         </trans-unit>
@@ -38939,7 +38939,7 @@
         </trans-unit>
         <trans-unit id="Table 2488649014 - Field 3194054465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Realized Gross Sales Price</source>
-          <target state="translated">Erzielter Brutto-VK</target>
+          <target state="translated">Erzielter Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Inventory Matrix - Field Realized Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -39347,7 +39347,7 @@
         </trans-unit>
         <trans-unit id="Table 1752495813 - Field 3194054465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Realized Gross Sales Price</source>
-          <target state="translated">Erzielter Brutto-VK</target>
+          <target state="translated">Erzielter Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Inventory Matrix Rstkg - Field Realized Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -45294,7 +45294,7 @@
         </trans-unit>
         <trans-unit id="Table 3580322870 - Field 2569149353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gross Sales Price</source>
-          <target state="translated">Brutto-VK</target>
+          <target state="translated">Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Lot Line - Field Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -48846,7 +48846,7 @@
         </trans-unit>
         <trans-unit id="Table 862942965 - Field 2569149353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gross Sales Price</source>
-          <target state="translated">Brutto-VK</target>
+          <target state="translated">Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN NOS Proposal Line - Field Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -52644,7 +52644,7 @@
         </trans-unit>
         <trans-unit id="Table 1320067168 - Field 3194054465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Realized Gross Sales Price</source>
-          <target state="translated">Erzielter Brutto-VK</target>
+          <target state="translated">Erzielter Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN OUT INVRPT Line - Field Realized Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -69300,7 +69300,7 @@
         </trans-unit>
         <trans-unit id="Table 2940760209 - Field 3516717014 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Change Gross Sales Prices</source>
-          <target state="translated">Ändere Brutto-VK Preise</target>
+          <target state="translated">Ändere Brutto-VK-Preis Preise</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Price Mgt Dtl Ln - Field Change Gross Sales Prices - Property Caption</note>
         </trans-unit>
@@ -69330,7 +69330,7 @@
         </trans-unit>
         <trans-unit id="Table 2940760209 - Field 840271708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Curr. Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Price Mgt Dtl Ln - Field Curr. Gross Sales Price (LCY) - Property Caption</note>
         </trans-unit>
@@ -69438,7 +69438,7 @@
         </trans-unit>
         <trans-unit id="Table 2940760209 - Field 4088788552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Gross Sales Price (LCY)</source>
-          <target state="translated">Neuer Brutto-VK (MW)</target>
+          <target state="translated">Neuer Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Price Mgt Dtl Ln - Field New Gross Sales Price (LCY) - Property Caption</note>
         </trans-unit>
@@ -69492,7 +69492,7 @@
         </trans-unit>
         <trans-unit id="Table 2940760209 - Field 3200924722 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Gross Sales Price,Reduction %,Reduction Amount</source>
-          <target state="translated">Neuer Brutto-VK,Reduzierung %,Reduzierung Betrag</target>
+          <target state="translated">Neuer Brutto-VK-Preis,Reduzierung %,Reduzierung Betrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Price Mgt Dtl Ln - Field Reduction Method - Property OptionCaption</note>
         </trans-unit>
@@ -69684,7 +69684,7 @@
         </trans-unit>
         <trans-unit id="Table 1479368557 - Field 3516717014 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Change Gross Sales Prices</source>
-          <target state="translated">Ändere Brutto-VK Preise</target>
+          <target state="translated">Ändere Brutto-VK-Preis Preise</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Price Mgt Ln - Field Change Gross Sales Prices - Property Caption</note>
         </trans-unit>
@@ -69864,7 +69864,7 @@
         </trans-unit>
         <trans-unit id="Table 1479368557 - Field 3200924722 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Gross Sales Price,Reduction %,Reduction Amount</source>
-          <target state="translated">Neuer Brutto-VK,Reduzierung %,Reduzierung Betrag</target>
+          <target state="translated">Neuer Brutto-VK-Preis,Reduzierung %,Reduzierung Betrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Price Mgt Ln - Field Reduction Method - Property OptionCaption</note>
         </trans-unit>
@@ -70968,13 +70968,13 @@
         </trans-unit>
         <trans-unit id="Table 3075776880 - Field 4088788552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Gross Sales Price (LCY)</source>
-          <target state="translated">Neuer Brutto-VK (MW)</target>
+          <target state="translated">Neuer Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Mgt Date - Field New Gross Sales Price (LCY) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3075776880 - Field 3762982881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Old Gross Sales Price (LCY)</source>
-          <target state="translated">Alter Brutto-VK (MW)</target>
+          <target state="translated">Alter Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Mgt Date - Field Old Gross Sales Price (LCY) - Property Caption</note>
         </trans-unit>
@@ -71010,7 +71010,7 @@
         </trans-unit>
         <trans-unit id="Table 3957898553 - Field 3516717014 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Change Gross Sales Prices</source>
-          <target state="translated">Ändere Brutto-VK Preise</target>
+          <target state="translated">Ändere Brutto-VK-Preis Preise</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Mgt Detail Line - Field Change Gross Sales Prices - Property Caption</note>
         </trans-unit>
@@ -71046,7 +71046,7 @@
         </trans-unit>
         <trans-unit id="Table 3957898553 - Field 840271708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Curr. Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Mgt Detail Line - Field Curr. Gross Sales Price (LCY) - Property Caption</note>
         </trans-unit>
@@ -71154,7 +71154,7 @@
         </trans-unit>
         <trans-unit id="Table 3957898553 - Field 4088788552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Gross Sales Price (LCY)</source>
-          <target state="translated">Neuer Brutto-VK (MW)</target>
+          <target state="translated">Neuer Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Mgt Detail Line - Field New Gross Sales Price (LCY) - Property Caption</note>
         </trans-unit>
@@ -71214,7 +71214,7 @@
         </trans-unit>
         <trans-unit id="Table 3957898553 - Field 3200924722 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Gross Sales Price,Reduction %,Reduction Amount</source>
-          <target state="translated">Neuer Brutto-VK,Reduzierung %,Reduzierung Betrag</target>
+          <target state="translated">Neuer Brutto-VK-Preis,Reduzierung %,Reduzierung Betrag</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Mgt Detail Line - Field Reduction Method - Property OptionCaption</note>
         </trans-unit>
@@ -71280,7 +71280,7 @@
         </trans-unit>
         <trans-unit id="Table 3372260648 - Field 840271708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Curr. Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Mgt Entry - Field Curr. Gross Sales Price (LCY) - Property Caption</note>
         </trans-unit>
@@ -71334,7 +71334,7 @@
         </trans-unit>
         <trans-unit id="Table 3372260648 - Field 4088788552 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Gross Sales Price (LCY)</source>
-          <target state="translated">Neuer Brutto-VK (MW)</target>
+          <target state="translated">Neuer Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Mgt Entry - Field New Gross Sales Price (LCY) - Property Caption</note>
         </trans-unit>
@@ -71574,7 +71574,7 @@
         </trans-unit>
         <trans-unit id="Table 3688803370 - Field 3516717014 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Change Gross Sales Prices</source>
-          <target state="translated">Ändere Brutto-VK Preise</target>
+          <target state="translated">Ändere Brutto-VK-Preis Preise</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Mgt Line - Field Change Gross Sales Prices - Property Caption</note>
         </trans-unit>
@@ -71610,7 +71610,7 @@
         </trans-unit>
         <trans-unit id="Table 3688803370 - Field 840271708 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Curr. Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Mgt Line - Field Curr. Gross Sales Price (LCY) - Property Caption</note>
         </trans-unit>
@@ -71772,7 +71772,7 @@
         </trans-unit>
         <trans-unit id="Table 3688803370 - Field 3200924722 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Gross Sales Price,Reduction %</source>
-          <target state="translated">Neuer Brutto-VK,Reduzierung %</target>
+          <target state="translated">Neuer Brutto-VK-Preis,Reduzierung %</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Mgt Line - Field Reduction Method - Property OptionCaption</note>
         </trans-unit>
@@ -71832,7 +71832,7 @@
         </trans-unit>
         <trans-unit id="Table 3412438415 - Field 3532113090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Current Gross Sales Price</source>
-          <target state="translated">Akt. Brutto-VK</target>
+          <target state="translated">Akt. Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Mgt Location - Field Current Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -71892,7 +71892,7 @@
         </trans-unit>
         <trans-unit id="Table 3412438415 - Field 2693269757 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Gross Sales Price</source>
-          <target state="translated">Neuer Brutto-VK</target>
+          <target state="translated">Neuer Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Mgt Location - Field New Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -71922,7 +71922,7 @@
         </trans-unit>
         <trans-unit id="Table 193283782 - Field 3532113090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Current Gross Sales Price</source>
-          <target state="translated">Akt. Brutto-VK</target>
+          <target state="translated">Akt. Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Notif. Buffer - Field Current Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -71982,7 +71982,7 @@
         </trans-unit>
         <trans-unit id="Table 193283782 - Field 2693269757 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Gross Sales Price</source>
-          <target state="translated">Neuer Brutto-VK</target>
+          <target state="translated">Neuer Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Notif. Buffer - Field New Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -72030,7 +72030,7 @@
         </trans-unit>
         <trans-unit id="Table 2415515570 - Field 3532113090 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Current Gross Sales Price</source>
-          <target state="translated">Akt. Brutto-VK</target>
+          <target state="translated">Akt. Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Notif. Entry - Field Current Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -72072,7 +72072,7 @@
         </trans-unit>
         <trans-unit id="Table 2415515570 - Field 2693269757 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>New Gross Sales Price</source>
-          <target state="translated">Neuer Brutto-VK</target>
+          <target state="translated">Neuer Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Price Notif. Entry - Field New Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -77226,7 +77226,7 @@
         </trans-unit>
         <trans-unit id="Table 4287608159 - Field 1904382620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gross Sales Amount (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Line Matrix - Field Gross Sales Price (LCY) - Property Caption</note>
         </trans-unit>
@@ -77262,7 +77262,7 @@
         </trans-unit>
         <trans-unit id="Table 4287608159 - Field 158172202 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>Qty.,Size,Size Run,Unit Cost,Gross Sales Price,Label Price,Print Size,Total,Amount,----------,Source Qty.,Reference Size</source>
-          <target state="translated">Menge,Größe,Lauf,EK-Preis,Brutto-VK,Etikettenpreis,Druckgröße,Summe,Betrag,----------,Urprungsmenge,Referenzgröße</target>
+          <target state="translated">Menge,Größe,Lauf,EK-Preis,Brutto-VK-Preis,Etikettenpreis,Druckgröße,Summe,Betrag,----------,Urprungsmenge,Referenzgröße</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Purchase Line Matrix - Field Line Type - Property OptionCaption</note>
         </trans-unit>
@@ -82104,7 +82104,7 @@
         </trans-unit>
         <trans-unit id="Table 3378288984 - Field 2569149353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gross Sales Price</source>
-          <target state="translated">Brutto-VK</target>
+          <target state="translated">Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Restacking Col. To-Loc. - Field Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -83028,7 +83028,7 @@
         </trans-unit>
         <trans-unit id="Table 1432554698 - Field 2569149353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gross Sales Price</source>
-          <target state="translated">Brutto-VK</target>
+          <target state="translated">Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Restacking Outbound - Field Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -86940,7 +86940,7 @@
         </trans-unit>
         <trans-unit id="Table 3445682946 - Field 1904382620 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gross Sales Amount (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Line Matrix - Field Gross Sales Price (LCY) - Property Caption</note>
         </trans-unit>
@@ -93972,7 +93972,7 @@
         </trans-unit>
         <trans-unit id="Table 4032129180 - Field 3194054465 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Realized Gross Sales Price</source>
-          <target state="translated">Erzielter Brutto-VK</target>
+          <target state="translated">Erzielter Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Whole Sale Availability - Field Realized Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -121795,7 +121795,7 @@
         </trans-unit>
         <trans-unit id="Page 2008154460 - Control 2569149353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Gross Sales Price.</source>
-          <target state="translated">Gibt 'Brutto-VK' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Calculation List - Control Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -122881,7 +122881,7 @@
         </trans-unit>
         <trans-unit id="Page 1565090613 - Control 2569149353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Gross Sales Price.</source>
-          <target state="translated">Gibt 'Brutto-VK' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Line - Control Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -123001,7 +123001,7 @@
         </trans-unit>
         <trans-unit id="Page 65089878 - Control 2569149353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Gross Sales Price.</source>
-          <target state="translated">Gibt 'Brutto-VK' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Collection Line Gr Subp - Control Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -131125,7 +131125,7 @@
         </trans-unit>
         <trans-unit id="Page 931730081 - Control 1904382620 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Distribution Entry List - Control Gross Sales Price (LCY) - Property ToolTip</note>
         </trans-unit>
@@ -134077,7 +134077,7 @@
         </trans-unit>
         <trans-unit id="Page 1544950855 - Control 1904382620 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EAN Card - Control Gross Sales Price (LCY) - Property ToolTip</note>
         </trans-unit>
@@ -134311,7 +134311,7 @@
         </trans-unit>
         <trans-unit id="Page 195783402 - Control 1904382620 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EAN Remaining Quantity - Control Gross Sales Price (LCY) - Property ToolTip</note>
         </trans-unit>
@@ -135475,7 +135475,7 @@
         </trans-unit>
         <trans-unit id="Page 2545202428 - Control 3194054465 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Realized Gross Sales Price.</source>
-          <target state="translated">Gibt 'Erzielter Brutto-VK' an.</target>
+          <target state="translated">Gibt den erzielten Brutto-VK-Preis an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Export Subpage - Control Realized Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -153076,7 +153076,7 @@
         </trans-unit>
         <trans-unit id="Page 3316549427 - Control 1904382620 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN ID No Rem Qty - Control Gross Sales Price (LCY) - Property ToolTip</note>
         </trans-unit>
@@ -160876,13 +160876,13 @@
         </trans-unit>
         <trans-unit id="Page 1254951023 - Control 4154736521 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Real. Gross Sales Price (internal).</source>
-          <target state="translated">Gibt das reale an. Bruttogewierpreis (intern).</target>
+          <target state="translated">Gibt den realisierten Brutto-VK-Preis (intern) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN INVRPT Archive Subp - Control Real. Gross Sales Price (int.) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1254951023 - Control 3194054465 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Realized Gross Sales Price.</source>
-          <target state="translated">Gibt 'Erzielter Brutto-VK' an.</target>
+          <target state="translated">Gibt den erzielten Brutto-VK-Preis an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN INVRPT Archive Subp - Control Realized Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -161506,13 +161506,13 @@
         </trans-unit>
         <trans-unit id="Page 182144752 - Control 4154736521 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Real. Gross Sales Price (internal).</source>
-          <target state="translated">Gibt das reale an. Bruttogewierpreis (intern).</target>
+          <target state="translated">Gibt den realisierten Brutto-VK-Preis (intern) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN INVRPT Subpage - Control Real. Gross Sales Price (int.) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 182144752 - Control 3194054465 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Realized Gross Sales Price.</source>
-          <target state="translated">Gibt 'Erzielter Brutto-VK' an.</target>
+          <target state="translated">Gibt den erzielten Brutto-VK-Preis an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN INVRPT Subpage - Control Realized Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -164290,7 +164290,7 @@
         </trans-unit>
         <trans-unit id="Page 2333876205 - Control 898811692 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Gr. Sales Price (internal).</source>
-          <target state="translated">Gibt 'Brutto-VK (intern)' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis (intern) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN ORDRSP Arch Subpage - Control Gr. Sales Price (internal) - Property ToolTip</note>
         </trans-unit>
@@ -165424,7 +165424,7 @@
         </trans-unit>
         <trans-unit id="Page 3147951405 - Control 898811692 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Gr. Sales Price (internal).</source>
-          <target state="translated">Gibt 'Brutto-VK (intern)' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis (intern) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN ORDRSP Subpage - Control Gr. Sales Price (internal) - Property ToolTip</note>
         </trans-unit>
@@ -170212,7 +170212,7 @@
         </trans-unit>
         <trans-unit id="Page 553274469 - Control 3588266769 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Current Gross Sales Price.</source>
-          <target state="translated">Gibt 'Akt. Brutto-VK' an.</target>
+          <target state="translated">Gibt 'Akt. Brutto-VK-Preis' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Seas Ctrlg Mtx Sub - Control Current Gr. Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -170278,7 +170278,7 @@
         </trans-unit>
         <trans-unit id="Page 553274469 - Control 4037495870 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the New Gross Sales Price.</source>
-          <target state="translated">Gibt 'Neuer Brutto-VK' an.</target>
+          <target state="translated">Gibt 'Neuer Brutto-VK-Preis' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Seas Ctrlg Mtx Sub - Control New Gr. Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -170584,7 +170584,7 @@
         </trans-unit>
         <trans-unit id="Page 3713000362 - Control 3588266769 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Current Gross Sales Price.</source>
-          <target state="translated">Gibt 'Akt. Brutto-VK' an.</target>
+          <target state="translated">Gibt 'Akt. Brutto-VK-Preis' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Season Ctrlg Mtx - Control Current Gr. Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -170650,7 +170650,7 @@
         </trans-unit>
         <trans-unit id="Page 3713000362 - Control 4037495870 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the New Gross Sales Price.</source>
-          <target state="translated">Gibt 'Neuer Brutto-VK' an.</target>
+          <target state="translated">Gibt 'Neuer Brutto-VK-Preis' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Season Ctrlg Mtx - Control New Gr. Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -171346,7 +171346,7 @@
         </trans-unit>
         <trans-unit id="Page 1726068130 - Control 1940373311 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the First Gross Sales Price.</source>
-          <target state="translated">Gibt 'Brutto-VK (ursprünglich)' an.</target>
+          <target state="translated">Gibt 'Erster Brutto-VK-Preis' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Season Subpage - Control First Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -171358,13 +171358,13 @@
         </trans-unit>
         <trans-unit id="Page 1726068130 - Control 41731528 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Gross Sales Price after the first reduction.</source>
-          <target state="translated">Gibt den Bruttogewierpreis nach der ersten Reduzierung an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis nach der ersten Reduzierung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Season Subpage - Control Gr. Sales Pr. after first Red. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1726068130 - Control 4144463447 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Gross Sales Price after the second reduction.</source>
-          <target state="translated">Gibt den Bruttogewierpreis nach der zweiten Ermäßigung an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis nach der zweiten Ermäßigung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN In Season Subpage - Control Gr. Sales Pr. after sec. Red. - Property ToolTip</note>
         </trans-unit>
@@ -172618,7 +172618,7 @@
         </trans-unit>
         <trans-unit id="Page 2102643444 - Control 4154736521 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Real. Gross Sales Price (internal).</source>
-          <target state="translated">Gibt das reale an. Bruttogewierpreis (intern).</target>
+          <target state="translated">Gibt den realisierten Brutto-VK-Preis (intern) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT Archive Subp - Control Real. Gross Sales Price (int.) - Property ToolTip</note>
         </trans-unit>
@@ -173320,7 +173320,7 @@
         </trans-unit>
         <trans-unit id="Page 1037206811 - Control 4154736521 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Real. Gross Sales Price (internal).</source>
-          <target state="translated">Gibt das reale an. Bruttogewierpreis (intern).</target>
+          <target state="translated">Gibt den realisierten Brutto-VK-Preis (intern) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN SLSRPT Subpage - Control Real. Gross Sales Price (int.) - Property ToolTip</note>
         </trans-unit>
@@ -182123,7 +182123,7 @@
         </trans-unit>
         <trans-unit id="Page 3961836488 - Control 1904382620 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Journal Sale - Control Gross Sales Price (LCY) - Property ToolTip</note>
         </trans-unit>
@@ -182177,7 +182177,7 @@
         </trans-unit>
         <trans-unit id="Page 3961836488 - Control 2763095095 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Realized Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt den realisierten Bruttogewierpreis (MW) an.</target>
+          <target state="translated">Gibt den realisierten Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Journal Sale - Control Realized Gross Sales Price (L. - Property ToolTip</note>
         </trans-unit>
@@ -185939,7 +185939,7 @@
         </trans-unit>
         <trans-unit id="Page 818325340 - Control 3588266769 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the current Gross Sales Price.</source>
-          <target state="translated">Gibt den aktuellen Bruttogewierpreis an.</target>
+          <target state="translated">Gibt den aktuellen Brutto-VK-Preis an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item View Matrix - Control Current Gr. Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -185981,7 +185981,7 @@
         </trans-unit>
         <trans-unit id="Page 818325340 - Control 1940373311 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the First Gross Sales Price.</source>
-          <target state="translated">Gibt 'Brutto-VK (ursprünglich)' an.</target>
+          <target state="translated">Gibt 'Erster Brutto-VK-Preis' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item View Matrix - Control First Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -186047,7 +186047,7 @@
         </trans-unit>
         <trans-unit id="Page 818325340 - Control 4037495870 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the New Gross Sales Price.</source>
-          <target state="translated">Gibt 'Neuer Brutto-VK' an.</target>
+          <target state="translated">Gibt 'Neuer Brutto-VK-Preis' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item View Matrix - Control New Gr. Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -206201,7 +206201,7 @@
         </trans-unit>
         <trans-unit id="Page 3814430411 - Control 2569149353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Gross Sales Price.</source>
-          <target state="translated">Gibt 'Brutto-VK' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN NOS Proposal Line List - Control Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -206495,7 +206495,7 @@
         </trans-unit>
         <trans-unit id="Page 3612290342 - Control 2569149353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Gross Sales Price.</source>
-          <target state="translated">Gibt 'Brutto-VK' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN NOS Proposal Subpage - Control Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -212921,7 +212921,7 @@
         </trans-unit>
         <trans-unit id="Page 1823299127 - Control 3194054465 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Realized Gross Sales Price.</source>
-          <target state="translated">Gibt 'Erzielter Brutto-VK' an.</target>
+          <target state="translated">Gibt den erzielten Brutto-VK-Preis an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN OUT INVRPT Subpage - Control Realized Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -216047,7 +216047,7 @@
         </trans-unit>
         <trans-unit id="Page 3037148895 - Control 3194054465 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Realized Gross Sales Price.</source>
-          <target state="translated">Gibt 'Erzielter Brutto-VK' an.</target>
+          <target state="translated">Gibt den erzielten Brutto-VK-Preis an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN OUT SLSRPT Entries - Control Realized Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -216287,7 +216287,7 @@
         </trans-unit>
         <trans-unit id="Page 3522566307 - Control 3194054465 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Realized Gross Sales Price.</source>
-          <target state="translated">Gibt 'Erzielter Brutto-VK' an.</target>
+          <target state="translated">Gibt den erzielten Brutto-VK-Preis an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN OUT SLSRPT Entry List - Control Realized Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -235703,7 +235703,7 @@
         </trans-unit>
         <trans-unit id="Page 4093867805 - Control 840271708 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the current Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt den aktuellen Bruttogewierpreis (MW) an.</target>
+          <target state="translated">Gibt den aktuellen Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Posted Pr Mgt Dtl Lns - Control Curr. Gross Sales Price (LCY) - Property ToolTip</note>
         </trans-unit>
@@ -235799,7 +235799,7 @@
         </trans-unit>
         <trans-unit id="Page 4093867805 - Control 4088788552 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the New Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Neuer Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt 'Neuer Brutto-VK-Preis (MW)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Posted Pr Mgt Dtl Lns - Control New Gross Sales Price (LCY) - Property ToolTip</note>
         </trans-unit>
@@ -236861,13 +236861,13 @@
         </trans-unit>
         <trans-unit id="Page 343211473 - Control 4088788552 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the New Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Neuer Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt 'Neuer Brutto-VK-Preis (MW)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Mgt Dates - Control New Gross Sales Price (LCY) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 343211473 - Control 3762982881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Old Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Alter Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt 'Alter Brutto-VK-Preis (MW)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Mgt Dates - Control Old Gross Sales Price (LCY) - Property ToolTip</note>
         </trans-unit>
@@ -236891,7 +236891,7 @@
         </trans-unit>
         <trans-unit id="Page 3281429607 - Control 3516717014 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the Gross Sales Prices will be changed.</source>
-          <target state="translated">Gibt an, ob die Brutto-VK Preise geändert werden.</target>
+          <target state="translated">Gibt an, ob die Brutto-VK-Preis Preise geändert werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Mgt Dtl Lns - Control Change Gross Sales Prices - Property ToolTip</note>
         </trans-unit>
@@ -236921,7 +236921,7 @@
         </trans-unit>
         <trans-unit id="Page 3281429607 - Control 840271708 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the current Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt den aktuellen Bruttogewierpreis (MW) an.</target>
+          <target state="translated">Gibt den aktuellen Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Mgt Dtl Lns - Control Curr. Gross Sales Price (LCY) - Property ToolTip</note>
         </trans-unit>
@@ -237017,7 +237017,7 @@
         </trans-unit>
         <trans-unit id="Page 3281429607 - Control 4088788552 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the New Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Neuer Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt 'Neuer Brutto-VK-Preis (MW)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Mgt Dtl Lns - Control New Gross Sales Price (LCY) - Property ToolTip</note>
         </trans-unit>
@@ -237113,7 +237113,7 @@
         </trans-unit>
         <trans-unit id="Page 3764304742 - Control 840271708 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the current Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt den aktuellen Bruttogewierpreis (MW) an.</target>
+          <target state="translated">Gibt den aktuellen Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Mgt Entries - Control Curr. Gross Sales Price (LCY) - Property ToolTip</note>
         </trans-unit>
@@ -237167,7 +237167,7 @@
         </trans-unit>
         <trans-unit id="Page 3764304742 - Control 4088788552 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the New Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Neuer Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt 'Neuer Brutto-VK-Preis (MW)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Mgt Entries - Control New Gross Sales Price (LCY) - Property ToolTip</note>
         </trans-unit>
@@ -237305,7 +237305,7 @@
         </trans-unit>
         <trans-unit id="Page 2561766725 - Control 3532113090 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Current Gross Sales Price.</source>
-          <target state="translated">Gibt 'Akt. Brutto-VK' an.</target>
+          <target state="translated">Gibt 'Akt. Brutto-VK-Preis' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Mgt Locs - Control Current Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -237341,7 +237341,7 @@
         </trans-unit>
         <trans-unit id="Page 2561766725 - Control 2693269757 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the New Gross Sales Price.</source>
-          <target state="translated">Gibt 'Neuer Brutto-VK' an.</target>
+          <target state="translated">Gibt 'Neuer Brutto-VK-Preis' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Mgt Locs - Control New Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -237683,7 +237683,7 @@
         </trans-unit>
         <trans-unit id="Page 2069114049 - Control 3516717014 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the Gross Sales Prices will be changed.</source>
-          <target state="translated">Gibt an, ob die Brutto-VK Preise geändert werden.</target>
+          <target state="translated">Gibt an, ob die Brutto-VK-Preis Preise geändert werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Mgt Subpage - Control Change Gross Sales Prices - Property ToolTip</note>
         </trans-unit>
@@ -237719,7 +237719,7 @@
         </trans-unit>
         <trans-unit id="Page 2069114049 - Control 840271708 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the current Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt den aktuellen Bruttogewierpreis (MW) an.</target>
+          <target state="translated">Gibt den aktuellen Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Mgt Subpage - Control Curr. Gross Sales Price (LCY) - Property ToolTip</note>
         </trans-unit>
@@ -237893,7 +237893,7 @@
         </trans-unit>
         <trans-unit id="Page 2034412492 - Control 3532113090 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Current Gross Sales Price.</source>
-          <target state="translated">Gibt 'Akt. Brutto-VK' an.</target>
+          <target state="translated">Gibt 'Akt. Brutto-VK-Preis' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Entries - Control Current Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -237935,7 +237935,7 @@
         </trans-unit>
         <trans-unit id="Page 2034412492 - Control 2693269757 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the New Gross Sales Price.</source>
-          <target state="translated">Gibt 'Neuer Brutto-VK' an.</target>
+          <target state="translated">Gibt 'Neuer Brutto-VK-Preis' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Entries - Control New Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -238013,7 +238013,7 @@
         </trans-unit>
         <trans-unit id="Page 3099944800 - Control 3532113090 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Current Gross Sales Price.</source>
-          <target state="translated">Gibt 'Akt. Brutto-VK' an.</target>
+          <target state="translated">Gibt 'Akt. Brutto-VK-Preis' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Worksheet - Control Current Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -238049,7 +238049,7 @@
         </trans-unit>
         <trans-unit id="Page 3099944800 - Control 2693269757 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the New Gross Sales Price.</source>
-          <target state="translated">Gibt 'Neuer Brutto-VK' an.</target>
+          <target state="translated">Gibt 'Neuer Brutto-VK-Preis' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Price Notif. Worksheet - Control New Gross Sales Price - Property ToolTip</note>
         </trans-unit>
@@ -252455,7 +252455,7 @@
         </trans-unit>
         <trans-unit id="Page 920532589 - Control 3278424777 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Gross Sales Price.</source>
-          <target state="translated">Gibt 'Brutto-VK' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Restacking Col. To-Loca - Control GrossSalesPrice - Property ToolTip</note>
         </trans-unit>
@@ -253445,7 +253445,7 @@
         </trans-unit>
         <trans-unit id="Page 1432554698 - Control 3278424777 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Gross Sales Price.</source>
-          <target state="translated">Gibt 'Brutto-VK' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Restacking Outbound - Control GrossSalesPrice - Property ToolTip</note>
         </trans-unit>
@@ -260099,7 +260099,7 @@
         </trans-unit>
         <trans-unit id="Page 2208507461 - Control 401773189 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
           <source>Real. Gross Sales Amount,Net Sales Amount,Purchase Amount,Exp. Sales Value,Menge</source>
-          <target state="translated">Wert Real. Brutto-VK,Wert Real. Netto-VK,Wert Einstandspreis,Wert Erw. Brutto-Lagerwert,Menge</target>
+          <target state="translated">Wert Real. Brutto-VK-Preis,Wert Real. Netto-VK,Wert Einstandspreis,Wert Erw. Brutto-Lagerwert,Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Per Loc And Prd2 - Control Value Type - Property OptionCaption</note>
         </trans-unit>
@@ -280037,13 +280037,13 @@
         </trans-unit>
         <trans-unit id="Report 920737052 - NamedType 1751710965" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gross Sales Price</source>
-          <target state="translated">Brutto-VK</target>
+          <target state="translated">Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Item Information List - NamedType Gross_Sales_PriceCaptionLbl</note>
         </trans-unit>
         <trans-unit id="Report 920737052 - NamedType 1267067978" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gross Sales Price</source>
-          <target state="translated">Brutto-VK</target>
+          <target state="translated">Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Item Information List - NamedType Gross_Sales_PriceCaption_Control1117300022Lbl</note>
         </trans-unit>
@@ -293831,13 +293831,13 @@
         </trans-unit>
         <trans-unit id="Report 2960424003 - Control 2569149353 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Gross Sales Price.</source>
-          <target state="translated">Gibt 'Brutto-VK' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Whse Rcpt Not Ordrd Pos - Control Gross Sales Price - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Report 2960424003 - Control 2569149353 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Gross Sales Price</source>
-          <target state="translated">Brutto-VK</target>
+          <target state="translated">Brutto-VK-Preis</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Whse Rcpt Not Ordrd Pos - Control Gross Sales Price - Property Caption</note>
         </trans-unit>
@@ -295151,7 +295151,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 1663069514 - Control 87433966 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 6564063">
           <source>Specifies the Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Assembly Order Subp Ext - Control BET FN Gross Sales Price LCY - Property ToolTip</note>
         </trans-unit>
@@ -297983,13 +297983,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 1384723794 - Control 87433966 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3940806096">
           <source>Specifies the Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Journal Ext - Control BET FN Gross Sales Price LCY - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 1384723794 - Control 243406011 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3940806096">
           <source>Specifies the Realized Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt den realisierten Bruttogewierpreis (MW) an.</target>
+          <target state="translated">Gibt den realisierten Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Journal Ext - Control BET FN Real Gs Sales Pr LCY - Property ToolTip</note>
         </trans-unit>
@@ -298613,13 +298613,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 2676552758 - Control 87433966 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2466464261">
           <source>Specifies the Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Rclss Jnl Ext - Control BET FN Gross Sales Price LCY - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 2676552758 - Control 3417737059 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2466464261">
           <source>Specifies the New Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Neuer Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt 'Neuer Brutto-VK-Preis (MW)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Rclss Jnl Ext - Control BET FN New Gross Sales Pr LCY - Property ToolTip</note>
         </trans-unit>
@@ -304112,7 +304112,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 3388045917 - Control 87433966 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 526152577">
           <source>Specifies the Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Subp Ext - Control BET FN Gross Sales Price LCY - Property ToolTip</note>
         </trans-unit>
@@ -307316,7 +307316,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 3427774304 - Control 87433966 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3053760138">
           <source>Specifies the Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Ret Ord Subp Ext - Control BET FN Gross Sales Price LCY - Property ToolTip</note>
         </trans-unit>
@@ -308210,7 +308210,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 2764889981 - Control 3417737059 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 225830225">
           <source>Specifies the New Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Neuer Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt 'Neuer Brutto-VK-Preis (MW)' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Transfer Order Subp Ext - Control BET FN New Gross Sales Pr LCY - Property ToolTip</note>
         </trans-unit>
@@ -308408,13 +308408,13 @@
         </trans-unit>
         <trans-unit id="PageExtension 3423201261 - Control 1678823741 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2513602899">
           <source>Specifies the Gross Sales Amount (LCY).</source>
-          <target state="translated">Gibt 'Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Value Entries Ext - Control BET FN Gross Sales Amount LCY - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 3423201261 - Control 243406011 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2513602899">
           <source>Specifies the Realized Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt den realisierten Bruttogewierpreis (MW) an.</target>
+          <target state="translated">Gibt den realisierten Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Value Entries Ext - Control BET FN Real Gs Sales Pr LCY - Property ToolTip</note>
         </trans-unit>
@@ -311066,7 +311066,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 2613215888 - Control 87433966 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4284303991">
           <source>Specifies the Gross Sales Price (LCY).</source>
-          <target state="translated">Gibt 'Brutto-VK (MW)' an.</target>
+          <target state="translated">Gibt den Brutto-VK-Preis (MW) an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Warehouse Shpt Subp Ext - Control BET FN Gross Sales Price LCY - Property ToolTip</note>
         </trans-unit>
@@ -313292,7 +313292,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 392960444 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 346005766">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Journal Line Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -313358,7 +313358,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 392960444 - Field 3417737059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 346005766">
           <source>New Gross Sales Price (LCY)</source>
-          <target state="translated">Neuer Brutto-VK (MW)</target>
+          <target state="translated">Neuer Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Journal Line Ext - Field BET FN New Gross Sales Pr LCY - Property Caption</note>
         </trans-unit>
@@ -313424,7 +313424,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 392960444 - Field 243406011 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 346005766">
           <source>Realized Gross Sales Price (L.</source>
-          <target state="translated">Realisierter Brutto-VK (MW)</target>
+          <target state="translated">Realisierter Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Journal Line Ext - Field BET FN Real Gs Sales Pr LCY - Property Caption</note>
         </trans-unit>
@@ -313670,7 +313670,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 692919770 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -313742,7 +313742,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 692919770 - Field 243406011 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Realized Gross Sales Price (L.</source>
-          <target state="translated">Realisierter Brutto-VK (MW)</target>
+          <target state="translated">Realisierter Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Real Gs Sales Pr LCY - Property Caption</note>
         </trans-unit>
@@ -314570,7 +314570,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2418263116 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 670849913">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Phys Invt Ledg Ent Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -314738,7 +314738,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1782695715 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 293780065">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Phys Invt Order Ln Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -316034,7 +316034,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3392627621 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1630364582">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Phys Invt OrdL Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -317246,7 +317246,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2367768236 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 518488723">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Cr Memo Ln Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -318884,7 +318884,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2653885846 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2575310733">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Inv Ln Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -319418,7 +319418,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2385162041 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Arch Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -319568,13 +319568,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 2385162041 - Field 476101542 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
           <source>Outstanding Gross Sales Amount</source>
-          <target state="translated">Offener Brutto-VK-Wert (MW)</target>
+          <target state="translated">Offener Brutto-VK-Preis-Wert (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Arch Ext - Field BET FN Outstd Gs Sales Amt - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2385162041 - Field 2543049080 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2809873457">
           <source>Outst. Gross Sales Amt. (LCY)</source>
-          <target state="translated">Rest Brutto-VK-Wert (MW)</target>
+          <target state="translated">Rest Brutto-VK-Preis-Wert (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Arch Ext - Field BET FN Outstd Gs Sales Amt LCY - Property Caption</note>
         </trans-unit>
@@ -320012,7 +320012,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -320216,13 +320216,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 476101542 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Outstanding Gross Sales Amount</source>
-          <target state="translated">Offener Brutto-VK-Wert (MW)</target>
+          <target state="translated">Offener Brutto-VK-Preis-Wert (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Outstd Gs Sales Amt - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3395294617 - Field 2543049080 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1519909599">
           <source>Outst. Gross Sales Amt. (LCY)</source>
-          <target state="translated">Rest Brutto-VK-Wert (MW)</target>
+          <target state="translated">Rest Brutto-VK-Preis-Wert (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Line Ext - Field BET FN Outstd Gs Sales Amt LCY - Property Caption</note>
         </trans-unit>
@@ -321002,7 +321002,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3687378713 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 959319265">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Purchase Receipt Ln Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -321596,7 +321596,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3736222002 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4086595800">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Reservation Entry Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -322226,7 +322226,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 889712798 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1173465396">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Line Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -322904,7 +322904,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2141557350 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4118213496">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Shipment Ln Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -323786,7 +323786,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2351523498 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3059602325">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Line - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -324014,7 +324014,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2351523498 - Field 243406011 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3059602325">
           <source>Realized Gross Sales Price (L.</source>
-          <target state="translated">Realisierter Brutto-VK (MW)</target>
+          <target state="translated">Realisierter Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Line - Field BET FN Real Gs Sales Pr LCY - Property Caption</note>
         </trans-unit>
@@ -325814,7 +325814,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3627798879 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2079186865">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Line Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -326036,7 +326036,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3627798879 - Field 243406011 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2079186865">
           <source>Realized Gross Sales Price (L.</source>
-          <target state="translated">Realisierter Brutto-VK (MW)</target>
+          <target state="translated">Realisierter Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Line Ext - Field BET FN Real Gs Sales Pr LCY - Property Caption</note>
         </trans-unit>
@@ -326360,7 +326360,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 744369554 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -326606,7 +326606,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 744369554 - Field 243406011 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2903552224">
           <source>Realized Gross Sales Price (L.</source>
-          <target state="translated">Realisierter Brutto-VK (MW)</target>
+          <target state="translated">Realisierter Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Archive Ext - Field BET FN Real Gs Sales Pr LCY - Property Caption</note>
         </trans-unit>
@@ -326930,7 +326930,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -327212,7 +327212,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 1565348768 - Field 243406011 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2574427010">
           <source>Realized Gross Sales Price (LCY)</source>
-          <target state="translated">Realisierter Brutto-VK (MW)</target>
+          <target state="translated">Realisierter Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Line Ext - Field BET FN Real Gs Sales Pr LCY - Property Caption</note>
         </trans-unit>
@@ -327944,7 +327944,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2775454680 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1114148978">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Line Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -328172,7 +328172,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2775454680 - Field 243406011 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1114148978">
           <source>Realized Gross Sales Price (L.</source>
-          <target state="translated">Realisierter Brutto-VK (MW)</target>
+          <target state="translated">Realisierter Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Line Ext - Field BET FN Real Gs Sales Pr LCY - Property Caption</note>
         </trans-unit>
@@ -328682,7 +328682,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3485275641 - Field 3417737059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 558353423">
           <source>New Gross Sales Price (LCY)</source>
-          <target state="translated">Neuer Brutto-VK (MW)</target>
+          <target state="translated">Neuer Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Transfer Line Ext - Field BET FN New Gross Sales Pr LCY - Property Caption</note>
         </trans-unit>
@@ -328778,7 +328778,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3485275641 - Field 1447502232 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 558353423">
           <source>Transit Gross Sales Price (LCY)</source>
-          <target state="translated">Transit Brutto-VK (MW)</target>
+          <target state="translated">Transit Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Transfer Line Ext - Field BET FN Transit Gs Sales Pr LCY - Property Caption</note>
         </trans-unit>
@@ -329360,13 +329360,13 @@
         </trans-unit>
         <trans-unit id="TableExtension 2599029727 - Field 1678823741 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 467645625">
           <source>Gross Sales Amount (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Value Entry Ext - Field BET FN Gross Sales Amount LCY - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2599029727 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 467645625">
           <source>Gross Sales Price (L.</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Value Entry Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
@@ -329426,7 +329426,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 2599029727 - Field 243406011 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 467645625">
           <source>Realized Gross Sales Price (L.</source>
-          <target state="translated">Realisierter Brutto-VK (MW)</target>
+          <target state="translated">Realisierter Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Value Entry Ext - Field BET FN Real Gs Sales Pr LCY - Property Caption</note>
         </trans-unit>
@@ -331136,7 +331136,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 3684013694 - Field 87433966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3659122181">
           <source>Gross Sales Price (LCY)</source>
-          <target state="translated">Brutto-VK (MW)</target>
+          <target state="translated">Brutto-VK-Preis (MW)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Shpt Ln Ext - Field BET FN Gross Sales Price LCY - Property Caption</note>
         </trans-unit>
