@@ -1623,7 +1623,8 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         LocationFilter: Text;
         EvaluateErr: Label 'Could not evaluate the Source No. of the Label Print Job Line "%1".', Comment = '%1';
     begin
-        BETFNMobStoremanagerSetup.Get();
+        if not BETFNMobStoremanagerSetup.Get() then
+            exit;
         if not BETFNMobStoremanagerSetup."Price Notif. auto complete" then
             exit;
 
