@@ -839,7 +839,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         ProductionBOMLine.SetRange("BET FN Model Variant", PurchaseLine."Variant Code");
         ProductionBOMLine.SetRange("BET FN Will Be Provided", true);
         ProductionBOMLine.SetRange("BET FN Base BOM", false);
-        OnAfterFilterProductionBOMLine(ProductionBOMLine);
+        OnAfterFilterProductionBOMLine2(ProductionBOMLine, PurchaseLine, ProductionBOMHeader);
         if ProductionBOMLine.IsEmpty() then
             exit;
         ProductionBOMLine.FindSet(true);
@@ -885,7 +885,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
                 BETFNPurchaseComponentLine."Component Quantity" := ProductionBOMLine."Quantity per";
                 BETFNPurchaseComponentLine."Original Component Quantity" := BETFNPurchaseComponentLine."Component Quantity";
                 BETFNPurchaseComponentLine.Validate("Component Quantity");
-                OnBeforeModifyPurchaseComponentLine(BETFNPurchaseComponentLine, ProductionBOMLine, ProductionBOMHeader, PurchaseLine);
+                OnBeforeModifyPurchaseComponentLine2(BETFNPurchaseComponentLine, ProductionBOMLine, ProductionBOMHeader, PurchaseLine);
                 BETFNPurchaseComponentLine.Modify();
             end;
 
@@ -902,7 +902,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         BOMComponent.Reset();
         BOMComponent.SetRange("Parent Item No.", PurchaseLine."No.");
         BOMComponent.SetRange("BET FN Parent Variant Code", PurchaseLine."Variant Code");
-        OnAfterFilterBomComponent(BOMComponent);
+        OnAfterFilterBomComponent2(BOMComponent, PurchaseLine);
         if BOMComponent.IsEmpty() then
             exit;
         BOMComponent.FindSet(true);
@@ -963,13 +963,25 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     begin
     end;
 
+    [Obsolete('Replaced by OnAfterFilterProductionBOMLine2. Parameter purchase line is missing', '23.0')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterFilterProductionBOMLine(var ProductionBOMLine: Record "Production BOM Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterProductionBOMLine2(var ProductionBOMLine: Record "Production BOM Line"; PurchaseLine: Record "Purchase Line"; ProductionBOMHeader: Record "Production BOM Header")
+    begin
+    end;
+
+    [Obsolete('Replaced by OnAfterFilterBomComponent2. Parameter purchase line is missing', '23.0')]
+    [IntegrationEvent(false, false)]
     local procedure OnAfterFilterBomComponent(var BomComponent: Record "Bom Component")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterBomComponent2(var BomComponent: Record "Bom Component"; PurchaseLine: Record "Purchase Line")
     begin
     end;
 
@@ -983,8 +995,14 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     begin
     end;
 
+    [Obsolete('Replaced by OnBeforeModifyPurchaseComponentLine2. Parameter var is missing', '23.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyPurchaseComponentLine(PurchaseComponentLine: Record "BET FN Purchase Component Line"; var ProductionBOMLine: Record "Production BOM Line"; ProductionBOMHeader: Record "Production BOM Header"; PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPurchaseComponentLine2(var PurchaseComponentLine: Record "BET FN Purchase Component Line"; var ProductionBOMLine: Record "Production BOM Line"; ProductionBOMHeader: Record "Production BOM Header"; PurchaseLine: Record "Purchase Line")
     begin
     end;
 
