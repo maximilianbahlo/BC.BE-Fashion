@@ -2,8 +2,12 @@
 /// [cronus-page-extensions]
 /// Modules: 
 /// </summary>
+
 pageextension 5407707 "BET FN Item Bin Content Ext" extends "Item Bin Contents"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#28320 Pending removal - pageextension will be removed in future and it''s replaced with "BET FN Bin Content Ext".';
+    ObsoleteTag = '23.0';
     layout
     {
         addafter("Item No.")
