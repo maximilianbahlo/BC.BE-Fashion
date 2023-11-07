@@ -231,7 +231,6 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
         // !! SalesLine_LT.SetRange("Quantity Received",0);
-        SalesLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
 
         if SalesLine_LT.FindSet() then begin
