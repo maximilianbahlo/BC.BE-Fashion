@@ -140,6 +140,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         GrossSalesPrice_L: Decimal;
         OrderCreated_L: Boolean;
         CreateSplitOrderLbl: Label 'Create Split Order';
+        IsHandled: Boolean;
     begin
         PurchaseOrderSplitHeader_PT.TestField(Finished, false);
         PurchaseOrderSplitHeader_PT.TestField("Expected Receipt Date");
@@ -184,7 +185,10 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                             DstPurchaseHeader_LT."Buy-from Vendor No." := '';
                             DstPurchaseHeader_LT.Insert();
 
-                            DstPurchaseHeader_LT.Validate("Buy-from Vendor No.", SrcPurchaseHeader_LT."Buy-from Vendor No.");
+                            IsHandled := false;
+                            OnBeforeValidateBuyFromVendorNo(DstPurchaseHeader_LT, SrcPurchaseHeader_LT, PurchaseOrderSplitHeader_PT, IsHandled);
+                            if not IsHandled then
+                                DstPurchaseHeader_LT.Validate("Buy-from Vendor No.", SrcPurchaseHeader_LT."Buy-from Vendor No.");
                             DstPurchaseHeader_LT."BET FN Attached To Order" := PurchaseOrderSplitHeader_PT."Source Document No.";
                             DstPurchaseHeader_LT."Order Date" := SrcPurchaseHeader_LT."Order Date";
 
@@ -765,6 +769,11 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                 if ReOpen_L then
                     ReleasePurchaseDocument_LC.PerformManualRelease(PurchaseHeader2_LT);
             end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateBuyFromVendorNo(var DestPurchaseHeader: Record "Purchase Header"; SrcPurchaseHeader: Record "Purchase Header"; BETFNPurchaseOrderSptHdr: Record "BET FN Purchase Order Spt Hdr"; var IsHandled: Boolean)
+    begin
     end;
 }
 
