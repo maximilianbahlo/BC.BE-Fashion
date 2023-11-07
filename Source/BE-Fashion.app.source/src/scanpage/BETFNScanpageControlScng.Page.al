@@ -26,6 +26,15 @@ page 5407509 "BET FN Scanpage Control Scng"
                 {
                     ApplicationArea = All;
                 }
+                usercontrol(BETADDFocusHandler; "BET ADD FocusHandler")
+                {
+                    ApplicationArea = All;
+
+                    trigger OnReady()
+                    begin
+                        CurrPage.BETADDFocusHandler.Focus('Input');
+                    end;
+                }
                 field(Input; Input_G)
                 {
                     ApplicationArea = All;
@@ -54,24 +63,12 @@ page 5407509 "BET FN Scanpage Control Scng"
                     Visible = MultiplierEditable_G;
 
                     trigger OnValidate()
-                    var
-                        FactorMustBe1Msg: Label 'The factor must be at least 1.';
-                        NegativesNotAllowedMsg: Label 'Negatives not allowed.\To remove, you must use the return function.';
                     begin
-                        if Multiplier_G = 0 then begin
-                            Message(FactorMustBe1Msg);
-                            Multiplier_G := 1;
-                        end else
-                            if Multiplier_G < 0 then begin
-                                Message(NegativesNotAllowedMsg);
-                                Multiplier_G := 1;
-                            end;
                         Input_G := '';
 
                         //BEDAV bf LT 03.03.16...
                         MultiplierIsEditable_G := false;
                         InputIsEditable_G := true;
-                        PingPongField_G := 66000;
                         //...BEDAV bf LT 03.03.16
                     end;
                 }
@@ -492,7 +489,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                         //BEDAV bf LT 03.03.16...
                         MultiplierIsEditable_G := true;
                         InputIsEditable_G := false;
-                        PingPongField_G := 66011;
+                        CurrPage.BETADDFocusHandler.Focus('Multiplier_N');
                         //...BEDAV bf LT 03.03.16
                     end;
                 }
@@ -737,7 +734,6 @@ page 5407509 "BET FN Scanpage Control Scng"
         InputIsEditable_G: Boolean;
         PlayScanConfirmSound: boolean;
         PlayScanErrorSound: boolean;
-        PingPongField_G: Integer;
         ScanWhseShipFirstTxt: Label 'Scan a Whse. Shipment first.';
         InvalidValueTxt: Label 'Invalid Value. %1', Comment = '%1';
         NoPackageSelectedTxt: Label 'No package selected';
@@ -998,7 +994,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         end;
         Input_G := '';
         if OpenShipment_G = '' then
-            PingPongField_G := 66000;   //BEDAV bf LT 03.03.16
+            CurrPage.BETADDFocusHandler.Focus('Input'); //BEDAV bf LT 03.03.16
     end;
 
     local procedure SetError(ErrorMsg_P: Text)
