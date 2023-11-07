@@ -155,6 +155,33 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 Caption = 'Card';
                 Tooltip = 'Card';
                 Image = ViewPage;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#28321 - Pending removal- This action will be removed in the future and moved to the Navigation->Item and Processing (root).';
+                ObsoleteTag = '23.0';
+                Visible = false;
+
+                trigger OnAction()
+                begin
+                    if Rec."BET FN Ingredient" then
+                        Page.Run(Page::"BET FN Ingredient Card", Rec)
+                    else
+                        case Rec."BET FN Item Type" of
+                            Rec."BET FN Item Type"::Production:
+                                Page.Run(Page::"BET FN Model Card", Rec);
+                            else
+                                Page.Run(Page::"Item Card", Rec);
+                        end;
+                end;
+            }
+        }
+        addfirst(navigation)
+        {
+            action("BET FN Card2")
+            {
+                ApplicationArea = All;
+                Caption = 'Card';
+                Tooltip = 'Card';
+                Image = ViewPage;
 
                 trigger OnAction()
                 begin
