@@ -837,6 +837,10 @@ page 5138689 "BET FN Model List"
                         Caption = 'Timeline';
                         Tooltip = 'Timeline';
                         Image = Timeline;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#28322 - Pending removal - action will be removed in the future';
+                        ObsoleteTag = '23.0';
+                        Visible = false;
 
                         trigger OnAction()
                         begin
