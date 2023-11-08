@@ -572,7 +572,8 @@ page 5581068 "BET FN Package Pre. Matrix"
         for Index := 1 to ArrayLen(Sizes, 1) do
             for Index2 := 1 to ArrayLen(Sizes, 2) do
                 if Sizes[Index, Index2] <> '' then
-                    NoOfRows := Index2;
+                    if Index2 > NoOfRows then
+                        NoOfRows := Index2;
 
         Field1Visible := NoOfRows >= 1;
         Field2Visible := NoOfRows >= 2;

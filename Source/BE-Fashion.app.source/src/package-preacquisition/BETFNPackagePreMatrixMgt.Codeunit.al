@@ -255,6 +255,7 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
                     TempBETFNSizesAssigned.Insert();
 
                     TempBETFNSizesAssigned.Reset();
+                    TempBETFNSizesAssigned.SetRange("Size Run", BETFNPackagePreVariant."Size Run");
                     CurrSizeNo := TempBETFNSizesAssigned.Count;
                     if (CurrSizeNo >= FromSizeNo) and (CurrSizeNo <= ToSizeNo) then begin
                         Index2 += 1;
@@ -1075,16 +1076,9 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
 
                         if NoOfPackageUnits > 0 then begin
                             CreateNewPackageLine(BETFNPackagePreacquMatrix, BETFNPackagePreacquHeader, BETFNPackagePreIntP);
-                            BETFNPackagePreacquLine.Init();
-                            BETFNPackagePreacquLine."Document No." := BETFNPackagePreacquHeader."No.";
-                            BETFNPackagePreacquLine."Item No." := BETFNPackagePreacquHeader."Item No.";
-                            BETFNPackagePreacquLine."Variant Code" := BETFNPackagePreVariant."Variant Code";
-                            BETFNPackagePreacquLine."Internal Package No." := BETFNPackagePreacquMatrix."Internal Package No.";
-                            BETFNPackagePreacquLine.Colour := BETFNPackagePreVariant.Colour;
-                            BETFNPackagePreacquLine."Size Run" := BETFNPackagePreVariant."Size Run";
-                            BETFNPackagePreacquLine.Size := BETFNPackagePreVariant.Size;
-                            BETFNPackagePreacquLine.Quantity := BETFNPackagePreacquUnit."Qty. per Package Unit";
-                            BETFNPackagePreacquLine.Insert();
+                            CreatePackagePreLine(BETFNPackagePreacquLine, BETFNPackagePreacquHeader."No.", BETFNPackagePreacquMatrix."Internal Package No.", BETFNPackagePreacquHeader."Item No.",
+                                                 BETFNPackagePreacquHeader."Item No. 2", BETFNPackagePreVariant."Variant Code", BETFNPackagePreVariant.Colour, BETFNPackagePreVariant."Size Run Group",
+                                                 BETFNPackagePreVariant."Size Run", BETFNPackagePreVariant.Size, BETFNPackagePreacquUnit."Qty. per Package Unit");
 
                             BETFNPackagePreVariant."Quantity Packed" := NoOfPackageUnits * BETFNPackagePreacquUnit."Qty. per Package Unit";
                             BETFNPackagePreVariant.Modify();
