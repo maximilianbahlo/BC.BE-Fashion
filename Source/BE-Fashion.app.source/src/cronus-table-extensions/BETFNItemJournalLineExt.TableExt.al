@@ -117,7 +117,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            TableRelation = "BET FN EAN";
+            TableRelation = if ("Item No." = filter(<> '')) "BET FN EAN".Code where("Item No." = field("Item No."));
             ValidateTableRelation = false;
 
             trigger OnValidate()

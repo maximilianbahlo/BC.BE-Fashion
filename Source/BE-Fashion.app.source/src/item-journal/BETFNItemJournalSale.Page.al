@@ -62,11 +62,93 @@ page 5079404 "BET FN Item Journal Sale"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Document No.';
                 }
+                field("Item No."; Rec."Item No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
+
+                    trigger OnValidate()
+                    begin
+                        ItemJnlMgt_GC.GetItem(Rec."Item No.", ItemDescription_G);
+                        Rec.ShowShortcutDimCode(ShortcutDimCode_G);
+                    end;
+                }
+                field("Variant Code"; Rec."Variant Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Variant Code.';
+                }
+                field(Colour; Rec."BET FN Colour")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour.';
+                }
+                field("Size Run"; Rec."BET FN Size Run")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run.';
+                }
+                field(Size; Rec."BET FN Size")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size.';
+                }
+                field("EAN-Code"; Rec."BET FN EAN Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EAN Code.';
+                }
+                field(Description; Rec.Description)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
+                }
                 field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                     Visible = true;
+                }
+                field(Quantity; Rec.Quantity)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Quantity.';
+                }
+                field("Unit of Measure Code"; Rec."Unit of Measure Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit of Measure Code.';
+                }
+                field("Unit Amount"; Rec."Unit Amount")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Amount.';
+                }
+                field(Amount; Rec.Amount)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount.';
+                }
+                field("Unit Cost"; Rec."Unit Cost")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Unit Cost.';
+                }
+                field("Gross Sales Price (LCY)"; Rec."BET FN Gross Sales Price LCY")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Gross Sales Price (LCY).';
+                }
+                field("Label Price (LCY)"; Rec."BET FN Label Price LCY")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Label Price (LCY).';
+                }
+                field("Indirect Cost %"; Rec."Indirect Cost %")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Indirect Cost %.';
+                    Visible = false;
                 }
                 field("Cash Register No."; Rec."BET FN Cash Register No")
                 {
@@ -110,71 +192,15 @@ page 5079404 "BET FN Item Journal Sale"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Lot No.';
                 }
-                field("EAN-Code"; Rec."BET FN EAN Code")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EAN Code.';
-                }
-                field("Item No."; Rec."Item No.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
-
-                    trigger OnValidate()
-                    begin
-                        ItemJnlMgt_GC.GetItem(Rec."Item No.", ItemDescription_G);
-                        Rec.ShowShortcutDimCode(ShortcutDimCode_G);
-                    end;
-                }
                 field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ident Numbers Type.';
                 }
-                field("Variant Code"; Rec."Variant Code")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Variant Code.';
-                }
-                field(Colour; Rec."BET FN Colour")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
-                }
-                field("Size Run"; Rec."BET FN Size Run")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
-                }
-                field(Size; Rec."BET FN Size")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
-                }
-                field("Unit Amount"; Rec."Unit Amount")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Unit Amount.';
-                }
-                field("Gross Sales Price (LCY)"; Rec."BET FN Gross Sales Price LCY")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Gross Sales Price (LCY).';
-                }
-                field("Label Price (LCY)"; Rec."BET FN Label Price LCY")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Label Price (LCY).';
-                }
                 field("Realized Gross Sales Price (L."; Rec."BET FN Real Gs Sales Pr LCY")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Realized Gross Sales Price (LCY).';
-                }
-                field(Description; Rec.Description)
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
                 }
                 field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
                 {
@@ -301,32 +327,6 @@ page 5079404 "BET FN Item Journal Sale"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the General Product Posting Group.';
                     Visible = false;
-                }
-                field(Quantity; Rec.Quantity)
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
-                }
-                field("Unit of Measure Code"; Rec."Unit of Measure Code")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Unit of Measure Code.';
-                }
-                field(Amount; Rec.Amount)
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Amount.';
-                }
-                field("Indirect Cost %"; Rec."Indirect Cost %")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Indirect Cost %.';
-                    Visible = false;
-                }
-                field("Unit Cost"; Rec."Unit Cost")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Unit Cost.';
                 }
                 field("Applies-to Entry"; Rec."Applies-to Entry")
                 {
