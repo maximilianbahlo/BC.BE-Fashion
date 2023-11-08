@@ -107,7 +107,7 @@ codeunit 92033 "BET FN Library - Item Request"
         end;
     end;
 
-    local procedure CreateItemRequestLines(var BETFNItemRequestLine: Record "BET FN Item Request Line"; DocumentNo: Code[20]; LinesAmount: Integer)
+    local procedure CreateItemRequestLines(var BETFNItemRequestLine: Record "BET FN Item Request Line"; DocumentNo2: Code[20]; LinesAmount: Integer)
     var
         BETFNLocationAssigned: Record "BET FN Location Assigned";
         Item: Record Item;
@@ -142,7 +142,7 @@ codeunit 92033 "BET FN Library - Item Request"
             // Fill the Lines on the item request
             BETFNItemRequestLine.LockTable();
             BETFNItemRequestLine.Init();
-            BETFNItemRequestLine."Document No." := DocumentNo;
+            BETFNItemRequestLine."Document No." := DocumentNo2;
             BETFNItemRequestLine."Line No." := NextLineNo;
             NextLineNo += 10000;
             BETFNItemRequestLine.Validate("Item No.", Item."No.");
@@ -255,31 +255,31 @@ codeunit 92033 "BET FN Library - Item Request"
 
     end;
 
-    procedure VerifyItemRequestCompletelyDeleted(DocumentNo: Code[20])
+    procedure VerifyItemRequestCompletelyDeleted(DocumentNo2: Code[20])
     var
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNTransOrderRejection: Record "BET FN Trans Order Rejection";
     begin
         BETFNItemRequestHeader.Reset();
-        BETFNItemRequestHeader.SetRange("No.", DocumentNo);
+        BETFNItemRequestHeader.SetRange("No.", DocumentNo2);
         LibraryAssert.RecordIsEmpty(BETFNItemRequestHeader);
 
         BETFNItemRequestLine.Reset();
-        BETFNItemRequestLine.SetRange("Document No.", DocumentNo);
+        BETFNItemRequestLine.SetRange("Document No.", DocumentNo2);
         LibraryAssert.RecordIsEmpty(BETFNItemRequestLine);
 
         BETFNTransOrderRejection.Reset();
-        BETFNTransOrderRejection.SetRange("Document No.", DocumentNo);
+        BETFNTransOrderRejection.SetRange("Document No.", DocumentNo2);
         LibraryAssert.RecordIsEmpty(BETFNTransOrderRejection);
     end;
 
-    procedure VerifyItemRequestArchived(DocumentNo: Code[20]; ArchivIsActive: Boolean)
+    procedure VerifyItemRequestArchived(DocumentNo2: Code[20]; ArchivIsActive: Boolean)
     var
         BETFNItemRequestHeadArchiv: Record "BET FN Item Request Head Arch";
     begin
         BETFNItemRequestHeadArchiv.Reset();
-        BETFNItemRequestHeadArchiv.SetRange("No.", DocumentNo);
+        BETFNItemRequestHeadArchiv.SetRange("No.", DocumentNo2);
 
         if ArchivIsActive then
             LibraryAssert.RecordIsNotEmpty(BETFNItemRequestHeadArchiv)
@@ -574,14 +574,14 @@ codeunit 92033 "BET FN Library - Item Request"
         until TransferHeader.Next() = 0;
     end;
 
-    procedure IncreaseQuantity(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; IncreaseQuantity: Integer)
+    procedure IncreaseQuantity(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; IncreasedQuantity: Integer)
     var
         BETFNItemRequestLine: Record "BET FN Item Request Line";
     begin
         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
         if BETFNItemRequestLine.FindSet() then
             repeat
-                BETFNItemRequestLine.Validate(Quantity, BETFNItemRequestLine.Quantity + IncreaseQuantity);
+                BETFNItemRequestLine.Validate(Quantity, BETFNItemRequestLine.Quantity + IncreasedQuantity);
                 BETFNItemRequestLine.Modify();
             until BETFNItemRequestLine.Next() = 0;
     end;

@@ -70,6 +70,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
         GeneralLedgerSetup: Record "General Ledger Setup";
         InventorySetup: Record "Inventory Setup";
         CompanyInformation: Record "Company Information";
+        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
     begin
         // beterna SKe 18.12.2019
         // Creates initial empty setup records
@@ -85,6 +86,9 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         if not BETFNQualityCheckSetup.Get() then
             BETFNQualityCheckSetup.Insert();
+
+        if not BETFNItemRequestSetup.Get() then
+            BETFNItemRequestSetup.Insert();
 
         // [edi]
         if not BETFNEDIErrorCodesSetup.Get() then
@@ -1656,6 +1660,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
         BETFNEDISetup.Modify();
 
         // [item-request]
+        BETFNItemRequestSetup.Get();
         Clear(NoSeries);
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'ITEMREQUEST', 'Artikel Anfrage', true, false, 'IR0001', 'IR9999');
         BETFNItemRequestSetup."Item Request Nos." := 'ITEMREQUEST';

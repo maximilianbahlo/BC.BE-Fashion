@@ -1330,7 +1330,6 @@ codeunit 92009 "BET FN Intercompany"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
-        LibraryPriceCalculation: Codeunit "Library - Price Calculation";
     begin
         // beterna SKe 17.06.2019
         //ClearGlobalVariables;

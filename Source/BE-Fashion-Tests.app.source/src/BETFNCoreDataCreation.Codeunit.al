@@ -104,7 +104,6 @@ codeunit 92002 "BET FN Core Data Creation"
         Customer: Record Customer;
         CustomerTempl: Record "Customer Templ.";
         LibraryMarketing: Codeunit "Library - Marketing";
-        LibrarySales: Codeunit "Library - Sales";
         LibraryTemplates: Codeunit "Library - Templates";
     begin
         // beterna SKe 12.10.2020

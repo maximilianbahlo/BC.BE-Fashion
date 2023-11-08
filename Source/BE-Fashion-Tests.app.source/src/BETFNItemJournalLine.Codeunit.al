@@ -9,15 +9,12 @@ codeunit 92030 "BET FN Item Journal Line"
     var
         Assert: Codeunit Assert;
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
-        LibraryPurchase: Codeunit "Library - Purchase";
         LibraryInventory: Codeunit "Library - Inventory";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
         LibraryWarehouse: Codeunit "Library - Warehouse";
-        LibraryUtility: Codeunit "Library - Utility";
         isInitialized: Boolean;
 
 

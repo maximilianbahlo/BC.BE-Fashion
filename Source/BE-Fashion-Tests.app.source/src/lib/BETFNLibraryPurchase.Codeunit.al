@@ -349,9 +349,9 @@ codeunit 92006 "BET FN Library - Purchase"
         repeat
             if QtyToHandle <> 0 then
                 WarehouseActivityLine.Validate("Qty. to Handle", QtyToHandle);
-            if (WarehouseActivityLine."Action Type" = WarehouseActivityLine."Action Type"::Take) and (TakeBinCode <> '') then begin
-                WarehouseActivityLine."Bin Code" := TakeBinCode;
-            end else
+            if (WarehouseActivityLine."Action Type" = WarehouseActivityLine."Action Type"::Take) and (TakeBinCode <> '') then
+                WarehouseActivityLine."Bin Code" := TakeBinCode
+            else
                 if (WarehouseActivityLine."Action Type" = WarehouseActivityLine."Action Type"::Place) and (PlaceBinCode <> '') then
                     WarehouseActivityLine."Bin Code" := PlaceBinCode;
 
@@ -362,9 +362,9 @@ codeunit 92006 "BET FN Library - Purchase"
         WarehouseActivityHeader.SetRange(Type, ActivityType);
         WarehouseActivityHeader.SetRange("No.", WarehouseActivityLine."No.");
         WarehouseActivityHeader.FindFirst();
-        if (ActivityType = ActivityType::"Put-away") or (ActivityType = ActivityType::Pick) then begin
-            LibraryWarehouse.RegisterWhseActivity(WarehouseActivityHeader);
-        end else
+        if (ActivityType = ActivityType::"Put-away") or (ActivityType = ActivityType::Pick) then
+            LibraryWarehouse.RegisterWhseActivity(WarehouseActivityHeader)
+        else
             LibraryWarehouse.PostInventoryActivity(WarehouseActivityHeader, false);
     end;
 

@@ -426,7 +426,6 @@ codeunit 92017 "BET FN Warehouse"
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
-        LibraryPriceCalculation: Codeunit "Library - Price Calculation";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();

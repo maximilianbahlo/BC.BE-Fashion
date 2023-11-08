@@ -67,7 +67,7 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNEDIColourConversion."EDI Partner Code" := EDIPartnerCode;
         BETFNEDIColourConversion.Validate("Colour (internal)", ColourCodeInternal);
         BETFNEDIColourConversion."Vendor Colour (internal)" := VendorColourCodeInternal;
-        BETFNEDIColourConversion."Vendor Colour Descr. (int.)" := VendorColourDescriptionInternal;
+        BETFNEDIColourConversion."Vendor Colour Descr. (int.) 2" := VendorColourDescriptionInternal;
         BETFNEDIColourConversion.Insert(true);
     end;
 
@@ -136,7 +136,7 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNVendorColour."Vendor No." := VendorNo;
         BETFNVendorColour."Vendor Colour Code" := VendorColourCode;
         BETFNVendorColour."PRICAT Colour and Description" := CopyStr(VendorColourCode + ' ' + VendorColourText, 1, MaxStrLen(BETFNVendorColour."PRICAT Colour and Description"));
-        BETFNVendorColour."Vendor Colour Description" := CopyStr(BETFNVendorColour."PRICAT Colour and Description", 1, MaxStrLen(BETFNVendorColour."Vendor Colour Description"));
+        BETFNVendorColour."Vendor Colour Description 2" := CopyStr(BETFNVendorColour."PRICAT Colour and Description", 1, MaxStrLen(BETFNVendorColour."Vendor Colour Description 2"));
         if ColourCodeInternal <> '' then
             BETFNVendorColour.Validate("Colour Code", ColourCodeInternal);
         BETFNVendorColour.Insert();
