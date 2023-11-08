@@ -46,6 +46,15 @@ page 5407567 "BET FN Contact Statistic View"
                 }
                 field(ItemDescription; Rec."Item Description")
                 {
+                    ToolTip = 'Specifies the value of the Item Description field.';
+                    ApplicationArea = All;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#28332 Pending removal - field will be removed in future.';
+                    ObsoleteTag = '23.0';
+                }
+                field(ItemDescription2; Rec."Item Description 2")
+                {
                     Visible = ShowItemInfo;
                     ToolTip = 'Specifies the value of the Item Description field.';
                     ApplicationArea = All;

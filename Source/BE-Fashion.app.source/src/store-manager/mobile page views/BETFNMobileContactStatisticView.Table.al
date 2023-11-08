@@ -92,6 +92,16 @@ table 5079429 "BET FN Contact Statistic View"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#28332 Pending removal - field will be removed in future.';
+            ObsoleteTag = '23.0';
+        }
+        field(27; "Item Description 2"; Text[100])
+        {
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
+            Caption = 'Item Description';
+            Editable = false;
+            FieldClass = FlowField;
         }
         field(30; Quantity; Decimal)
         {
