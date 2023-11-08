@@ -1588,41 +1588,42 @@ codeunit 5407671 "BET FN MDE Post Documents"
         case TempBETFNMDEProcess.Type of
             TempBETFNMDEProcess.Type::"Free Take", TempBETFNMDEProcess.Type::Picking, TempBETFNMDEProcess.Type::"Multi Picking":
                 begin
-                    TempBETFNMDEProcess."Inventory From Bin" := BETFNMDEGeneralMgt.GetVariantAvailabilityOnBin(TempBETFNMDEProcess."Last Item No. Scanned",
+                    TempBETFNMDEProcess."Inventory From Bin" := BETFNMDEGeneralMgt.GetVariantAvailabilityOnBin(Location.Code,
+                                                                                        TempBETFNMDEProcess."Last Item No. Scanned",
                                                                                         TempBETFNMDEProcess."Last Item Variant Scanned",
-                                                                                        Location.Code,
+
                                                                                         TempBETFNMDEProcess."Last Bin Scanned");
 
-                    TempBETFNMDEProcess."Inventory To Bin" := BETFNMDEGeneralMgt.GetVariantAvailabilityOnBin(TempBETFNMDEProcess."Last Item No. Scanned",
+                    TempBETFNMDEProcess."Inventory To Bin" := BETFNMDEGeneralMgt.GetVariantAvailabilityOnBin(Location.Code,
+                                                                                      TempBETFNMDEProcess."Last Item No. Scanned",
                                                                                       TempBETFNMDEProcess."Last Item Variant Scanned",
-                                                                                      Location.Code,
                                                                                       TempBETFNMDEProcess."Transfer Bin Code");
 
 
                 end;
             TempBETFNMDEProcess.Type::"Put-away from Receipt":
                 begin
-                    TempBETFNMDEProcess."Inventory From Bin" := BETFNMDEGeneralMgt.GetVariantAvailabilityOnBin(TempBETFNMDEProcess."Last Item No. Scanned",
+                    TempBETFNMDEProcess."Inventory From Bin" := BETFNMDEGeneralMgt.GetVariantAvailabilityOnBin(Location.Code,
+                                                                                        TempBETFNMDEProcess."Last Item No. Scanned",
                                                                                         TempBETFNMDEProcess."Last Item Variant Scanned",
-                                                                                        Location.Code,
                                                                                         Location."Receipt Bin Code");
 
-                    TempBETFNMDEProcess."Inventory To Bin" := BETFNMDEGeneralMgt.GetVariantAvailabilityOnBin(TempBETFNMDEProcess."Last Item No. Scanned",
+                    TempBETFNMDEProcess."Inventory To Bin" := BETFNMDEGeneralMgt.GetVariantAvailabilityOnBin(Location.Code,
+                                                                                        TempBETFNMDEProcess."Last Item No. Scanned",
                                                                                         TempBETFNMDEProcess."Last Item Variant Scanned",
-                                                                                        Location.Code,
                                                                                         TempBETFNMDEProcess."Last Bin Scanned");
 
                 end;
             TempBETFNMDEProcess.Type::"Free Put-away":
                 begin
-                    TempBETFNMDEProcess."Inventory From Bin" := BETFNMDEGeneralMgt.GetVariantAvailabilityOnBin(TempBETFNMDEProcess."Last Item No. Scanned",
+                    TempBETFNMDEProcess."Inventory From Bin" := BETFNMDEGeneralMgt.GetVariantAvailabilityOnBin(Location.Code,
+                                                                                        TempBETFNMDEProcess."Last Item No. Scanned",
                                                                                         TempBETFNMDEProcess."Last Item Variant Scanned",
-                                                                                        Location.Code,
                                                                                         TempBETFNMDEProcess."Transfer Bin Code");
 
-                    TempBETFNMDEProcess."Inventory To Bin" := BETFNMDEGeneralMgt.GetVariantAvailabilityOnBin(TempBETFNMDEProcess."Last Item No. Scanned",
+                    TempBETFNMDEProcess."Inventory To Bin" := BETFNMDEGeneralMgt.GetVariantAvailabilityOnBin(Location.Code,
+                                                                                        TempBETFNMDEProcess."Last Item No. Scanned",
                                                                                         TempBETFNMDEProcess."Last Item Variant Scanned",
-                                                                                        Location.Code,
                                                                                         TempBETFNMDEProcess."Last Bin Scanned");
                 end;
         end;
