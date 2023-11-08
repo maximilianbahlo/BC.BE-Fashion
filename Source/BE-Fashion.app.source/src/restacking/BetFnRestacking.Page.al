@@ -70,6 +70,12 @@ page 5594111 "BET FN Restacking"
                     ToolTip = 'Specifies the value of the No Item and Quantity Check field.';
                     Editable = Rec.Status < Rec.Status::Released;
                 }
+                field("Allow partly posting"; Rec."Allow partly posting")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies if the scan is allowed to post the document multiple times.';
+                    Editable = not (Rec.Status = Rec.Status::Released) or not (Rec.Status = Rec.Status::Finished);
+                }
             }
             group(CalculationFilter)
             {

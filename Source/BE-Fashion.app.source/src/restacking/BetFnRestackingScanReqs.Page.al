@@ -46,6 +46,10 @@ page 5594122 "BET FN Restacking Scan Reqs."
                     ToolTip = 'Specifies the Request Created User.';
                     ApplicationArea = All;
                 }
+                field("Shipped Quantity"; Rec."Shipped Quantity")
+                {
+                    ToolTip = 'Specifies the Shipped Quantity of the document.';
+                }
                 field(RequestCreatedDate; Rec."Request Created Date")
                 {
                     ToolTip = 'Specifies the Request Created Date.';
@@ -240,17 +244,9 @@ page 5594122 "BET FN Restacking Scan Reqs."
 
                 trigger OnAction()
                 var
-                    TransferHeader: Record "Transfer Header";
                     BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
                 begin
-                    TransferHeader.Reset();
-                    TransferHeader.SetRange("BET FN Source Type", Database::"BET FN Restacking Scan Request");
-                    TransferHeader.SetRange("BET FN Source No", Rec."Sub Document No.");
-                    TransferHeader.SetRange("BET FN Source Subtype", 0);
-                    TransferHeader.SetRange("Transfer-from Code", Rec."From Location Code");
-                    TransferHeader.SetRange("Transfer-to Code", Rec."To Location Code");
-                    TransferHeader.FindFirst();
-                    BETFNRestackingMgt.FinishScan(TransferHeader);
+                    BETFNRestackingMgt.FinishScan(Rec, true);
                 end;
             }
         }

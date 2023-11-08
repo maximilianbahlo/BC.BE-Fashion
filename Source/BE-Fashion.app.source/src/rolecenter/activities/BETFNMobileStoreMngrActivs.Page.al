@@ -138,6 +138,14 @@ page 5232668 "BET FN Mobile Storemngr Activs"
             {
                 Caption = 'Item Requests';
                 Visible = ItemRequestVisible;
+
+                field("Item Requests"; Rec."Item Requests not received")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the no. of item requests not received by your store.';
+                    DrillDownPageID = "BET FN Item Requests";
+                    Image = Document;
+                }
                 field("Requested Items"; Rec."Item Request To Ship")
                 {
                     ApplicationArea = All;

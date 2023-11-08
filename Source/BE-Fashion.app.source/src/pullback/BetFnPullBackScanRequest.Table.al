@@ -160,6 +160,20 @@ table 5594104 "BET FN Pull Back Scan Request"
             DecimalPlaces = 0 : 2;
             Description = 'tmp';
         }
+        field(3; "Shipped Quantity"; Decimal)
+        {
+            Caption = 'Shipped Quantity';
+            DataClassification = CustomerContent;
+            DecimalPlaces = 0 : 5;
+
+            trigger OnValidate()
+            var
+                BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
+            begin
+                BETFNPullBackMgt.CheckPartlyPostingAllowed(Rec);
+            end;
+        }
+
         // beterna CLI 10.11.21 Tabelle nicht vorhanden...
         // field(62700; Description; Text[30])
         // {

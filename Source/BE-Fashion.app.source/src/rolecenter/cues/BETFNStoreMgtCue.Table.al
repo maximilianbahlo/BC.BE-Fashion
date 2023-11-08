@@ -208,6 +208,14 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(3; "Item Requests not received"; Integer)
+        {
+            CalcFormula = Count("BET FN Item Request Header" where("Location Code" = field("Location Filter"),
+                                                                    "Quantity Received" = const(0)));
+            Caption = 'Item Requests';
+            Editable = false;
+            FieldClass = FlowField;
+        }
         field(70; "Item Request To Ship"; Integer)
         {
             CalcFormula = count("Transfer Header" where("BET FN Source Type2" = const("Item Request"),

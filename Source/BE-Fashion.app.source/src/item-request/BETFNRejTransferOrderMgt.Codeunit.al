@@ -534,10 +534,27 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
     end;
 
     procedure RejectItemRequestOnDeleteTransferHeader(var TransferHeader: Record "Transfer Header")
+    var
+        TransferLine: Record "Transfer Line";
+        BETFNItemRequestLine: Record "BET FN Item Request Line";
+        BETFNItemRequestHeader: Record "BET FN Item Request Header";
     begin
         case TransferHeader."BET FN Source Type2" of
             TransferHeader."BET FN Source Type2"::"Item Request":
-                RejectItemRequest(TransferHeader, true);
+                begin
+                    BETFNItemRequestHeader.Get(TransferHeader."BET FN Source No");
+                    BETFNItemRequestLine.Reset();
+                    BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
+                    BETFNItemRequestLine.SetRange("Target No.", TransferHeader."No.");
+
+                    if not BETFNItemRequestLine.FindSet(true) then
+                        exit;
+                    repeat
+                        if TransferLine.Get(BETFNItemRequestLine."Target No.", BETFNItemRequestLine."Target Line No.") then
+                            if BETFNItemRequestLine.Quantity - BETFNItemRequestLine."Canceled Quantity" <> TransferLine.Quantity then
+                                RejectItemRequest(TransferHeader, false);
+                    until BETFNItemRequestLine.Next() = 0;
+                end;
         end;
     end;
 

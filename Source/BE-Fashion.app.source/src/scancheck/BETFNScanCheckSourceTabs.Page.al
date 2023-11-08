@@ -61,6 +61,11 @@ page 5407684 "BET FN Scan Check Source Tabs"
                     Caption = 'Allow unknown SKU';
                     Tooltip = 'Specifies the value of the Allow unknown SKU field.';
                     ApplicationArea = All;
+
+                    trigger OnValidate()
+                    begin
+                        CheckForDocument()
+                    end;
                 }
                 field("Allow complete confirmation"; Rec."Allow complete confirmation")
                 {
@@ -93,7 +98,7 @@ page 5407684 "BET FN Scan Check Source Tabs"
 
                     trigger OnValidate()
                     begin
-                        CheckOvership()
+                        CheckForDocument()
                     end;
                 }
                 field("Info Field No. 1"; Rec."Info Field No. 1")
@@ -179,10 +184,16 @@ page 5407684 "BET FN Scan Check Source Tabs"
         SourceTable_G := ScanCheckMgt_LC.GetTableCaption(Rec."Source Table No.");
     end;
 
-    local procedure CheckOvership()
+    local procedure CheckForDocument()
     var
-        OvershipNotAllowedErr: Label 'For the Source Table %1 is no Overshippment possible!', Comment = '%1=';
+        IsHandled: Boolean;
+        OvershipNotAllowedErr: Label 'For the Source Table %1 is no Overshippment possible!', Comment = '%1="Source Table"';
+        UnknownSKUNotAllowedErr: Label 'Unknown SKU is not allowed for the source table %1.', Comment = '%1="Source Table"';
     begin
+        OnBeforeCheckForDocument(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
         if Rec."Allow Overship" then
             case Rec."Source Table No." of
                 Database::"Purchase Header":
@@ -190,6 +201,16 @@ page 5407684 "BET FN Scan Check Source Tabs"
                 else
                     Error(OvershipNotAllowedErr, SourceTable_G)
             end;
+
+        if (Rec."Allow unknown SKU" = Rec."Allow unknown SKU"::Yes) or (Rec."Allow unknown SKU" = Rec."Allow unknown SKU"::OptionalYes) then
+            case Rec."Source Table No." of
+                Database::"Warehouse Receipt Header":
+                    Error(UnknownSKUNotAllowedErr, SourceTable_G);
+            end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckForDocument(var BETFNScanCheckSourceTable: Record "BET FN Scan Check Source Table"; var IsHandled: Boolean)
+    begin
     end;
 }
-

@@ -385,6 +385,11 @@ table 5594111 "BET FN Restacking Header"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(6; "Allow partly posting"; Boolean)
+        {
+            Caption = 'Allow partly posting';
+            DataClassification = CustomerContent;
+        }
     }
 
     keys

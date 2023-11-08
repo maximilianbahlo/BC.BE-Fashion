@@ -117,6 +117,12 @@ page 5594100 "BET FN Pull Back"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Scan allow only this Items.';
                 }
+                field("Allow partly posting"; Rec."Allow partly posting")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies if the scan is allowed to post the document multiple times.';
+                    Editable = not (Rec.Status = Rec.Status::Scan) or not (Rec.Status = Rec.Status::Finished);
+                }
                 field(NoOfFromLocations; Rec."No. of From Locations")
                 {
                     ApplicationArea = All;

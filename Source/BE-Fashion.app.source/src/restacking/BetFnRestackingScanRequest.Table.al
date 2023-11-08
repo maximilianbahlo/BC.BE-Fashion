@@ -160,6 +160,19 @@ table 5594115 "BET FN Restacking Scan Request"
             NotBlank = true;
             TableRelation = Location;
         }
+        field(3; "Shipped Quantity"; Decimal)
+        {
+            Caption = 'Shipped Quantity';
+            DataClassification = CustomerContent;
+            DecimalPlaces = 0 : 5;
+
+            trigger OnValidate()
+            var
+                BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
+            begin
+                BETFNRestackingMgt.CheckPartlyPostingAllowed(Rec);
+            end;
+        }
     }
 
     keys

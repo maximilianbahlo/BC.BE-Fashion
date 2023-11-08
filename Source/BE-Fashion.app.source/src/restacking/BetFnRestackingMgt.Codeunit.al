@@ -2343,6 +2343,32 @@ codeunit 5594111 "BET FN Restacking Mgt."
         until TransferLine.Next() = 0;
     end;
 
+    procedure CheckPartlyPostingAllowed(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request")
+    var
+        BETFNRestackingHeader: Record "BET FN Restacking Header";
+    begin
+        BETFNRestackingHeader.Get(BETFNRestackingScanRequest."Document No.");
+
+        if not BETFNRestackingHeader."Allow partly posting" then
+            if BETFNRestackingScanRequest."Shipped Quantity" > 0 then
+                FinishScan(BETFNRestackingScanRequest, false)
+    end;
+
+    procedure FinishScan(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request"; ShowConfirm: Boolean)
+    var
+        FinishRestackingScanQst: Label 'Do you really want to finish the scan process for the restacking %1?', Comment = '%1="Document No."';
+    begin
+        if ShowConfirm then
+            if not Confirm(FinishRestackingScanQst, false, BETFNRestackingScanRequest."Document No.") then
+                exit;
+
+        if not BETFNRestackingScanRequest."Scan Started" then
+            BETFNRestackingScanRequest.Validate("Scan Started", true);
+
+        BETFNRestackingScanRequest.Validate("Scan Finished", true);
+        BETFNRestackingScanRequest.Modify();
+    end;
+
     procedure StartTransferScan(BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request")
     var
         TransferHeader: Record "Transfer Header";

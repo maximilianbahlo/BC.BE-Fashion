@@ -316,6 +316,11 @@ table 5594100 "BET FN Pull Back Header"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(21; "Allow partly posting"; Boolean)
+        {
+            Caption = 'Allow partly posting';
+            DataClassification = CustomerContent;
+        }
     }
 
     keys

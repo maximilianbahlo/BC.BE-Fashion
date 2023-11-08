@@ -35,6 +35,10 @@ page 5594107 "BET FN Pull Back Scan Req.s"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the To Location Code.';
                 }
+                field("Shipped Quantity"; Rec."Shipped Quantity")
+                {
+                    ToolTip = 'Specifies the Shipped Quantity of the document.';
+                }
                 field(RequestCreatedUser; Rec."Request Created User")
                 {
                     ApplicationArea = All;
@@ -135,22 +139,9 @@ page 5594107 "BET FN Pull Back Scan Req.s"
 
                 trigger OnAction()
                 var
-                    BETFNPullBackHeader: Record "BET FN Pull Back Header";
                     BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
-                    NoTValidTypeErr: Label 'The Pull Back Scan Request dont support the document type %1', Comment = '%1="BET FN Pull Back Header"."Document Type"';
                 begin
-                    BETFNPullBackHeader.Get(Rec."Document No.");
-                    case BETFNPullBackHeader."Document Type" of
-
-                        BETFNPullBackHeader."Document Type"::"Pull back-to Vendor":
-                            BETFNPullBackMgt.StartReturnOrderScan(Rec);
-
-                        BETFNPullBackHeader."Document Type"::"Pull back-to Location":
-                            BETFNPullBackMgt.StartTransferScan(Rec);
-
-                        else
-                            Error(NoTValidTypeErr, BETFNPullBackHeader."Document Type")
-                    end;
+                    BETFNPullBackMgt.StartScan(Rec);
                     CurrPage.Close();
                 end;
             }
@@ -164,39 +155,10 @@ page 5594107 "BET FN Pull Back Scan Req.s"
 
                 trigger OnAction()
                 var
-                    TransferHeader: Record "Transfer Header";
-                    PurchaseHeader: Record "Purchase Header";
-                    BETFNPullBackHeader: Record "BET FN Pull Back Header";
+
                     BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
-                    NoTValidTypeErr: Label 'The Pull Back Scan Request dont support the document type %1', Comment = '%1="BET FN Pull Back Header"."Document Type"';
                 begin
-                    BETFNPullBackHeader.Get(Rec."Document No.");
-                    case BETFNPullBackHeader."Document Type" of
-                        BETFNPullBackHeader."Document Type"::"Pull back-to Vendor":
-                            begin
-                                PurchaseHeader.Reset();
-                                PurchaseHeader.SetRange("Document Type", PurchaseHeader."Document Type"::"Return Order");
-                                PurchaseHeader.SetRange("BET FN Source Type", Database::"BET FN Pull Back Scan Request");
-                                PurchaseHeader.SetRange("BET FN Source No", Rec."Document No.");
-                                PurchaseHeader.SetRange("BET FN Source Subtype", 0);
-                                PurchaseHeader.SetRange("Location Code", Rec."From Location Code");
-                                PurchaseHeader.FindFirst();
-                                BETFNPullBackMgt.FinishReturnScan(PurchaseHeader)
-                            end;
-                        BETFNPullBackHeader."Document Type"::"Pull back-to Location":
-                            begin
-                                TransferHeader.Reset();
-                                TransferHeader.SetRange("BET FN Source Type", Database::"BET FN Pull Back Scan Request");
-                                TransferHeader.SetRange("BET FN Source No", Rec."Document No.");
-                                TransferHeader.SetRange("BET FN Source Subtype", 0);
-                                TransferHeader.SetRange("Transfer-from Code", Rec."From Location Code");
-                                TransferHeader.SetRange("Transfer-to Code", Rec."To Location Code");
-                                TransferHeader.FindFirst();
-                                BETFNPullBackMgt.FinishTransferScan(TransferHeader);
-                            end;
-                        else
-                            Error(NoTValidTypeErr, BETFNPullBackHeader."Document Type")
-                    end;
+                    BETFNPullBackMgt.FinishScan(Rec, true);
                 end;
             }
         }

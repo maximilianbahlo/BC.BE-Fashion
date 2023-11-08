@@ -1183,6 +1183,34 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         exit(true)
     end;
 
+    procedure CheckPartlyPostingAllowed(var BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request")
+    var
+        BETFNPullBackHeader: Record "BET FN Pull Back Header";
+    begin
+        BETFNPullBackHeader.Get(BETFNPullBackScanRequest."Document No.");
+
+        if not BETFNPullBackHeader."Allow partly posting" then
+            if BETFNPullBackScanRequest."Shipped Quantity" > 0 then
+                FinishScan(BETFNPullBackScanRequest, false)
+    end;
+
+    procedure StartScan(BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request")
+    var
+        BETFNPullBackHeader: Record "BET FN Pull Back Header";
+        NoTValidTypeErr: Label 'The Pull Back Scan Request dont support the document type %1', Comment = '%1="BET FN Pull Back Header"."Document Type"';
+    begin
+        BETFNPullBackHeader.Get(BETFNPullBackScanRequest."Document No.");
+        case BETFNPullBackHeader."Document Type" of
+            BETFNPullBackHeader."Document Type"::"Pull back-to Vendor":
+                StartReturnOrderScan(BETFNPullBackScanRequest);
+
+            BETFNPullBackHeader."Document Type"::"Pull back-to Location":
+                StartTransferScan(BETFNPullBackScanRequest);
+            else
+                Error(NoTValidTypeErr, BETFNPullBackHeader."Document Type")
+        end;
+    end;
+
     procedure StartTransferScan(BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request")
     var
         TransferHeader: Record "Transfer Header";
@@ -1216,11 +1244,24 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             Error(NoPurchaseDocumentErr);
     end;
 
+    procedure FinishScan(var BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request"; ShowConfirm: Boolean)
+    var
+        FinishPullBackScanQst: Label 'Do you really want to finish the scan process for the pull back %1?', Comment = '%1';
+    begin
+        if ShowConfirm then
+            if not Confirm(FinishPullBackScanQst, false, BETFNPullBackScanRequest."Document No.") then
+                exit;
+
+        if not BETFNPullBackScanRequest."Scan Started" then
+            BETFNPullBackScanRequest.Validate("Scan Started", true);
+
+        BETFNPullBackScanRequest.Validate("Scan Finished", true);
+        BETFNPullBackScanRequest.Modify();
+    end;
+
     procedure FinishReturnScan(PurchaseHeader: Record "Purchase Header")
     var
         BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request";
-        PullBackMgt: Codeunit "BET FN Pull Back Mgt.";
-        SourceDocumentType: Option " ","Pull Back Document","Restacking Document";
         NoPullBackScanRequestErr: Label 'There is no pull back scan request for the purchase header %1', Comment = '%1';
     begin
         PurchaseHeader.TestField("No.");
@@ -1235,7 +1276,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         BETFNPullBackScanRequest.SetRange("From Location Code", PurchaseHeader."Location Code");
         BETFNPullBackScanRequest.LockTable();
         if BETFNPullBackScanRequest.FindFirst() then
-            PullBackMgt.FinishPullBackOrRestackingDocument(SourceDocumentType::"Pull Back Document", BETFNPullBackScanRequest."Document No.", BETFNPullBackScanRequest."From Location Code", BETFNPullBackScanRequest."To Location Code", false, false)
+            FinishScan(BETFNPullBackScanRequest, false)
         else
             Error(NoPullBackScanRequestErr, PurchaseHeader."No.");
     end;
@@ -1243,8 +1284,6 @@ codeunit 5594100 "BET FN Pull Back Mgt."
     procedure FinishTransferScan(TransferHeader: Record "Transfer Header")
     var
         BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request";
-        PullBackMgt: Codeunit "BET FN Pull Back Mgt.";
-        SourceDocumentType: Option " ","Pull Back Document","Restacking Document";
         NoPullBackScanRequestErr: Label 'There is no pull back scan request for the transfer header %1', Comment = '%1';
     begin
         TransferHeader.TestField("No.");
@@ -1263,7 +1302,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             TransferHeader.TestField("Transfer-from Code", BETFNPullBackScanRequest."From Location Code");
             TransferHeader.TestField("Transfer-to Code", BETFNPullBackScanRequest."To Location Code");
 
-            PullBackMgt.FinishPullBackOrRestackingDocument(SourceDocumentType::"Pull Back Document", BETFNPullBackScanRequest."Document No.", BETFNPullBackScanRequest."From Location Code", BETFNPullBackScanRequest."To Location Code", false, false)
+            FinishScan(BETFNPullBackScanRequest, false);
         end else
             Error(NoPullBackScanRequestErr, TransferHeader."No.");
     end;

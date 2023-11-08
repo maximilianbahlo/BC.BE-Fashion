@@ -46,30 +46,29 @@ page 5407685 "BET FN Scan Check Brick"
 
                     trigger OnValidate(Value: Text)
                     var
-                        ScanCheckLine_LT: Record "BET FN Scan Check Line";
+                        ScanCheckLine: Record "BET FN Scan Check Line";
                         TempBETFNScanCheckLine: Record "BET FN Scan Check Line" temporary;
-                        ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
+                        ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
                         BETFNWhseRcptFrMgt: Codeunit "BET FN Whse. Rcpt. Fr. Mgt.";
-                        Barcode_L: Code[20];
-                        Line_L: Integer;
+                        Barcode: Code[20];
+                        LineNo: Integer;
                         IsHandled: Boolean;
                     begin
                         OnBeforeScan(Rec, Value, Cancel_G, LineView_G, IsHandled);
                         if IsHandled then
                             exit;
 
-                        Barcode_L := Value;
+                        Barcode := CopyStr(Value, 1, 20);
 
-
-                        Clear(ScanCheckMgt_LC);
-                        Line_L := ScanCheckMgt_LC.ControlScan(Barcode_L, Cancel_G, Qty_G, ScanCheckHeader_GT);
+                        Clear(ScanCheckMgt);
+                        LineNo := ScanCheckMgt.ControlScan(Barcode, Cancel_G, Qty_G, ScanCheckHeader_GT);
                         if LineView_G = LineView_G::SKU then begin
-                            if ScanCheckLine_LT.Get(Rec."Document No.", Line_L) then
-                                Rec := ScanCheckLine_LT;
+                            if ScanCheckLine.Get(Rec."Document No.", LineNo) then
+                                Rec := ScanCheckLine;
                             BETFNWhseRcptFrMgt.UpdateScanLinesFromWhseRcptPackage(Rec, TempBETFNScanCheckLine);
                         end;
 
-                        OnAfterScan(Rec, Value, Cancel_G, LineView_G, Line_L, IsHandled);
+                        OnAfterScan(Rec, Value, Cancel_G, LineView_G, LineNo, IsHandled);
 
                         Cancel_G := false;
                         CurrPage.Update(false);
