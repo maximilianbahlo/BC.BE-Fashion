@@ -35,6 +35,7 @@ tableextension 5407869 "BET FN Phys Invt Ord Hdr Ext" extends "Phys. Invt. Order
             Caption = 'No. of Invoices';
             Editable = false;
             Enabled = false;
+            CalcFormula = count("Purchase Header" where("Document Type" = const(Invoice)));
             FieldClass = FlowField;
         }
         field(5079203; "BET FN Blkd Pstd Doc 5079203"; Integer)
@@ -42,6 +43,7 @@ tableextension 5407869 "BET FN Phys Invt Ord Hdr Ext" extends "Phys. Invt. Order
             Caption = 'No. of Pst. Invoices';
             Editable = false;
             Enabled = false;
+            CalcFormula = count("Purch. Inv. Header");
             FieldClass = FlowField;
         }
         field(5079204; "BET FN Source Type"; Integer)
