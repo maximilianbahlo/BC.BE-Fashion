@@ -119,10 +119,21 @@ page 5594115 "BET FN Restacking Outbound"
                 {
                     ToolTip = 'Specifies the To Ignore.';
                     ApplicationArea = All;
-                    Editable = Rec."Variant Code" <> '';
 
                     trigger OnValidate()
+                    var
+                        BETFNRestackingOutbound: Record "BET FN Restacking Outbound";
                     begin
+                        if (Rec."Variant Code" = '') and (Rec.Indentation = 0) then begin
+                            BETFNRestackingOutbound.Reset();
+                            BETFNRestackingOutbound.SetRange("Document No.", Rec."Document No.");
+                            BETFNRestackingOutbound.SetRange("Item No.", Rec."Item No.");
+                            BETFNRestackingOutbound.SetRange(Colour, Rec.Colour);
+                            BETFNRestackingOutbound.SetRange("From-Location Code", Rec."From-Location Code");
+                            BETFNRestackingOutbound.SetRange(Indentation, 1);
+                            BETFNRestackingOutbound.LockTable();
+                            BETFNRestackingOutbound.ModifyAll("To Ignore", Rec."To Ignore");
+                        end;
                         CurrPage.Update(false);
                     end;
                 }
