@@ -407,6 +407,46 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                     Editable = false;
                 }
             }
+            cuegroup("Multi-Channel")
+            {
+                Visible = MultiChannelVisible;
+                Caption = 'Multi-Channel';
+                field("Store Deliveries in Transit"; Rec."Packages In Transit To Store")
+                {
+                    DrillDownPageId = "BET FN Package Archive List";
+                    Caption = 'Store Deliveries in Transit';
+                    ToolTip = 'Specifies the no. of packages created by the multi-channel process "delivery to store" that are in transit to this store.';
+                    ApplicationArea = All;
+                }
+                field("Store Deliveries to be Claimed"; Rec."Packages to be Claimed")
+                {
+                    DrillDownPageId = "BET FN Package Archive List";
+                    Caption = 'Store Deliveries to be Claimed';
+                    ToolTip = 'Specifies the no. of packages created by the multi-channel process "delivery to store" that are ready to be claimed.';
+                    ApplicationArea = All;
+                }
+                field("Click Collect Orders - Open"; Rec."Sales Orders for Collect")
+                {
+                    DrillDownPageId = "Sales Order List";
+                    Caption = 'Click & Collect Orders - Open';
+                    ToolTip = 'Specifies the no. of open sales orders crated by the multi-channel process "click and collect".';
+                    ApplicationArea = All;
+                }
+                field("Click Collect Shipments - Pick"; Rec."Warehouse Shipments to pick")
+                {
+                    DrillDownPageId = "Warehouse Shipment List";
+                    Caption = 'Click & Collect Shipments to Pick';
+                    ToolTip = 'Specifies the no. of warehouse shipments created by the multi-channel process "click and collect" that are ready to be picked.';
+                    ApplicationArea = All;
+                }
+                field("Click Collect Shipments - Collect"; Rec."Posted WS to collect")
+                {
+                    DrillDownPageId = "Posted Whse. Shipment List";
+                    Caption = 'Click & Collect Shipments to Collect';
+                    ToolTip = 'Specifies the no. of warehouse shipments created by the multi-channel process "click and collect" that are ready to be collected.';
+                    ApplicationArea = All;
+                }
+            }
 
             #region Obsolete
             group(Restacking)
@@ -575,6 +615,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         PullbackVisible: Boolean;
         PriceMgtVisible: Boolean;
         PrintJobsVisible: Boolean;
+        MultiChannelVisible: Boolean;
 
     procedure GetFilterValues()
     var
@@ -629,6 +670,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         PullbackVisible := BETFNMobStoremanagerSetup."Show Pull Back tiles";
         PriceMgtVisible := BETFNMobStoremanagerSetup."Show Price Mgt tiles";
         PrintJobsVisible := BETFNMobStoremanagerSetup."Show Print Jobs tiles";
+        MultiChannelVisible := BETFNMobStoremanagerSetup."Show Multi-Channel tiles";
 
         // [price-management]
         UsePriceNotifEntry := BETFNFashionSetup."Use Price Notif. Entry";

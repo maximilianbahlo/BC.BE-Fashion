@@ -166,6 +166,69 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                     }
                 }
             }
+            cuegroup("Multi-Channel")
+            {
+                Caption = 'Multi-Channel';
+                Visible = MultiChannelActionsVisible;
+
+                actions
+                {
+                    action("Store Delivery Package Receipt")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Store Delivery - Package Receipt';
+                        Image = TileNew;
+                        ToolTip = 'Open a new package scan document to receive arriving packages for the multi-channel process "delivery to store".';
+
+                        trigger OnAction()
+                        var
+                            BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+                            BETFNPackageScanType: Enum "BET FN Package Scan Type";
+                        begin
+                            BETFNPackageScanMgt.OpenNewScanPage(BETFNPackageScanType::Receive);
+                        end;
+                    }
+                    action("Store Delivery Package Claim")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Store Delivery - Package Claim';
+                        Image = TilePeople;
+                        ToolTip = 'Open a new package scan document to process a package claim for the multi-channel process "delivery to store".';
+
+                        trigger OnAction()
+                        var
+                            BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+                            BETFNPackageScanType: Enum "BET FN Package Scan Type";
+                        begin
+                            BETFNPackageScanMgt.OpenNewScanPage(BETFNPackageScanType::Claim);
+                        end;
+                    }
+                    action("Click Collect Collect")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Click & Collect - Collect';
+                        Image = TilePeople;
+                        ToolTip = 'Open a new package scan document to process an in-house collection for the multi-channel process "click and collect".';
+
+                        trigger OnAction()
+                        var
+                            BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
+                            BETFNPackageScanType: Enum "BET FN Package Scan Type";
+                        begin
+                            BETFNPackageScanMgt.OpenNewScanPage(BETFNPackageScanType::"In-house Collect");
+                        end;
+                    }
+                    action("Multi-Channel Return")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Multi-Channel - Return';
+                        Image = TileCurrency;
+                        ToolTip = 'Create a sales return order to process store returns of multi-channel orders.';
+                        RunObject = Page "BET FN Store S. Return Order";
+                        RunPageMode = Create;
+                    }
+                }
+            }
         }
     }
 
@@ -188,6 +251,7 @@ page 5407560 "BET FN Mobile Storemngr Act2"
         ContactActionsVisible: Boolean;
         DocumentActionsVisible: Boolean;
         ItemActionsVisible: Boolean;
+        MultiChannelActionsVisible: Boolean;
 
     procedure GetFilterValues()
     var
@@ -199,5 +263,6 @@ page 5407560 "BET FN Mobile Storemngr Act2"
         ContactActionsVisible := BETFNMobStoremanagerSetup."Show Contact Actions";
         DocumentActionsVisible := BETFNMobStoremanagerSetup."Show Document Actions";
         ItemActionsVisible := BETFNMobStoremanagerSetup."Show Item Actions";
+        MultiChannelActionsVisible := BETFNMobStoremanagerSetup."Show Multi-Channel Actions";
     end;
 }

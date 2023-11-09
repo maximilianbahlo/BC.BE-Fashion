@@ -130,6 +130,12 @@ table 5079317 "BET FN Mob Storemanager Setup"
             DataClassification = CustomerContent;
             InitValue = true;
         }
+        field(33; "Show Multi-Channel tiles"; Boolean)
+        {
+            Caption = 'Show Multi-Channel tiles';
+            DataClassification = CustomerContent;
+            InitValue = true;
+        }
         field(25; "Show Contact Actions"; Boolean)
         {
             Caption = 'Show Contact Actions';
@@ -145,6 +151,12 @@ table 5079317 "BET FN Mob Storemanager Setup"
         field(27; "Show Item Actions"; Boolean)
         {
             Caption = 'Show Item Actions';
+            DataClassification = CustomerContent;
+            InitValue = true;
+        }
+        field(34; "Show Multi-Channel Actions"; Boolean)
+        {
+            Caption = 'Show Multi-Channel Actions';
             DataClassification = CustomerContent;
             InitValue = true;
         }

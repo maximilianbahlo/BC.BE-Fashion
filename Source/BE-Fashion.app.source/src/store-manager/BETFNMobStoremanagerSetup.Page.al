@@ -155,6 +155,10 @@ page 5407542 "BET FN Mob Storemanager Setup"
                 {
                     ToolTip = 'Specifies if Restacking tiles will be shown in the Role Center.';
                 }
+                field("Show Multi-Channel tiles"; Rec."Show Multi-Channel tiles")
+                {
+                    ToolTip = 'Specifies if Multi-Channel tiles will be shown in the Role Center.';
+                }
             }
             group("Action Visibilities")
             {
@@ -171,6 +175,10 @@ page 5407542 "BET FN Mob Storemanager Setup"
                 field("Show Document Actions"; Rec."Show Document Actions")
                 {
                     ToolTip = 'Specifies if Document Actions will be shown in the Role Center.';
+                }
+                field("Show Multi-Channel Actions"; Rec."Show Multi-Channel Actions")
+                {
+                    ToolTip = 'Specifies if Multi-Channel Actions will be shown in the Role Center.';
                 }
                 field("Show Setup"; Rec."Show Setup")
                 {

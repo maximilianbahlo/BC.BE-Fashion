@@ -46887,6 +46887,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Mob Storemanager Setup - Field Show Item Request tiles - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3748066428 - Field 845170539 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Multi-Channel Actions</source>
+          <target state="translated">Multi-Channel-Aktionen anzeigen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Mob Storemanager Setup - Field Show Multi-Channel Actions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3748066428 - Field 2668736693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Multi-Channel tiles</source>
+          <target state="translated">Multi-Channel Kacheln anzeigen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Mob Storemanager Setup - Field Show Multi-Channel tiles - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3748066428 - Field 2531765801 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Show Price Mgt tiles</source>
           <target state="translated">Preismanagement Kacheln anzeigen</target>
@@ -195351,6 +195363,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mob Storemanager Setup - Control Show Item Actions - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3748066428 - Control 845170539 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if Multi-Channel Actions will be shown in the Role Center.</source>
+          <target state="translated">Gibt an, ob Multi-Channel Aktionen im Rollencenter angezeigt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mob Storemanager Setup - Control Show Multi-Channel Actions - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 3748066428 - Control 3374876608 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the setup tile will be shown in the role center.</source>
           <target state="translated">Gibt an, ob die Einrichtungskachel im Rollencenter angezeigt wird.</target>
@@ -195368,6 +195386,12 @@
           <target state="translated">Gibt an, ob die Kacheln für die Artikelanforderungen im Rollencenter sichtbar sein sollen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mob Storemanager Setup - Control Show Item Request tiles - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3748066428 - Control 2668736693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if Multi-Channel tiles will be shown in the Role Center.</source>
+          <target state="translated">Gibt an, ob Multi-Channel Kacheln im Rollencenter angezeigt werden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mob Storemanager Setup - Control Show Multi-Channel tiles - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3748066428 - Control 2531765801 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if Price Mgt tiles will be shown in the Role Center.</source>
@@ -198855,6 +198879,60 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Action Item Search - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1150716618 - Control 3464429097 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Multi-Channel</source>
+          <target state="translated">Multi-Channel</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Control Multi-Channel - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1150716618 - Action 4105829642 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open a new package scan document to process an in-house collection for the multi-channel process "click and collect".</source>
+          <target state="translated">Öffnet einen neuen Paket Scanbeleg um eine Filialabholung für den Multi-Channel Prozess "Click und Collect" zu bearbeiten.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Action Click Collect Collect - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1150716618 - Action 4105829642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Click &amp; Collect - Collect</source>
+          <target state="translated">Click &amp; Collect - Abholung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Action Click Collect Collect - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1150716618 - Action 1051951631 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create a sales return order to process store returns of multi-channel orders.</source>
+          <target state="translated">Erstellt eine Verkaufsreklamation um eine Filialretoure für einen Multi-Channel Auftrag zu bearbeiten.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Action Multi-Channel Return - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1150716618 - Action 1051951631 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Multi-Channel - Return</source>
+          <target state="translated">Multi-Channel - Retoure</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Action Multi-Channel Return - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1150716618 - Action 966415413 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open a new package scan document to process a package claim for the multi-channel process "delivery to store".</source>
+          <target state="translated">Öffnet einen neuen Paket Scanbeleg um eine Paketabholung für den Multi-Channel Prozess "Delivery to Store" zu bearbeiten.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Action Store Delivery Package Claim - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1150716618 - Action 966415413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Store Delivery - Package Claim</source>
+          <target state="translated">Filiallieferung - Paketabholung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Action Store Delivery Package Claim - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1150716618 - Action 1838462471 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open a new package scan document to receive arriving packages for the multi-channel process "delivery to store".</source>
+          <target state="translated">Öffnet einen neuen Paket Scanbeleg um eintreffende Pakete für den Multi-Channel Prozess "Delivery to Store" anzunehmen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Action Store Delivery Package Receipt - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1150716618 - Action 1838462471 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Store Delivery - Package Receipt</source>
+          <target state="translated">Filiallieferung - Paketannahme</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Action Store Delivery Package Receipt - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 296816164 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Activities</source>
           <target state="translated">Aktivitäten</target>
@@ -198992,6 +199070,72 @@
           <target state="translated">Gibt die Anzahl freigegebener Umlagerungsaufträge mit Restmenge für eine Artikelanforderung für Ihre Filiale an. Die Anzahl basiert auf freigegebene Umlagerungsaufträge, die aus einer Artikelanforderung stammen, Ihren Store als Ziellagerort definieren und eine Restmenge besitzen. </target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Requested Items Tablet - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 296816164 - Control 3464429097 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Multi-Channel</source>
+          <target state="translated">Multi-Channel</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Multi-Channel - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 296816164 - Control 2997787560 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the no. of open sales orders crated by the multi-channel process "click and collect".</source>
+          <target state="translated">Gibt die Anzahl offener Verkaufsaufträge an, die durch den Multi-Channel Prozess "Click und Collect" erzeugt wurden.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Click Collect Orders - Open - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 296816164 - Control 2997787560 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Click &amp; Collect Orders - Open</source>
+          <target state="translated">Click &amp; Collect Aufträge - Offen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Click Collect Orders - Open - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 296816164 - Control 751200844 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the no. of warehouse shipments created by the multi-channel process "click and collect" that are ready to be collected.</source>
+          <target state="translated">Gibt die Anzahl der Warenausgänge an, die durch den Multi-Channel Prozess "Click und Collect" erzeugt wurden und zur Abholung bereitliegen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Click Collect Shipments - Collect - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 296816164 - Control 751200844 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Click &amp; Collect Shipments to Collect</source>
+          <target state="translated">Click &amp; Collect Lieferungen zur Abholung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Click Collect Shipments - Collect - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 296816164 - Control 2289854793 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the no. of warehouse shipments created by the multi-channel process "click and collect" that are ready to be picked.</source>
+          <target state="translated">Gibt die Anzahl der Warenausgänge an, die durch den Multi-Channel Prozess "Click und Collect" erzeugt wurden und kommissioniert werden können.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Click Collect Shipments - Pick - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 296816164 - Control 2289854793 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Click &amp; Collect Shipments to Pick</source>
+          <target state="translated">Click &amp; Collect Lieferungen zu kommissionieren</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Click Collect Shipments - Pick - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 296816164 - Control 840065207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the no. of packages created by the multi-channel process "delivery to store" that are in transit to this store.</source>
+          <target state="translated">Gibt die Anzahl der Pakete an, die durch den Multi-Channel Prozess "Delivery To Store" erzeugt wurden und in diese Filiale unterwegs sind.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Store Deliveries in Transit - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 296816164 - Control 840065207 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Store Deliveries in Transit</source>
+          <target state="translated">Filiallieferungen unterwegs</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Store Deliveries in Transit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 296816164 - Control 356563582 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the no. of packages created by the multi-channel process "delivery to store" that are ready to be claimed.</source>
+          <target state="translated">Gibt die Anzahl der Pakete an, die durch den Multi-Channel Prozess "Delivery To Store" erzeugt wurden und zur Abholung durch den Warenempfänger bereitliegen.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Store Deliveries to be Claimed - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 296816164 - Control 356563582 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Store Deliveries to be Claimed</source>
+          <target state="translated">Filiallieferungen abholbereit</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Store Deliveries to be Claimed - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 296816164 - Control 840695458 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Price Management</source>

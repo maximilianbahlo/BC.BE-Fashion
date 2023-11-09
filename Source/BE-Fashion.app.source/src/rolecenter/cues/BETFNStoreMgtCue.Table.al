@@ -164,6 +164,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowField;
         }
+        #region Multi-Channel
         field(63; "Packages In Transit To Store"; Integer)
         {
             CalcFormula = count("BET FN Package Header Archive" where("Package Received" = const(false),
@@ -208,6 +209,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowField;
         }
+        #endregion Multi-Channel
         field(3; "Item Requests not received"; Integer)
         {
             CalcFormula = Count("BET FN Item Request Header" where("Location Code" = field("Location Filter"),
