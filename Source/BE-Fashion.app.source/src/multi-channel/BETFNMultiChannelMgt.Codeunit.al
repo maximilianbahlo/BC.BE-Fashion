@@ -116,7 +116,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
                 if ReturnReasonCode <> '' then
                     SalesLine."Return Reason Code" := ReturnReasonCode;
 
-                if SalesHeader."Location Code" = '' then
+                if SalesHeader."Location Code" <> '' then
                     SalesLine.Validate("Location Code", SalesHeader."Location Code");
 
                 SalesLine.Modify();
