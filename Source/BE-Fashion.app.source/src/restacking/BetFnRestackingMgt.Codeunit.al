@@ -1276,7 +1276,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                 ColourToLocation_LT.SetRange(Colour, OutboundQuantity_LT.Colour);
                 ColourToLocation_LT.SetFilter("Sales Rate Colour To-Loc.", '>%1', RestackingHeader_PT."Mini. Sales Rate greater then");
                 ColourToLocation_LT.SetRange("Variant Code", OutboundQuantity_LT."Variant Code");
-
+                ColourToLocation_LT.SetFilter("To-Location Code", '<>%1', OutboundQuantity_LT."From-Location Code");
                 if ColourToLocation_LT.FindSet() then
                     repeat
                         RestackToLocation_LT.Get(RestackingHeader_PT."No.", ColourToLocation_LT."To-Location Code");
