@@ -20,7 +20,7 @@ pageextension 5407902 "BET FN Sales List Archive Ext" extends "Sales List Archiv
     {
         addlast(Category_Process)
         {
-            actionref("BET FN Card_Promoted"; Card)
+            actionref("BET FN Card_Promoted"; ShowDocument)
             {
             }
         }
