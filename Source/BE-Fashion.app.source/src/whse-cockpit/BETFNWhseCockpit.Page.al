@@ -266,6 +266,10 @@ page 5594062 "BET FN Whse. Cockpit"
                     ToolTip = 'MDE Activities.';
                     Image = Category;
                     RunObject = Page "BET FN MDE Activities";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#28419 - Pending removal - action will be removed in the future';
+                    ObsoleteTag = '23.0';
+                    Visible = false;
                 }
                 action(MDEControlLines)
                 {
