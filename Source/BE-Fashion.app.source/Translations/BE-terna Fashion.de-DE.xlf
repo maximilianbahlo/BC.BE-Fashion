@@ -86489,7 +86489,7 @@
         </trans-unit>
         <trans-unit id="Table 273684780 - Field 2783244067 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Send Emails from Business Central</source>
-          <target state="needs-adaptation">Sende E-Mails aus Business Central</target>
+          <target state="translated">Sende E-Mails aus Business Central</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Sales Channel - Field Send Mails from BC - Property Caption</note>
         </trans-unit>
@@ -101651,19 +101651,19 @@
         </trans-unit>
         <trans-unit id="Codeunit 2923102752 - Method 4020537530 - NamedType 2029301961" size-unit="char" translate="yes" xml:space="preserve">
           <source>Finish the return process and post the sales credit memo?</source>
-          <target state="needs-translation"/>
+          <target state="translated">Retourenprozess beenden und die Verkaufsgutschrift buchen?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Multi-Channel Mgt. - Method FinishStoreReturn - NamedType ConfirmFinishQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 2923102752 - Method 4020537530 - NamedType 860573007" size-unit="char" translate="yes" xml:space="preserve">
           <source>Print the Credit Memo?</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gutschrift drucken?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Multi-Channel Mgt. - Method FinishStoreReturn - NamedType WithPrintQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 2923102752 - Method 4020537530 - NamedType 3359697259" size-unit="char" translate="yes" xml:space="preserve">
           <source>There are no lines to process.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Es gibt keine zu verarbeitenden Zeilen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Multi-Channel Mgt. - Method FinishStoreReturn - NamedType NoLinesErr</note>
         </trans-unit>
@@ -101675,7 +101675,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2923102752 - Method 75035716 - NamedType 2133042281" size-unit="char" translate="yes" xml:space="preserve">
           <source>No posted lines were found for Customer %1 (Posted Whse. Shipment "%2", EAN "%3").</source>
-          <target state="needs-translation"/>
+          <target state="translated">Es wurden für Debitor %1 (Geb. Warenausgang "%2", EAN "%3") keine gebuchten Zeilen gefunden.</target>
           <note from="Developer" annotates="general" priority="2">%1: Customer No., %2: Posted Whse. Shipment No., %3: EAN Code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Multi-Channel Mgt. - Method GetSalesShipmentLinesToReverse - NamedType NoLinesFoundErr</note>
         </trans-unit>
@@ -122357,13 +122357,13 @@
         </trans-unit>
         <trans-unit id="Page 1139071211 - Action 3223440110 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create a sales return order for store returns.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Erstellt eine Verkaufsreklamation für Filialretouren.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Click Collect Activs - Action Return - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1139071211 - Action 3223440110 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Return</source>
-          <target state="needs-translation"/>
+          <target state="translated">Retoure</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Click Collect Activs - Action Return - Property Caption</note>
         </trans-unit>
@@ -254609,7 +254609,7 @@
         </trans-unit>
         <trans-unit id="Page 858612469 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Shipment Lines to Reverse</source>
-          <target state="needs-translation"/>
+          <target state="translated">Verkaufslieferzeilen zu retournieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN S. Shpt Lns to Reverse - Property Caption</note>
         </trans-unit>
@@ -254639,7 +254639,7 @@
         </trans-unit>
         <trans-unit id="Page 858612469 - Control 990709087 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Posted Warehouse Shipment number.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Gebuchte Warenausgangsnummer an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN S. Shpt Lns to Reverse - Control BET FN Posted Whse Shpt No - Property ToolTip</note>
         </trans-unit>
@@ -254693,25 +254693,25 @@
         </trans-unit>
         <trans-unit id="Page 858612469 - Control 3381221632 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specified the quantity that was shipped and has not been returned yet.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Menge an, die geliefert und bisher nicht retourniert wurde.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN S. Shpt Lns to Reverse - Control ReversibleQuantity - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 858612469 - Control 3381221632 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reversible Quantity</source>
-          <target state="needs-translation"/>
+          <target state="translated">Rückgabefähige Menge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN S. Shpt Lns to Reverse - Control ReversibleQuantity - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 858612469 - Control 4112852368 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Shipment Date field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt 'Lieferdatum' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN S. Shpt Lns to Reverse - Control Shipment Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 858612469 - Control 2385270358 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies how each unit of the item is measured, such as in pieces or pairs.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an in welcher Einheit der Artikel aufgeführt wird, zum Beispiel in Stück oder Paar.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN S. Shpt Lns to Reverse - Control Unit of Measure Code - Property ToolTip</note>
         </trans-unit>
@@ -257111,7 +257111,7 @@
         </trans-unit>
         <trans-unit id="Page 61682573 - Control 2783244067 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies whether to send emails directly from Business Central.</source>
-          <target state="needs-adaptation">Legt fest, ob E-Mails direkt aus Business Central heraus verschickt werden sollen.</target>
+          <target state="translated">Legt fest, ob E-Mails direkt aus Business Central heraus verschickt werden sollen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Sales Channels - Control Send Mails from BC - Property ToolTip</note>
         </trans-unit>
@@ -269501,7 +269501,7 @@
         </trans-unit>
         <trans-unit id="Page 4024901962 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Store Sales Return Order Sub</source>
-          <target state="needs-translation"/>
+          <target state="translated">Filial-Verkaufsreklamation Zeilen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store S. Ret. Order Sub - Property Caption</note>
         </trans-unit>
@@ -269579,7 +269579,7 @@
         </trans-unit>
         <trans-unit id="Page 1932489639 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Store Sales Return Order</source>
-          <target state="needs-translation"/>
+          <target state="translated">Filial-Verkaufsreklamation</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store S. Return Order - Property Caption</note>
         </trans-unit>
@@ -269597,7 +269597,7 @@
         </trans-unit>
         <trans-unit id="Page 1932489639 - Control 2161572060 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the location the items will be returned to.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Lagerort an, auf den die Artikel retourniert werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store S. Return Order - Control Location Code - Property ToolTip</note>
         </trans-unit>
@@ -269609,19 +269609,19 @@
         </trans-unit>
         <trans-unit id="Page 1932489639 - Control 2161572060 - Method 2126772001 - NamedType 476486451" size-unit="char" translate="yes" xml:space="preserve">
           <source>You cannot change the location code since there are lines already.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Der Lagerort kann nicht mehr geändert werden, da bereits Zeilen existieren.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store S. Return Order - Control Location Code - Method OnValidate - NamedType HasLineErr</note>
         </trans-unit>
         <trans-unit id="Page 1932489639 - Control 3855271124 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies how to make payment, such as with bank transfer, cash, or check.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an wie die Zahlung durchgeführt wird, zum Beispiel per Überweisung, Scheck oder in Bargeld.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store S. Return Order - Control Payment Method Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1932489639 - Control 451346931 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Search Options</source>
-          <target state="needs-translation"/>
+          <target state="translated">Suchoptionen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store S. Return Order - Control Search_Options - Property Caption</note>
         </trans-unit>
@@ -269639,7 +269639,7 @@
         </trans-unit>
         <trans-unit id="Page 1932489639 - Control 2389980689 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the EAN to use when searching for posted lines to reverse. (optional)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die EAN an, die für die Suche nach rückgabefähigen Zeilen verwendet werden soll. (optional)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store S. Return Order - Control EANCode - Property ToolTip</note>
         </trans-unit>
@@ -269651,7 +269651,7 @@
         </trans-unit>
         <trans-unit id="Page 1932489639 - Control 732300659 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Posted Whse. Shipment No. to use when searching for posted lines to reverse. (optional)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Gebuchte Warenausgangsnr. an, die für die Suche nach rückgabefähigen Zeilen verwendet werden soll. (optional)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store S. Return Order - Control PostedWhseShipmentNo - Property ToolTip</note>
         </trans-unit>
@@ -269663,7 +269663,7 @@
         </trans-unit>
         <trans-unit id="Page 1932489639 - Control 1616901978 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Return Reason to use for the return. (optional)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Ursachencode für die Retoure an. (optional)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store S. Return Order - Control ReturnReason - Property ToolTip</note>
         </trans-unit>
@@ -269675,13 +269675,13 @@
         </trans-unit>
         <trans-unit id="Page 1932489639 - Control 323632896 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if only lines with quantities that are available to be reversed are searched. For example, for an original quantity of 20, and a returned quantity of 15, the quantity that is available to be reversed is 5.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob nur Zeilen gesucht werden sollen, die rückgabefähige Mengen haben. Beispielsweise können bei einer Originalmenge von 20 und einer bereits retournierten Menge von 15 noch 5 Teile zurückgegeben werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store S. Return Order - Control ShowRevLine - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1932489639 - Control 323632896 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Show Reversible Lines Only</source>
-          <target state="needs-translation"/>
+          <target state="translated">Nur rückgabefähige Mengen anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store S. Return Order - Control ShowRevLine - Property Caption</note>
         </trans-unit>
@@ -269699,7 +269699,7 @@
         </trans-unit>
         <trans-unit id="Page 1932489639 - Control 513339096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies whether the document is open, waiting to be approved, has been invoiced for prepayment, or has been released to the next stage of processing.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob der Beleg Offen ist, eine Genehmigung oder Vorauszahlung aussteht, oder eine Freigabe für den nächsten Prozessschritt erfolgt ist.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store S. Return Order - Control Status - Property ToolTip</note>
         </trans-unit>
@@ -269711,25 +269711,25 @@
         </trans-unit>
         <trans-unit id="Page 1932489639 - Action 2667510389 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Finish the return process and optionally print the posted sales credit memo.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Den Retourenprozess abschließen und optional die Gebuchte Verkaufsgutschrift drucken.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store S. Return Order - Action Finish - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1932489639 - Action 2667510389 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Finish Return</source>
-          <target state="needs-translation"/>
+          <target state="translated">Retoure abschließen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store S. Return Order - Action Finish - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1932489639 - Action 1710214330 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Copy one or more posted document lines to reverse the original sales order.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Eine oder mehrere gebuchte Belegzeilen kopieren um den ursprünglichen Auftrag umzukehren.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store S. Return Order - Action GetPostedDocumentLinesToReverse - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1932489639 - Action 1710214330 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Get Posted Document Lines to Reverse</source>
-          <target state="needs-translation"/>
+          <target state="translated">Hole geb. Belegzeilen zu retournieren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store S. Return Order - Action GetPostedDocumentLinesToReverse - Property Caption</note>
         </trans-unit>
@@ -269759,13 +269759,13 @@
         </trans-unit>
         <trans-unit id="Page 1932489639 - Action 2071937805 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Re&amp;open</source>
-          <target state="needs-translation"/>
+          <target state="translated">Stat&amp;us zurücksetzen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store S. Return Order - Action Reopen - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1932489639 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
-          <target state="needs-translation"/>
+          <target state="translated">Bearbeiten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Store S. Return Order - Action Category_Process - Property Caption</note>
         </trans-unit>
