@@ -10161,6 +10161,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Contact Statistic View - Field Item Description - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2665314492 - Field 3056944571 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Description</source>
+          <target state="translated">Artikelbeschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Contact Statistic View - Field Item Description 2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2665314492 - Field 568743302 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item No..</source>
           <target state="translated">Artikelnr.</target>
@@ -20783,7 +20789,7 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1197995142 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Check Current Sales Season</source>
-          <target state="needs-translation"/>
+          <target state="translated">Aktuelle Verkaufssaison prüfen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Check Current Sales Season - Property Caption</note>
         </trans-unit>
@@ -21593,7 +21599,7 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 2304249596 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Split Order Nos.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gesplittete Auftragsnummernserie</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Split Order Nos. - Property Caption</note>
         </trans-unit>
@@ -46886,18 +46892,6 @@
           <target state="translated">Artikelanforderung Kacheln anzeigen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Mob Storemanager Setup - Field Show Item Request tiles - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 3748066428 - Field 845170539 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Show Multi-Channel Actions</source>
-          <target state="translated">Multi-Channel-Aktionen anzeigen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Mob Storemanager Setup - Field Show Multi-Channel Actions - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 3748066428 - Field 2668736693 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Show Multi-Channel tiles</source>
-          <target state="translated">Multi-Channel Kacheln anzeigen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Mob Storemanager Setup - Field Show Multi-Channel tiles - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3748066428 - Field 2531765801 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Show Price Mgt tiles</source>
@@ -75809,7 +75803,7 @@
         </trans-unit>
         <trans-unit id="Table 1246686446 - Field 3657629991 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Enable Standard Bom Component</source>
-          <target state="needs-translation"/>
+          <target state="translated">Aktiviere Standard Stückliste</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Providing Setup - Field Enable Standard Bom Component - Property Caption</note>
         </trans-unit>
@@ -75938,6 +75932,12 @@
           <target state="translated">Alle Größen zurücksenden</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back Header - Field All Sizes - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 965450190 - Field 1981531269 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allow partly posting</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back Header - Field Allow partly posting - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 965450190 - Field 583059646 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Created by user</source>
@@ -76334,6 +76334,12 @@
           <target state="translated">Scan begonnen Zeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back Scan Request - Field Scan Started Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2158419773 - Field 2416724908 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipped Quantity</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Pull Back Scan Request - Field Shipped Quantity - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2158419773 - Field 3790035013 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>To Location Code</source>
@@ -82299,6 +82305,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Restacking Header - Method CheckIfLinesExists - NamedType LinesExist_Err</note>
         </trans-unit>
+        <trans-unit id="Table 2791382239 - Field 1981531269 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allow partly posting</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Restacking Header - Field Allow partly posting - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2791382239 - Field 2456274234 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Central Warehouse</source>
           <target state="translated">Zentrallager</target>
@@ -83210,6 +83222,12 @@
           <target state="translated">Scan begonnen Zeit</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Restacking Scan Request - Field Scan started Time - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1049707248 - Field 2416724908 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shipped Quantity</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Restacking Scan Request - Field Shipped Quantity - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1049707248 - Field 594994672 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sub Document No.</source>
@@ -90458,6 +90476,12 @@
           <target state="translated">Artikelanforderung - Zu Liefern</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Store Mgt Cue - Field Item Request To Ship - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3660867139 - Field 566352487 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Requests</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Store Mgt Cue - Field Item Requests not received - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3660867139 - Field 549232558 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Label Print Jobs - Open</source>
@@ -103839,6 +103863,12 @@
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pull Back Mgt. - Method FinishReturnScan - NamedType NoPullBackScanRequestErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 4063393663 - Method 699714432 - NamedType 2641422864" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you really want to finish the scan process for the pull back %1?</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pull Back Mgt. - Method FinishScan - NamedType FinishPullBackScanQst</note>
+        </trans-unit>
         <trans-unit id="Codeunit 4063393663 - Method 2292194505 - NamedType 4057983960" size-unit="char" translate="yes" xml:space="preserve">
           <source>There is no pull back scan request for the transfer header %1</source>
           <target state="translated">Es existiert kein Rückzugsbeleg für die Scananforderung für den Umlagerungskopf %1</target>
@@ -104013,6 +104043,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pull Back Mgt. - Method StartReturnOrderScan - NamedType NoPurchaseDocumentErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 4063393663 - Method 3559653129 - NamedType 202156586" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The Pull Back Scan Request dont support the document type %1</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1="BET FN Pull Back Header"."Document Type"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Pull Back Mgt. - Method StartScan - NamedType NoTValidTypeErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 4063393663 - Method 2059299696 - NamedType 2713788748" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Transfer Document was created.</source>
           <target state="translated">Es wurde keine Umlagerungsauftrag angelegt.</target>
@@ -104129,7 +104165,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 3702415907 - Method 1151299112 - NamedType 2692070292" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to update the purchase components?</source>
-          <target state="needs-translation"/>
+          <target state="translated">Möchten Sie die Bestellkomponentenzeilen aktualisieren?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Component Mgt - Method UpdatePurchaseComponentFromT38 - NamedType ConfirmUpdatePurchCompQst</note>
         </trans-unit>
@@ -104720,6 +104756,12 @@
           <target state="translated">Möchten Sie den Beleg abschließen?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Restacking Mgt. - Method FinishDocument - NamedType FinishDoc_Qst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2357140814 - Method 699714432 - NamedType 2832704325" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you really want to finish the scan process for the restacking %1?</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1="Document No."</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Restacking Mgt. - Method FinishScan - NamedType FinishRestackingScanQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 2357140814 - Method 3062565506 - NamedType 3798297632" size-unit="char" translate="yes" xml:space="preserve">
           <source>Would you like to get from-locations for the document?</source>
@@ -105410,6 +105452,18 @@
           <target state="translated">Überlieferung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method CheckApprovalWarehouseReceipt - NamedType OvershipmentTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 1302709319 - NamedType 964608077" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item No. %1 is connected with Vendor %2 Vendor Item %3. Current Vendor is %4</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1, %2, %3, %4</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method ChecksOnScanning - NamedType ItemNotFromVendorMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2014341560 - Method 1302709319 - NamedType 2460350062" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item %1 (Variant Code %2) has no inventory on location %3</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1, %2, %3</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scan Check Mgt - Method ChecksOnScanning - NamedType ItemHasNoInvErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2014341560 - Method 17461940 - NamedType 1782102832" size-unit="char" translate="yes" xml:space="preserve">
           <source>No line found for item "%1" (colour: "%2", size: "%3 - %4").</source>
@@ -126512,6 +126566,12 @@
           <target state="translated">Gibt 'Artikelbeschreibung' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Contact Statistic View - Control ItemDescription - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2665314492 - Control 3312891435 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the value of the Item Description field.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Contact Statistic View - Control ItemDescription2 - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2665314492 - Control 332802016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Item No. field.</source>
@@ -195363,12 +195423,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mob Storemanager Setup - Control Show Item Actions - Property ToolTip</note>
         </trans-unit>
-        <trans-unit id="Page 3748066428 - Control 845170539 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if Multi-Channel Actions will be shown in the Role Center.</source>
-          <target state="translated">Gibt an, ob Multi-Channel Aktionen im Rollencenter angezeigt werden.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mob Storemanager Setup - Control Show Multi-Channel Actions - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Page 3748066428 - Control 3374876608 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the setup tile will be shown in the role center.</source>
           <target state="translated">Gibt an, ob die Einrichtungskachel im Rollencenter angezeigt wird.</target>
@@ -195386,12 +195440,6 @@
           <target state="translated">Gibt an, ob die Kacheln für die Artikelanforderungen im Rollencenter sichtbar sein sollen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mob Storemanager Setup - Control Show Item Request tiles - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 3748066428 - Control 2668736693 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies if Multi-Channel tiles will be shown in the Role Center.</source>
-          <target state="translated">Gibt an, ob Multi-Channel Kacheln im Rollencenter angezeigt werden.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mob Storemanager Setup - Control Show Multi-Channel tiles - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3748066428 - Control 2531765801 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if Price Mgt tiles will be shown in the Role Center.</source>
@@ -198879,60 +198927,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Action Item Search - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1150716618 - Control 3464429097 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Multi-Channel</source>
-          <target state="translated">Multi-Channel</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Control Multi-Channel - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1150716618 - Action 4105829642 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open a new package scan document to process an in-house collection for the multi-channel process "click and collect".</source>
-          <target state="translated">Öffnet einen neuen Paket Scanbeleg um eine Filialabholung für den Multi-Channel Prozess "Click und Collect" zu bearbeiten.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Action Click Collect Collect - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1150716618 - Action 4105829642 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Click &amp; Collect - Collect</source>
-          <target state="translated">Click &amp; Collect - Abholung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Action Click Collect Collect - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1150716618 - Action 1051951631 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Create a sales return order to process store returns of multi-channel orders.</source>
-          <target state="translated">Erstellt eine Verkaufsreklamation um eine Filialretoure für einen Multi-Channel Auftrag zu bearbeiten.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Action Multi-Channel Return - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1150716618 - Action 1051951631 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Multi-Channel - Return</source>
-          <target state="translated">Multi-Channel - Retoure</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Action Multi-Channel Return - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1150716618 - Action 966415413 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open a new package scan document to process a package claim for the multi-channel process "delivery to store".</source>
-          <target state="translated">Öffnet einen neuen Paket Scanbeleg um eine Paketabholung für den Multi-Channel Prozess "Delivery to Store" zu bearbeiten.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Action Store Delivery Package Claim - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1150716618 - Action 966415413 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Store Delivery - Package Claim</source>
-          <target state="translated">Filiallieferung - Paketabholung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Action Store Delivery Package Claim - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1150716618 - Action 1838462471 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open a new package scan document to receive arriving packages for the multi-channel process "delivery to store".</source>
-          <target state="translated">Öffnet einen neuen Paket Scanbeleg um eintreffende Pakete für den Multi-Channel Prozess "Delivery to Store" anzunehmen.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Action Store Delivery Package Receipt - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1150716618 - Action 1838462471 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Store Delivery - Package Receipt</source>
-          <target state="translated">Filiallieferung - Paketannahme</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Act2 - Action Store Delivery Package Receipt - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 296816164 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Activities</source>
           <target state="translated">Aktivitäten</target>
@@ -199047,6 +199041,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Item Request - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 296816164 - Control 994323081 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the no. of item requests not received by your store.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Item Requests - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 296816164 - Control 3107981844 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the no. of rejected item requests your store requested.</source>
           <target state="translated">Gibt die Anzahl abgelehnter Artikelanforderungen an, die Ihre Filiale angefordert hat.</target>
@@ -199070,72 +199070,6 @@
           <target state="translated">Gibt die Anzahl freigegebener Umlagerungsaufträge mit Restmenge für eine Artikelanforderung für Ihre Filiale an. Die Anzahl basiert auf freigegebene Umlagerungsaufträge, die aus einer Artikelanforderung stammen, Ihren Store als Ziellagerort definieren und eine Restmenge besitzen. </target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Requested Items Tablet - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 296816164 - Control 3464429097 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Multi-Channel</source>
-          <target state="translated">Multi-Channel</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Multi-Channel - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 296816164 - Control 2997787560 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the no. of open sales orders crated by the multi-channel process "click and collect".</source>
-          <target state="translated">Gibt die Anzahl offener Verkaufsaufträge an, die durch den Multi-Channel Prozess "Click und Collect" erzeugt wurden.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Click Collect Orders - Open - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 296816164 - Control 2997787560 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Click &amp; Collect Orders - Open</source>
-          <target state="translated">Click &amp; Collect Aufträge - Offen</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Click Collect Orders - Open - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 296816164 - Control 751200844 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the no. of warehouse shipments created by the multi-channel process "click and collect" that are ready to be collected.</source>
-          <target state="translated">Gibt die Anzahl der Warenausgänge an, die durch den Multi-Channel Prozess "Click und Collect" erzeugt wurden und zur Abholung bereitliegen.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Click Collect Shipments - Collect - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 296816164 - Control 751200844 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Click &amp; Collect Shipments to Collect</source>
-          <target state="translated">Click &amp; Collect Lieferungen zur Abholung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Click Collect Shipments - Collect - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 296816164 - Control 2289854793 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the no. of warehouse shipments created by the multi-channel process "click and collect" that are ready to be picked.</source>
-          <target state="translated">Gibt die Anzahl der Warenausgänge an, die durch den Multi-Channel Prozess "Click und Collect" erzeugt wurden und kommissioniert werden können.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Click Collect Shipments - Pick - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 296816164 - Control 2289854793 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Click &amp; Collect Shipments to Pick</source>
-          <target state="translated">Click &amp; Collect Lieferungen zu kommissionieren</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Click Collect Shipments - Pick - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 296816164 - Control 840065207 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the no. of packages created by the multi-channel process "delivery to store" that are in transit to this store.</source>
-          <target state="translated">Gibt die Anzahl der Pakete an, die durch den Multi-Channel Prozess "Delivery To Store" erzeugt wurden und in diese Filiale unterwegs sind.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Store Deliveries in Transit - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 296816164 - Control 840065207 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Store Deliveries in Transit</source>
-          <target state="translated">Filiallieferungen unterwegs</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Store Deliveries in Transit - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 296816164 - Control 356563582 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the no. of packages created by the multi-channel process "delivery to store" that are ready to be claimed.</source>
-          <target state="translated">Gibt die Anzahl der Pakete an, die durch den Multi-Channel Prozess "Delivery To Store" erzeugt wurden und zur Abholung durch den Warenempfänger bereitliegen.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Store Deliveries to be Claimed - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 296816164 - Control 356563582 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Store Deliveries to be Claimed</source>
-          <target state="translated">Filiallieferungen abholbereit</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Storemngr Activs - Control Store Deliveries to be Claimed - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 296816164 - Control 840695458 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Price Management</source>
@@ -199946,6 +199880,42 @@
           <target state="translated">Gibt den Code des Lagerorts an, zu dem die Artikel umgelagert werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Transfer Orders - Control Transfer-to Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2946575663 - Action 2099079889 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Scan</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Transfer Orders - Action Scan - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2946575663 - Action 506915982 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deletes the current scan document. This is necessary if you want to post the document without the scan document!</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Transfer Orders - Action BET FN Delete Scan Document - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2946575663 - Action 506915982 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Delete Scan Document</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Transfer Orders - Action BET FN Delete Scan Document - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2946575663 - Action 2893662573 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Creates a new scan document.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Transfer Orders - Action BET FN Scan Document - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2946575663 - Action 2893662573 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Scan</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Transfer Orders - Action BET FN Scan Document - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2946575663 - Action 710571153 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Scanning</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mobile Transfer Orders - Action BET FN Scanning_Promoted - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1352301023 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Warehouse Receipts</source>
@@ -241395,6 +241365,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 75671095 - Control 1981531269 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the scan is allowed to post the document multiple times.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back - Control Allow partly posting - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 75671095 - Control 1978943185 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the All Sizes send back.</source>
           <target state="translated">Gibt 'Alle Größen zurücksenden' an..</target>
@@ -242079,6 +242055,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Control ScanStartedTime - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3345375891 - Control 2416724908 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Shipped Quantity of the document.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Control Shipped Quantity - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 3345375891 - Control 118136653 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the To Location Code.</source>
           <target state="translated">Gibt 'Nach Lagerort Code' an.</target>
@@ -242097,12 +242079,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Action Finish Pull Back Scan Request - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 3345375891 - Action 2096985165 - Method 1377591017 - NamedType 202156586" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The Pull Back Scan Request dont support the document type %1</source>
-          <target state="translated">Die Rückzugsanforderung unterstützt die Belegart %1 nicht.</target>
-          <note from="Developer" annotates="general" priority="2">%1="BET FN Pull Back Header"."Document Type"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Action Finish Pull Back Scan Request - Method OnAction - NamedType NoTValidTypeErr</note>
-        </trans-unit>
         <trans-unit id="Page 3345375891 - Action 3559653129 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Creates a new scan document.</source>
           <target state="translated">Erstellt einen neuen Scanbeleg.</target>
@@ -242114,12 +242090,6 @@
           <target state="translated">Scannen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Action StartScan - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 3345375891 - Action 3559653129 - Method 1377591017 - NamedType 202156586" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The Pull Back Scan Request dont support the document type %1</source>
-          <target state="translated">Die Rückzugsanforderung unterstützt die Belegart %1 nicht.</target>
-          <note from="Developer" annotates="general" priority="2">%1="BET FN Pull Back Header"."Document Type"</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Pull Back Scan Req.s - Action StartScan - Method OnAction - NamedType NoTValidTypeErr</note>
         </trans-unit>
         <trans-unit id="Page 3345375891 - Action 2234406979 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Reports</source>
@@ -251667,6 +251637,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Restacking - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2219986510 - Control 1981531269 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the scan is allowed to post the document multiple times.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Restacking - Control Allow partly posting - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 2219986510 - Control 2440025834 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Central Warehouse.</source>
           <target state="translated">Gibt 'Gehört zu Mandant' an.</target>
@@ -253478,6 +253454,12 @@
           <target state="translated">Gibt 'Scan begonnen Zeit' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Restacking Scan Reqs. - Control ScanStartedTime - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1126821154 - Control 2416724908 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Shipped Quantity of the document.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Restacking Scan Reqs. - Control Shipped Quantity - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1126821154 - Control 975965182 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Sub Document No..</source>
@@ -261261,11 +261243,17 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Source Tabs - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1072307453 - Method 2079554382 - NamedType 3202623760" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1072307453 - Method 1452471894 - NamedType 3202623760" size-unit="char" translate="yes" xml:space="preserve">
           <source>For the Source Table %1 is no Overshippment possible!</source>
-          <target state="translated">Für die Herkunftstabelle %1 ist (noch) keine Überlieferung möglich!</target>
-          <note from="Developer" annotates="general" priority="2">%1=</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Source Tabs - Method CheckOvership - NamedType OvershipNotAllowedErr</note>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1="Source Table"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Source Tabs - Method CheckForDocument - NamedType OvershipNotAllowedErr</note>
+        </trans-unit>
+        <trans-unit id="Page 1072307453 - Method 1452471894 - NamedType 2293855159" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unknown SKU is not allowed for the source table %1.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1="Source Table"</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scan Check Source Tabs - Method CheckForDocument - NamedType UnknownSKUNotAllowedErr</note>
         </trans-unit>
         <trans-unit id="Page 1072307453 - Control 1932731961 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Allow complete confirmation field.</source>
@@ -262976,18 +262964,6 @@
           <target state="translated">Anzahl je Scan</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Control Multiplier_N - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 525245755 - Control 1708057470 - Method 2126772001 - NamedType 759421215" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The factor must be at least 1.</source>
-          <target state="translated">Die Kopienanzahl muss mindestens 1 betragen.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Control Multiplier_N - Method OnValidate - NamedType FactorMustBe1Msg</note>
-        </trans-unit>
-        <trans-unit id="Page 525245755 - Control 1708057470 - Method 2126772001 - NamedType 2861977248" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Negatives not allowed.\To remove, you must use the return function.</source>
-          <target state="translated">Negative nicht erlaubt.\Zum Entfernen müssen Sie die Retourefkt. nutzen.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Scanpage Control Scng - Control Multiplier_N - Method OnValidate - NamedType NegativesNotAllowedMsg</note>
         </trans-unit>
         <trans-unit id="Page 525245755 - Action 3185597223 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Value Added Services</source>
@@ -297879,6 +297855,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - Action BET FN Card - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3440265639 - Action 3800219031 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>Card</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - Action BET FN Card2 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3440265639 - Action 3800219031 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
+          <source>Card</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item List Ext - Action BET FN Card2 - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3440265639 - Action 391425699 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4178721393">
           <source>Picture</source>
           <target state="translated">Bild</target>
@@ -303017,7 +303005,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 1131956313 - Action 3671664844 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 387971303">
           <source>Update the purchase components.</source>
-          <target state="translated">Aktualisiere die Bestellkomponentenzeilen.</target>
+          <target state="translated">Aktualisiere Bestellkomponentenzeilen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Purchase Order Ext - Action BET FN Update Bom List - Property Caption</note>
         </trans-unit>
