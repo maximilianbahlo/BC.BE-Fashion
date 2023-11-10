@@ -768,6 +768,10 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                     repeat
                         if LocationInventory_LT."BET FN Available Invt Zn Gr" <> '' then begin
                             //Bestand über Zonen rechnen
+                            if CompanyName_P <> '' then begin
+                                ZoneGroup_LT.ChangeCompany(CompanyName_P);
+                                WarehouseEntry_LT.ChangeCompany(CompanyName_P);
+                            end;
                             ZoneFilter_L := ZoneGroup_LT.GetZoneFilter(LocationInventory_LT."BET FN Available Invt Zn Gr", '');
                             WarehouseEntry_LT.Reset();
                             WarehouseEntry_LT.SetCurrentKey("Item No.", "Zone Code", "Location Code", "Variant Code", "Unit of Measure Code");
