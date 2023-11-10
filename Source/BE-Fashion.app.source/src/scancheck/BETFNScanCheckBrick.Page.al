@@ -194,7 +194,10 @@ page 5407685 "BET FN Scan Check Brick"
                     group(Status)
                     {
                         Caption = 'Status';
-                        Visible = not IsTabletClient;
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#28267 Pending - Pending removal- This group will be removed.';
+                        ObsoleteTag = '23.0';
                         field(ScanFinished; ScanCheckHeader_GT."Scan Finished")
                         {
                             Tooltip = 'Specifies the value of the Scan Finished field.';
@@ -265,6 +268,47 @@ page 5407685 "BET FN Scan Check Brick"
                         BlankZero = true;
                         Caption = 'Qty. Difference';
                     }
+                }
+            }
+            group("Scan Status")
+            {
+                Caption = 'Status';
+                field("Scan Finished"; ScanCheckHeader_GT."Scan Finished")
+                {
+                    Tooltip = 'Specifies the value of the Scan Finished field.';
+                    ApplicationArea = All;
+                    Caption = 'Scan Finished';
+                    Editable = false;
+                    Importance = Promoted;
+                }
+                field("Document Posted"; ScanCheckHeader_GT."Document Posted")
+                {
+                    Tooltip = 'Specifies the value of the Document Posted field.';
+                    ApplicationArea = All;
+                    Caption = 'Document Posted';
+                    Editable = false;
+                    Importance = Promoted;
+                }
+                field("Approval Needed"; ScanCheckHeader_GT."Approval needed")
+                {
+                    Tooltip = 'Specifies the value of the Approval needed field.';
+                    ApplicationArea = All;
+                    Caption = 'Approval needed';
+                    Editable = false;
+                }
+                field("Approval Reason"; ScanCheckHeader_GT."Approval Reason")
+                {
+                    Tooltip = 'Specifies the value of the Approval Reason field.';
+                    ApplicationArea = All;
+                    Editable = false;
+                    Importance = Promoted;
+                }
+                field("Document Approved"; ScanCheckHeader_GT."Document is approved")
+                {
+                    Tooltip = 'Specifies the value of the Document is approved field.';
+                    ApplicationArea = All;
+                    Caption = 'Document is approved';
+                    Editable = false;
                 }
             }
             repeater(Group)
@@ -744,13 +788,13 @@ page 5407685 "BET FN Scan Check Brick"
 
     trigger OnOpenPage()
     var
-        BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
+    // BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
     begin
         Qty_G := 1;
         SetGlobals(ScanCheckHeader_GT);
 
         // [store-manager]
-        IsTabletClient := BETFNMobileStoremanagerMgt.CheckTabletClient()
+        // IsTabletClient := BETFNMobileStoremanagerMgt.CheckTabletClient()
     end;
 
     var
@@ -792,7 +836,7 @@ page 5407685 "BET FN Scan Check Brick"
         NeedFurtherInput: Boolean;
         VendorShipmentNoVis_G: Boolean;
         VendorCrMemoNoVisible: Boolean;
-        IsTabletClient: Boolean; // [store-manager]
+        // IsTabletClient: Boolean; // [store-manager]
         BarcodeScanCapLbl: Label 'Scan Barcode';
 
     local procedure FilterLines(LineType_P: Option Tree,Item,Colour,Variant,SKU; Update_P: Boolean)

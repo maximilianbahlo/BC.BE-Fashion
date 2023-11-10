@@ -122,7 +122,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 begin
                     BETFNPullBackHeader.LockTable();
                     if BETFNPullBackHeader.Get(BETFNScanCheckHeader."Origin Source No.") then
-                        BETFNScanCheckHeader."Add new Lines allowed" := BETFNPullBackHeader."Scan allow only this Items";
+                        BETFNScanCheckHeader."Add new Lines allowed" := not BETFNPullBackHeader."Scan allow only this Items";
                 end;
         end;
 
@@ -437,7 +437,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 begin
                     BETFNBETFNPullBackHeader.LockTable();
                     if BETFNBETFNPullBackHeader.Get(BETFNScanCheckHeader."Origin Source No.") then
-                        BETFNScanCheckHeader."Add new Lines allowed" := BETFNBETFNPullBackHeader."Scan allow only this Items";
+                        BETFNScanCheckHeader."Add new Lines allowed" := not BETFNBETFNPullBackHeader."Scan allow only this Items";
                 end;
         end;
 
@@ -784,7 +784,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         SizeRun: Code[10];
         Size: Code[10];
         TableID: Integer;
-        NoLineFoundErr: Label 'No line found for item "%1" (colour: "%2", size: "%3 - %4").', Comment = '%1 %2 %3 %4';
+        NotAllowedToScanErr: Label 'Not allowed to scan item "%1" (colour: "%2", size: "%3 - %4").', Comment = 'item %1, colour %2, sizerun %3, size %4';
         QtyNotValidErr: Label 'Quantity must be 1 for single ident items.';
         UnkownBarcodeErr: Label 'Unknown Barcode "%1"', Comment = '%1';
     begin
@@ -880,7 +880,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                                 if BETFNScanCheckHeader."Add new Lines allowed" and not Cancel then
                                     AddNewLineFromControlScan(BETFNScanCheckLine, BETFNScanCheckHeader, TableID, ItemNo, VarCode, Barcode, BETFNWhseReceiptPLine.Quantity)
                                 else
-                                    Error(NoLineFoundErr, ItemNo, BETFNEAN."Colour Code", BETFNEAN."Size Run", BETFNEAN.Size);
+                                    Error(NotAllowedToScanErr, ItemNo, BETFNEAN."Colour Code", BETFNEAN."Size Run", BETFNEAN.Size);
                             end;
                         until BETFNWhseReceiptPLine.Next() = 0;
                     exit(0);
@@ -897,7 +897,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             if BETFNScanCheckHeader."Add new Lines allowed" and not Cancel then
                 AddNewLineFromControlScan(BETFNScanCheckLine, BETFNScanCheckHeader, TableID, ItemNo, VarCode, Barcode, Qty)
             else
-                Error(NoLineFoundErr, ItemNo, Colour, SizeRun, Size);
+                Error(NotAllowedToScanErr, ItemNo, Colour, SizeRun, Size);
 
             // 4. Update quantity for the line
         end else begin
@@ -2084,7 +2084,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     #region Hilfsfunktionen
 
-    local procedure OpenScanCheck(DocumentNo: Code[20])
+    procedure OpenScanCheck(DocumentNo: Code[20])
     var
         BETFNScanCheckHeader: Record "BET FN Scan Check Header";
         ScanCheckBrick: Page "BET FN Scan Check Brick";

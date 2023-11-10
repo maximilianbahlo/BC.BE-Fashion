@@ -5,12 +5,13 @@
 page 5407681 "BET FN Scan Check List"
 {
     Caption = 'Scan Documents';
-    CardPageID = "BET FN Scan Check";
+    // CardPageID = "BET FN Scan Check"; // TODO is not used, need refactoring 
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Scan Check Header";
     UsageCategory = Lists;
     ApplicationArea = All;
+    SourceTableView = sorting("Creation Date", "Source No.") order(ascending);
 
     layout
     {
@@ -42,6 +43,14 @@ page 5407681 "BET FN Scan Check List"
                     ApplicationArea = All;
                     Caption = 'Source Document';
                     Importance = Promoted;
+                    DrillDown = true;
+
+                    trigger OnDrillDown()
+                    var
+                        BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
+                    begin
+                        BETFNScanCheckMgt.OpenScanCheck(Rec."Document No.");
+                    end;
                 }
                 field("Source No."; Rec."Source No.")
                 {
@@ -138,6 +147,8 @@ page 5407681 "BET FN Scan Check List"
             {
                 ApplicationArea = All;
                 Caption = 'Open Source Document';
+                ToolTip = 'Open Source Document';
+                Image = GetSourceDoc;
 
                 trigger OnAction()
                 var
@@ -157,7 +168,6 @@ page 5407681 "BET FN Scan Check List"
                             end;
                         Database::"Transfer Receipt Header":
                             begin
-                                Message('Transfer Receipt Header');
                                 TranferReceiptHeader.Reset();
                                 TranferReceiptHeader.Get(Rec."Source No.");
                                 TranferReceiptHeader.SetRecFilter();
@@ -165,7 +175,6 @@ page 5407681 "BET FN Scan Check List"
                             end;
                         Database::"Warehouse Receipt Header":
                             begin
-                                Message('Warehouse Receipt Header');
                                 WarehouseReceiptHeader.Reset();
                                 WarehouseReceiptHeader.Get(Rec."Source No.");
                                 WarehouseReceiptHeader.SetRecFilter();
@@ -173,7 +182,6 @@ page 5407681 "BET FN Scan Check List"
                             end;
                         Database::"BET FN Label Print Job Header":
                             begin
-                                Message('BET FN Label Print Job Header');
                                 BETFNLabelPrintJobJeader.Reset();
                                 BETFNLabelPrintJobJeader.Get(Rec."Source No.");
                                 BETFNLabelPrintJobJeader.SetRecFilter();
@@ -181,7 +189,6 @@ page 5407681 "BET FN Scan Check List"
                             end;
                         Database::"Phys. Invt. Record Header":
                             begin
-                                Message('Phys. Invt. Record Header');
                                 PhysInvtRecordHeader.Reset();
                                 PhysInvtRecordHeader.Get(Rec."Source No.");
                                 PhysInvtRecordHeader.SetRecFilter();

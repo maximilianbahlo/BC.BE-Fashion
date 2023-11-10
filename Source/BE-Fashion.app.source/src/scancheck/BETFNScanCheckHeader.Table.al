@@ -109,7 +109,7 @@ table 5407678 "BET FN Scan Check Header"
 
                 if "Scan Finished" then begin
                     "Scan Finished Date" := CurrentDateTime();
-                    "Scan Finished User" := UserId();
+                    "Scan Finished User" := CopyStr(UserId(), 1, 50);
                 end else begin
                     Clear("Scan Finished Date");
                     "Scan Finished User" := '';
@@ -254,6 +254,7 @@ table 5407678 "BET FN Scan Check Header"
         key(Key2; "Source No.", "Source Type", "Source Subtype", "Source Batch Name")
         {
         }
+        key(Key3; "Creation Date", "Source No.") { }
     }
 
     fieldgroups
@@ -282,6 +283,6 @@ table 5407678 "BET FN Scan Check Header"
         end;
 
         "Creation Date" := CurrentDateTime();
-        "Creation User" := UserId();
+        "Creation User" := CopyStr(UserId(), 1, 50);
     end;
 }
