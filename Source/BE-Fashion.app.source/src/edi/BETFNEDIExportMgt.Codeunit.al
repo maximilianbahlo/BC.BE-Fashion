@@ -1510,7 +1510,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
             Clear(EDIMgt_LC);
             if not EDIMgt_LC.StartEdiProcessMgt(Database::"BET FN OUT ORDERS Header", '', 0, false, HideDialog_G) then begin
                 EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT ORDERS".AsInteger());
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), "BET FN EDI Ev. Jnl. Doc. Type"::"OUT ORDERS");
             end;
         end;
 
@@ -1519,7 +1519,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
             Clear(EDIMgt_LC);
             if not EDIMgt_LC.StartEdiProcessMgt(Database::"BET FN OUT SLSRPT Header", '', 0, false, HideDialog_G) then begin
                 EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT SLSRPT".AsInteger());
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), "BET FN EDI Ev. Jnl. Doc. Type"::"OUT SLSRPT");
             end;
         end;
 
@@ -1528,7 +1528,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
             Clear(EDIMgt_LC);
             if not EDIMgt_LC.StartEdiProcessMgt(Database::"BET FN OUT INVRPT Header", '', 0, false, HideDialog_G) then begin
                 EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT INVRPT".AsInteger());
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), "BET FN EDI Ev. Jnl. Doc. Type"::"OUT INVRPT");
             end;
         end;
 
@@ -1537,7 +1537,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
             Clear(EDIMgt_LC);
             if not EDIMgt_LC.StartEdiProcessMgt(Database::"BET FN OUT PRICAT Header", '', 0, false, HideDialog_G) then begin
                 EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT PRICAT".AsInteger());
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), "BET FN EDI Ev. Jnl. Doc. Type"::"OUT PRICAT");
             end;
         end;
 
@@ -1546,7 +1546,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
             Clear(EDIMgt_LC);
             if not EDIMgt_LC.StartEdiProcessMgt(Database::"BET FN OUT ORDRSP Header", '', 0, false, HideDialog_G) then begin
                 EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT ORDRSP".AsInteger());
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), "BET FN EDI Ev. Jnl. Doc. Type"::"OUT ORDRSP");
             end;
         end;
 
@@ -1555,7 +1555,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
             Clear(EDIMgt_LC);
             if not EDIMgt_LC.StartEdiProcessMgt(Database::"BET FN OUT DESADV Header", '', 0, false, HideDialog_G) then begin
                 EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT DESADV".AsInteger());
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), "BET FN EDI Ev. Jnl. Doc. Type"::"OUT DESADV");
             end;
         end;
 
@@ -1564,7 +1564,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
             Clear(EDIMgt_LC);
             if not EDIMgt_LC.StartEdiProcessMgt(Database::"BET FN OUT INVOIC Header", '', 0, false, HideDialog_G) then begin
                 EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, false);
-                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), EDIEventJournal_LT."Document Type"::"OUT INVOIC".AsInteger());
+                EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, '', true, GetLastErrorText(), "BET FN EDI Ev. Jnl. Doc. Type"::"OUT INVOIC");
             end;
         end;
     end;

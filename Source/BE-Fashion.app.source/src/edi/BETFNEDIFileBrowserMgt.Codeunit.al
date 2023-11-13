@@ -84,7 +84,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
 
                             if not IsHandled then begin
                                 BETFNEDIMgt.CreateEventJournalEntry(BETFNEDIEventJournal, true);
-                                BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, BETFNEDIFileBrowser."Full File Name", true, UnknownMessageNameTxt, 0);
+                                BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, BETFNEDIFileBrowser."Full File Name", true, UnknownMessageNameTxt, "BET FN EDI Ev. Jnl. Doc. Type"::" ");
                             end;
                         end;
                     end
@@ -94,7 +94,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
                     ErrorText := StrSubstNo(IDReceiverDoesNotMatchCompanyGLNErr, BETFNEDIFileBrowser."Full File Name", CompanyName(), BETFNEDIFileBrowser."ID Receiver", BETFNEDIMgt.GetGLN(5, '', '', '', ErrorText));
                     if not GuiAllowed() then begin
                         BETFNEDIMgt.CreateEventJournalEntry(BETFNEDIEventJournal, true);
-                        BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, BETFNEDIFileBrowser."Full File Name", true, ErrorText, 0);
+                        BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, BETFNEDIFileBrowser."Full File Name", true, ErrorText, "BET FN EDI Ev. Jnl. Doc. Type"::" ");
                     end else
                         Error(ErrorText);
                     // ... Fashion CZ 23.05.16
@@ -234,12 +234,15 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
         end;
     end;
 
+    /// <summary>
+    /// Imports EDI messages based on the EDI File Browser
+    /// </summary>
+    /// <param name="FilterText"></param>
     procedure StartImportEdiFiles(FilterText: Text)
     var
         TempBETFNEDIFileBrowser: Record "BET FN EDI File Browser" temporary;
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
     begin
-        //Importiert EDI Nachrichten auf Basis des EDI File Browsers...
         // !! if FilterText_P = '' then
         // !!   exit;
 
@@ -252,6 +255,11 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
         InitFileImportFromBrowser(TempBETFNEDIFileBrowser);
     end;
 
+    /// <summary>
+    /// Imports an EDI message and, if necessary, writes an error if the import did not work
+    /// </summary>
+    /// <param name="MessageType"></param>
+    /// <param name="FullFileName"></param>
     procedure ImportSingleEDIFile(MessageType: Text; FullFileName: Text)
     var
         BETFNEDIEventJournal: Record "BET FN EDI Event Journal";
@@ -261,7 +269,6 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
         ErrorText: Text;
         ErrorDuringImportTxt: Label 'An error occured during the Import. Description: %1.', Comment = '%1';
     begin
-        // Importiert eine EDI Nachricht und schreibt notfalls einen Fehler, falls Import nicht funktioniert hat...
         Clear(BETFNEDIImportMessage);
         BETFNEDIImportMessage.SetInEdiSourceType(MessageType);
         BETFNEDIImportMessage.SetFileName(FullFileName);
@@ -279,7 +286,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
             if BETFNEDIEventJournal2.IsEmpty() then begin
                 Clear(BETFNEDIMgt);
                 BETFNEDIMgt.CreateEventJournalEntry(BETFNEDIEventJournal, true);
-                BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, FullFileName, true, ErrorText, BETFNEDIMgt.GetEdiMessageType(MessageType));
+                BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, FullFileName, true, ErrorText, BETFNEDIMgt.GetEdiMessageType2(MessageType));
             end;
         end;
     end;

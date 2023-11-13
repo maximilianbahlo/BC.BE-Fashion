@@ -88,7 +88,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     begin
 #pragma warning disable AL0432
         BETFNEDIAzBlobStorage.ArchiveFile(FullFileName, ArchivedFileName, ImportedFileName);
- #pragma warning disable AL0432       
+#pragma warning disable AL0432
     end;
 
     procedure CalcCurrencyFactorPrice(EdiPartnerCode_P: Code[10]; CurrencyCode_P: Code[10]; Date_P: Date; CurrencyFactor_P: Decimal; DirectUnitCost_P: Decimal) DirectUnitCost_RP: Decimal
@@ -793,7 +793,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(PurchaseRetShptLineFound_RP);
     end;
 
-    procedure FinishEventJournalEntry(var EDIEventJournal_PT: Record "BET FN EDI Event Journal"; FileName_P: Text[2048]; Error_P: Boolean; ErrorText_P: Text; DocumentType_P: Integer)
+    procedure FinishEventJournalEntry(var EDIEventJournal_PT: Record "BET FN EDI Event Journal"; FileName_P: Text[2048]; Error_P: Boolean; ErrorText_P: Text; DocumentType_P: Enum "BET FN EDI Ev. Jnl. Doc. Type")
     begin
         // BEDAV USC 03.07.15 aus Huber
         if FileName_P <> '' then
@@ -804,7 +804,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIEventJournal_PT."End Time" := Time();
 
         // Setzt die Belegart auf den EDI Eventjournalposten
-        EDIEventJournal_PT."Document Type" := Enum::"BET FN EDI Ev. Jnl. Doc. Type".FromInteger(DocumentType_P);
+        EDIEventJournal_PT."Document Type" := DocumentType_P;
 
         EDIEventJournal_PT.Modify();
     end;
@@ -880,6 +880,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(Currency_LT."ISO Code");
     end;
 
+    [Obsolete('#28325 Pending - replaced by GetEdiMessageType2', '23.0.')]
     procedure GetEdiMessageType(MessageType_P: Text): Integer
     var
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
@@ -911,6 +912,45 @@ codeunit 5079459 "BET FN EDI Mgt"
                     exit(EDIEventJournal_LT."Document Type".AsInteger());
 
                 exit(0);
+            end;
+        end;
+    end;
+
+    /// <summary>
+    /// Returns the EDI message type based on a string
+    /// </summary>
+    /// <param name="MessageType">BTE standard EDI message type</param>
+    /// <returns></returns>
+    procedure GetEdiMessageType2(MessageType: Text): Enum "BET FN EDI Ev. Jnl. Doc. Type"
+    var
+        BETFNEDIEventJournal: Record "BET FN EDI Event Journal";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        IsHandled: Boolean;
+    begin
+        BETFNEDISetup.Get();
+        case MessageType of
+            BETFNEDISetup."PRICAT Message Name":
+                exit("BET FN EDI Ev. Jnl. Doc. Type"::"IN PRICAT");
+            BETFNEDISetup."ORDRSP Message name":
+                exit("BET FN EDI Ev. Jnl. Doc. Type"::"IN ORDRSP");
+            BETFNEDISetup."DESADV Message name":
+                exit("BET FN EDI Ev. Jnl. Doc. Type"::"IN DESADV");
+            BETFNEDISetup."SLSRPT Message name":
+                exit("BET FN EDI Ev. Jnl. Doc. Type"::"IN SLSRPT");
+            BETFNEDISetup."INVRPT Message name":
+                exit("BET FN EDI Ev. Jnl. Doc. Type"::"IN INVRPT");
+            BETFNEDISetup."ORDERS Message name":
+                exit("BET FN EDI Ev. Jnl. Doc. Type"::"IN ORDERS");
+            BETFNEDISetup."INVOIC Message name":
+                exit("BET FN EDI Ev. Jnl. Doc. Type"::"IN INVOIC");
+            else begin
+                IsHandled := false;
+                OnGetEdiMessageTypeElseCase(MessageType, BETFNEDISetup, BETFNEDIEventJournal."Document Type", IsHandled);
+
+                if IsHandled then
+                    exit(BETFNEDIEventJournal."Document Type");
+
+                exit("BET FN EDI Ev. Jnl. Doc. Type"::" ");
             end;
         end;
     end;

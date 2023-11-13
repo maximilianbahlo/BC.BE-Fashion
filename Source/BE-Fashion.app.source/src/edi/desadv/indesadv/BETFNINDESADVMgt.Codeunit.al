@@ -99,7 +99,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyLine_L)) or
                        ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L = ConstKeyLine_L)))
                     then begin
-                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnexpectedRecordKeyErr, LineIndex_L), EDIEventJournal_LT."Document Type"::"IN DESADV");
+                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnexpectedRecordKeyErr, LineIndex_L), Enum::"BET FN EDI Ev. Jnl. Doc. Type"::"IN DESADV");
                         EDIMgt_LC.RollbackImport(Database::"BET FN IN DESADV Header", EDIEventJournal_LT."Event No.");
                         exit;
                     end;
