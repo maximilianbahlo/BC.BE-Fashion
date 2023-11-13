@@ -88,6 +88,7 @@ table 5079252 "BET FN Price Mgt Line"
                 PriceManagementLine_LT.Reset();
                 PriceManagementLine_LT.SetRange("Document No.", "Document No.");
                 PriceManagementLine_LT.SetRange("Item No.", "Item No.");
+                PriceManagementLine_LT.SetFilter("Line No.", '<>%1', "Line No.");
                 if FashionSetup."Default Reduction Level" = FashionSetup."Default Reduction Level"::"Item Colour" then //BEDAV FD 18.12.15
                     PriceManagementLine_LT.SetRange("Colour Code", "Colour Code");                                              //BEDAV FD 18.12.15
                 if not PriceManagementLine_LT.IsEmpty() then
