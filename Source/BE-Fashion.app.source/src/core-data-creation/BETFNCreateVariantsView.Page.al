@@ -12,7 +12,7 @@ page 5079369 "BET FN Create Variants View"
     // beterna ROP 03.07.18 #1141,Fkt. SetFieldsEditable
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
     Caption = 'Create Variants';
     DeleteAllowed = false;
     InsertAllowed = false;

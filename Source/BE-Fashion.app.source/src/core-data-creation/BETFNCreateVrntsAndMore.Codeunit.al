@@ -45,80 +45,59 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         exit(EANString_L);
     end;
 
-    procedure CreateNewVariant(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]) FashNewVariant: Code[10]
+    procedure CreateNewVariant(ItemNo: Code[20]; ColourCode: Code[35]; SizeRunCode: Code[10]; SizeCode: Code[10]) FashNewVariant: Code[10]
     var
-        Item_LT: Record Item;
-        SizesAssi_LT: Record "BET FN Sizes Assigned";
-        Variant_LT: Record "Item Variant";
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        SizesAssigned_LT: Record "BET FN Sizes Assigned";
+        Item: Record Item;
+        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
+        ItemVariant: Record "Item Variant";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
         IsHandled_L: Boolean;
-        Sequence: Integer;
+        NextVariantCode: Integer;
         OneOrMoreFieldsAreEmptyErr: Label 'Item No., Colour, Size Run and Size has to be filled in.';
     begin
         IsHandled_L := false;
-        OnBeforeCreateNewVariant(ItemNo_P, ColourCode_P, SizeRunCode_P, SizeCode_P, FashNewVariant, IsHandled_L);
+        OnBeforeCreateNewVariant(ItemNo, ColourCode, SizeRunCode, SizeCode, FashNewVariant, IsHandled_L);
         if IsHandled_L then
             exit;
 
-        if (ItemNo_P = '') or (ColourCode_P = '') or (SizeRunCode_P = '') or (SizeCode_P = '') then
+        if (ItemNo = '') or (ColourCode = '') or (SizeRunCode = '') or (SizeCode = '') then
             Error(OneOrMoreFieldsAreEmptyErr);
 
-        ColoursAssigned_LT.Get(ItemNo_P, ColourCode_P);
-        SizeRunsAssigned_LT.Get(SizeRunCode_P, ItemNo_P);
-        SizesAssigned_LT.Get(SizeRunCode_P, SizeCode_P);
+        BETFNColoursAssigned.Get(ItemNo, ColourCode);
 
-        Variant_LT.Reset();
-        Variant_LT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
-        Variant_LT.SetRange("Item No.", ItemNo_P);
-        Variant_LT.SetRange("BET FN Size Run", SizeRunCode_P);
-        Variant_LT.SetRange("BET FN Size", SizeCode_P);
-        Variant_LT.SetRange("BET FN Colour", ColourCode_P);
-        if Variant_LT.FindFirst() then begin
-            FashNewVariant := Variant_LT.Code;
+        // Check if item variant already exists
+        if ItemVariantExists(ItemNo, SizeRunCode, ColourCode, SizeCode, ItemVariant) then begin
+            FashNewVariant := ItemVariant.Code;
             exit;
         end;
 
-        // Variant_LT.Reset();
-        // Variant_LT.SetRange("Item No.", ItemNo_P);
-        // if Variant_LT.Find('+') then
-        //     FashNewVariant := IncStr(Variant_LT.Code)
-        // else
-        //     FashNewVariant := '1';
+        // Finding next variant code
+        NextVariantCode := GetNextVariantCode(ItemNo);
+        FashNewVariant := format(NextVariantCode);
 
-        Variant_LT.Reset();
-        Variant_LT.setcurrentkey("Item No.", "BET FN Sequence");
-        Variant_LT.SetRange("Item No.", ItemNo_P);
-        if Variant_LT.Findlast() then
-            Sequence := Variant_LT."BET FN Sequence" + 1
-        else
-            Sequence := 1;
-        FashNewVariant := format(Sequence);
+        // Inserting new item variant
+        ItemVariant.Init();
+        ItemVariant.Validate("Item No.", ItemNo);
+        ItemVariant.Validate(Code, FashNewVariant);
+        ItemVariant."BET FN Colour" := ColourCode;
+        ItemVariant."BET FN Statistic Colour Code" := BETFNColoursAssigned."Statistic Colour Code";   //beterna MTH 15.02.17
+        ItemVariant."BET FN Size Run" := SizeRunCode;
+        ItemVariant."BET FN Size" := SizeCode;
+        ItemVariant."BET FN Sequence" := NextVariantCode;
 
-        Variant_LT.Init();
-        Variant_LT.Validate("Item No.", ItemNo_P);
-        Variant_LT.Validate(Code, FashNewVariant);
-        Variant_LT."BET FN Colour" := ColourCode_P;
-        Variant_LT."BET FN Statistic Colour Code" := ColoursAssigned_LT."Statistic Colour Code";   //beterna MTH 15.02.17
-        Variant_LT."BET FN Size Run" := SizeRunCode_P;
-        Variant_LT."BET FN Size" := SizeCode_P;
-        Variant_LT."BET FN Sequence" := Sequence;
+        if BETFNSizesAssigned.Get(SizeRunCode, SizeCode) then
+            ItemVariant."BET FN Sequence Size" := BETFNSizesAssigned.Sequence;
 
-        if SizesAssi_LT.Get(SizeRunCode_P, SizeCode_P) then
-            Variant_LT."BET FN Sequence Size" := SizesAssi_LT.Sequence;
+        // [component-providing]
+        Item.Get(ItemNo);
+        ItemVariant.Validate("BET FN Net Weight", Item."Net Weight");
+        ItemVariant.Validate("BET FN Gross Weight", Item."Gross Weight");
 
-        // beterna MTH 27.07.18...
-        Item_LT.Get(ItemNo_P);
-        Variant_LT.Validate("BET FN Net Weight", Item_LT."Net Weight");
-        Variant_LT.Validate("BET FN Gross Weight", Item_LT."Gross Weight");
-        // ...beterna MTH 27.07.18
-
-        Variant_LT.Description := Item_LT.Description;
-        Variant_LT."Description 2" := Item_LT."Description 2";
-        OnBeforeInsertNewVariant(Variant_LT, Item_LT);
-        Variant_LT.Insert(true);
-        OnAfterInsertNewVariant(Variant_LT, Item_LT);
+        ItemVariant.Description := Item.Description;
+        ItemVariant."Description 2" := Item."Description 2";
+        OnBeforeInsertNewVariant(ItemVariant, Item);
+        ItemVariant.Insert(true);
+        OnAfterInsertNewVariant(ItemVariant, Item);
     end;
 
     procedure InsertEANRecord(ItemJournalLine_PT: Record "Item Journal Line")
@@ -222,86 +201,82 @@ codeunit 5079305 "BET FN Create Vrnts And More"
             end;
     end;
 
-    procedure CreateVariantsPerSizeOrColour(ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; ColourCode_P: Code[35]; SizeCode_P: Code[10])
+    procedure CreateVariantsPerSizeOrColour(ItemNo: Code[20]; SizeRunCode: Code[10]; ColourCode: Code[35]; SizeCode: Code[10])
     var
-        Item_LT: Record Item;
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        SizesAssigned_LT: Record "BET FN Sizes Assigned";
-        ItemVariant_LT: Record "Item Variant";
-        VariantCodeInt_L: Integer;
+        Item: Record Item;
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        SizesAssigned: Record "BET FN Sizes Assigned";
     begin
-        // BEDAV USC 03.11.15 ColourCode_P Code 10=>Code35
-        Item_LT.Get(ItemNo_P);
-        SizeRunsAssigned_LT.Get(SizeRunCode_P, ItemNo_P);
-        case true of
-            ColourCode_P <> '':
-                begin
-                    ColoursAssigned_LT.Get(ItemNo_P, ColourCode_P);
-                    SizesAssigned_LT.Reset();
-                    SizesAssigned_LT.SetRange("Size Run", SizeRunCode_P);
-                    SizesAssigned_LT.FindFirst();
-                    repeat
-                        ItemVariant_LT.Reset();
-                        ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
-                        ItemVariant_LT.SetRange("Item No.", ItemNo_P);
-                        ItemVariant_LT.SetRange("BET FN Colour", ColourCode_P);
-                        ItemVariant_LT.SetRange("BET FN Size Run", SizeRunCode_P);
-                        ItemVariant_LT.SetRange("BET FN Size", SizesAssigned_LT.Size);
-                        if not ItemVariant_LT.FindFirst() then begin
-                            Clear(VariantCodeInt_L);
-                            ItemVariant_LT.Reset();
-                            ItemVariant_LT.SetRange("Item No.", ItemNo_P);
-                            if ItemVariant_LT.Find('+') then
-                                if Evaluate(VariantCodeInt_L, ItemVariant_LT.Code) then;
+        Item.Get(ItemNo);
+        BETFNSizeRunsAssigned.Get(SizeRunCode, ItemNo);
 
-                            ItemVariant_LT.Init();
-                            ItemVariant_LT.Code := Format(VariantCodeInt_L + 1);
-                            ItemVariant_LT."Item No." := ItemNo_P;
-                            ItemVariant_LT."BET FN Colour" := ColourCode_P;
-                            ItemVariant_LT."BET FN Size Run" := SizeRunCode_P;
-                            ItemVariant_LT."BET FN Size" := SizesAssigned_LT.Size;
-                            ItemVariant_LT."BET FN Sequence Size" := SizesAssigned_LT.Sequence;
-                            ItemVariant_LT.Description := Item_LT.Description;
-                            ItemVariant_LT."Description 2" := Item_LT."Description 2";
-                            ItemVariant_LT.Insert(true);
-                        end;
-                    until SizesAssigned_LT.Next() = 0;
-                end;
-            SizeCode_P <> '':
-                begin
-                    SizesAssigned_LT.Get(SizeRunCode_P, SizeCode_P);
-                    ColoursAssigned_LT.Reset();
-                    ColoursAssigned_LT.SetRange("Item No.", ItemNo_P);
-                    ColoursAssigned_LT.FindFirst();
-                    repeat
-                        ItemVariant_LT.Reset();
-                        ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
-                        ItemVariant_LT.SetRange("Item No.", ItemNo_P);
-                        ItemVariant_LT.SetRange("BET FN Colour", ColoursAssigned_LT."Colour Code");
-                        ItemVariant_LT.SetRange("BET FN Size Run", SizeRunCode_P);
-                        ItemVariant_LT.SetRange("BET FN Size", SizeCode_P);
-                        if not ItemVariant_LT.FindFirst() then begin
-                            Clear(VariantCodeInt_L);
-                            ItemVariant_LT.Reset();
-                            ItemVariant_LT.SetRange("Item No.", ItemNo_P);
-                            if ItemVariant_LT.Find('+') then
-                                if Evaluate(VariantCodeInt_L, ItemVariant_LT.Code) then;
+        if ((SizeRunCode = '') and (SizeCode = '') and (ColourCode = '')) or (ItemNo = '') then
+            exit;
 
-                            ItemVariant_LT.Init();
-                            ItemVariant_LT.Code := Format(VariantCodeInt_L + 1);
-                            ItemVariant_LT."Item No." := ItemNo_P;
-                            ItemVariant_LT."BET FN Colour" := ColoursAssigned_LT."Colour Code";
-                            ItemVariant_LT."BET FN Size Run" := SizeRunCode_P;
-                            ItemVariant_LT."BET FN Size" := SizeCode_P;
-                            ItemVariant_LT."BET FN Sequence Size" := SizesAssigned_LT.Sequence;
-                            ItemVariant_LT.Description := Item_LT.Description;
-                            ItemVariant_LT."Description 2" := Item_LT."Description 2";
-                            ItemVariant_LT.Insert(true);
-                        end;
-                    until ColoursAssigned_LT.Next() = 0;
-                end;
+        BETFNColoursAssigned.Reset();
+        BETFNColoursAssigned.SetRange("Item No.", ItemNo);
+        BETFNColoursAssigned.SetFilter("Colour Code", ColourCode);
+        if BETFNColoursAssigned.FindSet() then
+            repeat
+                BETFNSizeRunsAssigned.Reset();
+                BETFNSizeRunsAssigned.SetRange("Item No.", ItemNo);
+                BETFNSizeRunsAssigned.SetFilter("Size Run", SizeRunCode);
+                if BETFNSizeRunsAssigned.FindSet() then
+                    repeat
+                        SizesAssigned.Reset();
+                        SizesAssigned.SetFilter("Size Run", SizeRunCode);
+                        SizesAssigned.SetFilter(Size, SizeCode);
+                        if SizesAssigned.FindSet() then
+                            repeat
+                                CreateNewVariant(ItemNo, BETFNColoursAssigned."Colour Code", SizesAssigned."Size Run", SizesAssigned.Size);
+                            until SizesAssigned.Next() = 0;
+                    until BETFNSizeRunsAssigned.Next() = 0;
+            until BETFNColoursAssigned.Next() = 0;
+    end;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="ItemNo"></param>
+    /// <returns>Next free variant code. -1 if new code cannot be found.</returns>
+    procedure GetNextVariantCode(ItemNo: Code[20]) VariantCodeInt: Integer
+    var
+        ItemVariant: Record "Item Variant";
+    begin
+        VariantCodeInt := 0;
+        ItemVariant.Reset();
+        ItemVariant.SetCurrentKey("Item No.", "BET FN Sequence"); // sort by sequence (integer) instead of PK (code) to find the highest integer.
+        ItemVariant.SetRange("Item No.", ItemNo);
+        if ItemVariant.FindLast() then begin
+            Evaluate(VariantCodeInt, ItemVariant.Code);
+            exit(VariantCodeInt + 1);
         end;
+
+        exit(-1);
+    end;
+
+    /// <summary>
+    /// Checks if an item variant for this size run, size and colour exists.
+    /// </summary>
+    /// <param name="ItemNo"></param>
+    /// <param name="SizeRunCode"></param>
+    /// <param name="ColourCode"></param>
+    /// <param name="SizeCode"></param>
+    /// <param name="ItemVariant">Found item variant record.</param>
+    /// <returns>true, if item variant exists.</returns>
+    procedure ItemVariantExists(ItemNo: Code[20]; SizeRunCode: Code[10]; ColourCode: Code[35]; SizeCode: Code[10]; var ItemVariant: Record "Item Variant"): Boolean
+    begin
+        ItemVariant.Reset();
+        ItemVariant.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
+        ItemVariant.SetRange("Item No.", ItemNo);
+        ItemVariant.SetRange("BET FN Colour", ColourCode);
+        ItemVariant.SetRange("BET FN Size Run", SizeRunCode);
+        ItemVariant.SetRange("BET FN Size", SizeCode);
+        if ItemVariant.FindFirst() then
+            exit(true);
+
+        exit(false);
     end;
 
     [IntegrationEvent(true, false)]
