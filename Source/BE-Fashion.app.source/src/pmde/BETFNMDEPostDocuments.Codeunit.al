@@ -1006,7 +1006,9 @@ codeunit 5407671 "BET FN MDE Post Documents"
         WhseJnlRegister: Codeunit "Whse. Jnl.-Register Line";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         InventoryBuffer: Decimal;
-        MissingInvErr: Label 'Insufficient inventory on bin "%1", location code "%2" for item no. "%3", variant code "%4"', Comment = '%1: bin, %2: location code, %3: item no., %4: variant code';
+        MissingInvErr: Label 'Insufficient inventory on bin "%1", location code "%2" for item no. "%3", variant code "%4" with inventory "%5"', Comment = '%1: bin, %2: location code, %3: item no., %4: variant code, %5: inventory buffer';
+        MissingInvBinContErr: Label 'Insufficient inventory on bin "%1", location code "%2" for item no. "%3", variant code "%4"', Comment = '%1: bin, %2: location code, %3: item no., %4: variant code';
+
         InternalErr: Label 'Internal error';
         IsHandled: boolean;
     begin
@@ -1072,7 +1074,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         BinContent.SetRange("Variant Code", BETFNMDEProcess."Variant Code");
 
         if not BinContent.FindFirst() then
-            Error(MissingInvErr, FromBin.Code, Location.Code, BETFNMDEProcess."Item No.", BETFNMDEProcess."Variant Code");
+            Error(MissingInvBinContErr, FromBin.Code, Location.Code, BETFNMDEProcess."Item No.", BETFNMDEProcess."Variant Code");
 
         InventoryBuffer := BETFNMDEGeneralMgt.GetAvailabilityBinContent(BinContent);
 
@@ -1081,7 +1083,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
             exit;
 
         if InventoryBuffer < BETFNMDEProcess.Quantity then
-            Error(MissingInvErr, FromBin.Code, Location.Code, BETFNMDEProcess."Item No.", BETFNMDEProcess."Variant Code");
+            Error(MissingInvErr, FromBin.Code, Location.Code, BETFNMDEProcess."Item No.", BETFNMDEProcess."Variant Code", InventoryBuffer);
 
         //Warehouse Journal Line füllen
         FillWarehouseJournalLineFromMDEProcess(WarehouseJournalLine, BETFNMDEProcess, FromBin.Code, ToBin.Code);
@@ -1735,12 +1737,12 @@ codeunit 5407671 "BET FN MDE Post Documents"
             BETFNMDEProcess.Type::"Free Put-away", BETFNMDEProcess.Type::"Put-away from Receipt":
                 if (Bin."Block Movement" in [Bin."Block Movement"::All, Bin."Block Movement"::Inbound]) then
                     Error(BinBlockedTransferErr, Bin.Code);
-            
+
             //Entnahme
             BETFNMDEProcess.Type::"Free Take", BETFNMDEProcess.Type::Removal:
                 if (Bin."Block Movement" in [Bin."Block Movement"::All, Bin."Block Movement"::Outbound]) then
                     Error(BinBlockedTakingErr, Bin.Code);
-            
+
             //Kommissionieren
             BETFNMDEProcess.Type::Picking, BETFNMDEProcess.Type::"Multi Picking":
 
