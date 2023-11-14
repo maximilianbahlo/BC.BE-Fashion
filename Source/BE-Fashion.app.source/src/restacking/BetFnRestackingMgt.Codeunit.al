@@ -1283,8 +1283,8 @@ codeunit 5594111 "BET FN Restacking Mgt."
                         if RestackToLocation_LT."Max. inbound Qty." > 0 then begin
                             RestackToLocation_LT.CalcFields("Inbound Qty.");
                             MaxInboundOk_L :=
-                                (RestackToLocation_LT."Inbound Qty." + OutboundQuantity_LT."Qty. to distribute" +
-                                    GetCurrentInventory(OutboundQuantity_LT."Item No.", RestackToLocation_LT."To-Location Code", ''))
+                                (RestackToLocation_LT."Inbound Qty." + OutboundQuantity_LT."Qty. to distribute")
+                                //+ GetCurrentInventory(OutboundQuantity_LT."Item No.", RestackToLocation_LT."To-Location Code", ''))
                                 < RestackToLocation_LT."Max. inbound Qty.";
                         end else
                             MaxInboundOk_L := true;
@@ -1292,8 +1292,8 @@ codeunit 5594111 "BET FN Restacking Mgt."
                         if MaxInboundOk_L and (RestackToLocation_LT."Max. Qty. per Colour" > 0) then begin
                             ColourToLocation_LT.CalcFields("Qty. to distribute");
                             MaxInboundOk_L :=
-                                (ColourToLocation_LT."Qty. to distribute" + OutboundQuantity_LT."Qty. to distribute" +
-                                    GetCurrentInventory(ColourToLocation_LT."Item No.", ColourToLocation_LT."To-Location Code", ColourToLocation_LT.Colour))
+                                (ColourToLocation_LT."Qty. to distribute" + OutboundQuantity_LT."Qty. to distribute")
+                                //+ GetCurrentInventory(ColourToLocation_LT."Item No.", ColourToLocation_LT."To-Location Code", ColourToLocation_LT.Colour))
                                 < RestackToLocation_LT."Max. Qty. per Colour";
                         end;
 
