@@ -346,6 +346,16 @@ page 5594111 "BET FN Restacking"
                     RestackingQtyStatistics_LP.Run();
                 end;
             }
+            action(ColToLocData)
+            {
+                ApplicationArea = All;
+                Caption = 'Colours To-Location';
+                Image = ViewDetails;
+                ToolTip = 'Show Restacking Colours To-Location.';
+                RunPageMode = View;
+                RunObject = Page "BET FN Restacking Col. To-Loca";
+                RunPageLink = "Document No." = field("No.");
+            }
         }
         area(processing)
         {
@@ -502,6 +512,7 @@ page 5594111 "BET FN Restacking"
                 end;
             }
         }
+
         area(Promoted)
         {
             group(Category_Process)

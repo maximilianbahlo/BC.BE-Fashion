@@ -34,12 +34,12 @@ page 5594120 "BET FN Restacking Col. To-Loca"
                 }
                 field(ItemNo; Rec."Item No.")
                 {
-                    Visible = false;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Item No..';
                 }
                 field(ItemNo2; Rec."Item No. 2")
                 {
+                    Visible = false;
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Item No. 2.';
                 }
