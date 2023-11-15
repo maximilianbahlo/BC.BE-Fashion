@@ -120,13 +120,6 @@ extends:
         vstsFeed: '7c38e0b4-1a8b-4797-93dc-097322cbd337/195dd63f-3acb-499d-861c-d5f882b800d3'
         vstsFeedPackage: 'f3fc038c-5c4f-4485-be89-defbd7033cb8'
         vstsPackageVersion: '22.5.101975'
-    onBeforeRunALValidation:
-    - task: InlinePowershell@1
-      displayName: 'Remove BE-Fashion Demo App'
-      inputs:
-        Script: |
-          Remove-Item -Path "$(System.DefaultWorkingDirectory)\alvalidation_previous\BE-terna_BE-terna Fashion Demo Data_*.app"
-          Remove-Item -Path "$(System.DefaultWorkingDirectory)\alvalidation_current\BE-terna_BE-terna Fashion Demo Data_*.app"
     publishUniversalPackages:
     - task: UniversalPackages@0
       displayName: 'Publish main UniversalPackage'
@@ -163,6 +156,7 @@ extends:
         versionPublish: '$(SetPackageVersion.PackageVersion)'
     - task: PowerShell@2
       displayName: 'zip source code'
+      condition: and(ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isRelease, 'true'), eq(variables['IsInsider'], ''))
       inputs:
         filePath: '$(Agent.BuildDirectory)\BC.DevToolkit\Pipeline\Create-SourceCodeZipFile.ps1'
         arguments: '-SourceFolder "$(Build.Repository.LocalPath)" -DestinationFolder "$(Agent.BuildDirectory)\work\publish-src" -ZipFileFolder "$(Build.SourcesDirectory)\zipped\" -RepoName "$(Build.Repository.Name)" -Version "$(SetPackageVersion.PackageVersion)"'
