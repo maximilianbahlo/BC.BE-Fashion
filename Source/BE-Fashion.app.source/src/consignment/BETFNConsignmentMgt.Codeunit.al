@@ -1330,7 +1330,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         PurchaseHeader_PT.SetRange("Document Type", DocumentType_P);
         PurchaseHeader_PT.SetRange("Location Code", LocationCode_P);
         PurchaseHeader_PT.SetRange("Posting Date", PostingDate_P);
-        PurchaseHeader_PT.SetRange(Status, PurchaseHeader_PT.Status::Open);
 
         PurchaseHeader_PT.LockTable();
         if not PurchaseHeader_PT.FindFirst() then begin
@@ -1371,6 +1370,13 @@ codeunit 5407705 "BET FN Consignment Mgt"
         ItemLedgerEntry: Record "Item Ledger Entry";
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
     begin
+        PurchaseHeader_PT.Reset();
+        PurchaseHeader_PT.SetRange("Document Type", PurchaseHeader_PT."Document Type"::Order);
+        PurchaseHeader_PT.SetRange("Buy-from Vendor No.", EDIExportEntry_PT."Vendor No.");
+        PurchaseHeader_PT.SetRange("Location Code", EDIExportEntry_PT."Location Code");
+        PurchaseHeader_PT.SetRange("Posting Date", EDIExportEntry_PT."Posting Date");
+        PurchaseHeader_PT.FindFirst();
+
         // Erstellt die EK-Reklamationszeilen/EK-Bestellzeilen
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
