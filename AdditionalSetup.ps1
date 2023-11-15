@@ -47,10 +47,7 @@ Get-ChildItem -Path (Join-Path -Path "$PSScriptRoot" -ChildPath "..\..\..\..\dat
 }
 
 Write-Host "Checking Azure login..." -ForegroundColor Magenta
-$null = az account list-locations 2>&1
-if ($LASTEXITCODE -gt 0) {
-    az login --allow-no-subscriptions
-}
+az login --allow-no-subscriptions
 
 Write-Host "Checking Azure CLI installation..." -ForegroundColor Magenta
 # Install azure extension. This is only needed if az version is < 2.12.0, otherwise "dynamic install" will be used.
