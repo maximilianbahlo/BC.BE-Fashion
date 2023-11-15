@@ -991,6 +991,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
         addlast("&Order Confirmation")
         {
+            #region [edi]
             group("BET FN EDI")
             {
                 Caption = 'EDI';
@@ -1003,18 +1004,20 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 
                     trigger OnAction()
                     var
-                        EDIExportHandler_LT: Record "BET FN EDI Export Handler";
-                        EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
+                        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
+                        BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
+                        CalledBy: Option " ","Sales Release","Whse. Shipment Creation","Whse. Shipment Post";
                     begin
                         // BEDAV CZ 11.04.16
 
                         // [licensing]
                         CheckLicence();
 
-                        EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Sales Header", Rec."Document Type".AsInteger(), Rec."No.", EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP", EDIExportHandler_LT, 1, true, 3);
+                        BETFNEDIExportMgt.CreateEdiExportHandlerEntry(Database::"Sales Header", Rec."Document Type".AsInteger(), Rec."No.", BETFNEDIExportHandler."EDI Document Type"::"OUT ORDRSP", BETFNEDIExportHandler, BETFNEDIExportHandler.Status::Create, true, CalledBy::" ");
                     end;
                 }
             }
+            #endregion [edi]
         }
 
         addlast("F&unctions")
