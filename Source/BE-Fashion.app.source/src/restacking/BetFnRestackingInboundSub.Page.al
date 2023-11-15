@@ -160,6 +160,11 @@ page 5594123 "BET FN Restacking Inbound Sub"
                     ToolTip = 'Specifies the Additional To-Location Code.';
                     Editable = Rec."Variant Code" = '';
                 }
+                field(SalesRateColourToLoc; Rec."Sales Rate Colour To-Loc.")
+                {
+                    ToolTip = 'Specifies the Sales Rate Colour To-Loc..';
+                    ApplicationArea = All;
+                }
             }
         }
     }

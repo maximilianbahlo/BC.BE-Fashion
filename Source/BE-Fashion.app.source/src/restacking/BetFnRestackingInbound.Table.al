@@ -289,6 +289,14 @@ table 5594117 "BET FN Restacking Inbound"
             Editable = false;
             FieldClass = FlowField;
         }
+        field(112; "Sales Rate Colour To-Loc."; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Sales Rate Colour To-Loc.';
+            DataClassification = CustomerContent;
+            DecimalPlaces = 2 : 2;
+            Editable = false;
+        }
     }
 
     keys

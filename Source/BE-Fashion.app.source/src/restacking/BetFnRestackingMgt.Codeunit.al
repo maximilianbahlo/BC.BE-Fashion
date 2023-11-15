@@ -1228,6 +1228,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         BETFNRestackingOutbound: Record "BET FN Restacking Outbound";
         InboundQuantity_LT: Record "BET FN Restacking Inbound";
         ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc.";
+        ColourToLocation2_LT: Record "BET FN Restacking Col. To-Loc.";
         RestackToLocation_LT: Record "BET FN Restacking To-Loc.";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         CalcTransferQuantities_Qst: Label 'Do you want to calculate the transfer quantities?';
@@ -1313,8 +1314,14 @@ codeunit 5594111 "BET FN Restacking Mgt."
                             InboundQuantity_LT.Quantity := OutboundQuantity_LT."Qty. to distribute";
                             InboundQuantity_LT.Size := OutboundQuantity_LT.Size;
                             InboundQuantity_LT."Variant Code" := OutboundQuantity_LT."Variant Code";
+                            InboundQuantity_LT."Sales Rate Colour To-Loc." := ColourToLocation_LT."Sales Rate Colour To-Loc.";
                             InboundQuantity_LT.Indentation := 0;    // colour is top level
                             InboundQuantity_LT.Insert();
+
+                            ColourToLocation2_LT.Reset();
+                            ColourToLocation2_LT.SetRange("Document No.", ColourToLocation_LT."Document No.");
+                            ColourToLocation2_LT.SetRange("Item No.", ColourToLocation_LT."Item No.");
+                            ColourToLocation2_LT.SetRange("To-Location Code", ColourToLocation_LT."To-Location Code");
 
                             BETFNRestackingOutbound.Reset();
                             BETFNRestackingOutbound.SetRange("Document No.", OutboundQuantity_LT."Document No.");
@@ -1326,6 +1333,8 @@ codeunit 5594111 "BET FN Restacking Mgt."
                             BETFNRestackingOutbound.FindSet(false);   // must exist
 
                             repeat
+                                ColourToLocation2_LT.SetRange("Variant Code", BETFNRestackingOutbound."Variant Code");
+                                ColourToLocation2_LT.FindFirst();
                                 LineNo_L += 10000;
                                 Clear(InboundQuantity_LT);
                                 InboundQuantity_LT."Document No." := RestackingHeader_PT."No.";
@@ -1341,6 +1350,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                                 InboundQuantity_LT.Quantity := BETFNRestackingOutbound."Qty. to distribute";
                                 InboundQuantity_LT.Size := BETFNRestackingOutbound.Size;
                                 InboundQuantity_LT."Variant Code" := BETFNRestackingOutbound."Variant Code";
+                                InboundQuantity_LT."Sales Rate Colour To-Loc." := ColourToLocation2_LT."Sales Rate Colour To-Loc.";
                                 InboundQuantity_LT.Indentation := 1;    // size is second level
                                 InboundQuantity_LT.Insert();
                             until BETFNRestackingOutbound.Next() = 0;
