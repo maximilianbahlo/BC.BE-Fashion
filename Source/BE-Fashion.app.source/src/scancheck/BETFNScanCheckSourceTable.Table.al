@@ -228,6 +228,11 @@ table 5407680 "BET FN Scan Check Source Table"
             TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("Correction Journal Template"));
             DataClassification = CustomerContent;
         }
+        field(2; "Auto. Print after Posting"; Boolean)
+        {
+            Caption = 'Auto. Print after Posting';
+            DataClassification = CustomerContent;
+        }
     }
 
     keys

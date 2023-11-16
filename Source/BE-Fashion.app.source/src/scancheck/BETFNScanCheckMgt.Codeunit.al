@@ -1062,9 +1062,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     /// <param name="ShowDialog"></param>
     procedure FinishScanPostDocDeleteScan(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; ShowDialog: Boolean): Boolean
     var
+        TempBETFNScanCheckHeader: Record "BET FN Scan Check Header" temporary;
         FinalizeQst: Label 'Do you really want to post the %1 "%2"?', Comment = '%1, %2';
     begin
-
         if ShowDialog then
             if not Confirm(FinalizeQst, false, GetTableCaption(BETFNScanCheckHeader."Source Type"), BETFNScanCheckHeader."Source No.") then
                 exit;
@@ -1075,7 +1075,13 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         if not BETFNScanCheckHeader."Approval needed" or BETFNScanCheckHeader."Document is approved" then begin
             PostScanCheck(BETFNScanCheckHeader, false);
             UpdateScanRequestAfterPostScan(BETFNScanCheckHeader);
+
+            TempBETFNScanCheckHeader.Init();
+            TempBETFNScanCheckHeader.TransferFields(BETFNScanCheckHeader);
+            TempBETFNScanCheckHeader.Insert();
             DeleteScanCheck(BETFNScanCheckHeader);
+
+            PrintPostedSourceDocument(TempBETFNScanCheckHeader);
             exit(true);
         end else
             exit(false);
@@ -1373,7 +1379,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         DialogMgt: Codeunit "BET FN Dialog Mgt";
         BETFNTransOrdPostRcptFct: Codeunit "BET FN Trans Ord Post Rcpt Fct";
         BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
-        TransferOrderPostPrint: Codeunit "TransferOrder-Post + Print";
         Assignable, QtyToAssign : Decimal;
         NewLineNo: Integer;
         NotValidTypeErr: Label 'The Type %1 is not valid for the Document %2', Comment = '%1; %2';
@@ -1459,20 +1464,13 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             DialogMgt.UpdateDialog(0);
         until BETFNScanCheckLine.Next() = 0;
 
-
         // Post Transfer Header with the specfied Qties
         TransferHeader.Get(TransferLine."Document No.");
         case BETFNScanCheckHeader."Scan Check Process Type" of
             BETFNScanCheckHeader."Scan Check Process Type"::"Shipment":
-                begin
-                    BETFNTransOrdPostShptFct.CallTransOrdPostShipmentWithSupressedCommit(TransferHeader);
-                    TransferOrderPostPrint.PrintShipment(TransferHeader."Last Shipment No.");
-                end;
+                BETFNTransOrdPostShptFct.CallTransOrdPostShipmentWithSupressedCommit(TransferHeader);
             BETFNScanCheckHeader."Scan Check Process Type"::Receive:
-                begin
-                    BETFNTransOrdPostRcptFct.CallTransOrdPostReceiptWithSupressedCommit(TransferHeader);
-                    TransferOrderPostPrint.PrintReceipt(TransferHeader."Last Receipt No.");
-                end;
+                BETFNTransOrdPostRcptFct.CallTransOrdPostReceiptWithSupressedCommit(TransferHeader);
             else
                 Error(NotValidTypeErr, BETFNScanCheckHeader."Scan Check Process Type", TransferHeader."No.");
         end;
@@ -1755,7 +1753,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         PurchaseLine: Record "Purchase Line";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
-        PurchPostPrint: Codeunit "Purch.-Post + Print";
         Assignable, QtyToAssign : Decimal;
         NewLineNo: Integer;
         NotValidTypeErr: Label 'The Type %1 is not valid for the Document %2', Comment = '%1; %2';
@@ -1856,7 +1853,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     PurchaseHeader.Modify();
 
                     BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader);
-                    PurchPostPrint.PrintShip(PurchaseHeader);
                 end;
             BETFNScanCheckHeader."Scan Check Process Type"::Invoice:
                 begin
@@ -1866,7 +1862,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     PurchaseHeader.Modify();
 
                     BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader);
-                    PurchPostPrint.PrintInvoice(PurchaseHeader);
                 end;
             BETFNScanCheckHeader."Scan Check Process Type"::"Shipment & Invoice":
                 begin
@@ -1876,8 +1871,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     PurchaseHeader.Modify();
 
                     BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader);
-                    PurchPostPrint.PrintShip(PurchaseHeader);
-                    PurchPostPrint.PrintInvoice(PurchaseHeader);
                 end;
             else
                 Error(NotValidTypeErr, BETFNScanCheckHeader."Scan Check Process Type", PurchaseLine."Document No.");
@@ -1885,6 +1878,83 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNDialogMgt.CloseDialog();
     end;
 
+    local procedure PrintPostedSourceDocument(TempBETFNScanCheckHeader: Record "BET FN Scan Check Header")
+    var
+        BETFNScanCheckSourceTable: Record "BET FN Scan Check Source Table";
+        TransferShipmentHeader: Record "Transfer Shipment Header";
+        TransferReceiptHeader: Record "Transfer Receipt Header";
+        PurchaseHeader: Record "Purchase Header";
+        PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header";
+        TransferOrderPostPrint: Codeunit "TransferOrder-Post + Print";
+        PurchPostPrint: Codeunit "Purch.-Post + Print";
+        WarehouseDocumentPrint: Codeunit "Warehouse Document-Print";
+    begin
+        if BETFNScanCheckSourceTable.Get(TempBETFNScanCheckHeader."Source Type")
+            and not BETFNScanCheckSourceTable."Auto. Print after Posting" then
+            exit;
+
+        Commit(); // Commit Before Printing!
+
+        case TempBETFNScanCheckHeader."Source Type" of
+            Database::"Transfer Header":
+                case TempBETFNScanCheckHeader."Scan Check Process Type" of
+                    TempBETFNScanCheckHeader."Scan Check Process Type"::"Shipment":
+                        begin
+                            TransferShipmentHeader.SetRange("Transfer Order No.", TempBETFNScanCheckHeader."Source No.");
+                            TransferShipmentHeader.FindLast();
+                            TransferOrderPostPrint.PrintShipment(TransferShipmentHeader."No.");
+                        end;
+                    TempBETFNScanCheckHeader."Scan Check Process Type"::Receive:
+                        begin
+                            TransferReceiptHeader.SetRange("Transfer Order No.", TempBETFNScanCheckHeader."Source No.");
+                            TransferReceiptHeader.FindLast();
+                            TransferOrderPostPrint.PrintReceipt(TransferReceiptHeader."No.");
+                        end;
+                end;
+            Database::"Transfer Receipt Header":
+                ;
+            Database::"Warehouse Receipt Header":
+                begin
+                    PostedWhseReceiptHeader.SetRange("Whse. Receipt No.", TempBETFNScanCheckHeader."Source No.");
+                    PostedWhseReceiptHeader.SetRange("Location Code", TempBETFNScanCheckHeader."Store Location Code");
+                    PostedWhseReceiptHeader.FindLast();
+                    WarehouseDocumentPrint.PrintPostedRcptHeader(PostedWhseReceiptHeader);
+                end;
+            //Database::"POS Omnichannel Header": Error('Noch zu programmieren');
+            Database::"BET FN Label Print Job Header":
+                ;
+            Database::"Phys. Invt. Record Header":
+                ;
+            Database::"Purchase Header":
+                case TempBETFNScanCheckHeader."Source Subtype" of
+                    0: // Blanket Order
+                        ;
+                    1: // Credit Memo
+                        ;
+                    2: // Invoice
+                        ;
+                    3: // Order
+                        ;
+                    4: // Quote
+                        ;
+                    5: // Return Order
+                        begin
+                            PurchaseHeader.Get(PurchaseHeader."Document Type"::"Return Order", TempBETFNScanCheckHeader."Source No.");
+                            case TempBETFNScanCheckHeader."Scan Check Process Type" of
+                                TempBETFNScanCheckHeader."Scan Check Process Type"::Shipment:
+                                    PurchPostPrint.PrintShip(PurchaseHeader);
+                                TempBETFNScanCheckHeader."Scan Check Process Type"::Invoice:
+                                    PurchPostPrint.PrintCrMemo(PurchaseHeader);
+                                TempBETFNScanCheckHeader."Scan Check Process Type"::"Shipment & Invoice":
+                                    begin
+                                        PurchPostPrint.PrintShip(PurchaseHeader);
+                                        PurchPostPrint.PrintCrMemo(PurchaseHeader);
+                                    end;
+                            end;
+                        end;
+                end;
+        end;
+    end;
     #endregion Posting
 
 
