@@ -161,6 +161,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         DoesNotExist2Err: Label '%1 does not exist.', Comment = '%1';
         TableIsEmptyErr: Label 'Table %1, Field ''%2'' is empty. (%3)', Comment = '%1 %2 %3';
         ValueMustBeErr: Label 'Value for %1 is %2 (%3 %4). The value must be %5.', Comment = '%1 %2 %3 %4 %5';
+        DoesNotExist3Err: Label '%1 does not exist for %2.', Comment = '%1 %2';
     begin
         if not EDISetup_LT.Get() then begin
             ErrorText_P := StrSubstNo(DoesNotExist2Err, EDISetup_LT.TableCaption());
@@ -429,10 +430,12 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                                 exit(false);
                             end;
 
-                            //BEDAV BL 13.07.2016
-                            if EDIPartnerOrderTypes_LT.Get(EDIPartner_LT.Code, EDIPartnerOrderTypes_LT."Order Type"::Sale, SalesHeader_LT."BET FN Order Type Variable") and
-                                not (EDIPartnerOrderTypes_LT."Create OUT ORDRSP" = CalledBy_P) and
-                                not IsManualCall_P
+                            if not EDIPartnerOrderTypes_LT.Get(EDIPartnerCode_L, EDIPartnerOrderTypes_LT."Order Type"::Sale, SalesHeader_LT."BET FN Order Type Variable") then begin
+                                ErrorText_P := StrSubstNo(DoesNotExist3Err, EDIPartnerOrderTypes_LT.TableCaption(), EDIPartnerCode_L);
+                                exit(false);
+                            end;
+
+                            if not (EDIPartnerOrderTypes_LT."Create OUT ORDRSP" = CalledBy_P) and not IsManualCall_P
                             then
                                 exit(false);
 
