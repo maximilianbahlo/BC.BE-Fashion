@@ -232,7 +232,11 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                 EAN_LT: Record "BET FN EAN";
                 SalesLineBuffer_LT: Record "Sales Line";
                 FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
+                BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
             begin
+                // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+                BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Sales Line", xRec, Rec, FieldNo("BET FN EAN Code"));
+
                 TestField(Type, Type::Item);
                 if ("BET FN EAN Code" <> '') and ("BET FN EAN Code" <> xRec."BET FN EAN Code") then begin
                     FashionCheckMgt_LC.CheckEANCode("BET FN EAN Code", true);

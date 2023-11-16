@@ -132,7 +132,11 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
                 EAN_LT: Record "BET FN EAN";
                 TransferLineBuffer_LT: Record "Transfer Line";
                 FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
+                BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
             begin
+                // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
+                BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Transfer Line", xRec, Rec, FieldNo("BET FN EAN Code"));
+
                 if ("BET FN EAN Code" <> '') and ("BET FN EAN Code" <> xRec."BET FN EAN Code") then begin
                     FashionCheckMgt_LC.CheckEANCode("BET FN EAN Code", true);
                     EAN_LT.Get("BET FN EAN Code");
