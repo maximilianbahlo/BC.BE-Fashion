@@ -893,12 +893,13 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ChecksOnScanning(BETFNScanCheckHeader, ItemNo, VarCode);
 
         // 3. New Line for Unknown SKU
+        OnBeforeHandleUnknownSKU(BETFNScanCheckHeader, BETFNScanCheckLine, Qty, Cancel, Barcode);
+
         if not BETFNScanCheckLine.FindFirst() then begin
             if BETFNScanCheckHeader."Add new Lines allowed" and not Cancel then
                 AddNewLineFromControlScan(BETFNScanCheckLine, BETFNScanCheckHeader, TableID, ItemNo, VarCode, Barcode, Qty)
             else
                 Error(NotAllowedToScanErr, ItemNo, Colour, SizeRun, Size);
-
             // 4. Update quantity for the line
         end else begin
             BETFNScanCheckLine.TestField("Line processed", false);
@@ -1624,6 +1625,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine.Quantity);
                 QtyToAssign := QtyToAssign - Assignable;
             end;
+            OnBeforeModifyWarehouseReceiptLine(WarehouseReceiptHeader, WarehouseReceiptLine, BETFNScanCheckHeader, BETFNScanCheckLine, Assignable, QtyToAssign);
             WarehouseReceiptLine.Modify();
 
             //Erhöhe Menge auf der letzen Zeile
@@ -2027,7 +2029,12 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     var
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         NextLineNo: Integer;
+        IsHandled: Boolean;
     begin
+        OnBeforeAddNewLineForWarehouseReceipt(BETFNScanCheckLine, QtyToAssign, NextLineNo, IsHandled);
+        if IsHandled then
+            exit(NextLineNo);
+
         Clear(WarehouseReceiptLine);
         WarehouseReceiptLine.Reset();
         WarehouseReceiptLine.SetRange("No.", BETFNScanCheckLine."Source ID");
@@ -2637,6 +2644,21 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePurchaseHeaderOptionSelection(SourceType: Integer; BETFNScanCheckProcessType: Enum "BET FN Scan Check Process Type"; var ScanDocumentNo: Code[20]; var DefaultValue: Integer; var Selection: Integer; var HideDialog: Boolean; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeHandleUnknownSKU(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; var BETFNScanCheckLine: Record "BET FN Scan Check Line"; var Qty: Decimal; var Cancel: Boolean; Barcode: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyWarehouseReceiptLine(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; var BETFNScanCheckLine: Record "BET FN Scan Check Line"; var Assignable: Decimal; var QtyToAssign: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeAddNewLineForWarehouseReceipt(var BETFNScanCheckLine: Record "BET FN Scan Check Line"; QtyToAssign: Decimal; var NextLineNo: Integer; var IsHandled: Boolean)
     begin
     end;
 
