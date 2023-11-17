@@ -608,7 +608,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         if SalesShpmtLine_LT.Find('-') then begin
             OnBeforeCreateWarehouseReceipt(ICInboxTransaction_PT, SalesShpmtHeader_LT);
 
-            CreateWhseRcptHeader(SalesShpmtHeader_LT, WhseRcptHeader_LT);
+            //CreateWhseRcptHeader(SalesShpmtHeader_LT, WhseRcptHeader_LT);
+            CreateWhseRcptHeaderEx(ICInboxTransaction_PT, SalesShpmtHeader_LT, WhseRcptHeader_LT);
             ICInboxTransaction_LT.Get(ICInboxTransaction_PT."Transaction No.", ICInboxTransaction_PT."IC Partner Code",
               ICInboxTransaction_PT."Transaction Source", ICInboxTransaction_PT."Document Type");
             ICInboxTransaction_LT."BET FN Warehouse Receipt No" := WhseRcptHeader_LT."No.";
@@ -629,6 +630,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         end;
     end;
 
+    [Obsolete('Obsolete, use CreateWhseRcptHeaderEx instead', '22.4')]
     procedure CreateWhseRcptHeader(SalesShpmtHeader_PT: Record "Sales Shipment Header"; var WhseRcptHeader_PT: Record "Warehouse Receipt Header")
     var
         PurchHeader_LT: Record "Purchase Header";
@@ -649,6 +651,30 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         OnBeforeModifyWarehouseReceiptHeader(SalesShpmtHeader_PT, WhseRcptHeader_PT);
         WhseRcptHeader_PT.Modify();
         OnAfterModifyWarehouseReceiptHeader(SalesShpmtHeader_PT, WhseRcptHeader_PT);
+    end;
+
+    procedure CreateWhseRcptHeaderEx(ICInboxTransaction: Record "IC Inbox Transaction"; SalesShipmentHeader: Record "Sales Shipment Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    var
+        PurchaseHeader: Record "Purchase Header";
+    begin
+        WarehouseReceiptHeader.Init();
+        WarehouseReceiptHeader."No." := '';
+        WarehouseReceiptHeader.Insert(true);
+
+        PurchaseHeader.Get(Enum::"Purchase Document Type".FromInteger(SalesShipmentHeader."BET FN Intercompany Src Subt"), SalesShipmentHeader."BET FN Intercompany Source No");
+        WarehouseReceiptHeader.Validate("BET FN Vendor No", PurchaseHeader."Buy-from Vendor No.");
+        WarehouseReceiptHeader.Validate("Location Code", PurchaseHeader."Location Code");
+        WarehouseReceiptHeader."BET FN Currency Code" := PurchaseHeader."Currency Code";
+        WarehouseReceiptHeader."BET FN Crtd Frm ICInbx Transac" := true;
+        WarehouseReceiptHeader."Vendor Shipment No." := SalesShipmentHeader."No.";
+        WarehouseReceiptHeader."BET FN Shipment No" := SalesShipmentHeader."No.";
+        WarehouseReceiptHeader."Posting Date" := SalesShipmentHeader."Posting Date";
+
+        OnBeforeModifyWarehouseReceiptHeader(SalesShipmentHeader, WarehouseReceiptHeader);
+        OnBeforeModifyWarehouseReceiptHeaderEx(ICInboxTransaction, SalesShipmentHeader, WarehouseReceiptHeader);
+        WarehouseReceiptHeader.Modify();
+        OnAfterModifyWarehouseReceiptHeader(SalesShipmentHeader, WarehouseReceiptHeader);
+        OnAfterModifyWarehouseReceiptHeaderEx(ICInboxTransaction, SalesShipmentHeader, WarehouseReceiptHeader);
     end;
 
     procedure CreateWhseRcptLine(SalesShpmtLine_PT: Record "Sales Shipment Line"; var WhseRcptHeader_PT: Record "Warehouse Receipt Header")
@@ -2828,13 +2854,25 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     begin
     end;
 
+    [Obsolete('obsolete, use OnBeforeModifyWarehouseReceiptHeaderEx instead', '22.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyWarehouseReceiptHeader(SalesShipmentHeader: Record "Sales Shipment Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyWarehouseReceiptHeaderEx(ICInboxTransaction: Record "IC Inbox Transaction"; SalesShipmentHeader: Record "Sales Shipment Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+    end;
+
+    [Obsolete('obsolete, use OnAfterModifyWarehouseReceiptHeaderEx instead', '22.4')]
+    [IntegrationEvent(false, false)]
     local procedure OnAfterModifyWarehouseReceiptHeader(SalesShipmentHeader: Record "Sales Shipment Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterModifyWarehouseReceiptHeaderEx(ICInboxTransaction: Record "IC Inbox Transaction"; SalesShipmentHeader: Record "Sales Shipment Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     begin
     end;
 
